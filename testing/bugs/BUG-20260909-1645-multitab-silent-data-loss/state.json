@@ -1,0 +1,26 @@
+{
+  "bug": "BUG-20260909-1645-multitab-silent-data-loss",
+  "storageKey": "nexus.board.draft.v1",
+  "sequence": [
+    { "step": "after Tab A built Building 04", "structureCount": 9,
+      "newest": { "name": "Building 04", "x": 31, "y": 5, "parts": [{ "x": 0, "y": 0, "w": 4, "d": 4 }] } },
+    { "step": "Tab B opened, loaded shared draft", "structureCount": 9, "hasBuilding04": true },
+    { "step": "after Tab B built its structure", "structureCount": 10,
+      "names": ["Platform 01", "Building 04", "Building 05"],
+      "tabB_newest": { "name": "Building 05", "x": 2, "y": 2, "parts": [{ "x": 0, "y": 0, "w": 4, "d": 4 }] } },
+    { "step": "after Tab A built again (the overwrite)", "structureCount": 10,
+      "building05Instances": [{ "x": 16, "y": 30, "parts": [{ "x": 0, "y": 0, "w": 3, "d": 3 }] }],
+      "verdict": "Tab A survived; Tab B's 4x4 at (2,2) destroyed" }
+  ],
+  "tabB_displayedWhileAlreadyDestroyed": {
+    "readout": "STRUCTURES 10",
+    "panel": "BUILDING 05 / ON BOARD 10",
+    "statusbar": "11 OBJECTS · Building 05 placed · 4 × 4\u2033",
+    "storageAtSameMoment": [{ "name": "Building 05", "x": 16, "y": 30, "w": 3 }]
+  },
+  "tabB_afterReload": {
+    "structureCount": 10,
+    "building05": [{ "x": 16, "y": 30, "w": 3 }],
+    "warningShown": "none — status read 'Workspace ready. Open Board to start a blank sector.'"
+  }
+}

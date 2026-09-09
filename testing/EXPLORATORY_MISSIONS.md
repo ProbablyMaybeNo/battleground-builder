@@ -124,7 +124,7 @@ coordination layer.
 
 | # | Run | Steps | Status |
 |---|-----|-------|--------|
-| X7.1 | Two tabs, edit in both | Open the board in tabs A and B → build in A, build in B → reload both → determine which survives and whether either lost work silently. | Planned |
+| X7.1 | Two tabs, edit in both | Open the board in tabs A and B → build in A, build in B → reload both → determine which survives and whether either lost work silently. | **FAIL** — Tab A's next edit silently destroys Tab B's work; Tab B keeps displaying it, with a success message, until reloaded. No warning. `BUG-20260909-1645` |
 | X7.2 | Save in A, reload B | Save in A → reload B → confirm B shows A's board or a clear conflict, not a silent mix. | Planned |
 | X7.3 | New board in A while B edits | New board in A → continue editing in B → reload both → check for cross-contamination. | Planned |
 | X7.4 | Battle in one tab, edit in the other | Start a battle in A, edit the board in B → confirm the battle snapshot is not corrupted. | Planned |

@@ -1,0 +1,8 @@
+Console output across the whole reproduction: CLEAN.
+
+Tab A: 0 errors, 1 warning (unrelated startup warning present on every load)
+Tab B: 0 errors, 1 warning (same)
+
+No error, warning or message of any kind was emitted at the moment Tab B's work
+was overwritten. This is a silent failure with no console signal — worth noting,
+because it means the loss is undetectable from logs alone.

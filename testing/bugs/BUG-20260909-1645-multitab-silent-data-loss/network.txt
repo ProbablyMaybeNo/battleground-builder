@@ -1,0 +1,5 @@
+Network activity across the reproduction: NO FAILURES.
+
+No failed requests. No 4xx or 5xx responses. The application has no backend for
+board data — persistence is entirely browser localStorage — so the defect
+involves no network activity at all and cannot be observed from network traces.
