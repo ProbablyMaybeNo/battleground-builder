@@ -90,3 +90,20 @@ is an observation about the write path, not a verified cause.
   `nexus.battle.setup.v1` and `nexus.content.v1`. **Those were not tested here**
   and may or may not behave the same way — X7.4 covers the battle case and has
   not yet been run.
+
+
+---
+
+## Second manifestation — X7.3 (added 2026-09-09 17:10)
+
+The same mechanism also **silently undoes a destructive action**:
+
+1. Tab A builds; storage holds 9 structures.
+2. Tab B opens and loads that board.
+3. Tab A uses **Create blank board** — storage wiped to 0 structures.
+4. Tab B, unaware, makes any edit — and writes its stale 10-structure board back.
+5. **Tab A's board wipe is undone.** The user who deliberately cleared the board
+   finds it restored, with no indication why.
+
+This is the inverse of the X7.1 loss and arguably worse: an explicit, deliberate
+destructive action is reverted by another tab without any notice.
