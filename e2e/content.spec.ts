@@ -1,0 +1,33 @@
+import {test,expect} from '@playwright/test';
+import {sampleBoard} from '../src/domain/model';
+test('custom stats, units and teams save and reload without changing the board',async({page:p})=>{
+ const board=sampleBoard(),errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.addInitScript(b=>{if(!localStorage.getItem('nexus.board.draft.v1'))localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
+ const fill=async(label:string,value:string)=>{await p.getByLabel(label,{exact:true}).fill(value);await p.getByLabel(label,{exact:true}).press('Tab');};
+ const saveDraft=async()=>{await p.getByRole('button',{name:'Save',exact:true}).click();};
+ const openFiles=async()=>{const details=p.locator('details').filter({hasText:'Library files'});if(await details.locator('summary').count())await details.locator('summary').click();};
+ await p.getByRole('button',{name:'New Stat',exact:true}).click();await fill('Stat name','Agility');await fill('Minimum','-5');await fill('Maximum','20');await saveDraft();
+ await p.getByRole('button',{name:'New Unit',exact:true}).click();await fill('Profile name','Scout');await fill('Agility','0');await fill('Base diameter','1.5');await saveDraft();
+ await p.getByRole('button',{name:'New Team',exact:true}).click();await fill('Team name','Blue team');await p.getByRole('button',{name:'Add unit profile',exact:true}).click();await fill('Quantity','3');await saveDraft();
+ await openFiles();await p.getByRole('button',{name:'Save library',exact:true}).click();await expect(p.locator('p[role=status]')).toContainText('saved');
+ const download=p.waitForEvent('download');await p.getByRole('button',{name:'Export JSON',exact:true}).click();expect((await download).suggestedFilename()).toMatch(/json$/);
+ await p.reload();await p.getByRole('button',{name:'Toggle Library panel'}).click();if(await p.getByRole('button',{name:'Agility',exact:true}).getAttribute('aria-expanded')!=='true')await p.getByRole('button',{name:'Agility',exact:true}).click();await p.getByRole('region',{name:'Agility details'}).getByRole('button',{name:'Edit',exact:true}).click();await expect(p.getByLabel('Stat name')).toHaveValue('Agility');
+ await fill('Stat name','Reflex');await saveDraft();if(await p.getByRole('button',{name:'Scout',exact:true}).getAttribute('aria-expanded')!=='true')await p.getByRole('button',{name:'Scout',exact:true}).click();await p.getByRole('region',{name:'Scout details'}).getByRole('button',{name:'Edit',exact:true}).click();await expect(p.getByLabel('Reflex',{exact:true})).toHaveValue('0');await expect(p.getByLabel('Profile name')).toHaveValue('Scout');await p.getByRole('button',{name:'Close',exact:true}).click();
+ if(await p.getByRole('button',{name:'Blue team',exact:true}).getAttribute('aria-expanded')!=='true')await p.getByRole('button',{name:'Blue team',exact:true}).click();await p.getByRole('region',{name:'Blue team details'}).getByRole('button',{name:'Edit',exact:true}).click();await expect(p.getByLabel('Team name')).toHaveValue('Blue team');await expect(p.getByLabel('Quantity')).toHaveValue('3');await p.getByRole('button',{name:'Close',exact:true}).click();
+ expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
+ await p.setViewportSize({width:1024,height:800});expect(await p.locator('.side-panel .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+ await p.screenshot({path:'verification/content-library.png'});expect(errors).toEqual([]);
+});
+test('closed draft can be resumed and invalid save/import preserves saved library',async({page:p})=>{
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
+ await p.getByRole('button',{name:'New Stat',exact:true}).click();await p.getByLabel('Stat name').fill('Quick edit');
+ await p.getByRole('button',{name:'Close New Stat',exact:true}).click();
+ await expect(p.getByRole('button',{name:'Quick edit',exact:true})).toHaveCount(0);
+ await p.getByRole('button',{name:'New Stat',exact:true}).click();await expect(p.getByLabel('Stat name')).toHaveValue('Quick edit');
+ await p.getByRole('button',{name:'Save',exact:true}).click();await expect(p.getByRole('dialog')).toHaveCount(0);
+ if(await p.getByRole('button',{name:'Quick edit',exact:true}).getAttribute('aria-expanded')!=='true')await p.getByRole('button',{name:'Quick edit',exact:true}).click();await p.getByRole('region',{name:'Quick edit details'}).getByRole('button',{name:'Edit',exact:true}).click();await p.getByLabel('Stat name').fill('');await p.getByLabel('Stat name').press('Tab');await p.getByRole('button',{name:'Save',exact:true}).click();await expect(p.getByRole('dialog').getByRole('alert')).toBeVisible();
+ await p.getByRole('button',{name:'Close',exact:true}).click();await expect(p.getByRole('button',{name:'Quick edit',exact:true})).toBeVisible();
+ await p.getByLabel('Import content JSON').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"version":999}')});await expect(p.getByRole('alert')).toBeVisible();
+ await p.reload();await p.getByRole('button',{name:'Toggle Library panel'}).click();if(await p.getByRole('button',{name:'Quick edit',exact:true}).getAttribute('aria-expanded')!=='true')await p.getByRole('button',{name:'Quick edit',exact:true}).click();await p.getByRole('region',{name:'Quick edit details'}).getByRole('button',{name:'Edit',exact:true}).click();await expect(p.getByLabel('Stat name')).toHaveValue('Quick edit');
+});

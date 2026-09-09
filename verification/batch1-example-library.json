@@ -1,0 +1,183 @@
+{
+  "schema": "nexus.game_library",
+  "version": 1,
+  "id": "library.default",
+  "name": "Batch 1 designer example",
+  "stats": [
+    {
+      "id": "aim",
+      "name": "Aim",
+      "min": 0,
+      "max": 20
+    }
+  ],
+  "profiles": [
+    {
+      "id": "scout",
+      "name": "Scout",
+      "stats": {
+        "aim": 3
+      },
+      "baseDiameter": 1,
+      "silhouette": 1.5,
+      "color": "#ffffff",
+      "factionId": "azure",
+      "baseShape": "circle",
+      "facing": 0,
+      "tags": [
+        "trained"
+      ],
+      "slots": {
+        "hand": 1
+      },
+      "loadout": [
+        {
+          "equipmentId": "carbine",
+          "quantity": 1
+        }
+      ],
+      "baseCost": 10
+    },
+    {
+      "id": "crawler",
+      "name": "Crawler",
+      "stats": {
+        "aim": 3
+      },
+      "baseDiameter": 4,
+      "silhouette": 1.5,
+      "color": "#ffffff",
+      "factionId": "ember",
+      "baseShape": "rectangle",
+      "baseDepth": 2,
+      "facing": 0,
+      "tags": [
+        "trained"
+      ],
+      "slots": {
+        "hand": 1
+      },
+      "loadout": [
+        {
+          "equipmentId": "carbine",
+          "quantity": 1
+        }
+      ],
+      "baseCost": 20
+    }
+  ],
+  "teams": [
+    {
+      "id": "blue",
+      "name": "Blue team",
+      "units": [
+        {
+          "profileId": "scout",
+          "quantity": 2,
+          "squadId": "patrol"
+        }
+      ],
+      "factionId": "azure",
+      "pointLimit": 40,
+      "squads": [
+        {
+          "id": "patrol",
+          "name": "Patrol",
+          "coherency": 1.5
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "Red team",
+      "units": [
+        {
+          "profileId": "crawler",
+          "quantity": 1
+        }
+      ],
+      "factionId": "ember",
+      "pointLimit": 30
+    }
+  ],
+  "equipment": [
+    {
+      "id": "carbine",
+      "name": "Carbine",
+      "kind": "weapon",
+      "slot": "hand",
+      "slotCost": 1,
+      "cost": 5,
+      "requiredTags": [
+        "trained"
+      ],
+      "statModifiers": {
+        "aim": 1
+      },
+      "notes": "Example definition",
+      "tags": [
+        "ranged"
+      ],
+      "weapon": {
+        "check": {
+          "schema": "nexus.mechanic",
+          "version": 1,
+          "id": "aim-check",
+          "name": "Aim test",
+          "sides": 6,
+          "count": 1,
+          "mode": "sum",
+          "modifier": 0,
+          "goal": ">=",
+          "target": 4,
+          "poolThreshold": 4,
+          "defenderSides": 6,
+          "defenderCount": 1,
+          "defenderModifier": 0,
+          "ties": "defender",
+          "rerollOnes": false,
+          "explodeMax": false,
+          "bindings": [
+            {
+              "source": "actor",
+              "statId": "aim",
+              "applyTo": "modifier",
+              "multiplier": 1
+            }
+          ]
+        },
+        "rangeBands": [
+          {
+            "name": "Near",
+            "min": 0,
+            "max": 6,
+            "modifier": 1
+          },
+          {
+            "name": "Far",
+            "min": 6,
+            "max": 18,
+            "modifier": -1
+          }
+        ],
+        "damage": 2,
+        "penetration": 1,
+        "ammunition": 6,
+        "targetShape": "single",
+        "areaSize": 0
+      }
+    }
+  ],
+  "factions": [
+    {
+      "id": "azure",
+      "name": "Azure",
+      "color": "#35d8ff"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "color": "#ff7755"
+    }
+  ]
+}

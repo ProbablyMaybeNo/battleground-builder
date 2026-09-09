@@ -1,0 +1,424 @@
+{
+  "schema": "nexus.battle_setup",
+  "version": 1,
+  "id": "c5da70ec-ace0-4a29-b11f-cd7d7e4babf6",
+  "board": {
+    "version": 1,
+    "name": "Spatial acceptance",
+    "width": 18,
+    "depth": 18,
+    "grid": {
+      "visible": true,
+      "snap": true
+    },
+    "appearance": "teal",
+    "types": {
+      "ruins": {
+        "name": "Ruins",
+        "color": "#b69c89",
+        "height": 2
+      },
+      "scatter": {
+        "name": "Scatter",
+        "color": "#c4b785",
+        "height": 0.75
+      },
+      "obstacle": {
+        "name": "Obstacles",
+        "color": "#de9875",
+        "height": 1.5
+      },
+      "road": {
+        "name": "Roads",
+        "color": "#a3acb9",
+        "height": 0.25
+      },
+      "water": {
+        "name": "Rivers / lakes",
+        "color": "#49bde9",
+        "height": 0.25
+      },
+      "woods": {
+        "name": "Woods",
+        "color": "#72b77a",
+        "height": 0.5
+      },
+      "building": {
+        "name": "Building",
+        "color": "#65cbd1",
+        "height": 3
+      },
+      "wall": {
+        "name": "Wall",
+        "color": "#b4c791",
+        "height": 3
+      },
+      "barrier": {
+        "name": "Barrier",
+        "color": "#d5c080",
+        "height": 1
+      },
+      "platform": {
+        "name": "Platform",
+        "color": "#93a8c7",
+        "height": 1
+      },
+      "container": {
+        "name": "Container",
+        "color": "#d89371",
+        "height": 2
+      }
+    },
+    "structures": [
+      {
+        "id": "hab",
+        "name": "Test habitat",
+        "type": "building",
+        "x": 5,
+        "y": 3,
+        "parts": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "d": 4
+          }
+        ],
+        "floors": 2,
+        "height": 6,
+        "opacity": 1
+      }
+    ],
+    "elements": [
+      {
+        "id": "door",
+        "name": "West door",
+        "type": "doorway",
+        "parentId": "hab",
+        "x": 0,
+        "y": 2,
+        "side": "west",
+        "floor": 1,
+        "width": 2,
+        "placement": "edge"
+      }
+    ],
+    "markers": []
+  },
+  "content": {
+    "schema": "nexus.game_library",
+    "version": 1,
+    "id": "library.default",
+    "name": "New game library",
+    "stats": [],
+    "profiles": [
+      {
+        "id": "scout",
+        "name": "Scout",
+        "stats": {},
+        "baseDiameter": 1,
+        "silhouette": 1.2,
+        "color": "#65cbd1"
+      }
+    ],
+    "teams": [
+      {
+        "id": "blue",
+        "name": "Blue",
+        "units": [
+          {
+            "profileId": "scout",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  "teamIds": [
+    "blue"
+  ],
+  "units": [
+    {
+      "id": "blue:unit:1:scout",
+      "teamId": "blue",
+      "profileId": "scout",
+      "profileSnapshot": {
+        "id": "scout",
+        "name": "Scout",
+        "stats": {},
+        "baseDiameter": 1,
+        "silhouette": 1.2,
+        "color": "#65cbd1"
+      },
+      "stats": {},
+      "baseDiameter": 1,
+      "silhouette": 1.2,
+      "color": "#65cbd1",
+      "position": {
+        "x": 3,
+        "y": 5,
+        "z": 0
+      }
+    },
+    {
+      "id": "blue:unit:2:scout",
+      "teamId": "blue",
+      "profileId": "scout",
+      "profileSnapshot": {
+        "id": "scout",
+        "name": "Scout",
+        "stats": {},
+        "baseDiameter": 1,
+        "silhouette": 1.2,
+        "color": "#65cbd1"
+      },
+      "stats": {},
+      "baseDiameter": 1,
+      "silhouette": 1.2,
+      "color": "#65cbd1",
+      "position": {
+        "x": 11,
+        "y": 5,
+        "z": 0
+      }
+    }
+  ],
+  "spatial": {
+    "distance": "euclidean",
+    "gridSize": 1,
+    "mode": "measured",
+    "budget": 20,
+    "profiles": {
+      "building": {
+        "traversable": false,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": true,
+        "cover": 1,
+        "density": 1,
+        "priority": 10,
+        "stacking": "max",
+        "durability": 1,
+        "bridge": false
+      },
+      "wall": {
+        "traversable": false,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": true,
+        "cover": 1,
+        "density": 1,
+        "priority": 10,
+        "stacking": "max",
+        "durability": 1,
+        "bridge": false
+      },
+      "barrier": {
+        "traversable": false,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": true,
+        "cover": 1,
+        "density": 1,
+        "priority": 10,
+        "stacking": "max",
+        "durability": 1,
+        "bridge": false
+      },
+      "platform": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 1,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "container": {
+        "traversable": false,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": true,
+        "cover": 1,
+        "density": 1,
+        "priority": 10,
+        "stacking": "max",
+        "durability": 1,
+        "bridge": false
+      },
+      "ruins": {
+        "traversable": false,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": true,
+        "cover": 1,
+        "density": 1,
+        "priority": 10,
+        "stacking": "max",
+        "durability": 1,
+        "bridge": false
+      },
+      "scatter": {
+        "traversable": false,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": true,
+        "cover": 1,
+        "density": 1,
+        "priority": 10,
+        "stacking": "max",
+        "durability": 1,
+        "bridge": false
+      },
+      "obstacle": {
+        "traversable": false,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": true,
+        "cover": 1,
+        "density": 1,
+        "priority": 10,
+        "stacking": "max",
+        "durability": 1,
+        "bridge": false
+      },
+      "road": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 2,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "water": {
+        "traversable": false,
+        "movementCost": 2,
+        "dangerous": true,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 2,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "woods": {
+        "traversable": true,
+        "movementCost": 2,
+        "dangerous": false,
+        "blocksSight": true,
+        "cover": 0.5,
+        "density": 0.5,
+        "priority": 3,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "objective": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 0,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "terminal": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 0,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "poi": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 0,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "loot": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 0,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "deployment": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 0,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "access": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 0,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "doorway": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 0,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      },
+      "window": {
+        "traversable": true,
+        "movementCost": 1,
+        "dangerous": false,
+        "blocksSight": false,
+        "cover": 0,
+        "density": 0,
+        "priority": 0,
+        "stacking": "max",
+        "durability": 0,
+        "bridge": false
+      }
+    },
+    "states": {},
+    "links": []
+  }
+}

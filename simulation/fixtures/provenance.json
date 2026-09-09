@@ -1,0 +1,6 @@
+{
+  "source": "D:\\AI-Workstation\\Antigravity\\apps\\Settlements\\test-bench\\dice-lab\\results\\platform-final-a\\d20_tn10-hold_claim-9-0-events.jsonl",
+  "sha256": "989ef00c676a40c35a1f75ccbdaf82569bf334e0dc82c30ceb8552e0c31c0ec4",
+  "game_id": "d20_tn10-hold_claim-9-0",
+  "scope": "Read-only event-contract fixture; no legacy board is imported into the app."
+}

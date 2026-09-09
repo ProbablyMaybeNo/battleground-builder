@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "name": "Untitled sector",
+  "width": 36,
+  "depth": 36,
+  "grid": {
+    "visible": true,
+    "snap": true
+  },
+  "appearance": "teal",
+  "types": {
+    "building": {
+      "name": "Building",
+      "color": "#65cbd1",
+      "height": 3
+    },
+    "wall": {
+      "name": "Wall",
+      "color": "#b4c791",
+      "height": 3
+    },
+    "barrier": {
+      "name": "Barrier",
+      "color": "#d5c080",
+      "height": 1
+    },
+    "platform": {
+      "name": "Platform",
+      "color": "#93a8c7",
+      "height": 1
+    },
+    "container": {
+      "name": "Container",
+      "color": "#d89371",
+      "height": 2
+    }
+  },
+  "structures": [
+    {
+      "id": "a5bddda8-a137-45a5-89cd-0150f5e02f89",
+      "name": "Building 01",
+      "type": "building",
+      "x": 3,
+      "y": 3,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "d": 8
+        }
+      ],
+      "floors": 2,
+      "height": 6,
+      "opacity": 0.55,
+      "color": "#b088cc"
+    },
+    {
+      "id": "1b9039ed-c045-4b60-9885-652e435d917d",
+      "name": "Wall 01",
+      "type": "wall",
+      "x": 10,
+      "y": 2,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "d": 1
+        }
+      ],
+      "floors": 1,
+      "height": 3,
+      "opacity": 1
+    },
+    {
+      "id": "ad82f207-3419-41dd-892d-042913a82e0d",
+      "name": "Barrier 01",
+      "type": "barrier",
+      "x": 10,
+      "y": 7,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "d": 1
+        }
+      ],
+      "floors": 1,
+      "height": 1,
+      "opacity": 1
+    },
+    {
+      "id": "b34b2bb8-d4d6-4b6c-a5b1-77872e87b0d7",
+      "name": "Platform 01",
+      "type": "platform",
+      "x": 18,
+      "y": 2,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "d": 3
+        }
+      ],
+      "floors": 1,
+      "height": 1,
+      "opacity": 1
+    },
+    {
+      "id": "32f1cabe-2d62-49c5-b779-ab997c92ce7b",
+      "name": "Container 01",
+      "type": "container",
+      "x": 18,
+      "y": 7,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "d": 4
+        }
+      ],
+      "floors": 1,
+      "height": 2,
+      "opacity": 1
+    }
+  ],
+  "elements": [
+    {
+      "id": "ebef03b8-76d4-4d31-8e91-05d1b72bfc42",
+      "name": "Doorway",
+      "type": "doorway",
+      "parentId": "a5bddda8-a137-45a5-89cd-0150f5e02f89",
+      "x": 7,
+      "y": 2.5,
+      "side": "east",
+      "floor": 2,
+      "width": 1
+    },
+    {
+      "id": "1cfc0dd7-582d-409f-a73b-8158cd43c3eb",
+      "name": "Window",
+      "type": "window",
+      "parentId": "a5bddda8-a137-45a5-89cd-0150f5e02f89",
+      "x": 7,
+      "y": 4.5,
+      "side": "east",
+      "floor": 2,
+      "width": 1
+    },
+    {
+      "id": "122842c9-9ad4-42a1-99b9-69fd9967f23e",
+      "name": "Access point",
+      "type": "access",
+      "parentId": "a5bddda8-a137-45a5-89cd-0150f5e02f89",
+      "x": 3.5,
+      "y": 8,
+      "side": "south",
+      "floor": 2,
+      "width": 1
+    },
+    {
+      "id": "dc4ecf6d-ff99-46a3-9df9-7fb844629195",
+      "name": "Wall",
+      "type": "wall",
+      "parentId": "a5bddda8-a137-45a5-89cd-0150f5e02f89",
+      "x": 5.5,
+      "y": 8,
+      "side": "south",
+      "floor": 2,
+      "width": 1
+    }
+  ],
+  "markers": [
+    {
+      "x": 14,
+      "y": 15,
+      "w": 1,
+      "d": 1,
+      "id": "a04a5b7f-83e1-45b5-aa67-639a80080b3f",
+      "type": "objective",
+      "name": "Objective verified",
+      "color": "#ff9867",
+      "notes": ""
+    },
+    {
+      "x": 18,
+      "y": 15,
+      "w": 1,
+      "d": 1,
+      "id": "87c2d31f-130d-4cb8-8067-7bf2937884ef",
+      "type": "terminal",
+      "name": "Terminal verified",
+      "color": "#61ddd9",
+      "notes": ""
+    },
+    {
+      "x": 22,
+      "y": 15,
+      "w": 1,
+      "d": 1,
+      "id": "84057eb4-4e5b-4528-aecb-9fce144cfb1e",
+      "type": "poi",
+      "name": "Point of interest verified",
+      "color": "#c9b6fa",
+      "notes": ""
+    },
+    {
+      "x": 26,
+      "y": 15,
+      "w": 1,
+      "d": 1,
+      "id": "acf3211e-489b-4831-b91b-4f37e6abad06",
+      "type": "loot",
+      "name": "Loot cache verified",
+      "color": "#d4dc83",
+      "notes": ""
+    },
+    {
+      "x": 18,
+      "y": 22,
+      "w": 9,
+      "d": 5,
+      "id": "4a8d0b54-ea18-4ceb-b02e-2bd430aaae31",
+      "type": "deployment",
+      "name": "Deployment zone verified",
+      "color": "#82c9ab",
+      "notes": ""
+    }
+  ]
+}

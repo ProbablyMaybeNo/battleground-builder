@@ -1,0 +1,6 @@
+Flexi IBM VGA True v2.0 by VileR (2020).
+https://int10h.org/
+Source: https://www.dafont.com/flexi-ibm-vga-true.font
+Font file unmodified. Licensed CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+See LICENSE.TXT and README.TXT in this directory.

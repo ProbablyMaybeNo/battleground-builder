@@ -1,0 +1,83 @@
+import type {StatBinding} from './statBindings';
+import type {AdvancedCheck, SandboxState} from './advancedTypes';
+import {validateAdvanced} from './advancedValidation';
+export type Comparison='>='|'>'|'=='|'<='|'<'|'!=';
+export interface Mechanic {
+ schema:'nexus.mechanic';version:1;id:string;name:string;
+ sides:number;count:number;mode:'sum'|'keep_highest'|'keep_lowest'|'count_successes';
+ modifier:number;goal:Comparison|'opposed';target:number;poolThreshold:number;
+ defenderSides:number;defenderCount:number;defenderModifier:number;ties:'attacker'|'defender';
+ rerollOnes:boolean;explodeMax:boolean;
+ bindings?:StatBinding[];
+ advanced?:AdvancedCheck;
+}
+export const defaultMechanic=():Mechanic=>({schema:'nexus.mechanic',version:1,id:crypto.randomUUID(),name:'My check',sides:6,count:1,mode:'sum',modifier:0,goal:'>=',target:4,poolThreshold:4,defenderSides:6,defenderCount:1,defenderModifier:0,ties:'defender',rerollOnes:false,explodeMax:false});
+
+/** Stable, hand-checkable examples used by the authoring sandbox and documentation. */
+export function referenceMechanics():Mechanic[] {
+ return [
+  {
+   schema:'nexus.mechanic',version:1,id:'reference.sum-rollover',name:'Summed roll-over',sides:6,count:2,mode:'sum',modifier:0,goal:'>=',target:8,poolThreshold:4,
+   defenderSides:6,defenderCount:1,defenderModifier:0,ties:'defender',rerollOnes:false,explodeMax:false,
+   advanced:{faces:[1,2,3,4,5,6]},
+  },
+  {
+   schema:'nexus.mechanic',version:1,id:'reference.success-pool',name:'Success-counting pool',sides:6,count:5,mode:'count_successes',modifier:0,goal:'>=',target:3,poolThreshold:5,
+   defenderSides:6,defenderCount:1,defenderModifier:0,ties:'defender',rerollOnes:false,explodeMax:false,
+   advanced:{faces:[1,2,3,4,5,6]},
+  },
+  {
+   schema:'nexus.mechanic',version:1,id:'reference.opposed',name:'Opposed check',sides:6,count:1,mode:'sum',modifier:0,goal:'opposed',target:4,poolThreshold:4,
+   defenderSides:6,defenderCount:1,defenderModifier:0,ties:'defender',rerollOnes:false,explodeMax:false,
+   advanced:{faces:[1,2,3,4,5,6],defender:{mode:'keep_highest',faces:[1,2,3,4,5,6],selection:{mode:'keep_highest',count:1}}},
+  },
+  {
+   schema:'nexus.mechanic',version:1,id:'reference.roll-under',name:'Roll-under check',sides:6,count:1,mode:'sum',modifier:0,goal:'<=',target:4,poolThreshold:4,
+   defenderSides:6,defenderCount:1,defenderModifier:0,ties:'defender',rerollOnes:false,explodeMax:false,
+   advanced:{faces:[1,2,3,4,5,6]},
+  },
+ ];
+}
+
+export function mechanicSpec(m:Mechanic) {
+ if(m.bindings?.length)throw Error('Resolve unit stat bindings before running this check.');
+ if(m.mode==='count_successes'&&m.goal!=='>=')throw Error('Success pools currently require an at-least goal.');
+ const advanced=m.advanced&&Object.keys(m.advanced).length>0?validateAdvanced(m.advanced):undefined;
+ if(advanced?.defender&&m.goal!=='opposed')throw Error('Independent defender dice require an opposed check.');
+ return {dice:{mode:m.mode,count:m.count,sides:m.sides},modifier:m.mode==='count_successes'?0:m.modifier,
+  target:{op:m.mode==='count_successes'?'>=':m.goal==='opposed'?'>=':m.goal,value:m.target},
+  ...(m.mode==='count_successes'?{success_pool:{threshold:m.poolThreshold,required:m.target}}:{}),
+  effects:{reroll_ones:m.rerollOnes,explode_max:m.explodeMax},
+  ...(m.goal==='opposed'?{opposed:{ties:m.ties,defender:{dice:{mode:'sum',count:m.defenderCount,sides:m.defenderSides},modifier:m.defenderModifier,target:{op:'>=',value:0}}}}:{}),
+  ...(advanced?{advanced}:{})};
+}
+export interface AdvancedAudit {[key:string]:unknown}
+export interface CheckAudit extends Record<string,unknown>{advanced?:AdvancedAudit}
+export interface CheckResult {
+ rolls:number[];kept:number[];score:number;success:boolean;margin:number;audit:CheckAudit;
+}
+export interface CheckRun {
+ schema:'nexus.check_run';version:1;
+ engine:{name:string;version:string;source_hash:string};
+ seed:number;initial_state:{score:number;successes:number};
+ commands:{type:'resolve_check';spec:ReturnType<typeof mechanicSpec>;sandboxState?:SandboxState;elapsedTicks?:number}[];
+ events:{schema:string;version:number;seq:number;simulation_tick:number;game_id:string;type:string;entity_id:null;payload:{result:CheckResult}}[];
+ final_state:{score:number;successes:number};
+ result:CheckResult;board_hash:string;board_counts:{structures:number;elements:number;markers:number};
+ manual?:number[];
+}
+export interface DistributionResult {
+ trials:number;
+ successes:number;
+ criticalCount:number;
+ meanScore:number;
+ histogram:Record<string,number>;
+ successRate:number;
+}
+export async function simulationRequest<T>(operation:'check'|'validate-board'|'distribution',body:unknown):Promise<T>{
+ const response=await fetch('/api/simulation/'+operation,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const text=await response.text();let data;
+ try{data=JSON.parse(text);}catch{throw Error('The simulation service is unavailable. Start the app with npm run dev.');}
+ if(!response.ok)throw Error(data.error??'Unable to run the check.');
+ return data as T;
+}

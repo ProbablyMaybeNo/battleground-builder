@@ -1,0 +1,234 @@
+{
+  "appearance": "teal",
+  "depth": 36,
+  "elements": [
+    {
+      "floor": 2,
+      "id": "6175193c-4c0f-423a-8b4f-08138f1a5e95",
+      "name": "Doorway",
+      "parentId": "03658bb7-e4eb-4c9b-b2df-9ee878263d70",
+      "side": "east",
+      "type": "doorway",
+      "width": 1,
+      "x": 7,
+      "y": 2.5
+    },
+    {
+      "floor": 1,
+      "id": "c2508acd-b6de-4c08-a0d7-f1a1ec1e0e3d",
+      "name": "Window",
+      "parentId": "03658bb7-e4eb-4c9b-b2df-9ee878263d70",
+      "side": "east",
+      "type": "window",
+      "width": 1,
+      "x": 7,
+      "y": 4.5
+    },
+    {
+      "floor": 1,
+      "id": "a4325943-c2ea-404f-a750-9a8bd48f83b3",
+      "name": "Access point",
+      "parentId": "03658bb7-e4eb-4c9b-b2df-9ee878263d70",
+      "side": "south",
+      "type": "access",
+      "width": 1,
+      "x": 3.5,
+      "y": 8
+    },
+    {
+      "floor": 1,
+      "id": "9aab8fd7-69af-4b3b-8d9a-0041fcfce0da",
+      "name": "Wall",
+      "parentId": "03658bb7-e4eb-4c9b-b2df-9ee878263d70",
+      "side": "south",
+      "type": "wall",
+      "width": 1,
+      "x": 5.5,
+      "y": 8
+    }
+  ],
+  "grid": {
+    "snap": true,
+    "visible": true
+  },
+  "markers": [
+    {
+      "color": "#ff9867",
+      "d": 1,
+      "id": "094bc40b-c7c5-43cb-9c74-8acfa4c436a5",
+      "name": "Central uplink",
+      "notes": "Primary mission objective",
+      "type": "objective",
+      "w": 1,
+      "x": 15,
+      "y": 16
+    },
+    {
+      "color": "#61ddd9",
+      "d": 1,
+      "id": "8e766ab6-871e-4595-8cc7-62dcd4daa851",
+      "name": "Security terminal",
+      "notes": "",
+      "type": "terminal",
+      "w": 1,
+      "x": 18,
+      "y": 15
+    },
+    {
+      "color": "#c9b6fa",
+      "d": 1,
+      "id": "526e0d95-38f4-47df-80b4-6f78d51bced5",
+      "name": "Survey point",
+      "notes": "",
+      "type": "poi",
+      "w": 1,
+      "x": 22,
+      "y": 15
+    },
+    {
+      "color": "#d4dc83",
+      "d": 1,
+      "id": "8789cdc4-b10b-4063-ae07-9000c9fcab10",
+      "name": "Supply cache",
+      "notes": "",
+      "type": "loot",
+      "w": 1,
+      "x": 26,
+      "y": 15
+    },
+    {
+      "color": "#82c9ab",
+      "d": 5,
+      "id": "2b65c640-9c8a-449d-b7df-8c8c980876e7",
+      "name": "Alpha deployment",
+      "notes": "",
+      "type": "deployment",
+      "w": 9,
+      "x": 18,
+      "y": 22
+    }
+  ],
+  "name": "Untitled sector",
+  "structures": [
+    {
+      "color": "#b088cc",
+      "floors": 2,
+      "height": 6,
+      "id": "03658bb7-e4eb-4c9b-b2df-9ee878263d70",
+      "name": "Relay command",
+      "opacity": 0.5,
+      "parts": [
+        {
+          "d": 8,
+          "w": 7,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "type": "building",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "floors": 1,
+      "height": 3,
+      "id": "05f15055-9df7-414b-abde-2a4a751fae53",
+      "name": "Wall 01",
+      "opacity": 1,
+      "parts": [
+        {
+          "d": 1,
+          "w": 6,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "type": "wall",
+      "x": 10,
+      "y": 2
+    },
+    {
+      "floors": 1,
+      "height": 1,
+      "id": "0feee519-004c-444d-a0b4-bfe84c7b6aef",
+      "name": "Barrier 01",
+      "opacity": 1,
+      "parts": [
+        {
+          "d": 1,
+          "w": 4,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "type": "barrier",
+      "x": 10,
+      "y": 7
+    },
+    {
+      "floors": 1,
+      "height": 1,
+      "id": "582ca137-90f6-4459-b0ca-96b92ae7a03a",
+      "name": "Platform 01",
+      "opacity": 1,
+      "parts": [
+        {
+          "d": 3,
+          "w": 4,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "type": "platform",
+      "x": 18,
+      "y": 2
+    },
+    {
+      "floors": 1,
+      "height": 2,
+      "id": "d13f7e95-8dc4-43ee-9c63-2f0142c5d2a6",
+      "name": "Container 01",
+      "opacity": 1,
+      "parts": [
+        {
+          "d": 4,
+          "w": 3,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "type": "container",
+      "x": 18,
+      "y": 7
+    }
+  ],
+  "types": {
+    "barrier": {
+      "color": "#d5c080",
+      "height": 1,
+      "name": "Barrier"
+    },
+    "building": {
+      "color": "#65cbd1",
+      "height": 3,
+      "name": "Building"
+    },
+    "container": {
+      "color": "#d89371",
+      "height": 2,
+      "name": "Container"
+    },
+    "platform": {
+      "color": "#93a8c7",
+      "height": 1,
+      "name": "Platform"
+    },
+    "wall": {
+      "color": "#b4c791",
+      "height": 3,
+      "name": "Wall"
+    }
+  },
+  "version": 1,
+  "width": 36
+}

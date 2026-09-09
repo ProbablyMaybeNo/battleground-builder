@@ -1,0 +1,16 @@
+import {Edges,Html} from '@react-three/drei';
+import type {UnitInstance} from '../simulation/content';
+
+export interface TokenPosition {x:number;y:number;z:number}
+export function UnitToken({unit,position,selected=false,preview=false,invalid=false}:{unit:UnitInstance;position:TokenPosition;selected?:boolean;preview?:boolean;invalid?:boolean}){
+ const width=unit.baseDiameter,depth=unit.baseShape==='rectangle'?(unit.baseDepth??width):width,r=Math.min(width,depth)/2,h=unit.silhouette,color=invalid?'#ff735e':selected?'#f1d873':unit.color;
+ const facing=((unit.facing??0)*Math.PI)/180;
+ const facingColor=invalid?'#fff4ec':selected?'#15181d':'#f4f5ef';
+ return <group position={[position.x,position.z+.06,position.y]} rotation={[0,facing,0]} userData={preview?{}:{battleUnitId:unit.id}}>
+  <mesh><>{unit.baseShape==='rectangle'?<boxGeometry args={[width,.1,depth]}/>:<cylinderGeometry args={[r,r,.1,32]}/>}</><meshBasicMaterial color={color} transparent opacity={preview ? .22 : .2}/><Edges color={color}/></mesh>
+  <mesh position={[0,h*.46,0]}><cylinderGeometry args={[r*.38,r*.55,h*.8,8]}/><meshBasicMaterial color={color} transparent opacity={preview ? .15 : .22}/><Edges color={color}/></mesh>
+  <mesh position={[0,h*.92,0]}><octahedronGeometry args={[Math.min(r*.45,h*.15),0]}/><meshBasicMaterial color={color}/></mesh>
+  <mesh position={[0,.18,Math.max(depth*.34,.12)]} rotation={[Math.PI/2,0,0]}><coneGeometry args={[Math.min(r*.22,.18),Math.min(depth*.24,.65),4]}/><meshBasicMaterial color={facingColor}/></mesh>
+  {selected&&!preview&&<Html position={[r+.15,h+.25,0]} style={{pointerEvents:'none'}} zIndexRange={[3,0]}><div className="unit-name" data-testid="selected-unit-label">{unit.profileSnapshot.name}</div></Html>}
+ </group>;
+}

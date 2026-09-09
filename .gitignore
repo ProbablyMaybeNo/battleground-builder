@@ -1,0 +1,15 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.browser-check/
+
+# Python
+__pycache__/
+*.pyc
+
+# Large binary snapshots — git history replaces these; files stay on disk
+*.zip
+
+# Stray artifact from a shell quoting accident
+({text

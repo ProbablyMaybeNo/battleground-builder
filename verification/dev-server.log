@@ -1,0 +1,163 @@
+
+  VITE v8.2.2  ready in 195 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+  ➜  press h + enter to show help
+12:19:18 PM [vite] (client) hmr update /src/ui/ContentPanel.tsx
+12:19:32 PM [vite] (client) hmr update /src/ui/ContentPanel.tsx
+12:19:38 PM [vite] (client) hmr update /src/ui/ContentPanel.tsx
+12:19:44 PM [vite] (client) hmr update /src/ui/MechanicsPanel.tsx
+12:19:59 PM [vite] (client) hmr update /src/ui/ContentPanel.tsx
+12:20:17 PM [vite] (client) hmr update /src/ui/styles.css
+12:21:07 PM [vite] (client) hmr update /src/ui/ContentPanel.tsx
+12:21:07 PM [vite] (client) hmr update /src/ui/styles.css
+12:23:20 PM [vite] (client) hmr update /src/ui/MechanicsPanel.tsx
+12:23:20 PM [vite] (client) hmr update /src/ui/ContentPanel.tsx
+12:23:43 PM [vite] (client) hmr update /src/ui/styles.css
+12:24:12 PM [vite] (client) hmr update /src/ui/ContentPanel.tsx
+12:24:43 PM [vite] (client) hmr update /src/ui/styles.css
+12:25:59 PM [vite] (client) hmr update /src/ui/styles.css
+12:28:26 PM [vite] (client) hmr update /src/ui/styles.css
+12:34:03 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+12:34:06 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+12:34:06 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx
+12:34:07 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+12:34:32 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+12:34:32 PM [vite] (client) hmr update /src/ui/styles.css
+12:34:33 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+12:35:07 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+12:35:21 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+12:36:01 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+12:38:21 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+12:38:21 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+12:40:05 PM [vite] (client) hmr update /src/ui/ActionEconomyEditor.tsx
+12:40:05 PM [vite] (client) hmr invalidate /src/ui/ActionEconomyEditor.tsx Could not Fast Refresh ("actionLabels" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+12:40:05 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+1:29:02 PM [vite] (client) hmr update /src/ui/styles.css
+1:29:02 PM [vite] (client) page reload src/main.tsx
+1:30:52 PM [vite] (client) hmr update /src/ui/styles.css
+1:35:42 PM [vite] (client) hmr update /src/ui/styles.css
+1:38:28 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+1:38:58 PM [vite] (client) hmr update /src/ui/styles.css
+3:25:43 PM [vite] (client) hmr update /src/ui/styles.css
+3:26:19 PM [vite] (client) hmr update /src/ui/styles.css
+3:26:51 PM [vite] (client) hmr update /src/ui/styles.css
+3:28:13 PM [vite] (client) hmr update /src/ui/styles.css
+3:30:44 PM [vite] (client) hmr update /src/ui/styles.css
+3:36:02 PM [vite] (client) hmr update /src/ui/styles.css
+3:37:12 PM [vite] (client) hmr update /src/ui/styles.css
+3:37:50 PM [vite] (client) hmr update /src/ui/styles.css
+3:41:33 PM [vite] (client) hmr update /src/ui/styles.css
+3:42:45 PM [vite] (client) hmr update /src/ui/styles.css
+3:42:45 PM [vite] (client) hmr update /src/ui/Controls.tsx
+3:43:08 PM [vite] (client) hmr update /src/ui/styles.css
+3:43:48 PM [vite] (client) hmr update /src/ui/styles.css
+3:45:01 PM [vite] (client) hmr update /src/ui/styles.css
+3:46:57 PM [vite] (client) hmr update /src/ui/styles.css
+3:48:07 PM [vite] (client) hmr update /src/ui/styles.css
+3:48:34 PM [vite] (client) hmr update /src/ui/styles.css
+3:49:20 PM [vite] (client) hmr update /src/ui/styles.css
+3:50:31 PM [vite] (client) hmr update /src/ui/styles.css
+3:51:30 PM [vite] (client) hmr update /src/ui/styles.css
+3:52:16 PM [vite] (client) hmr update /src/ui/App.tsx
+3:52:16 PM [vite] (client) hmr update /src/scene/Phosphor.tsx
+3:53:03 PM [vite] (client) hmr update /src/ui/styles.css
+3:53:44 PM [vite] (client) hmr update /src/ui/styles.css
+3:54:11 PM [vite] (client) hmr update /src/ui/styles.css
+3:57:57 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+3:58:28 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+3:58:28 PM [vite] (client) hmr update /src/ui/BattlePanel.tsx
+3:58:28 PM [vite] (client) hmr update /src/ui/styles.css
+3:58:49 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+3:59:37 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+3:59:49 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+4:00:28 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+4:00:44 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+4:01:30 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+4:03:07 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+7:13:36 PM [vite] (client) hmr update /src/scene/Phosphor.tsx
+7:14:11 PM [vite] (client) hmr update /src/scene/Phosphor.tsx
+7:16:08 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+7:19:13 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+7:20:16 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattlePanel.tsx
+7:20:23 PM [vite] (client) hmr update /src/ui/Panels.tsx
+7:20:23 PM [vite] (client) hmr update /src/ui/styles.css
+7:21:13 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx
+7:22:22 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+7:22:22 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx
+7:22:22 PM [vite] (client) hmr update /src/ui/styles.css
+7:22:45 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx
+7:23:41 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx
+7:23:53 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx
+7:24:41 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx
+7:25:15 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx
+7:25:47 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx
+7:26:28 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx
+7:26:33 PM [vite] (client) hmr update /src/ui/ReactionWindow.tsx
+7:28:54 PM [vite] (client) hmr update /src/ui/Panels.tsx
+7:28:54 PM [vite] (client) hmr update /src/ui/App.tsx
+7:29:19 PM [vite] (client) hmr update /src/ui/App.tsx
+7:40:49 PM [vite] (client) hmr update /src/ui/BattleExit.tsx
+7:40:49 PM [vite] (client) hmr update /src/ui/BattlePanel.tsx
+7:40:49 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+7:40:49 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh (new export)
+7:40:49 PM [vite] (client) hmr update /src/ui/Panels.tsx
+7:52:41 PM [vite] (client) hmr update /src/ui/App.tsx
+7:52:41 PM [vite] (client) hmr update /src/ui/BattlePanel.tsx
+7:52:41 PM [vite] (client) hmr update /src/ui/styles.css
+7:55:39 PM [vite] (client) hmr update /src/ui/styles.css
+8:52:18 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:52:18 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:52:18 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:52:18 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+8:53:09 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:53:09 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:53:09 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+8:53:16 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:53:16 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:53:16 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+8:53:42 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:53:42 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:53:42 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:53:42 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+8:54:22 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+8:54:41 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:54:41 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:54:41 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:54:41 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+8:55:21 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:55:21 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:55:21 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+8:56:08 PM [vite] (client) hmr update /src/ui/styles.css
+8:58:15 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+8:58:15 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx
+8:58:15 PM [vite] (client) hmr update /src/ui/ReactionWindow.tsx
+8:59:36 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:59:36 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:59:36 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+8:59:59 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+8:59:59 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:59:59 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+9:04:54 PM [vite] (client) hmr update /src/ui/ResourceEditor.tsx
+9:04:54 PM [vite] (client) hmr update /src/ui/styles.css
+9:07:07 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+9:07:08 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+9:07:08 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+9:07:24 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+9:07:24 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+9:07:24 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+10:03:53 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+10:03:53 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+10:03:53 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+10:04:29 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+10:04:29 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+10:04:29 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+10:04:46 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+10:04:46 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+10:04:46 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+10:05:08 PM [vite] (client) hmr update /src/ui/App.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/BattleExit.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
+10:05:08 PM [vite] (client) hmr invalidate /src/ui/BattleExit.tsx Could not Fast Refresh ("returnToBoardEditor" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+10:05:08 PM [vite] (client) hmr update /src/ui/Panels.tsx, /src/ui/CombatPanel.tsx, /src/ui/App.tsx
+10:05:27 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+10:05:27 PM [vite] (client) hmr update /src/ui/ResourceEditor.tsx
+10:07:00 PM [vite] (client) hmr update /src/ui/CombatPanel.tsx

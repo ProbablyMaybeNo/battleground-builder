@@ -1,0 +1,46 @@
+import {test,expect} from '@playwright/test';
+import {battleExample} from '../src/simulation/battleExample';
+import type {BattleRuntime} from '../src/simulation/battleRuntimeTypes';
+for(const exitName of ['Back to board editor','Return to editor','Return to board editing'])test(`reaction survives ${exitName} and saved reload`,async({page:p})=>{
+ const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
+ await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ const setup=battleExample();
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'reactions.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});
+ await p.getByRole('button',{name:'Configure reactions',exact:true}).click();
+ const dialog=p.getByRole('dialog',{name:'Reaction rules'});await expect(dialog).toBeVisible();
+ expect((await dialog.boundingBox())!.width).toBeGreaterThan(700);
+ await p.getByText('After being attacked',{exact:true}).click();await p.getByText('After enemy movement',{exact:true}).click();
+ await p.getByRole('button',{name:'Save reactions',exact:true}).click();
+ await p.getByRole('button',{name:'Start battle',exact:true}).click();
+ const save=async()=>{await p.getByRole('button',{name:'Save',exact:true}).click();return p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!) as BattleRuntime);};
+ const initial=await save(),first=initial.setup.units.find(u=>u.teamId===initial.teamOrder[0])!,enemy=initial.setup.units.find(u=>u.teamId!==first.teamId)!;
+ await p.getByLabel('Active unit',{exact:true}).selectOption(first.id);await p.getByLabel('Target',{exact:true}).selectOption(enemy.id);
+ await p.locator('summary').filter({hasText:'Manual dice entry'}).click();await p.getByLabel('Rolls',{exact:true}).fill('6');
+ await p.getByRole('button',{name:'Ranged attack',exact:true}).click();
+ const region=p.getByRole('region',{name:'Pending reaction'});await expect(region).toBeInViewport();
+ await expect(p.getByRole('button',{name:'End turn',exact:true})).toBeDisabled();
+ const pending=await save();expect(pending.reaction?.eligible).toEqual([enemy.id]);
+ const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
+ await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
+ await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
+ await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+ await p.getByRole('button',{name:'Resume',exact:true}).click();
+ await p.getByText('Reaction manual dice',{exact:true}).click();await p.getByLabel('Reaction rolls',{exact:true}).fill('6');
+ await p.screenshot({path:'verification/batch8-reaction.png'});
+ await p.getByRole('button',{name:'Return fire',exact:true}).click();await expect(region).toHaveCount(0);
+ const resolved=await save();expect(resolved.reactionsUsed?.[enemy.id]).toBe(1);expect(resolved.actions).toEqual(pending.actions);expect(resolved.setup.units.find(u=>u.id===first.id)!.stats.health).toBeLessThan(pending.setup.units.find(u=>u.id===first.id)!.stats.health);
+ expect(errors).toEqual([]);
+});
+
+test('deployment return button exits directly and preserves setup for resume',async({page:p})=>{
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'setup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
+ const floating=p.getByRole('button',{name:'Return to board editing',exact:true});await expect(floating).toBeInViewport();
+ await p.getByRole('button',{name:'Toggle Battle panel'}).click();await expect(floating).toBeInViewport();
+ await p.screenshot({path:'verification/board-floating-exit.png'});await floating.click();
+ await expect(p.getByTitle('Select (V)',{exact:true})).toBeEnabled();
+ await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('button',{name:'Resume current setup',exact:true}).click();
+ await expect(p.getByRole('button',{name:'Start battle',exact:true})).toBeVisible();
+});

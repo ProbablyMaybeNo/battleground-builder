@@ -1,0 +1,32 @@
+import {test,expect} from '@playwright/test';
+import {createDefaultLibrary} from '../src/simulation/content';
+import {sampleBoard} from '../src/domain/model';
+test('stat checks include equipment and repeat original values after library edits',async({page:p})=>{
+ const library=createDefaultLibrary(),board=sampleBoard();
+ library.stats=[{id:'aim',name:'Aim',min:0,max:20}];
+ library.equipment=[{id:'scope',name:'Scope',kind:'equipment',slot:'',slotCost:0,cost:5,requiredTags:[],statModifiers:{aim:2},notes:''}];
+ library.profiles=[{id:'scout',name:'Scout',stats:{aim:3},baseDiameter:1,silhouette:1,color:'#00ffff',loadout:[{equipmentId:'scope',quantity:1}]}];
+ const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.addInitScript(b=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),board);
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
+ const upload=async()=>{await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.locator('p[role=status]')).toContainText('imported');};
+ await upload();await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
+ await p.getByLabel('Modifier',{exact:true}).fill('-1');await p.getByLabel('Modifier',{exact:true}).press('Tab');
+ await p.getByText('Unit stat bindings',{exact:true}).click();
+ await p.getByRole('button',{name:'Add stat binding',exact:true}).click();
+ await p.getByRole('button',{name:'Save mechanic',exact:true}).click();
+ await p.locator('.mechanic-library-row').filter({hasText:'My check'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Test mechanic',exact:true}).click();
+ const result=p.getByRole('dialog').getByRole('region',{name:'Check result'});
+ await expect(result).toContainText('(3 base + 2 equipment) × 1 = 5');
+ await expect(result.locator('.property-line').filter({hasText:'Modifier'})).toContainText('4');
+ await p.getByRole('button',{name:'Close Test mechanic'}).click();await p.getByRole('button',{name:'Toggle Library panel'}).click();library.equipment[0].statModifiers.aim=7;await upload();
+ await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();
+ await p.getByRole('button',{name:'Repeat saved test',exact:true}).click();
+ await expect(p.locator('p[role=status]')).toContainText('original board and seed');await expect(p.getByRole('region',{name:'Check result'})).toContainText('(3 base + 2 equipment) × 1 = 5');
+ const updated=p.locator('.mechanic-library-row').filter({hasText:'My check'});await updated.getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Test mechanic',exact:true}).click();const updatedResult=p.getByRole('dialog').getByRole('region',{name:'Check result'});await expect(updatedResult).toContainText('(3 base + 7 equipment) × 1 = 10');
+ await p.setViewportSize({width:1024,height:800});await updatedResult.scrollIntoViewIfNeeded();
+ expect(await p.locator('.side-panel .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+ await p.screenshot({path:'verification/stat-bindings.png'});
+ expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);expect(errors).toEqual([]);
+});
+

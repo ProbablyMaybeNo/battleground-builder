@@ -1,0 +1,23 @@
+import {test,expect} from '@playwright/test';
+test('terminal display settings persist without modifying board data',async({page:p})=>{
+ const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.evaluate(()=>document.fonts.ready);
+ await expect(p.locator('.brand')).toHaveCSS('font-family',/ToshibaSat 9x16/);
+ await expect(p.locator('.terminal-readouts')).toHaveCSS('font-family',/Liberation Mono/);
+ await expect(p.locator('.terminal-readouts')).toHaveCSS('font-weight','600');
+ expect(await p.evaluate(()=>document.fonts.check('600 16px "Liberation Mono"'))).toBe(true);
+ const before=await p.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));
+ await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();
+ await p.getByRole('button',{name:'X-ray',exact:true}).click();
+ await p.getByRole('switch',{name:/Selection guides/}).click();
+ await p.getByLabel('Glow intensity').fill('1.7');
+ await p.getByRole('switch',{name:/Clean display/}).click();
+ await expect(p.locator('.app')).toHaveClass(/clean-display/);await expect(p.getByLabel('Glow intensity')).toBeDisabled();
+ await p.reload();await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();
+ await expect(p.getByRole('button',{name:'X-ray',exact:true})).toHaveAttribute('aria-pressed','true');
+ await expect(p.getByLabel('Glow intensity')).toHaveValue('1.7');
+ await p.getByRole('switch',{name:/Clean display/}).click();
+ await p.getByRole('button',{name:'Toggle Structures panel',exact:true}).click();await p.getByRole('button',{name:/On board/}).click();await p.getByRole('button',{name:/Relay station/}).click();await p.getByRole('button',{name:'Close Structures',exact:true}).click();
+ await expect(p.locator('.measurement').first()).toBeVisible();await expect(p.locator('.inspector-leader path')).toHaveAttribute('d',/^M /);
+ await p.setViewportSize({width:1280,height:800});await p.screenshot({path:'test-results/terminal-guides.png'});
+ expect(await p.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'))).toBe(before);expect(errors).toEqual([]);
+});

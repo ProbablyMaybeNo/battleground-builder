@@ -1,0 +1,15 @@
+import {test,expect} from '@playwright/test';
+import {emptyBoard,makeStructure} from '../src/domain/model';
+test('live wall length, boundary snapping and attached interior openings',async({page:p})=>{
+ const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));const b=emptyBoard();const s=makeStructure(b,'building',{x:2,y:2,w:10,d:10});s.id='interior-room';b.structures=[s];
+ await p.addInitScript(board=>{if(!localStorage.getItem('nexus.board.draft.v1'))localStorage.setItem('nexus.board.draft.v1',JSON.stringify(board));},b);await p.goto('/');await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();await p.mouse.click(540,250);await p.getByRole('button',{name:'Inside building',exact:true}).click();
+ const board=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!));
+ await p.getByRole('button',{name:'Wall',exact:true}).click();await p.mouse.move(565,278);const length=p.getByRole('spinbutton',{name:'Element length',exact:true});await length.fill('6');await expect(length).toBeFocused();await expect(p.getByText(/^CLICK TO PLACE/)).toContainText('6″');
+ const rotateBox=await p.getByRole('button',{name:'Rotate 90° (R)',exact:true}).boundingBox(),lengthBox=await length.boundingBox();expect(lengthBox!.y).toBeGreaterThan(rotateBox!.y+rotateBox!.height);
+ await p.mouse.click(565,278);const wall=(await board()).elements[0];expect(wall.width).toBe(6);
+ for(const [name,x] of [['Doorway',582],['Window',548]] as const){await p.getByRole('button',{name:'Building 01',exact:true}).click();await p.getByRole('button',{name,exact:true}).click();await p.mouse.move(x,278);await expect(p.getByText(/^CLICK TO PLACE/)).toContainText('SNAPPED TO WALL');await p.mouse.click(x,278);expect((await board()).elements.at(-1)).toMatchObject({wallId:wall.id,side:'north',floor:1});}
+ await p.getByRole('button',{name:'Building 01',exact:true}).click();await p.getByText('Attached elements',{exact:true}).click();await p.getByRole('button',{name:/^Wall.*Floor 1/}).click();await p.getByRole('button',{name:'Rotate 90°',exact:true}).click();expect((await board()).elements.every((e:{side:string})=>e.side==='east')).toBe(true);
+ await p.getByRole('spinbutton',{name:'Element length',exact:true}).fill('4');await p.keyboard.press('Tab');expect((await board()).elements[0].width).toBe(4);
+ await p.getByRole('button',{name:'Reposition inside',exact:true}).click();await p.mouse.move(479,278);await expect(p.getByText(/^CLICK TO PLACE/)).toBeVisible();await p.mouse.click(479,278);expect((await board()).elements[0].x).toBeCloseTo(.11);expect((await board()).elements.slice(1).every((e:{x:number})=>Math.abs(e.x-.11)<.001)).toBe(true);
+ await p.mouse.click(479,295);await expect(p.getByRole('textbox',{name:'Name',exact:true})).toHaveValue('Doorway');await p.screenshot({path:'verification/interior-snapping.png'});const saved=await board();await p.getByRole('button',{name:'Save board',exact:true}).click();await p.reload();expect(await board()).toEqual(saved);expect(errors).toEqual([]);
+});
