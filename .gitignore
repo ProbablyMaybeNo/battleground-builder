@@ -13,3 +13,6 @@ __pycache__/
 
 # Stray artifact from a shell quoting accident
 ({text
+
+# QA runner scratch (reports and evidence ARE committed)
+testing/reports/.*.json

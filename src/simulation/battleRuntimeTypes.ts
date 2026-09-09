@@ -4,6 +4,7 @@ import type {MilestoneConfiguration} from './milestoneDefinitions';
 import type {MilestoneBattleState} from './milestoneRuntime';
 import type {SequenceOutcomeKind} from './resolutionSequences';
 import type {ResourceActor,ResourceEffect} from './sharedResources';
+import type {Phase2Configuration,Phase2RuntimeState} from './phase2Completion';
 
 type BattleResourceEffect=Exclude<ResourceEffect,{type:'transfer'}>|(Omit<Extract<ResourceEffect,{type:'transfer'}>,'actor'>&{actor?:ResourceActor});
 
@@ -21,6 +22,8 @@ export interface BattleRules {
  initiativeDirection?:'highest'|'lowest';
  reactions?:{afterMove:boolean;afterAttack:boolean;perUnitPerRound:number};
  milestone?:MilestoneConfiguration;
+ /** Optional linked terrain/scenario/objective package. Older battles omit it. */
+ phase2?:Phase2Configuration;
 }
 export type BattleAction =
  | {type:'move';actorId:string;destination:UnitPosition}
@@ -46,6 +49,9 @@ export type BattleAction =
  | {type:'resourceEffect';actorId:string;effect:BattleResourceEffect}
  | {type:'recover';actorId:string}
  | {type:'forcedMove';actorId:string;targetId:string;ruleId:string}
+ | {type:'reserveDeploy';actorId:string;unitId:string;zoneId:string}
+ | {type:'objectiveInteract';actorId:string;objectiveId:string;operation:'capture'|'pickup'|'drop'|'deliver'|'hold'|'contest'}
+ | {type:'scenarioReset';actorId:string}
  | {type:'endTurn'};
 export interface BattleEvent {
  seq:number;round:number;teamId:string;action:BattleAction|string;summary:string;
@@ -64,6 +70,7 @@ export interface BattleRuntime {
  reaction?:{triggerActorId:string;trigger:'move'|'attack';eligible:string[];index:number};
  reactionsUsed?:Record<string,number>;
  milestone?:MilestoneBattleState;
+ phase2?:Phase2RuntimeState;
 }
 export interface BattleCheckRequest {
  mechanic:Mechanic;setup:BattleSetup;statuses?:BattleRuntime['statuses'];actorId:string;targetId?:string;seed:number;manualRolls?:number[];

@@ -1,0 +1,13 @@
+{
+  "workload": {
+    "units": 100,
+    "structures": 100
+  },
+  "sampleFrames": 120,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "blockingThresholdMs": 200,
+  "browser": "Chrome via Playwright",
+  "host": "win32 x64 AMD Ryzen 7 9700X 8-Core Processor             ",
+  "capturedAt": "2026-09-09T11:52:21.246Z"
+}

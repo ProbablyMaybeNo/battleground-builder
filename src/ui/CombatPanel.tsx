@@ -29,6 +29,7 @@ import type { UnitPosition } from "../simulation/deployment";
 
 import MilestoneAuthoring from './MilestoneAuthoring';
 import MilestonePlay,{areaOutline} from './MilestonePlay';
+import Phase2BattleControls from './Phase2BattleControls';
 import {defaultMilestoneConfiguration,parseMilestoneConfiguration,type MilestoneConfiguration} from '../simulation/milestoneDefinitions';
 import {previewArea,type AreaRule} from '../simulation/areaEffects';
 import {defaultSpatialConfig} from '../simulation/spatialGeometry';
@@ -422,7 +423,7 @@ export default function CombatPanel() {
 
           <Action className="full" disabled={!milestoneConfig} onClick={()=>setMilestoneEditor(true)}>Author actions, effects and advanced rules</Action>
 
-          {milestoneEditor&&milestoneConfig&&<MilestoneAuthoring value={milestoneConfig} onChange={next=>{setMilestoneConfig(next);localStorage.setItem('nexus.manual-mechanics.v1',JSON.stringify(next));setRules(current=>current?{...current,milestone:next}:current);}} onClose={()=>setMilestoneEditor(false)}/>} 
+          {milestoneEditor&&milestoneConfig&&<MilestoneAuthoring value={milestoneConfig} onChange={next=>{setMilestoneConfig(next);localStorage.setItem('nexus.manual-mechanics.v1',JSON.stringify(next));setRules(current=>current?{...current,milestone:next,phase2:next.phase2}:current);}} onClose={()=>setMilestoneEditor(false)}/>}
           <NumberField
             label="Move allowance"
             value={configured.moveAllowance}
@@ -565,7 +566,7 @@ export default function CombatPanel() {
           <Action
             className="primary"
             disabled={busy || !setup.units.length || !configured.healthStatId || (configured.turnMode==='initiative-unit'&&!stats.some(s=>s.id===configured.initiativeStatId))}
-            onClick={() => combat.start({ ...configured, roundLimit, ...(milestoneConfig?{milestone:milestoneConfig}:{}) }, seed)}
+            onClick={() => combat.start({ ...configured, roundLimit, ...(milestoneConfig?{milestone:milestoneConfig,phase2:milestoneConfig.phase2}:{}) }, seed)}
           >
             <Play size={14} />
             Start battle
@@ -942,6 +943,7 @@ export default function CombatPanel() {
         </>
       )}
       {active.milestone&&current&&<MilestonePlay runtime={active} actorId={actorId} targetId={target} destination={destination} busy={busy} dispatch={dispatch}/>} 
+      {active.phase2&&current&&<Phase2BattleControls runtime={active} actorId={actorId} busy={busy} dispatch={dispatch}/>} 
 
       {last && (
         <details open>

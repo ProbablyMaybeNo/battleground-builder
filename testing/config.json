@@ -1,0 +1,29 @@
+{
+  "project": "battleground-builder",
+  "repo": "ProbablyMaybeNo/battleground-builder",
+  "baseUrl": "http://127.0.0.1:5173",
+  "devCommand": "npm run dev",
+  "devPort": 5173,
+  "transports": {
+    "console": { "enabled": true },
+    "file": { "enabled": true, "path": "logs/events.jsonl" },
+    "slack": {
+      "enabled": true,
+      "channelId": "C0C0HM38FLN",
+      "channelUrl": "https://beaconhobbies.slack.com/archives/C0C0HM38FLN",
+      "workspace": "beaconhobbies",
+      "mode": "queue",
+      "note": "mode 'queue' writes undelivered messages to logs/outbox.jsonl for the QA agent to relay through the Slack MCP. Set SLACK_BOT_TOKEN in the environment and mode to 'direct' to have the runner post them itself with no agent in the loop."
+    },
+    "github": {
+      "enabled": false,
+      "autoOpenIssues": false,
+      "severityThreshold": "HIGH",
+      "note": "Awaiting Ross's decision on whether CRITICAL/HIGH failures should auto-open issues."
+    }
+  },
+  "loopSafety": {
+    "maxFixAttempts": 3,
+    "onExhausted": "HUMAN_REVIEW_REQUIRED"
+  }
+}

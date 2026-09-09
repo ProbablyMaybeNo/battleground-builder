@@ -342,18 +342,18 @@ function unitDistance(a: DeployedUnit, b: DeployedUnit): number {
 }
 
 /** Return setup issues while allowing an individual model to remain placeable. */
-export function deploymentReadiness(setup: BattleSetup): string[] {
+export function deploymentReadiness(setup: BattleSetup, reserveIds: Set<string> = new Set()): string[] {
   const checked = validateBattleSetup(setup);
   if (checked.units.length === 0) return ['No models are selected for deployment.'];
   const issues: string[] = [];
-  if (checked.units.some(unit => !unit.position)) issues.push('Place every model before starting the battle.');
+  if (checked.units.some(unit => !unit.position && !reserveIds.has(unit.id))) issues.push('Place every model before starting the battle.');
   for (const teamId of checked.teamIds) {
     const team = checked.content.teams.find(candidate => candidate.id === teamId);
     if (!team) continue;
     for (const squad of team.squads ?? []) {
       const members = checked.units.filter(unit => unit.teamId === team.id && unit.squadId === squad.id);
       if (members.length === 0) continue;
-      if (members.some(member => !member.position)) {
+      if (members.some(member => !member.position && !reserveIds.has(member.id))) {
         issues.push(`${squad.name}: place every squad member before starting the battle.`);
         continue;
       }

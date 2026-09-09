@@ -15,6 +15,7 @@ import type { BattleAction, BattleCheckRequest, BattleCheckResolver, BattleRules
 import { activationCandidates, activationGroup, canUnitAct, hasLivingUncompleted, initiativeQueue } from './battleActivations';
 import { actionBudget, actionCost, actionCostKey, canAffordResources, resourceCostsFor, type BattleResourceCostKey } from './battleActionEconomy';
 import {advanceMilestoneBoundary,createMilestoneBattleState,executeMilestoneBattleAction,milestoneLegacyActionCost,milestoneStatValue,milestoneTemplateAvailability,reconcileMilestoneResources,validateMilestoneBattleState} from './milestoneRuntime';
+import {createPhase2Runtime,defaultPhase2Configuration,deployReserve,propagateTerrain,applyHazards,scenarioReset,updateObjectiveState,validatePhase2Runtime} from './phase2Completion';
 
 const clone = <T>(value: T): T => structuredClone(value);
 const finite = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
@@ -37,6 +38,7 @@ function active(runtime: BattleRuntime, id: string): DeployedUnit {
   return found;
 }
 function currentTeam(runtime: BattleRuntime): string { return runtime.teamOrder[runtime.turnIndex]; }
+function phase2ReserveIds(rules: BattleRules): Set<string> { const configuration=rules.phase2??rules.milestone?.phase2; return new Set(configuration?.scenarios.find(scenario=>scenario.id===configuration.activeScenarioId)?.reserves.flatMap(reserve=>reserve.unitIds)??[]); }
 function assertTurn(runtime: BattleRuntime, id: string): void {
   if (unit(runtime, id).teamId !== currentTeam(runtime)) throw new Error('It is not that unit team\'s turn.');
 }
@@ -98,7 +100,8 @@ function finish(runtime: BattleRuntime): void {
   const teamsAlive = runtime.teamOrder.filter(team => runtime.setup.units.some(u => u.teamId === team && !runtime.eliminated.includes(u.id)));
   const reached = runtime.teamOrder.filter(team => runtime.scores[team] >= runtime.rules.objectivePoints && runtime.rules.objectivePoints > 0);
   const scoreWinner = reached.length === 1 ? reached[0] : null;
-  if (scoreWinner || teamsAlive.length <= 1 || (runtime.rules.roundLimit > 0 && runtime.round > runtime.rules.roundLimit)) {
+  const phaseVictory = runtime.phase2 ? (() => { const highest=Math.max(...Object.values(runtime.phase2.score),0), threshold=runtime.phase2.configuration.victory.threshold; return (threshold !== undefined && highest >= threshold) || (runtime.phase2.configuration.victory.elimination && teamsAlive.length <= 1); })() : false;
+  if (scoreWinner || phaseVictory || teamsAlive.length <= 1 || (runtime.rules.roundLimit > 0 && runtime.round > runtime.rules.roundLimit)) {
     const highest=Math.max(...Object.values(runtime.scores));const leaders=runtime.teamOrder.filter(t=>runtime.scores[t]===highest);
     runtime.status = 'finished'; runtime.winner = scoreWinner ?? (teamsAlive.length === 1 ? teamsAlive[0] : leaders.length===1?leaders[0]:null);
     delete runtime.reaction;
@@ -231,8 +234,8 @@ function recoverRoundResources(runtime: BattleRuntime): string[] {
 }
 
 export function startBattle(setup: BattleSetup, rules: BattleRules, seed: number): BattleRuntime {
-  const checked = validateBattleSetup(setup);const readiness=deploymentReadiness(checked);if(readiness.length)throw Error(readiness.join(' ')); if (!finite(seed)) throw new Error('Battle seed must be finite.');
-  if (!rules || checked.teamIds.length < 2 || checked.units.some(u => !u.position) || !rules.healthStatId || !checked.content.stats.some(s => s.id === rules.healthStatId) || !finite(rules.actionsPerUnit) || !Number.isInteger(rules.actionsPerUnit) || rules.actionsPerUnit < 1 || !finite(rules.moveAllowance) || rules.moveAllowance < 0 || !finite(rules.rangedRange) || rules.rangedRange < 0 || !finite(rules.meleeRange) || rules.meleeRange < 0 || !finite(rules.interactionRange) || rules.interactionRange < 0 || !finite(rules.objectivePoints) || rules.objectivePoints < 1 || !Number.isInteger(rules.objectivePoints)) throw new Error('Invalid battle rules or battle readiness.');
+  const checked = validateBattleSetup(setup),reserveIds=phase2ReserveIds(rules);const readiness=deploymentReadiness(checked,reserveIds);if(readiness.length)throw Error(readiness.join(' ')); if (!finite(seed)) throw new Error('Battle seed must be finite.');
+  if (!rules || checked.teamIds.length < 2 || checked.units.some(u => !u.position&&!reserveIds.has(u.id)) || !rules.healthStatId || !checked.content.stats.some(s => s.id === rules.healthStatId) || !finite(rules.actionsPerUnit) || !Number.isInteger(rules.actionsPerUnit) || rules.actionsPerUnit < 1 || !finite(rules.moveAllowance) || rules.moveAllowance < 0 || !finite(rules.rangedRange) || rules.rangedRange < 0 || !finite(rules.meleeRange) || rules.meleeRange < 0 || !finite(rules.interactionRange) || rules.interactionRange < 0 || !finite(rules.objectivePoints) || rules.objectivePoints < 1 || !Number.isInteger(rules.objectivePoints)) throw new Error('Invalid battle rules or battle readiness.');
   if (checked.units.some(u => (u.stats[rules.healthStatId] ?? 0) <= 0)) throw new Error('All deployed units must have positive health.');
   const teamOrder = seededOrder(checked.teamIds, seed);
   if (!validMechanic(rules.attack) || !validMechanic(rules.hacking) || !finite(rules.damage) || rules.damage < 0 || !finite(rules.penetration) || rules.penetration < 0) throw new Error('Invalid battle mechanics or damage rules.');
@@ -250,6 +253,8 @@ export function startBattle(setup: BattleSetup, rules: BattleRules, seed: number
     actions, actionLimits, scores, eliminated: [], ammunition: {}, objectiveOwner: null, capturedThisTurn: false, status: 'playing', winner: null, events: [], ...(alternating ? { activation: { unitIds: [], completed: [] } } : {}), ...(initiative ? {initiative} : {}) };
   if (rules.reactions) result.reactionsUsed = Object.fromEntries(checked.units.map(u => [u.id,0]));
   if(rules.milestone)result.milestone=createMilestoneBattleState(result,rules.milestone);
+  const phase2Configuration = rules.phase2 ?? rules.milestone?.phase2 ?? (rules.milestone ? defaultPhase2Configuration(checked,rules.milestone.system.id,rules.milestone.system.revision) : undefined);
+  if (phase2Configuration) result.phase2=createPhase2Runtime(result, phase2Configuration);
   pushEvent(result, 'initiative', 'Initiative determined.', initiative ? [`Seed ${seed}; round 1 tie order.`, `Direction: ${rules.initiativeDirection ?? 'highest'}.`, `Order: ${initiative.order.map(id => `${id} (${initiative.scores[id]})`).join(', ')}.`] : [`Seed ${seed}.`, `Team ${teamOrder[0]} begins.`]);
   return validateBattleRuntime(result);
 }
@@ -261,7 +266,7 @@ export function validateBattleRuntime(value: unknown): BattleRuntime {
   const setup = validateBattleSetup(candidate.setup);
   const rules = candidate.rules;
   if (!rules || typeof rules !== 'object' || !rules.healthStatId || !setup.content.stats.some(s => s.id === rules.healthStatId) || (rules.armorStatId !== null && !setup.content.stats.some(s => s.id === rules.armorStatId)) || (rules.movementStatId !== null && !setup.content.stats.some(s => s.id === rules.movementStatId))) throw new Error('Invalid battle stat references.');
-  for (const [key, value] of Object.entries(rules)) if (key !== 'healthStatId' && key !== 'armorStatId' && key !== 'movementStatId' && key !== 'objectiveId' && key !== 'attack' && key !== 'hacking' && key !== 'turnMode' && key !== 'actionStatId' && key !== 'actionCosts' && key !== 'resourceCosts' && key !== 'resourceRecovery' && key !== 'initiativeStatId' && key !== 'initiativeDirection' && key !== 'reactions' && key !== 'milestone' && !finite(value)) throw new Error(`Invalid battle rule ${key}.`);
+  for (const [key, value] of Object.entries(rules)) if (key !== 'healthStatId' && key !== 'armorStatId' && key !== 'movementStatId' && key !== 'objectiveId' && key !== 'attack' && key !== 'hacking' && key !== 'turnMode' && key !== 'actionStatId' && key !== 'actionCosts' && key !== 'resourceCosts' && key !== 'resourceRecovery' && key !== 'initiativeStatId' && key !== 'initiativeDirection' && key !== 'reactions' && key !== 'milestone' && key !== 'phase2' && !finite(value)) throw new Error(`Invalid battle rule ${key}.`);
   if (!Number.isInteger(rules.actionsPerUnit) || rules.actionsPerUnit < 1 || rules.moveAllowance < 0 || rules.rangedRange < 0 || rules.meleeRange < 0 || rules.interactionRange < 0 || !Number.isInteger(rules.objectivePoints) || rules.objectivePoints < 1 || rules.roundLimit < 0 || !validMechanic(rules.attack) || !validMechanic(rules.hacking) || !finite(rules.damage) || rules.damage < 0 || !finite(rules.penetration) || rules.penetration < 0) throw new Error('Invalid battle rules.');
   if (!finite(candidate.seed) || !Number.isInteger(candidate.round) || candidate.round < 1 || !Number.isInteger(candidate.turnIndex) || candidate.turnIndex < 0 || candidate.turnIndex >= setup.teamIds.length || !Number.isInteger(candidate.checkIndex) || candidate.checkIndex < 0 || typeof candidate.capturedThisTurn !== 'boolean' || !Array.isArray(candidate.teamOrder) || candidate.teamOrder.length !== setup.teamIds.length) throw new Error('Invalid battle runtime turn fields.');
   if (candidate.teamOrder.some(id => !setup.teamIds.includes(id)) || new Set(candidate.teamOrder).size !== candidate.teamOrder.length) throw new Error('Invalid battle team order.');
@@ -271,17 +276,29 @@ export function validateBattleRuntime(value: unknown): BattleRuntime {
   for (const id of setup.teamIds) if (!finite(candidate.scores[id]) || candidate.scores[id] < 0) throw new Error(`Invalid score for ${id}.`);
   for (const [id, amount] of Object.entries(candidate.ammunition)) if (!setup.units.some(u => id.startsWith(`${u.id}:`)) || !finite(amount) || amount < 0) throw new Error('Invalid ammunition state.');
   candidate.events.forEach((event, index) => { if (!event || event.seq !== index || !Number.isInteger(event.round) || event.round < 1 || typeof event.summary !== 'string' || !Array.isArray(event.details)) throw new Error('Invalid battle event log.'); });
-  for (const u of setup.units) if (candidate.eliminated.includes(u.id) !== (u.position === null || (u.stats[candidate.rules.healthStatId] ?? 0) <= 0)) throw new Error(`Elimination state does not match ${u.id}.`);
+  const reserveIds=phase2ReserveIds(rules); for (const u of setup.units) if (!reserveIds.has(u.id) && candidate.eliminated.includes(u.id) !== (u.position === null || (u.stats[candidate.rules.healthStatId] ?? 0) <= 0)) throw new Error(`Elimination state does not match ${u.id}.`);
   if (!['playing', 'paused', 'finished'].includes(candidate.status) || (candidate.winner !== null && !setup.teamIds.includes(candidate.winner))) throw new Error('Invalid battle status.');
   validateRuntimeFields({...candidate,setup});
   validateMilestoneBattleState({...candidate,setup});
+  validatePhase2Runtime({...candidate,setup});
   return clone({ ...candidate, setup });
 }
 
 export async function executeBattleAction(input: BattleRuntime, action: BattleAction, resolver: BattleCheckResolver): Promise<BattleRuntime> {
   const milestoneTypes=['authored','advancedMove','equipmentUse','equipmentReload','equipmentSwitch','interruptChoice','continueArea','sequenceStart','sequenceDice','sequenceResolve','morale','resourceEffect','recover','forcedMove'];
-  if(!action||!['endTurn','move','attack','hack','interact','capture','demolish','activate','react','passReaction',...milestoneTypes].includes(action.type))throw Error('Unsupported battle action.');
+  const phase2Types=['reserveDeploy','objectiveInteract','scenarioReset'];
+  if(!action||!['endTurn','move','attack','hack','interact','capture','demolish','activate','react','passReaction',...milestoneTypes,...phase2Types].includes(action.type))throw Error('Unsupported battle action.');
   const runtime = validateBattleRuntime(input); if (runtime.status !== 'playing') throw new Error('Battle is not playing.');
+  if (phase2Types.includes(action.type)) {
+    if (!runtime.phase2) throw Error('This battle has no linked Phase 2 scenario package.');
+    if ('actorId' in action) { assertTurn(runtime, action.actorId); active(runtime, action.actorId); }
+    const next=clone(runtime), state=next.phase2!;
+    if (action.type==='scenarioReset') { const result=scenarioReset(next,state); result.runtime.phase2=result.state; return validateBattleRuntime(result.runtime); }
+    if (action.type==='reserveDeploy') {
+      const reserveAction=action as Extract<BattleAction,{type:'reserveDeploy'}>; const result=deployReserve(next,state,reserveAction.unitId,reserveAction.zoneId); next.phase2=result.state; const arriving=next.setup.units.find(u=>u.id===reserveAction.unitId); if (!arriving) throw Error('Reserve unit was not found.'); arriving.position=result.position; pushEvent(next,action,'Reserve reinforcement arrived.',result.details); finish(next); return validateBattleRuntime(next);
+    }
+    const objectiveAction=action as Extract<BattleAction,{type:'objectiveInteract'}>; const result=updateObjectiveState(next,state,objectiveAction.actorId,objectiveAction.objectiveId,objectiveAction.operation,`event:${next.events.length}:objective:${objectiveAction.objectiveId}:${objectiveAction.operation}`); next.phase2=result.state; next.scores[result.teamId]=(next.scores[result.teamId]??0)+result.points; pushEvent(next,action,'Objective interaction resolved.',result.details); finish(next); return validateBattleRuntime(next);
+  }
   if(milestoneTypes.includes(action.type)){
     if(action.type!=='interruptChoice'&&'actorId' in action){assertTurn(runtime,action.actorId);active(runtime,action.actorId);const alternatingMode=runtime.rules.turnMode==='alternating-unit'||runtime.rules.turnMode==='alternating-squad'||runtime.rules.turnMode==='initiative-unit';if(alternatingMode&&!canUnitAct(runtime,action.actorId))throw Error('That unit is not in the active group.');}
     const result=await executeMilestoneBattleAction(runtime,action as Extract<BattleAction,{type:'authored'|'advancedMove'|'equipmentUse'|'equipmentReload'|'equipmentSwitch'|'interruptChoice'|'continueArea'|'sequenceStart'|'sequenceDice'|'sequenceResolve'|'morale'|'resourceEffect'|'recover'|'forcedMove'}>,resolver);
@@ -386,7 +403,7 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
     }, 0) ?? 0;
     config.budget = Math.max(0,next.rules.movementStatId ? movementBase + equipmentBonus : next.rules.moveAllowance);
     const result = previewMovement(next.setup, config, action.actorId, action.destination); if (!result.legal) throw new Error(result.errors.join(' '));
-    nextActor.position = { ...action.destination }; details.push(`Moved ${result.distance.toFixed(2)} inches; cost ${result.cost.toFixed(2)}.`,...result.warnings.map(w=>w.replace('no damage is applied by movement','battle terrain damage applies once per move')));if(result.warnings.some(w=>/danger/i.test(w))&&(next.rules.dangerousDamage??0)>0){const amount=next.rules.dangerousDamage!;nextActor.stats[next.rules.healthStatId]=Math.max(0,healthOf(next,nextActor)-amount);details.push(`Dangerous terrain caused ${amount} damage.`);if(healthOf(next,nextActor)===0){nextActor.position=null;next.actions[actor.id]=0;next.eliminated.push(actor.id);}}
+    nextActor.position = { ...action.destination }; details.push(`Moved ${result.distance.toFixed(2)} inches; cost ${result.cost.toFixed(2)}.`,...result.warnings.map(w=>w.replace('no damage is applied by movement','battle terrain damage applies once per move')));if(next.phase2){const hazard=applyHazards(next,next.phase2,actor.id,'enter');next.phase2=hazard.state;if(hazard.damage>0){nextActor.stats[next.rules.healthStatId]=Math.max(0,healthOf(next,nextActor)-hazard.damage);details.push(...hazard.details);if(healthOf(next,nextActor)===0){nextActor.position=null;next.actions[actor.id]=0;next.eliminated.push(actor.id);}}}if(result.warnings.some(w=>/danger/i.test(w))&&(next.rules.dangerousDamage??0)>0){const amount=next.rules.dangerousDamage!;nextActor.stats[next.rules.healthStatId]=Math.max(0,healthOf(next,nextActor)-amount);details.push(`Dangerous terrain caused ${amount} damage.`);if(healthOf(next,nextActor)===0){nextActor.position=null;next.actions[actor.id]=0;next.eliminated.push(actor.id);}}
   } else if (action.type === 'attack') {
     if(!['ranged','melee'].includes(action.mode))throw Error('Unsupported attack mode.');
     check = await resolveAttack(next,actor.id,action.targetId,action.mode,action.weaponId,action.manualRolls,resolver,details);
@@ -395,7 +412,7 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
     if (!nearby(next, nextActor, action.terrainId) || (!marker && access?.type !== 'access') || (marker && marker.type !== 'terminal')) throw new Error('Hacking requires a nearby terminal or access point.');
     if (next.setup.spatial?.states[action.terrainId]?.destroyed || next.setup.spatial?.states[action.terrainId]?.used) throw new Error('Terminal or access point is unavailable.');
     check = await resolver({ mechanic: mechanicFor(next, nextActor, undefined, next.rules.hacking), setup: next.setup, actorId: actor.id, seed: next.seed + next.checkIndex++, manualRolls: action.manualRolls, statuses:next.statuses });Object.assign(next,applyBattleCheckEffects(next,check,actor.id));
-    if (!check.result.success) { details.push('Hack check failed; action spent.'); }else{setTerrainState(next, action.terrainId, { used: true }); details.push('Terminal hacked and marked used.');}
+    if (!check.result.success) { details.push('Hack check failed; action spent.'); }else{setTerrainState(next, action.terrainId, { used: true }); if(next.phase2){const propagation=propagateTerrain(next,next.phase2,action.terrainId,'hack',true);next.phase2=propagation.state;next.setup.spatial??=defaultSpatialConfig(next.setup.board);for(const id of propagation.changed)next.setup.spatial.states[id]={...(next.setup.spatial.states[id]??{}),...(next.phase2.terrain[id]??{})};details.push(...propagation.details);} details.push('Terminal hacked and marked used.');}
   } else if (action.type === 'interact') {
     const element = next.setup.board.elements.find(e => e.id === action.terrainId)??next.setup.board.markers.find(e=>e.id===action.terrainId&&e.type==='terminal'); if (!element || !['doorway','access','terminal'].includes(element.type) || !nearby(next, nextActor, element.id)) throw new Error('Interaction requires a nearby terrain element.');
     const state = next.setup.spatial?.states[element.id] ?? {};

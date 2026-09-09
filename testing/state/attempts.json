@@ -1,0 +1,74 @@
+{
+  "BRD-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0001",
+        "commit": "682f927",
+        "timestamp": "2026-09-09T11:52:40.657Z",
+        "outcome": "BLOCKED"
+      }
+    ]
+  },
+  "BLD-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0001",
+        "commit": "682f927",
+        "timestamp": "2026-09-09T11:52:40.657Z",
+        "outcome": "BLOCKED"
+      }
+    ]
+  },
+  "STR-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0001",
+        "commit": "682f927",
+        "timestamp": "2026-09-09T11:52:40.657Z",
+        "outcome": "BLOCKED"
+      }
+    ]
+  },
+  "HIS-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0001",
+        "commit": "682f927",
+        "timestamp": "2026-09-09T11:52:40.657Z",
+        "outcome": "BLOCKED"
+      }
+    ]
+  },
+  "PER-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0001",
+        "commit": "682f927",
+        "timestamp": "2026-09-09T11:52:40.657Z",
+        "outcome": "BLOCKED"
+      }
+    ]
+  },
+  "PER-002": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0001",
+        "commit": "682f927",
+        "timestamp": "2026-09-09T11:52:40.657Z",
+        "outcome": "BLOCKED"
+      }
+    ]
+  }
+}
