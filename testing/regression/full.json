@@ -103,6 +103,31 @@
       "id": "SIM-002",
       "name": "Save and resume mid-activation preserves action points, health and pending state",
       "severity": "CRITICAL"
+    },
+    {
+      "id": "VIS-001",
+      "name": "A structure is actually drawn at the board coordinates it was placed at",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "VIS-002",
+      "name": "A structure colour change is actually visible on the board",
+      "severity": "HIGH"
+    },
+    {
+      "id": "VIS-003",
+      "name": "A placed marker is actually drawn on the board",
+      "severity": "HIGH"
+    },
+    {
+      "id": "UI-001",
+      "name": "Workspace mode indicator and hint are fully readable at desktop widths",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "UI-002",
+      "name": "Board readouts, status bar and quick tools stay on screen at desktop widths",
+      "severity": "MEDIUM"
     }
   ]
 }

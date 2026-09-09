@@ -16,3 +16,5 @@ __pycache__/
 
 # QA runner scratch (reports and evidence ARE committed)
 testing/reports/.*.json
+testing/screenshots/**/*-trace
+testing/screenshots/**/*-error-context

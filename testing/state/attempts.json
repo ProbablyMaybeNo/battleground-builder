@@ -211,5 +211,80 @@
     "consecutiveFailures": 0,
     "humanReviewRequired": false,
     "history": []
+  },
+  "VIS-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": []
+  },
+  "VIS-002": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0006",
+        "commit": "311e8a5",
+        "timestamp": "2026-09-09T21:06:46.767Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+      },
+      {
+        "runId": "RUN-0007",
+        "commit": "311e8a5",
+        "timestamp": "2026-09-09T21:09:50.142Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: the rendered structure is visibly red-dominant"
+      }
+    ]
+  },
+  "VIS-003": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": []
+  },
+  "UI-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0006",
+        "commit": "311e8a5",
+        "timestamp": "2026-09-09T21:06:46.768Z",
+        "outcome": "BLOCKED"
+      },
+      {
+        "runId": "RUN-0007",
+        "commit": "311e8a5",
+        "timestamp": "2026-09-09T21:09:50.142Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: mode hint at 1440x900 is cut off the left edge of the viewport"
+      },
+      {
+        "runId": "RUN-0008",
+        "commit": "311e8a5",
+        "timestamp": "2026-09-09T21:11:49.313Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: mode hint at 1440x900 is cut off the left edge of the viewport"
+      }
+    ]
+  },
+  "UI-002": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0006",
+        "commit": "311e8a5",
+        "timestamp": "2026-09-09T21:06:46.768Z",
+        "outcome": "BLOCKED"
+      },
+      {
+        "runId": "RUN-0007",
+        "commit": "311e8a5",
+        "timestamp": "2026-09-09T21:09:50.142Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: status bar at 1440x900 is obscured by the navigation rail"
+      }
+    ]
   }
 }

@@ -223,11 +223,22 @@ function collectEvidence(runId, missionId, attachments) {
   const saved = [];
   const parsed = { consoleErrors: [], pageErrors: [], httpErrors: [], failedRequests: [] };
 
+  const MAX_EVIDENCE_BYTES = 8 * 1024 * 1024;
+
   for (const a of attachments ?? []) {
+    // Playwright traces can run to hundreds of megabytes on a timed-out test.
+    // They stay in test-results/ for local inspection; copying them into the
+    // committed evidence tree is not useful and breaks the remote's file cap.
+    if ((a.name ?? '').includes('trace')) { saved.push(`(trace retained locally, not copied: ${a.path ?? 'inline'})`); continue; }
+
     let bytes = null;
     if (a.path && existsSync(a.path)) bytes = readFileSync(a.path);
     else if (a.body) bytes = Buffer.from(a.body, 'base64');
     if (!bytes) continue;
+    if (bytes.length > MAX_EVIDENCE_BYTES) {
+      saved.push(`(oversized attachment omitted: ${a.name}, ${(bytes.length / 1048576).toFixed(1)} MB)`);
+      continue;
+    }
 
     mkdirSync(dir, { recursive: true });
     const name = `${missionId}-${basename(a.name ?? 'attachment')}`;
@@ -331,7 +342,7 @@ async function main() {
   // Map Playwright specs back onto registry missions by their [ID] tag.
   const byMission = new Map();
   for (const spec of specs) {
-    const id = /\[([A-Z]{3}-\d{3})\]/.exec(spec.title)?.[1];
+    const id = /\[([A-Z]{2,4}-\d{3})\]/.exec(spec.title)?.[1];
     if (id) byMission.set(id, spec);
   }
 

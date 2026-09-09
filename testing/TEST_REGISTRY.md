@@ -2,7 +2,7 @@
 
 > Generated from `registry.json` by `scripts/generate-docs.mjs`. Do not edit by hand.
 
-**20 missions** — 8 CRITICAL, 10 HIGH, 2 MEDIUM
+**25 missions** — 9 CRITICAL, 12 HIGH, 4 MEDIUM
 
 Mission IDs are permanent. A mission is never renumbered, and a retired mission keeps its ID rather than freeing it for reuse, so that run history stays comparable across commits.
 
@@ -10,9 +10,9 @@ Mission IDs are permanent. A mission is never renumbered, and a retired mission 
 
 | Tier | Missions | Purpose |
 | --- | --- | --- |
-| `smoke` | 6 | Fastest confidence check: the application loads, a board can be built, and work survives a reload. Run after every fix. |
-| `core` | 17 | The full board-editor, persistence and history surface. Run before accepting any retest. |
-| `full` | 20 | Every QA mission plus the inherited Vitest, Python and e2e suites. Run at milestones and after any battle-runtime change. |
+| `smoke` | 7 | Fastest confidence check: the application loads, a board can be built, and work survives a reload. Run after every fix. |
+| `core` | 22 | The full board-editor, persistence and history surface. Run before accepting any retest. |
+| `full` | 25 | Every QA mission plus the inherited Vitest, Python and e2e suites. Run at milestones and after any battle-runtime change. |
 
 ## Index
 
@@ -38,6 +38,11 @@ Mission IDs are permanent. A mission is never renumbered, and a retired mission 
 | `DEP-001` | Deploy units from the content library into the battle setup | Deployment | HIGH | full | `missions/dep.spec.ts` |
 | `SIM-001` | An eliminated unit cannot act and leaves the activation queue | Battle | CRITICAL | full | `missions/sim.spec.ts` |
 | `SIM-002` | Save and resume mid-activation preserves action points, health and pending state | Battle | CRITICAL | full | `missions/sim.spec.ts` |
+| `VIS-001` | A structure is actually drawn at the board coordinates it was placed at | Rendering | CRITICAL | smoke, core, full | `missions/vis.spec.ts` |
+| `VIS-002` | A structure colour change is actually visible on the board | Rendering | HIGH | core, full | `missions/vis.spec.ts` |
+| `VIS-003` | A placed marker is actually drawn on the board | Rendering | HIGH | core, full | `missions/vis.spec.ts` |
+| `UI-001` | Workspace mode indicator and hint are fully readable at desktop widths | Workspace UI | MEDIUM | core, full | `missions/ui.spec.ts` |
+| `UI-002` | Board readouts, status bar and quick tools stay on screen at desktop widths | Workspace UI | MEDIUM | core, full | `missions/ui.spec.ts` |
 
 ## Missions
 
@@ -587,6 +592,136 @@ Mission IDs are permanent. A mission is never renumbered, and a retired mission 
 7. Resume and end the activation
 
 **Expected result.** The runtime state after reload and load is deeply equal to the state at save, including spent actions, damaged health, round, turn index and activation record. Resuming continues rather than restarting the activation.
+
+**Actual result / status.** Recorded per run in `testing/reports/RUN-XXXX.md`; this registry holds the specification, never a result.
+
+### Rendering
+
+#### VIS-001 — A structure is actually drawn at the board coordinates it was placed at
+
+- **System:** Rendering
+- **Severity:** CRITICAL
+- **Tiers:** smoke, core, full
+- **Spec:** `testing/missions/vis.spec.ts`
+- **Covers:** README DoD 10
+
+**Purpose.** Every data assertion in this suite would pass for a structure that is recorded correctly and rendered nowhere. This reads the pixels actually painted at a known board coordinate.
+
+**Preconditions**
+
+- Blank 36x36 board
+- Top-down camera
+
+**Steps**
+
+1. Sample the empty board inside the target footprint and at a control cell
+2. Build a 6x6 structure across known grid cells
+3. Sample both points again
+4. Delete the structure
+5. Sample the footprint again
+
+**Expected result.** The render changes materially inside the footprint and not at the control cell. After deletion the footprint returns to its empty-board appearance, leaving no ghost geometry.
+
+**Actual result / status.** Recorded per run in `testing/reports/RUN-XXXX.md`; this registry holds the specification, never a result.
+
+#### VIS-002 — A structure colour change is actually visible on the board
+
+- **System:** Rendering
+- **Severity:** HIGH
+- **Tiers:** core, full
+- **Spec:** `testing/missions/vis.spec.ts`
+- **Covers:** README DoD 20
+
+**Purpose.** Confirms an edit reaches the material, not just the data model. A stored colour that never repaints is invisible to data assertions.
+
+**Preconditions**
+
+- Seeded board with one known building
+- Top-down camera
+
+**Steps**
+
+1. Sample the rendered structure
+2. Select it
+3. Change its colour to a strongly red hue
+4. Sample again
+
+**Expected result.** The rendered patch changes materially and becomes red-dominant, matching the recorded colour.
+
+**Actual result / status.** Recorded per run in `testing/reports/RUN-XXXX.md`; this registry holds the specification, never a result.
+
+#### VIS-003 — A placed marker is actually drawn on the board
+
+- **System:** Rendering
+- **Severity:** HIGH
+- **Tiers:** core, full
+- **Spec:** `testing/missions/vis.spec.ts`
+- **Covers:** README DoD 26
+
+**Purpose.** Markers carry objective and deployment semantics. One that is stored but not drawn is unusable for board design.
+
+**Preconditions**
+
+- Blank 36x36 board
+- Top-down camera
+
+**Steps**
+
+1. Sample the empty board at the target cell
+2. Place an objective there
+3. Sample again
+
+**Expected result.** The render changes materially at the marker position.
+
+**Actual result / status.** Recorded per run in `testing/reports/RUN-XXXX.md`; this registry holds the specification, never a result.
+
+### Workspace UI
+
+#### UI-001 — Workspace mode indicator and hint are fully readable at desktop widths
+
+- **System:** Workspace UI
+- **Severity:** MEDIUM
+- **Tiers:** core, full
+- **Spec:** `testing/missions/ui.spec.ts`
+
+**Purpose.** The brief requires that the active mode is always obvious and the user never has to guess what clicking or dragging will do. Text that is painted off-screen fails that regardless of what the DOM contains.
+
+**Preconditions**
+
+- Blank 36x36 board
+
+**Steps**
+
+1. Load the workspace at 1440x900
+2. Measure the mode badge, hint and strip against the viewport and the navigation rail
+3. Repeat at 1024x800
+
+**Expected result.** The mode badge, hint and strip are wholly inside the viewport and none of them is obscured by the navigation rail, at both desktop widths.
+
+**Actual result / status.** Recorded per run in `testing/reports/RUN-XXXX.md`; this registry holds the specification, never a result.
+
+#### UI-002 — Board readouts, status bar and quick tools stay on screen at desktop widths
+
+- **System:** Workspace UI
+- **Severity:** MEDIUM
+- **Tiers:** core, full
+- **Spec:** `testing/missions/ui.spec.ts`
+- **Covers:** README responsive design
+
+**Purpose.** The persistent workspace chrome carries board dimensions, coordinates and the save state. If any of it is clipped the user loses the readouts the editor depends on.
+
+**Preconditions**
+
+- Blank 36x36 board
+
+**Steps**
+
+1. Load the workspace at 1440x900
+2. Measure the readouts, quick tools, status bar and toolbar against the viewport
+3. Check the document does not scroll horizontally
+4. Repeat at 1024x800
+
+**Expected result.** All four regions are wholly inside the viewport and unobscured, and the page never scrolls horizontally at desktop widths.
 
 **Actual result / status.** Recorded per run in `testing/reports/RUN-XXXX.md`; this registry holds the specification, never a result.
 

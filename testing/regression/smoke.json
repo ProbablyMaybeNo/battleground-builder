@@ -33,6 +33,11 @@
       "id": "PER-002",
       "name": "Export JSON, start a new board, import, board is identical",
       "severity": "CRITICAL"
+    },
+    {
+      "id": "VIS-001",
+      "name": "A structure is actually drawn at the board coordinates it was placed at",
+      "severity": "CRITICAL"
     }
   ]
 }
