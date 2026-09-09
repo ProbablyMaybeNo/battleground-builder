@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "name": "Untitled sector",
+  "width": 36,
+  "depth": 36,
+  "grid": {
+    "visible": true,
+    "snap": true
+  },
+  "appearance": "teal",
+  "types": {
+    "ruins": {
+      "name": "Ruins",
+      "color": "#b69c89",
+      "height": 2
+    },
+    "scatter": {
+      "name": "Scatter",
+      "color": "#c4b785",
+      "height": 0.75
+    },
+    "obstacle": {
+      "name": "Obstacles",
+      "color": "#de9875",
+      "height": 1.5
+    },
+    "road": {
+      "name": "Roads",
+      "color": "#a3acb9",
+      "height": 0.25
+    },
+    "water": {
+      "name": "Rivers / lakes",
+      "color": "#49bde9",
+      "height": 0.25
+    },
+    "woods": {
+      "name": "Woods",
+      "color": "#72b77a",
+      "height": 0.5
+    },
+    "building": {
+      "name": "Building",
+      "color": "#65cbd1",
+      "height": 3
+    },
+    "wall": {
+      "name": "Wall",
+      "color": "#b4c791",
+      "height": 3
+    },
+    "barrier": {
+      "name": "Barrier",
+      "color": "#d5c080",
+      "height": 1
+    },
+    "platform": {
+      "name": "Platform",
+      "color": "#93a8c7",
+      "height": 1
+    },
+    "container": {
+      "name": "Container",
+      "color": "#d89371",
+      "height": 2
+    }
+  },
+  "structures": [],
+  "elements": [],
+  "markers": [
+    {
+      "x": 7,
+      "y": 8,
+      "w": 3,
+      "d": 3,
+      "id": "d4e21e3e-5a29-47ff-92e8-930ad2026834",
+      "type": "objective",
+      "name": "Objective",
+      "color": "#ff9867",
+      "notes": ""
+    },
+    {
+      "x": 13,
+      "y": 8,
+      "w": 1,
+      "d": 1,
+      "id": "df90b3eb-52d1-4a9e-af50-0312dbb0d2cb",
+      "type": "terminal",
+      "name": "Terminal",
+      "color": "#61ddd9",
+      "notes": ""
+    },
+    {
+      "x": 19,
+      "y": 8,
+      "w": 1,
+      "d": 1,
+      "id": "4be2567f-035e-44eb-8040-d22017b13cc3",
+      "type": "poi",
+      "name": "Point of interest",
+      "color": "#c9b6fa",
+      "notes": ""
+    },
+    {
+      "x": 25,
+      "y": 8,
+      "w": 1,
+      "d": 1,
+      "id": "a9a491e6-e033-4915-9566-1a5d71c8bd6b",
+      "type": "loot",
+      "name": "Loot cache",
+      "color": "#d4dc83",
+      "notes": ""
+    },
+    {
+      "x": 6,
+      "y": 20,
+      "w": 8,
+      "d": 6,
+      "id": "2a029ef8-e3f4-47aa-bf32-054e0648f92a",
+      "type": "deployment",
+      "name": "Deployment zone",
+      "color": "#82c9ab",
+      "notes": ""
+    }
+  ]
+}

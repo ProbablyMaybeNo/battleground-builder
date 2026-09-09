@@ -8,10 +8,12 @@ test('[MRK-001] Place all five marker kinds including a multi-cell deployment zo
   await nexus.setMode('Place P');
 
   const singles: [string, RegExp, number, number][] = [
-    ['objective', /^Objective 3 inch circle/, 8, 8],
-    ['terminal', /^Terminal Single grid cell/, 14, 8],
-    ['poi', /^Point of interest Single grid cell/, 20, 8],
-    ['loot', /^Loot cache Single grid cell/, 26, 8],
+    // Cell centres, not integer corners: an integer coordinate sits on the
+    // boundary between two cells and can floor into either one.
+    ['objective', /^Objective 3 inch circle/, 8.5, 8.5],
+    ['terminal', /^Terminal Single grid cell/, 14.5, 8.5],
+    ['poi', /^Point of interest Single grid cell/, 20.5, 8.5],
+    ['loot', /^Loot cache Single grid cell/, 26.5, 8.5],
   ];
 
   for (const [type, button, x, y] of singles) {
@@ -49,10 +51,11 @@ test('[MRK-001] Place all five marker kinds including a multi-cell deployment zo
   // Edit and remove a marker through its contextual panel.
   await nexus.setMode('Select V');
   await nexus.clickBoard(14.5, 8.5);
-  await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Terminal');
+  const name = await nexus.nameField();
+  await expect(name).toHaveValue('Terminal');
 
-  await page.getByRole('textbox', { name: 'Name', exact: true }).fill('Relay terminal');
-  await page.getByRole('textbox', { name: 'Name', exact: true }).press('Tab');
+  await name.fill('Relay terminal');
+  await name.press('Tab');
   expect((await nexus.draft()).markers[1].name, 'rename persists').toBe('Relay terminal');
 
   await page.getByRole('button', { name: 'Delete', exact: true }).click();

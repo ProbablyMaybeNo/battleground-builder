@@ -1,0 +1,137 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: mrk.spec.ts >> [MRK-001] Place all five marker kinds including a multi-cell deployment zone
+- Location: testing\missions\mrk.spec.ts:4:1
+
+# Error details
+
+```
+Error: expect(locator).toHaveValue(expected) failed
+
+Locator: getByRole('textbox', { name: 'Name', exact: true })
+Expected: "Terminal"
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toHaveValue" getByRole('textbox', { name: 'Name', exact: true }) with timeout 10000ms
+  - waiting for getByRole('textbox', { name: 'Name', exact: true })
+
+```
+
+```yaml
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS BOARD EDITOR
+  - text: SECTOR Untitled sector
+  - navigation "Editor tools":
+    - button "Select V"
+    - button "Build B"
+    - button "Place P"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - text: 10 20 30 10 20 30 36 IN / X 36 IN / Y Deployment zone 8 × 6″ BOARD 36 × 36 IN STRUCTURES 00 GRID 1 IN SNAP ON CAMERA TOP SELECT Drag empty space to select · Shift-drag to add
+  - button "Toggle grid visibility" [pressed]
+  - button "Toggle grid snapping" [pressed]
+  - button "Reset to isometric view"
+  - navigation "Workspace panels":
+    - button "Toggle Board panel": Board
+    - button "Toggle Structures panel": Terrain
+    - button "Toggle Objects panel": Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Dice
+    - button "Toggle Library panel": Library
+    - button "Toggle Battle panel": Battle
+    - button "Toggle Field guide": Guide
+- contentinfo:
+  - text: 36 × 36″ GRID 1″ 5 OBJECTS
+  - status "Deployment zone placed"
+  - text: X 14 Y 08 LOCAL WORKSPACE
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '../support/nexus';
+  2  | import { emptyBoard } from '../../src/domain/model';
+  3  | 
+  4  | test('[MRK-001] Place all five marker kinds including a multi-cell deployment zone', async ({ nexus, page }) => {
+  5  |   await nexus.seedBoard(emptyBoard(36, 36));
+  6  |   await nexus.open();
+  7  |   await nexus.topDown();
+  8  |   await nexus.setMode('Place P');
+  9  | 
+  10 |   const singles: [string, RegExp, number, number][] = [
+  11 |     ['objective', /^Objective 3 inch circle/, 8, 8],
+  12 |     ['terminal', /^Terminal Single grid cell/, 14, 8],
+  13 |     ['poi', /^Point of interest Single grid cell/, 20, 8],
+  14 |     ['loot', /^Loot cache Single grid cell/, 26, 8],
+  15 |   ];
+  16 | 
+  17 |   for (const [type, button, x, y] of singles) {
+  18 |     await page.getByRole('button', { name: button }).click();
+  19 |     await nexus.clickBoard(x, y);
+  20 |     const board = await nexus.draft();
+  21 |     expect(board.markers.at(-1)!.type, `${type} placed`).toBe(type);
+  22 |   }
+  23 | 
+  24 |   await page.getByRole('button', { name: /^Deployment zone Drag an area/ }).click();
+  25 |   await nexus.dragBoard([6.5, 20.5], [13.5, 25.5], 'left');
+  26 | 
+  27 |   const board = await nexus.draft();
+  28 |   expect(board.markers, 'five markers placed').toHaveLength(5);
+  29 |   expect(board.markers.map(m => m.type), 'all five kinds, in placement order')
+  30 |     .toEqual(['objective', 'terminal', 'poi', 'loot', 'deployment']);
+  31 |   expect(new Set(board.markers.map(m => m.id)).size, 'marker ids are unique').toBe(5);
+  32 | 
+  33 |   const objective = board.markers[0];
+  34 |   expect(objective.w, 'objective is square, as the model requires').toBe(objective.d);
+  35 |   expect(objective.w, 'objective uses the 3 inch diameter').toBe(3);
+  36 | 
+  37 |   const zone = board.markers[4];
+  38 |   expect(zone.w, 'deployment zone spans more than one cell').toBeGreaterThan(1);
+  39 |   expect(zone.d).toBeGreaterThan(1);
+  40 |   expect(zone.x + zone.w, 'deployment zone stays inside the board').toBeLessThanOrEqual(36);
+  41 |   expect(zone.y + zone.d).toBeLessThanOrEqual(36);
+  42 | 
+  43 |   for (const m of board.markers) {
+  44 |     expect(m.x, `${m.type} x is on the board`).toBeGreaterThanOrEqual(0);
+  45 |     expect(m.y, `${m.type} y is on the board`).toBeGreaterThanOrEqual(0);
+  46 |     expect(m.color, `${m.type} has a colour`).toMatch(/^#[0-9a-f]{6}$/i);
+  47 |   }
+  48 | 
+  49 |   // Edit and remove a marker through its contextual panel.
+  50 |   await nexus.setMode('Select V');
+  51 |   await nexus.clickBoard(14.5, 8.5);
+> 52 |   await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Terminal');
+     |                                                                          ^ Error: expect(locator).toHaveValue(expected) failed
+  53 | 
+  54 |   await page.getByRole('textbox', { name: 'Name', exact: true }).fill('Relay terminal');
+  55 |   await page.getByRole('textbox', { name: 'Name', exact: true }).press('Tab');
+  56 |   expect((await nexus.draft()).markers[1].name, 'rename persists').toBe('Relay terminal');
+  57 | 
+  58 |   await page.getByRole('button', { name: 'Delete', exact: true }).click();
+  59 |   expect((await nexus.draft()).markers, 'delete removes one marker').toHaveLength(4);
+  60 | 
+  61 |   await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  62 |   const restored = await nexus.draft();
+  63 |   expect(restored.markers, 'undo restores the marker').toHaveLength(5);
+  64 |   expect(restored.markers[1].name, 'undo restores it with its edited name').toBe('Relay terminal');
+  65 | 
+  66 |   await page.reload();
+  67 |   await expect(page.locator('canvas')).toBeVisible();
+  68 |   expect((await nexus.draft()).markers, 'markers survive reload').toHaveLength(5);
+  69 | 
+  70 |   nexus.expectNoPageErrors();
+  71 | });
+  72 | 
+```

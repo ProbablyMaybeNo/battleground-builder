@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "name": "Untitled sector",
+  "width": 36,
+  "depth": 36,
+  "grid": {
+    "visible": true,
+    "snap": true
+  },
+  "appearance": "teal",
+  "types": {
+    "ruins": {
+      "name": "Ruins",
+      "color": "#b69c89",
+      "height": 2
+    },
+    "scatter": {
+      "name": "Scatter",
+      "color": "#c4b785",
+      "height": 0.75
+    },
+    "obstacle": {
+      "name": "Obstacles",
+      "color": "#de9875",
+      "height": 1.5
+    },
+    "road": {
+      "name": "Roads",
+      "color": "#a3acb9",
+      "height": 0.25
+    },
+    "water": {
+      "name": "Rivers / lakes",
+      "color": "#49bde9",
+      "height": 0.25
+    },
+    "woods": {
+      "name": "Woods",
+      "color": "#72b77a",
+      "height": 0.5
+    },
+    "building": {
+      "name": "Building",
+      "color": "#65cbd1",
+      "height": 3
+    },
+    "wall": {
+      "name": "Wall",
+      "color": "#b4c791",
+      "height": 3
+    },
+    "barrier": {
+      "name": "Barrier",
+      "color": "#d5c080",
+      "height": 1
+    },
+    "platform": {
+      "name": "Platform",
+      "color": "#93a8c7",
+      "height": 1
+    },
+    "container": {
+      "name": "Container",
+      "color": "#d89371",
+      "height": 2
+    }
+  },
+  "structures": [
+    {
+      "id": "e7043e0a-ee28-4b7d-9de2-30ef67a08a5e",
+      "name": "West wing",
+      "type": "building",
+      "x": 5,
+      "y": 5,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "d": 5
+        }
+      ],
+      "floors": 1,
+      "height": 3,
+      "opacity": 1
+    },
+    {
+      "id": "afe00f2d-3960-4fd3-9cec-5308428861fc",
+      "name": "East wing",
+      "type": "building",
+      "x": 10,
+      "y": 5,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "d": 5
+        }
+      ],
+      "floors": 1,
+      "height": 3,
+      "opacity": 1
+    }
+  ],
+  "elements": [
+    {
+      "id": "15bfb7d1-0cf3-4a81-9278-1721636ee516",
+      "name": "Doorway",
+      "type": "doorway",
+      "parentId": "e7043e0a-ee28-4b7d-9de2-30ef67a08a5e",
+      "x": 2.5,
+      "y": 5,
+      "side": "south",
+      "floor": 1,
+      "width": 1
+    },
+    {
+      "id": "1467d27a-9425-4dd0-92f9-1812cf9670a4",
+      "name": "Doorway",
+      "type": "doorway",
+      "parentId": "afe00f2d-3960-4fd3-9cec-5308428861fc",
+      "x": 2.5,
+      "y": 5,
+      "side": "south",
+      "floor": 1,
+      "width": 1
+    }
+  ],
+  "markers": []
+}

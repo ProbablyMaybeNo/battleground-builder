@@ -70,5 +70,146 @@
         "outcome": "BLOCKED"
       }
     ]
+  },
+  "BRD-002": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": []
+  },
+  "BLD-002": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": []
+  },
+  "STR-002": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0003",
+        "commit": "bd16237",
+        "timestamp": "2026-09-09T11:57:37.763Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: floor count survives reload"
+      }
+    ]
+  },
+  "STR-003": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0003",
+        "commit": "bd16237",
+        "timestamp": "2026-09-09T11:57:37.763Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: the joined structure passes validation on reload"
+      }
+    ]
+  },
+  "ELM-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0003",
+        "commit": "bd16237",
+        "timestamp": "2026-09-09T11:57:37.763Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: all four elements survive reload and revalidation"
+      }
+    ]
+  },
+  "ELM-002": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0003",
+        "commit": "bd16237",
+        "timestamp": "2026-09-09T11:57:37.763Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: both elements survive reload and revalidation"
+      }
+    ]
+  },
+  "MRK-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0003",
+        "commit": "bd16237",
+        "timestamp": "2026-09-09T11:57:37.763Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+      }
+    ]
+  },
+  "SEL-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0003",
+        "commit": "bd16237",
+        "timestamp": "2026-09-09T11:57:37.763Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+      }
+    ]
+  },
+  "HIS-002": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0003",
+        "commit": "bd16237",
+        "timestamp": "2026-09-09T11:57:37.763Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: the pasted board passes validation on reload"
+      }
+    ]
+  },
+  "PER-003": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": []
+  },
+  "CAM-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": []
+  },
+  "DEP-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": []
+  },
+  "SIM-001": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": [
+      {
+        "runId": "RUN-0003",
+        "commit": "bd16237",
+        "timestamp": "2026-09-09T11:57:37.763Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: the victim was reduced to zero health"
+      },
+      {
+        "runId": "RUN-0004",
+        "commit": "bd16237",
+        "timestamp": "2026-09-09T20:35:52.195Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: the eliminated unit is not offered as an activatable unit"
+      }
+    ]
+  },
+  "SIM-002": {
+    "consecutiveFailures": 0,
+    "humanReviewRequired": false,
+    "history": []
   }
 }

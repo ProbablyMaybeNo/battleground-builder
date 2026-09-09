@@ -1,0 +1,394 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: sim.spec.ts >> [SIM-001] An eliminated unit cannot act and leaves the activation queue
+- Location: testing\missions\sim.spec.ts:48:1
+
+# Error details
+
+```
+Error: the victim was reduced to zero health
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 3
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - link "Nexus home" [ref=e5] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=e8]:
+        - text: NEXUS
+        - generic [ref=e9]: LIVE BATTLE
+    - generic [ref=e11]:
+      - generic [ref=e12]: SECTOR
+      - generic [ref=e15]: Relay skirmish
+    - navigation "Editor tools" [ref=e16]:
+      - button "Select V" [disabled] [ref=e17]:
+        - generic [ref=e20]: Select
+        - generic [ref=e21]: V
+      - button "Build B" [disabled] [ref=e22]:
+        - generic [ref=e26]: Build
+        - generic [ref=e27]: B
+      - button "Place P" [disabled] [ref=e28]:
+        - generic [ref=e32]: Place
+        - generic [ref=e33]: P
+    - generic [ref=e34]:
+      - button "Undo" [disabled] [ref=e35]
+      - button "Redo" [disabled] [ref=e39]
+    - button "Save board" [ref=e43] [cursor=pointer]
+  - main [ref=e50]:
+    - generic [ref=e52]:
+      - generic: "10"
+      - generic: "10"
+      - generic: 18 IN / X
+      - generic: 18 IN / Y
+      - generic: Scout
+    - generic "Board readouts":
+      - generic:
+        - text: BOARD
+        - generic: 18 × 18 IN
+      - generic:
+        - text: STRUCTURES
+        - generic: "01"
+      - generic:
+        - text: GRID
+        - generic: 1 IN
+      - generic:
+        - text: SNAP
+        - generic: "ON"
+      - generic:
+        - text: CAMERA
+        - generic: ISO
+    - generic:
+      - generic: LIVE BATTLE
+      - generic: Select a unit or choose one from the roster · Right-drag to orbit
+    - button "Return to board editing" [ref=e55] [cursor=pointer]
+    - generic [ref=e59]:
+      - button "Toggle grid visibility" [disabled] [pressed] [ref=e60]
+      - button "Toggle grid snapping" [disabled] [pressed] [ref=e63]
+      - button "Reset to isometric view" [ref=e69] [cursor=pointer]
+    - navigation "Workspace panels" [ref=e75]:
+      - generic [ref=e76]:
+        - button "Toggle Board panel" [disabled] [ref=e77]:
+          - generic [ref=e80]: Board
+        - button "Toggle Structures panel" [disabled] [ref=e81]:
+          - generic [ref=e86]: Terrain
+        - button "Toggle Objects panel" [disabled] [ref=e87]:
+          - generic [ref=e90]: Objects
+        - button "Toggle Camera panel" [ref=e91] [cursor=pointer]:
+          - generic [ref=e95]: Camera
+        - button "Toggle Mechanics panel" [ref=e96] [cursor=pointer]:
+          - generic [ref=e100]: Dice
+        - button "Toggle Library panel" [ref=e101] [cursor=pointer]:
+          - generic [ref=e107]: Library
+        - button "Toggle Battle panel" [expanded] [ref=e108] [cursor=pointer]:
+          - generic [ref=e111]: Battle
+      - button "Toggle Field guide" [ref=e112] [cursor=pointer]:
+        - generic [ref=e116]: Guide
+    - complementary [ref=e117]:
+      - generic [ref=e118]:
+        - generic [ref=e119]:
+          - generic [ref=e120]: WORKSPACE
+          - heading "Battle controls" [level=2] [ref=e121]
+        - button "Close Battle controls" [ref=e122] [cursor=pointer]
+      - generic [ref=e126]:
+        - button "Back to board editor" [ref=e127] [cursor=pointer]
+        - paragraph [ref=e130]: Leaving pauses this battle so you can return later.
+      - region "Combat controls" [ref=e132]:
+        - generic [ref=e133]: BATTLE / ROUND 1
+        - generic [ref=e134]:
+          - generic [ref=e135]:
+            - generic [ref=e136]: TURN
+            - generic [ref=e137]: Amber
+          - generic [ref=e138]:
+            - generic [ref=e139]: STATUS
+            - generic [ref=e140]: PLAYING
+          - generic [ref=e141]:
+            - generic [ref=e142]: SCORES
+            - generic [ref=e143]: "Cyan: 0 / Amber: 0"
+        - generic [ref=e144]:
+          - generic [ref=e145]:
+            - generic [ref=e146]: MODE
+            - generic [ref=e147]: ALTERNATING UNITS
+          - generic [ref=e148]:
+            - generic [ref=e149]: ACTIVE GROUP
+            - generic [ref=e150]: None
+        - paragraph [ref=e151]: Completed 3 / Waiting 1
+        - group [ref=e152]:
+          - generic "Activation rules" [ref=e153] [cursor=pointer]
+        - generic [ref=e154]:
+          - button "Activate unit" [disabled] [ref=e155]
+          - paragraph [ref=e156]: Select an eligible unit from the current team.
+        - generic [ref=e157]:
+          - generic [ref=e158]: Active unit
+          - combobox "Active unit" [ref=e159]:
+            - 'option "Scout #1 / Cyan"'
+            - 'option "Scout #2 / Cyan" [selected]'
+            - 'option "Scout #3 / Amber"'
+            - 'option "Scout #4 / Amber"'
+        - paragraph [ref=e160]: Scout / HP 3 / actions 0/2 AP
+        - group [ref=e161]:
+          - generic "Action costs · 0 AP available" [ref=e162] [cursor=pointer]
+        - generic [ref=e163]:
+          - generic [ref=e164]:
+            - generic [ref=e165]: Target
+            - combobox "Target" [ref=e166]:
+              - option "Choose enemy" [selected]
+              - 'option "Scout #3 / Amber"'
+              - 'option "Scout #4 / Amber"'
+          - generic [ref=e167]:
+            - generic [ref=e168]: Weapon
+            - combobox "Weapon" [ref=e169]:
+              - option "Default weapon" [selected]
+        - generic [ref=e170]:
+          - button "Ranged attack" [disabled] [ref=e171]:
+            - text: Ranged attack
+            - generic [aria-hidden] [ref=e172]: 1 AP
+          - button "Melee attack" [disabled] [ref=e173]:
+            - text: Melee attack
+            - generic [aria-hidden] [ref=e174]: 1 AP
+        - group [ref=e175]:
+          - generic "Manual dice entry" [ref=e176] [cursor=pointer]
+          - generic [ref=e177]:
+            - generic [ref=e178]: Rolls
+            - textbox "Rolls" [ref=e179]
+          - paragraph [ref=e180]: Blank uses the seeded resolver.
+        - group [ref=e181]:
+          - generic "Movement" [ref=e182] [cursor=pointer]
+          - generic [ref=e183]:
+            - generic [ref=e184]:
+              - generic [ref=e185]: Destination X
+              - spinbutton "Destination X" [ref=e187]: "5"
+            - generic [ref=e188]:
+              - generic [ref=e189]: Destination Y
+              - spinbutton "Destination Y" [ref=e191]: "9"
+            - generic [ref=e192]:
+              - generic [ref=e193]: Destination Z
+              - spinbutton "Destination Z" [ref=e195]: "0"
+          - generic [ref=e196]:
+            - button "Pick on board" [disabled] [ref=e197]
+            - button "Preview move" [disabled] [ref=e198]
+            - button "Commit move" [disabled] [ref=e199]:
+              - text: Commit move
+              - generic [aria-hidden] [ref=e200]: 1 AP
+        - paragraph
+        - group [ref=e201]:
+          - generic "Terrain and objective" [ref=e202] [cursor=pointer]
+          - option "Choose terrain" [selected]
+          - option "Relay shelter / building"
+          - option "Shelter door / doorway"
+          - option "Relay objective / objective"
+          - option "Relay terminal / terminal"
+        - group [ref=e203]:
+          - generic "Latest event / Activation ended." [ref=e204] [cursor=pointer]
+          - paragraph [ref=e205]: Team cyan ended its activation.
+        - group [ref=e206]:
+          - generic "Full event log / 7" [ref=e207] [cursor=pointer]
+        - generic [ref=e208]:
+          - button "End activation" [disabled] [ref=e209]
+          - button "Pause" [ref=e210] [cursor=pointer]
+          - button "Save" [active] [ref=e214] [cursor=pointer]
+        - button "Export" [ref=e220] [cursor=pointer]
+        - group [ref=e224]:
+          - generic "Battle files and examples" [ref=e225] [cursor=pointer]
+          - option "Whole team"
+          - option "Alternating units" [selected]
+          - option "Alternating squads"
+        - button "Return to editor" [ref=e226] [cursor=pointer]
+        - status [ref=e230]: Battle saved with turns, dice log and live state.
+      - generic [ref=e231]: NEXUS / BOARD EDITOR
+  - contentinfo [ref=e233]:
+    - generic [ref=e234]: 18 × 18″GRID 1″3 OBJECTS
+    - status "Activation ended." [ref=e238]
+    - generic [ref=e239]:
+      - text: X
+      - generic [ref=e240]: —
+      - text: "Y"
+      - generic [ref=e241]: —
+    - generic [ref=e242]: LOCAL WORKSPACE
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect, BATTLE_RUNTIME_KEY, type Nexus } from '../support/nexus';
+  2   | import type { Page } from '@playwright/test';
+  3   | 
+  4   | /**
+  5   |  * Battle runtime missions.
+  6   |  *
+  7   |  * These drive the application's own demo battle so the fixture is the one the
+  8   |  * product ships, not a hand-built runtime object QA invented.
+  9   |  */
+  10  | 
+  11  | interface Runtime {
+  12  |   round: number;
+  13  |   turnIndex: number;
+  14  |   teamOrder: string[];
+  15  |   eliminated: string[];
+  16  |   actions: Record<string, number>;
+  17  |   activation: { unitIds: string[]; completed: string[] } | null;
+  18  |   setup: { units: { id: string; teamId: string; stats: Record<string, number> }[] };
+  19  | }
+  20  | 
+  21  | async function startDemo(nexus: Nexus, page: Page, mode = 'alternating-unit') {
+  22  |   await nexus.open();
+  23  |   await nexus.openPanel('Battle');
+  24  |   await page.getByLabel('Demo turn structure', { exact: true }).selectOption(mode);
+  25  |   await page.getByRole('button', { name: 'Run demo battle', exact: true }).click();
+  26  | }
+  27  | 
+  28  | async function snapshot(nexus: Nexus, page: Page): Promise<Runtime> {
+  29  |   await page.getByRole('button', { name: 'Save', exact: true }).click();
+  30  |   return nexus.storage<Runtime>(BATTLE_RUNTIME_KEY);
+  31  | }
+  32  | 
+  33  | async function activate(page: Page, unitId: string) {
+  34  |   await page.getByLabel('Active unit', { exact: true }).selectOption(unitId);
+  35  |   await page.getByRole('button', { name: 'Activate unit', exact: true }).click();
+  36  | }
+  37  | 
+  38  | async function attack(page: Page, targetId: string) {
+  39  |   await page.getByLabel('Target', { exact: true }).selectOption(targetId);
+  40  |   const rolls = page.getByRole('textbox', { name: 'Rolls', exact: true });
+  41  |   await rolls.fill('6');
+  42  |   await rolls.press('Tab');
+  43  |   await page.getByRole('button', { name: 'Ranged attack', exact: true }).click();
+  44  | }
+  45  | 
+  46  | const health = (r: Runtime, id: string) => r.setup.units.find(u => u.id === id)!.stats.health;
+  47  | 
+  48  | test('[SIM-001] An eliminated unit cannot act and leaves the activation queue', async ({ nexus, page }) => {
+  49  |   await startDemo(nexus, page);
+  50  | 
+  51  |   const initial = await snapshot(nexus, page);
+  52  |   const attackers = initial.setup.units.filter(u => u.teamId === initial.teamOrder[0]);
+  53  |   const defenders = initial.setup.units.filter(u => u.teamId === initial.teamOrder[1]);
+  54  |   expect(attackers.length, 'demo battle provides attackers').toBeGreaterThanOrEqual(2);
+  55  |   expect(defenders.length, 'demo battle provides defenders').toBeGreaterThanOrEqual(2);
+  56  | 
+  57  |   const victim = defenders[0].id;
+  58  |   expect(health(initial, victim), 'victim starts alive').toBeGreaterThan(0);
+  59  |   expect(initial.eliminated, 'nothing is eliminated at the start').toEqual([]);
+  60  | 
+  61  |   await page.locator('summary').filter({ hasText: 'Manual dice entry' }).click();
+  62  | 
+  63  |   // Grind the victim down using the ordinary activation order. Bounded so a
+  64  |   // stuck UI fails the mission rather than looping forever.
+  65  |   let current: Runtime = initial;
+  66  |   let activations = 0;
+  67  |   const order = [attackers[0].id, defenders[1].id, attackers[1].id];
+  68  | 
+  69  |   outer: for (const actor of order) {
+  70  |     if (activations++ > 6) break;
+  71  |     const actorIsAttacker = attackers.some(a => a.id === actor);
+  72  |     await activate(page, actor);
+  73  | 
+  74  |     if (actorIsAttacker) {
+  75  |       for (let shot = 0; shot < 4; shot++) {
+  76  |         const button = page.getByRole('button', { name: 'Ranged attack', exact: true });
+  77  |         if (await button.isDisabled()) break;
+  78  |         await attack(page, victim);
+  79  |         current = await snapshot(nexus, page);
+  80  |         if (health(current, victim) <= 0) break outer;
+  81  |       }
+  82  |     }
+  83  |     await page.getByRole('button', { name: 'End activation', exact: true }).click();
+  84  |   }
+  85  | 
+  86  |   current = await snapshot(nexus, page);
+> 87  |   expect(health(current, victim), 'the victim was reduced to zero health').toBe(0);
+      |                                                                            ^ Error: the victim was reduced to zero health
+  88  |   expect(current.eliminated, 'a unit at zero health is recorded as eliminated').toContain(victim);
+  89  | 
+  90  |   // The core claim: an eliminated unit must not be able to act.
+  91  |   await page.getByRole('button', { name: 'End activation', exact: true }).click();
+  92  | 
+  93  |   const options = await page.getByLabel('Active unit', { exact: true }).locator('option').evaluateAll(
+  94  |     nodes => nodes.map(n => (n as HTMLOptionElement).value),
+  95  |   );
+  96  |   expect(options, 'the eliminated unit is not offered as an activatable unit').not.toContain(victim);
+  97  | 
+  98  |   // Push through to the next round and confirm it stays out of the queue.
+  99  |   for (let i = 0; i < 6; i++) {
+  100 |     const end = page.getByRole('button', { name: 'End activation', exact: true });
+  101 |     const next = await snapshot(nexus, page);
+  102 |     if (next.round > 1) break;
+  103 |     const remaining = next.setup.units
+  104 |       .filter(u => !next.eliminated.includes(u.id))
+  105 |       .filter(u => !(next.activation?.completed ?? []).includes(u.id));
+  106 |     if (!remaining.length) break;
+  107 |     if (await end.isEnabled()) { await end.click(); continue; }
+  108 |     await activate(page, remaining[0].id);
+  109 |     await end.click();
+  110 |   }
+  111 | 
+  112 |   const nextRound = await snapshot(nexus, page);
+  113 |   expect(nextRound.eliminated, 'elimination persists across the round boundary').toContain(victim);
+  114 |   expect(nextRound.activation?.completed ?? [], 'the eliminated unit is not queued to act again')
+  115 |     .not.toContain(victim);
+  116 |   expect(health(nextRound, victim), 'the eliminated unit does not recover health at the round boundary').toBe(0);
+  117 | 
+  118 |   nexus.expectNoPageErrors();
+  119 | });
+  120 | 
+  121 | test('[SIM-002] Save and resume mid-activation preserves action points, health and pending state', async ({ nexus, page }) => {
+  122 |   await startDemo(nexus, page);
+  123 | 
+  124 |   const initial = await snapshot(nexus, page);
+  125 |   const attacker = initial.setup.units.find(u => u.teamId === initial.teamOrder[0])!;
+  126 |   const target = initial.setup.units.find(u => u.teamId === initial.teamOrder[1])!;
+  127 |   const startingHealth = health(initial, target.id);
+  128 | 
+  129 |   await activate(page, attacker.id);
+  130 |   await page.locator('summary').filter({ hasText: 'Manual dice entry' }).click();
+  131 |   await attack(page, target.id);
+  132 | 
+  133 |   await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  134 |   const paused = await snapshot(nexus, page);
+  135 | 
+  136 |   expect(paused.actions[attacker.id], 'the attack consumed an action').toBeGreaterThanOrEqual(1);
+  137 |   expect(health(paused, target.id), 'the attack did damage').toBeLessThan(startingHealth);
+  138 |   expect(paused.activation?.unitIds, 'the activation is recorded as in progress').toContain(attacker.id);
+  139 | 
+  140 |   await page.reload();
+  141 |   await expect(page.locator('canvas')).toBeVisible();
+  142 |   await nexus.openPanel('Battle');
+  143 |   await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
+  144 | 
+  145 |   const restored = await snapshot(nexus, page);
+  146 |   expect(restored, 'the whole runtime after reload and load is identical to the saved state').toEqual(paused);
+  147 | 
+  148 |   // Resuming must continue the activation, not restart it or refund anything.
+  149 |   await page.getByRole('button', { name: 'Resume', exact: true }).click();
+  150 | 
+  151 |   const resumed = await snapshot(nexus, page);
+  152 |   expect(resumed.actions[attacker.id], 'resuming does not refund the spent action')
+  153 |     .toBe(paused.actions[attacker.id]);
+  154 |   expect(health(resumed, target.id), 'resuming does not heal the damaged unit')
+  155 |     .toBe(health(paused, target.id));
+  156 |   expect(resumed.round, 'resuming does not advance the round').toBe(paused.round);
+  157 |   expect(resumed.activation?.unitIds, 'the same activation is still current').toEqual(paused.activation?.unitIds);
+  158 | 
+  159 |   await page.getByRole('button', { name: 'End activation', exact: true }).click();
+  160 |   const ended = await snapshot(nexus, page);
+  161 |   expect(ended.activation?.completed, 'the resumed activation can be completed normally')
+  162 |     .toContain(attacker.id);
+  163 |   expect(health(ended, target.id), 'ending the activation does not undo the damage')
+  164 |     .toBe(health(paused, target.id));
+  165 | 
+  166 |   nexus.expectNoPageErrors();
+  167 | });
+  168 | 
+```

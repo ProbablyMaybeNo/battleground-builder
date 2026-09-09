@@ -1,9 +1,10 @@
 {
   "project": "battleground-builder",
   "repo": "ProbablyMaybeNo/battleground-builder",
-  "baseUrl": "http://127.0.0.1:5173",
   "devCommand": "npm run dev",
-  "devPort": 5173,
+  "qaPort": 5199,
+  "sharedDevPort": 5173,
+  "serverNote": "QA runs on its own port so it never contends with, or kills, a dev server another agent is using. Because QA starts that server itself, the tested build is provably the current working tree. Pass --reuse-shared to test whatever is already serving the shared port instead.",
   "transports": {
     "console": { "enabled": true },
     "file": { "enabled": true, "path": "logs/events.jsonl" },

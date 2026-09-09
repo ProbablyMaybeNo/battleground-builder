@@ -8,10 +8,12 @@
  *     --missions ID,ID         run exactly these mission IDs, ignoring the tier
  *     --retest                 mark this as a retest, which is what makes a
  *                              repeat failure count against the 3-strike budget
- *     --fresh-server           kill anything on the dev port and start a server
- *                              guaranteed to be serving the current working tree
+ *     --fresh-server           kill anything on the target port first, then start a
+ *                              server guaranteed to be serving the working tree
  *     --no-inherited           skip the inherited Vitest/Python/e2e suites in the
  *                              full tier
+ *     --reuse-shared           target the shared dev port instead of QA's own,
+ *                              testing whatever another agent already has running
  *
  * Owns run identity, git provenance, dev-server lifecycle, execution, evidence
  * collection, reporting and protocol events. It does not know or care which
@@ -34,7 +36,7 @@ const isWin = process.platform === 'win32';
 // ---------------------------------------------------------------- arguments
 
 function parseArgs(argv) {
-  const args = { tier: 'core', missions: null, retest: false, freshServer: false, inherited: true };
+  const args = { tier: 'core', missions: null, retest: false, freshServer: false, inherited: true, reuseShared: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--tier') args.tier = argv[++i];
@@ -42,6 +44,7 @@ function parseArgs(argv) {
     else if (a === '--retest') args.retest = true;
     else if (a === '--fresh-server') args.freshServer = true;
     else if (a === '--no-inherited') args.inherited = false;
+    else if (a === '--reuse-shared') args.reuseShared = true;
     else throw new Error(`Unknown option: ${a}`);
   }
   if (!['smoke', 'core', 'full'].includes(args.tier)) throw new Error(`Unknown tier: ${args.tier}`);
@@ -126,25 +129,39 @@ function killPort(port) {
   for (const pid of pids) spawnSync('taskkill', ['/PID', pid, '/F', '/T'], { encoding: 'utf8' });
 }
 
-async function ensureServer(config, freshServer, runId) {
-  const port = config.devPort;
+/**
+ * QA runs on its own port by default.
+ *
+ * The machine is shared with a development agent that runs its own dev server
+ * and its own Playwright suite. Reusing that server would make provenance
+ * unprovable, and killing it would destroy another agent's work in progress.
+ * An isolated port avoids both: QA always starts the server it tests, so the
+ * build under test is provably the current working tree.
+ */
+async function ensureServer(config, args, runId) {
+  const port = args.reuseShared ? config.sharedDevPort : config.qaPort;
+  const baseUrl = `http://127.0.0.1:${port}`;
   const logPath = join(ROOT, 'logs', `${runId}-dev-server.log`);
   mkdirSync(join(ROOT, 'logs'), { recursive: true });
 
   const alreadyUp = await portOpen(port);
 
-  if (alreadyUp && !freshServer) {
+  if (alreadyUp && !args.freshServer) {
     return {
-      mode: 'reused', baseUrl: config.baseUrl, child: null, logPath: null,
-      warning: 'A dev server was already listening on this port. QA did not start it and cannot prove it is serving the tested commit.',
+      mode: 'reused', port, baseUrl, child: null, logPath: null,
+      warning: args.reuseShared
+        ? 'Reusing the shared dev server. QA did not start it and cannot prove it is serving the tested commit.'
+        : 'A server was already listening on the QA port. QA did not start it and cannot prove it is serving the tested commit.',
     };
   }
 
-  if (alreadyUp && freshServer) killPort(port);
+  if (alreadyUp && args.freshServer) killPort(port);
 
   // shell: true is required on Windows — Node will not spawn the npm .cmd shim
   // directly. The command has no metacharacters, so nothing needs quoting.
-  const child = spawn('npm run dev', { cwd: PROJECT, stdio: ['ignore', 'pipe', 'pipe'], shell: true, windowsHide: true });
+  const child = spawn(`npm run dev -- --port ${port} --strictPort`, {
+    cwd: PROJECT, stdio: ['ignore', 'pipe', 'pipe'], shell: true, windowsHide: true,
+  });
   let log = '';
   child.stdout.on('data', d => { log += d; });
   child.stderr.on('data', d => { log += d; });
@@ -154,9 +171,9 @@ async function ensureServer(config, freshServer, runId) {
 
   if (!ready) {
     try { child.kill(); } catch { /* already gone */ }
-    return { mode: 'failed', baseUrl: config.baseUrl, child: null, logPath, warning: 'The dev server did not start within 60 seconds.' };
+    return { mode: 'failed', port, baseUrl, child: null, logPath, warning: `The dev server did not start on port ${port} within 60 seconds.` };
   }
-  return { mode: 'started', baseUrl: config.baseUrl, child, logPath, warning: null };
+  return { mode: 'started', port, baseUrl, child, logPath, warning: null };
 }
 
 // ---------------------------------------------------------------- execution
@@ -183,7 +200,9 @@ function runPlaywright(missions, jsonPath, baseUrl, configPath = join(ROOT, 'pla
   const result = spawnSync(process.execPath, args, {
     cwd: PROJECT,
     encoding: 'utf8',
-    env: { ...process.env, QA_JSON_REPORT: jsonPath, QA_BASE_URL: baseUrl },
+    // PLAYWRIGHT_BASE_URL is what the application's own config reads, so the
+    // inherited suite is pointed at the QA server too rather than a shared one.
+    env: { ...process.env, QA_JSON_REPORT: jsonPath, QA_BASE_URL: baseUrl, PLAYWRIGHT_BASE_URL: baseUrl },
     maxBuffer: 64 * 1024 * 1024,
     windowsHide: true,
   });
@@ -293,7 +312,7 @@ async function main() {
     summary: `TEST_RUNNING\nRun: ${runId}\nCommit: ${git.shortSha}\nTier: ${args.tier}\nMissions: ${missions.length}`,
   });
 
-  const server = await ensureServer(config, args.freshServer, runId);
+  const server = await ensureServer(config, args, runId);
 
   let playwright = { exitCode: null, stdout: '', stderr: '' };
   let specs = [];
@@ -379,7 +398,7 @@ async function main() {
     project: config.project, appVersion: pkg.version ?? 'unknown',
     tier: args.tier, isRetest: args.retest,
     git,
-    server: { mode: server.mode, baseUrl: server.baseUrl, warning: server.warning },
+    server: { mode: server.mode, port: server.port, baseUrl: server.baseUrl, warning: server.warning },
     playwrightExitCode: playwright.exitCode,
     totals, results, inherited, escalated,
     event: escalated.length ? 'HUMAN_REVIEW_REQUIRED' : 'TEST_RUN_COMPLETE',
@@ -399,7 +418,12 @@ async function main() {
     summary: run.summary,
   });
 
-  if (server.child) { try { server.child.kill(); } catch { /* already gone */ } }
+  // Killing the shell child does not reap the Vite grandchild it spawned, so
+  // tear the QA server down by port. Only ever a port QA started itself.
+  if (server.mode === 'started') {
+    try { server.child?.kill(); } catch { /* already gone */ }
+    killPort(server.port);
+  }
 
   process.exitCode = totals.FAIL > 0 || totals.BLOCKED > 0 ? 1 : 0;
 }

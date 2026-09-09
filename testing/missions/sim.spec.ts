@@ -73,6 +73,9 @@ test('[SIM-001] An eliminated unit cannot act and leaves the activation queue', 
 
     if (actorIsAttacker) {
       for (let shot = 0; shot < 4; shot++) {
+        // The target must be chosen before the attack control reports its
+        // enabled state; checking first reads a permanently disabled button.
+        await page.getByLabel('Target', { exact: true }).selectOption(victim);
         const button = page.getByRole('button', { name: 'Ranged attack', exact: true });
         if (await button.isDisabled()) break;
         await attack(page, victim);
@@ -88,12 +91,23 @@ test('[SIM-001] An eliminated unit cannot act and leaves the activation queue', 
   expect(current.eliminated, 'a unit at zero health is recorded as eliminated').toContain(victim);
 
   // The core claim: an eliminated unit must not be able to act.
+  //
+  // This asserts the outcome, not a proxy for it. The unit remains listed in
+  // the Active unit selector after elimination; that is a presentation choice
+  // the specification does not rule on, and QA does not invent a requirement
+  // for it. What matters is that selecting it cannot produce an activation.
   await page.getByRole('button', { name: 'End activation', exact: true }).click();
 
-  const options = await page.getByLabel('Active unit', { exact: true }).locator('option').evaluateAll(
-    nodes => nodes.map(n => (n as HTMLOptionElement).value),
-  );
-  expect(options, 'the eliminated unit is not offered as an activatable unit').not.toContain(victim);
+  await page.getByLabel('Active unit', { exact: true }).selectOption(victim);
+  await expect(
+    page.getByRole('button', { name: 'Activate unit', exact: true }),
+    'an eliminated unit cannot be activated',
+  ).toBeDisabled();
+
+  const afterAttempt = await snapshot(nexus, page);
+  expect(afterAttempt.activation?.unitIds ?? [], 'no activation is opened for an eliminated unit')
+    .not.toContain(victim);
+  expect(health(afterAttempt, victim), 'the eliminated unit is still at zero health').toBe(0);
 
   // Push through to the next round and confirm it stays out of the queue.
   for (let i = 0; i < 6; i++) {

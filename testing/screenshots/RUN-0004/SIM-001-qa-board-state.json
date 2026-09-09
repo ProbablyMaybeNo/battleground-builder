@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "name": "Relay skirmish",
+  "width": 18,
+  "depth": 18,
+  "grid": {
+    "visible": true,
+    "snap": true
+  },
+  "appearance": "teal",
+  "types": {
+    "ruins": {
+      "name": "Ruins",
+      "color": "#b69c89",
+      "height": 2
+    },
+    "scatter": {
+      "name": "Scatter",
+      "color": "#c4b785",
+      "height": 0.75
+    },
+    "obstacle": {
+      "name": "Obstacles",
+      "color": "#de9875",
+      "height": 1.5
+    },
+    "road": {
+      "name": "Roads",
+      "color": "#a3acb9",
+      "height": 0.25
+    },
+    "water": {
+      "name": "Rivers / lakes",
+      "color": "#49bde9",
+      "height": 0.25
+    },
+    "woods": {
+      "name": "Woods",
+      "color": "#72b77a",
+      "height": 0.5
+    },
+    "building": {
+      "name": "Building",
+      "color": "#65cbd1",
+      "height": 3
+    },
+    "wall": {
+      "name": "Wall",
+      "color": "#b4c791",
+      "height": 3
+    },
+    "barrier": {
+      "name": "Barrier",
+      "color": "#d5c080",
+      "height": 1
+    },
+    "platform": {
+      "name": "Platform",
+      "color": "#93a8c7",
+      "height": 1
+    },
+    "container": {
+      "name": "Container",
+      "color": "#d89371",
+      "height": 2
+    }
+  },
+  "structures": [
+    {
+      "id": "9eb8c16a-dcfb-4dc0-973a-8ac3e4120424",
+      "name": "Relay shelter",
+      "type": "building",
+      "x": 11,
+      "y": 11,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "d": 4
+        }
+      ],
+      "floors": 1,
+      "height": 3,
+      "opacity": 1
+    }
+  ],
+  "elements": [
+    {
+      "id": "demo-door",
+      "name": "Shelter door",
+      "type": "doorway",
+      "parentId": "9eb8c16a-dcfb-4dc0-973a-8ac3e4120424",
+      "x": 2,
+      "y": 0,
+      "side": "north",
+      "floor": 1,
+      "width": 2
+    }
+  ],
+  "markers": [
+    {
+      "id": "demo-objective",
+      "name": "Relay objective",
+      "type": "objective",
+      "x": 7.5,
+      "y": 7.5,
+      "w": 3,
+      "d": 3,
+      "color": "#ff9867",
+      "notes": ""
+    },
+    {
+      "id": "demo-terminal",
+      "name": "Relay terminal",
+      "type": "terminal",
+      "x": 6,
+      "y": 7,
+      "w": 1,
+      "d": 1,
+      "color": "#61ddd9",
+      "notes": ""
+    }
+  ]
+}

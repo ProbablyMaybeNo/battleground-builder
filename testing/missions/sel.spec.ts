@@ -28,13 +28,13 @@ test('[SEL-001] Selection works across structures and markers and empty space de
   // Structure selection opens the structure panel.
   await nexus.clickBoard(8, 8);
   await expect(structurePanel, 'clicking a structure opens its contextual panel').toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Relay station');
+  await expect(await nexus.nameField()).toHaveValue('Relay station');
   await expect(markerPanel, 'the marker panel is not also open').toHaveCount(0);
 
   // Marker selection switches the panel rather than stacking it.
   await nexus.clickBoard(20.5, 20.5);
   await expect(markerPanel, 'clicking a marker opens the board object panel').toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Uplink');
+  await expect(await nexus.nameField()).toHaveValue('Uplink');
   await expect(structurePanel, 'the structure panel closes when a marker is selected').toHaveCount(0);
 
   // Empty board space clears the selection.

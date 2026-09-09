@@ -39,12 +39,31 @@ export class Nexus {
     return this.page.evaluate(k => JSON.parse(localStorage.getItem(k)!), key);
   }
 
-  /** Seed a deterministic board before first paint. Call before `open()`. */
+  /**
+   * Seed a deterministic board before first paint. Call before `open()`.
+   *
+   * The guard matters: addInitScript re-runs on every navigation, so seeding
+   * unconditionally would overwrite the board on `page.reload()` and
+   * manufacture a false persistence failure. Seed only when storage is empty.
+   */
   async seedBoard(board: Board) {
     await this.page.addInitScript(
-      ([k, value]) => localStorage.setItem(k as string, value as string),
+      ([k, value]) => { if (!localStorage.getItem(k as string)) localStorage.setItem(k as string, value as string); },
       [DRAFT_KEY, JSON.stringify(board)] as const,
     );
+  }
+
+  /**
+   * The Name field of whatever is selected. For structures it lives inside the
+   * collapsed "Dimensions & appearance" section, so expand that first.
+   */
+  async nameField() {
+    const field = this.page.getByRole('textbox', { name: 'Name', exact: true });
+    if (!(await field.isVisible().catch(() => false))) {
+      const section = this.page.getByText('Dimensions & appearance', { exact: true });
+      if (await section.isVisible().catch(() => false)) await section.click();
+    }
+    return field;
   }
 
   async open() {
