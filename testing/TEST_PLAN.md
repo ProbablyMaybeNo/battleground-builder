@@ -399,30 +399,28 @@ target exactly once, `SIM-005` shared resource spend and round recovery,
    agent-triggered.
 4. Simulation missions require Python 3.13 on PATH. Absence ⇒ BLOCKED.
 
-## 8. Questions before implementation
+## 8. Decisions
 
-1. **How deep into the battle runtime should wave 1 go?** It is by far the
-   largest surface (Batches 1–18) and the most expensive to cover. My
-   recommendation is the 20 missions above — board editor in depth, plus two
-   CRITICAL battle missions as a bridgehead — then expand once the runner is
-   proven. Alternative: board editor only, or full battle coverage immediately.
-2. **What should happen to the existing `e2e/` suite?** Recommendation: keep it,
-   run it untouched as an inherited regression tier, and never edit it to make
-   something pass. Alternative: progressively migrate its coverage into
-   identified missions and retire the batch files.
-3. **Visual regression.** Recommendation: no new pixel-diff missions; keep the
-   existing snapshots advisory and capture screenshots for human review.
-   Confirm, or say you want real visual gating.
-4. **May the runner manage the dev server?** It currently cannot start one while
-   another is bound to 5173 (`strictPort`). Options: reuse whatever is running
-   (simplest, but risks testing a stale server), or kill and restart to
-   guarantee the tested code matches the commit. I lean toward reuse-with-a-
-   warning by default and `--fresh-server` to force a restart.
-5. **Slack / GitHub wiring.** Which Slack channel, and should CRITICAL/HIGH
-   failures auto-open GitHub issues on `ProbablyMaybeNo/battleground-builder`?
-   Not needed to start — the transport interface will be in place from day one.
-6. **Is there a ChatGPT Builder agent already running**, and does it have an
-   inbound format it expects, or do I define the message shape?
+Ruled by Ross on 2026-09-09. These are binding on the implementation.
+
+| # | Question | Ruling |
+| --- | --- | --- |
+| 1 | Wave-1 battle-runtime depth | **The 20 missions in §6 as proposed** — board editor in depth plus `SIM-001`/`SIM-002` as a bridgehead. Wave 2 expands into Batches 1–18 once the runner is proven. |
+| 2 | Existing `e2e/` suite | **Keep and run untouched as an inherited regression tier** in `full`. Never edited to make anything pass. Its results are reported separately from QA mission results — inherited signal, not QA evidence. |
+| 3 | Visual regression | **Advisory only.** No new pixel-diff missions. Existing `polish.spec.ts` snapshots stay as an inherited advisory check. Screenshots captured for human review and reported `SKIPPED — manual review`, never scored. Geometry correctness is asserted through the domain model. |
+| 4 | Dev-server management | **Reuse whatever is listening on 5173 and record it in the report**, with `--fresh-server` to kill and restart on demand. A reused server is flagged in every report, since it may not match the recorded commit. |
+
+### Still open (not blocking)
+
+5. **Slack / GitHub wiring.** Which Slack channel, and whether CRITICAL/HIGH
+   failures should auto-open GitHub issues on
+   `ProbablyMaybeNo/battleground-builder`. The transport interface ships from
+   day one with `console` and `file`; Slack and GitHub attach later without
+   touching the engine.
+6. **ChatGPT Builder inbound format.** Unless told otherwise, QA defines the
+   message shape as the §3.5 event types serialised as JSON, with the
+   human-readable summary block from Phase 6 as the text body. If the Builder
+   agent expects something specific, that is a transport-layer change only.
 
 ## 9. Repository housekeeping done this session
 
