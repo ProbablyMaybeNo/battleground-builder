@@ -3008,7 +3008,7 @@ button:disabled {
 .app .rail button span { font-size:12px; }
 .app .side-panel { left:92px; }
 .app:not(.has-panel) .terminal-readouts { left:96px; }
-.app .mode-strip { left:96px; }
+.app .mode-strip { left:96px; transform:none; }
 .app:has(.side-panel) .mode-strip { left:calc(108px + var(--panel-width,300px)); }
 .app .panel-header h2,.app .authoring-header h2 { font-size:20px; }
 .app .section-label,.app .catalog-head,.workspace-content .library-section > .catalog-head { font-size:16px; }
