@@ -3035,6 +3035,10 @@ button:disabled {
 .battle-setup-guide li.current .battle-step-index { border-color:var(--selected); color:var(--selected); box-shadow:0 0 8px #f5eb8766; }
 .battle-setup-guide li.complete .battle-step-index { border-color:var(--mint); color:var(--mint); }
 .battle-setup-guide .hint { margin:8px 0; }
+.app .side-panel details > summary { cursor:pointer; }
+.app .side-panel details + details { margin-top:10px; }
+.empty-state { border:1px solid #b0d9be55; padding:8px 10px; margin:8px 0; background:#b0d9be08; }
+.empty-state .quiet-note { margin:6px 0 0; color:var(--selected); }
 
 
 

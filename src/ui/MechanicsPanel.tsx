@@ -87,7 +87,7 @@ export default function MechanicsPanel(){
    </details>
    <div className="divider"/>
    <div className="mechanics-section-heading"><div className="section-label">SAVED MECHANICS</div><Action className="section-action" disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setError('');setMessage('');setDistribution(null);setDraftAvailable(true);setDialog('new');}}><span aria-hidden="true">+</span> New mechanic</Action></div>
-   {library.length===0&&<p className="hint">No saved mechanics yet.</p>}
+   {library.length===0&&<div className="empty-state"><p className="hint">No saved mechanics yet. Define dice, test the result in the sandbox, then attach the mechanic to an action, weapon, or rule.</p><p className="quiet-note">Example: 2d6 + Strength ≥ 8</p></div>}
    <div className="mechanic-library-list">{library.map(item=><div className="mechanic-library-entry" key={item.id}>
     <div className="mechanic-library-row">
     <button className="mechanic-library-toggle" aria-expanded={expandedMechanicId===item.id} onClick={()=>setExpandedMechanicId(expandedMechanicId===item.id?null:item.id)}>
