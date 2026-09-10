@@ -1,20 +1,14 @@
 [
   {
-    "id": "X7.1",
+    "id": "X2.2",
     "status": "PASS",
-    "detail": "A built 9; B built (4x4 at 2,2 present=true); after A edits again: TabB work survived=true, TabA work present=false, total=10 | A status=\"Another browser tab changed this board. Reload before editing.\" | B status=\"Building 05 placed · 4 × 4″\"",
+    "detail": "5 markers, rename persisted=true, identical after reload=true",
     "pageErrors": []
   },
   {
-    "id": "X7.3",
+    "id": "X2.3",
     "status": "PASS",
-    "detail": "A wiped to 0; B then wrote 0 structures (B had 9 in memory). Wiped board resurrected=false",
-    "pageErrors": []
-  },
-  {
-    "id": "X7.2",
-    "status": "PASS",
-    "detail": "A=9 structures, B=9; identical=true",
+    "detail": "added 4 elements, 4 after reload; kinds=access,doorway,wall,window",
     "pageErrors": []
   }
 ]

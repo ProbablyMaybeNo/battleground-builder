@@ -63,6 +63,12 @@ async function reveal(page, locator) {
   }
   return locator;
 }
+async function topDown(page) {
+  await page.getByRole('button', { name: 'Toggle Camera panel', exact: true }).click();
+  await page.getByRole('button', { name: 'Top down', exact: true }).click();
+  await page.getByRole('button', { name: 'Close Camera', exact: true }).click();
+  await page.waitForTimeout(400);
+}
 async function selectStructure(page, bx, by) {
   await page.getByRole('button', { name: 'Select V', exact: true }).click();
   const pt = await boardPoint(page, bx, by);
@@ -158,6 +164,263 @@ const RUNS = {
   },
 
 
+
+
+
+  // Diagnostic — is the marker click failure mine or the app's?
+  'DIAG.1': async ctx => {
+    const page = await fresh(ctx);
+    await page.getByRole('button', { name: 'Place P', exact: true }).click();
+    await page.getByRole('button', { name: /^Terminal Single grid cell/ }).click();
+    const clickAt = await boardPoint(page, 31.5, 18.5);
+    await page.mouse.click(clickAt.x, clickAt.y);
+    await page.waitForTimeout(350);
+    const b = await draft(page);
+    const m = b.markers.at(-1);
+    const placedNotice = await page.locator('.status-notice').innerText().catch(() => '');
+
+    // Now click precisely at the marker's own stored centre.
+    await page.getByRole('button', { name: 'Select V', exact: true }).click();
+    const centre = await boardPoint(page, m.x + m.w / 2, m.y + m.d / 2);
+    await page.mouse.click(centre.x, centre.y);
+    await page.waitForTimeout(400);
+    const selectedByCentre = await page.getByRole('button', { name: 'Close Board object', exact: true }).isVisible().catch(() => false);
+
+    // And try a small spiral of offsets to see if it is selectable at all.
+    let hitAt = null;
+    if (!selectedByCentre) {
+      for (const [dx, dy] of [[0.25,0.25],[-0.25,-0.25],[0.5,0],[0,0.5],[-0.5,0],[0,-0.5],[0.25,-0.25],[-0.25,0.25]]) {
+        const pt = await boardPoint(page, m.x + m.w / 2 + dx, m.y + m.d / 2 + dy);
+        await page.mouse.click(pt.x, pt.y); await page.waitForTimeout(220);
+        if (await page.getByRole('button', { name: 'Close Board object', exact: true }).isVisible().catch(() => false)) { hitAt = dx + ',' + dy; break; }
+      }
+    }
+    await shot(page, 'DIAG.1-marker-click');
+    await page.close();
+    return { pass: selectedByCentre,
+      detail: 'placed marker type=' + m.type + ' at x=' + m.x + ' y=' + m.y + ' w=' + m.w + ' d=' + m.d
+        + ' (clicked board 31.5,18.5) notice="' + placedNotice.slice(0, 40) + '"'
+        + '; selectable at exact centre=' + selectedByCentre + (hitAt ? ', but selectable at offset ' + hitAt : (selectedByCentre ? '' : ', NOT selectable at any of 8 nearby offsets')) };
+  },
+
+  // Diagnostic — why did Doorway and Window not get placed?
+  'DIAG.2': async ctx => {
+    const page = await fresh(ctx);
+    await build(page, [30.5, 4.5], [34.5, 8.5]);
+    const b0 = await draft(page);
+    const t = b0.structures.at(-1);
+    const out = [];
+    for (const [name, bx, by] of [['Doorway', 32.5, 4], ['Window', 35, 6.5], ['Access point', 33.5, 9], ['Wall', 30, 7.5]]) {
+      await selectStructure(page, 32.5, 6.5);
+      const btn = page.getByRole('button', { name, exact: true });
+      const visible = await btn.isVisible().catch(() => false);
+      if (!visible) { out.push(name + ': button not visible'); continue; }
+      await btn.click(); await page.waitForTimeout(200);
+      const pt = await boardPoint(page, bx, by);
+      await page.mouse.click(pt.x, pt.y); await page.waitForTimeout(350);
+      const notice = await page.locator('.status-notice').innerText().catch(() => '');
+      const els = (await draft(page)).elements.filter(e => e.parentId === t.id);
+      out.push(name + ': count=' + els.length + ' notice="' + notice.slice(0, 45) + '"');
+    }
+    const finalEls = (await draft(page)).elements.filter(e => e.parentId === t.id);
+    await shot(page, 'DIAG.2-elements');
+    await page.close();
+    return { pass: finalEls.length === 4,
+      detail: 'structure ' + t.name + ' at ' + t.x + ',' + t.y + ' ' + t.parts[0].w + 'x' + t.parts[0].d + ' | ' + out.join(' | ') };
+  },
+
+  // ---- X2 create, edit, refresh, verify -----------------------------------
+  'X2.1': async ctx => {
+    const page = await fresh(ctx);
+    await build(page, [31.5, 5.5], [34.5, 8.5]);
+    await selectStructure(page, 32.5, 6.5);
+    await (await reveal(page, page.getByRole('spinbutton', { name: 'Position X', exact: true }))).fill('30');
+    await page.keyboard.press('Tab'); await page.waitForTimeout(200);
+    await page.getByRole('spinbutton', { name: 'Footprint width', exact: true }).fill('5');
+    await page.keyboard.press('Tab'); await page.waitForTimeout(200);
+    await page.getByLabel('Structure color', { exact: true }).fill('#b088cc'); await page.waitForTimeout(200);
+    await page.getByRole('slider', { name: 'Opacity' }).fill('55'); await page.waitForTimeout(200);
+    await page.getByRole('button', { name: 'Increase floors', exact: true }).click(); await page.waitForTimeout(250);
+    const before = (await draft(page)).structures.at(-1);
+    await page.reload(); await page.waitForSelector('canvas'); await page.waitForTimeout(600);
+    const after = (await draft(page)).structures.at(-1);
+    await shot(page, 'X2.1-structure-roundtrip');
+    await page.close();
+    const same = JSON.stringify(before) === JSON.stringify(after);
+    return { pass: same && before.floors === 2 && before.height === 6,
+      detail: 'x=' + after.x + ' w=' + after.parts[0].w + ' colour=' + after.color + ' opacity=' + after.opacity + ' floors=' + after.floors + ' height=' + after.height + '; identical after reload=' + same };
+  },
+
+  'X2.2': async ctx => {
+    const page = await fresh(ctx);
+    await topDown(page);
+    await page.getByRole('button', { name: 'Place P', exact: true }).click();
+    const kinds = [[/^Objective 3 inch circle/, 31.5, 14.5], [/^Terminal Single grid cell/, 31.5, 18.5],
+                   [/^Point of interest Single grid cell/, 31.5, 21.5], [/^Loot cache Single grid cell/, 31.5, 24.5]];
+    for (const [btn, bx, by] of kinds) {
+      await page.getByRole('button', { name: btn }).click();
+      const pt = await boardPoint(page, bx, by);
+      await page.mouse.click(pt.x, pt.y); await page.waitForTimeout(220);
+    }
+    await page.getByRole('button', { name: 'Select V', exact: true }).click();
+    const pt = await boardPoint(page, 31.5, 18.5);
+    await page.mouse.click(pt.x, pt.y); await page.waitForTimeout(350);
+    const selected = await page.getByRole('button', { name: 'Close Board object', exact: true }).isVisible().catch(() => false);
+    if (!selected) { await page.close(); return { pass: false, detail: 'terminal marker not selectable by click at its own centre' }; }
+    const nm = await reveal(page, page.getByRole('textbox', { name: 'Name', exact: true }));
+    await nm.fill('Relay uplink'); await nm.press('Tab'); await page.waitForTimeout(250);
+    const before = (await draft(page)).markers;
+    await page.reload(); await page.waitForSelector('canvas'); await page.waitForTimeout(600);
+    const after = (await draft(page)).markers;
+    await shot(page, 'X2.2-marker-roundtrip');
+    await page.close();
+    const same = JSON.stringify(before) === JSON.stringify(after);
+    const renamed = after.some(m => m.name === 'Relay uplink');
+    return { pass: same && renamed && after.length === before.length,
+      detail: before.length + ' markers, rename persisted=' + renamed + ', identical after reload=' + same };
+  },
+
+  'X2.3': async ctx => {
+    const page = await fresh(ctx);
+    await topDown(page);
+    await build(page, [30.5, 4.5], [34.5, 8.5]);
+    const b0 = await draft(page);
+    const target = b0.structures.at(-1);
+    await selectStructure(page, 32.5, 6.5);
+    const placements = [['Doorway', 32.5, 4], ['Window', 35, 6.5], ['Access point', 33.5, 9], ['Wall', 30, 7.5]];
+    for (const [name, bx, by] of placements) {
+      await page.getByRole('button', { name, exact: true }).click();
+      const pt = await boardPoint(page, bx, by);
+      await page.mouse.click(pt.x, pt.y); await page.waitForTimeout(300);
+      const back = page.getByRole('button', { name: target.name, exact: true });
+      if (await back.isVisible().catch(() => false)) await back.click();
+      await page.waitForTimeout(150);
+    }
+    const before = (await draft(page)).elements.filter(e => e.parentId === target.id);
+    await page.reload(); await page.waitForSelector('canvas'); await page.waitForTimeout(600);
+    const after = (await draft(page)).elements.filter(e => e.parentId === target.id);
+    await shot(page, 'X2.3-element-roundtrip');
+    await page.close();
+    const kinds = [...new Set(after.map(e => e.type))].sort().join(',');
+    return { pass: after.length === before.length && after.length >= 4,
+      detail: 'added ' + before.length + ' elements, ' + after.length + ' after reload; kinds=' + kinds };
+  },
+
+  'X2.5': async ctx => {
+    const page = await fresh(ctx);
+    const before = geom(await draft(page));
+    await page.getByRole('button', { name: 'Build B', exact: true }).click();
+    const from = await boardPoint(page, 24.5, 24.5);
+    const to = await boardPoint(page, 28.5, 28.5);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down({ button: 'right' });
+    await page.mouse.move(to.x, to.y, { steps: 8 });
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(250);
+    await page.mouse.up({ button: 'right' });
+    await page.waitForTimeout(350);
+    const after = geom(await draft(page));
+    const mode = await page.locator('.mode-badge').innerText().catch(() => '');
+    await shot(page, 'X2.5-escape-mid-drag');
+    await page.close();
+    return { pass: after.length === before.length,
+      detail: 'Escape mid-drag: ' + before.length + ' -> ' + after.length + ' structures, mode now "' + mode.trim() + '"' };
+  },
+
+  // ---- X4 panel and mode lifecycle ----------------------------------------
+  'X4.1': async ctx => {
+    const page = await fresh(ctx);
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    const panels = ['Board panel', 'Structures panel', 'Objects panel', 'Camera panel',
+                    'Mechanics panel', 'Library panel', 'Battle panel', 'Field guide'];
+    const domStart = await page.evaluate(() => document.querySelectorAll('*').length);
+    let missing = [];
+    for (let cycle = 0; cycle < 5; cycle++) {
+      for (const name of panels) {
+        const btn = page.getByRole('button', { name: 'Toggle ' + name, exact: true });
+        if (!(await btn.isVisible().catch(() => false))) { if (cycle === 0) missing.push(name); continue; }
+        await btn.click(); await page.waitForTimeout(90);
+        await btn.click(); await page.waitForTimeout(90);
+      }
+    }
+    const domEnd = await page.evaluate(() => document.querySelectorAll('*').length);
+    await shot(page, 'X4.1-panel-cycle');
+    await page.close();
+    const growth = domEnd - domStart;
+    return { pass: errs.length === 0 && growth < 200,
+      detail: '5 cycles of ' + (panels.length - missing.length) + ' panels; DOM ' + domStart + ' -> ' + domEnd + ' (growth ' + growth + '), errors=' + errs.length + (missing.length ? ', not found: ' + missing.join('/') : '') };
+  },
+
+  'X4.2': async ctx => {
+    const page = await fresh(ctx);
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    const modes = [['Build B', 'BUILD'], ['Place P', 'PLACE OBJECT'], ['Select V', 'SELECT']];
+    const bad = [];
+    for (let i = 0; i < 8; i++) {
+      for (const [btn, expect] of modes) {
+        await page.getByRole('button', { name: btn, exact: true }).click();
+        await page.waitForTimeout(70);
+        const badge = (await page.locator('.mode-badge').innerText().catch(() => '')).trim();
+        if (!badge.toUpperCase().includes(expect)) bad.push(btn + '->' + badge);
+      }
+    }
+    await shot(page, 'X4.2-mode-switching');
+    await page.close();
+    return { pass: bad.length === 0 && errs.length === 0,
+      detail: '24 mode switches; mismatches=' + bad.length + (bad.length ? ' [' + bad.slice(0, 3).join(', ') + ']' : '') + ', errors=' + errs.length };
+  },
+
+  'X4.3': async ctx => {
+    const page = await fresh(ctx);
+    await page.getByRole('button', { name: 'Toggle Battle panel', exact: true }).click();
+    await page.getByLabel('Demo turn structure', { exact: true }).selectOption('alternating-unit');
+    await page.getByRole('button', { name: 'Run demo battle', exact: true }).click();
+    await page.waitForTimeout(800);
+    const locked = {};
+    for (const m of ['Build B', 'Place P', 'Select V']) {
+      locked[m] = await page.getByRole('button', { name: m, exact: true }).isDisabled().catch(() => 'n/a');
+    }
+    const panelLocked = {};
+    for (const nm of ['Board panel', 'Structures panel', 'Objects panel']) {
+      panelLocked[nm] = await page.getByRole('button', { name: 'Toggle ' + nm, exact: true }).isDisabled().catch(() => 'n/a');
+    }
+    await shot(page, 'X4.3-battle-locks');
+    await page.close();
+    const allLocked = Object.values(locked).every(v => v === true) && Object.values(panelLocked).every(v => v === true);
+    return { pass: allLocked,
+      detail: 'during battle -> tools disabled: ' + JSON.stringify(locked) + ', board panels disabled: ' + JSON.stringify(panelLocked) };
+  },
+
+  'X4.4': async ctx => {
+    const page = await fresh(ctx);
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    const results = [];
+    for (const m of ['Build B', 'Place P']) {
+      await page.getByRole('button', { name: m, exact: true }).click();
+      await page.waitForTimeout(120);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(200);
+      const badge = (await page.locator('.mode-badge').innerText().catch(() => '')).trim();
+      results.push(m + '->' + badge);
+    }
+    // Escape out of element-attach mode too.
+    await selectStructure(page, 10, 10.5);
+    await page.getByRole('button', { name: 'Doorway', exact: true }).click().catch(() => {});
+    await page.waitForTimeout(200);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(250);
+    const finalBadge = (await page.locator('.mode-badge').innerText().catch(() => '')).trim();
+    const selectionOpen = await page.getByRole('button', { name: 'Close Structure', exact: true }).isVisible().catch(() => false);
+    await shot(page, 'X4.4-escape-modes');
+    await page.close();
+    const ok = results.every(r => r.split('->')[1].toUpperCase().includes('SELECT'))
+      && finalBadge.toUpperCase().includes('SELECT') && !selectionOpen && errs.length === 0;
+    return { pass: ok, detail: results.join(', ') + ', element mode -> ' + finalBadge + ', selection left open=' + selectionOpen + ', errors=' + errs.length };
+  },
 
   // ---- X1 workspace load and state transitions ----------------------------
   'X1.1': async ctx => {

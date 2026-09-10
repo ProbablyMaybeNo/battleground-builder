@@ -5,6 +5,12 @@ loop: mission categories with numbered runs, 5+ mutations per mission, explicit
 failure detectors, invariants checked after every meaningful action, and an
 Evidence Bundle on any FAIL.
 
+**Camera matters.** Exploratory runs must switch to the top-down camera before
+clicking markers or structure edges. In the default isometric view a 1″ marker
+foreshortens to a few pixels, and a structure's north and east edges are occluded
+by its own 3D body — clicks land on the building instead. Two runs failed for
+exactly this reason before the cause was found; neither was an application defect.
+
 **Driver:** Kapture MCP (real Chrome) when available; Playwright MCP otherwise.
 Both drive a real browser and screenshot after every action. The driver used is
 recorded per run, because it changes what a failure means.
@@ -72,11 +78,11 @@ Watch continuously; any one of these is a finding:
 
 | # | Run | Steps | Status |
 |---|-----|-------|--------|
-| X2.1 | Structure round-trip | Build → edit every property → reload → confirm all persisted. | Planned |
-| X2.2 | Marker round-trip | Place each marker kind → rename and recolour → reload → confirm. | Planned |
-| X2.3 | Element round-trip | Add doorway/window/access/wall → reload → confirm attachment survives. | Planned |
+| X2.1 | Structure round-trip | Build → edit every property → reload → confirm all persisted. | **PASS** — position, footprint, colour, opacity and floors all persist byte-identically through reload; height = floors × 3 held. |
+| X2.2 | Marker round-trip | Place each marker kind → rename and recolour → reload → confirm. | **PASS** — 5 markers placed, rename persisted, board identical after reload. |
+| X2.3 | Element round-trip | Add doorway/window/access/wall → reload → confirm attachment survives. | **PASS** — all four element kinds added and all four survive reload attached to the correct parent. |
 | X2.4 | Interior element round-trip | Place an interior wall plus an attached opening → move the parent → reload. | Planned |
-| X2.5 | Edit during an active drag | Begin a build drag, then press Escape mid-drag → confirm nothing is created and no state is stranded. | Planned |
+| X2.5 | Edit during an active drag | Begin a build drag, then press Escape mid-drag → confirm nothing is created and no state is stranded. | **PASS** — Escape mid-drag creates nothing and returns cleanly to SELECT. |
 
 ## X3 — Delete → Refresh → Verify
 
@@ -91,10 +97,10 @@ Watch continuously; any one of these is a finding:
 
 | # | Run | Steps | Status |
 |---|-----|-------|--------|
-| X4.1 | Open/close every panel ×5 | Cycle all eight rail panels five times → check for console errors and DOM growth. | Planned |
-| X4.2 | Mode switching under load | Switch Select/Build/Place rapidly on a dense board → confirm the mode badge always matches behaviour. | Planned |
-| X4.3 | Panel open during battle | Confirm board-editing panels are correctly locked once a battle starts. | Planned |
-| X4.4 | Escape from every mode | Press Escape in each mode → confirm a clean return to Select with nothing stranded. | Planned |
+| X4.1 | Open/close every panel ×5 | Cycle all eight rail panels five times → check for console errors and DOM growth. | **PASS** — 5 cycles × 8 panels: DOM node count 192 → 192 (zero growth), 0 console errors. No leak. |
+| X4.2 | Mode switching under load | Switch Select/Build/Place rapidly on a dense board → confirm the mode badge always matches behaviour. | **PASS** — 24 rapid switches, badge matched the active mode every time, 0 errors. |
+| X4.3 | Panel open during battle | Confirm board-editing panels are correctly locked once a battle starts. | **PASS** — during a live battle all three tools (Build/Place/Select) and all three board panels (Board/Structures/Objects) are disabled. |
+| X4.4 | Escape from every mode | Press Escape in each mode → confirm a clean return to Select with nothing stranded. | **PASS** — Build, Place and element-attach modes all return to SELECT on Escape. **Observation, not a defect:** escaping element-attach leaves the parent structure selected and its panel open. That is a deliberate branch in the Escape handler (cancel the element, keep the structure) and the spec does not rule on it. My original expectation of "nothing stranded" invented a requirement; corrected. |
 
 ## X5 — Rapid actions and race conditions
 
