@@ -3022,6 +3022,20 @@ button:disabled {
 
 .app .toggle.on i,.app .saved-dot,.app .status-dot { box-shadow:0 0 calc(5px * var(--glow,1)) #b0d9be60; }
 
+/* Keep the board guidance clear of the navigation rail and readable at compact heights. */
+.app .mode-strip { left:96px; right:12px; max-width:none; }
+.app .mode-hint { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.battle-setup-guide { margin:8px 0 12px; padding:10px 12px; border:1px solid #4580cb88; background:#4580cb0b; }
+.battle-setup-guide ol { list-style:none; margin:8px 0 10px; padding:0; display:grid; gap:5px; }
+.battle-setup-guide li { display:flex; align-items:center; gap:8px; color:#fff; font-size:13px; line-height:1.25; }
+.battle-setup-guide li.current { color:var(--selected); }
+.battle-setup-guide li.complete { color:var(--mint); }
+.battle-step-index { display:inline-grid; place-items:center; width:18px; height:18px; border:1px solid #fff8; color:#fff; font-size:11px; }
+.battle-setup-guide li.current .battle-step-index { border-color:var(--selected); color:var(--selected); box-shadow:0 0 8px #f5eb8766; }
+.battle-setup-guide li.complete .battle-step-index { border-color:var(--mint); color:var(--mint); }
+.battle-setup-guide .hint { margin:8px 0; }
+
 
 
 /* Reference terminal: blue framing, yellow-green phosphor, amber commands. */

@@ -22,6 +22,25 @@ type SavedSetup = BattleSetup & { name: string; savedAt: string };
 const SAVED_SETUPS_KEY = 'nexus.battle.setups.v1';
 const sessionNames=new Map<string,string>();
 
+function BattleSetupGuide({hasLibrary,hasTeams,hasSelection}:{hasLibrary:boolean;hasTeams:boolean;hasSelection:boolean}) {
+  const openLibrary = () => useEditor.getState().setPanel('content');
+  const steps = [
+    {label:'Build your library', done:hasLibrary},
+    {label:'Choose one or more teams', done:hasSelection},
+    {label:'Deploy units on the board', done:false},
+    {label:'Run the battle', done:false},
+  ];
+  return <section className="battle-setup-guide" aria-label="Battle setup sequence">
+    <div className="section-label">SETUP SEQUENCE</div>
+    <ol>{steps.map((step,index)=><li key={step.label} className={step.done?'complete':index===(hasLibrary&&hasTeams?2:hasLibrary?1:0)?'current':''}>
+      <span className="battle-step-index" aria-hidden="true">{step.done?'✓':index+1}</span><span>{step.label}</span>
+    </li>)}</ol>
+    {!hasLibrary && <><p className="hint">Start in the Game library by creating a stat, unit, and team. Your saved content stays available for every battle.</p><Action className="full" onClick={openLibrary}><Users size={15}/>Open game library</Action></>}
+    {hasLibrary && !hasTeams && <><p className="hint">Your library has content, but no teams yet. Create a team in the Game library, then return here to select it.</p><Action className="full" onClick={openLibrary}><Users size={15}/>Manage teams in library</Action></>}
+    {hasTeams && !hasSelection && <p className="hint">Select at least one team below to unlock battle setup.</p>}
+  </section>;
+}
+
 function clone<T>(value: T): T {
   return structuredClone(value);
 }
@@ -174,6 +193,7 @@ export default function BattlePanel() {
 
   return <>
     <CombatPanel/>
+    <BattleSetupGuide hasLibrary={Boolean(library)} hasTeams={teams.length > 0} hasSelection={teamIds.length > 0}/>
     <p className="hint">Choose saved teams, then begin deployment on the board already open in the editor.</p>
     {teams.length > 0 ? <><div className="section-label">TEAMS / CHOOSE ONE OR MORE</div><div className="entity-list">{teams.map(team => <button key={team.id} className={teamIds.includes(team.id) ? 'selected' : ''} aria-pressed={teamIds.includes(team.id)} onClick={() => setTeamIds(current => current.includes(team.id) ? current.filter(id => id !== team.id) : [...current, team.id])}><Users size={16}/><span>{team.name}<small>{team.units.reduce((total, member) => total + member.quantity, 0)} units · {library ? rosterSummary(library,team).points : 0} points{team.pointLimit!==undefined?` / ${team.pointLimit}`:""}</small></span></button>)}</div></> : <p className="hint">Create teams in the Game library first.</p>}
     {rosterErrors.length>0&&<div className="hazard-note" aria-label="Roster issues">{rosterErrors.map((issue,i)=><p key={i}>{issue}</p>)}</div>}
