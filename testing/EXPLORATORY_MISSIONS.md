@@ -82,10 +82,10 @@ Watch continuously; any one of these is a finding:
 
 | # | Run | Steps | Status |
 |---|-----|-------|--------|
-| X3.1 | Delete structure with children | Delete a structure carrying elements → confirm the elements go too, with no orphans in storage. | Planned |
-| X3.2 | Delete then undo then reload | Delete → Undo → reload → confirm the object is present exactly once. | Planned |
-| X3.3 | Clear board | Clear → confirm empty → Undo → confirm everything returns. | Planned |
-| X3.4 | Delete the selected object | Delete while selected → confirm the contextual panel closes and nothing stays selected. | Planned |
+| X3.1 | Delete structure with children | Delete a structure carrying elements → confirm the elements go too, with no orphans in storage. | **PASS** — deleted a structure with 2 attached elements; both removed, 0 orphaned elements left in storage. |
+| X3.2 | Delete then undo then reload | Delete → Undo → reload → confirm the object is present exactly once. | **PASS** — 8 → delete → undo → 8 → reload → 8, no duplicates, identical geometry. |
+| X3.3 | Clear board | Clear → confirm empty → Undo → confirm everything returns. | **SKIPPED** — no "Clear board" control exists in the Structures panel. The equivalent path (Create blank board → Undo) is covered by X1.3, which passes. Not a defect; the mission assumed a control that isn't there. |
+| X3.4 | Delete the selected object | Delete while selected → confirm the contextual panel closes and nothing stays selected. | **PASS** — contextual panel closes on delete, no stale Delete button left behind. |
 
 ## X4 — Panel and mode lifecycle
 
@@ -100,11 +100,11 @@ Watch continuously; any one of these is a finding:
 
 | # | Run | Steps | Status |
 |---|-----|-------|--------|
-| X5.1 | Double-click Save board | Double-click Save → confirm one save, no duplicate state. | Planned |
-| X5.2 | Rapid undo/redo | Hammer Undo then Redo 20× → confirm the board returns exactly and history bounds hold. | Planned |
-| X5.3 | Rapid build | Draw ten structures as fast as the UI allows → confirm count and geometry. | Planned |
+| X5.1 | Double-click Save board | Double-click Save → confirm one save, no duplicate state. | **PASS** — triple-clicked Save; saved copy matches the draft exactly (9 structures), no duplication. |
+| X5.2 | Rapid undo/redo | Hammer Undo then Redo 20× → confirm the board returns exactly and history bounds hold. | **PASS** — 8 → 11 → 20 undos → 8 → 20 redos → 11, exact geometry both directions. Undo/redo disable correctly at the bounds. |
+| X5.3 | Rapid build | Draw ten structures as fast as the UI allows → confirm count and geometry. | **PASS (weak)** — 8 rapid drags attempted, 3 accepted and 5 correctly rejected as overlapping (my drag coordinates overlapped each other). All ids unique, no overlaps stored, readout matched the model. The rejection path was exercised; a true 8-in-a-row build was not. Worth a re-run with spaced coordinates. |
 | X5.4 | Reload mid-save | Trigger Save then reload immediately → confirm no partial or corrupt board. | Planned |
-| X5.5 | Interrupted drag | Start a build drag, release outside the board → confirm clean rejection. | Planned |
+| X5.5 | Interrupted drag | Start a build drag, release outside the board → confirm clean rejection. | **PASS** — released far off-board; nothing created, readable refusal shown, board unchanged. |
 
 ## X6 — Input mutations
 

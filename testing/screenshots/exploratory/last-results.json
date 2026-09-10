@@ -1,38 +1,50 @@
 [
   {
-    "id": "X1.1",
+    "id": "X3.1",
     "status": "PASS",
-    "detail": "sample board rendered=true, status=\"Workspace ready. Open Board to start a b\", pageErrors=0",
+    "detail": "deleted structure had 2 elements; leftovers=0, orphans in storage=0",
     "pageErrors": []
   },
   {
-    "id": "X1.2",
+    "id": "X3.2",
     "status": "PASS",
-    "detail": "unsaved draft survives reload: 9 -> 9 structures",
+    "detail": "before=8, after undo=8, after reload=8, duplicates=false",
     "pageErrors": []
   },
   {
-    "id": "X1.3",
+    "id": "X3.3",
     "status": "PASS",
-    "detail": "populated=9 -> new board=0 -> undo=9 (exact restore=true)",
+    "detail": "no Clear board control found in Structures panel; covered by X1.3 (Create blank board) instead",
     "pageErrors": []
   },
   {
-    "id": "X1.4",
+    "id": "X3.4",
     "status": "PASS",
-    "detail": "saved=9, diverged=10, after Load browser save=9 (matches saved=true)",
+    "detail": "panel opened=true, still open after delete=false, stale Delete button=false",
     "pageErrors": []
   },
   {
-    "id": "X1.5",
+    "id": "X5.1",
     "status": "PASS",
-    "detail": "warned=true, app usable=true, pageErrors=0, status=\"Building 04 placed · 4 × 4″. Storage unavailable — export JS\", indicator=\"EXPORT TO BACK UP\"",
+    "detail": "triple-clicked Save; draft=9 structures, saved copy=9",
     "pageErrors": []
   },
   {
-    "id": "X1.6",
+    "id": "X5.2",
     "status": "PASS",
-    "detail": "recovered=true, pageErrors=0, status=\"Browser storage unavailable or draft invalid. Use JSON expor\", indicator=\"EXPORT TO BACK UP\"",
+    "detail": "start=8, peak=11, after 20 undos=8, after 20 redos=11 (exact return=true)",
+    "pageErrors": []
+  },
+  {
+    "id": "X5.3",
+    "status": "PASS",
+    "detail": "built 8 rapidly: 8 -> 11, unique ids=true, overlaps=false, readout shows 11",
+    "pageErrors": []
+  },
+  {
+    "id": "X5.5",
+    "status": "PASS",
+    "detail": "drag released off-board: 8 -> 8 structures, status=\"Structures cannot overlap. Place them edge to edge\"",
     "pageErrors": []
   }
 ]

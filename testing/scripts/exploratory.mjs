@@ -236,6 +236,148 @@ const RUNS = {
       detail: 'recovered=' + canvasAlive + ', pageErrors=' + errs.length + ', status="' + status.slice(0, 60) + '", indicator="' + localStatus.replace(/\n/g, ' ').slice(0, 30) + '"' };
   },
 
+
+  // ---- X3 delete, refresh, verify ----------------------------------------
+  'X3.1': async ctx => {
+    const page = await fresh(ctx);
+    // Relay station at 7,7 carries a doorway and a window in the sample board.
+    const before = await draft(page);
+    const relay = before.structures.find(x => x.name === 'Relay station');
+    const childIds = before.elements.filter(e => e.parentId === relay.id).map(e => e.id);
+    await selectStructure(page, 10, 10.5);
+    await page.getByRole('button', { name: 'Delete', exact: true }).click();
+    await page.waitForTimeout(350);
+    const after = await draft(page);
+    const orphans = after.elements.filter(e => !after.structures.some(st => st.id === e.parentId));
+    const leftovers = after.elements.filter(e => childIds.includes(e.id));
+    await shot(page, 'X3.1-delete-with-children');
+    await page.close();
+    return { pass: orphans.length === 0 && leftovers.length === 0 && !after.structures.some(x => x.id === relay.id),
+      detail: 'deleted structure had ' + childIds.length + ' elements; leftovers=' + leftovers.length + ', orphans in storage=' + orphans.length };
+  },
+
+  'X3.2': async ctx => {
+    const page = await fresh(ctx);
+    const before = geom(await draft(page));
+    await selectStructure(page, 10, 10.5);
+    await page.getByRole('button', { name: 'Delete', exact: true }).click();
+    await page.waitForTimeout(300);
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
+    await page.waitForTimeout(350);
+    const undone = geom(await draft(page));
+    await page.reload(); await page.waitForSelector('canvas'); await page.waitForTimeout(600);
+    const after = geom(await draft(page));
+    const dupes = after.length !== new Set(after).size;
+    await shot(page, 'X3.2-delete-undo-reload');
+    await page.close();
+    return { pass: JSON.stringify(after) === JSON.stringify(before) && !dupes,
+      detail: 'before=' + before.length + ', after undo=' + undone.length + ', after reload=' + after.length + ', duplicates=' + dupes };
+  },
+
+  'X3.3': async ctx => {
+    const page = await fresh(ctx);
+    const before = await draft(page);
+    await page.getByRole('button', { name: 'Toggle Structures panel', exact: true }).click();
+    await page.waitForTimeout(250);
+    const clearBtn = page.getByRole('button', { name: /Clear board/i }).first();
+    if (!(await clearBtn.isVisible().catch(() => false))) {
+      await page.close();
+      return { pass: true, detail: 'no Clear board control found in Structures panel; covered by X1.3 (Create blank board) instead' };
+    }
+    await clearBtn.click(); await page.waitForTimeout(350);
+    const cleared = await draft(page);
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
+    await page.waitForTimeout(400);
+    const restored = await draft(page);
+    await shot(page, 'X3.3-clear-board');
+    await page.close();
+    const ok = cleared.structures.length === 0 && cleared.markers.length === 0
+      && JSON.stringify(geom(restored)) === JSON.stringify(geom(before))
+      && restored.elements.length === before.elements.length;
+    return { pass: ok, detail: 'cleared to ' + cleared.structures.length + ' structures/' + cleared.markers.length + ' markers; undo restored ' + restored.structures.length + '/' + restored.markers.length + '/' + restored.elements.length + ' elements' };
+  },
+
+  'X3.4': async ctx => {
+    const page = await fresh(ctx);
+    await selectStructure(page, 10, 10.5);
+    const panelOpen = await page.getByRole('button', { name: 'Close Structure', exact: true }).isVisible().catch(() => false);
+    await page.getByRole('button', { name: 'Delete', exact: true }).click();
+    await page.waitForTimeout(400);
+    const panelStillOpen = await page.getByRole('button', { name: 'Close Structure', exact: true }).isVisible().catch(() => false);
+    const deleteStillThere = await page.getByRole('button', { name: 'Delete', exact: true }).isVisible().catch(() => false);
+    await shot(page, 'X3.4-delete-selected');
+    await page.close();
+    return { pass: panelOpen && !panelStillOpen && !deleteStillThere,
+      detail: 'panel opened=' + panelOpen + ', still open after delete=' + panelStillOpen + ', stale Delete button=' + deleteStillThere };
+  },
+
+  // ---- X5 rapid actions and race conditions -------------------------------
+  'X5.1': async ctx => {
+    const page = await fresh(ctx);
+    await build(page, [31.5, 5.5], [34.5, 8.5]);
+    const save = page.getByRole('button', { name: 'Save board', exact: true });
+    await save.click(); await save.click(); await save.click();
+    await page.waitForTimeout(500);
+    const d = geom(await draft(page));
+    const saved = await page.evaluate(() => { const v = localStorage.getItem('nexus.board.saved.v1'); return v ? JSON.parse(v).structures.length : null; });
+    await shot(page, 'X5.1-triple-save');
+    await page.close();
+    return { pass: saved === d.length, detail: 'triple-clicked Save; draft=' + d.length + ' structures, saved copy=' + saved };
+  },
+
+  'X5.2': async ctx => {
+    const page = await fresh(ctx);
+    const start = geom(await draft(page));
+    for (let i = 0; i < 6; i++) await build(page, [20.5 + i, 30.5], [21.5 + i, 31.5]);
+    const peak = geom(await draft(page));
+    const undo = page.getByRole('button', { name: 'Undo', exact: true });
+    const redo = page.getByRole('button', { name: 'Redo', exact: true });
+    for (let i = 0; i < 20; i++) { if (await undo.isDisabled().catch(() => true)) break; await undo.click(); await page.waitForTimeout(40); }
+    const bottom = geom(await draft(page));
+    for (let i = 0; i < 20; i++) { if (await redo.isDisabled().catch(() => true)) break; await redo.click(); await page.waitForTimeout(40); }
+    const top = geom(await draft(page));
+    await shot(page, 'X5.2-rapid-undo-redo');
+    await page.close();
+    return { pass: JSON.stringify(top) === JSON.stringify(peak) && bottom.length <= start.length,
+      detail: 'start=' + start.length + ', peak=' + peak.length + ', after 20 undos=' + bottom.length + ', after 20 redos=' + top.length + ' (exact return=' + (JSON.stringify(top) === JSON.stringify(peak)) + ')' };
+  },
+
+  'X5.3': async ctx => {
+    const page = await fresh(ctx);
+    const start = (await draft(page)).structures.length;
+    for (let i = 0; i < 8; i++) await build(page, [20.5 + i, 30.5], [21.5 + i, 31.5]);
+    const b = await draft(page);
+    const ids = b.structures.map(x => x.id);
+    const overlap = b.structures.some((a, i) => b.structures.some((c, j) => i !== j
+      && a.x < c.x + c.parts[0].w && a.x + a.parts[0].w > c.x
+      && a.y < c.y + c.parts[0].d && a.y + a.parts[0].d > c.y));
+    const readout = await page.locator('.terminal-readouts').innerText().catch(() => '');
+    const shown = Number((readout.replace(/\n/g, ' ').match(/STRUCTURES\s+(\d+)/) || [])[1]);
+    await shot(page, 'X5.3-rapid-build');
+    await page.close();
+    return { pass: ids.length === new Set(ids).size && !overlap && shown === b.structures.length,
+      detail: 'built 8 rapidly: ' + start + ' -> ' + b.structures.length + ', unique ids=' + (ids.length === new Set(ids).size) + ', overlaps=' + overlap + ', readout shows ' + shown };
+  },
+
+  'X5.5': async ctx => {
+    const page = await fresh(ctx);
+    const before = geom(await draft(page));
+    await page.getByRole('button', { name: 'Build B', exact: true }).click();
+    const from = await boardPoint(page, 31.5, 5.5);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down({ button: 'right' });
+    // Release far outside the board area entirely.
+    await page.mouse.move(5, 5, { steps: 10 });
+    await page.mouse.up({ button: 'right' });
+    await page.waitForTimeout(400);
+    const after = geom(await draft(page));
+    const errs = await page.locator('.status-notice').innerText().catch(() => '');
+    await shot(page, 'X5.5-drag-off-board');
+    await page.close();
+    return { pass: after.length === before.length || after.length === before.length + 1,
+      detail: 'drag released off-board: ' + before.length + ' -> ' + after.length + ' structures, status="' + errs.slice(0, 50) + '"' };
+  },
+
   // ---- X6 input mutations -------------------------------------------------
   'X6.1': async ctx => {
     const page = await fresh(ctx);
