@@ -17,8 +17,13 @@ interface Editor {
   undo: () => void; redo: () => void; clearBoard: () => void; newBoard: (width: number, depth: number) => void; load: (board: Board) => void; save: () => void;
 }
 let storageOk = true;
-function initialBoard() { try { const raw = localStorage.getItem(DRAFT_KEY); return raw ? parseBoard(raw) : sampleBoard(); } catch { storageOk = false; return sampleBoard(); } }
-function persist(board: Board) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(board)); return true; } catch { return false; } }
+let draftSnapshot = '';
+let draftSnapshotReady = false;
+type PersistResult = { ok: boolean; conflict: boolean };
+const conflictNotice = 'Another browser tab changed this board. Reload before editing.';
+function initialBoard() { try { const raw = localStorage.getItem(DRAFT_KEY); draftSnapshot = raw ?? ''; draftSnapshotReady = true; return raw ? parseBoard(raw) : sampleBoard(); } catch { storageOk = false; return sampleBoard(); } }
+function persist(board: Board): PersistResult { try { const current = localStorage.getItem(DRAFT_KEY) ?? ''; const browserStorage = typeof window !== 'undefined'; if (browserStorage && draftSnapshotReady && current !== draftSnapshot) return { ok: false, conflict: true }; const serialized = JSON.stringify(board); localStorage.setItem(DRAFT_KEY, serialized); draftSnapshot = serialized; draftSnapshotReady = true; return { ok: true, conflict: false }; } catch { return { ok: false, conflict: false }; } }
+function persistFailure(result: PersistResult, message: string) { return result.conflict ? conflictNotice : `${message}. Storage unavailable — export JSON to keep your work.`; }
 function changedSelection(b: Board, ids: string[]) { return ids.filter(id => [...b.structures, ...b.elements, ...b.markers].some(e => e.id === id)); }
 export function movedBoard(b: Board, ids: string[], dx: number, dy: number): Board {
   const ss = b.structures.filter(s => ids.includes(s.id)).map(s => ({ ...s, x: s.x + dx, y: s.y + dy }));
@@ -35,7 +40,7 @@ export const useEditor = create<Editor>((set, get) => ({
   board: initialBoard(), storageOk, selected: [], mode: 'select', panel: null, buildType: 'building', markerType: 'objective', elementType: 'doorway', elementParent: null, elementFloor: 1, elementPlacement: 'edge', elementSide: 'north', elementWidth: 1, objectiveDiameter:3,
   past: [], future: [], revision: 0, notice: storageOk ? 'Workspace ready. Open Board to start a blank sector.' : 'Browser storage unavailable or draft invalid. Use JSON export to keep your work.', cameraView: 'iso', cameraReset: 0, cursor: null,
   notify: notice => set({ notice }),
-  commit: (fn, message = 'Board updated') => { try { const s = get(); const board = reconcileWallAttachments(fn(structuredClone(s.board)), s.board); if (JSON.stringify(board) === JSON.stringify(s.board)) return false; const ok = persist(board); const elementParent = board.structures.some(p => p.id === s.elementParent) ? s.elementParent : null; set({ board, elementParent, mode: s.mode === 'element' && !elementParent ? 'select' : s.mode, past: [...s.past.slice(-79), s.board], future: [], revision: s.revision + 1, selected: changedSelection(board, s.selected), storageOk: ok, notice: ok ? message : `${message}. Storage unavailable — export JSON to keep your work.` }); return true; } catch (e) { set({ notice: e instanceof Error ? e.message : 'Unable to edit board.' }); return false; } },
+  commit: (fn, message = 'Board updated') => { try { const s = get(); const board = reconcileWallAttachments(fn(structuredClone(s.board)), s.board); if (JSON.stringify(board) === JSON.stringify(s.board)) return false; const result = persist(board); if (!result.ok) { set({ storageOk: false, notice: persistFailure(result, message) }); return false; } const elementParent = board.structures.some(p => p.id === s.elementParent) ? s.elementParent : null; set({ board, elementParent, mode: s.mode === 'element' && !elementParent ? 'select' : s.mode, past: [...s.past.slice(-79), s.board], future: [], revision: s.revision + 1, selected: changedSelection(board, s.selected), storageOk: true, notice: message }); return true; } catch (e) { set({ notice: e instanceof Error ? e.message : 'Unable to edit board.' }); return false; } },
   setMode: mode => set({ mode, elementParent: null, panel: mode === 'build' ? 'structures' : mode === 'place' ? 'objects' : null, selected: [] }),
   setPanel: panel => set(s => ({ panel: s.panel === panel ? null : panel })),
   select: (ids, toggle) => set(s => ({ selected: toggle ? [...s.selected.filter(id => !ids.includes(id)), ...ids.filter(id => !s.selected.includes(id))] : ids })),
@@ -62,11 +67,15 @@ export const useEditor = create<Editor>((set, get) => ({
   },
   join: () => { const s = get(); const ss = s.board.structures.filter(a => s.selected.includes(a.id)), err = joinError(ss); if (err) { s.notify(err); return; } const base = [...ss].sort((a, b) => area(b) - area(a))[0]; if (s.commit(b => joinStructures(b, s.selected), 'Buildings joined. Original footprint and attached elements preserved.')) set({ selected: [base.id] }); },
   setFloors: floors => get().commit(b => { const ids = get().selected; return { ...b, structures: b.structures.map(s => ids.includes(s.id)&&!groundLayer(s) ? { ...s, floors, height: floors * 3 } : s), elements: b.elements.map(e => ids.includes(e.parentId) ? { ...e, floor: Math.min(e.floor, floors) } : e) }; }, `Selection set to ${floors} floor${floors === 1 ? '' : 's'} · ${floors * 3}″`),
-  undo: () => { const s = get(); const board = s.past.at(-1); if (board) set({ board, past: s.past.slice(0, -1), future: [s.board, ...s.future], selected: [], mode: s.mode === 'element' ? 'select' : s.mode, elementParent: null, notice: 'Undone', revision: s.revision + 1, storageOk: persist(board) }); },
-  redo: () => { const s = get(); const board = s.future[0]; if (board) set({ board, past: [...s.past, s.board], future: s.future.slice(1), selected: [], mode: s.mode === 'element' ? 'select' : s.mode, elementParent: null, notice: 'Redone', revision: s.revision + 1, storageOk: persist(board) }); },
+  undo: () => { const s = get(); const board = s.past.at(-1); if (board) { const result = persist(board); if (!result.ok) { set({ storageOk: false, notice: persistFailure(result, 'Undo failed') }); return; } set({ board, past: s.past.slice(0, -1), future: [s.board, ...s.future], selected: [], mode: s.mode === 'element' ? 'select' : s.mode, elementParent: null, notice: 'Undone', revision: s.revision + 1, storageOk: true }); } },
+  redo: () => { const s = get(); const board = s.future[0]; if (board) { const result = persist(board); if (!result.ok) { set({ storageOk: false, notice: persistFailure(result, 'Redo failed') }); return; } set({ board, past: [...s.past, s.board], future: s.future.slice(1), selected: [], mode: s.mode === 'element' ? 'select' : s.mode, elementParent: null, notice: 'Redone', revision: s.revision + 1, storageOk: true }); } },
   clearBoard:()=>{if(get().commit(b=>({...b,structures:[],elements:[],markers:[]}), 'Board cleared. Undo restores all objects.'))set({selected:[],mode:'select',elementParent:null});},
   newBoard: (width, depth) => { get().commit(() => emptyBoard(width, depth), 'New board created. Undo restores the previous board.'); set(s => ({ selected: [], mode: 'select', cameraReset: s.cameraReset + 1 })); },
   load: board => { get().commit(() => board, 'Board loaded'); set(s => ({ selected: [], mode: 'select', cameraReset: s.cameraReset + 1 })); },
-  save: () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(get().board)); set({ notice: 'Board saved in this browser. Export JSON for a portable copy.', storageOk: persist(get().board) }); } catch { set({ storageOk: false, notice: 'Browser save unavailable. Export JSON to keep your board.' }); } },
+  save: () => { try { const board = get().board; const result = persist(board); if (!result.ok) { set({ storageOk: false, notice: persistFailure(result, 'Save failed') }); return; } localStorage.setItem(SAVE_KEY, JSON.stringify(board)); set({ notice: 'Board saved in this browser. Export JSON for a portable copy.', storageOk: true }); } catch { set({ storageOk: false, notice: 'Browser save unavailable. Export JSON to keep your board.' }); } },
 }));
+
+if (typeof window !== 'undefined') window.addEventListener('storage', event => {
+  if (event.key === DRAFT_KEY && event.newValue !== draftSnapshot) useEditor.setState({ storageOk: false, notice: conflictNotice });
+});
 
