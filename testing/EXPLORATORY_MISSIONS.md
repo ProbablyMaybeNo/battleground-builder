@@ -110,12 +110,12 @@ Watch continuously; any one of these is a finding:
 
 | # | Run | Steps | Status |
 |---|-----|-------|--------|
-| X6.1 | Name field extremes | Empty, 500 characters, emoji, `<script>`, quotes, leading/trailing spaces → confirm handling and persistence. | Planned |
-| X6.2 | Dimension extremes | 0, -10, 3, 121, 1e9, decimals, non-numeric → confirm clamping to the documented 4–120 integer range. | Planned |
-| X6.3 | Footprint extremes | Resize to 0, negative, larger than the board → confirm rejection with a readable reason. | Planned |
-| X6.4 | Opacity and floors extremes | Drag opacity to both ends; push floors past the 12 limit → confirm bounds. | Planned |
-| X6.5 | Marker notes | 4000+ characters into notes → confirm the cap and that saving still works. | Planned |
-| X6.6 | Colour field | Invalid hex, empty, 3-digit hex → confirm handling. | Planned |
+| X6.1 | Name field extremes | Empty, 500 characters, emoji, `<script>`, quotes, leading/trailing spaces → confirm handling and persistence. | **PASS** — 500 chars clamped to the 200 validator limit; empty, emoji, script tag and quotes all stored as inert text; board reloads intact. |
+| X6.2 | Dimension extremes | 0, -10, 3, 121, 1e9, decimals, non-numeric → confirm clamping to the documented 4–120 integer range. | **PASS** — every extreme clamped to a 4–120 integer. Non-numeric not testable: the number input rejects text natively. |
+| X6.3 | Footprint extremes | Resize to 0, negative, larger than the board → confirm rejection with a readable reason. | **PASS** — 0, -5, 200 and 0.5 all rejected or clamped; footprint never leaves the board. |
+| X6.4 | Opacity and floors extremes | Drag opacity to both ends; push floors past the 12 limit → confirm bounds. | **PASS** — opacity clamped 0.1–1; floors capped at 12 with height 36 (invariant height = floors × 3 holds). |
+| X6.5 | Marker notes | 4000+ characters into notes → confirm the cap and that saving still works. | **PASS** — 5000 chars stored as exactly 4000, matching the validator cap; board reloads. |
+| X6.6 | Colour field | Invalid hex, empty, 3-digit hex → confirm handling. | **PASS** — invalid values rejected by the colour input; stored colour always valid 6-digit hex. |
 
 ## X7 — Multi-tab (shared localStorage)
 

@@ -45,6 +45,31 @@ async function build(page, from, to) {
   await page.waitForTimeout(350);
 }
 
+
+async function fresh(ctx) {
+  const page = await ctx.newPage();
+  await page.goto(BASE); await page.waitForSelector('canvas');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload(); await page.waitForSelector('canvas'); await page.waitForSelector('.ruler-label');
+  // Force one commit so the draft key exists; it is only written on first edit.
+  const g = page.getByRole('button', { name: 'Toggle grid visibility', exact: true });
+  await g.click(); await page.waitForTimeout(150); await g.click(); await page.waitForTimeout(200);
+  return page;
+}
+async function reveal(page, locator) {
+  if (!(await locator.isVisible().catch(() => false))) {
+    const sum = page.getByText('Dimensions & appearance', { exact: true });
+    if (await sum.isVisible().catch(() => false)) await sum.click();
+  }
+  return locator;
+}
+async function selectStructure(page, bx, by) {
+  await page.getByRole('button', { name: 'Select V', exact: true }).click();
+  const pt = await boardPoint(page, bx, by);
+  await page.mouse.click(pt.x, pt.y);
+  await page.waitForTimeout(250);
+}
+
 const geom = board => (board?.structures ?? []).map(s => `${s.x},${s.y} ${s.parts[0].w}x${s.parts[0].d}`).sort();
 
 const RUNS = {
@@ -94,6 +119,131 @@ const RUNS = {
     const resurrected = afterB.length > 1;
     return { pass: !resurrected,
       detail: `A wiped to ${afterNew.length}; B then wrote ${afterB.length} structures (B had ${bBefore.length} in memory). Wiped board resurrected=${resurrected}` };
+  },
+
+
+  // ---- X6 input mutations -------------------------------------------------
+  'X6.1': async ctx => {
+    const page = await fresh(ctx);
+    await selectStructure(page, 10, 10.5);
+    const name = await reveal(page, page.getByRole('textbox', { name: 'Name', exact: true }));
+    if (!(await name.isVisible().catch(() => false))) { await page.close(); return { pass: false, detail: 'Name field not reachable' }; }
+    const cases = [
+      ['empty', ''],
+      ['500chars', 'A'.repeat(500)],
+      ['emoji', 'Relay station'],
+      ['scripttag', '<script>alert(1)</script>'],
+      ['quotes', 'He said "hi" and more'],
+      ['spaces', '   padded   '],
+    ];
+    const out = [];
+    for (const [label, value] of cases) {
+      await name.fill(value); await name.press('Tab'); await page.waitForTimeout(200);
+      const b = await draft(page);
+      out.push(label + '->len' + String(b.structures[0].name.length));
+    }
+    await page.reload(); await page.waitForSelector('canvas'); await page.waitForTimeout(500);
+    const survived = (await draft(page)) !== null;
+    await shot(page, 'X6.1-names');
+    await page.close();
+    return { pass: survived, detail: 'board reloads after all name mutations=' + survived + '; ' + out.join(' ') };
+  },
+
+  'X6.2': async ctx => {
+    const page = await fresh(ctx);
+    await page.getByRole('button', { name: 'Toggle Board panel', exact: true }).click();
+    const w = await reveal(page, page.getByRole('spinbutton', { name: 'Width', exact: true }));
+    const d = page.getByRole('spinbutton', { name: 'Depth', exact: true });
+    const bad = [];
+    for (const v of ['0', '-10', '3', '121', '999999', '7.5']) { // number inputs reject text natively
+      await w.fill(v); await d.fill(v); await page.waitForTimeout(120);
+      await page.getByRole('button', { name: 'Create blank board', exact: true }).click();
+      await page.waitForTimeout(300);
+      const b = await draft(page);
+      const ok = b && Number.isInteger(b.width) && b.width >= 4 && b.width <= 120
+                   && Number.isInteger(b.depth) && b.depth >= 4 && b.depth <= 120;
+      if (!ok) bad.push(v + ' -> ' + (b ? b.width + 'x' + b.depth : 'null'));
+    }
+    await shot(page, 'X6.2-dimensions');
+    await page.close();
+    return { pass: bad.length === 0, detail: bad.length ? 'out-of-range accepted: ' + bad.join(', ') : 'all extremes clamped to 4-120 integers' };
+  },
+
+  'X6.3': async ctx => {
+    const page = await fresh(ctx);
+    await selectStructure(page, 10, 10.5);
+    const fw = await reveal(page, page.getByRole('spinbutton', { name: 'Footprint width', exact: true }));
+    if (!(await fw.isVisible().catch(() => false))) { await page.close(); return { pass: false, detail: 'Footprint width not reachable' }; }
+    const bad = [];
+    for (const v of ['0', '-5', '200', '0.5']) {
+      await fw.fill(v); await fw.press('Tab'); await page.waitForTimeout(250);
+      const b = await draft(page);
+      const s0 = b.structures[0];
+      const wdt = s0.parts[0].w;
+      const inside = s0.x + wdt <= b.width + 0.001;
+      if (!(wdt >= 0.25 && inside)) bad.push(v + ' -> w=' + wdt + ' at x=' + s0.x + ' on ' + b.width + 'in board');
+    }
+    await shot(page, 'X6.3-footprint');
+    await page.close();
+    return { pass: bad.length === 0, detail: bad.length ? 'invalid footprint accepted: ' + bad.join(', ') : 'all extremes rejected or clamped; footprint stays on board' };
+  },
+
+  'X6.4': async ctx => {
+    const page = await fresh(ctx);
+    await selectStructure(page, 10, 10.5);
+    const bad = [];
+    const slider = page.getByRole('slider', { name: 'Opacity' });
+    for (const v of ['0', '100', '999', '-50']) {
+      await slider.fill(v).catch(() => {});
+      await page.waitForTimeout(180);
+      const o = (await draft(page)).structures[0].opacity;
+      if (!(o >= 0.1 && o <= 1)) bad.push('opacity ' + v + ' -> ' + o);
+    }
+    const inc = page.getByRole('button', { name: 'Increase floors', exact: true });
+    for (let i = 0; i < 20; i++) { if (await inc.isDisabled().catch(() => true)) break; await inc.click(); await page.waitForTimeout(60); }
+    const s0 = (await draft(page)).structures[0];
+    if (!(s0.floors >= 1 && s0.floors <= 12)) bad.push('floors -> ' + s0.floors);
+    if (s0.height !== s0.floors * 3) bad.push('height ' + s0.height + ' != floors ' + s0.floors + ' x3');
+    await shot(page, 'X6.4-opacity-floors');
+    await page.close();
+    return { pass: bad.length === 0, detail: bad.length ? bad.join(', ') : 'opacity clamped 0.1-1; floors capped at ' + s0.floors + ', height ' + s0.height };
+  },
+
+  'X6.5': async ctx => {
+    const page = await fresh(ctx);
+    await page.getByRole('button', { name: 'Select V', exact: true }).click();
+    const pt = await boardPoint(page, 18.5, 19.5);
+    await page.mouse.click(pt.x, pt.y); await page.waitForTimeout(300);
+    const notes = page.getByLabel('Marker notes', { exact: true });
+    if (!(await notes.isVisible().catch(() => false))) { await page.close(); return { pass: false, detail: 'marker notes not reachable (marker not selected)' }; }
+    await notes.fill('N'.repeat(5000)); await notes.press('Tab'); await page.waitForTimeout(300);
+    const b = await draft(page);
+    const len = b.markers[0].notes.length;
+    await page.reload(); await page.waitForSelector('canvas'); await page.waitForTimeout(500);
+    const reloaded = await draft(page);
+    await shot(page, 'X6.5-notes');
+    await page.close();
+    return { pass: len <= 4000 && reloaded !== null,
+      detail: '5000 chars entered -> stored ' + len + '; board reloads=' + (reloaded !== null) + ' (validator cap 4000)' };
+  },
+
+  'X6.6': async ctx => {
+    const page = await fresh(ctx);
+    await selectStructure(page, 10, 10.5);
+    const col = await reveal(page, page.getByLabel('Structure color', { exact: true }));
+    if (!(await col.isVisible().catch(() => false))) { await page.close(); return { pass: false, detail: 'colour field not reachable' }; }
+    const bad = [];
+    for (const v of ['#zzzzzz', '', '#fff', 'red', '#12345678']) {
+      await col.fill(v).catch(() => {});
+      await page.waitForTimeout(180);
+      const c = (await draft(page)).structures[0].color;
+      if (c !== undefined && !/^#[0-9a-f]{6}$/i.test(c)) bad.push((v || '(empty)') + ' -> ' + c);
+    }
+    await page.reload(); await page.waitForSelector('canvas'); await page.waitForTimeout(500);
+    const ok = (await draft(page)) !== null;
+    await shot(page, 'X6.6-colour');
+    await page.close();
+    return { pass: bad.length === 0 && ok, detail: bad.length ? 'invalid colour stored: ' + bad.join(', ') : 'all invalid colours rejected by the input; board reloads' };
   },
 
   // Battle running in A, board edited in B — is the battle snapshot corrupted?

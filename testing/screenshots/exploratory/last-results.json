@@ -1,8 +1,20 @@
 [
   {
-    "id": "X7.4",
+    "id": "X6.2",
     "status": "PASS",
-    "detail": "2nd tab: buildDisabled=false, rulers=2, edited=false; battle runtime unchanged",
+    "detail": "all extremes clamped to 4-120 integers",
+    "pageErrors": []
+  },
+  {
+    "id": "X6.4",
+    "status": "PASS",
+    "detail": "opacity clamped 0.1-1; floors capped at 12, height 36",
+    "pageErrors": []
+  },
+  {
+    "id": "X6.6",
+    "status": "PASS",
+    "detail": "all invalid colours rejected by the input; board reloads",
     "pageErrors": []
   }
 ]
