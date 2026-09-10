@@ -122,6 +122,120 @@ const RUNS = {
   },
 
 
+
+  // ---- X1 workspace load and state transitions ----------------------------
+  'X1.1': async ctx => {
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    await page.goto(BASE); await page.waitForSelector('canvas');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload(); await page.waitForSelector('canvas');
+    await page.waitForSelector('.ruler-label', { timeout: 15000 });
+    await page.waitForTimeout(600);
+    const structures = await page.locator('.terminal-readouts').innerText().catch(() => '');
+    const status = await page.locator('.status-notice').innerText().catch(() => '');
+    await shot(page, 'X1.1-first-load');
+    await page.close();
+    const rendered = /STRUCTURES\s*0?8/.test(structures.replace(/\n/g, ' '));
+    return { pass: rendered && errs.length === 0,
+      detail: 'sample board rendered=' + rendered + ', status="' + status.slice(0, 40) + '", pageErrors=' + errs.length };
+  },
+
+  'X1.2': async ctx => {
+    const page = await fresh(ctx);
+    await build(page, [31.5, 5.5], [34.5, 8.5]);
+    const before = geom(await draft(page));
+    // Reload WITHOUT pressing Save.
+    await page.reload(); await page.waitForSelector('canvas'); await page.waitForTimeout(600);
+    const after = geom(await draft(page));
+    await shot(page, 'X1.2-reload-unsaved');
+    await page.close();
+    return { pass: JSON.stringify(before) === JSON.stringify(after),
+      detail: 'unsaved draft survives reload: ' + before.length + ' -> ' + after.length + ' structures' };
+  },
+
+  'X1.3': async ctx => {
+    const page = await fresh(ctx);
+    await build(page, [31.5, 5.5], [34.5, 8.5]);
+    const populated = geom(await draft(page));
+    await page.getByRole('button', { name: 'Toggle Board panel', exact: true }).click();
+    await page.getByRole('button', { name: 'Create blank board', exact: true }).click();
+    await page.waitForTimeout(350);
+    const cleared = geom(await draft(page));
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
+    await page.waitForTimeout(400);
+    const restored = geom(await draft(page));
+    await shot(page, 'X1.3-newboard-undo');
+    await page.close();
+    const ok = cleared.length === 0 && JSON.stringify(restored) === JSON.stringify(populated);
+    return { pass: ok,
+      detail: 'populated=' + populated.length + ' -> new board=' + cleared.length + ' -> undo=' + restored.length + ' (exact restore=' + (JSON.stringify(restored) === JSON.stringify(populated)) + ')' };
+  },
+
+  'X1.4': async ctx => {
+    const page = await fresh(ctx);
+    await build(page, [31.5, 5.5], [34.5, 8.5]);
+    await page.getByRole('button', { name: 'Save board', exact: true }).click();
+    await page.waitForTimeout(300);
+    const saved = geom(await draft(page));
+    // Diverge after saving.
+    await build(page, [2.5, 2.5], [5.5, 5.5]);
+    const diverged = geom(await draft(page));
+    await page.getByRole('button', { name: 'Toggle Board panel', exact: true }).click();
+    await page.getByRole('button', { name: 'Load browser save', exact: true }).click();
+    await page.waitForTimeout(400);
+    const reloaded = geom(await draft(page));
+    await shot(page, 'X1.4-load-browser-save');
+    await page.close();
+    return { pass: JSON.stringify(reloaded) === JSON.stringify(saved) && diverged.length > saved.length,
+      detail: 'saved=' + saved.length + ', diverged=' + diverged.length + ', after Load browser save=' + reloaded.length + ' (matches saved=' + (JSON.stringify(reloaded) === JSON.stringify(saved)) + ')' };
+  },
+
+  'X1.5': async ctx => {
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    // Make every write throw, as a full quota would.
+    await page.addInitScript(() => {
+      const proto = Object.getPrototypeOf(window.localStorage);
+      const real = proto.setItem;
+      proto.setItem = function (k, v) {
+        if (String(k).startsWith('nexus.')) throw new DOMException('QuotaExceededError', 'QuotaExceededError');
+        return real.call(this, k, v);
+      };
+    });
+    await page.goto(BASE); await page.waitForSelector('canvas');
+    await page.waitForSelector('.ruler-label', { timeout: 15000 });
+    await build(page, [31.5, 5.5], [34.5, 8.5]);
+    const status = await page.locator('.status-notice').innerText().catch(() => '');
+    const localStatus = await page.locator('.local-status').innerText().catch(() => '');
+    const canvasAlive = await page.locator('canvas').isVisible();
+    await shot(page, 'X1.5-storage-blocked');
+    await page.close();
+    const warned = /storage|export|unavailable|back up/i.test(status + ' ' + localStatus);
+    return { pass: warned && canvasAlive && errs.length === 0,
+      detail: 'warned=' + warned + ', app usable=' + canvasAlive + ', pageErrors=' + errs.length + ', status="' + status.slice(0, 60) + '", indicator="' + localStatus.replace(/\n/g, ' ').slice(0, 30) + '"' };
+  },
+
+  'X1.6': async ctx => {
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    await page.goto(BASE); await page.waitForSelector('canvas');
+    await page.evaluate(() => localStorage.setItem('nexus.board.draft.v1', '{ this is not valid json'));
+    await page.reload();
+    const canvasAlive = await page.waitForSelector('canvas', { timeout: 15000 }).then(() => true).catch(() => false);
+    await page.waitForTimeout(700);
+    const status = await page.locator('.status-notice').innerText().catch(() => '');
+    const localStatus = await page.locator('.local-status').innerText().catch(() => '');
+    await shot(page, 'X1.6-corrupt-draft');
+    await page.close();
+    return { pass: canvasAlive && errs.length === 0,
+      detail: 'recovered=' + canvasAlive + ', pageErrors=' + errs.length + ', status="' + status.slice(0, 60) + '", indicator="' + localStatus.replace(/\n/g, ' ').slice(0, 30) + '"' };
+  },
+
   // ---- X6 input mutations -------------------------------------------------
   'X6.1': async ctx => {
     const page = await fresh(ctx);

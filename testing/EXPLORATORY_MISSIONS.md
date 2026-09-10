@@ -61,12 +61,12 @@ Watch continuously; any one of these is a finding:
 
 | # | Run | Steps | Status |
 |---|-----|-------|--------|
-| X1.1 | First load | Clear storage → load → confirm sample board renders, no console errors, status reads ready. | Planned |
-| X1.2 | Reload with work in progress | Build objects → reload without saving → confirm the draft is restored. | Planned |
-| X1.3 | New board discards safely | Populate → New board → confirm cleared → Undo → confirm restored. | Planned |
-| X1.4 | Load browser save after divergence | Save → edit further → Load browser save → confirm the saved version returns, not the edited one. | Planned |
-| X1.5 | Storage unavailable | Block/fill `localStorage` → edit → confirm the app warns and stays usable rather than failing silently. | Planned |
-| X1.6 | Corrupt draft key | Write invalid JSON into `nexus.board.draft.v1` → reload → confirm graceful recovery, not a white screen. | Planned |
+| X1.1 | First load | Clear storage → load → confirm sample board renders, no console errors, status reads ready. | **PASS** — sample board renders (8 structures), status reads ready, 0 page errors. |
+| X1.2 | Reload with work in progress | Build objects → reload without saving → confirm the draft is restored. | **PASS** — unsaved work survives reload intact (9 → 9 structures, identical geometry). |
+| X1.3 | New board discards safely | Populate → New board → confirm cleared → Undo → confirm restored. | **PASS** — 9 → 0 → 9, exact geometry restored by Undo. |
+| X1.4 | Load browser save after divergence | Save → edit further → Load browser save → confirm the saved version returns, not the edited one. | **PASS** — saved 9, diverged to 10, Load browser save returns exactly the saved 9. |
+| X1.5 | Storage unavailable | Block/fill `localStorage` → edit → confirm the app warns and stays usable rather than failing silently. | **PASS** — writes throw QuotaExceededError; app stays usable, warns "Storage unavailable — export JSON to keep your work", indicator flips to EXPORT TO BACK UP. 0 page errors. |
+| X1.6 | Corrupt draft key | Write invalid JSON into `nexus.board.draft.v1` → reload → confirm graceful recovery, not a white screen. | **PASS** — recovers to the sample board, warns "Browser storage unavailable or draft invalid", 0 page errors. No white screen. |
 
 ## X2 — Create → Edit → Refresh → Verify
 

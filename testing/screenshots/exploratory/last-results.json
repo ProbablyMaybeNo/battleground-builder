@@ -1,20 +1,38 @@
 [
   {
-    "id": "X6.2",
+    "id": "X1.1",
     "status": "PASS",
-    "detail": "all extremes clamped to 4-120 integers",
+    "detail": "sample board rendered=true, status=\"Workspace ready. Open Board to start a b\", pageErrors=0",
     "pageErrors": []
   },
   {
-    "id": "X6.4",
+    "id": "X1.2",
     "status": "PASS",
-    "detail": "opacity clamped 0.1-1; floors capped at 12, height 36",
+    "detail": "unsaved draft survives reload: 9 -> 9 structures",
     "pageErrors": []
   },
   {
-    "id": "X6.6",
+    "id": "X1.3",
     "status": "PASS",
-    "detail": "all invalid colours rejected by the input; board reloads",
+    "detail": "populated=9 -> new board=0 -> undo=9 (exact restore=true)",
+    "pageErrors": []
+  },
+  {
+    "id": "X1.4",
+    "status": "PASS",
+    "detail": "saved=9, diverged=10, after Load browser save=9 (matches saved=true)",
+    "pageErrors": []
+  },
+  {
+    "id": "X1.5",
+    "status": "PASS",
+    "detail": "warned=true, app usable=true, pageErrors=0, status=\"Building 04 placed · 4 × 4″. Storage unavailable — export JS\", indicator=\"EXPORT TO BACK UP\"",
+    "pageErrors": []
+  },
+  {
+    "id": "X1.6",
+    "status": "PASS",
+    "detail": "recovered=true, pageErrors=0, status=\"Browser storage unavailable or draft invalid. Use JSON expor\", indicator=\"EXPORT TO BACK UP\"",
     "pageErrors": []
   }
 ]
