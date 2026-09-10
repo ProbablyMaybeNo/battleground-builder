@@ -1,50 +1,20 @@
 [
   {
-    "id": "X3.1",
+    "id": "X7.1",
     "status": "PASS",
-    "detail": "deleted structure had 2 elements; leftovers=0, orphans in storage=0",
+    "detail": "A built 9; B built (4x4 at 2,2 present=true); after A edits again: TabB work survived=true, TabA work present=false, total=10 | A status=\"Another browser tab changed this board. Reload before editing.\" | B status=\"Building 05 placed · 4 × 4″\"",
     "pageErrors": []
   },
   {
-    "id": "X3.2",
+    "id": "X7.3",
     "status": "PASS",
-    "detail": "before=8, after undo=8, after reload=8, duplicates=false",
+    "detail": "A wiped to 0; B then wrote 0 structures (B had 9 in memory). Wiped board resurrected=false",
     "pageErrors": []
   },
   {
-    "id": "X3.3",
+    "id": "X7.2",
     "status": "PASS",
-    "detail": "no Clear board control found in Structures panel; covered by X1.3 (Create blank board) instead",
-    "pageErrors": []
-  },
-  {
-    "id": "X3.4",
-    "status": "PASS",
-    "detail": "panel opened=true, still open after delete=false, stale Delete button=false",
-    "pageErrors": []
-  },
-  {
-    "id": "X5.1",
-    "status": "PASS",
-    "detail": "triple-clicked Save; draft=9 structures, saved copy=9",
-    "pageErrors": []
-  },
-  {
-    "id": "X5.2",
-    "status": "PASS",
-    "detail": "start=8, peak=11, after 20 undos=8, after 20 redos=11 (exact return=true)",
-    "pageErrors": []
-  },
-  {
-    "id": "X5.3",
-    "status": "PASS",
-    "detail": "built 8 rapidly: 8 -> 11, unique ids=true, overlaps=false, readout shows 11",
-    "pageErrors": []
-  },
-  {
-    "id": "X5.5",
-    "status": "PASS",
-    "detail": "drag released off-board: 8 -> 8 structures, status=\"Structures cannot overlap. Place them edge to edge\"",
+    "detail": "A=9 structures, B=9; identical=true",
     "pageErrors": []
   }
 ]

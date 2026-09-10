@@ -4,7 +4,7 @@
 | --- | --- |
 | **Found by** | Exploratory mission **X7.1** (two tabs, edit in both) |
 | **Severity** | **HIGH** |
-| **Status** | 🔴 CONFIRMED — reproducible application defect |
+| **Status** | ✅ **RESOLVED** — fixed in `6106aba`, verified by QA retest in RUN-0010 |
 | **Commit** | `dfae414` (`main`) |
 | **Driver** | Playwright MCP, real Chrome, two tabs on `http://127.0.0.1:5199` |
 | **Found** | 2026-09-09 16:45 PDT |
@@ -107,3 +107,32 @@ The same mechanism also **silently undoes a destructive action**:
 
 This is the inverse of the X7.1 loss and arguably worse: an explicit, deliberate
 destructive action is reverted by another tab without any notice.
+
+
+---
+
+## Retest — 2026-09-10, against fix `6106aba`
+
+`6106aba` "Prevent stale tabs from overwriting board drafts" — `src/state/editor.ts`
+only, 17 insertions / 8 deletions. No files under `testing/` were touched.
+
+| Mission | Previous | Current |
+| --- | --- | --- |
+| X7.1 | FAIL | **PASS** |
+| X7.3 | FAIL | **PASS** |
+| X7.2 | PASS | **PASS** (no regression) |
+
+**Observed after the fix.** Tab B's 4×4 at (2,2) survives. The stale tab's write
+is now **refused** rather than applied, and Tab A shows:
+
+> Another browser tab changed this board. Reload before editing.
+
+So the resolution is detect-and-refuse with an explicit warning, rather than
+silent last-writer-wins. Tab A's own edit is not applied — correct, since its
+in-memory board is stale — and the user is told why.
+
+X7.3: the deliberate board wipe is no longer resurrected by the other tab.
+
+**Regression:** RUN-0010, all 25 automated missions PASS.
+
+**Closed by QA.** The fixing agent did not declare this resolved; this retest did.

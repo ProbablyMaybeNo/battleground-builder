@@ -124,9 +124,9 @@ coordination layer.
 
 | # | Run | Steps | Status |
 |---|-----|-------|--------|
-| X7.1 | Two tabs, edit in both | Open the board in tabs A and B → build in A, build in B → reload both → determine which survives and whether either lost work silently. | **FAIL** — Tab A's next edit silently destroys Tab B's work; Tab B keeps displaying it, with a success message, until reloaded. No warning. `BUG-20260909-1645` |
+| X7.1 | Two tabs, edit in both | Open the board in tabs A and B → build in A, build in B → reload both → determine which survives and whether either lost work silently. | **PASS** (was FAIL) — retested against fix `6106aba`. Tab B's work survives; the stale tab's write is refused with "Another browser tab changed this board. Reload before editing." |
 | X7.2 | Save in A, reload B | Save in A → reload B → confirm B shows A's board or a clear conflict, not a silent mix. | **PASS** — B loads A's board identically (9 structures, same geometry). |
-| X7.3 | New board in A while B edits | New board in A → continue editing in B → reload both → check for cross-contamination. | **FAIL** — A's New Board wipes to 0; B's next edit writes back its stale 10-structure board. The wipe is silently undone. Same root mechanism as `BUG-20260909-1645`. |
+| X7.3 | New board in A while B edits | New board in A → continue editing in B → reload both → check for cross-contamination. | **PASS** (was FAIL) — retested against fix `6106aba`. The wipe is no longer resurrected by the stale tab. |
 | X7.4 | Battle in one tab, edit in the other | Start a battle in A, edit the board in B → confirm the battle snapshot is not corrupted. | **INCONCLUSIVE** — battle runtime unchanged, but the demo board is 18×18, too small for the ruler-based coordinate helper (needs ≥21″ wide), so tab B never actually edited. Needs a re-run with a larger board. |
 
 ## X8 — Battle lifecycle

@@ -1,0 +1,904 @@
+{
+  "runId": "RUN-0010",
+  "startedAt": "2026-09-10T07:18:58.457Z",
+  "finishedAt": "2026-09-10T07:20:31.648Z",
+  "durationMs": 93191,
+  "project": "battleground-builder",
+  "appVersion": "1.0.0",
+  "tier": "full",
+  "isRetest": false,
+  "git": {
+    "sha": "e9c5ccccee3023ed1affc70ac489a6e11ae7d428",
+    "shortSha": "e9c5ccc",
+    "branch": "main",
+    "dirty": true,
+    "dirtyFiles": 28
+  },
+  "server": {
+    "mode": "reused",
+    "port": 5199,
+    "baseUrl": "http://127.0.0.1:5199",
+    "warning": "A server was already listening on the QA port. QA did not start it and cannot prove it is serving the tested commit."
+  },
+  "playwrightExitCode": 0,
+  "totals": {
+    "total": 25,
+    "PASS": 25,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "id": "BRD-001",
+      "name": "Create a 36x36 inch board and confirm the 1 inch grid and coordinate system",
+      "system": "Board",
+      "severity": "CRITICAL",
+      "spec": "missions/brd.spec.ts",
+      "purpose": "The grid is the coordinate system the simulation queries. If board dimensions and grid cells disagree, every downstream position is wrong.",
+      "preconditions": [
+        "Application loads",
+        "Browser storage available"
+      ],
+      "steps": [
+        "Open the application",
+        "Open the Board panel",
+        "Set width to 36 and depth to 36",
+        "Create a blank board",
+        "Toggle grid visibility off and on",
+        "Toggle grid snapping off and on",
+        "Build a 1x1 structure at a known grid coordinate"
+      ],
+      "expected": "Persisted board reports width 36 and depth 36 with an empty object set. Grid visibility and snap toggles persist to the model. A structure drawn at grid cell (5,5) is stored at exactly x=5, y=5 with a 1x1 footprint.",
+      "covers": [
+        "README DoD 2",
+        "README DoD 3"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Create a 36x36 inch board and confirm the 1 inch grid and coordinate system",
+      "error": "",
+      "durationMs": 4121,
+      "evidence": [
+        "testing/screenshots/RUN-0010/BRD-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "BRD-002",
+      "name": "Board dimension bounds are enforced and the grid follows non-square boards",
+      "system": "Board",
+      "severity": "HIGH",
+      "spec": "missions/brd.spec.ts",
+      "purpose": "parseBoard accepts 4-120 inch integer dimensions. The editor must not be able to create a board its own validator would reject.",
+      "preconditions": [
+        "Application loads"
+      ],
+      "steps": [
+        "Create a 48x24 board",
+        "Confirm the persisted model and that it survives a reload",
+        "Attempt dimensions below and above the documented 4-120 range",
+        "Confirm the resulting board is still within range"
+      ],
+      "expected": "A 48x24 board persists and reloads intact. Out-of-range dimensions never reach the model; the stored board always satisfies 4 <= width,depth <= 120 as integers.",
+      "covers": [
+        "README DoD 2"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Board dimension bounds are enforced and the grid follows non-square boards",
+      "error": "",
+      "durationMs": 4322,
+      "evidence": [
+        "testing/screenshots/RUN-0010/BRD-002-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "BLD-001",
+      "name": "Right-drag builds an exact snapped footprint with a live size readout",
+      "system": "Build",
+      "severity": "CRITICAL",
+      "spec": "missions/bld.spec.ts",
+      "purpose": "The primary creation gesture. A footprint that does not match the drag makes the editor untrustworthy for tactical design.",
+      "preconditions": [
+        "Blank 36x36 board",
+        "Top-down camera"
+      ],
+      "steps": [
+        "Enter Build mode",
+        "Right-drag across a known 6x8 inch region",
+        "Read the live dimension readout mid-drag",
+        "Release",
+        "Repeat for a second structure type"
+      ],
+      "expected": "The readout shows 6 x 8 inches during the drag. The persisted structure has the exact origin and a 6x8 footprint, and structure count increments by one per drag.",
+      "covers": [
+        "README DoD 5",
+        "README DoD 6",
+        "README DoD 7",
+        "README DoD 8",
+        "README DoD 9",
+        "README DoD 10"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Right-drag builds an exact snapped footprint with a live size readout",
+      "error": "",
+      "durationMs": 4501,
+      "evidence": [
+        "testing/screenshots/RUN-0010/BLD-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "BLD-002",
+      "name": "Overlapping placement is rejected and edge-to-edge placement is allowed",
+      "system": "Build",
+      "severity": "HIGH",
+      "spec": "missions/bld.spec.ts",
+      "purpose": "Overlap rules define occupancy for the simulation. A silently accepted overlap corrupts line-of-sight and movement queries.",
+      "preconditions": [
+        "Blank 36x36 board",
+        "Top-down camera"
+      ],
+      "steps": [
+        "Build a building",
+        "Attempt to build a second building overlapping the first",
+        "Confirm the rejection and its message",
+        "Build a second building sharing an edge",
+        "Confirm it is accepted"
+      ],
+      "expected": "The overlapping attempt creates nothing and surfaces a readable refusal. The edge-to-edge attempt is accepted, leaving exactly two structures.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Overlapping placement is rejected and edge-to-edge placement is allowed",
+      "error": "",
+      "durationMs": 3734,
+      "evidence": [
+        "testing/screenshots/RUN-0010/BLD-002-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "STR-001",
+      "name": "Full structure edit lifecycle: select, move, resize, recolour, opacity, delete",
+      "system": "Structures",
+      "severity": "CRITICAL",
+      "spec": "missions/str.spec.ts",
+      "purpose": "These are the core editor operations named as required functionality in the brief.",
+      "preconditions": [
+        "Seeded board with one known building"
+      ],
+      "steps": [
+        "Select the structure",
+        "Change position X through the inspector",
+        "Change footprint width",
+        "Change colour",
+        "Change opacity",
+        "Duplicate",
+        "Delete the duplicate"
+      ],
+      "expected": "Every edit is reflected exactly in the persisted model, the duplicate is a distinct id in free space, and deletion removes only the duplicate.",
+      "covers": [
+        "README DoD 13",
+        "README DoD 14",
+        "README DoD 15",
+        "README DoD 16",
+        "README DoD 17",
+        "README DoD 18",
+        "README DoD 20",
+        "README DoD 21"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Full structure edit lifecycle: select, move, resize, recolour, opacity, delete",
+      "error": "",
+      "durationMs": 3001,
+      "evidence": [
+        "testing/screenshots/RUN-0010/STR-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "STR-002",
+      "name": "Change structure floor, close, reopen: floor persists and height equals floors times three",
+      "system": "Structures",
+      "severity": "HIGH",
+      "spec": "missions/str.spec.ts",
+      "purpose": "The workflow named in the QA brief. Building height is a validated invariant (height = floors * 3) that the simulation relies on for elevation.",
+      "preconditions": [
+        "Seeded board with one known building at floor count 1"
+      ],
+      "steps": [
+        "Select the structure",
+        "Increase floors from 1 to 2",
+        "Confirm geometry and model update",
+        "Close the structure panel",
+        "Reselect the structure",
+        "Confirm the floor count still reads 2"
+      ],
+      "expected": "Floors reads 2 and height is exactly 6 inches both immediately and after deselect/reselect, and the value survives a page reload.",
+      "covers": [
+        "README DoD 19"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Change structure floor, close, reopen: floor persists and height equals floors times three",
+      "error": "",
+      "durationMs": 4631,
+      "evidence": [
+        "testing/screenshots/RUN-0010/STR-002-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "STR-003",
+      "name": "Join two touching buildings preserves the footprint and attached elements",
+      "system": "Structures",
+      "severity": "MEDIUM",
+      "spec": "missions/str.spec.ts",
+      "purpose": "Join rewrites parent ids and re-bases element coordinates. A mistake here silently detaches doors and windows.",
+      "preconditions": [
+        "Two edge-sharing buildings of equal floor count, each with a doorway"
+      ],
+      "steps": [
+        "Select both buildings",
+        "Join them",
+        "Confirm one structure remains",
+        "Confirm total footprint area is unchanged",
+        "Confirm both doorways are still attached to the surviving structure"
+      ],
+      "expected": "One structure remains carrying both footprint parts, total area is unchanged, and both elements reference the surviving parent with their world positions preserved.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Join two touching buildings preserves the footprint and attached elements",
+      "error": "",
+      "durationMs": 2668,
+      "evidence": [
+        "testing/screenshots/RUN-0010/STR-003-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "ELM-001",
+      "name": "Add doorway, window, access point and wall; all four are stored in the model",
+      "system": "Elements",
+      "severity": "HIGH",
+      "spec": "missions/elm.spec.ts",
+      "purpose": "The brief is explicit that these are real board elements the simulation will query, not decorative buttons.",
+      "preconditions": [
+        "Seeded board with one known building"
+      ],
+      "steps": [
+        "Select the building",
+        "Add a doorway on an edge",
+        "Add a window on an edge",
+        "Add an access point",
+        "Add a wall element",
+        "Reload the page"
+      ],
+      "expected": "Four elements persist with distinct ids, correct types, the correct parent id, a valid side, and a floor within the parent's floor count. All four survive reload.",
+      "covers": [
+        "README DoD 22",
+        "README DoD 23",
+        "README DoD 24",
+        "README DoD 25"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Add doorway, window, access point and wall; all four are stored in the model",
+      "error": "",
+      "durationMs": 3595,
+      "evidence": [
+        "testing/screenshots/RUN-0010/ELM-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "ELM-002",
+      "name": "An opening attached to an interior wall stays attached when the wall moves",
+      "system": "Elements",
+      "severity": "HIGH",
+      "spec": "missions/elm.spec.ts",
+      "purpose": "reconcileWallAttachments is the most intricate invariant in the domain layer and the easiest to regress.",
+      "preconditions": [
+        "Seeded board with a building containing an interior wall and an attached doorway"
+      ],
+      "steps": [
+        "Confirm the doorway records a wallId",
+        "Move the parent structure",
+        "Confirm the doorway is still on the wall",
+        "Widen the wall",
+        "Confirm the doorway remains within the wall span"
+      ],
+      "expected": "The doorway keeps its wallId, stays co-linear with its wall, and remains inside the wall span through both operations. No validation error is raised.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "An opening attached to an interior wall stays attached when the wall moves",
+      "error": "",
+      "durationMs": 4023,
+      "evidence": [
+        "testing/screenshots/RUN-0010/ELM-002-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "MRK-001",
+      "name": "Place all five marker kinds including a multi-cell deployment zone",
+      "system": "Objects",
+      "severity": "HIGH",
+      "spec": "missions/mrk.spec.ts",
+      "purpose": "Markers carry objective, terminal and deployment semantics the simulation depends on.",
+      "preconditions": [
+        "Blank 36x36 board",
+        "Top-down camera"
+      ],
+      "steps": [
+        "Enter Place mode",
+        "Place an objective, terminal, point of interest and loot cache",
+        "Drag a deployment zone across multiple grid cells",
+        "Rename one marker",
+        "Delete it and undo"
+      ],
+      "expected": "Five markers persist with correct types and unique ids. The objective is square (d equals w) per the model's own rule. The deployment zone spans more than one cell. Rename persists; delete then undo restores it.",
+      "covers": [
+        "README DoD 26",
+        "README DoD 27",
+        "README DoD 28",
+        "README DoD 29",
+        "README DoD 30",
+        "README DoD 31"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Place all five marker kinds including a multi-cell deployment zone",
+      "error": "",
+      "durationMs": 4384,
+      "evidence": [
+        "testing/screenshots/RUN-0010/MRK-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "SEL-001",
+      "name": "Selection works across structures and markers and empty space deselects",
+      "system": "Selection",
+      "severity": "HIGH",
+      "spec": "missions/sel.spec.ts",
+      "purpose": "The brief requires one consistent selection model. Ambiguous selection makes every other editing test unreliable.",
+      "preconditions": [
+        "Seeded board with one building and one marker"
+      ],
+      "steps": [
+        "Click the structure and confirm its inspector opens",
+        "Click the marker and confirm the inspector switches",
+        "Click empty board space",
+        "Confirm the selection clears"
+      ],
+      "expected": "Each click selects exactly the intended object and shows the matching contextual panel; clicking empty space clears the selection and closes the inspector.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Selection works across structures and markers and empty space deselects",
+      "error": "",
+      "durationMs": 2281,
+      "evidence": [
+        "testing/screenshots/RUN-0010/SEL-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "HIS-001",
+      "name": "Undo and redo across a mixed operation sequence return exact prior states",
+      "system": "History",
+      "severity": "CRITICAL",
+      "spec": "missions/his.spec.ts",
+      "purpose": "Undo is required functionality and is the safety net for every other editing operation.",
+      "preconditions": [
+        "Blank 36x36 board"
+      ],
+      "steps": [
+        "Record the empty board state",
+        "Perform a sequence of builds, edits and marker placements, snapshotting after each",
+        "Undo back to the start, comparing against each snapshot",
+        "Redo forward to the end, comparing again"
+      ],
+      "expected": "Every undo step reproduces the recorded prior state exactly, and every redo step reproduces the recorded forward state exactly.",
+      "covers": [
+        "README DoD 32"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Undo and redo across a mixed operation sequence return exact prior states",
+      "error": "",
+      "durationMs": 6705,
+      "evidence": [
+        "testing/screenshots/RUN-0010/HIS-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "HIS-002",
+      "name": "Copy, cut and paste round-trip preserves geometry and child elements",
+      "system": "History",
+      "severity": "MEDIUM",
+      "spec": "missions/his.spec.ts",
+      "purpose": "Clipboard operations duplicate ids and re-parent elements; errors here produce orphaned or shared-id elements.",
+      "preconditions": [
+        "Seeded board with one building carrying a doorway"
+      ],
+      "steps": [
+        "Select the building",
+        "Copy and paste",
+        "Confirm the pasted copy has new ids and its own doorway",
+        "Cut the copy",
+        "Confirm it and its element are removed",
+        "Paste again"
+      ],
+      "expected": "Paste produces a structure with a new id, identical footprint dimensions, and its own doorway with a new id parented to the copy. Cut removes both. All ids across the board remain unique.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Copy, cut and paste round-trip preserves geometry and child elements",
+      "error": "",
+      "durationMs": 2489,
+      "evidence": [
+        "testing/screenshots/RUN-0010/HIS-002-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "PER-001",
+      "name": "Save board, reload the page, board is identical",
+      "system": "Persistence",
+      "severity": "CRITICAL",
+      "spec": "missions/per.spec.ts",
+      "purpose": "Losing a board is the worst realistic failure in an editor.",
+      "preconditions": [
+        "A populated board"
+      ],
+      "steps": [
+        "Populate a board with structures, elements and markers",
+        "Save the board",
+        "Reload the page",
+        "Compare the restored board with the pre-reload board",
+        "Create a blank board and load the browser save"
+      ],
+      "expected": "The board after reload is deeply equal to the board before it, and loading the browser save after clearing restores the same board exactly.",
+      "covers": [
+        "README DoD 33",
+        "README DoD 34"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Save board, reload the page, board is identical",
+      "error": "",
+      "durationMs": 2607,
+      "evidence": [
+        "testing/screenshots/RUN-0010/PER-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "PER-002",
+      "name": "Export JSON, start a new board, import, board is identical",
+      "system": "Persistence",
+      "severity": "CRITICAL",
+      "spec": "missions/per.spec.ts",
+      "purpose": "JSON export is the only portable copy a designer has; the round-trip must be lossless.",
+      "preconditions": [
+        "A populated board"
+      ],
+      "steps": [
+        "Populate a board",
+        "Export JSON to a file",
+        "Create a blank board",
+        "Import the exported file",
+        "Compare against the pre-export board"
+      ],
+      "expected": "The imported board is deeply equal to the exported board, including elements, markers, per-type styles and grid configuration.",
+      "covers": [
+        "README DoD 33",
+        "README DoD 34",
+        "README DoD 35"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Export JSON, start a new board, import, board is identical",
+      "error": "",
+      "durationMs": 2284,
+      "evidence": [
+        "testing/screenshots/RUN-0010/PER-002-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "PER-003",
+      "name": "Malformed and out-of-spec board JSON is rejected with a readable error",
+      "system": "Persistence",
+      "severity": "HIGH",
+      "spec": "missions/per.spec.ts",
+      "purpose": "parseBoard is the trust boundary for imported files. Accepting an invalid board would let corrupt state reach the simulation.",
+      "preconditions": [
+        "Any board loaded"
+      ],
+      "steps": [
+        "Import a file that is not JSON",
+        "Import valid JSON with an unsupported version",
+        "Import a board whose building height contradicts its floor count",
+        "Import a board with overlapping structures",
+        "Import a board with duplicate object ids"
+      ],
+      "expected": "Every invalid file is refused with a readable message and leaves the current board untouched. No invalid board reaches storage.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Malformed and out-of-spec board JSON is rejected with a readable error",
+      "error": "",
+      "durationMs": 1870,
+      "evidence": [
+        "testing/screenshots/RUN-0010/PER-003-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "CAM-001",
+      "name": "Orbit, pan, zoom and reset never mutate board data",
+      "system": "Camera",
+      "severity": "HIGH",
+      "spec": "missions/cam.spec.ts",
+      "purpose": "Camera input shares the canvas with build and select gestures. Navigation leaking into the model would corrupt boards during ordinary use.",
+      "preconditions": [
+        "A populated board"
+      ],
+      "steps": [
+        "Record the board state",
+        "Left-drag to orbit",
+        "Middle-drag to pan",
+        "Wheel to zoom",
+        "Apply each camera preset",
+        "Reset to isometric",
+        "Compare the board state"
+      ],
+      "expected": "The persisted board is byte-identical before and after all camera interaction, and the canvas still renders.",
+      "covers": [
+        "README DoD 4"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Orbit, pan, zoom and reset never mutate board data",
+      "error": "",
+      "durationMs": 5375,
+      "evidence": [
+        "testing/screenshots/RUN-0010/CAM-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "DEP-001",
+      "name": "Deploy units from the content library into the battle setup",
+      "system": "Deployment",
+      "severity": "HIGH",
+      "spec": "missions/dep.spec.ts",
+      "purpose": "The handover point between the board editor and the simulation. Positions established here feed every movement and range query.",
+      "preconditions": [
+        "A board with a building and a platform",
+        "An imported content library with two teams"
+      ],
+      "steps": [
+        "Import a content library",
+        "Open the Battle panel and begin setup",
+        "Confirm board editing is locked during setup",
+        "Arm placement and confirm a blocked cell refuses deployment",
+        "Deploy a unit on free ground",
+        "Deploy a second unit onto the platform",
+        "Save the setup and reload"
+      ],
+      "expected": "Blocked cells refuse deployment while free cells accept it, deployed positions persist with the correct elevation, per-unit stat edits stay independent of the library profile, and the setup survives reload.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Deploy units from the content library into the battle setup",
+      "error": "",
+      "durationMs": 6111,
+      "evidence": [
+        "testing/screenshots/RUN-0010/DEP-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "SIM-001",
+      "name": "An eliminated unit cannot act and leaves the activation queue",
+      "system": "Battle",
+      "severity": "CRITICAL",
+      "spec": "missions/sim.spec.ts",
+      "purpose": "Named explicitly in the QA brief as a critical failure class. A dead unit that still acts invalidates every simulation result.",
+      "preconditions": [
+        "Demo battle running with known unit health"
+      ],
+      "steps": [
+        "Start the demo battle",
+        "Attack one enemy unit with manual dice until its health reaches zero",
+        "Confirm it is recorded as eliminated",
+        "Attempt to select and activate the eliminated unit",
+        "Advance to the next round",
+        "Confirm the eliminated unit is absent from the activation queue"
+      ],
+      "expected": "The unit reaches zero health, is recorded in the eliminated list, cannot be activated, and does not appear among activatable units in the following round.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "An eliminated unit cannot act and leaves the activation queue",
+      "error": "",
+      "durationMs": 5238,
+      "evidence": [
+        "testing/screenshots/RUN-0010/SIM-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "SIM-002",
+      "name": "Save and resume mid-activation preserves action points, health and pending state",
+      "system": "Battle",
+      "severity": "CRITICAL",
+      "spec": "missions/sim.spec.ts",
+      "purpose": "The runtime claims complete pending-state preservation. If a resume silently refunds an action or a wound, simulation results are not reproducible.",
+      "preconditions": [
+        "Demo battle running"
+      ],
+      "steps": [
+        "Start the demo battle",
+        "Activate a unit and spend an action on a resolved attack",
+        "Pause and save",
+        "Reload the page",
+        "Load the saved battle",
+        "Compare the full runtime state",
+        "Resume and end the activation"
+      ],
+      "expected": "The runtime state after reload and load is deeply equal to the state at save, including spent actions, damaged health, round, turn index and activation record. Resuming continues rather than restarting the activation.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Save and resume mid-activation preserves action points, health and pending state",
+      "error": "",
+      "durationMs": 4213,
+      "evidence": [
+        "testing/screenshots/RUN-0010/SIM-002-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "VIS-001",
+      "name": "A structure is actually drawn at the board coordinates it was placed at",
+      "system": "Rendering",
+      "severity": "CRITICAL",
+      "spec": "missions/vis.spec.ts",
+      "purpose": "Every data assertion in this suite would pass for a structure that is recorded correctly and rendered nowhere. This reads the pixels actually painted at a known board coordinate.",
+      "preconditions": [
+        "Blank 36x36 board",
+        "Top-down camera"
+      ],
+      "steps": [
+        "Sample the empty board inside the target footprint and at a control cell",
+        "Build a 6x6 structure across known grid cells",
+        "Sample both points again",
+        "Delete the structure",
+        "Sample the footprint again"
+      ],
+      "expected": "The render changes materially inside the footprint and not at the control cell. After deletion the footprint returns to its empty-board appearance, leaving no ghost geometry.",
+      "covers": [
+        "README DoD 10"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "A structure is actually drawn at the board coordinates it was placed at",
+      "error": "",
+      "durationMs": 4951,
+      "evidence": [
+        "testing/screenshots/RUN-0010/VIS-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "VIS-002",
+      "name": "A structure colour change is actually visible on the board",
+      "system": "Rendering",
+      "severity": "HIGH",
+      "spec": "missions/vis.spec.ts",
+      "purpose": "Confirms an edit reaches the material, not just the data model. A stored colour that never repaints is invisible to data assertions.",
+      "preconditions": [
+        "Seeded board with one known building",
+        "Top-down camera"
+      ],
+      "steps": [
+        "Sample the rendered structure",
+        "Select it",
+        "Change its colour to a strongly red hue",
+        "Sample again"
+      ],
+      "expected": "The rendered patch changes materially and becomes red-dominant, matching the recorded colour.",
+      "covers": [
+        "README DoD 20"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "A structure colour change is actually visible on the board",
+      "error": "",
+      "durationMs": 2912,
+      "evidence": [
+        "testing/screenshots/RUN-0010/VIS-002-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "VIS-003",
+      "name": "A placed marker is actually drawn on the board",
+      "system": "Rendering",
+      "severity": "HIGH",
+      "spec": "missions/vis.spec.ts",
+      "purpose": "Markers carry objective and deployment semantics. One that is stored but not drawn is unusable for board design.",
+      "preconditions": [
+        "Blank 36x36 board",
+        "Top-down camera"
+      ],
+      "steps": [
+        "Sample the empty board at the target cell",
+        "Place an objective there",
+        "Sample again"
+      ],
+      "expected": "The render changes materially at the marker position.",
+      "covers": [
+        "README DoD 26"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "A placed marker is actually drawn on the board",
+      "error": "",
+      "durationMs": 2637,
+      "evidence": [
+        "testing/screenshots/RUN-0010/VIS-003-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "UI-001",
+      "name": "Workspace mode indicator and hint are fully readable at desktop widths",
+      "system": "Workspace UI",
+      "severity": "MEDIUM",
+      "spec": "missions/ui.spec.ts",
+      "purpose": "The brief requires that the active mode is always obvious and the user never has to guess what clicking or dragging will do. Text that is painted off-screen fails that regardless of what the DOM contains.",
+      "preconditions": [
+        "Blank 36x36 board"
+      ],
+      "steps": [
+        "Load the workspace at 1440x900",
+        "Measure the mode badge, hint and strip against the viewport and the navigation rail",
+        "Repeat at 1024x800"
+      ],
+      "expected": "The mode badge, hint and strip are wholly inside the viewport and none of them is obscured by the navigation rail, at both desktop widths.",
+      "covers": [],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Workspace mode indicator and hint are fully readable at desktop widths",
+      "error": "",
+      "durationMs": 1329,
+      "evidence": [
+        "testing/screenshots/RUN-0010/UI-001-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    {
+      "id": "UI-002",
+      "name": "Board readouts, status bar and quick tools stay on screen at desktop widths",
+      "system": "Workspace UI",
+      "severity": "MEDIUM",
+      "spec": "missions/ui.spec.ts",
+      "purpose": "The persistent workspace chrome carries board dimensions, coordinates and the save state. If any of it is clipped the user loses the readouts the editor depends on.",
+      "preconditions": [
+        "Blank 36x36 board"
+      ],
+      "steps": [
+        "Load the workspace at 1440x900",
+        "Measure the readouts, quick tools, status bar and toolbar against the viewport",
+        "Check the document does not scroll horizontally",
+        "Repeat at 1024x800"
+      ],
+      "expected": "All four regions are wholly inside the viewport and unobscured, and the page never scrolls horizontally at desktop widths.",
+      "covers": [
+        "README responsive design"
+      ],
+      "status": "PASS",
+      "previousStatus": "PASS",
+      "headline": "Board readouts, status bar and quick tools stay on screen at desktop widths",
+      "error": "",
+      "durationMs": 1279,
+      "evidence": [
+        "testing/screenshots/RUN-0010/UI-002-qa-final-view.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "inherited": [],
+  "escalated": [],
+  "event": "TEST_RUN_COMPLETE",
+  "summary": "TEST_RUN_COMPLETE\nRun: RUN-0010\nCommit: e9c5ccc (working tree dirty)\n\nTOTAL: 25\nPASS: 25\nFAIL: 0\nBLOCKED: 0\nSKIPPED: 0\n\nFull report:\ntesting/reports/RUN-0010.md"
+}

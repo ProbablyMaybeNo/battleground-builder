@@ -73,6 +73,42 @@ async function selectStructure(page, bx, by) {
 const geom = board => (board?.structures ?? []).map(s => `${s.x},${s.y} ${s.parts[0].w}x${s.parts[0].d}`).sort();
 
 const RUNS = {
+
+  // X7.1 — two tabs, edit in both. Scripted retest of BUG-20260909-1645.
+  'X7.1': async ctx => {
+    const A = await ctx.newPage(); await A.goto(BASE); await A.waitForSelector('canvas');
+    await A.evaluate(() => localStorage.clear());
+    await A.reload(); await A.waitForSelector('canvas'); await A.waitForSelector('.ruler-label');
+    await build(A, [31.5, 5.5], [34.5, 8.5]);          // Tab A: 4x4 at 31,5
+    const afterA1 = geom(await draft(A));
+
+    const B = await ctx.newPage(); await B.goto(BASE); await B.waitForSelector('canvas');
+    await B.waitForSelector('.ruler-label'); await B.waitForTimeout(400);
+    await build(B, [2.5, 2.5], [5.5, 5.5]);            // Tab B: 4x4 at 2,2
+    const afterB = geom(await draft(B));
+    const bMade = afterB.includes('2,2 4x4');
+
+    // Tab A, never reloaded, edits again. This is the overwrite moment.
+    await build(A, [16.5, 30.5], [18.5, 32.5]);        // Tab A: 3x3 at 16,30
+    await A.waitForTimeout(400);
+    const final = geom(await draft(A));
+
+    const tabBWorkSurvived = final.includes('2,2 4x4');
+    const tabAWorkPresent = final.includes('16,30 3x3');
+    const aNotice = await A.locator('.status-notice').innerText().catch(() => '');
+    const bNotice = await B.locator('.status-notice').innerText().catch(() => '');
+    await shot(A, 'X7.1-retest-tabA-final');
+    await shot(B, 'X7.1-retest-tabB-final');
+    await A.close(); await B.close();
+
+    return {
+      pass: bMade && tabBWorkSurvived,
+      detail: 'A built ' + afterA1.length + '; B built (4x4 at 2,2 present=' + bMade + '); after A edits again: TabB work survived=' + tabBWorkSurvived
+        + ', TabA work present=' + tabAWorkPresent + ', total=' + final.length
+        + ' | A status="' + aNotice.slice(0, 70) + '" | B status="' + bNotice.slice(0, 70) + '"',
+    };
+  },
+
   // Save in A, reload B — does B show A's board, or silently mix?
   'X7.2': async ctx => {
     const A = await ctx.newPage(); await A.goto(BASE); await A.waitForSelector('canvas');
