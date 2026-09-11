@@ -15,8 +15,8 @@ export function footprintGeometry(parts: Rect[], height: number) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3)); g.computeVertexNormals(); return g;
 }
 export function gridGeometry(width: number, depth: number, major = false) {
-  const vs: number[] = []; for (let x = 0; x <= width; x++) if ((x % 5 === 0) === major) vs.push(x, 0.015, 0, x, 0.015, depth);
-  for (let y = 0; y <= depth; y++) if ((y % 5 === 0) === major) vs.push(0, 0.015, y, width, 0.015, y);
+  const vs: number[] = []; for (let x = 0; x <= width; x++) if ((x % 6 === 0) === major) vs.push(x, 0.015, 0, x, 0.015, depth);
+  for (let y = 0; y <= depth; y++) if ((y % 6 === 0) === major) vs.push(0, 0.015, y, width, 0.015, y);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vs, 3)); return g;
 }
 
