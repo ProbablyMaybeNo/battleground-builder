@@ -28,11 +28,11 @@ function BattleSetupGuide({hasLibrary,hasTeams,hasSelection}:{hasLibrary:boolean
     {label:'Build your library', done:hasLibrary},
     {label:'Choose one or more teams', done:hasSelection},
     {label:'Deploy units on the board', done:false},
-    {label:'Run the battle', done:false},
+    {label:'Configure rules and start', done:false},
   ];
   return <section className="battle-setup-guide" aria-label="Battle setup sequence">
     <div className="section-label">SETUP SEQUENCE</div>
-    <ol>{steps.map((step,index)=><li key={step.label} className={step.done?'complete':index===(hasLibrary&&hasTeams?2:hasLibrary?1:0)?'current':''}>
+    <ol>{steps.map((step,index)=><li key={step.label} className={step.done?'complete':index===(hasSelection?2:hasLibrary?1:0)?'current':''} aria-current={!step.done&&index===(hasSelection?2:hasLibrary?1:0)?'step':undefined}>
       <span className="battle-step-index" aria-hidden="true">{step.done?'✓':index+1}</span><span>{step.label}</span>
     </li>)}</ol>
     {!hasLibrary && <><p className="hint">Start in the Game library by creating a stat, unit, and team. Your saved content stays available for every battle.</p><Action className="full" onClick={openLibrary}><Users size={15}/>Open game library</Action></>}
