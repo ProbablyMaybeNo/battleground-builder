@@ -19,4 +19,11 @@ Branch: ui-ux-live. Original board and simulation mechanics retained.
 - Temporary viewport override reset afterwards.
 
 ## Remaining acceptance coverage
-This checkpoint does not establish completion of the entire audit. A full live battle setup/play/save/resume walkthrough, all authoring dialogs, long-name/large-library stress checks, clean-display contrast measurements, and reduced-motion runtime checks remain. Section collapse preferences currently last only while their panel stays mounted. Independent engine QA remains separate.
+This checkpoint does not establish completion of the entire audit. Long-name/large-library stress checks, exhaustive authoring-dialog coverage, quantitative clean-display contrast measurements, and reduced-motion runtime checks remain. Independent engine QA remains separate.
+
+## Follow-up checkpoint
+- Library search and section collapse, Structures tab and category disclosures now survive panel switches within the page session.
+- Clean display explains why glow is disabled and preserves the saved glow/texture choices.
+- Browser verified retained Stats search/collapse and Terrain collapse across Camera panel switches; clean display was inspected visually and the original glow setting restored.
+- Ten Playwright tests passed: authoringWindows (1), batch4 (3), batch1Authoring (1), equipment (1), content (2), panelOverview (2). This covers battle pause/save/resume and victory, content persistence, authoring draft/focus behavior, and menu overviews at 1440 and 1024 widths.
+- Production build passed with the existing bundle-size warning. Independent engine QA remains separate.

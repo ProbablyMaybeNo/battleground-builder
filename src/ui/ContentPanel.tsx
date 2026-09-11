@@ -51,6 +51,7 @@ let draftRevision = 0;
 let persistedRevision = 0;
 let draftSavePromise: Promise<void> | null = null;
 let draftError = '';
+const libraryUiState: { collapsed: Record<string, boolean>; queries: Record<string, string> } = { collapsed: {}, queries: {} };
 
 function queueDraftSave(value: ContentDocument): Promise<void> {
   sessionDraft = structuredClone(value);
@@ -251,16 +252,16 @@ export default function ContentPanel() {
 }
 
 function LibrarySection({ label, entries, selected, busy, onAdd, onSelect, onEdit, onRemove, onDuplicate, renderDetails }: { label: string; entries: Array<{ id: string; name: string }>; selected: string; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onEdit: (id: string) => void; onRemove: (id: string) => void; onDuplicate?: () => void; renderDetails: (entry: any) => ReactNode }) {
-  const [collapsed,setCollapsed]=useState(false);
-  const [query,setQuery]=useState('');
+  const [collapsed,setCollapsed]=useState(() => libraryUiState.collapsed[label] ?? false);
+  const [query,setQuery]=useState(() => libraryUiState.queries[label] ?? '');
   const visibleEntries=entries.filter(entry=>entry.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   return <section className="library-section" aria-labelledby={`library-${label.toLowerCase()}`}>
     <div className="catalog-head" id={`library-${label.toLowerCase()}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-      <button className="library-section-toggle" aria-expanded={!collapsed} aria-controls={`library-list-${label}`} onClick={()=>setCollapsed(!collapsed)}><span aria-hidden="true">{collapsed?'▸':'▾'}</span> {label} <small>{entries.length}</small></button>
+      <button className="library-section-toggle" aria-expanded={!collapsed} aria-controls={`library-list-${label}`} onClick={()=>{const next=!collapsed;libraryUiState.collapsed[label]=next;setCollapsed(next);}}><span aria-hidden="true">{collapsed?'▸':'▾'}</span> {label} <small>{entries.length}</small></button>
       <button className="icon-button" type="button" aria-label={`New ${label === 'Equipment' ? 'equipment' : label.slice(0, -1)}`} title={`Add ${label.toLowerCase()}`} disabled={busy} onClick={onAdd}><Plus size={15} /></button>
     </div>
     <div id={`library-list-${label}`} hidden={collapsed}>
-    {entries.length>0&&<label className="field library-search"><span className="sr-only">Search {label.toLowerCase()}</span><input type="search" placeholder={`Search ${label.toLowerCase()}…`} value={query} onChange={event=>setQuery(event.target.value)}/></label>}
+    {entries.length>0&&<label className="field library-search"><span className="sr-only">Search {label.toLowerCase()}</span><input type="search" placeholder={`Search ${label.toLowerCase()}…`} value={query} onChange={event=>{const next=event.target.value;libraryUiState.queries[label]=next;setQuery(next);}}/></label>}
     <div className="entity-list" aria-label={`${label} in this library`}>
       {entries.length === 0 && <p className="hint">No {label.toLowerCase()} yet. Use + to add one.</p>}
       {entries.length>0&&visibleEntries.length===0&&<p className="hint" role="status">No matching {label.toLowerCase()}. Change or clear the search.</p>}
