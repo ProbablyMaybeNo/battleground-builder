@@ -171,8 +171,7 @@ export default function BattlePanel() {
 
   if(active&&runtime&&battle.interactionLocked)return <CombatPanel/>;
   if (active && setup) return <>
-    <CombatPanel/>
-    <p className="hint">Deploy on the current board, then use movement, sight and terrain controls to test spatial rules.</p>
+    <section className="battle-setup-guide" aria-label="Deployment next step"><div className="section-label">{reserve ? 'DEPLOY YOUR UNITS' : 'CONFIGURE YOUR BATTLE'}</div><p className="hint">{reserve ? `${reserve} of ${units.length} units remain in reserve. Select a unit from the roster, click Arm placement, then click a legal position on the board.` : 'All units are placed. Review deployment readiness, then choose your battle rules below and click Start battle.'}</p><p className="hint">Use the red Back to board editor button on the board to leave setup.</p></section>
     <div className="property-line"><span>Battle</span><b>{battleName}</b></div>
     <div className="field-grid"><div className="property-line"><span>Placed</span><b>{placed.toString().padStart(2, '0')}</b></div><div className="property-line"><span>Reserve</span><b>{reserve.toString().padStart(2, '0')}</b></div></div>
     <details className="mechanic-result" aria-label="Deployment readiness"><summary>Deployment readiness · {readiness.length ? `${readiness.length} to check` : 'Ready'}</summary>{readiness.length ? <ul>{readiness.map((issue,i)=><li className="hint" key={i}>{issue}</li>)}</ul> : <p className="hint">All models are placed and configured squad coherency checks pass.</p>}<p className="hint">Coherency uses connected squad members within the configured distance. This is a setup check; turn and combat rules come later.</p></details>
@@ -185,21 +184,22 @@ export default function BattlePanel() {
       <Action className="full" onClick={()=>battle.updateFacing(current.id,((current.facing??0)+90)%360)}><RotateCcw size={14}/>Rotate unit 90°</Action>
       <details><summary>Equipped profile · {profileCost(setup.content,current.profileSnapshot)} points</summary>{(current.profileSnapshot.loadout??[]).map((entry,i)=><p className="hint" key={i}>{entry.quantity} × {setup.content.equipment?.find(e=>e.id===entry.equipmentId)?.name??'Missing item'}</p>)}{Object.entries(profileStatBonuses(setup.content,current.profileSnapshot)).filter(([,bonus])=>bonus!==0).map(([id,bonus])=><p className="hint" key={id}>{setup.content.stats.find(s=>s.id===id)?.name??'Stat'}: {bonus>=0?'+':''}{bonus} equipped bonus</p>)}</details>
       {Object.entries(current.stats).map(([statId, value]) => { const definition = setup.content.stats.find(stat => stat.id === statId); return <NumberField key={statId} label={definition?.name ?? statId} value={value} min={definition?.min ?? 0} max={definition?.max ?? 120} onChange={next => battle.updateStats(current.id, { [statId]: next })}/>; }) }<Action className="primary full" onClick={() => { battle.arm(current.id); setMessage('Placement armed. Click the board to place this unit.'); }}><MapPin size={15}/>Arm placement</Action>{current.position && <Action className="full" onClick={() => { battle.removePosition(current.id); battle.select(current.id); }}><Undo2 size={14}/>Return to reserve</Action>}</section>}
-    <SpatialPanel/>
+    <CombatPanel/>
+    <details><summary>Advanced movement and terrain checks</summary><SpatialPanel/></details>
     <div className="divider"/><div className="button-pair"><Action onClick={save}><Save size={14}/>Save setup</Action><Action onClick={() => exportSetup(setup, battleName)}><Download size={14}/>Export</Action></div>
 
     {message && <p className="hint" role="status">{message}</p>}<p className="hint">{battle.message}</p>{error && <p className="hazard-note" role="alert">{error}</p>}
   </>;
 
   return <>
-    <CombatPanel/>
-    <BattleSetupGuide hasLibrary={Boolean(library)} hasTeams={teams.length > 0} hasSelection={teamIds.length > 0}/>
+    <BattleSetupGuide hasLibrary={Boolean(library?.profiles.length || library?.teams.length)} hasTeams={teams.length > 0} hasSelection={teamIds.length > 0}/>
     <p className="hint">Choose saved teams, then begin deployment on the board already open in the editor.</p>
     {teams.length > 0 ? <><div className="section-label">TEAMS / CHOOSE ONE OR MORE</div><div className="entity-list">{teams.map(team => <button key={team.id} className={teamIds.includes(team.id) ? 'selected' : ''} aria-pressed={teamIds.includes(team.id)} onClick={() => setTeamIds(current => current.includes(team.id) ? current.filter(id => id !== team.id) : [...current, team.id])}><Users size={16}/><span>{team.name}<small>{team.units.reduce((total, member) => total + member.quantity, 0)} units · {library ? rosterSummary(library,team).points : 0} points{team.pointLimit!==undefined?` / ${team.pointLimit}`:""}</small></span></button>)}</div></> : <p className="hint">Create teams in the Game library first.</p>}
     {rosterErrors.length>0&&<div className="hazard-note" aria-label="Roster issues">{rosterErrors.map((issue,i)=><p key={i}>{issue}</p>)}</div>}
     <TextField label="Battle name" value={battleName} onChange={setBattleName}/>
     <Action className="primary full" disabled={!library || !teamIds.length || rosterErrors.length>0} onClick={begin}><Play size={15}/>Begin setup</Action>
     {battle.setup && <Action className="full" disabled={busy} onClick={resumeCurrent}><RotateCcw size={14}/>Resume current setup</Action>}
+    <CombatPanel/>
     <div className="divider"/><div className="section-label">SAVED SETUPS</div>
     {savedSetups.length > 0 ? <><label className="field"><span>Saved battle</span><select aria-label="Saved battle" value={savedId} onChange={event => setSavedId(event.target.value)}><option value="">Choose a setup</option>{savedSetups.map(record => <option key={record.id} value={record.id}>{record.name}</option>)}</select></label><Action className="full" disabled={!savedId || busy} onClick={() => { const record = savedSetups.find(item => item.id === savedId); if (record) restore(record); }}><Save size={14}/>Restore saved setup</Action></> : <p className="hint">Saved setups appear here after you save a deployment.</p>}
     <div className="button-pair"><Action onClick={() => { const record = savedSetups.find(item => item.id === savedId); if (record) exportSetup(record, record.name); }} disabled={!savedId}><Download size={14}/>Export</Action><Action onClick={() => importInput.current?.click()}><Upload size={14}/>Import</Action></div>

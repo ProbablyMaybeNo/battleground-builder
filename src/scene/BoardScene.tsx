@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
 import { useEditor, movedBoard } from '../state/editor';
+import { useDisplay } from '../state/display';
 import { type Rect, type Structure, inside, makeStructure, placementError, snapElement, interiorElement, elementFits, elevation, bounds, groundLayer } from '../domain/model';
 import { marqueeIds } from './selection';
 import { Phosphor } from './Phosphor';
@@ -21,6 +22,15 @@ function Scene() {
   const battleSetup=useBattle(s=>s.active?s.setup:null),battleSelected=useBattle(s=>s.selectedId);
   const terrainStates=battleSetup?.spatial?.states??{};
   const board = useEditor(s => s.board), selected = useEditor(s => s.selected), mode = useEditor(s => s.mode);
+  const cleanDisplay = useDisplay(s => s.clean);
+  const [reducedMotion, setReducedMotion] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
   const view = useEditor(s => s.cameraView), reset = useEditor(s => s.cameraReset);
   const { camera, gl, scene, size } = useThree();
   const controls = useRef<OrbitImpl>(null);
@@ -202,7 +212,7 @@ function Scene() {
     {!battleActive&&<SelectionGuides/>}
     <DeploymentLayer/>
     <Phosphor/>
-    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI/2-0.06} minPolarAngle={0.001} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
+    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={!cleanDisplay && !reducedMotion} dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI/2-0.06} minPolarAngle={0.001} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
   </>;
 }
 export default function BoardScene() { return <div className="board-canvas" data-testid="board-canvas"><Canvas orthographic shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,2]} gl={{ antialias:true, preserveDrawingBuffer:true }}><Scene /></Canvas></div>; }

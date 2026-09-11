@@ -1,0 +1,89 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const targetName = 'Profile 119 — Long name for library overflow verification';
+
+function stressLibrary() {
+  const stats = [{ id: 'stat-aim', name: 'Aim', min: 0, max: 10 }];
+  const factions = [{ id: 'faction-blue', name: 'Blue faction', color: '#68e8ee' }];
+  const profiles = Array.from({ length: 120 }, (_, index) => ({
+    id: `unit-${index}`,
+    name: index === 119 ? targetName : `Profile ${String(index).padStart(3, '0')} — Long name for library overflow verification`,
+    stats: { 'stat-aim': index % 11 },
+    baseDiameter: 1,
+    silhouette: 1,
+    color: '#68e8ee',
+    factionId: 'faction-blue',
+  }));
+  return {
+    schema: 'nexus.game_library' as const,
+    version: 1 as const,
+    id: 'library.ui-stress',
+    name: 'UI library stress fixture',
+    stats,
+    factions,
+    profiles,
+    teams: [{ id: 'team-blue', name: 'Blue team', units: [{ profileId: 'unit-0', quantity: 1 }], factionId: 'faction-blue' }],
+    equipment: [{ id: 'equipment-medkit', name: 'Field medkit', kind: 'equipment' as const, slot: '', slotCost: 0, cost: 0, requiredTags: [], statModifiers: {}, notes: '' }],
+  };
+}
+
+async function seedIsolatedLibrary(page: Page) {
+  // Establish the app origin before touching IndexedDB; opaque about:blank
+  // documents are not permitted to access IndexedDB in Chromium.
+  await page.goto('/');
+  await page.evaluate(() => new Promise<void>((resolve, reject) => {
+    const request = indexedDB.deleteDatabase('nexus.content.v1');
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('content database deletion was blocked'));
+  }));
+  const document = stressLibrary();
+  await page.evaluate((value) => new Promise<void>((resolve, reject) => {
+    const open = indexedDB.open('nexus.content.v1', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('content', { keyPath: 'id' });
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const transaction = open.result.transaction('content', 'readwrite');
+      transaction.objectStore('content').put({ id: 'library', document: value, savedAt: new Date().toISOString() });
+      transaction.oncomplete = () => { open.result.close(); resolve(); };
+      transaction.onerror = () => reject(transaction.error);
+    };
+  }), document);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Toggle Library panel', exact: true }).click();
+  await expect(page.locator('#library-units')).toContainText('120');
+}
+
+test('large library supports long-name search and stays within 1024px panel width', async ({ page }) => {
+  await seedIsolatedLibrary(page);
+  await page.setViewportSize({ width: 1024, height: 800 });
+
+  const panel = page.locator('.side-panel .panel-content');
+  await expect(panel).toBeVisible();
+  expect(await panel.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+
+  const units = page.locator('#library-list-Units');
+  await expect(units.locator('.catalog-row')).toHaveCount(120);
+  await units.getByRole('searchbox').fill(targetName);
+  await expect(units.locator('.catalog-row')).toHaveCount(1);
+  await expect(units.getByRole('button', { name: targetName, exact: true })).toBeVisible();
+  await expect(units).toContainText(targetName);
+  expect(await panel.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+});
+
+test('each content kind opens an authoring dialog and closes with Escape at 1024px', async ({ page }) => {
+  await seedIsolatedLibrary(page);
+  await page.setViewportSize({ width: 1024, height: 800 });
+
+  for (const kind of ['Stat', 'Faction', 'Unit', 'Team', 'equipment']) {
+    const trigger = page.getByRole('button', { name: `New ${kind}`, exact: true });
+    await expect(trigger).toBeVisible();
+    await trigger.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('aria-label', `New ${kind === 'equipment' ? 'Equipment' : kind}`);
+    expect((await dialog.boundingBox())?.width).toBeGreaterThan(0);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+  }
+});
