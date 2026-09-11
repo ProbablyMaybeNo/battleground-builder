@@ -3250,3 +3250,15 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 .app .canvas-quick-tools button small { font-size:10px; line-height:1.1; white-space:nowrap; }
 .app .workflow-guide { padding-left:20px; font-size:13px; line-height:1.5; }
 .app .workflow-guide li + li { margin-top:8px; }
+
+/* Explicit confirmation for building attachments. */
+.app .inspector .action.save-element-action {
+  color: #80ff00;
+  border-color: #80ff00;
+  background: #80ff000d;
+  text-shadow: 0 0 calc(5px * var(--glow, 1)) #80ff0080;
+  box-shadow: 0 0 calc(8px * var(--glow, 1)) #80ff0045;
+}
+.app .inspector .action.save-element-action svg { color: inherit; }
+.app .inspector .action.save-element-action:hover { background: #80ff0024; }
+.app.clean-display .inspector .action.save-element-action { text-shadow: none; box-shadow: none; }
