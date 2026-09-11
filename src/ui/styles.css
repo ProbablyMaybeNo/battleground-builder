@@ -3040,6 +3040,38 @@ button:disabled {
 .empty-state { border:1px solid #b0d9be55; padding:8px 10px; margin:8px 0; background:#b0d9be08; }
 .empty-state .quiet-note { margin:6px 0 0; color:var(--selected); }
 
+/* Full-pass interaction polish: preserve the terminal density while making state and focus obvious. */
+.app button:focus-visible,
+.app input:focus-visible,
+.app select:focus-visible,
+.app textarea:focus-visible,
+.app summary:focus-visible { outline:2px solid var(--selected); outline-offset:2px; }
+.app .side-panel { max-height:calc(100vh - 64px); }
+.app .panel-content { scrollbar-gutter:stable; }
+.app .section-label { letter-spacing:.08em; }
+.app .section-label + .hint { margin-top:4px; }
+.app .side-panel .action { min-height:30px; }
+.app .side-panel .button-pair { gap:6px; }
+.app .side-panel .catalog-pick small,
+.app .side-panel .entity-list small { line-height:1.25; }
+.app .side-panel .action:disabled { opacity:.42; cursor:not-allowed; filter:saturate(.6); }
+.app .mode-badge { flex:0 0 auto; }
+.app .mode-hint { text-overflow:ellipsis; }
+.app .first-run-card { border:1px solid #f5eb8755; padding:10px; margin:8px 0 12px; background:#f5eb8708; }
+@media (max-width:900px) {
+  .app .side-panel { width:min(var(--panel-width,300px),calc(100vw - 88px)); }
+  .app .mode-strip { left:84px; right:8px; }
+  .app .terminal-readouts span:nth-child(n+4) { display:none; }
+}
+@media (max-height:700px) {
+  .app .mode-strip { bottom:34px; }
+  .app .side-panel { max-height:calc(100vh - 52px); }
+  .app .panel-footer { padding-block:5px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .app *, .app *::before, .app *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
 
 
 /* Reference terminal: blue framing, yellow-green phosphor, amber commands. */
