@@ -16,6 +16,11 @@ import {
   type UnitProfile,
 } from '../simulation/contentStorage';
 import { rosterSummary, type EquipmentDefinition, type FactionDefinition } from '../simulation/content';
+import { addTestLibrary, addTestBoard } from '../simulation/testContent';
+import { referenceMechanics, type Mechanic } from '../simulation/mechanics';
+import { readRecords, saveRecord } from '../simulation/storage';
+import { useEditor } from '../state/editor';
+import { useBattle } from '../state/battle';
 
 type ContentTab = 'stats' | 'factions' | 'units' | 'teams' | 'equipment';
 type BaseShape = 'circle' | 'rectangle';
@@ -78,6 +83,7 @@ function queueDraftSave(value: ContentDocument): Promise<void> {
 }
 
 export default function ContentPanel() {
+  const battleActive = useBattle(state => state.active);
   const [content, setContent] = useState<AuthoringContent>(() => createEmptyContent() as AuthoringContent);
   const [selected, setSelected] = useState<Record<ContentTab, string>>({ stats: '', factions: '', units: '', teams: '', equipment: '' });
   const [busy, setBusy] = useState(true);
@@ -230,6 +236,25 @@ export default function ContentPanel() {
     finally { setBusy(false); if (importInput.current) importInput.current.value = ''; }
   };
 
+  const addExamples = async () => {
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const next = addTestLibrary(content);
+      await queueDraftSave(next);
+      setContent(next); setUnsaved(false);
+      const saved = await readRecords<Mechanic>('mechanics');
+      for (const mechanic of referenceMechanics()) {
+        if (!saved.some(item => item.id === mechanic.id)) await saveRecord('mechanics', mechanic);
+      }
+      const editor = useEditor.getState();
+      const board = addTestBoard(editor.board);
+      if (JSON.stringify(board) !== JSON.stringify(editor.board) && !editor.commit(() => board, 'Test board examples added. Undo available.')) {
+        throw Error(`Library and checks added. Board examples could not be saved: ${useEditor.getState().notice}`);
+      }
+      setMessage('Test content ready: Team Alpha, Team Bravo, library entries, checks and board objects.');
+    } catch (reason) { setError((reason as Error).message); }
+    finally { setBusy(false); }
+  };
   const equipment = content.equipment ?? [];
   return <>
     <p className="hint">Create with +. Select a name to view or edit.</p><details className="library-files"><summary>Library files</summary>
@@ -239,6 +264,11 @@ export default function ContentPanel() {
     </div>
     <Action className="full" disabled={busy} onClick={() => importInput.current?.click()}><Upload size={14} />Import JSON</Action>
     <input ref={importInput} className="sr-only" type="file" accept="application/json,.json" aria-label="Import content JSON" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
+    </details>
+    <details><summary>Test content</summary>
+      <p className="hint">Two teams, library examples, saved checks and board objects. Adds missing examples; keeps existing content.</p>
+      <Action disabled={busy || battleActive} onClick={() => void addExamples()}>Add test content</Action>
+      {battleActive && <p className="hint">Return to board editing to add examples.</p>}
     </details>
     <TextField label="Search library" value={librarySearch} onChange={value => { libraryUiState.search = value; setLibrarySearch(value); }} />
     <div className="content-overview" aria-label="Content library overview">
