@@ -21,7 +21,7 @@ for(const width of [1440,1024])test(`resource authoring, spending and reload at 
  await expect(p.getByRole('button',{name:'Ranged attack',exact:true})).toBeDisabled();
  const spent=await save();expect(spent.setup.units.find(u=>u.id===actor.id)!.stats.energy).toBe(1);expect(spent.actions[actor.id]).toBe(initial.actions[actor.id]-1);
  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
- await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+ await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
  await p.getByRole('button',{name:'Resume',exact:true}).click();await p.getByLabel('Active unit',{exact:true}).selectOption(actor.id);
  await p.locator('summary').filter({hasText:'Action costs'}).click();await p.getByRole('region',{name:'Unit resources'}).scrollIntoViewIfNeeded();
  await p.screenshot({path:`verification/batch9-live-${width}.png`});expect(errors).toEqual([]);

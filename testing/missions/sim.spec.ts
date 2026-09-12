@@ -21,6 +21,7 @@ interface Runtime {
 async function startDemo(nexus: Nexus, page: Page, mode = 'alternating-unit') {
   await nexus.open();
   await nexus.openPanel('Battle');
+  await page.getByText('Demos and saved battles', { exact: true }).click();
   await page.getByLabel('Demo turn structure', { exact: true }).selectOption(mode);
   await page.getByRole('button', { name: 'Run demo battle', exact: true }).click();
 }
@@ -154,6 +155,7 @@ test('[SIM-002] Save and resume mid-activation preserves action points, health a
   await page.reload();
   await expect(page.locator('canvas')).toBeVisible();
   await nexus.openPanel('Battle');
+  await page.getByText('Demos and saved battles', { exact: true }).click();
   await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
 
   const restored = await snapshot(nexus, page);

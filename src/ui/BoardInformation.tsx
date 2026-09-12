@@ -8,7 +8,7 @@ export default function BoardInformation() {
   return <>
     <details className="board-information" onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus();}}}>
       <summary>Board info</summary>
-      <dl><div><dt>Board</dt><dd>{board.width} × {board.depth} inches</dd></div>
+      <dl><div><dt>Name</dt><dd>{board.name}</dd></div><div><dt>Board</dt><dd>{board.width} × {board.depth} inches</dd></div>
         <div><dt>Structures</dt><dd>{board.structures.length}</dd></div>
         <div><dt>Objects</dt><dd>{board.markers.length}</dd></div>
         <div><dt>Grid</dt><dd>1 inch · {board.grid.visible?'visible':'hidden'}</dd></div>

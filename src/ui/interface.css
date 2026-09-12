@@ -1,0 +1,123 @@
+/* Interface hierarchy: black surfaces, white content, blue navigation.
+   Green confirms; red cancels. Color always accompanies a label or state. */
+:root {
+  --mono: "JetBrains Mono", monospace;
+  --text: #fff;
+  --blue: #82baff;
+  --positive: #80ff00;
+  --negative: #ff6262;
+  --line: #26384d;
+  --cyan: var(--blue);
+  --primary: var(--blue);
+  --selected: var(--blue);
+  --secondary: var(--blue);
+  --mint: var(--text);
+  --muted: var(--text);
+  --tertiary: var(--blue);
+  background: #000;
+}
+.app.app, .app.app * {
+  font-family: var(--mono) !important;
+  font-weight: 400 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  letter-spacing: normal;
+}
+.app.app :is(button, summary, h1, h2, h3, strong, b) { font-weight: 600 !important; }
+.app.app :is(.topbar,.rail,.side-panel,.inspector,.authoring-dialog,.authoring-header,.authoring-form > .button-pair,.panel-header,.panel-footer,.statusbar,.tool-group,.canvas-quick-tools,.mode-hint,.mode-badge,.first-run-card,.battle-setup-guide,.mechanic-result,.empty-state,.catalog-detail,.reaction-window,.preview-note) {
+  background: #000;
+  background-image: none;
+  border-color: var(--line);
+}
+.app.app::before,.app.app::after,.app.app.textured::after { display:none; }
+.app.app :is(.side-panel,.inspector,.authoring-dialog) { opacity:1; backdrop-filter:none; clip-path:none; animation:none !important; }
+.app.app :is(.canvas-corners,.panel-footer,.panel-header .eyebrow,.authoring-header .eyebrow,.project-title > span) { display:none; }
+.app.app :is(p,.hint,.quiet-note,.field > span,.toggle-row small,.property-line,.key-list,.key-list dd,.key-list dt,.entity-list small,.slider-field span,.slider-field b,.preview-note b,.status-notice,.terminal-readouts,.statusbar) { color:var(--text) !important; }
+.app.app :is(h2,h3,.section-label) { color:var(--blue); text-transform:none; }
+.app.app :is(button,summary,a,.text-button,.list-toggle,.back-link) {
+  color:var(--blue) !important;
+  background-color:#000;
+  background-image:none;
+  border-color:var(--blue);
+  text-transform:none;
+}
+.app.app :is(button,summary,a) :is(span,small,div,b,strong,svg) { color:inherit; }
+.app.app :is(button,summary,a):hover { background-color:#101a28; }
+.app.app :is(button,summary,a,input,select,textarea,[tabindex]):focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.app.app :is([data-tone=positive],.save-button,.save-element-action,button:has(> svg.lucide-check),button:has(> svg.lucide-check-check)) { color:var(--positive) !important; border-color:var(--positive); }
+.app.app :is([data-tone=negative],.danger,.dismiss-action,.board-exit-floating,.panel-header button,.authoring-header button,button:has(> svg.lucide-x),button:has(> svg.lucide-trash-2),button:has(> svg.lucide-x-circle)) { color:var(--negative) !important; border-color:var(--negative); }
+.app.app :is(.tool-group button.active,.rail button.active,.segmented button.active,.catalog-pick[aria-pressed=true],.entity-list button.selected,.camera-presets button.active) { color:var(--blue) !important; border-color:var(--blue); background:#101a28; }
+.app.app .rail button.active { border-left:3px solid var(--blue); }
+.app.app button:disabled { opacity:.45; cursor:not-allowed; }
+.app.app .toggle-row { color:#fff !important; border:0; text-align:left; }
+.app.app .toggle-row > div { min-width:0; flex:1; }
+.app.app .toggle { border:1px solid var(--negative); color:var(--negative); background:#000; flex-shrink:0; }
+.app.app .toggle i { background:var(--negative); }
+.app.app .toggle.on { border-color:var(--positive); color:var(--positive); }
+.app.app .toggle.on i { background:var(--positive); }
+.app.app .canvas-quick-tools button[aria-pressed=true] { color:var(--positive) !important; }
+.app.app .canvas-quick-tools button[aria-pressed=false] { color:var(--negative) !important; }
+.app.app input[type=checkbox] { accent-color:var(--positive); }
+.app.app input[type=checkbox]:not(:checked) { outline:1px solid var(--negative); outline-offset:-1px; }
+.app.app input[type=checkbox]:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.app.app .board-information dd { margin-left:0; overflow-wrap:anywhere; }
+.app.app .field textarea.name-field { min-height:34px; resize:none; overflow:hidden; line-height:1.5; padding:6px 8px; }
+.app.app .popup-name { color:#fff; font-size:18px; line-height:1.5; }
+.app.app :is(.popup-summary,.popup-floor-row,.attachment-target) { color:#fff; font-size:13px; }
+.app.app :is(input,select,textarea) { color:#fff; background:#000; border-color:var(--blue); }
+.app.app :is(.action,.side-panel .action,.tool-group > button,.save-button,.segmented button,.side-panel .segmented button) { font-size:13px; line-height:1.45; min-height:36px; height:auto; white-space:normal; overflow-wrap:anywhere; padding:8px 10px; }
+.app.app :is(.button-pair,.field-grid) { gap:10px; }
+.app.app :is(.button-pair,.field-grid,.segmented) > * { min-width:0; }
+.app.app :is(.field input,.field select,.field textarea,.number-wrap input) { font-size:14px; }
+.app.app .panel-header { padding:12px; flex-shrink:0; }
+.app.app :is(.panel-header h2,.side-panel .panel-header h2,.authoring-header h2) { font-size:18px; line-height:1.4; overflow-wrap:anywhere; }
+.app.app :is(.panel-content,.authoring-body) { padding:12px; scrollbar-gutter:stable; }
+.app.app :is(p,.hint,.quiet-note,.property-line,.field > span,.key-list dd,.key-list dt,.toggle-row,.section-label,.side-panel .section-label) { font-size:13px; line-height:1.6; }
+.app.app .section-label { margin:12px 0 8px; }
+.app.app :is(summary,.side-panel summary) { padding:10px 0; font-size:13px; line-height:1.5; white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
+.app.app details { border-top:1px solid var(--line); margin:10px 0; }
+.app.app details > summary { color:var(--blue) !important; }
+.app.app .catalog-pick { min-height:42px; }
+.app.app :is(.catalog-pick > div,.side-panel .catalog-pick > div,.side-panel .entity-list > button > span:not(.color-dot),.side-panel .count,.side-panel .catalog-head) { font-size:13px; line-height:1.5; }
+.app.app :is(.catalog-pick > div,.entity-list button > span:not(.color-dot),.mechanic-library-toggle strong,.property-line > *, .key-list > div > *) { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+.app.app .key-list > div { gap:12px; }
+.app.app .key-list dd { text-align:right; }
+.app.app .camera-presets { gap:6px; }
+.app.app .camera-presets > button { padding:8px 3px; font-size:12px; line-height:1.5; }
+.app.app .camera-presets .view-icon { transform:scale(.8); }
+.app.app .brand > div { font-size:22px; }
+.app.app .brand small { font-size:10px; color:#fff; }
+.app.app .brand { color:var(--blue) !important; }
+.app.app .rail button span { font-size:10px; }
+.app.app .rail button { gap:5px; }
+.app.app .project-title b { font-size:13px; color:#fff; }
+.app.app .terminal-readouts { font-size:11px; }
+.app.app .statusbar { font-size:10px; }
+.app.app .status-notice { animation:none; }
+.app.app .mode-badge { font-size:12px; color:var(--blue); padding:6px 10px; }
+.app.app .mode-hint { font-size:12px; font-weight:400 !important; }
+.app.app .canvas-quick-tools button small { font-size:10px; color:inherit !important; }
+.app.app .battle-progress { padding:8px 12px; }
+.app.app .battle-progress li { font-size:11px; color:#fff; }
+.app.app .battle-progress [aria-current=step] { color:var(--blue); }
+.app.app .battle-progress p { font-size:12px; }
+.app.app .hazard-note { background:#000; color:#fff; border:1px solid var(--negative); border-left:3px solid var(--negative); padding:10px; }
+.app.app .authoring-dialog::backdrop { background:#000c; }
+.app.app [data-tone=positive] { border-color:var(--positive) !important; background:#000 !important; }
+.app.app [data-tone=negative] { border-color:var(--negative) !important; background:#000 !important; }
+.app.app :is(.action,.icon-button,.text-button) { border-color:currentColor; }
+.app.app .workflow-guide { padding-left:22px; }
+.app.app .workflow-guide li { margin:8px 0; font-size:13px; line-height:1.6; color:#fff; }
+.app.app .view-icon { transform:none; }
+.app.app .view-iso { transform:rotateX(50deg) rotateZ(-35deg); }
+.app.app .view-low { transform:rotateX(70deg); }
+@media(max-width:1100px) {
+  .app.app .topbar { gap:6px; }
+  .app.app .tool-group > button { padding:7px; }
+  .app.app .brand > div { font-size:18px; }
+}
+@media(max-width:900px) {
+  .app.app .brand-mark,.app.app .tool-group kbd { display:none; }
+  .app.app .topbar { padding-inline:10px; }
+  .app.app .tool-group > button,.app.app .save-button { font-size:12px; }
+}

@@ -24,7 +24,7 @@ for(const exitName of ['Back to board editor','Return to editor','Return to boar
  await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
  await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
- await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+ await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
  await p.getByRole('button',{name:'Resume',exact:true}).click();
  await p.getByText('Reaction manual dice',{exact:true}).click();await p.getByLabel('Reaction rolls',{exact:true}).fill('6');
  await p.screenshot({path:'verification/batch8-reaction.png'});

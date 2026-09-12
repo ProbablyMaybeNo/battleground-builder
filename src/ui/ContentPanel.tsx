@@ -232,7 +232,7 @@ export default function ContentPanel() {
 
   const equipment = content.equipment ?? [];
   return <>
-    <p className="hint">Browse your saved game content. Expand a name for details; use + to create or Edit to change it.</p><details className="library-files"><summary>Library files</summary>
+    <p className="hint">Create with +. Select a name to view or edit.</p><details className="library-files"><summary>Library files</summary>
     <div className="button-pair">
       <Action disabled={busy} onClick={() => save()}><Save size={14} />Save library</Action>
       <Action disabled={busy} onClick={() => { try { downloadContent(content); setMessage('Content library exported.'); setError(''); } catch (reason) { setError((reason as Error).message); } }}><Download size={14} />Export JSON</Action>
@@ -252,7 +252,7 @@ export default function ContentPanel() {
     {unsaved && <p className="hint" role="status">{draftError || error ? 'Changes not saved—fix the highlighted error.' : 'Saving changes locally…'}</p>}
     {message && <p className="hint" role="status">{message}</p>}
     {!editing && error && <p className="hazard-note" role="alert">{error}</p>}
-    <p className="hint">Profiles and teams are portable JSON templates. Open Battle to deploy saved teams on this board.</p>
+    <p className="hint">Use saved teams in Battle.</p>
   </>;
 }
 
@@ -267,8 +267,8 @@ function LibrarySection({ label, entries, filterText = '', selected, busy, onAdd
     </div>
     <div id={`library-list-${label}`} hidden={collapsed}>
     {entries.length>0&&<label className="field library-search"><span className="sr-only">Search {label.toLowerCase()}</span><input type="search" placeholder={`Search ${label.toLowerCase()}…`} value={query} onChange={event=>{const next=event.target.value;libraryUiState.queries[label]=next;setQuery(next);}}/></label>}
-    <div className="entity-list" aria-label={`${label} in this library`}>
-      {entries.length === 0 && <p className="hint">No {label.toLowerCase()} yet. Use + to add one.</p>}
+    <div className="entity-list" role="group" aria-label={`${label} in this library`}>
+
       {entries.length>0&&visibleEntries.length===0&&<p className="hint" role="status">No matching {label.toLowerCase()}. Change or clear the search.</p>}
       {visibleEntries.map(entry => <div className={`catalog-row ${entry.id === selected ? 'active' : ''}`} key={entry.id}>
         <button className="catalog-pick" type="button" aria-expanded={entry.id === selected} onClick={() => onSelect(entry.id === selected ? '' : entry.id)}><span>{entry.name}</span><span aria-hidden="true">{entry.id === selected ? '−' : '+'}</span></button>

@@ -141,7 +141,7 @@ test('plays authored support and hacking, inspects resources, and reloads equipm
   const paused = await saveRuntime(page);
   await page.reload();
   await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
-  await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
+  await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
   expect(await saveRuntime(page)).toEqual(paused);
   expect(pending.milestone?.sequence?.currentStepId).toBeTruthy();
   await page.getByRole('button', { name: 'Resume', exact: true }).click();

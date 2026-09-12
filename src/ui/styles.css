@@ -1,6 +1,4 @@
-/* Approved terminal theme: ToshibaSat 9x16 commands, Liberation Mono data.
-   Consolidated from the visual trials; responsive rules retain cascade order.
-   --glow is the interface intensity supplied by App; map bloom is in Phosphor. */
+/* Base editor geometry. The current visual system is defined in interface.css. */
 :root {
   font-family: var(--mono);
   background: #080f12;
@@ -20,7 +18,7 @@
   --secondary: #b0d9be;
   --tertiary: #f5eb87;
   color:#fff;
-  --mono: "Liberation Mono", monospace;
+  --mono: "JetBrains Mono", monospace;
   font-size: 16px;
 }
 @keyframes panel-in {
@@ -2488,13 +2486,7 @@ button:disabled {
     animation: none !important;
   }
 }
-@font-face {
-  font-family: "ToshibaSat 9x16";
-  src: url(/fonts/toshiba-sat/ToshibaSat9x16.woff) format("woff");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+
 .catalog-pick > div {
   font-size: 16px;
 }
@@ -2730,7 +2722,7 @@ button:disabled {
 .app h1,
 .app h2,
 .app h3 {
-  font-family: "ToshibaSat 9x16", monospace !important;
+  font-family: "JetBrains Mono", monospace !important;
   font-weight: 400 !important;
 }
 .app .entity-list button small,
@@ -2741,7 +2733,7 @@ button:disabled {
 .app button input,
 .app button kbd,
 .app button small {
-  font-family: "Liberation Mono", monospace !important;
+  font-family: "JetBrains Mono", monospace !important;
   font-weight: 600 !important;
 }
 .save-button,
@@ -2806,7 +2798,7 @@ button:disabled {
 
 .mechanic-result{border:1px solid #94c4ff80;padding:12px;margin:16px 0;background:#031013}.mechanic-result .property-line b{overflow-wrap:anywhere;text-align:right;max-width:65%}
 
-.unit-name{font:600 12px "Liberation Mono",monospace;color:#fff;white-space:nowrap;background:#020607dd;padding:3px 6px;border-left:1px solid #94c4ff;transform:translate(6px,-100%);pointer-events:none}
+.unit-name{font:600 12px "JetBrains Mono",monospace;color:#fff;white-space:nowrap;background:#020607dd;padding:3px 6px;border-left:1px solid #94c4ff;transform:translate(6px,-100%);pointer-events:none}
 
 /* Saved content stays beside the map; detailed authoring gets its own workspace. */
 .workspace-content,.workspace-mechanics,.workspace-battle { width:min(var(--panel-width,300px),calc(100vw - 92px)); }
@@ -2973,11 +2965,11 @@ button:disabled {
 .action-cost-readout td:last-child { color:var(--mint); }
 
 /* Toshiba terminal headings with compact Liberation Mono data text. */
-@font-face { font-family:"Liberation Mono"; src:url(/fonts/liberation-mono/LiberationMono-Regular.ttf) format("truetype"); font-weight:400; font-style:normal; font-display:swap; }
-@font-face { font-family:"Liberation Mono"; src:url(/fonts/liberation-mono/LiberationMono-Bold.ttf) format("truetype"); font-weight:600 900; font-style:normal; font-display:swap; }
-:root { --mono:"Liberation Mono",monospace; }
+
+
+:root { --mono:"JetBrains Mono",monospace; }
 .app { font-variant-ligatures:none; }
-.app summary { font-family:"ToshibaSat 9x16",monospace; font-weight:400; }
+.app summary { font-family:"JetBrains Mono",monospace; font-weight:400; }
 .side-panel .panel-header h2,.panel-header h2 { font-size:24px; }
 .side-panel .panel-header .eyebrow { font-size:16px; }
 .side-panel .action,.side-panel .segmented button,.side-panel .camera-presets > button { font-size:16px; line-height:1; }
@@ -3212,7 +3204,7 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
  position:absolute;right:28px;top:44px;z-index:30;
  display:flex;align-items:center;gap:8px;padding:10px 14px;
  background:#160505;color:#ff7777;border:1px solid #ff5555;
- font-family:"ToshibaSat 9x16",monospace;font-size:16px;cursor:pointer;
+ font-family:"JetBrains Mono",monospace;font-size:16px;cursor:pointer;
  text-shadow:0 0 calc(3px * var(--glow)) #ff555580;
  box-shadow:0 0 calc(6px * var(--glow)) #ff555540;
 }

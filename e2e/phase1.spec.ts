@@ -38,7 +38,7 @@ test('complete board workflow, persisted domain data and input separation',async
   await p.mouse.click(800,580);await field(p,'Zone width','9');await field(p,'Zone depth','5');await p.getByRole('button',{name:'Close Board object',exact:true}).click();
   const populated=await data(p);await p.getByRole('button',{name:'Save board',exact:true}).click();await p.reload();expect(await data(p)).toEqual(populated);
   await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByRole('button',{name:'Create blank board',exact:true}).click();expect((await data(p)).structures).toHaveLength(0);expect((await data(p)).elements).toHaveLength(0);expect((await data(p)).markers).toHaveLength(0);
-  await p.getByRole('button',{name:'Load browser save',exact:true}).click();expect(await data(p)).toEqual(populated);
+  await p.getByText('Board files',{exact:true}).click();await p.getByRole('button',{name:'Load browser save',exact:true}).click();expect(await data(p)).toEqual(populated);
   const dl=p.waitForEvent('download');await p.getByRole('button',{name:'Export JSON',exact:true}).click();const download=await dl;await download.saveAs('test-results/phase1-board.json');
   await p.getByRole('button',{name:'Create blank board',exact:true}).click();await p.getByLabel('Import board file').setInputFiles('test-results/phase1-board.json');await expect.poll(()=>data(p)).toEqual(populated);
   await p.getByRole('button',{name:'Close Board settings',exact:true}).click();await top(p);await p.mouse.click(548,269);await field(p,'Position X','2');expect((await data(p)).structures[0].x).toBe(2);

@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test';
 test('terminal display settings persist without modifying board data',async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.evaluate(()=>document.fonts.ready);
- await expect(p.locator('.brand')).toHaveCSS('font-family',/ToshibaSat 9x16/);
- await expect(p.locator('.terminal-readouts')).toHaveCSS('font-family',/Liberation Mono/);
- await expect(p.locator('.terminal-readouts')).toHaveCSS('font-weight','600');
- expect(await p.evaluate(()=>document.fonts.check('600 16px "Liberation Mono"'))).toBe(true);
+ await expect(p.locator('.brand')).toHaveCSS('font-family',/JetBrains Mono/);
+ await expect(p.locator('.terminal-readouts')).toHaveCSS('font-family',/JetBrains Mono/);
+ await expect(p.locator('.terminal-readouts')).toHaveCSS('font-weight','400');
+ expect(await p.evaluate(()=>document.fonts.check('600 16px "JetBrains Mono"'))).toBe(true);
  const before=await p.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));
  await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();
  await p.getByRole('button',{name:'X-ray',exact:true}).click();

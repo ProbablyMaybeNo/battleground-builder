@@ -12,7 +12,7 @@ export function returnToBoardEditor(){
 }
 
 export default function BattleExit(){
- const active=useBattle(s=>s.active),locked=useBattle(s=>s.interactionLocked),busy=useCombat(s=>s.busy);
- return <div className="battle-exit-bar"><button type="button" className="action full" disabled={busy} onClick={returnToBoardEditor}><ArrowLeft size={15}/>Back to board editor</button>
- <p className="hint">{locked?'Leaving pauses this battle so you can return later.':active?'Place your units, choose battle rules, then Start battle.':'Choose teams from your library, deploy them, then configure the battle.'}</p></div>;
+ const locked=useBattle(s=>s.interactionLocked),busy=useCombat(s=>s.busy);
+ return <div className="battle-exit-bar"><button type="button" className="action full" data-tone="negative" disabled={busy} onClick={returnToBoardEditor}><ArrowLeft size={15}/>Back to board editor</button>
+ {locked&&<p className="hint">Leaving pauses the battle.</p>}</div>;
 }

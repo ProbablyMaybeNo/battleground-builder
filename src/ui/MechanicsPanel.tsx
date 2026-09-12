@@ -81,7 +81,7 @@ export default function MechanicsPanel(){
  const defender=roll?.audit.defender as {score:number;rolls:number[]}|undefined;
  return <>
   <section hidden={Boolean(dialog)} className="mechanics-library" aria-label="Mechanics library">
-   <p className="hint">Create reusable dice checks for your game. Tests use a snapshot of the board already open here.</p>
+   <p className="hint">Create and test reusable dice checks.</p>
    <details className="mechanics-utilities">
     <summary>BOARD CHECK UTILITIES</summary>
     <p className="hint">Confirm the current board can be passed to the dice engine before testing a mechanic.</p>
@@ -89,7 +89,7 @@ export default function MechanicsPanel(){
    </details>
    <div className="divider"/>
    <div className="mechanics-section-heading"><div className="section-label">SAVED MECHANICS</div><Action className="section-action" disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setError('');setMessage('');setDistribution(null);setDraftAvailable(true);setDialog('new');}}><span aria-hidden="true">+</span> New mechanic</Action></div>
-   {library.length===0&&<div className="empty-state"><p className="hint">No saved mechanics yet. Define dice, test the result in the sandbox, then attach the mechanic to an action, weapon, or rule.</p><p className="quiet-note">Example: 2d6 + Strength ≥ 8</p></div>}
+   {library.length===0&&<div className="empty-state"><p className="hint">No mechanics yet. Create a check, test it, then use it in battle rules.</p><p className="quiet-note">Example: 2d6 + Strength ≥ 8</p></div>}
    <div className="mechanic-library-list">{library.map(item=><div className="mechanic-library-entry" key={item.id}>
     <div className="mechanic-library-row">
     <button className="mechanic-library-toggle" aria-expanded={expandedMechanicId===item.id} onClick={()=>setExpandedMechanicId(expandedMechanicId===item.id?null:item.id)}>

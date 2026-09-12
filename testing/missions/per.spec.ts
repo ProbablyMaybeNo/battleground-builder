@@ -45,6 +45,7 @@ test('[PER-001] Save board, reload the page, board is identical', async ({ nexus
   expect(cleared.structures, 'new board clears the draft').toHaveLength(0);
   expect(cleared.markers).toHaveLength(0);
 
+  await page.getByText('Board files', { exact: true }).click();
   await page.getByRole('button', { name: 'Load browser save', exact: true }).click();
   expect(await nexus.draft(), 'the browser save restores the board exactly').toEqual(before);
 
@@ -58,6 +59,7 @@ test('[PER-002] Export JSON, start a new board, import, board is identical', asy
   const before = await nexus.draft();
 
   await nexus.openPanel('Board');
+  await page.getByText('Board files', { exact: true }).click();
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export JSON', exact: true }).click();
   const download = await downloadPromise;

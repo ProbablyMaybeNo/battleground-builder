@@ -39,7 +39,7 @@ test('previews, interrupts, saves and resumes an authored flight path',async({pa
  await page.getByRole('button',{name:'Commit Flight',exact:true}).click();await expect(page.getByRole('region',{name:'Pending interrupt'})).toBeVisible();runtime=await save(page);expect(runtime.milestone?.pendingMove?.destination).toEqual(destination);
  while(runtime.milestone?.pendingInterrupt){const responder=runtime.milestone.pendingInterrupt.responders[runtime.milestone.pendingInterrupt.index];await page.getByLabel('Active unit',{exact:true}).selectOption(responder);await page.getByRole('button',{name:'Pass',exact:true}).click();runtime=await save(page);}
  expect(runtime.setup.units.find(unit=>unit.id===actor.id)?.position).toEqual(destination);expect(runtime.events.at(-1)?.details.join(' ')).toMatch(/saved path point/);
- await page.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save(page);await page.reload();await page.getByRole('button',{name:'Toggle Battle panel'}).click();await page.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save(page)).toEqual(paused);expect(errors).toEqual([]);
+ await page.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save(page);await page.reload();await page.getByRole('button',{name:'Toggle Battle panel'}).click();await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save(page)).toEqual(paused);expect(errors).toEqual([]);
 });
 
 test('previews and executes an existing circle weapon through the original attack controls',async({page})=>{
