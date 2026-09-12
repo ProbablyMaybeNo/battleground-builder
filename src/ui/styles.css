@@ -3022,6 +3022,56 @@ button:disabled {
 
 .app .toggle.on i,.app .saved-dot,.app .status-dot { box-shadow:0 0 calc(5px * var(--glow,1)) #b0d9be60; }
 
+/* Keep the board guidance clear of the navigation rail and readable at compact heights. */
+.app .mode-strip { left:96px; right:12px; max-width:none; }
+.app .mode-hint { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.battle-setup-guide { margin:8px 0 12px; padding:10px 12px; border:1px solid #4580cb88; background:#4580cb0b; }
+.battle-setup-guide ol { list-style:none; margin:8px 0 10px; padding:0; display:grid; gap:5px; }
+.battle-setup-guide li { display:flex; align-items:center; gap:8px; color:#fff; font-size:13px; line-height:1.25; }
+.battle-setup-guide li.current { color:var(--selected); }
+.battle-setup-guide li.complete { color:var(--mint); }
+.battle-step-index { display:inline-grid; place-items:center; width:18px; height:18px; border:1px solid #fff8; color:#fff; font-size:11px; }
+.battle-setup-guide li.current .battle-step-index { border-color:var(--selected); color:var(--selected); box-shadow:0 0 8px #f5eb8766; }
+.battle-setup-guide li.complete .battle-step-index { border-color:var(--mint); color:var(--mint); }
+.battle-setup-guide .hint { margin:8px 0; }
+.app .side-panel details > summary { cursor:pointer; }
+.app .side-panel details + details { margin-top:10px; }
+.empty-state { border:1px solid #b0d9be55; padding:8px 10px; margin:8px 0; background:#b0d9be08; }
+.empty-state .quiet-note { margin:6px 0 0; color:var(--selected); }
+
+/* Full-pass interaction polish: preserve the terminal density while making state and focus obvious. */
+.app button:focus-visible,
+.app input:focus-visible,
+.app select:focus-visible,
+.app textarea:focus-visible,
+.app summary:focus-visible { outline:2px solid var(--selected); outline-offset:2px; }
+.app .side-panel { max-height:calc(100vh - 64px); }
+.app .panel-content { scrollbar-gutter:stable; }
+.app .section-label { letter-spacing:.08em; }
+.app .section-label + .hint { margin-top:4px; }
+.app .side-panel .action { min-height:30px; }
+.app .side-panel .button-pair { gap:6px; }
+.app .side-panel .catalog-pick small,
+.app .side-panel .entity-list small { line-height:1.25; }
+.app .side-panel .action:disabled { opacity:.42; cursor:not-allowed; filter:saturate(.6); }
+.app .mode-badge { flex:0 0 auto; }
+.app .mode-hint { text-overflow:ellipsis; }
+.app .first-run-card { border:1px solid #f5eb8755; padding:10px; margin:8px 0 12px; background:#f5eb8708; }
+@media (max-width:900px) {
+  .app .side-panel { width:min(var(--panel-width,300px),calc(100vw - 88px)); }
+  .app .mode-strip { left:84px; right:8px; }
+  .app .terminal-readouts span:nth-child(n+4) { display:none; }
+}
+@media (max-height:700px) {
+  .app .mode-strip { bottom:34px; }
+  .app .side-panel { max-height:calc(100vh - 52px); }
+  .app .panel-footer { padding-block:5px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .app *, .app *::before, .app *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
 
 
 /* Reference terminal: blue framing, yellow-green phosphor, amber commands. */
@@ -3184,3 +3234,31 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 .preview-note b{font-family:var(--display);font-size:.68rem;letter-spacing:.08em;color:#93dfcf}
 .preview-note p,.milestone-play .event-log p{margin:.25rem 0;font-size:.72rem;line-height:1.35}
 .milestone-play .event-log{max-height:13rem;overflow:auto;border-left:2px solid rgba(96,194,174,.28);padding-left:.55rem}
+
+/* Browsable catalogs: counts and disclosure state remain visible when collapsed. */
+.app .library-section-toggle { display:flex; align-items:center; gap:6px; border:0; background:transparent; color:var(--blue,#94c4ff); font:inherit; text-transform:uppercase; cursor:pointer; padding:4px 0; }
+.app .library-section-toggle small { color:#fff; font-size:12px; }
+.app .library-search { margin:4px 0; }
+.app .library-search input { min-width:0; width:100%; }
+.app .library-section [hidden] { display:none; }
+.app .library-section .catalog-pick > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.app .terrain-group { border-bottom:1px solid var(--line); }
+.app .terrain-group > summary { padding:8px 0; color:var(--blue,#94c4ff); }
+.app .terrain-group .catalog-row { width:100%; }
+.app .library-section > .catalog-head .icon-button { min-width:28px; min-height:28px; }
+.app .canvas-quick-tools button { width:auto; min-width:42px; height:auto; min-height:36px; display:flex; flex-direction:column; gap:3px; padding:5px 7px; }
+.app .canvas-quick-tools button small { font-size:10px; line-height:1.1; white-space:nowrap; }
+.app .workflow-guide { padding-left:20px; font-size:13px; line-height:1.5; }
+.app .workflow-guide li + li { margin-top:8px; }
+
+/* Explicit confirmation for building attachments. */
+.app .inspector .action.save-element-action {
+  color: #80ff00;
+  border-color: #80ff00;
+  background: #80ff000d;
+  text-shadow: 0 0 calc(5px * var(--glow, 1)) #80ff0080;
+  box-shadow: 0 0 calc(8px * var(--glow, 1)) #80ff0045;
+}
+.app .inspector .action.save-element-action svg { color: inherit; }
+.app .inspector .action.save-element-action:hover { background: #80ff0024; }
+.app.clean-display .inspector .action.save-element-action { text-shadow: none; box-shadow: none; }

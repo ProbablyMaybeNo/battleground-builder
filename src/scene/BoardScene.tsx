@@ -3,11 +3,12 @@ import DeploymentLayer from './DeploymentLayer';
 import {useBattle} from '../state/battle';
 import SelectionGuides from './SelectionGuides';
 import { Canvas, useThree } from '@react-three/fiber';
-import { OrbitControls, Html, Edges } from '@react-three/drei';
+import { OrbitControls, Html, Edges, Line } from '@react-three/drei';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
 import { useEditor, movedBoard } from '../state/editor';
+import { useDisplay } from '../state/display';
 import { type Rect, type Structure, inside, makeStructure, placementError, snapElement, interiorElement, elementFits, elevation, bounds, groundLayer } from '../domain/model';
 import { marqueeIds } from './selection';
 import { Phosphor } from './Phosphor';
@@ -21,6 +22,15 @@ function Scene() {
   const battleSetup=useBattle(s=>s.active?s.setup:null),battleSelected=useBattle(s=>s.selectedId);
   const terrainStates=battleSetup?.spatial?.states??{};
   const board = useEditor(s => s.board), selected = useEditor(s => s.selected), mode = useEditor(s => s.mode);
+  const cleanDisplay = useDisplay(s => s.clean);
+  const [reducedMotion, setReducedMotion] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
   const view = useEditor(s => s.cameraView), reset = useEditor(s => s.cameraReset);
   const { camera, gl, scene, size } = useThree();
   const controls = useRef<OrbitImpl>(null);
@@ -31,6 +41,7 @@ function Scene() {
   const previewSet = useCallback((p: Preview) => { previewRef.current = p; setPreview(p); }, []);
   const minor = useMemo(() => gridGeometry(board.width, board.depth), [board.width, board.depth]);
   const major = useMemo(() => gridGeometry(board.width, board.depth, true), [board.width, board.depth]);
+  const majorPoints = useMemo(() => { const positions = major.getAttribute('position'); return Array.from({length: positions.count}, (_, i) => new THREE.Vector3().fromBufferAttribute(positions, i)); }, [major]);
   const wallOpenings=useMemo(()=>{const groups=new Map<string,typeof board.elements>();for(const e of board.elements)if(e.wallId)groups.set(e.wallId,[...(groups.get(e.wallId)??[]),e]);return groups;},[board.elements]);
   const ruler=useMemo(()=>rulerGeometry(board.width,board.depth),[board.width,board.depth]);
   useEffect(() => () => { minor.dispose(); major.dispose(); ruler.dispose(); }, [minor, major,ruler]);
@@ -184,7 +195,7 @@ function Scene() {
     <directionalLight position={[12,38,18]} intensity={2.3} castShadow shadow-mapSize={[2048,2048]} shadow-camera-left={-70} shadow-camera-right={70} shadow-camera-top={70} shadow-camera-bottom={-70} shadow-camera-far={150} shadow-bias={-0.001} shadow-normalBias={0.04} />
     <group>
       <mesh position={[board.width/2,-0.22,board.depth/2]} receiveShadow><boxGeometry args={[board.width,0.4,board.depth]} /><meshStandardMaterial color={board.appearance === 'teal' ? '#030b0e' : '#090c12'} roughness={0.94} /><Edges color={new THREE.Color('#55dee8').multiplyScalar(1.5)} /></mesh>
-      {board.grid.visible && <><lineSegments geometry={minor}><lineBasicMaterial color="#28646c" transparent opacity={0.45} /></lineSegments><lineSegments geometry={major}><lineBasicMaterial color="#459ca5" transparent opacity={0.7} /></lineSegments></>}
+      {board.grid.visible && <><lineSegments geometry={minor}><lineBasicMaterial color="#28646c" transparent opacity={0.45} /></lineSegments><Line points={majorPoints} segments lineWidth={2} color="#459ca5" transparent opacity={0.7} /></>}
       <lineSegments geometry={ruler}><lineBasicMaterial color="#83cbbd" transparent opacity={.8}/></lineSegments>
       {Array.from({length:Math.floor((board.width-1)/10)},(_,i)=>(i+1)*10).map(x=><Html key={`x${x}`} position={[x,.03,board.depth+.85]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{x.toString().padStart(2,'0')}</span></Html>)}
       {Array.from({length:Math.floor((board.depth-1)/10)},(_,i)=>(i+1)*10).map(z=><Html key={`y${z}`} position={[-.85,.03,z]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{z.toString().padStart(2,'0')}</span></Html>)}
@@ -202,7 +213,7 @@ function Scene() {
     {!battleActive&&<SelectionGuides/>}
     <DeploymentLayer/>
     <Phosphor/>
-    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI/2-0.06} minPolarAngle={0.001} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
+    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={!cleanDisplay && !reducedMotion} dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI/2-0.06} minPolarAngle={0.001} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
   </>;
 }
 export default function BoardScene() { return <div className="board-canvas" data-testid="board-canvas"><Canvas orthographic shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,2]} gl={{ antialias:true, preserveDrawingBuffer:true }}><Scene /></Canvas></div>; }

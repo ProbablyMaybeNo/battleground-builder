@@ -51,10 +51,7 @@ let draftRevision = 0;
 let persistedRevision = 0;
 let draftSavePromise: Promise<void> | null = null;
 let draftError = '';
-
-// Panel-local preferences intentionally live for the browser session even when Panels
-// unmounts a workspace while switching to another panel.
-const libraryUiState: { search: string; collapsed: Record<string, boolean> } = { search: '', collapsed: {} };
+const libraryUiState: { search: string; collapsed: Record<string, boolean>; queries: Record<string, string> } = { search: '', collapsed: {}, queries: {} };
 
 function queueDraftSave(value: ContentDocument): Promise<void> {
   sessionDraft = structuredClone(value);
@@ -256,19 +253,21 @@ export default function ContentPanel() {
   </>;
 }
 
-function LibrarySection({ label, entries, filterText, selected, busy, onAdd, onSelect, onEdit, onRemove, onDuplicate, renderDetails }: { label: string; entries: Array<{ id: string; name: string }>; filterText: string; selected: string; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onEdit: (id: string) => void; onRemove: (id: string) => void; onDuplicate?: () => void; renderDetails: (entry: any) => ReactNode }) {
-  const [collapsed, setCollapsed] = useState(() => libraryUiState.collapsed[label] ?? false);
-  const matches = entries.filter(entry => entry.name.toLowerCase().includes(filterText.trim().toLowerCase()));
-  const toggle = (open: boolean) => { libraryUiState.collapsed[label] = !open; setCollapsed(!open); };
+function LibrarySection({ label, entries, filterText = '', selected, busy, onAdd, onSelect, onEdit, onRemove, onDuplicate, renderDetails }: { label: string; entries: Array<{ id: string; name: string }>; filterText?: string; selected: string; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onEdit: (id: string) => void; onRemove: (id: string) => void; onDuplicate?: () => void; renderDetails: (entry: any) => ReactNode }) {
+  const [collapsed,setCollapsed]=useState(() => libraryUiState.collapsed[label] ?? false);
+  const [query,setQuery]=useState(() => libraryUiState.queries[label] ?? '');
+  const visibleEntries=entries.filter(entry=>entry.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()) && entry.name.toLocaleLowerCase().includes(filterText.trim().toLocaleLowerCase()));
   return <section className="library-section" aria-labelledby={`library-${label.toLowerCase()}`}>
     <div className="catalog-head" id={`library-${label.toLowerCase()}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-      <button className="catalog-pick" type="button" aria-expanded={!collapsed} onClick={() => toggle(collapsed)}><span>{label}</span><span aria-hidden="true">{collapsed ? '+' : '−'}</span></button>
+      <button className="library-section-toggle" aria-expanded={!collapsed} aria-controls={`library-list-${label}`} onClick={()=>{const next=!collapsed;libraryUiState.collapsed[label]=next;setCollapsed(next);}}><span aria-hidden="true">{collapsed?'▸':'▾'}</span> {label} <small>{entries.length}</small></button>
       <button className="icon-button" type="button" aria-label={`New ${label === 'Equipment' ? 'equipment' : label.slice(0, -1)}`} title={`Add ${label.toLowerCase()}`} disabled={busy} onClick={onAdd}><Plus size={15} /></button>
     </div>
-    {!collapsed && <div className="entity-list" aria-label={`${label} in this library`}>
+    <div id={`library-list-${label}`} hidden={collapsed}>
+    {entries.length>0&&<label className="field library-search"><span className="sr-only">Search {label.toLowerCase()}</span><input type="search" placeholder={`Search ${label.toLowerCase()}…`} value={query} onChange={event=>{const next=event.target.value;libraryUiState.queries[label]=next;setQuery(next);}}/></label>}
+    <div className="entity-list" aria-label={`${label} in this library`}>
       {entries.length === 0 && <p className="hint">No {label.toLowerCase()} yet. Use + to add one.</p>}
-      {entries.length > 0 && matches.length === 0 && <p className="hint">No {label.toLowerCase()} match “{filterText}”.</p>}
-      {matches.map(entry => <div className={`catalog-row ${entry.id === selected ? 'active' : ''}`} key={entry.id}>
+      {entries.length>0&&visibleEntries.length===0&&<p className="hint" role="status">No matching {label.toLowerCase()}. Change or clear the search.</p>}
+      {visibleEntries.map(entry => <div className={`catalog-row ${entry.id === selected ? 'active' : ''}`} key={entry.id}>
         <button className="catalog-pick" type="button" aria-expanded={entry.id === selected} onClick={() => onSelect(entry.id === selected ? '' : entry.id)}><span>{entry.name}</span><span aria-hidden="true">{entry.id === selected ? '−' : '+'}</span></button>
         {entry.id === selected && <div className="catalog-detail" role="region" aria-label={`${entry.name} details`}>
           {renderDetails(entry)}
@@ -279,7 +278,8 @@ function LibrarySection({ label, entries, filterText, selected, busy, onAdd, onS
           </div>
         </div>}
       </div>)}
-    </div>}
+    </div>
+    </div>
   </section>;
 }
 
