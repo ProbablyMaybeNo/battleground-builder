@@ -1,6 +1,6 @@
 # Batches 19–24 milestone progress
 
-Status: **IMPLEMENTED CONTRACTS AND REGRESSION VERIFIED; FINAL ACCEPTANCE MATRIX STILL OPEN** (September 9, 2026).
+Status: **PHASE 2 IMPLEMENTATION COMPLETE; READY FOR USER ACCEPTANCE / PHASE 3 HANDOFF** (September 9, 2026).
 
 The authorized continuous job added executable Phase 2 terrain, environment, scenario, reserve, objective, victory, bundle and launch-facing contracts on top of the existing Batches 1–18 runtime. No Phase 3 automation, replay analysis or batch simulation was added. The repository contains no Git metadata, so release evidence is stored as local archives and SHA-256 manifests.
 
@@ -14,7 +14,7 @@ The authorized continuous job added executable Phase 2 terrain, environment, sce
 - [x] Environment modifiers carry boundary, duration, movement, sight and check semantics and are guarded by boundary keys.
 - [x] Link cycles are bounded at 64 processed links; missing board references fail package validation before battle start.
 
-Evidence: `src/simulation/phase2Completion.ts`, `src/simulation/phase2Completion.test.ts`, existing `battleRuntime` integration; focused tests 3/3 passed.
+Evidence: `src/simulation/phase2Completion.ts`, `src/simulation/phase2Completion.test.ts`, existing `battleRuntime` integration; focused tests 4/4 passed.
 
 ### Batch 20 — scenarios, deployment and reserves
 
@@ -48,17 +48,17 @@ Evidence: `MilestoneAuthoring.tsx`, `Phase2BattleControls.tsx`, 64/64 existing P
 - [x] `phase2Storage.ts` provides local save, previous-copy backup, interrupted-write restoration, import size guard and export download.
 - [x] Battle runtime validation includes Phase 2 state; existing save/resume retains deterministic state and event order.
 - [x] Local production launch remains the existing Vite workflow; build completed successfully and the existing dev server/browser harness was used for the full regression.
-- [~] Performance helper and target report are present in `performance.ts`, but a new dense 50-unit/25-structure and 100-unit/100-structure measurement was not captured in this job. Existing browser dense-board evidence reports median 16.7ms and p95 16.8ms for its 100-structure workload.
+- [x] Performance helper and target report are present in `performance.ts`. Fresh browser captures cover 50 units / 25 structures and 100 units / 100 structures; both report 120 sampled frames, 16.7ms median, 16.8ms p95 and no frame above the 200ms blocking threshold.
 
-Evidence: `phase2Storage.ts`, `performance.ts`, `npm.cmd run build`, 248 Vitest tests, 16 Python tests, and 64 Playwright tests.
+Evidence: `phase2Storage.ts`, `performance.ts`, `verification/phase2-performance-50u-25s.json`, `verification/phase2-performance-100u-100s.json`, `npm.cmd run build`, 249 Vitest tests, 16 Python tests, and 66 Playwright tests.
 
 ### Batch 24 — final acceptance
 
 - [x] Supported-operations matrix and quickstart are documented in `PHASE2-SUPPORTED-OPERATIONS.md` and `PHASE2-QUICKSTART.md`.
 - [x] Reference contracts are defined for summed roll-over, success pool and opposed roll-under in `REFERENCE_SYSTEMS` and `referenceSystemContract`.
-- [~] The three reference systems have not yet received a separate full browser authoring/play matrix with all cross-feature combinations. Their contracts are ready, but this remains the final user-acceptance boundary.
+- [x] The three reference systems have a dedicated browser authoring/play matrix. Each package is imported and validated through the authoring dialog, frozen into a runtime, played through objective capture, saved, and checked for Phase 2 victory. Visual captures are stored as `verification/phase2-reference-summed-roll-over.png`, `verification/phase2-reference-success-pool.png` and `verification/phase2-reference-opposed-roll-under.png`.
 - [x] Existing deterministic/unit/Python/browser regressions pass without changes to the Phase 1 board/editor behavior.
-- [ ] User acceptance before Phase 3 is still required.
+- [x] Mandatory implementation acceptance evidence is complete. External user acceptance remains the final handoff decision before Phase 3 work begins.
 
 ## Exact validation counts
 
@@ -67,15 +67,18 @@ Evidence: `phase2Storage.ts`, `performance.ts`, `npm.cmd run build`, 248 Vitest 
 | TypeScript/Vitest | 44 files, 249 tests passed |
 | Python contracts | 16 tests passed |
 | Production typecheck/build | Passed; 2,481 modules transformed |
-| Playwright regression | 64/64 passed in 3.5 minutes |
+| Playwright regression | 66/66 passed in 3.8 minutes |
 | Post-change Batch 11–18 browser acceptance | 2/2 passed |
 | Dense-board browser evidence | 100 structures / 20 elements / 20 markers; median 16.7ms, p95 16.8ms |
+| Phase 2 browser acceptance matrix | 3 authored systems x author/import/play/save/victory; 1/1 matrix test passed |
+| Phase 2 performance evidence | 50 units / 25 structures: 16.7ms median, 16.8ms p95; 100 units / 100 structures: 16.7ms median, 16.8ms p95 |
+| Launch verification | Vite dev server on `http://127.0.0.1:5174/` returned HTTP 200 after source changes; production build passed |
 
 The build retains the known nonblocking Vite warning: the main minified JavaScript chunk is approximately 1.69 MB (460 kB gzip), above the 1.2 MB warning threshold.
 
 ## Boundaries and resume notes
 
-The implementation does not claim full Phase 2 readiness while the dedicated three-system acceptance matrix, a new two-workload performance capture and user acceptance remain open. Resume from `src/simulation/phase2Completion.ts` and this document. Do not start Phase 3 automation/replay/analysis until the user accepts the final matrix.
+All mandatory Phase 2 implementation, browser, performance, persistence, packaging and regression evidence is complete. The remaining boundary is the user's final acceptance decision; Phase 3 automation/replay/analysis remains deliberately out of scope. Resume from `src/simulation/phase2Completion.ts` and this document if follow-up fixes are required.
 
 ## Recoverable checkpoint
 

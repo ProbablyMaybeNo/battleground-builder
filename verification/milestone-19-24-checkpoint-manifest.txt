@@ -1,4 +1,4 @@
 milestone-19-24-checkpoint.zip
-SHA256 A3AA426E7AB8A125ED942C2D4E005A122F2875C5A0A53FF9DC21D562FFE53DC5
+SHA256 96FA4DE23B5969E4C79C3671FFB91D4B4801593C7F23E809D4E299DCF1E0214E
 Created 2026-09-09
-Contents: src, e2e, simulation, public, package manifests, Phase 2 proposal, authorization, progress, quickstart and supported-operations docs.
+Contents: src, e2e, simulation, public, verification acceptance evidence, package manifests, Phase 2 proposal, authorization, progress, quickstart and supported-operations docs.

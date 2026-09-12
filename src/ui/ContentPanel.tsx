@@ -52,6 +52,10 @@ let persistedRevision = 0;
 let draftSavePromise: Promise<void> | null = null;
 let draftError = '';
 
+// Panel-local preferences intentionally live for the browser session even when Panels
+// unmounts a workspace while switching to another panel.
+const libraryUiState: { search: string; collapsed: Record<string, boolean> } = { search: '', collapsed: {} };
+
 function queueDraftSave(value: ContentDocument): Promise<void> {
   sessionDraft = structuredClone(value);
   draftRevision += 1;
@@ -84,6 +88,7 @@ export default function ContentPanel() {
   const [error, setError] = useState(draftError);
   const [editing, setEditing] = useState<{ kind: ContentTab; id: string; isNew: boolean; draft: any } | null>(null);
   const [closedDrafts, setClosedDrafts] = useState<Record<string, any>>({});
+  const [librarySearch, setLibrarySearch] = useState(libraryUiState.search);
   const importInput = useRef<HTMLInputElement>(null);
   const mounted = useRef(false);
 
@@ -235,12 +240,13 @@ export default function ContentPanel() {
     <Action className="full" disabled={busy} onClick={() => importInput.current?.click()}><Upload size={14} />Import JSON</Action>
     <input ref={importInput} className="sr-only" type="file" accept="application/json,.json" aria-label="Import content JSON" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
     </details>
+    <TextField label="Search library" value={librarySearch} onChange={value => { libraryUiState.search = value; setLibrarySearch(value); }} />
     <div className="content-overview" aria-label="Content library overview">
-      <LibrarySection label="Stats" entries={content.stats} selected={selected.stats} busy={busy} onAdd={() => add('stats')} onSelect={value => select('stats', value)} onEdit={value => openEditor('stats', value)} onRemove={value => remove('stats', value)} renderDetails={entry => <div className="property-line"><span>Allowed range</span><b>{entry.min} to {entry.max}</b></div>} />
-      <LibrarySection label="Factions" entries={content.factions ?? []} selected={selected.factions} busy={busy} onAdd={() => add('factions')} onSelect={value => select('factions', value)} onEdit={value => openEditor('factions', value)} onRemove={value => remove('factions', value)} renderDetails={entry => <div className="property-line"><span>Faction color</span><b style={{ color: entry.color }}>{entry.color}</b></div>} />
-      <LibrarySection label="Units" entries={content.profiles} selected={selected.units} busy={busy} onAdd={() => add('units')} onSelect={value => select('units', value)} onEdit={value => openEditor('units', value)} onRemove={value => remove('units', value)} onDuplicate={() => duplicate('units')} renderDetails={entry => <><div className="property-line"><span>Base cost</span><b>{entry.baseCost ?? 0} pts</b></div>{content.stats.map(stat => <div className="property-line" key={stat.id}><span>{stat.name}</span><b>{entry.stats[stat.id] ?? stat.min}</b></div>)}</>} />
-      <LibrarySection label="Teams" entries={content.teams} selected={selected.teams} busy={busy} onAdd={() => add('teams')} onSelect={value => select('teams', value)} onEdit={value => openEditor('teams', value)} onRemove={value => remove('teams', value)} onDuplicate={() => duplicate('teams')} renderDetails={entry => <><div className="property-line"><span>Roster entries</span><b>{entry.units.length}</b></div>{entry.units.map((member: any, index: number) => <div className="property-line" key={`${member.profileId}-${index}`}><span>{content.profiles.find(profile => profile.id === member.profileId)?.name ?? 'Unknown profile'}</span><b>×{member.quantity}</b></div>)}</>} />
-      <LibrarySection label="Equipment" entries={equipment} selected={selected.equipment} busy={busy} onAdd={() => add('equipment')} onSelect={value => select('equipment', value)} onEdit={value => openEditor('equipment', value)} onRemove={value => remove('equipment', value)} onDuplicate={() => duplicate('equipment')} renderDetails={entry => <><div className="property-line"><span>Type</span><b>{entry.kind}</b></div>{Object.entries(entry.statModifiers ?? {}).map(([statId, value]) => <div className="property-line" key={statId}><span>{content.stats.find(stat => stat.id === statId)?.name ?? statId}</span><b>{Number(value) >= 0 ? '+' : ''}{String(value)}</b></div>)}</>} />
+      <LibrarySection label="Stats" filterText={librarySearch} entries={content.stats} selected={selected.stats} busy={busy} onAdd={() => add('stats')} onSelect={value => select('stats', value)} onEdit={value => openEditor('stats', value)} onRemove={value => remove('stats', value)} renderDetails={entry => <div className="property-line"><span>Allowed range</span><b>{entry.min} to {entry.max}</b></div>} />
+      <LibrarySection label="Factions" filterText={librarySearch} entries={content.factions ?? []} selected={selected.factions} busy={busy} onAdd={() => add('factions')} onSelect={value => select('factions', value)} onEdit={value => openEditor('factions', value)} onRemove={value => remove('factions', value)} renderDetails={entry => <div className="property-line"><span>Faction color</span><b style={{ color: entry.color }}>{entry.color}</b></div>} />
+      <LibrarySection label="Units" filterText={librarySearch} entries={content.profiles} selected={selected.units} busy={busy} onAdd={() => add('units')} onSelect={value => select('units', value)} onEdit={value => openEditor('units', value)} onRemove={value => remove('units', value)} onDuplicate={() => duplicate('units')} renderDetails={entry => <><div className="property-line"><span>Base cost</span><b>{entry.baseCost ?? 0} pts</b></div>{content.stats.map(stat => <div className="property-line" key={stat.id}><span>{stat.name}</span><b>{entry.stats[stat.id] ?? stat.min}</b></div>)}</>} />
+      <LibrarySection label="Teams" filterText={librarySearch} entries={content.teams} selected={selected.teams} busy={busy} onAdd={() => add('teams')} onSelect={value => select('teams', value)} onEdit={value => openEditor('teams', value)} onRemove={value => remove('teams', value)} onDuplicate={() => duplicate('teams')} renderDetails={entry => <><div className="property-line"><span>Roster entries</span><b>{entry.units.length}</b></div>{entry.units.map((member: any, index: number) => <div className="property-line" key={`${member.profileId}-${index}`}><span>{content.profiles.find(profile => profile.id === member.profileId)?.name ?? 'Unknown profile'}</span><b>×{member.quantity}</b></div>)}</>} />
+      <LibrarySection label="Equipment" filterText={librarySearch} entries={equipment} selected={selected.equipment} busy={busy} onAdd={() => add('equipment')} onSelect={value => select('equipment', value)} onEdit={value => openEditor('equipment', value)} onRemove={value => remove('equipment', value)} onDuplicate={() => duplicate('equipment')} renderDetails={entry => <><div className="property-line"><span>Type</span><b>{entry.kind}</b></div>{Object.entries(entry.statModifiers ?? {}).map(([statId, value]) => <div className="property-line" key={statId}><span>{content.stats.find(stat => stat.id === statId)?.name ?? statId}</span><b>{Number(value) >= 0 ? '+' : ''}{String(value)}</b></div>)}</>} />
     </div>
     {editing && <AuthoringDialog title={`${editing.isNew ? 'New' : 'Edit'} ${editing.kind === 'stats' ? 'Stat' : editing.kind === 'factions' ? 'Faction' : editing.kind === 'units' ? 'Unit' : editing.kind === 'teams' ? 'Team' : 'Equipment'}`} onClose={() => { setClosedDrafts(current => ({ ...current, [editing.isNew ? `new:${editing.kind}` : `${editing.kind}:${editing.id}`]: editing.draft })); setEditing(null); }}><div className="authoring-form">{editing.kind === 'stats' && <StatsEditor showList={false} stats={content.stats} selected={editing.id} stat={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onChange={updateEditing} />}{editing.kind === 'factions' && <FactionsEditor showList={false} factions={content.factions ?? []} selected={editing.id} faction={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onChange={updateEditing} />}{editing.kind === 'units' && <UnitsEditor showList={false} content={{ ...content, profiles: editing.isNew ? [...content.profiles, editing.draft] : content.profiles.map(item => item.id === editing.id ? editing.draft : item) }} units={content.profiles} factions={content.factions ?? []} equipment={equipment} stats={content.stats} selected={editing.id} unit={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onDuplicate={() => {}} onChange={updateEditing} />}{editing.kind === 'teams' && <TeamsEditor showList={false} content={{ ...content, teams: editing.isNew ? [...content.teams, editing.draft] : content.teams.map(item => item.id === editing.id ? editing.draft : item) }} factions={content.factions ?? []} teams={content.teams} units={content.profiles} selected={editing.id} team={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onDuplicate={() => {}} onChange={updateEditing} />}{editing.kind === 'equipment' && <EquipmentEditor editorOnly items={equipment} stats={content.stats} selected={editing.id} item={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onChange={updateEditing} />}<div className="button-pair"><Action onClick={() => void saveEditing()} disabled={busy}>Save</Action><Action onClick={() => { setClosedDrafts(current => ({ ...current, [editing.isNew ? `new:${editing.kind}` : `${editing.kind}:${editing.id}`]: editing.draft })); setEditing(null); }}>Close</Action>{error && <p className="hazard-note" role="alert">{error}</p>}</div></div></AuthoringDialog>}
     {unsaved && <p className="hint" role="status">{draftError || error ? 'Changes not saved—fix the highlighted error.' : 'Saving changes locally…'}</p>}
@@ -250,15 +256,19 @@ export default function ContentPanel() {
   </>;
 }
 
-function LibrarySection({ label, entries, selected, busy, onAdd, onSelect, onEdit, onRemove, onDuplicate, renderDetails }: { label: string; entries: Array<{ id: string; name: string }>; selected: string; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onEdit: (id: string) => void; onRemove: (id: string) => void; onDuplicate?: () => void; renderDetails: (entry: any) => ReactNode }) {
+function LibrarySection({ label, entries, filterText, selected, busy, onAdd, onSelect, onEdit, onRemove, onDuplicate, renderDetails }: { label: string; entries: Array<{ id: string; name: string }>; filterText: string; selected: string; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onEdit: (id: string) => void; onRemove: (id: string) => void; onDuplicate?: () => void; renderDetails: (entry: any) => ReactNode }) {
+  const [collapsed, setCollapsed] = useState(() => libraryUiState.collapsed[label] ?? false);
+  const matches = entries.filter(entry => entry.name.toLowerCase().includes(filterText.trim().toLowerCase()));
+  const toggle = (open: boolean) => { libraryUiState.collapsed[label] = !open; setCollapsed(!open); };
   return <section className="library-section" aria-labelledby={`library-${label.toLowerCase()}`}>
     <div className="catalog-head" id={`library-${label.toLowerCase()}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-      <span>{label}</span>
+      <button className="catalog-pick" type="button" aria-expanded={!collapsed} onClick={() => toggle(collapsed)}><span>{label}</span><span aria-hidden="true">{collapsed ? '+' : '−'}</span></button>
       <button className="icon-button" type="button" aria-label={`New ${label === 'Equipment' ? 'equipment' : label.slice(0, -1)}`} title={`Add ${label.toLowerCase()}`} disabled={busy} onClick={onAdd}><Plus size={15} /></button>
     </div>
-    <div className="entity-list" aria-label={`${label} in this library`}>
+    {!collapsed && <div className="entity-list" aria-label={`${label} in this library`}>
       {entries.length === 0 && <p className="hint">No {label.toLowerCase()} yet. Use + to add one.</p>}
-      {entries.map(entry => <div className={`catalog-row ${entry.id === selected ? 'active' : ''}`} key={entry.id}>
+      {entries.length > 0 && matches.length === 0 && <p className="hint">No {label.toLowerCase()} match “{filterText}”.</p>}
+      {matches.map(entry => <div className={`catalog-row ${entry.id === selected ? 'active' : ''}`} key={entry.id}>
         <button className="catalog-pick" type="button" aria-expanded={entry.id === selected} onClick={() => onSelect(entry.id === selected ? '' : entry.id)}><span>{entry.name}</span><span aria-hidden="true">{entry.id === selected ? '−' : '+'}</span></button>
         {entry.id === selected && <div className="catalog-detail" role="region" aria-label={`${entry.name} details`}>
           {renderDetails(entry)}
@@ -269,7 +279,7 @@ function LibrarySection({ label, entries, selected, busy, onAdd, onSelect, onEdi
           </div>
         </div>}
       </div>)}
-    </div>
+    </div>}
   </section>;
 }
 

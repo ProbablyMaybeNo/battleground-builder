@@ -141,3 +141,7 @@
 3:42:56 AM [vite] (client) hmr update /src/ui/App.tsx, /src/ui/BattleExit.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/MilestonePlay.tsx, /src/ui/BattlePanel.tsx, /src/ui/ReactionWindow.tsx
 4:44:18 AM [vite] (client) hmr update /src/ui/CombatPanel.tsx
 4:44:23 AM [vite] (client) hmr update /src/ui/CombatPanel.tsx
+2:26:58 PM [vite] (client) hmr update /src/ui/styles.css
+5:03:42 PM [vite] (client) hmr update /src/ui/App.tsx, /src/ui/BattleExit.tsx, /src/ui/Inspector.tsx, /src/ui/Panels.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/MilestonePlay.tsx, /src/ui/BattlePanel.tsx, /src/scene/BoardScene.tsx, /src/ui/MechanicsPanel.tsx, /src/scene/SelectionGuides.tsx
+5:04:13 PM [vite] (client) hmr update /src/ui/App.tsx, /src/ui/BattleExit.tsx, /src/ui/Inspector.tsx, /src/ui/Panels.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/MilestonePlay.tsx, /src/ui/BattlePanel.tsx, /src/scene/BoardScene.tsx, /src/ui/MechanicsPanel.tsx, /src/scene/SelectionGuides.tsx
+5:06:07 PM [vite] (client) hmr update /src/ui/App.tsx, /src/ui/BattleExit.tsx, /src/ui/Inspector.tsx, /src/ui/Panels.tsx, /src/scene/DeploymentLayer.tsx, /src/ui/CombatPanel.tsx, /src/ui/SpatialPanel.tsx, /src/ui/MilestonePlay.tsx, /src/ui/BattlePanel.tsx, /src/scene/BoardScene.tsx, /src/ui/MechanicsPanel.tsx, /src/scene/SelectionGuides.tsx

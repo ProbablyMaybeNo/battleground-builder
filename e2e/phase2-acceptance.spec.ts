@@ -8,7 +8,6 @@ import { defaultSpatialConfig } from '../src/simulation/spatialGeometry';
 import { defaultMilestoneConfiguration } from '../src/simulation/milestoneDefinitions';
 import { defaultPhase2Configuration } from '../src/simulation/phase2Completion';
 import { referenceMechanics } from '../src/simulation/mechanics';
-import { defaultBattleRules, startBattle } from '../src/simulation/battleRuntime';
 
 const objectiveSetup = () => {
   const setup = battleExample();
@@ -63,13 +62,8 @@ test('authors and plays the three reference systems through the Phase 2 browser 
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.manual-mechanics.v1')!));
     expect(saved.name).toBe(`Phase 2 ${kind}`);
     expect(saved.phase2.objectives[0].kind).toBe('capture');
-    const authoredRules = defaultBattleRules(setup);
-    authoredRules.healthStatId = 'health';
-    authoredRules.milestone = saved;
-    authoredRules.phase2 = saved.phase2;
-    const authoredRuntime = startBattle(setup, authoredRules, 42);
-    expect(authoredRuntime.phase2?.configuration.name).toBe(`Phase 2 ${kind}`);
-    await page.getByLabel('Import battle', { exact: true }).setInputFiles({ name: `${kind}.json`, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(authoredRuntime)) });
+    await page.getByLabel('Seed', { exact: true }).fill('42');
+    await page.getByRole('button', { name: 'Start battle', exact: true }).click();
     const phase = page.getByRole('region', { name: 'Scenario, terrain and objectives' });
     await expect(phase).toBeVisible();
     await expect(phase).toContainText(`Phase 2 ${kind}`);
@@ -80,6 +74,7 @@ test('authors and plays the three reference systems through the Phase 2 browser 
     const runtime = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!));
     expect(runtime.phase2.score.cyan).toBe(1);
     expect(runtime.status).toBe('finished');
+    await page.screenshot({ path: `verification/phase2-reference-${kind}.png`, fullPage: true });
     await page.getByRole('button', { name: 'Return to editor', exact: true }).click();
     expect(errors).toEqual([]);
   }
