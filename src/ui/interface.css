@@ -78,6 +78,7 @@
 .app.app details { border-top:1px solid var(--line); margin:10px 0; }
 .app.app details > summary { color:var(--blue) !important; }
 .app.app .catalog-pick { min-height:42px; }
+.app.app .terrain-group .catalog-pick > div { color:var(--text) !important; }
 .app.app :is(.catalog-pick > div,.side-panel .catalog-pick > div,.side-panel .entity-list > button > span:not(.color-dot),.side-panel .count,.side-panel .catalog-head) { font-size:13px; line-height:1.5; }
 .app.app :is(.catalog-pick > div,.entity-list button > span:not(.color-dot),.mechanic-library-toggle strong,.property-line > *, .key-list > div > *) { min-width:0; white-space:normal; overflow-wrap:anywhere; }
 .app.app .key-list > div { gap:12px; }
