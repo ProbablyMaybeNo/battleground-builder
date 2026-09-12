@@ -51,7 +51,7 @@ test('dense board remains editable and preserves imported domain data',async({pa
  const frames=await p.evaluate(()=>new Promise<number[]>(resolve=>{const times:number[]=[];let prev=performance.now();function next(now:number){times.push(now-prev);prev=now;if(times.length<90)requestAnimationFrame(next);else resolve(times.slice(10));}requestAnimationFrame(next);}));
  frames.sort((a,b)=>a-b);console.log(`Dense board: 100 structures, 20 elements, 20 markers; median frame ${frames[40].toFixed(1)}ms, p95 ${frames[76].toFixed(1)}ms`);
  await p.getByRole('button',{name:'Toggle Structures panel',exact:true}).click();await p.getByRole('button',{name:/On board/}).click();await p.getByRole('button',{name:/Building 01/}).first().click();
- await p.getByRole('button',{name:'Close Structures',exact:true}).click();await p.keyboard.press('ArrowRight');expect((await data(p)).structures[0].x).toBe(2);
+ await p.getByRole('button',{name:'Close Structures',exact:true}).click();await p.getByRole('region',{name:'3D board workspace'}).focus();await p.keyboard.press('ArrowRight');expect((await data(p)).structures[0].x).toBe(2);
  await p.keyboard.press('Control+z');expect(await data(p)).toEqual(b);
  await p.mouse.move(700,450);await p.mouse.down({button:'right'});await p.mouse.move(800,500,{steps:15});await p.mouse.up({button:'right'});await p.mouse.wheel(0,-150);
  expect(await data(p)).toEqual(b);await p.screenshot({path:'test-results/dense-board.png'});expect(errors).toEqual([]);

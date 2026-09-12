@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 
-for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:768,height:600},{width:1024,height:480}]) {
+for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:768,height:600},{width:768,height:480},{width:1024,height:480}]) {
  test(`workspace chrome stays usable at ${viewport.width}x${viewport.height}`,async({page})=>{
   await page.setViewportSize(viewport);
   const errors:string[]=[];
@@ -25,6 +25,7 @@ for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:76
    const guidance=(await page.locator('.mode-hint').boundingBox())!;
    expect(guidance.width).toBeGreaterThan(150);
    const quick=(await page.locator('.canvas-quick-tools').boundingBox())!;
+   expect(quick.x).toBeGreaterThanOrEqual(bounds.x+bounds.width);
    expect(guidance.y+guidance.height<=quick.y || guidance.x+guidance.width<=quick.x).toBe(true);
    await page.screenshot({path:`verification/ux-chrome-${viewport.width}x${viewport.height}-${name.replace(' ','-')}.png`});
   }
@@ -53,6 +54,11 @@ test('sidebar keyboard navigation does not modify selected board objects',async(
  expect(await snapshot()).toBe(before);
  await page.keyboard.press('Enter');
  await expect(preset).toHaveClass(/active/);
+ await page.getByRole('button',{name:'Toggle Field guide'}).click();
+ await page.getByLabel('Field Guide content',{exact:true}).focus();
+ for(const key of ['ArrowDown','Delete','b','p'])await page.keyboard.press(key);
+ expect(await snapshot()).toBe(before);
+ await expect(page.getByTitle('Select (V)',{exact:true})).toHaveAttribute('aria-pressed','true');
  await page.locator('body').click({position:{x:760,y:65}});
  await page.keyboard.press('b');
  await expect(page.getByTitle('Build (B)',{exact:true})).toHaveAttribute('aria-pressed','true');

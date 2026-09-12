@@ -1,3 +1,4 @@
+import FormError from './FormError';
 import {useBattle} from '../state/battle';
 import {readContent} from '../simulation/contentStorage';
 import {profileStatBonuses,type ContentDocument} from '../simulation/content';
@@ -42,6 +43,7 @@ export default function MechanicsPanel(){
  const [library,setLibrary]=useState<Mechanic[]>([]),[saved,setSaved]=useState<SavedRun|null>(null),[expandedMechanicId,setExpandedMechanicId]=useState<string|null>(null);
  const [dialog,setDialog]=useState<'new'|'edit'|'test'|null>(null),[draftAvailable,setDraftAvailable]=useState(false);
  const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
+ const [saveAttempt,setSaveAttempt]=useState(0);
  const change=(patch:Partial<Mechanic>)=>setMechanic(m=>({...m,...patch}));
  const actorSource=sources.find(source=>source.id===actorId),targetSource=sources.find(source=>source.id===targetId);
  const actorStatNames=useMemo(()=>checkContent?.stats.map(stat=>({id:stat.id,name:stat.name,value:actorSource?.stats[stat.id]??stat.min}))??[],[checkContent,actorSource]);
@@ -71,7 +73,7 @@ export default function MechanicsPanel(){
   while(library.some(m=>m.name===name))name=`${base} ${index++}`;
   setMechanic({...structuredClone(mechanic),id:crypto.randomUUID(),name});setAdvancedEnabled(Boolean(mechanic.advanced));setAdvancedInputValid(true);setMessage("Independent mechanic copy created. Save it to keep this variant.");setError("");
  };
- const save=async()=>{setError('');try{if(advancedEnabled&&!advancedInputValid)throw new Error('Fix the custom numeric faces before saving.');if(advancedEnabled&&mechanic.advanced)validateAdvanced(mechanic.advanced,checkContent?.stats.map(stat=>stat.id));const resolved=resolveStatBindings(mechanic,checkContext);mechanicSpec(resolved.mechanic);await saveRecord('mechanics',mechanic);setLibrary(await readRecords<Mechanic>('mechanics'));setMessage('Mechanic saved.');setDraftAvailable(false);setDialog(null);}catch(e){setError((e as Error).message);}};
+ const save=async()=>{setSaveAttempt(value=>value+1);setError('');try{if(!mechanic.name.trim())throw new Error('Enter a mechanic name before saving.');if(advancedEnabled&&!advancedInputValid)throw new Error('Fix the custom numeric faces before saving.');if(advancedEnabled&&mechanic.advanced)validateAdvanced(mechanic.advanced,checkContent?.stats.map(stat=>stat.id));const resolved=resolveStatBindings(mechanic,checkContext);mechanicSpec(resolved.mechanic);await saveRecord('mechanics',mechanic);setLibrary(await readRecords<Mechanic>('mechanics'));setMessage('Mechanic saved.');setDraftAvailable(false);setDialog(null);}catch(e){setError((e as Error).message);}};
  const runDistribution=async()=>{setBusy(true);setError('');setDistribution(null);try{const resolved=resolveStatBindings(mechanic,checkContext);const result=await simulationRequest<DistributionResult>('distribution',{input:simulationInput(board),spec:mechanicSpec(resolved.mechanic),seed,trials:Math.min(2000,Math.max(1,distributionTrials)),sandboxState,elapsedTicks});setDistribution(result);}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
  const verify=async()=>{setBusy(true);setError('');try{const result=await simulationRequest<{counts:{structures:number;elements:number;markers:number}}>('validate-board',{input:simulationInput(board)});setMessage(`Board connected: ${result.counts.structures} structures, ${result.counts.elements} elements, ${result.counts.markers} board objects.`);}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
  const roll=saved?.run.result;
@@ -141,7 +143,7 @@ export default function MechanicsPanel(){
   <Action className="full" disabled={busy} onClick={duplicate}>Duplicate mechanic</Action>
   <Action className="primary full" disabled={busy||!advancedInputValid} onClick={()=>test()}><Dices size={16}/>{busy?'Working…':'Test mechanic'}</Action>
   <section className="mechanic-result" aria-label="Dice distribution"><div className="section-label">DICE DISTRIBUTION</div><p className="hint">Sampled dice sandbox checks; this does not run automated battles.</p><NumberField label="Distribution trials" value={distributionTrials} min={1} max={2000} onChange={setDistributionTrials}/><Action className="full" disabled={busy||!advancedInputValid} onClick={runDistribution}>Run dice distribution</Action>{distribution&&<DistributionView result={distribution}/>}</section>
-  {message&&<p className="hint" role="status">{message}</p>}{error&&<p className="hazard-note" role="alert">{error}</p>}
+  {message&&<p className="hint" role="status">{message}</p>}<FormError message={error} attempt={saveAttempt}/>
   {saved&&roll&&<section className="mechanic-result" aria-label="Check result">
    <div className="section-label">{saved.mechanic.name}</div>
    <h3>{roll.success?'SUCCESS':'FAILURE'} · {roll.score}</h3>

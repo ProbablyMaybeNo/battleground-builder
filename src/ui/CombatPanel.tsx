@@ -1,3 +1,4 @@
+import BattleEventLog from './BattleEventLog';
 import RecoveryEditor from './RecoveryEditor';
 import ResourceEditor from './ResourceEditor';
 import {returnToBoardEditor} from './BattleExit';
@@ -955,21 +956,7 @@ export default function CombatPanel() {
           ))}
         </details>
       )}
-      <details>
-        <summary>Full event log / {active.events.length}</summary>
-        {active.events.map((e) => (
-          <div key={e.seq}>
-            <p className="hint">
-              Round {e.round} / {e.summary}
-            </p>
-            {e.details.map((x, i) => (
-              <p className="hint" key={i}>
-                {x}
-              </p>
-            ))}
-          </div>
-        ))}
-      </details>
+      <BattleEventLog key={active.id} battleId={active.id} events={active.events}/>
       <div className="field-grid">
         <Action
           disabled={busy || !!active.reaction || active.status !== "playing" || (turnMode !== "team" && !activationIds.length)}

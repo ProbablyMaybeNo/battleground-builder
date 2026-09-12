@@ -27,7 +27,7 @@ function stressLibrary() {
   };
 }
 
-async function seedIsolatedLibrary(page: Page) {
+async function seedIsolatedLibrary(page: Page, document = stressLibrary()) {
   // Establish the app origin before touching IndexedDB; opaque about:blank
   // documents are not permitted to access IndexedDB in Chromium.
   await page.goto('/');
@@ -37,7 +37,6 @@ async function seedIsolatedLibrary(page: Page) {
     request.onerror = () => reject(request.error);
     request.onblocked = () => reject(new Error('content database deletion was blocked'));
   }));
-  const document = stressLibrary();
   await page.evaluate((value) => new Promise<void>((resolve, reject) => {
     const open = indexedDB.open('nexus.content.v1', 1);
     open.onupgradeneeded = () => open.result.createObjectStore('content', { keyPath: 'id' });
@@ -69,6 +68,21 @@ test('large library supports long-name search and stays within 1024px panel widt
   await expect(units.getByRole('button', { name: targetName, exact: true })).toBeVisible();
   await expect(units).toContainText(targetName);
   expect(await panel.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+});
+
+test('large stat lists remain editable inside the Unit dialog at compact width', async ({page}) => {
+  const content=stressLibrary();
+  content.stats=Array.from({length:100},(_,index)=>({id:`stat-${index}`,name:`Stat ${index} with a descriptive label`,min:0,max:10}));
+  content.profiles=content.profiles.map(profile=>({...profile,stats:Object.fromEntries(content.stats.map(stat=>[stat.id,3]))}));
+  await seedIsolatedLibrary(page,content);
+  await page.setViewportSize({width:768,height:600});
+  await page.getByRole('button',{name:'New Unit',exact:true}).click();
+  const dialog=page.getByRole('dialog');
+  await dialog.getByLabel('Stat 99 with a descriptive label',{exact:true}).fill('8');
+  await dialog.getByLabel('Stat 99 with a descriptive label',{exact:true}).press('Tab');
+  expect(await dialog.locator('.authoring-body').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+  await page.keyboard.press('Escape');await page.getByRole('button',{name:'New Unit',exact:true}).click();
+  await expect(dialog.getByLabel('Stat 99 with a descriptive label',{exact:true})).toHaveValue('8');
 });
 
 test('each content kind opens an authoring dialog and closes with Escape at 1024px', async ({ page }) => {

@@ -198,6 +198,7 @@ export default function BattlePanel() {
     {rosterErrors.length>0&&<div className="hazard-note" aria-label="Roster issues">{rosterErrors.map((issue,i)=><p key={i}>{issue}</p>)}</div>}
     <TextField label="Battle name" value={battleName} onChange={setBattleName}/>
     <Action className="primary full" disabled={!library || !teamIds.length || rosterErrors.length>0} onClick={begin}><Play size={15}/>Begin setup</Action>
+    {(!library || !teamIds.length || rosterErrors.length>0)&&<p className="hint">{rosterErrors.length?'Resolve the roster issues above to begin.':teams.length?'Select at least one team above to begin.':'Create a team in the Game library to begin.'}</p>}
     {battle.setup && <Action className="full" disabled={busy} onClick={resumeCurrent}><RotateCcw size={14}/>Resume current setup</Action>}
     <CombatPanel/>
     <div className="divider"/><div className="section-label">SAVED SETUPS</div>

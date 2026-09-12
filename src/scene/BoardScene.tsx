@@ -216,7 +216,7 @@ function Scene() {
     <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={!cleanDisplay && !reducedMotion} dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI/2-0.06} minPolarAngle={0.001} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
   </>;
 }
-export default function BoardScene() { return <div className="board-canvas" data-testid="board-canvas"><Canvas orthographic shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,2]} gl={{ antialias:true, preserveDrawingBuffer:true }}><Scene /></Canvas></div>; }
+export default function BoardScene() { return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,2]} gl={{ antialias:true, preserveDrawingBuffer:true }}><Scene /></Canvas></div>; }
 // Kept outside the render model: diagnostics can query the editor data without inspecting meshes.
 export type { Structure };
 

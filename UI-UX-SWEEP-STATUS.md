@@ -36,3 +36,7 @@ This checkpoint does not establish completion of the entire audit. Long-name/lar
 - Build and 249 unit tests passed. An initial deployment run collided with concurrent Playwright trace cleanup; rerun with isolated output passed.
 - Browser visually reviewed initial Battle guidance. Sampled clean-display text ratios against black: blue headings 11.60:1, mint hints 13.51:1, white toggle text 21:1, yellow selected text 17.12:1. These are palette samples, not an exhaustive accessibility certification.
 - Remaining: exhaustive per-field/error/focus review of every editor and direct runtime camera-motion comparison. Creation dialog smoke coverage is complete for the five Library categories; detailed acceptance is not implied.
+
+## September 12 follow-up
+
+See [UI-AUDIT-CLOSURE.md](UI-AUDIT-CLOSURE.md) for the next implementation and verification pass. Its evidence supersedes the remaining-coverage lists above; these earlier checkpoints are retained as history.

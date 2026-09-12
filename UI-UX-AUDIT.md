@@ -3,6 +3,10 @@
 Audit date: 2026-09-09  
 Scope: live desktop app at `http://127.0.0.1:5173/`, current board, all workspace panels, compact viewport behavior, interaction naming, hierarchy, guidance, contrast and clutter.
 
+## Current implementation status
+
+The September 12 follow-up is tracked in [UI-AUDIT-CLOSURE.md](UI-AUDIT-CLOSURE.md), with implementation mapping, browser acceptance and explicit coverage limits. The findings below preserve the original September 9 audit.
+
 ## Audit boundary and evidence
 
 The app loaded with meaningful content, no Vite error overlay and no blank state. The live browser reported a 1258 × 622 viewport with hidden page overflow. The open panel measured 300 × 494 and remained within the viewport; its scroll region matched the available height. Primary controls and all eight workspace-panel toggles were present in the interactive snapshot.
