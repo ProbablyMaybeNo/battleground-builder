@@ -3262,3 +3262,17 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 .app .inspector .action.save-element-action svg { color: inherit; }
 .app .inspector .action.save-element-action:hover { background: #80ff0024; }
 .app.clean-display .inspector .action.save-element-action { text-shadow: none; box-shadow: none; }
+/* Shared chrome must fit independently of the open panel's width. */
+.app.app .terminal-readouts { left:96px; right:22px; gap:16px; white-space:nowrap; }
+.app .terminal-readouts > span { flex-shrink:0; }
+.app .rail-main { min-height:0; overflow-y:auto; overflow-x:hidden; padding:3px 0; }
+.app .rail button { flex-shrink:0; }
+.app .rail > button { margin-top:8px; }
+
+/* Reserve a separate row for guidance above the board quick controls. */
+@media (max-width:1200px) {
+  .app .mode-strip { bottom:88px; }
+  .app.app:not(.has-inspector) .mode-strip { right:12px; }
+  .app .mode-hint { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+  .app .mode-badge { max-width:100%; white-space:normal; flex-wrap:wrap; justify-content:center; }
+}

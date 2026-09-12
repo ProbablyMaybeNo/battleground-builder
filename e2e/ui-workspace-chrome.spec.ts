@@ -1,0 +1,59 @@
+import {test,expect} from '@playwright/test';
+
+for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:768,height:600},{width:1024,height:480}]) {
+ test(`workspace chrome stays usable at ${viewport.width}x${viewport.height}`,async({page})=>{
+  await page.setViewportSize(viewport);
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  await page.goto('/');
+  for(const name of ['Board','Structures','Objects','Camera','Mechanics','Library','Battle','Field guide']) {
+   const toggle=page.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true});
+   await toggle.click();
+   await expect(toggle).toHaveAttribute('aria-expanded','true');
+   const panel=page.locator('.side-panel');
+   await expect(panel).toBeVisible();
+   const bounds=(await panel.boundingBox())!;
+   expect(bounds.x).toBeGreaterThanOrEqual(76);
+   expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
+   expect(bounds.y+bounds.height).toBeLessThanOrEqual(viewport.height);
+   expect(await page.locator('.panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+   const readouts=page.locator('.terminal-readouts');
+   expect(await readouts.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+   const readoutBounds=(await readouts.boundingBox())!;
+   expect(readoutBounds.y+readoutBounds.height).toBeLessThanOrEqual(bounds.y);
+   const guidance=(await page.locator('.mode-hint').boundingBox())!;
+   expect(guidance.width).toBeGreaterThan(150);
+   const quick=(await page.locator('.canvas-quick-tools').boundingBox())!;
+   expect(guidance.y+guidance.height<=quick.y || guidance.x+guidance.width<=quick.x).toBe(true);
+   await page.screenshot({path:`verification/ux-chrome-${viewport.width}x${viewport.height}-${name.replace(' ','-')}.png`});
+  }
+  const grid=page.getByRole('button',{name:'Toggle grid visibility'});
+  const previous=await grid.getAttribute('aria-pressed');
+  await grid.click();await expect(grid).toHaveAttribute('aria-pressed',previous==='true'?'false':'true');
+  await grid.click();await expect(grid).toHaveAttribute('aria-pressed',previous!);
+  expect(errors).toEqual([]);
+ });
+}
+
+test('sidebar keyboard navigation does not modify selected board objects',async({page})=>{
+ await page.goto('/');
+ await page.keyboard.press('Control+a');
+ const snapshot=()=>page.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));
+ const before=await snapshot();
+ const camera=page.getByRole('button',{name:'Toggle Camera panel'});
+ await camera.focus();
+ for(const key of ['Delete','Backspace','ArrowRight','b','p'])await page.keyboard.press(key);
+ expect(await snapshot()).toBe(before);
+ await expect(page.getByTitle('Select (V)',{exact:true})).toHaveAttribute('aria-pressed','true');
+ await page.keyboard.press('Enter');
+ const preset=page.getByRole('button',{name:'Top down',exact:true});
+ await preset.focus();
+ for(const key of ['Delete','ArrowLeft','b'])await page.keyboard.press(key);
+ expect(await snapshot()).toBe(before);
+ await page.keyboard.press('Enter');
+ await expect(preset).toHaveClass(/active/);
+ await page.locator('body').click({position:{x:760,y:65}});
+ await page.keyboard.press('b');
+ await expect(page.getByTitle('Build (B)',{exact:true})).toHaveAttribute('aria-pressed','true');
+});
