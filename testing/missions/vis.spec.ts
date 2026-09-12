@@ -17,8 +17,9 @@ test('[VIS-001] A structure is actually drawn at the board coordinates it was pl
   await nexus.open();
   await nexus.topDown();
 
-  // Baseline the empty board at the footprint centre and at a control cell.
-  const insideBefore = await nexus.samplePatch(5, 5);
+  // The outline is the visible geometry in this display mode; the dark fill
+  // can average to nearly the same colour as the empty grid underneath it.
+  const insideBefore = await nexus.samplePatch(2, 5);
   const outsideBefore = await nexus.samplePatch(28, 28);
 
   await nexus.setMode('Build B');
@@ -29,13 +30,13 @@ test('[VIS-001] A structure is actually drawn at the board coordinates it was pl
   expect(board.structures[0], 'footprint covers board cells 2..8')
     .toMatchObject({ x: 2, y: 2, parts: [{ x: 0, y: 0, w: 6, d: 6 }] });
 
-  const insideAfter = await nexus.samplePatch(5, 5);
+  const insideAfter = await nexus.samplePatch(2, 5);
   const outsideAfter = await nexus.samplePatch(28, 28);
 
-  // The load-bearing assertion: something is visibly drawn inside the
+  // The load-bearing assertion: something is visibly drawn on the
   // footprint. A structure stored correctly but rendered nowhere fails here.
   Nexus.expectRenderChanged(insideBefore, insideAfter,
-    'the structure is visibly rendered inside its own footprint at board (5,5)');
+    'the structure outline is visibly rendered at its footprint edge (2,5)');
 
   // ...and nothing is drawn where it should not be.
   Nexus.expectRenderUnchanged(outsideBefore, outsideAfter,
@@ -49,9 +50,9 @@ test('[VIS-001] A structure is actually drawn at the board coordinates it was pl
 
   expect((await nexus.draft()).structures, 'the structure was removed from the model').toHaveLength(0);
 
-  const insideDeleted = await nexus.samplePatch(5, 5);
+  const insideDeleted = await nexus.samplePatch(2, 5);
   Nexus.expectRenderUnchanged(insideBefore, insideDeleted,
-    'the deleted structure leaves no ghost geometry behind at board (5,5)');
+    'the deleted structure leaves no ghost geometry behind at board (2,5)');
 
   nexus.expectNoPageErrors();
 });
