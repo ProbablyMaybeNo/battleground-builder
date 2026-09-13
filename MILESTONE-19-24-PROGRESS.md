@@ -1,6 +1,8 @@
 # Batches 19–24 milestone progress
 
-Status: **PHASE 2 IMPLEMENTATION COMPLETE; READY FOR USER ACCEPTANCE / PHASE 3 HANDOFF** (September 9, 2026).
+Current status (September 13, 2026): **PHASE 2 ACCEPTANCE REOPENED**. The [build audit](BUILD-ROADMAP-AUDIT-2026-09-13.md) reproduced objective/reserve defects and found incomplete integration and acceptance coverage. [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md) is the current queue, starting with Batch 25. The September 9 completion claims and measurements below are historical, not current sign-off. This repository now has Git metadata; `Build` is the implementation branch.
+
+Historical status (September 9, 2026): claimed implementation complete and ready for acceptance; superseded by the audit above.
 
 The authorized continuous job added executable Phase 2 terrain, environment, scenario, reserve, objective, victory, bundle and launch-facing contracts on top of the existing Batches 1–18 runtime. No Phase 3 automation, replay analysis or batch simulation was added. The repository contains no Git metadata, so release evidence is stored as local archives and SHA-256 manifests.
 

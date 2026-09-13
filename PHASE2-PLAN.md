@@ -1,5 +1,7 @@
 # Approved roadmap — Phase 2 playable battles and Phase 3 simulation
 
+> Current execution queue (September 13, 2026): [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md). The approved [completion proposal](PHASE2-COMPLETION-PROPOSAL.md) superseded the original boundary below: manual tactical/scenario mechanics belong to Phase 2; Phase 3 begins with automation, batches, replay and analysis. The Phase 2 gate is reopened following the build audit. The remaining original Phase 3 requirements are retained below as source scope.
+
 Status: APPROVED by the user, with Phase 2 ending at milestone 2.4. Phase 3 starts only after Phase 2 is completed and verified. Implementation is underway. See PHASE2-PROGRESS.md for verified milestones.
 Prepared September 7, 2026.
 

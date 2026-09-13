@@ -1,5 +1,24 @@
 # Phase 3 progress
 
+## Current status — September 13, 2026
+
+**Not started; blocked on Phase 2 acceptance.** The approved phase-boundary revision moved manual tactical rules/scenarios into Phase 2. The current plan is [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md); the audit reopened Phase 2 and assigned its remaining work to Batches 25–30.
+
+| Phase 3 batch | Delivery | Status |
+| --- | --- | --- |
+| 31 | Deterministic automated player | Planned |
+| 32 | Headless execution and durable run records | Planned |
+| 33 | Repeatable simulation batches | Planned |
+| 34 | Explained replay | Planned |
+| 35 | Controlled experiments, metrics and heatmaps | Planned |
+| 36 | Full release acceptance | Planned |
+
+Legal-action enumeration, seeded checks, frozen packages and saved events are foundations, not completed Phase 3 products. Each batch requires implementation, tests, real browser evidence where applicable and review. No Phase 3 execution is authorized by creating this list.
+
+## Historical September 8 checkpoint — superseded phase split
+
+The Batch 10 checkpoint below is historical and no longer defines the active work queue.
+
 Phase 2 functional scope is accepted. Phase 3.0 has started with Batch 5 configurable activations. The original Phase 1 board and existing manual battle pipeline remain in use.
 
 | Section | Status |

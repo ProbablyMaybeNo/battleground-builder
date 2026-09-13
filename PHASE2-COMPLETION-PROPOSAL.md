@@ -1,5 +1,7 @@
 # Proposed Phase 2 completion plan
 
+> September 13, 2026: this approved scope remains the requirements source. [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md) is the active job queue for remaining Phase 2 and Phase 3 delivery. The authorization/checklist state below records the original Batches 11–24 planning checkpoint; current Phase 2 acceptance is reopened.
+
 Status: APPROVED. Batches 11–18 are authorized as one continuous implementation milestone; see MILESTONE-11-18-AUTHORIZATION.md. Intermediate approval gates for these eight batches are waived by the user. Stop before Batch 19.
 
 ## Phase boundary

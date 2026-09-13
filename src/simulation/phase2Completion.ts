@@ -152,6 +152,8 @@ export interface ObjectiveRuntimeState {
   contested: boolean;
   heldBy: string | null;
   delivered: boolean;
+  /** Omitted until dropped; older saves locate uncarried objectives at their source marker. */
+  droppedPosition?: UnitPosition;
 }
 
 export interface Phase2Event {
@@ -210,14 +212,17 @@ export function validatePhase2Configuration(value: unknown, setup?: Pick<BattleS
   }
   if (!scenarioIds.has(c.activeScenarioId)) fail('activeScenarioId does not reference a scenario');
   const objectiveIds = new Set<string>();
-  for (const [index, objective] of (c.objectives ?? []).entries()) if (!text(objective.id) || objectiveIds.has(objective.id) || !text(objective.name) || !text(objective.markerId) || !['capture', 'hold', 'contest', 'pickup', 'carry', 'deliver'].includes(objective.kind) || !finite(objective.points) || objective.points <= 0 || !finite(objective.interactionRange) || objective.interactionRange < 0 || !['interaction', 'activation', 'team-turn', 'round', 'battle-end'].includes(objective.scoreBoundary) || (objective.kind === 'deliver' && !text(objective.deliveryMarkerId)) || (objective.carrierTags !== undefined && !Array.isArray(objective.carrierTags))) fail(`objectives[${index}] is invalid`);
+  for (const [index, objective] of (c.objectives ?? []).entries()) if (!text(objective.id) || objectiveIds.has(objective.id) || !text(objective.name) || !text(objective.markerId) || !['capture', 'hold', 'contest', 'pickup', 'carry', 'deliver'].includes(objective.kind) || !finite(objective.points) || objective.points <= 0 || !finite(objective.interactionRange) || objective.interactionRange < 0 || !['interaction', 'activation', 'team-turn', 'round', 'battle-end'].includes(objective.scoreBoundary) || (objective.kind === 'deliver' && !text(objective.deliveryMarkerId)) || (objective.carrierTags !== undefined && (!Array.isArray(objective.carrierTags) || objective.carrierTags.some(tag => !text(tag))))) fail(`objectives[${index}] is invalid`);
     else objectiveIds.add(objective.id);
   if (!c.victory || !['any', 'all'].includes(c.victory.mode) || (c.victory.threshold !== undefined && (!finite(c.victory.threshold) || c.victory.threshold < 0)) || !Number.isInteger(c.victory.noProgressRounds ?? 0) || (c.victory.noProgressRounds !== null && (c.victory.noProgressRounds! < 0))) fail('victory policy is invalid');
   if (setup) {
     const ids = refIds(setup.board);
     for (const link of c.terrainLinks) if (!ids.has(link.sourceId) || !ids.has(link.targetId)) fail(`terrain link ${link.id} references a missing board entity`);
     for (const hazard of c.hazards) if (!ids.has(hazard.markerId)) fail(`hazard ${hazard.id} references a missing marker`);
-    for (const objective of c.objectives) if (!ids.has(objective.markerId) || (objective.deliveryMarkerId && !ids.has(objective.deliveryMarkerId))) fail(`objective ${objective.id} references a missing board marker`);
+    for (const objective of c.objectives) {
+      if (!setup.board.markers.some(marker => marker.id === objective.markerId) || (objective.deliveryMarkerId !== undefined && !setup.board.markers.some(marker => marker.id === objective.deliveryMarkerId))) fail(`objective ${objective.id} references a missing board marker`);
+      if (objective.eligibleTeamIds !== undefined && (!Array.isArray(objective.eligibleTeamIds) || objective.eligibleTeamIds.some(teamId => !setup.teamIds.includes(teamId)))) fail(`objective ${objective.id} references an invalid eligible team`);
+    }
     for (const scenario of c.scenarios) {
       if (scenario.boardId !== (setup as BattleSetup).id) fail(`scenario ${scenario.id} references board ${scenario.boardId}, expected ${(setup as BattleSetup).id}`);
       if (scenario.systemId !== c.systemId || scenario.systemVersion !== c.systemVersion) fail(`scenario ${scenario.id} is not frozen to the package system version`);
@@ -261,7 +266,13 @@ export function validatePhase2Runtime(runtime: BattleRuntime): void {
   validatePhase2Configuration(state.configuration, runtime.setup);
   if (!state.configuration.scenarios.some(scenario => scenario.id === state.scenarioId)) throw Error('Phase 2 runtime references a missing scenario.');
   for (const unit of runtime.setup.units) if (!state.reserves[unit.id]) throw Error(`Phase 2 reserve state is missing ${unit.id}.`);
-  for (const objective of state.configuration.objectives) if (!state.objectives[objective.id]) throw Error(`Phase 2 objective state is missing ${objective.id}.`);
+  for (const objective of state.configuration.objectives) {
+    const live = state.objectives[objective.id];
+    if (!live) throw Error(`Phase 2 objective state is missing ${objective.id}.`);
+    if (typeof live.delivered !== 'boolean' || typeof live.contested !== 'boolean' || (live.carrierId !== null && !runtime.setup.units.some(unit => unit.id === live.carrierId)) || [live.ownerId, live.heldBy].some(teamId => teamId !== null && !runtime.setup.teamIds.includes(teamId))) throw Error(`Invalid state for objective ${objective.id}.`);
+    const position = live.droppedPosition;
+    if (position !== undefined && (!position || !finite(position.x) || !finite(position.y) || !finite(position.z) || position.x < 0 || position.x > runtime.setup.board.width || position.y < 0 || position.y > runtime.setup.board.depth || position.z < 0 || live.carrierId !== null || live.delivered)) throw Error(`Invalid dropped position for objective ${objective.id}.`);
+  }
   if (state.events.some((event, index) => event.seq !== index)) throw Error('Phase 2 event sequence is invalid.');
 }
 
@@ -318,9 +329,7 @@ export function deployReserve(runtime: BattleRuntime, stateInput: Phase2RuntimeS
   const state = clone(stateInput), unit = runtime.setup.units.find(candidate => candidate.id === unitId), zone = markerFor(runtime.setup, zoneId); if (!unit || !state.reserves[unitId]?.reserve) throw Error('Unit is not in reserve.'); if (!zone) throw Error(`Entry zone ${zoneId} was not found.`); if (!state.reserves[unitId].undeployed) throw Error('Reserve unit has already arrived.'); const occupants = runtime.setup.units.filter(candidate => candidate.position && candidate.position.x >= zone.x && candidate.position.x <= zone.x + zone.w && candidate.position.y >= zone.y && candidate.position.y <= zone.y + zone.d); const scenario = state.configuration.scenarios.find(item => item.id === state.scenarioId)!; const rule = scenario.reserves.find(candidate => candidate.unitIds.includes(unitId)); if (rule && occupants.length >= rule.capacity) { if (rule.blockedArrival === 'eliminate') throw Error('Entry zone is full; this reserve is eliminated by the scenario policy.'); throw Error('Entry zone is full; choose another legal entry zone.'); } const position = {x: zone.x + Math.min(zone.w / 2, Math.max(unit.baseDiameter / 2, .5)), y: zone.y + Math.min(zone.d / 2, Math.max(unit.baseDiameter / 2, .5)), z: 0}; state.reserves[unitId] = {reserve: true, undeployed: false, arrived: true}; const details = [`${unit.profileSnapshot.name} entered from reserve at ${zone.name}.`]; phaseEvent(state, runtime, 'reserve', 'Reserve reinforcement arrived.', details); return {state, position, details};
 }
 
-export function updateObjectiveState(runtime: BattleRuntime, stateInput: Phase2RuntimeState, unitId: string, objectiveId: string, operation: 'capture' | 'pickup' | 'drop' | 'deliver' | 'hold' | 'contest', eventKey: string): {state: Phase2RuntimeState; points: number; teamId: string; details: string[]} {
-  const state = clone(stateInput), unit = runtime.setup.units.find(candidate => candidate.id === unitId), definition = state.configuration.objectives.find(candidate => candidate.id === objectiveId), objective = definition && state.objectives[objectiveId]; if (!unit || !definition || !objective) throw Error('Objective reference is missing.'); const teamId = unit.teamId; const marker = markerFor(runtime.setup, definition.markerId); if (!marker || !inMarker(unit, marker)) throw Error('Unit is not inside the objective area.'); if (definition.eligibleTeamIds && !definition.eligibleTeamIds.includes(teamId)) throw Error('That team is not eligible for this objective.'); if (definition.carrierTags?.length && !definition.carrierTags.every(tag => (unit.profileSnapshot.tags ?? []).includes(tag))) throw Error('This unit cannot carry the objective.'); const opposing = runtime.setup.units.some(candidate => candidate.id !== unitId && candidate.teamId !== teamId && inMarker(candidate, marker)); objective.contested = opposing; if (opposing && definition.contestedBlocksScore) throw Error('Objective is contested.'); if (operation === 'capture' || operation === 'hold') { objective.ownerId = teamId; objective.heldBy = teamId; } if (operation === 'pickup') objective.carrierId = unitId; if (operation === 'drop') objective.carrierId = null; if (operation === 'deliver') { if (!objective.carrierId || objective.carrierId !== unitId || (definition.deliveryMarkerId && !markerFor(runtime.setup, definition.deliveryMarkerId))) throw Error('The objective is not carried to a valid delivery point.'); objective.delivered = true; } let points = definition.points; if (operation === 'drop' || (operation === 'contest' && opposing)) points = 0; if (state.scoringHistory.some(item => item.eventKey === eventKey)) points = 0; if (points > 0 && definition.scoreBoundary === 'interaction') { state.score[teamId] = (state.score[teamId] ?? 0) + points; state.scoringHistory.push({objectiveId, teamId, points, eventKey}); } const details = [`${definition.name}: ${operation} by ${unit.profileSnapshot.name}.`, points > 0 ? `${teamId} scores ${points} point(s).` : 'No points awarded.']; phaseEvent(state, runtime, 'objective', `${definition.name} updated.`, details); return {state, points, teamId, details};
-}
+export { updateObjectiveState } from './objectiveInteractions';
 
 export function scenarioReset(runtime: BattleRuntime, stateInput: Phase2RuntimeState): {runtime: BattleRuntime; state: Phase2RuntimeState} { const state = clone(stateInput), next = clone(runtime); next.setup = clone(state.initialSetup); next.eliminated = []; next.scores = Object.fromEntries(next.teamOrder.map(team => [team, 0])); next.round = 1; next.turnIndex = 0; next.actions = Object.fromEntries(next.setup.units.map(unit => [unit.id, next.rules.actionsPerUnit])); next.status = 'playing'; next.winner = null; next.events = []; state.terrain = clone(state.initialSetup.spatial?.states ?? {}); state.score = Object.fromEntries(next.teamOrder.map(team => [team, 0])); state.scoringHistory = []; state.events = []; state.boundaryKeys = []; state.objectives = Object.fromEntries(state.configuration.objectives.map(objective => [objective.id, {ownerId: null, carrierId: null, contested: false, heldBy: null, delivered: false}])); phaseEvent(state, next, 'scenario', 'Scenario reset to its original snapshot.', [`${next.setup.units.length} unit state(s) restored.`]); return {runtime: next, state}; }
 
