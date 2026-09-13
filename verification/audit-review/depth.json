@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "name": "Inspector",
+      "text": "Structure\nRelay station\nTYPE\nBuilding\nSIZE\n6 × 7″ / 6″ H\nFLOOR\n−\n1\n2\n+\nOpacity\n100%\nExterior edges\nInside building\nADD TO FLOOR 1\n2 FLOORS TOTAL\nAccess point\nDoorway\nWindow\nWall\nDimensions & appearance\nAttached elements\nDuplicate\nDelete"
+    },
+    {
+      "name": "longBoardName",
+      "metrics": {
+        "height": 180,
+        "scrollHeight": 180,
+        "width": 262,
+        "scrollWidth": 262
+      }
+    },
+    {
+      "name": "Deployment",
+      "text": "Battle setup\nBack to board editor\n✓ Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\n4 units in reserve\n\nDEPLOY YOUR UNITS\n\n4 of 4 units remain in reserve. Select a unit → Arm placement → click the board.\n\nBattle\nImported Battle\nPlaced\n00\nReserve\n04\nDeployment readiness · 1 to check\nROSTER\nCyan\nScout · Reserve\nCyan\nScout · Reserve\nAmber\nScout · Reserve\nAmber\nScout · Reserve\nSELECTED UNIT\nScout\nBase\nØ 1″\nLive facing\n°\nRotate unit 90°\nEquipped profile · 0 points\nHealth\nArmor\nMove\nArm placement\nBATTLE CONFIGURATION\nHealth stat\nChoose health stat\nHealth\nArmor\nMove\nArmor stat\nNo armor stat\nHealth\nArmor\nMove\nMovement stat\nNo movement stat\nHealth\nArmor\nMove\nTurn structure\nWhole team\nAlternating units\nAlternating squads\nInitiative units\nReactions\nOff\nConfigure reactions\nRound recovery\nOff\nConfigure resource recovery\nResource costs\nNone\nConfigure resource costs\nAction allowance\n2 AP Per Unit\n\nAll actions cost 1 AP.\n\nConfigure action economy\nGAME SYSTEM PACKAGE\nSystem\nManual Mechanics Package\nDefinitions\n10 Actions / 4 Statuses\nAuthor actions, effects and advanced rules\nMove allowance\nRanged range\nMelee range\nInteraction range\nDamage\nDangerous terrain damage\nPenetration\nRound limit\nChecks and objective\nSeed\nStart battle\nLoad saved battle\nDemo turn structure\nWhole team\nAlternating units\nAlternating squads\nRun demo battle\nImport battle\nAdvanced movement and terrain checks\nSave setup\nExport\n\nSaved setup restored.\n\nDeployment resumed.",
+      "metrics": {
+        "height": 424,
+        "scrollHeight": 2790
+      }
+    }
+  ],
+  "errors": []
+}

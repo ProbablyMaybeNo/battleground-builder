@@ -1,0 +1,21 @@
+{
+  "stats": [
+    {
+      "text": "Health\n−\nAllowed range\n0 To 20\nEdit",
+      "height": 146.640625
+    },
+    {
+      "text": "Armor\n+",
+      "height": 43
+    },
+    {
+      "text": "Move\n+",
+      "height": 43
+    }
+  ],
+  "consoleErrors": [
+    "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 056aff15-25cd-46a8-9f6a-054663814427",
+    "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 056aff15-25cd-46a8-9f6a-054663814427",
+    "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 056aff15-25cd-46a8-9f6a-054663814427"
+  ]
+}

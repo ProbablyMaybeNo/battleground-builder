@@ -1,0 +1,93 @@
+{
+  "results": [
+    {
+      "name": "Board",
+      "violations": []
+    },
+    {
+      "name": "Structures",
+      "violations": [
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "nodes": [
+            {
+              "target": [
+                "input[aria-label=\"Roads type color\"]"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size (23px by 17px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23px instead of at least 24px."
+            },
+            {
+              "target": [
+                "input[aria-label=\"Rivers / lakes type color\"]"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size (23px by 17px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23px instead of at least 24px."
+            },
+            {
+              "target": [
+                "input[aria-label=\"Woods type color\"]"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size (23px by 17px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23px instead of at least 24px."
+            },
+            {
+              "target": [
+                "input[aria-label=\"Building type color\"]"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size (23px by 17px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23px instead of at least 24px."
+            },
+            {
+              "target": [
+                "input[aria-label=\"Ruins type color\"]"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size (23px by 17px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23px instead of at least 24px."
+            },
+            {
+              "target": [
+                "input[aria-label=\"Scatter type color\"]"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size (23px by 17px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23px instead of at least 24px."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Objects",
+      "violations": []
+    },
+    {
+      "name": "Camera",
+      "violations": []
+    },
+    {
+      "name": "Mechanics",
+      "violations": []
+    },
+    {
+      "name": "Library",
+      "violations": []
+    },
+    {
+      "name": "Battle",
+      "violations": []
+    },
+    {
+      "name": "Field guide",
+      "violations": []
+    },
+    {
+      "dialog": "Unit",
+      "violations": []
+    },
+    {
+      "name": "compactLiveBattle",
+      "metrics": {
+        "height": 157,
+        "scrollHeight": 1390
+      },
+      "violations": []
+    }
+  ],
+  "errors": []
+}

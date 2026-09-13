@@ -1,0 +1,1694 @@
+{
+  "results": [
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "Board",
+      "text": "Board settings\nBoard name\nBOARD DIMENSIONS\nWidth\nIN\nDepth\nIN\n1296 cells · 1 × 1 inch grid\nCreate blank board\n\nReplaces this board. Undo restores it.\n\nClear board\n\nRemoves objects; keeps settings. Undo available.\n\nGrid\nOne square equals one inch\nSnap to grid\nOff enables ¼-inch placement\nBoard surface\nDeep teal\nGraphite\nBoard files\nNext steps\nOpen Field Guide",
+      "metrics": {
+        "height": 718,
+        "scrollHeight": 750,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Board settings",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Create blank board",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "Clear board",
+            "label": null,
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Grid\nOne square equals one inch",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Snap to grid\nOff enables ¼-inch placement",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Open Field Guide",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "Structures",
+      "text": "Structures\nStructure types\nOn board 8\n\nChoose a type, then right-drag to draw.\n\nTERRAIN CLASS\nQTY\nCLR\nTerrain\nROADS\n0.25″ DEFAULT HEIGHT\n00\nRIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n00\nWOODS\n0.5″ DEFAULT HEIGHT\n00\nBuildings and props\nBUILDING\n3″ PER FLOOR\n03\nRUINS\n2″ DEFAULT HEIGHT\n00\nSCATTER\n0.75″ DEFAULT HEIGHT\n00\nOBSTACLES\n1.5″ DEFAULT HEIGHT\n00\nCONTAINER\n2″ DEFAULT HEIGHT\n01\nWalls and surfaces\nPLATFORM\n1″ DEFAULT HEIGHT\n01\nWALL\n3″ DEFAULT HEIGHT\n01\nBARRIER\n1″ DEFAULT HEIGHT\n02\nBuilding\n3″ / FLOOR\nPlacement tips",
+      "metrics": {
+        "height": 718,
+        "scrollHeight": 968,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Structures",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Structure types",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "On board 8",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "ROADS\n0.25″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "RIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "WOODS\n0.5″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "BUILDING\n3″ PER FLOOR\n03",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "RUINS\n2″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "SCATTER\n0.75″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "OBSTACLES\n1.5″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "CONTAINER\n2″ DEFAULT HEIGHT\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "PLATFORM\n1″ DEFAULT HEIGHT\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "WALL\n3″ DEFAULT HEIGHT\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "BARRIER\n1″ DEFAULT HEIGHT\n02",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "Objects",
+      "text": "Board objects\nADD OBJECT\n\nChoose an object, then click to place. Drag for deployment zones.\n\nObjective diameter\nIN\nOBJECTIVE\n3 inch circle\n01\nTERMINAL\nSingle grid cell\n00\nPOINT OF INTEREST\nSingle grid cell\n00\nLOOT CACHE\nSingle grid cell\n00\nDEPLOYMENT ZONE\nDrag an area\n00\nON BOARD\nUplink",
+      "metrics": {
+        "height": 513,
+        "scrollHeight": 513,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Board objects",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "OBJECTIVE\n3 inch circle\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "TERMINAL\nSingle grid cell\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "POINT OF INTEREST\nSingle grid cell\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "LOOT CACHE\nSingle grid cell\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "DEPLOYMENT ZONE\nDrag an area\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Uplink",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "Camera",
+      "text": "Camera\nIsometric\nTop down\nLow angle\nReset camera\nCamera controls\nDisplay\nSolid\nX-ray\n\nX-ray reveals hidden geometry for editing only.\n\nMap glow\n100%\nClean display\nReduce map effects and camera motion\nGuides\nSelection guides\nDimensions, coordinates and height slices\n\nSelect a structure to see measurements.",
+      "metrics": {
+        "height": 680,
+        "scrollHeight": 680,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Camera",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Isometric",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Top down",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Low angle",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Reset camera",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Solid",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "X-ray",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Clean display\nReduce map effects and camera motion",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Selection guides\nDimensions, coordinates and height slices",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "Mechanics",
+      "text": "Mechanics lab\n\nCreate and test reusable dice checks.\n\nBOARD CHECK UTILITIES\nSAVED MECHANICS\n+\nNew mechanic\n\nNo mechanics yet. Create a check, test it, then use it in battle rules.\n\nExample: 2d6 + Strength ≥ 8",
+      "metrics": {
+        "height": 313,
+        "scrollHeight": 313,
+        "width": 448,
+        "scrollWidth": 448,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Mechanics lab",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "+\nNew mechanic",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "Library",
+      "text": "Game library\n\nCreate with +. Select a name to view or edit.\n\nLibrary files\nSearch library\n▾\nStats\n0\n▾\nFactions\n0\n▾\nUnits\n0\n▾\nTeams\n0\n▾\nEquipment\n0\n\nUse saved teams in Battle.",
+      "metrics": {
+        "height": 441,
+        "scrollHeight": 441,
+        "width": 448,
+        "scrollWidth": 448,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Game library",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nStats\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Stat",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nFactions\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Faction",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nUnits\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Unit",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nTeams\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Team",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nEquipment\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New equipment",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "Battle",
+      "text": "Battle setup\nBack to board editor\n1 Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\nSelect teams below to begin.\n\nCreate a unit profile and team in your library to begin.\n\nOpen game library\nBattle name\nBegin setup\n\nChoose or create a team to begin.\n\nDemos and saved battles\nSaved setups & files",
+      "metrics": {
+        "height": 415,
+        "scrollHeight": 415,
+        "width": 468,
+        "scrollWidth": 468,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Battle setup",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Back to board editor",
+            "label": null,
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Open game library",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Begin setup",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "Field guide",
+      "text": "Field guide\nFrom board to battle\nBoard: set dimensions. Build: draw terrain. Place: add objects.\nLibrary: create stats, unit profiles and teams.\nMechanics: create and test dice checks.\nBattle: choose teams, deploy units, review rules, then start.\n\nNeed help with a control? Look for its label or expandable section. All board dimensions are in inches.\n\nKeyboard & camera\nStructures & attachments\nSaving & returning\nTerms & display",
+      "metrics": {
+        "height": 630,
+        "scrollHeight": 630,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Field guide",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 720
+      },
+      "name": "Board",
+      "text": "Board settings\nBoard name\nBOARD DIMENSIONS\nWidth\nIN\nDepth\nIN\n1296 cells · 1 × 1 inch grid\nCreate blank board\n\nReplaces this board. Undo restores it.\n\nClear board\n\nRemoves objects; keeps settings. Undo available.\n\nGrid\nOne square equals one inch\nSnap to grid\nOff enables ¼-inch placement\nBoard surface\nDeep teal\nGraphite\nBoard files\nNext steps\nOpen Field Guide",
+      "metrics": {
+        "height": 538,
+        "scrollHeight": 750,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Board settings",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Create blank board",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "Clear board",
+            "label": null,
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Grid\nOne square equals one inch",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Snap to grid\nOff enables ¼-inch placement",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Open Field Guide",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 720
+      },
+      "name": "Structures",
+      "text": "Structures\nStructure types\nOn board 8\n\nChoose a type, then right-drag to draw.\n\nTERRAIN CLASS\nQTY\nCLR\nTerrain\nROADS\n0.25″ DEFAULT HEIGHT\n00\nRIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n00\nWOODS\n0.5″ DEFAULT HEIGHT\n00\nBuildings and props\nBUILDING\n3″ PER FLOOR\n03\nRUINS\n2″ DEFAULT HEIGHT\n00\nSCATTER\n0.75″ DEFAULT HEIGHT\n00\nOBSTACLES\n1.5″ DEFAULT HEIGHT\n00\nCONTAINER\n2″ DEFAULT HEIGHT\n01\nWalls and surfaces\nPLATFORM\n1″ DEFAULT HEIGHT\n01\nWALL\n3″ DEFAULT HEIGHT\n01\nBARRIER\n1″ DEFAULT HEIGHT\n02\nBuilding\n3″ / FLOOR\nPlacement tips",
+      "metrics": {
+        "height": 538,
+        "scrollHeight": 968,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Structures",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Structure types",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "On board 8",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "ROADS\n0.25″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "RIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "WOODS\n0.5″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "BUILDING\n3″ PER FLOOR\n03",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "RUINS\n2″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "SCATTER\n0.75″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "OBSTACLES\n1.5″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "CONTAINER\n2″ DEFAULT HEIGHT\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "PLATFORM\n1″ DEFAULT HEIGHT\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "WALL\n3″ DEFAULT HEIGHT\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "BARRIER\n1″ DEFAULT HEIGHT\n02",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 720
+      },
+      "name": "Objects",
+      "text": "Board objects\nADD OBJECT\n\nChoose an object, then click to place. Drag for deployment zones.\n\nObjective diameter\nIN\nOBJECTIVE\n3 inch circle\n01\nTERMINAL\nSingle grid cell\n00\nPOINT OF INTEREST\nSingle grid cell\n00\nLOOT CACHE\nSingle grid cell\n00\nDEPLOYMENT ZONE\nDrag an area\n00\nON BOARD\nUplink",
+      "metrics": {
+        "height": 513,
+        "scrollHeight": 513,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Board objects",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "OBJECTIVE\n3 inch circle\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "TERMINAL\nSingle grid cell\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "POINT OF INTEREST\nSingle grid cell\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "LOOT CACHE\nSingle grid cell\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "DEPLOYMENT ZONE\nDrag an area\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Uplink",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 720
+      },
+      "name": "Camera",
+      "text": "Camera\nIsometric\nTop down\nLow angle\nReset camera\nCamera controls\nDisplay\nSolid\nX-ray\n\nX-ray reveals hidden geometry for editing only.\n\nMap glow\n100%\nClean display\nReduce map effects and camera motion\nGuides\nSelection guides\nDimensions, coordinates and height slices\n\nSelect a structure to see measurements.",
+      "metrics": {
+        "height": 538,
+        "scrollHeight": 680,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Camera",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Isometric",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Top down",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Low angle",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Reset camera",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Solid",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "X-ray",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Clean display\nReduce map effects and camera motion",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Selection guides\nDimensions, coordinates and height slices",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 720
+      },
+      "name": "Mechanics",
+      "text": "Mechanics lab\n\nCreate and test reusable dice checks.\n\nBOARD CHECK UTILITIES\nSAVED MECHANICS\n+\nNew mechanic\n\nNo mechanics yet. Create a check, test it, then use it in battle rules.\n\nExample: 2d6 + Strength ≥ 8",
+      "metrics": {
+        "height": 313,
+        "scrollHeight": 313,
+        "width": 448,
+        "scrollWidth": 448,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Mechanics lab",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "+\nNew mechanic",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 720
+      },
+      "name": "Library",
+      "text": "Game library\n\nCreate with +. Select a name to view or edit.\n\nLibrary files\nSearch library\n▾\nStats\n0\n▾\nFactions\n0\n▾\nUnits\n0\n▾\nTeams\n0\n▾\nEquipment\n0\n\nUse saved teams in Battle.",
+      "metrics": {
+        "height": 441,
+        "scrollHeight": 441,
+        "width": 448,
+        "scrollWidth": 448,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Game library",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nStats\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Stat",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nFactions\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Faction",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nUnits\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Unit",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nTeams\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Team",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "▾\nEquipment\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New equipment",
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 720
+      },
+      "name": "Battle",
+      "text": "Battle setup\nBack to board editor\n1 Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\nSelect teams below to begin.\n\nCreate a unit profile and team in your library to begin.\n\nOpen game library\nBattle name\nBegin setup\n\nChoose or create a team to begin.\n\nDemos and saved battles\nSaved setups & files",
+      "metrics": {
+        "height": 415,
+        "scrollHeight": 415,
+        "width": 468,
+        "scrollWidth": 468,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Battle setup",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Back to board editor",
+            "label": null,
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Open game library",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Begin setup",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 720
+      },
+      "name": "Field guide",
+      "text": "Field guide\nFrom board to battle\nBoard: set dimensions. Build: draw terrain. Place: add objects.\nLibrary: create stats, unit profiles and teams.\nMechanics: create and test dice checks.\nBattle: choose teams, deploy units, review rules, then start.\n\nNeed help with a control? Look for its label or expandable section. All board dimensions are in inches.\n\nKeyboard & camera\nStructures & attachments\nSaving & returning\nTerms & display",
+      "metrics": {
+        "height": 538,
+        "scrollHeight": 630,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Field guide",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 480
+      },
+      "name": "Board",
+      "text": "Board settings\nBoard name\nBOARD DIMENSIONS\nWidth\nIN\nDepth\nIN\n1296 cells · 1 × 1 inch grid\nCreate blank board\n\nReplaces this board. Undo restores it.\n\nClear board\n\nRemoves objects; keeps settings. Undo available.\n\nGrid\nOne square equals one inch\nSnap to grid\nOff enables ¼-inch placement\nBoard surface\nDeep teal\nGraphite\nBoard files\nNext steps\nOpen Field Guide",
+      "metrics": {
+        "height": 298,
+        "scrollHeight": 750,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Board settings",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Create blank board",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "Clear board",
+            "label": null,
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Grid\nOne square equals one inch",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Snap to grid\nOff enables ¼-inch placement",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Open Field Guide",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 480
+      },
+      "name": "Structures",
+      "text": "Structures\nStructure types\nOn board 8\n\nChoose a type, then right-drag to draw.\n\nTERRAIN CLASS\nQTY\nCLR\nTerrain\nROADS\n0.25″ DEFAULT HEIGHT\n00\nRIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n00\nWOODS\n0.5″ DEFAULT HEIGHT\n00\nBuildings and props\nBUILDING\n3″ PER FLOOR\n03\nRUINS\n2″ DEFAULT HEIGHT\n00\nSCATTER\n0.75″ DEFAULT HEIGHT\n00\nOBSTACLES\n1.5″ DEFAULT HEIGHT\n00\nCONTAINER\n2″ DEFAULT HEIGHT\n01\nWalls and surfaces\nPLATFORM\n1″ DEFAULT HEIGHT\n01\nWALL\n3″ DEFAULT HEIGHT\n01\nBARRIER\n1″ DEFAULT HEIGHT\n02\nBuilding\n3″ / FLOOR\nPlacement tips",
+      "metrics": {
+        "height": 298,
+        "scrollHeight": 968,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Structures",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Structure types",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "On board 8",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "ROADS\n0.25″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "RIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "WOODS\n0.5″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "BUILDING\n3″ PER FLOOR\n03",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "RUINS\n2″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "SCATTER\n0.75″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "OBSTACLES\n1.5″ DEFAULT HEIGHT\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "CONTAINER\n2″ DEFAULT HEIGHT\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "PLATFORM\n1″ DEFAULT HEIGHT\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "WALL\n3″ DEFAULT HEIGHT\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "BARRIER\n1″ DEFAULT HEIGHT\n02",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 480
+      },
+      "name": "Objects",
+      "text": "Board objects\nADD OBJECT\n\nChoose an object, then click to place. Drag for deployment zones.\n\nObjective diameter\nIN\nOBJECTIVE\n3 inch circle\n01\nTERMINAL\nSingle grid cell\n00\nPOINT OF INTEREST\nSingle grid cell\n00\nLOOT CACHE\nSingle grid cell\n00\nDEPLOYMENT ZONE\nDrag an area\n00\nON BOARD\nUplink",
+      "metrics": {
+        "height": 298,
+        "scrollHeight": 513,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Board objects",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "OBJECTIVE\n3 inch circle\n01",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "TERMINAL\nSingle grid cell\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "POINT OF INTEREST\nSingle grid cell\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "LOOT CACHE\nSingle grid cell\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "DEPLOYMENT ZONE\nDrag an area\n00",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Uplink",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 480
+      },
+      "name": "Camera",
+      "text": "Camera\nIsometric\nTop down\nLow angle\nReset camera\nCamera controls\nDisplay\nSolid\nX-ray\n\nX-ray reveals hidden geometry for editing only.\n\nMap glow\n100%\nClean display\nReduce map effects and camera motion\nGuides\nSelection guides\nDimensions, coordinates and height slices\n\nSelect a structure to see measurements.",
+      "metrics": {
+        "height": 298,
+        "scrollHeight": 680,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Camera",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Isometric",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Top down",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Low angle",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Reset camera",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Solid",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "X-ray",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Clean display\nReduce map effects and camera motion",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Selection guides\nDimensions, coordinates and height slices",
+            "label": null,
+            "color": "rgb(255, 255, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 480
+      },
+      "name": "Mechanics",
+      "text": "Mechanics lab\n\nCreate and test reusable dice checks.\n\nBOARD CHECK UTILITIES\nSAVED MECHANICS\n+\nNew mechanic\n\nNo mechanics yet. Create a check, test it, then use it in battle rules.\n\nExample: 2d6 + Strength ≥ 8",
+      "metrics": {
+        "height": 298,
+        "scrollHeight": 313,
+        "width": 448,
+        "scrollWidth": 448,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Mechanics lab",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "+\nNew mechanic",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 480
+      },
+      "name": "Library",
+      "text": "Game library\n\nCreate with +. Select a name to view or edit.\n\nLibrary files\nSearch library\n▾\nStats\n0\n▾\nFactions\n0\n▾\nUnits\n0\n▾\nTeams\n0\n▾\nEquipment\n0\n\nUse saved teams in Battle.",
+      "metrics": {
+        "height": 298,
+        "scrollHeight": 441,
+        "width": 448,
+        "scrollWidth": 448,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Game library",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "▾\nStats\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Stat",
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "▾\nFactions\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Faction",
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "▾\nUnits\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Unit",
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "▾\nTeams\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New Team",
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "▾\nEquipment\n0",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": "New equipment",
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 480
+      },
+      "name": "Battle",
+      "text": "Battle setup\nBack to board editor\n1 Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\nSelect teams below to begin.\n\nCreate a unit profile and team in your library to begin.\n\nOpen game library\nBattle name\nBegin setup\n\nChoose or create a team to begin.\n\nDemos and saved battles\nSaved setups & files",
+      "metrics": {
+        "height": 184,
+        "scrollHeight": 415,
+        "width": 468,
+        "scrollWidth": 468,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Battle setup",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Back to board editor",
+            "label": null,
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          },
+          {
+            "text": "Open game library",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "Begin setup",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(128, 255, 0)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": true
+          },
+          {
+            "text": "",
+            "label": null,
+            "color": "rgb(130, 186, 255)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 480
+      },
+      "name": "Field guide",
+      "text": "Field guide\nFrom board to battle\nBoard: set dimensions. Build: draw terrain. Place: add objects.\nLibrary: create stats, unit profiles and teams.\nMechanics: create and test dice checks.\nBattle: choose teams, deploy units, review rules, then start.\n\nNeed help with a control? Look for its label or expandable section. All board dimensions are in inches.\n\nKeyboard & camera\nStructures & attachments\nSaving & returning\nTerms & display",
+      "metrics": {
+        "height": 298,
+        "scrollHeight": 630,
+        "width": 288,
+        "scrollWidth": 288,
+        "font": "\"JetBrains Mono\", monospace",
+        "buttons": [
+          {
+            "text": "",
+            "label": "Close Field guide",
+            "color": "rgb(255, 98, 98)",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "dialog": "Stat",
+      "text": "New Stat\nSTAT DEFINITION\nStat name\nMinimum\nMaximum\n\nRenaming a stat keeps existing unit values connected.\n\nSave\nClose",
+      "metrics": {
+        "height": 518,
+        "scrollHeight": 375,
+        "fields": 3
+      }
+    },
+    {
+      "dialog": "Faction",
+      "text": "New Faction\nFACTION / SAVED TEMPLATE\nFaction name\nFaction color\n\nProfiles and teams can reference this faction. A referenced faction cannot be deleted.\n\nSave\nClose",
+      "metrics": {
+        "height": 518,
+        "scrollHeight": 365,
+        "fields": 2
+      }
+    },
+    {
+      "dialog": "Unit",
+      "text": "New Unit\nUNIT PROFILE / SAVED TEMPLATE\nProfile name\n\nDefine a stat first. Unit values will appear here.\n\nTOKEN APPEARANCE\nBase shape\nCircle\nRectangle\nBase diameter\nin\nSilhouette height\nin\nFacing\n°\nToken color\nUNIT TAGS\nUnit tags\nBase point cost\nSLOT CAPACITIES\nAdd slot capacity\nLOADOUT\n\nNo equipment assigned to this unit.\n\nAdd loadout item\nLOADOUT PREVIEW\nTotal points\n0\nStat bonuses\nNone\n\nBonuses contribute when a matching stat is used in a check.\n\nCircle bases use the diameter. Rectangle bases use width and depth. Token color is used when no faction color is available. Facing is saved in degrees.\n\nSave\nClose",
+      "metrics": {
+        "height": 670,
+        "scrollHeight": 783,
+        "fields": 8
+      }
+    },
+    {
+      "dialog": "Team",
+      "text": "New Team\nTEAM / SAVED TEMPLATE\nTeam name\nPoint limit enabled\nSQUADS / COHERENCY\nAdd squad\nUNIT PROFILES / ROSTER\n\nCreate a unit profile in the Library first, then return here to add it to this team.\n\nAdd unit profile\nROSTER SUMMARY\nModels\n0\nPoints\n0\n\nCoherency is a readiness diagnostic. The first member of a squad can still be placed independently.\n\nSave\nClose",
+      "metrics": {
+        "height": 561,
+        "scrollHeight": 488,
+        "fields": 2
+      }
+    },
+    {
+      "dialog": "equipment",
+      "text": "New Equipment\nEQUIPMENT / SAVED ITEM\nItem name\nCatalog kind\nweapon\narmor\nequipment\nability\nstatus\nskill\nSlot name\nSlot cost\nItem point cost\nRequired unit tags\nItem tags\nSTAT MODIFIERS\n\nDefine a stat first. Modifiers will appear here.\n\nNotes\n\nBonuses are available to checks that use the matching stat. Catalog kind alone does not execute combat or status effects.\n\nSave\nClose",
+      "metrics": {
+        "height": 670,
+        "scrollHeight": 640,
+        "fields": 8
+      }
+    },
+    {
+      "dialog": "Mechanic",
+      "text": "New mechanic\n\nTests use a snapshot of the board already open here.\n\nMechanic name\nDie sides\nDice count\nCombine dice\nAdd results\nHighest die\nLowest die\nCount successes\nModifier\nGoal\nAt least (≥)\nGreater than (>)\nEqual to (=)\nAt most (≤)\nLess than (<)\nNot equal to (≠)\nHead to head\nTarget number\nUnit stat bindings\nReroll ones\nReroll each natural 1 once\nExplode maximum\nOne extra die per maximum; no chain\nAdvanced mechanics enabled\nAdvanced reroll/explode settings supersede the simple toggles when configured.\nRandom seed\nSave mechanic\nNew mechanic\nDuplicate mechanic\nTest mechanic\nDICE DISTRIBUTION\n\nSampled dice sandbox checks; this does not run automated battles.\n\nDistribution trials\nRun dice distribution\n\nChecks use saved profiles or live units and their equipment bonuses."
+    },
+    {
+      "liveBattle": true,
+      "text": "Battle controls\nBack to board editor\n\nLeaving pauses the battle.\n\n✓ Choose teams\n✓ Deploy units\n✓ Review rules\n4 Live battle\n\nBattle in progress\n\nBATTLE / ROUND 1\nTURN\nCyan\nSTATUS\nPLAYING\nSCORES\nCyan: 0 / Amber: 0\nMODE\nWHOLE TEAM\nActive unit\nScout #1 / Cyan\nScout #2 / Cyan\nScout #3 / Amber\nScout #4 / Amber\n\nScout / HP 3 / actions 2/2 AP\n\nAction costs · 2 AP available\nTarget\nChoose enemy\nScout #3 / Amber\nScout #4 / Amber\nWeapon\nDefault weapon\nRanged attack\n1 AP\nMelee attack\n1 AP\nManual dice entry\nMovement\nDestination X\nDestination Y\nDestination Z\nPick on board\nPreview move\nCommit move\n1 AP\n\nTerrain and objective\nLatest event / Initiative determined.\n\nSeed 42.\n\nTeam cyan begins.\n\nFull event log / 1\nEnd turn\nPause\nSave\nExport\nBattle files and examples\nReturn to editor\n\nRelay skirmish ready. Both sides are controlled manually.",
+      "metrics": {
+        "height": 397,
+        "scrollHeight": 1390
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,30 @@
+import {chromium} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs';
+const browser=await chromium.launch({channel:'chrome'});
+const context=await browser.newContext({viewport:{width:1024,height:720}});
+const page=await context.newPage();
+const errors=[],results=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+await page.goto('http://127.0.0.1:5173/');
+await page.evaluate(()=>document.fonts.ready);
+for(const name of ['Board','Structures','Objects','Camera','Mechanics','Library','Battle','Field guide']){
+ await page.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();
+ const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+ results.push({name,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
+}
+await page.getByRole('button',{name:'Toggle Library panel',exact:true}).click();
+await page.getByRole('button',{name:'New Unit',exact:true}).click();
+results.push({dialog:'Unit',violations:(await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations});
+await page.keyboard.press('Escape');
+await page.getByRole('button',{name:'Toggle Battle panel',exact:true}).click();
+await page.getByText('Demos and saved battles',{exact:true}).click();
+await page.getByRole('button',{name:'Run demo battle',exact:true}).click();
+await page.setViewportSize({width:768,height:480});
+await page.screenshot({path:'verification/audit-review/768-live-battle.png'});
+results.push({name:'compactLiveBattle',metrics:await page.locator('.panel-content').evaluate(e=>({height:e.clientHeight,scrollHeight:e.scrollHeight})),violations:(await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations});
+await page.locator('.panel-content').evaluate(e=>e.scrollTop=e.scrollHeight);
+await page.screenshot({path:'verification/audit-review/768-live-battle-bottom.png'});
+fs.writeFileSync('verification/audit-review/accessibility.json',JSON.stringify({results,errors},null,2));
+await browser.close();
