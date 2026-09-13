@@ -1,3 +1,4 @@
+import {advanceTerrainBoundary, afterScenarioAction, applyScenarioHazards, scenarioCheckModifier, syncScenarioTerrain} from './scenarioTerrain';
 import {footprintDistance} from './footprint';
 import {applyBattleCheckEffects,advanceBattleStatuses} from './battleEffects';
 import {validateRuntimeFields} from './battleRuntimeValidation';
@@ -15,9 +16,9 @@ import type { BattleAction, BattleCheckRequest, BattleCheckResolver, BattleRules
 import { activationCandidates, activationGroup, canUnitAct, hasLivingUncompleted, initiativeQueue } from './battleActivations';
 import { actionBudget, actionCost, actionCostKey, canAffordResources, resourceCostsFor, type BattleResourceCostKey } from './battleActionEconomy';
 import {advanceMilestoneBoundary,createMilestoneBattleState,executeMilestoneBattleAction,milestoneLegacyActionCost,milestoneStatValue,milestoneTemplateAvailability,reconcileMilestoneResources,validateMilestoneBattleState} from './milestoneRuntime';
-import {createPhase2Runtime,defaultPhase2Configuration,propagateTerrain,applyHazards,updateObjectiveState,validatePhase2Runtime} from './phase2Completion';
+import {createPhase2Runtime,defaultPhase2Configuration,updateObjectiveState,validatePhase2Runtime} from './phase2Completion';
 
-import {advanceReserveBoundary, applyScenarioStartingState, deployScenarioReserve, scenarioReadiness, scenarioReset} from './scenarioRuntime';
+import {advanceReserveBoundary, applyScenarioStartingState, deployScenarioReserve, scenarioReadiness, scenarioReset, pendingScenarioChoice} from './scenarioRuntime';
 
 const clone = <T>(value: T): T => structuredClone(value);
 const finite = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
@@ -117,8 +118,9 @@ function hasRangedLine(runtime: BattleRuntime, actorId: string, targetId: string
     const w = weapon(runtime, actor, weaponId);
     if (w && w.targetShape !== 'single') return false;
     const sight = queryVisibility(runtime.setup, runtime.setup.spatial ?? defaultSpatialConfig(runtime.setup.board), actorId, targetId, {range:10000,origin:'base',target:'silhouette'});
-    const range = w ? Math.max(0, ...w.rangeBands.map(b => b.max)) : runtime.rules.rangedRange;
-    const band = w?.rangeBands.find(entry => sight.distance >= entry.min && sight.distance <= entry.max);
+    const factor=runtime.setup.spatial?.scenario?.sightRangeMultiplier??1;
+    const range = (w ? Math.max(0, ...w.rangeBands.map(b => b.max)) : runtime.rules.rangedRange)*factor;
+    const band = w?.rangeBands.find(entry => sight.distance >= entry.min*factor && sight.distance <= entry.max*factor);
     const ammoKey = `${actorId}:${w?.id ?? 'unarmed'}`;
     return sight.visible && sight.distance <= range && (!w || !!band) && !(w?.ammunition !== null && w && (runtime.ammunition[ammoKey] ?? w.ammunition) <= 0);
   } catch { return false; }
@@ -180,8 +182,8 @@ async function resolveAttack(next: BattleRuntime, actorId: string, targetId: str
   const w = weapon(next, nextActor, weaponId);
   const config=next.setup.spatial??defaultSpatialConfig(next.setup.board);
   const sight=queryVisibility(next.setup,config,actor.id,target.id,{range:10000,origin:'base',target:'silhouette'});
-  const band=w?.rangeBands.find(entry=>sight.distance>=entry.min&&sight.distance<=entry.max);
-  const range=mode==='melee'?next.rules.meleeRange:(w?Math.max(0,...w.rangeBands.map(b=>b.max)):next.rules.rangedRange);
+  const band=w?.rangeBands.find(entry=>sight.distance>=entry.min*(config.scenario?.sightRangeMultiplier??1)&&sight.distance<=entry.max*(config.scenario?.sightRangeMultiplier??1));
+  const range=(mode==='melee'?next.rules.meleeRange:(w?Math.max(0,...w.rangeBands.map(b=>b.max)):next.rules.rangedRange))*(config.scenario?.sightRangeMultiplier??1);
   if((w&&!band)||sight.distance>range||!sight.visible)throw Error('Attack requires a clear sight line and a valid range band.');
   details.push(`Range ${sight.distance.toFixed(2)} inches; cover ${Math.round(sight.cover*100)}%.`,...sight.explanation);
   const areaPreview=w&&w.targetShape!=='single'?(()=>{const areaRule:AreaRule={shape:w.targetShape,size:w.areaSize,coneAngle:w.coneAngle??60,lineWidth:w.lineWidth??1,range,sameFloor:false,heightTolerance:Math.max(next.setup.board.width,next.setup.board.depth),requireSight:true,obstruction:'block',includeSelf:false,friendlyFire:false,maxTargets:500,order:'setup',checks:'shared',damage:'shared',falloff:[{distance:0,multiplier:1}]},origin=w.targetShape==='circle'?target.position!:actor.position!,preview=previewArea(next.setup,config,actor.id,origin,target.position!,areaRule);if(!preview.legal)throw Error(preview.errors.join(' '));return preview;})():null;
@@ -254,6 +256,7 @@ function advanceScenarioTurn(previous: BattleRuntime | null, runtime: BattleRunt
   let next = runtime;
   if (!previous || next.round > previous.round) {
     next = advanceReserveBoundary(next, 'round-start', `round:${next.round}`);
+    next = advanceTerrainBoundary(next, 'round-start', `round:${next.round}`);
     if (next.initiative) {
       next.initiative = initiativeSnapshot(next.setup, next.rules, next.seed, next.round, next.eliminated);
       const first = initiativeQueue(next)[0];
@@ -261,6 +264,7 @@ function advanceScenarioTurn(previous: BattleRuntime | null, runtime: BattleRunt
     }
   }
   next = advanceReserveBoundary(next, 'team-turn-start', `round:${next.round}:team:${currentTeam(next)}`, currentTeam(next));
+  next = advanceTerrainBoundary(next, 'team-turn-start', `round:${next.round}:team:${currentTeam(next)}`);
   syncReserveInitiative(next);
   if (next.initiative && !next.activation?.unitIds.length) {
     const first = initiativeQueue(next)[0];
@@ -299,12 +303,14 @@ export function startBattle(setup: BattleSetup, rules: BattleRules, seed: number
     result.rules.phase2 = clone(phase2Configuration);
     result.phase2.resetSnapshot = resetSnapshot;
     result = applyScenarioStartingState(result);
+    result = advanceTerrainBoundary(result, 'battle-start', result.id);
     result = advanceReserveBoundary(result, 'battle-start', result.id);
     result = advanceScenarioTurn(null, result);
     for (const candidate of result.setup.units) {
       result.actionLimits![candidate.id] = actionBudget(result, candidate.id);
       result.actions[candidate.id] = !alternating && candidate.position && !result.eliminated.includes(candidate.id) && candidate.teamId === currentTeam(result) ? result.actionLimits![candidate.id] : 0;
     }
+    afterScenarioAction({...result,setup:resetSnapshot.setup},result,{type:'endTurn'});
     result = reconcileMilestoneResources(result);
   }
   const startedInitiative = result.initiative;
@@ -339,6 +345,35 @@ export function validateBattleRuntime(value: unknown): BattleRuntime {
 }
 
 export async function executeBattleAction(input: BattleRuntime, action: BattleAction, resolver: BattleCheckResolver): Promise<BattleRuntime> {
+  const prepared=validateBattleRuntime(input);
+  const initialPhaseEvents=prepared.phase2?.events.length??0;
+  if(action&&'terrainId' in action&&action.terrainId){
+    const state=prepared.setup.spatial?.states[action.terrainId],actor='actorId' in action?prepared.setup.units.find(unit=>unit.id===action.actorId):undefined;
+    if(state?.enabled===false)throw Error('This terrain entity is disabled.');
+    const definition=action.type==='authored'?prepared.milestone?.configuration.system.actions.find(item=>item.id===action.actionId):undefined;
+    const template=action.type==='authored'?definition?.template??(definition?.tags.includes('interact')?'interact':undefined):action.type;
+    if(template==='interact'&&state?.ownerId&&state.ownerId!==actor?.teamId)throw Error('This terrain is controlled by another team.');
+  }
+  if(action?.type==='endTurn'&&prepared.status==='playing'){
+    if(pendingScenarioChoice(prepared))throw Error('Resolve pending actions and reactions before ending the turn.');
+    const group=prepared.activation?.unitIds??prepared.setup.units.filter(unit=>unit.teamId===currentTeam(prepared)).map(unit=>unit.id);
+    for(const id of group)applyScenarioHazards(prepared,id,'end-activation',`event:${prepared.events.length}`);
+  }
+  syncScenarioTerrain(prepared);
+  const modifier=scenarioCheckModifier(prepared);
+  const resolve:BattleCheckResolver=request=>resolver({...request,mechanic:{...request.mechanic,modifier:request.mechanic.modifier+modifier}});
+  const next=await executeBattleActionCore(reconcileMilestoneResources(prepared),action,resolve);
+  if(action.type!=='scenarioReset'){
+    afterScenarioAction(prepared,next,action);
+    const details=next.phase2?.events.slice(initialPhaseEvents).filter(event=>['terrain','hazard','environment'].includes(event.type)).flatMap(event=>[event.summary,...event.details])??[];
+    if(next.events.at(-1))next.events.at(-1)!.details.push(...details);
+    if(modifier&&next.events.at(-1)?.check)next.events.at(-1)!.details.push(`Environment check modifier ${modifier}.`);
+  }
+  finish(next);
+  return validateBattleRuntime(reconcileMilestoneResources(next));
+}
+
+async function executeBattleActionCore(input: BattleRuntime, action: BattleAction, resolver: BattleCheckResolver): Promise<BattleRuntime> {
   const milestoneTypes=['authored','advancedMove','equipmentUse','equipmentReload','equipmentSwitch','interruptChoice','continueArea','sequenceStart','sequenceDice','sequenceResolve','morale','resourceEffect','recover','forcedMove'];
   const phase2Types=['reserveDeploy','objectiveInteract','scenarioReset'];
   if(!action||!['endTurn','move','attack','hack','interact','capture','demolish','activate','react','passReaction',...milestoneTypes,...phase2Types].includes(action.type))throw Error('Unsupported battle action.');
@@ -463,7 +498,7 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
     }, 0) ?? 0;
     config.budget = Math.max(0,next.rules.movementStatId ? movementBase + equipmentBonus : next.rules.moveAllowance);
     const result = previewMovement(next.setup, config, action.actorId, action.destination); if (!result.legal) throw new Error(result.errors.join(' '));
-    nextActor.position = { ...action.destination }; details.push(`Moved ${result.distance.toFixed(2)} inches; cost ${result.cost.toFixed(2)}.`,...result.warnings.map(w=>w.replace('no damage is applied by movement','battle terrain damage applies once per move')));if(next.phase2){const hazard=applyHazards(next,next.phase2,actor.id,'enter');next.phase2=hazard.state;if(hazard.damage>0){nextActor.stats[next.rules.healthStatId]=Math.max(0,healthOf(next,nextActor)-hazard.damage);details.push(...hazard.details);if(healthOf(next,nextActor)===0){nextActor.position=null;next.actions[actor.id]=0;next.eliminated.push(actor.id);}}}if(result.warnings.some(w=>/danger/i.test(w))&&(next.rules.dangerousDamage??0)>0){const amount=next.rules.dangerousDamage!;nextActor.stats[next.rules.healthStatId]=Math.max(0,healthOf(next,nextActor)-amount);details.push(`Dangerous terrain caused ${amount} damage.`);if(healthOf(next,nextActor)===0){nextActor.position=null;next.actions[actor.id]=0;next.eliminated.push(actor.id);}}
+    nextActor.position = { ...action.destination }; details.push(`Moved ${result.distance.toFixed(2)} inches; cost ${result.cost.toFixed(2)}.`,...result.warnings.map(w=>w.replace('no damage is applied by movement','battle terrain damage applies once per move')));if(result.warnings.some(w=>/danger/i.test(w))&&(next.rules.dangerousDamage??0)>0){const amount=next.rules.dangerousDamage!;nextActor.stats[next.rules.healthStatId]=Math.max(0,healthOf(next,nextActor)-amount);details.push(`Dangerous terrain caused ${amount} damage.`);if(healthOf(next,nextActor)===0){nextActor.position=null;next.actions[actor.id]=0;next.eliminated.push(actor.id);}}
   } else if (action.type === 'attack') {
     if(!['ranged','melee'].includes(action.mode))throw Error('Unsupported attack mode.');
     check = await resolveAttack(next,actor.id,action.targetId,action.mode,action.weaponId,action.manualRolls,resolver,details);
@@ -472,7 +507,7 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
     if (!nearby(next, nextActor, action.terrainId) || (!marker && access?.type !== 'access') || (marker && marker.type !== 'terminal')) throw new Error('Hacking requires a nearby terminal or access point.');
     if (next.setup.spatial?.states[action.terrainId]?.destroyed || next.setup.spatial?.states[action.terrainId]?.used) throw new Error('Terminal or access point is unavailable.');
     check = await resolver({ mechanic: mechanicFor(next, nextActor, undefined, next.rules.hacking), setup: next.setup, actorId: actor.id, seed: next.seed + next.checkIndex++, manualRolls: action.manualRolls, statuses:next.statuses });Object.assign(next,applyBattleCheckEffects(next,check,actor.id));
-    if (!check.result.success) { details.push('Hack check failed; action spent.'); }else{setTerrainState(next, action.terrainId, { used: true }); if(next.phase2){const propagation=propagateTerrain(next,next.phase2,action.terrainId,'hack',true);next.phase2=propagation.state;next.setup.spatial??=defaultSpatialConfig(next.setup.board);for(const id of propagation.changed)next.setup.spatial.states[id]={...(next.setup.spatial.states[id]??{}),...(next.phase2.terrain[id]??{})};details.push(...propagation.details);} details.push('Terminal hacked and marked used.');}
+    if (!check.result.success) { details.push('Hack check failed; action spent.'); }else{setTerrainState(next, action.terrainId, { used: true });  details.push('Terminal hacked and marked used.');}
   } else if (action.type === 'interact') {
     const element = next.setup.board.elements.find(e => e.id === action.terrainId)??next.setup.board.markers.find(e=>e.id===action.terrainId&&e.type==='terminal'); if (!element || !['doorway','access','terminal'].includes(element.type) || !nearby(next, nextActor, element.id)) throw new Error('Interaction requires a nearby terrain element.');
     const state = next.setup.spatial?.states[element.id] ?? {};

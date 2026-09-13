@@ -5,9 +5,9 @@
  * It is the seam between the existing manual battle runtime and the later Phase 3
  * products. Nothing in here chooses an action or performs a simulation.
  */
-import type { Board, Marker } from '../domain/model';
+import type { Board } from '../domain/model';
 import { validateBattleSetup } from './deployment';
-import type { BattleSetup, DeployedUnit, UnitPosition } from './deployment';
+import type { BattleSetup, UnitPosition } from './deployment';
 import type { BattleRuntime, BattleAction, BattleRules } from './battleRuntimeTypes';
 
 export const PHASE2_SCHEMA = 'nexus.phase2' as const;
@@ -174,7 +174,9 @@ export interface Phase2RuntimeState {
   resetSnapshot?: {setup: BattleSetup; rules: BattleRules; seed: number};
   terrain: Record<string, TerrainRuntimeState>;
   hazardEnabled: Record<string, boolean>;
-  environment: Record<string, { enabled: boolean; remaining: number | null }>;
+  environment: Record<string, { enabled: boolean; remaining: number | null; started?: boolean }>;
+  terrainExecutionVersion?: 1;
+  linkUses?: Record<string,number>;
   objectives: Record<string, ObjectiveRuntimeState>;
   reserves: Record<string, { reserve: boolean; undeployed: boolean; arrived: boolean; available?: boolean }>;
   score: Record<string, number>;
@@ -184,13 +186,13 @@ export interface Phase2RuntimeState {
   lastProgressRound: number;
 }
 
+import {validateTerrainConfiguration, scenarioEffects} from './scenarioTerrain';
 import { validateScenarioDefinitions } from './scenarioRuntime';
 
 const clone = <T>(value: T): T => structuredClone(value);
 const text = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
 const refIds = (board: Board): Set<string> => new Set([...board.structures, ...board.elements, ...board.markers].map(item => item.id));
-const markers = (board: Board): Marker[] => board.markers;
 
 function fail(message: string): never { throw new Error(`Invalid Phase 2 configuration: ${message}`); }
 
@@ -234,6 +236,7 @@ export function validatePhase2Configuration(value: unknown, setup?: Pick<BattleS
     }
   }
   validateScenarioDefinitions(c, setup);
+  validateTerrainConfiguration(c, setup);
   return c;
 }
 
@@ -245,8 +248,6 @@ export function defaultPhase2Configuration(setup: BattleSetup, systemId = 'start
   return validatePhase2Configuration({schema: PHASE2_SCHEMA, version: 1, id: crypto.randomUUID(), revision: 1, name: 'Phase 2 scenario package', systemId, systemVersion, terrainLinks: terminal && door ? [{id: 'terminal-door-link', name: 'Terminal unlocks door', sourceId: terminal.id, trigger: 'hack', targetId: door.id, requiresSuccess: true, uses: null, cost: 0, effects: [{type: 'state', targetId: door.id, patch: {locked: false, open: true}}]}] : [], hazards: [], environment: [], scenarios: [scenario], activeScenarioId: scenario.id, objectives: objective ? [{id: objective.id, name: objective.name, markerId: objective.id, kind: 'capture', points: 1, interactionRange: 2, scoreBoundary: 'interaction', contestedBlocksScore: true}] : [], victory: {mode: 'any', threshold: 1, elimination: true, survival: true, extraction: false, drawOnSimultaneous: true, noProgressRounds: null} }, setup);
 }
 
-function markerFor(setup: BattleSetup, id: string): Marker | undefined { return markers(setup.board).find(marker => marker.id === id); }
-function inMarker(unit: DeployedUnit, marker: Marker): boolean { return !!unit.position && unit.position.x >= marker.x && unit.position.x <= marker.x + marker.w && unit.position.y >= marker.y && unit.position.y <= marker.y + marker.d; }
 function phaseEvent(state: Phase2RuntimeState, runtime: BattleRuntime, type: Phase2Event['type'], summary: string, details: string[]): void { state.events.push({seq: state.events.length, round: runtime.round, type, summary, details}); }
 
 export function createPhase2Runtime(runtime: BattleRuntime, configurationInput: Phase2Configuration): Phase2RuntimeState {
@@ -258,7 +259,7 @@ export function createPhase2Runtime(runtime: BattleRuntime, configurationInput: 
   const objectives = Object.fromEntries(configuration.objectives.map(objective => [objective.id, {ownerId: null, carrierId: null, contested: false, heldBy: null, delivered: false} satisfies ObjectiveRuntimeState]));
   const reserves: Phase2RuntimeState['reserves'] = Object.fromEntries(runtime.setup.units.map(unit => [unit.id, {reserve: false, undeployed: !unit.position, arrived: !!unit.position}]));
   for (const reserve of scenario.reserves) for (const unitId of reserve.unitIds) if (reserves[unitId]) reserves[unitId] = {reserve: true, undeployed: true, arrived: false, available: reserve.arrivalBoundary === 'manual'};
-  const state: Phase2RuntimeState = {schema: 'nexus.phase2_runtime', version: 1, configuration, scenarioId: scenario.id, initialSetup: clone(runtime.setup), terrain, hazardEnabled: Object.fromEntries(configuration.hazards.map(hazard => [hazard.id, true])), environment: Object.fromEntries(configuration.environment.map(item => [item.id, {enabled: item.enabled, remaining: item.duration}])), objectives, reserves, score: Object.fromEntries(runtime.teamOrder.map(team => [team, 0])), scoringHistory: [], events: [], boundaryKeys: [], lastProgressRound: runtime.round};
+  const state: Phase2RuntimeState = {schema: 'nexus.phase2_runtime', version: 1, configuration, scenarioId: scenario.id, initialSetup: clone(runtime.setup), terrain, hazardEnabled: Object.fromEntries(configuration.hazards.map(hazard => [hazard.id, true])), environment: Object.fromEntries(configuration.environment.map(item => [item.id, {enabled: false, remaining: item.duration, started: false}])), objectives, reserves, score: Object.fromEntries(runtime.teamOrder.map(team => [team, 0])), scoringHistory: [], events: [], boundaryKeys: [], lastProgressRound: runtime.round};
   phaseEvent(state, runtime, 'scenario', `Scenario ${scenario.name} started.`, [`Board snapshot ${runtime.setup.board.name}; system ${configuration.systemId} r${configuration.systemVersion}.`, `Reset is ${scenario.resettable ? 'available' : 'disabled'}.`]);
   return state;
 }
@@ -284,6 +285,11 @@ export function validatePhase2Runtime(runtime: BattleRuntime): void {
     const original = validateBattleSetup(snapshot.setup);
     if (!snapshot.rules || !Number.isInteger(snapshot.seed) || snapshot.seed < 0 || snapshot.seed > 2147483647 || original.id !== runtime.setup.id) throw Error('Invalid scenario reset snapshot.');
   }
+  for(const effect of state.configuration.environment){const live=state.environment[effect.id];if(!live||typeof live.enabled!=='boolean'||live.remaining!==null&&(!Number.isInteger(live.remaining)||live.remaining<0)||live.started!==undefined&&typeof live.started!=='boolean')throw Error('Invalid live environment state.');}
+  for(const hazard of state.configuration.hazards){if(typeof state.hazardEnabled[hazard.id]!=='boolean')throw Error('Invalid live hazard state.');if(hazard.statusId&&!runtime.milestone?.configuration.system.statuses.some(status=>status.id===hazard.statusId))throw Error(`Hazard status ${hazard.statusId} is missing.`);}
+  if(state.linkUses&&Object.entries(state.linkUses).some(([id,count])=>!state.configuration.terrainLinks.some(link=>link.id===id)||!Number.isInteger(count)||count<0))throw Error('Invalid terrain link use ledger.');
+  if(state.terrainExecutionVersion!==undefined&&state.terrainExecutionVersion!==1)throw Error('Unknown terrain execution version.');
+  if(state.terrainExecutionVersion===1&&JSON.stringify(runtime.setup.spatial?.scenario)!==JSON.stringify(scenarioEffects(runtime)))throw Error('Scenario spatial effects do not match their runtime definitions.');
   for (const objective of state.configuration.objectives) {
     const live = state.objectives[objective.id];
     if (!live) throw Error(`Phase 2 objective state is missing ${objective.id}.`);
@@ -292,52 +298,6 @@ export function validatePhase2Runtime(runtime: BattleRuntime): void {
     if (position !== undefined && (!position || !finite(position.x) || !finite(position.y) || !finite(position.z) || position.x < 0 || position.x > runtime.setup.board.width || position.y < 0 || position.y > runtime.setup.board.depth || position.z < 0 || live.carrierId !== null || live.delivered)) throw Error(`Invalid dropped position for objective ${objective.id}.`);
   }
   if (state.events.some((event, index) => event.seq !== index)) throw Error('Phase 2 event sequence is invalid.');
-}
-
-export interface TerrainPropagationResult { state: Phase2RuntimeState; changed: string[]; details: string[]; }
-export function propagateTerrain(runtime: BattleRuntime, stateInput: Phase2RuntimeState, sourceId: string, trigger: Phase2Trigger, success = true): TerrainPropagationResult {
-  const state = clone(stateInput), links = state.configuration.terrainLinks.filter(link => link.sourceId === sourceId && link.trigger === trigger && (!link.requiresSuccess || success));
-  const details: string[] = [], changed: string[] = [], queue = [...links], seen = new Set<string>();
-  let processed = 0;
-  while (queue.length && processed < 64) {
-    const link = queue.shift()!; processed += 1;
-    const usesKey = `link:${link.id}`;
-    const uses = (state.terrain[usesKey] as TerrainRuntimeState | undefined)?.durability;
-    if (link.uses !== null && link.uses !== undefined && uses !== undefined && uses >= link.uses) continue;
-    if (seen.has(link.id)) continue; seen.add(link.id);
-    for (const effect of link.effects) {
-      const target = state.terrain[effect.targetId] ?? {};
-      if (effect.type === 'state') Object.assign(target, effect.patch);
-      if (effect.type === 'ownership') target.ownerId = effect.ownerId;
-      if (effect.type === 'enable') target.enabled = effect.enabled;
-      if (effect.type === 'durability') target.durability = Math.max(0, (target.durability ?? 0) + effect.delta);
-      if (effect.type === 'hazard') target.hazardEnabled = effect.enabled;
-      state.terrain[effect.targetId] = target; changed.push(effect.targetId); details.push(`${link.name}: ${effect.type} applied to ${effect.targetId}.`);
-      const chained = state.configuration.terrainLinks.filter(candidate => candidate.sourceId === effect.targetId && candidate.trigger === 'support-loss' && !seen.has(candidate.id)); queue.push(...chained);
-    }
-    if (link.uses !== null && link.uses !== undefined) state.terrain[usesKey] = {durability: (uses ?? 0) + 1};
-  }
-  if (queue.length) details.push('Terrain propagation stopped at the bounded 64-link safety limit.');
-  if (changed.length) phaseEvent(state, runtime, 'terrain', `${links.length} terrain link(s) propagated.`, details);
-  return {state, changed: [...new Set(changed)], details};
-}
-
-export function applyEnvironmentBoundary(runtime: BattleRuntime, stateInput: Phase2RuntimeState, boundary: EnvironmentModifier['boundary'], key: string): {state: Phase2RuntimeState; details: string[]} {
-  const state = clone(stateInput), details: string[] = [], boundaryKey = `${boundary}:${key}`;
-  if (state.boundaryKeys.includes(boundaryKey)) return {state, details};
-  for (const modifier of state.configuration.environment.filter(item => item.boundary === boundary)) {
-    const live = state.environment[modifier.id]; if (!live) continue;
-    if (modifier.duration !== null && live.remaining !== null && live.remaining <= 0) { live.enabled = false; continue; }
-    live.enabled = modifier.enabled; if (live.remaining !== null) live.remaining = Math.max(0, live.remaining - 1); details.push(`${modifier.name} is ${live.enabled ? 'active' : 'inactive'}.`);
-  }
-  state.boundaryKeys.push(boundaryKey); if (details.length) phaseEvent(state, runtime, 'environment', `${boundary} environment applied.`, details); return {state, details};
-}
-
-export function applyHazards(runtime: BattleRuntime, stateInput: Phase2RuntimeState, unitId: string, trigger: HazardDefinition['trigger']): {state: Phase2RuntimeState; damage: number; movementCost: number; hazardIds: string[]; details: string[]} {
-  const state = clone(stateInput), unit = runtime.setup.units.find(candidate => candidate.id === unitId), details: string[] = [], hazards: HazardDefinition[] = [];
-  if (!unit?.position) return {state, damage: 0, movementCost: 0, hazardIds: [], details};
-  for (const hazard of state.configuration.hazards.filter(item => item.trigger === trigger && state.hazardEnabled[item.id] !== false)) { const marker = markerFor(runtime.setup, hazard.markerId); if (marker && inMarker(unit, marker)) hazards.push(hazard); }
-  const ordered = [...hazards].sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id)); const damage = ordered.reduce((sum, hazard) => sum + (hazard.stacking === 'additive' ? hazard.damage : sum ? 0 : hazard.damage), 0); const movementCost = ordered.reduce((sum, hazard) => sum + hazard.movementCost, 0); if (ordered.length) { for (const hazard of ordered) details.push(`${hazard.name}: +${hazard.damage} damage, +${hazard.movementCost} movement cost.`); phaseEvent(state, runtime, 'hazard', `Hazards applied to ${unit.profileSnapshot.name}.`, details); } return {state, damage, movementCost, hazardIds: ordered.map(hazard => hazard.id), details};
 }
 
 export { scenarioReadiness } from './scenarioRuntime';

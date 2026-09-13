@@ -253,7 +253,8 @@ function rangeDistance(actor: DeployedUnit, target: DeployedUnit, from: Point3, 
 
 /** Resolve a deterministic 3D range and visibility query from saved board geometry. */
 export function queryVisibility(setup: BattleSetup, config: SpatialConfig, actorId: string, targetId: string, options?: VisibilityOptions): VisibilityResult {
-  const resolvedOptions: VisibilityOptions = options ?? { range: config.budget, origin: 'center', target: 'center' };
+  const baseOptions: VisibilityOptions = options ?? { range: config.budget, origin: 'center', target: 'center' };
+  const resolvedOptions = {...baseOptions, range:baseOptions.range*(config.scenario?.sightRangeMultiplier??1)};
   assertOptions(resolvedOptions);
   if (!setup || !setup.board || !Array.isArray(setup.units)) throw new Error('Visibility requires a valid battle setup.');
   if (actorId === targetId) throw new Error('Visibility requires different actor and target units.');

@@ -4,7 +4,7 @@ Created September 13, 2026 from `BUILD-ROADMAP-AUDIT-2026-09-13.md`, the approve
 
 This is the current execution queue. Batches 1–24 remain historical records. Their completion claims do not override the reopened Phase 2 gate. Batch numbers continue at 25 to preserve those records.
 
-Authorization: the user requested the full batch/job listing, Batch 25 implementation, and then continuation of Phase 2. Batch 26 is now implemented and verified, awaiting review. Stop at this checkpoint; do not infer authorization to execute all Phase 3 batches. Every following batch has a review/continuation boundary. Phase 3 implementation requires Phase 2 acceptance.
+Authorization: the user requested the full batch/job listing, Batch 25 implementation, and then continuation of Phase 2. Batch 27 is now implemented and verified, awaiting review. Stop at this checkpoint; do not infer authorization to execute all Phase 3 batches. Every following batch has a review/continuation boundary. Phase 3 implementation requires Phase 2 acceptance.
 
 ## Common completion requirements
 
@@ -30,7 +30,7 @@ Acceptance: the wrong-location delivery defect is closed; the complete manual ca
 
 ### Batch 26 — Scenario initialization, reserves and reset
 
-Status: IMPLEMENTED AND VERIFIED; READY FOR REVIEW. See `BATCH26-REVIEW.md`. Reopens original Batch 20. Batch 27 has not started.
+Status: IMPLEMENTED AND VERIFIED; READY FOR REVIEW. See `BATCH26-REVIEW.md`. Reopens original Batch 20. The user authorized continuation to Batch 27.
 
 - [x] **26.1** Validate teams/alliances, deployment order/zones, counts, model positions, setup choices and all reserve references before starting; reject invalid packages without replacing valid data.
 - [x] **26.2** Apply authored starting resources/statuses once through existing resource/status systems; validate IDs, limits and immutable snapshots.
@@ -40,18 +40,18 @@ Status: IMPLEMENTED AND VERIFIED; READY FOR REVIEW. See `BATCH26-REVIEW.md`. Reo
 - [x] **26.6** Reset all scenario/battle state from the original snapshot, including random/check progress, activations, resources, statuses, reserves, objectives, equipment, pending choices and logs; honor reset eligibility without editing the source library/board.
 - [x] **26.7** Verify blocked arrivals, wrong-team/wrong-zone attempts, boundaries, reset and restart in runtime and browser tests; publish review and commit.
 
-Acceptance: a custom scenario applies its starts, deploys reserves legally at the intended time and resets to equivalent initial state. See the Batch 26 review for the supported opposing-team contract, deterministic automatic entry search and older-save reset limitation. Phase 2 still requires Batches 27–30.
+Acceptance: a custom scenario applies its starts, deploys reserves legally at the intended time and resets to equivalent initial state. See the Batch 26 review for the supported opposing-team contract, deterministic automatic entry search and older-save reset limitation. Phase 2 still requires Batches 28–30.
 
 ### Batch 27 — Executable linked terrain, hazards and environment
 
-Depends on Batch 26. Reopens original Batch 19.
+Status: IMPLEMENTED AND VERIFIED; READY FOR REVIEW. See `BATCH27-REVIEW.md`. Reopens original Batch 19. Batch 28 has not started.
 
-- [ ] **27.1** Validate and execute linked terrain triggers, requirements/tags, success conditions, uses and resource costs; enforce bounded deterministic propagation and missing-reference errors.
-- [ ] **27.2** Wire ownership, enable/disable, durability/destruction, door and hazard effects into authoritative spatial/runtime state and logs, including chained interactions and support-loss handling.
-- [ ] **27.3** Run hazard enter/end-activation/round-start triggers on supported normal, advanced and forced movement; apply damage/status/movement cost with explicit additive/highest overlap policies, without duplicate application.
-- [ ] **27.4** Apply environment movement-cost, sight-range and check modifiers at authored boundaries and durations; remove expired contributions without rewriting base values.
-- [ ] **27.5** Expose readable active effects and configuration errors through the existing authoring/battle panels; reject unsupported terrain/environment requests explicitly.
-- [ ] **27.6** Verify legal/illegal/cyclic links, conflicting effects, expiry, movement modes and interrupted-save equivalence; publish review and commit.
+- [x] **27.1** Validate and execute linked terrain triggers, requirements/tags, success conditions, uses and resource costs; enforce bounded deterministic propagation and missing-reference errors.
+- [x] **27.2** Wire ownership, enable/disable, durability/destruction, door and hazard effects into authoritative spatial/runtime state and logs, including chained interactions and support-loss handling.
+- [x] **27.3** Run hazard enter/end-activation/round-start triggers on supported normal, advanced and forced movement; apply damage/status/movement cost with explicit additive/highest overlap policies, without duplicate application.
+- [x] **27.4** Apply environment movement-cost, sight-range and check modifiers at authored boundaries and durations; remove expired contributions without rewriting base values.
+- [x] **27.5** Expose readable active effects and configuration errors through the existing authoring/battle panels; reject unsupported terrain/environment requests explicitly.
+- [x] **27.6** Verify legal/illegal/cyclic links, conflicting effects, expiry, movement modes and interrupted-save equivalence; publish review and commit.
 
 Acceptance: terrain/environment definitions measurably affect legality/results, expire correctly and resume identically.
 
