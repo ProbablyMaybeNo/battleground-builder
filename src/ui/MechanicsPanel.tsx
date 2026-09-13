@@ -4,7 +4,7 @@ import {readContent} from '../simulation/contentStorage';
 import {profileStatBonuses,type ContentDocument} from '../simulation/content';
 import {resolveStatBindings,type CheckContext,type StatSource} from '../simulation/statBindings';
 import StatBindingsEditor from './StatBindingsEditor';
-import {useEffect,useState,useMemo} from 'react';
+import {useEffect,useState,useMemo,useRef} from 'react';
 import {Dices,Save,Download,RotateCcw} from 'lucide-react';
 import {useEditor} from '../state/editor';
 import {Action,NumberField,TextField,Toggle} from './Controls';
@@ -79,6 +79,9 @@ export default function MechanicsPanel(){
  const roll=saved?.run.result;
  const attacker=(roll?.audit.attacker??roll?.audit) as {original?:number[];after_face_rerolls?:number[];explosion_bonus?:number[]}|undefined;
  const defender=roll?.audit.defender as {score:number;rolls:number[]}|undefined;
+ const [view,setView]=useState<'definition'|'advanced'|'test'>('definition');
+ const viewNavigation=useRef<HTMLElement>(null);
+ useEffect(()=>{viewNavigation.current?.closest('.authoring-body')?.scrollTo(0,0);},[view]);
  return <>
   <section hidden={Boolean(dialog)} className="mechanics-library" aria-label="Mechanics library">
    <p className="hint">Create and test reusable dice checks.</p>
@@ -88,14 +91,14 @@ export default function MechanicsPanel(){
     <Action className="full" disabled={busy} onClick={verify}>Check current board</Action>
    </details>
    <div className="divider"/>
-   <div className="mechanics-section-heading"><div className="section-label">SAVED MECHANICS</div><Action className="section-action" disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setError('');setMessage('');setDistribution(null);setDraftAvailable(true);setDialog('new');}}><span aria-hidden="true">+</span> New mechanic</Action></div>
+   <div className="mechanics-section-heading"><div className="section-label">SAVED MECHANICS</div><Action className="section-action" disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setError('');setMessage('');setDistribution(null);setDraftAvailable(true);setView('definition');setDialog('new');}}><span aria-hidden="true">+</span> New mechanic</Action></div>
    {library.length===0&&<div className="empty-state"><p className="hint">No mechanics yet. Create a check, test it, then use it in battle rules.</p><p className="quiet-note">Example: 2d6 + Strength ≥ 8</p></div>}
    <div className="mechanic-library-list">{library.map(item=><div className="mechanic-library-entry" key={item.id}>
     <div className="mechanic-library-row">
     <button className="mechanic-library-toggle" aria-expanded={expandedMechanicId===item.id} onClick={()=>setExpandedMechanicId(expandedMechanicId===item.id?null:item.id)}>
      <strong>{item.name}</strong><small>{item.count}d{item.sides}{item.modifier>=0?` + ${item.modifier}`:` − ${Math.abs(item.modifier)}`} · {item.goal==='opposed'?'Head to head':item.mode==='count_successes'?`${item.target} successes`:`Target ${item.target}`}</small>
     </button>
-    <div className="button-pair"><Action onClick={()=>{setMechanic(structuredClone(item));setAdvancedEnabled(Boolean(item.advanced));setAdvancedInputValid(true);setDistribution(null);setError('');setMessage('');setDialog('edit');}}>Edit</Action><Action onClick={()=>{setMechanic(structuredClone(item));setAdvancedEnabled(Boolean(item.advanced));setAdvancedInputValid(true);setDistribution(null);setError('');setMessage('');setDialog('test');}}>Test</Action></div>
+    <div className="button-pair"><Action onClick={()=>{setMechanic(structuredClone(item));setAdvancedEnabled(Boolean(item.advanced));setAdvancedInputValid(true);setDistribution(null);setError('');setMessage('');setView('definition');setDialog('edit');}}>Edit</Action><Action onClick={()=>{setMechanic(structuredClone(item));setAdvancedEnabled(Boolean(item.advanced));setAdvancedInputValid(true);setDistribution(null);setError('');setMessage('');setView('test');setDialog('test');}}>Test</Action></div>
     </div>
     {expandedMechanicId===item.id&&<div className="mechanic-library-detail" aria-label={`${item.name} details`}>
      <div className="property-line"><span>Dice</span><b>{item.count}d{item.sides}</b></div>
@@ -115,7 +118,9 @@ export default function MechanicsPanel(){
    <div className="button-pair"><Action disabled={busy} onClick={()=>test(saved)}><RotateCcw size={14}/>Repeat saved test</Action><Action onClick={()=>downloadRun(saved)}><Download size={14}/>Export test run</Action></div>
   </section>}
   {dialog&&<AuthoringDialog title={dialog==='new'?'New mechanic':dialog==='edit'?'Edit mechanic':'Test mechanic'} onClose={()=>{setDraftAvailable(true);setDialog(null);}}>
-  <div className="authoring-columns">
+  <nav ref={viewNavigation} className="view-navigation" aria-label="Mechanic views">{(['definition','advanced','test'] as const).map(item=><button key={item} aria-pressed={view===item} onClick={()=>setView(item)}>{item[0].toUpperCase()+item.slice(1)}</button>)}</nav>
+  <div hidden={view!=='definition'} className="authoring-columns">
+
   <div className="editor-section">
   <p className="hint">Tests use a snapshot of the board already open here.</p>
   <TextField label="Mechanic name" value={mechanic.name} onChange={name=>change({name})}/>
@@ -136,14 +141,14 @@ export default function MechanicsPanel(){
   <StatBindingsEditor bindings={mechanic.bindings??[]} definitions={checkContent?.stats??[]} sources={sources} actorId={actorId} targetId={targetId} onActor={setActorChoice} onTarget={setTargetChoice} onChange={bindings=>change({bindings})}/>
   {advancedEnabled&&mechanic.advanced?.faces?.length?<label className="toggle-row"><span>Reroll ones<small>Disabled while custom numeric faces are active; configure Advanced reroll instead.</small></span><input aria-label="Reroll ones" type="checkbox" checked={mechanic.rerollOnes} disabled onChange={()=>{}}/></label>:<Toggle label="Reroll ones" detail="Reroll each natural 1 once" checked={mechanic.rerollOnes} onChange={()=>change({rerollOnes:!mechanic.rerollOnes})}/>} 
   {advancedEnabled&&mechanic.advanced?.faces?.length?<label className="toggle-row"><span>Explode maximum<small>Disabled while custom numeric faces are active; configure Advanced explode instead.</small></span><input aria-label="Explode maximum" type="checkbox" checked={mechanic.explodeMax} disabled onChange={()=>{}}/></label>:<Toggle label="Explode maximum" detail="One extra die per maximum; no chain" checked={mechanic.explodeMax} onChange={()=>change({explodeMax:!mechanic.explodeMax})}/>} 
+  </div></div><div hidden={view!=='advanced'}>
   <label className="toggle-row"><span>Advanced mechanics enabled<small>Advanced reroll/explode settings supersede the simple toggles when configured.</small></span><input aria-label="Advanced mechanics enabled" type="checkbox" checked={advancedEnabled} onChange={event=>{const enabled=event.target.checked;setAdvancedEnabled(enabled);setAdvancedInputValid(true);change({advanced:enabled?(mechanic.advanced??{}):undefined});setDistribution(null);}} /></label>
   {advancedEnabled&&<AdvancedMechanicsEditor advanced={mechanic.advanced??{}} statNames={statNames} actorStatNames={actorStatNames} targetStatNames={targetStatNames} sandboxState={sandboxState} elapsedTicks={elapsedTicks} opposed={mechanic.goal==='opposed'} mode={mechanic.mode} onChange={advanced=>change({advanced})} onSandboxChange={setSandboxState} onElapsedTicksChange={setElapsedTicks} onValidityChange={setAdvancedInputValid} onLoadReference={reference=>{setMechanic({...structuredClone(reference),id:crypto.randomUUID(),name:`${reference.name} copy`});setAdvancedEnabled(true);setAdvancedInputValid(true);setMessage('Independent reference mechanic copy loaded.');setError('');}} />}
+  </div><div hidden={view!=='test'}>
   <NumberField label="Random seed" value={seed} min={0} max={2147483647} onChange={setSeed}/>
-  <div className="button-pair"><Action disabled={busy||!advancedInputValid} onClick={save}><Save size={14}/>Save mechanic</Action><Action disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setSandboxState({actor:Object.fromEntries(actorStatNames.map(stat=>[stat.id,stat.value])),target:Object.fromEntries(targetStatNames.map(stat=>[stat.id,stat.value]))});setElapsedTicks(0);setDistribution(null);}}>New mechanic</Action></div>
-  <Action className="full" disabled={busy} onClick={duplicate}>Duplicate mechanic</Action>
   <Action className="primary full" disabled={busy||!advancedInputValid} onClick={()=>test()}><Dices size={16}/>{busy?'Working…':'Test mechanic'}</Action>
   <section className="mechanic-result" aria-label="Dice distribution"><div className="section-label">DICE DISTRIBUTION</div><p className="hint">Sampled dice sandbox checks; this does not run automated battles.</p><NumberField label="Distribution trials" value={distributionTrials} min={1} max={2000} onChange={setDistributionTrials}/><Action className="full" disabled={busy||!advancedInputValid} onClick={runDistribution}>Run dice distribution</Action>{distribution&&<DistributionView result={distribution}/>}</section>
-  {message&&<p className="hint" role="status">{message}</p>}<FormError message={error} attempt={saveAttempt}/>
+
   {saved&&roll&&<section className="mechanic-result" aria-label="Check result">
    <div className="section-label">{saved.mechanic.name}</div>
    <h3>{roll.success?'SUCCESS':'FAILURE'} · {roll.score}</h3>
@@ -154,13 +159,15 @@ export default function MechanicsPanel(){
    <div className="property-line"><span>Modifier</span><b>{saved.run.commands[0].spec.modifier}</b></div>
    {defender?<><div className="property-line"><span>Opponent dice</span><b>{defender.rolls.join(', ')}</b></div><div className="property-line"><span>Opponent score</span><b>{defender.score}</b></div></>:<div className="property-line"><span>Goal</span><b>{saved.mechanic.mode==='count_successes'?'≥':saved.mechanic.goal} {saved.run.commands[0].spec.target.value}</b></div>}
    {saved.bindingAudit&&<div className="binding-audit" aria-label="Stat contributions"><p className="hint">Fixed modifier: {saved.mechanic.modifier}</p>{saved.bindingAudit.contributions.map((c,i)=><p className="hint" key={i}>{c.sourceName} / {c.statName}: ({c.base} base + {c.equipment} equipment) × {c.multiplier} = {c.amount} → {{modifier:'result modifier',target:'target number',count:'dice count',defenderModifier:'opponent modifier'}[c.applyTo]}</p>)}</div>}
-   {roll?.audit.advanced&&<AdvancedAuditView audit={roll.audit.advanced}/>} 
+   {roll?.audit.advanced&&<details><summary>Outcome audit</summary><AdvancedAuditView audit={roll.audit.advanced}/></details>}
    <p className="hint">Seed {saved.run.seed} · Board: {saved.input.board.name}</p>
    <Action className="full" disabled={busy} onClick={()=>test(saved)}><RotateCcw size={14}/>Repeat saved test</Action>
    <Action className="full" onClick={()=>downloadRun(saved)}><Download size={14}/>Export test run</Action>
   </section>}
   <p className="hint">Checks use saved profiles or live units and their equipment bonuses.</p>
-  </div></div></AuthoringDialog>}
+  </div><div className="authoring-actions">{message&&<p className="hint" role="status">{message}</p>}<FormError message={error} attempt={saveAttempt}/>  <div className="button-pair"><Action disabled={busy||!advancedInputValid} onClick={save}><Save size={14}/>Save mechanic</Action><Action disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setSandboxState({actor:Object.fromEntries(actorStatNames.map(stat=>[stat.id,stat.value])),target:Object.fromEntries(targetStatNames.map(stat=>[stat.id,stat.value]))});setElapsedTicks(0);setDistribution(null);}}>New mechanic</Action></div>
+  <Action className="full" disabled={busy} onClick={duplicate}>Duplicate mechanic</Action>
+</div></AuthoringDialog>}
  </>;
 }
 

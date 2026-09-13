@@ -11,10 +11,11 @@ export default function BattleProgress() {
   const detail=!active?'Select teams below to begin.':interactionLocked?
     runtime?.status==='paused'?'Battle paused':runtime?.status==='finished'?'Battle finished':'Battle in progress':
     reserve?`${reserve} units in reserve`:'All units placed · review readiness before starting';
+  if(interactionLocked)return null;
   return <div className="battle-progress" aria-label="Battle progress">
-    <ol>{labels.map((label,index)=><li key={label} aria-current={stage===index?'step':undefined}>
+    {!active&&<ol>{labels.map((label,index)=><li key={label} aria-current={stage===index?'step':undefined}>
       <span aria-hidden="true">{index<stage?'✓':index+1}</span> {label}
-    </li>)}</ol>
+    </li>)}</ol>}
     <p role="status">{detail}</p>
   </div>;
 }

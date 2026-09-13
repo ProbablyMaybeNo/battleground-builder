@@ -1,7 +1,7 @@
 import BattleEventLog from './BattleEventLog';
 import RecoveryEditor from './RecoveryEditor';
 import ResourceEditor from './ResourceEditor';
-import {returnToBoardEditor} from './BattleExit';
+
 import ReactionEditor from './ReactionEditor';
 import ReactionWindow from './ReactionWindow';
 import InitiativeEditor from './InitiativeEditor';
@@ -9,7 +9,7 @@ import InitiativeQueue from './InitiativeQueue';
 import ActionEconomyEditor,{actionLabels} from './ActionEconomyEditor';
 import {actionCost,canAffordAction,grantedBudget} from '../simulation/battleActionEconomy';
 import { useEffect, useRef, useState } from "react";
-import { Download, Flag, Pause, Play, Save, Upload, Undo2 } from "lucide-react";
+import { Download, Flag, Pause, Play, Save, Upload } from "lucide-react";
 import { Action, NumberField, TextField } from "./Controls";
 import { useBattle } from "../state/battle";
 import { useCombat } from "../state/combat";
@@ -410,11 +410,11 @@ export default function CombatPanel() {
               <option value="initiative-unit">Initiative units</option>
             </select>
           </Field>
-          {configured.turnMode==='initiative-unit'&&<InitiativeEditor key={setup.id} rules={configured} stats={stats} onSave={setRules}/>}
+          {configured.turnMode==='initiative-unit'&&<InitiativeEditor key={`initiative:${setup.id}`} rules={configured} stats={stats} onSave={setRules}/>}
           <ReactionEditor rules={configured} onSave={setRules}/>
           <RecoveryEditor key={`recovery:${setup.id}`} rules={configured} stats={setup.content.stats} onSave={setRules}/>
           <ResourceEditor key={`resources:${setup.id}`} rules={configured} stats={setup.content.stats} onSave={setRules}/>
-          <ActionEconomyEditor key={setup.id} rules={configured} stats={setup.content.stats} onSave={setRules}/>
+          <ActionEconomyEditor key={`economy:${setup.id}`} rules={configured} stats={setup.content.stats} onSave={setRules}/>
 
           <div className="section-label">GAME SYSTEM PACKAGE</div>
 
@@ -613,24 +613,8 @@ export default function CombatPanel() {
             : "Battle finished in a draw."}
         </p>
       )}
-      <div className="combat-readouts">
-        <div className="property-line">
-          <span>TURN</span>
-          <b>{currentTeam ? teamName(currentTeam) : " - "}</b>
-        </div>
-        <div className="property-line">
-          <span>STATUS</span>
-          <b>{active.status.toUpperCase()}</b>
-        </div>
-        <div className="property-line">
-          <span>SCORES</span>
-          <b>
-            {Object.entries(active.scores)
-              .map(([k, v]) => `${teamName(k)}: ${v}`)
-              .join(" / ") || " - "}
-          </b>
-        </div>
-      </div>
+      <div className="live-status"><span>{currentTeam ? teamName(currentTeam) : 'No active team'}</span><span>{active.status}</span></div>
+      <details className="live-status-details"><summary>Scores &amp; turn mode</summary><div className="property-line"><span>Scores</span><b>{Object.entries(active.scores).map(([id,score])=>`${teamName(id)}: ${score}`).join(' / ')}</b></div>
       <div className="combat-readouts">
         <div className="property-line">
           <span>MODE</span>
@@ -642,7 +626,9 @@ export default function CombatPanel() {
                 : turnMode === "initiative-unit" ? "INITIATIVE UNITS" : "ALTERNATING SQUADS"}
           </b>
         </div>
-        {turnMode !== "team" && (
+
+
+      {turnMode !== "team" && (
           <div className="property-line">
             <span>ACTIVE GROUP</span>
             <b>
@@ -653,6 +639,7 @@ export default function CombatPanel() {
           </div>
         )}
       </div>
+      </details>
       {turnMode !== "team" && (
         <>
           <p className="hint">
@@ -992,10 +979,7 @@ export default function CombatPanel() {
         <summary>Battle files and examples</summary>
         {entry}
       </details>
-      <Action className="full" disabled={busy} onClick={returnToBoardEditor}>
-        <Undo2 size={14} />
-        Return to editor
-      </Action>
+
       {(message || error || finished) && (
         <p
           className={error ? "hazard-note" : "hint"}

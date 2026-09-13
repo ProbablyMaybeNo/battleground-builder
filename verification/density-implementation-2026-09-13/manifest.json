@@ -1,0 +1,3460 @@
+{
+  "records": [
+    {
+      "name": "library-stats",
+      "width": 1440,
+      "height": 900,
+      "text": "Game library\nLibrary files\nSearch library\nUnits 6\nTeams 2\nEquipment 3\nStats 3\nFactions 2\nStats 3\nHealth\n0–20\nArmor\n0–20\nMove\n0–20\nTest content\n\nTwo teams, library examples, saved checks and board objects. Adds missing examples; keeps existing content.\n\nAdd test content\n\nTest content ready: Team Alpha, Team Bravo, library entries, checks and board objects.\n\nUse saved teams in Battle.",
+      "buttons": [
+        "Close Game library",
+        "",
+        "",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Stat",
+        "Health",
+        "Edit Health",
+        "Delete Health",
+        "Armor",
+        "Edit Armor",
+        "Delete Armor",
+        "Move",
+        "Edit Move",
+        "Delete Move",
+        "Add test content"
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 650,
+          "scrollHeight": 650,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "edit-stat",
+      "width": 1440,
+      "height": 900,
+      "text": "Edit Stat\nSTAT DEFINITION\nStat name\nMinimum\nMaximum\n\nRenaming a stat keeps existing unit values connected.\n\nSave\nClose",
+      "buttons": [
+        "Close Game library",
+        "",
+        "",
+        "",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Stat",
+        "Health",
+        "Edit Health",
+        "Delete Health",
+        "Armor",
+        "Edit Armor",
+        "Delete Armor",
+        "Move",
+        "Edit Move",
+        "Delete Move",
+        "",
+        "Close Edit Stat",
+        "Save",
+        "Close"
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 530,
+          "scrollHeight": 530,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 354,
+          "scrollHeight": 354,
+          "width": 463,
+          "scrollWidth": 463
+        }
+      ]
+    },
+    {
+      "name": "edit-team",
+      "width": 1440,
+      "height": 900,
+      "text": "Edit Team\nTEAM / SAVED TEMPLATE\nTeam name\nFaction\nNo faction\nAlpha\nBravo\nPoint limit enabled\nPoint limit\nSquads & coherency (0)\nUNIT PROFILES / ROSTER\nProfile 1\nAlpha Leader\nAlpha Trooper\nAlpha Scout\nBravo Leader\nBravo Trooper\nBravo Scout\nQuantity 1\nProfile 2\nAlpha Leader\nAlpha Trooper\nAlpha Scout\nBravo Leader\nBravo Trooper\nBravo Scout\nQuantity 2\nProfile 3\nAlpha Leader\nAlpha Trooper\nAlpha Scout\nBravo Leader\nBravo Trooper\nBravo Scout\nQuantity 3\nAdd unit profile\nROSTER SUMMARY\nModels\n4\nPoints\n90\nBudget\n100\n\nCoherency is a readiness diagnostic. The first member of a squad can still be placed independently.\n\nSave\nClose",
+      "buttons": [
+        "Close Game library",
+        "",
+        "",
+        "",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Team",
+        "Team Alpha",
+        "Edit Team Alpha",
+        "Delete Team Alpha",
+        "Team Bravo",
+        "Edit Team Bravo",
+        "Delete Team Bravo",
+        "Duplicate",
+        "",
+        "Close Edit Team",
+        "",
+        "Remove Alpha Leader from team",
+        "Remove Alpha Trooper from team",
+        "Remove Alpha Scout from team",
+        "Add unit profile",
+        "Save",
+        "Close"
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content",
+        "Squads & coherency (0)"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 718,
+          "scrollHeight": 765,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 723,
+          "scrollHeight": 723,
+          "width": 1063,
+          "scrollWidth": 1063
+        }
+      ]
+    },
+    {
+      "name": "edit-team-compact",
+      "width": 1440,
+      "height": 900,
+      "text": "Edit Team\nTEAM / SAVED TEMPLATE\nTeam name\nFaction\nNo faction\nAlpha\nBravo\nPoint limit enabled\nPoint limit\nSquads & coherency (0)\nUNIT PROFILES / ROSTER\nProfile 1\nAlpha Leader\nAlpha Trooper\nAlpha Scout\nBravo Leader\nBravo Trooper\nBravo Scout\nQuantity 1\nProfile 2\nAlpha Leader\nAlpha Trooper\nAlpha Scout\nBravo Leader\nBravo Trooper\nBravo Scout\nQuantity 2\nProfile 3\nAlpha Leader\nAlpha Trooper\nAlpha Scout\nBravo Leader\nBravo Trooper\nBravo Scout\nQuantity 3\nAdd unit profile\nROSTER SUMMARY\nModels\n4\nPoints\n90\nBudget\n100\n\nCoherency is a readiness diagnostic. The first member of a squad can still be placed independently.\n\nSave\nClose",
+      "buttons": [
+        "Close Game library",
+        "",
+        "",
+        "",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Team",
+        "Team Alpha",
+        "Edit Team Alpha",
+        "Delete Team Alpha",
+        "Team Bravo",
+        "Edit Team Bravo",
+        "Delete Team Bravo",
+        "Duplicate",
+        "",
+        "Close Edit Team",
+        "",
+        "Remove Alpha Leader from team",
+        "Remove Alpha Trooper from team",
+        "Remove Alpha Scout from team",
+        "Add unit profile",
+        "Save",
+        "Close"
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content",
+        "Squads & coherency (0)"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 676,
+          "scrollHeight": 676,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 684,
+          "scrollHeight": 684,
+          "width": 1063,
+          "scrollWidth": 1063
+        }
+      ]
+    },
+    {
+      "name": "edit-stat-compact",
+      "width": 1440,
+      "height": 900,
+      "text": "Edit Stat\nSTAT DEFINITION\nStat name\nMinimum\nMaximum\n\nRenaming a stat keeps existing unit values connected.\n\nSave\nClose",
+      "buttons": [
+        "Close Game library",
+        "",
+        "",
+        "",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Stat",
+        "Health",
+        "Edit Health",
+        "Delete Health",
+        "Armor",
+        "Edit Armor",
+        "Delete Armor",
+        "Move",
+        "Edit Move",
+        "Delete Move",
+        "",
+        "Close Edit Stat",
+        "Save",
+        "Close"
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 492,
+          "scrollHeight": 492,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 354,
+          "scrollHeight": 354,
+          "width": 463,
+          "scrollWidth": 463
+        }
+      ]
+    },
+    {
+      "name": "mechanic-definition",
+      "width": 1440,
+      "height": 900,
+      "text": "New mechanic\nDefinition\nAdvanced\nTest\n\nTests use a snapshot of the board already open here.\n\nMechanic name\nDie sides\nDice count\nCombine dice\nAdd results\nHighest die\nLowest die\nCount successes\nModifier\nGoal\nAt least (≥)\nGreater than (>)\nEqual to (=)\nAt most (≤)\nLess than (<)\nNot equal to (≠)\nHead to head\nTarget number\nUnit stat bindings\nReroll ones\nReroll each natural 1 once\nExplode maximum\nOne extra die per maximum; no chain\nSave mechanic\nNew mechanic\nDuplicate mechanic",
+      "buttons": [
+        "Close Mechanics lab",
+        "Close New mechanic",
+        "Definition",
+        "Advanced",
+        "Test",
+        "",
+        "Reroll ones\nReroll each natural 1 once",
+        "Explode maximum\nOne extra die per maximum; no chain",
+        "Save mechanic",
+        "New mechanic",
+        "Duplicate mechanic"
+      ],
+      "disclosures": [
+        "Unit stat bindings "
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 24,
+          "scrollHeight": 24,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 642,
+          "scrollHeight": 642,
+          "width": 1063,
+          "scrollWidth": 1063
+        }
+      ]
+    },
+    {
+      "name": "mechanic-advanced",
+      "width": 1440,
+      "height": 900,
+      "text": "New mechanic\nDefinition\nAdvanced\nTest\nAdvanced mechanics enabled\nAdvanced reroll/explode settings supersede the simple toggles when configured.\nAdvanced dice controlsCustom faces, rerolls, explosions, keep/drop\n\nThese controls supersede the simple reroll and explode toggles when enabled.\n\nCustom numeric faces enabled\nAdvanced reroll enabled\nAdvanced explode enabled\nKeep/drop mode\nKeep all\nKeep highest\nKeep lowest\nDrop highest\nDrop lowest\nCritical classificationNatural, total, or margin\nOutcome rules0 configured\nSandbox stateIndependent actor / target values\nReference examplesLoad a new independent copy\nSave mechanic\nNew mechanic\nDuplicate mechanic",
+      "buttons": [
+        "Close Mechanics lab",
+        "Close New mechanic",
+        "Definition",
+        "Advanced",
+        "Test",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Save mechanic",
+        "New mechanic",
+        "Duplicate mechanic"
+      ],
+      "disclosures": [
+        "Advanced dice controlsCustom faces, rerolls, explosions, keep/drop",
+        "Critical classificationNatural, total, or margin",
+        "Outcome rules0 configured",
+        "Sandbox stateIndependent actor / target values",
+        "Reference examplesLoad a new independent copy"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 24,
+          "scrollHeight": 24,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 900,
+          "width": 1063,
+          "scrollWidth": 1063
+        }
+      ]
+    },
+    {
+      "name": "mechanic-test",
+      "width": 1440,
+      "height": 900,
+      "text": "New mechanic\nDefinition\nAdvanced\nTest\nRandom seed\nWorking…\nDICE DISTRIBUTION\n\nSampled dice sandbox checks; this does not run automated battles.\n\nDistribution trials\nRun dice distribution\n\nChecks use saved profiles or live units and their equipment bonuses.\n\nSave mechanic\nNew mechanic\nDuplicate mechanic",
+      "buttons": [
+        "Close Mechanics lab",
+        "Close New mechanic",
+        "Definition",
+        "Advanced",
+        "Test",
+        "Working…",
+        "Run dice distribution",
+        "Save mechanic",
+        "New mechanic",
+        "Duplicate mechanic"
+      ],
+      "disclosures": [],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 24,
+          "scrollHeight": 24,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 526,
+          "scrollHeight": 526,
+          "width": 1063,
+          "scrollWidth": 1063
+        }
+      ]
+    },
+    {
+      "name": "mechanic-test-result",
+      "width": 1440,
+      "height": 900,
+      "text": "New mechanic\nDefinition\nAdvanced\nTest\nRandom seed\nTest mechanic\nDICE DISTRIBUTION\n\nSampled dice sandbox checks; this does not run automated battles.\n\nDistribution trials\nRun dice distribution\n\nTest saved with a snapshot of this board.\n\nMy check\nSUCCESS · 6\nRolled\n6\nKept\n6\nModifier\n0\nGoal\n>= 4\n\nSeed 42 · Board: Outpost / Sector 07\n\nRepeat saved test\nExport test run\n\nChecks use saved profiles or live units and their equipment bonuses.\n\nSave mechanic\nNew mechanic\nDuplicate mechanic",
+      "buttons": [
+        "Close Mechanics lab",
+        "Close New mechanic",
+        "Definition",
+        "Advanced",
+        "Test",
+        "Test mechanic",
+        "Run dice distribution",
+        "Repeat saved test",
+        "Export test run",
+        "Save mechanic",
+        "New mechanic",
+        "Duplicate mechanic"
+      ],
+      "disclosures": [],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 24,
+          "scrollHeight": 24,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 905,
+          "width": 1063,
+          "scrollWidth": 1063
+        }
+      ]
+    },
+    {
+      "name": "battle-teams",
+      "width": 1440,
+      "height": 900,
+      "text": "Battle setup\nBack to board editor\n1 Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\nSelect teams below to begin.\n\nTEAMS / CHOOSE ONE OR MORE\nTeam Alpha\n4 units · 90 points / 100\nTeam Bravo\n4 units · 90 points / 100\nBattle name\nBegin setup\nDemos and saved battles\nSaved setups & files",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Team Alpha\n4 units · 90 points / 100",
+        "Team Bravo\n4 units · 90 points / 100",
+        "Begin setup",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Demos and saved battles",
+        "Saved setups & files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 388,
+          "scrollHeight": 388,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "battle-deploy",
+      "width": 1440,
+      "height": 900,
+      "text": "Battle setup\nBack to board editor\n✓ Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\n8 units in reserve\n\nDeploy · 0/8\nRules & play\nDEPLOY YOUR UNITS\n\n8 of 8 units remain in reserve. Select a unit → Arm placement → click the board.\n\nBattle\nUntitled Battle\nPlaced\n00\nReserve\n08\nDeployment readiness · 1 to check\nROSTER\nTeam Alpha\nAlpha Leader · Reserve\nTeam Alpha\nAlpha Trooper · Reserve\nTeam Alpha\nAlpha Trooper · Reserve\nTeam Alpha\nAlpha Scout · Reserve\nTeam Bravo\nBravo Leader · Reserve\nTeam Bravo\nBravo Trooper · Reserve\nTeam Bravo\nBravo Trooper · Reserve\nTeam Bravo\nBravo Scout · Reserve\nReview rules\nSetup files\n\nSetup ready. Select a unit, then arm placement on the board.\n\nDeployment ready. Select a unit to place.",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Team Alpha\nAlpha Leader · Reserve",
+        "Team Alpha\nAlpha Trooper · Reserve",
+        "Team Alpha\nAlpha Trooper · Reserve",
+        "Team Alpha\nAlpha Scout · Reserve",
+        "Team Bravo\nBravo Leader · Reserve",
+        "Team Bravo\nBravo Trooper · Reserve",
+        "Team Bravo\nBravo Trooper · Reserve",
+        "Team Bravo\nBravo Scout · Reserve",
+        "Review rules",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Deployment readiness · 1 to check",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 981,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "battle-rules",
+      "width": 1440,
+      "height": 900,
+      "text": "Battle setup\nBack to board editor\n✓ Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\n8 units in reserve\n\nDeploy · 0/8\nRules & play\nBATTLE CONFIGURATION\nHealth stat\nChoose health stat\nHealth\nArmor\nMove\nArmor stat\nNo armor stat\nHealth\nArmor\nMove\nMovement stat\nNo movement stat\nHealth\nArmor\nMove\nTurn structure\nWhole team\nAlternating units\nAlternating squads\nInitiative units\nReactions\nOff\nConfigure reactions\nRound recovery\nOff\nConfigure resource recovery\nResource costs\nNone\nConfigure resource costs\nAction allowance\n2 AP Per Unit\n\nAll actions cost 1 AP.\n\nConfigure action economy\nGAME SYSTEM PACKAGE\nSystem\nManual Mechanics Package\nDefinitions\n10 Actions / 4 Statuses\nAuthor actions, effects and advanced rules\nMove allowance\nRanged range\nMelee range\nInteraction range\nDamage\nDangerous terrain damage\nPenetration\nRound limit\nChecks and objective\nSeed\nStart battle\nLoad saved battle\nDemo turn structure\nWhole team\nAlternating units\nAlternating squads\nRun demo battle\nImport battle\nAdvanced movement and terrain checks\nSetup files\n\nSetup ready. Select a unit, then arm placement on the board.\n\nDeployment ready. Select a unit to place.",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 1545,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "battle-rules-ready",
+      "width": 1440,
+      "height": 900,
+      "text": "Battle setup\nBack to board editor\n✓ Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\n8 units in reserve\n\nDeploy · 0/8\nRules & play\nBATTLE CONFIGURATION\nHealth stat\nChoose health stat\nHealth\nArmor\nMove\nArmor stat\nNo armor stat\nHealth\nArmor\nMove\nMovement stat\nNo movement stat\nHealth\nArmor\nMove\nTurn structure\nWhole team\nAlternating units\nAlternating squads\nInitiative units\nReactions\nOff\nConfigure reactions\nRound recovery\nOff\nConfigure resource recovery\nResource costs\nNone\nConfigure resource costs\nAction allowance\n2 AP Per Unit\n\nAll actions cost 1 AP.\n\nConfigure action economy\nGAME SYSTEM PACKAGE\nSystem\nManual Mechanics Package\nDefinitions\n10 Actions / 4 Statuses\nAuthor actions, effects and advanced rules\nMove allowance\nRanged range\nMelee range\nInteraction range\nDamage\nDangerous terrain damage\nPenetration\nRound limit\nChecks and objective\nSeed\nStart battle\nLoad saved battle\nDemo turn structure\nWhole team\nAlternating units\nAlternating squads\nRun demo battle\nImport battle\nAdvanced movement and terrain checks\nSetup files\n\nSetup ready. Select a unit, then arm placement on the board.\n\nDeployment ready. Select a unit to place.",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 1545,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "battle-initiative",
+      "width": 1440,
+      "height": 900,
+      "text": "Battle setup\nBack to board editor\n✓ Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\n8 units in reserve\n\nDeploy · 0/8\nRules & play\nBATTLE CONFIGURATION\nHealth stat\nChoose health stat\nHealth\nArmor\nMove\nArmor stat\nNo armor stat\nHealth\nArmor\nMove\nMovement stat\nNo movement stat\nHealth\nArmor\nMove\nTurn structure\nWhole team\nAlternating units\nAlternating squads\nInitiative units\nInitiative stat\nChoose A Stat\n\nHighest first. All teams share one unit sequence.\n\nConfigure initiative\n\nChoose the ordering stat before starting this battle.\n\nReactions\nOff\nConfigure reactions\nRound recovery\nOff\nConfigure resource recovery\nResource costs\nNone\nConfigure resource costs\nAction allowance\n2 AP Per Unit\n\nAll actions cost 1 AP.\n\nConfigure action economy\nGAME SYSTEM PACKAGE\nSystem\nManual Mechanics Package\nDefinitions\n10 Actions / 4 Statuses\nAuthor actions, effects and advanced rules\nMove allowance\nRanged range\nMelee range\nInteraction range\nDamage\nDangerous terrain damage\nPenetration\nRound limit\nChecks and objective\nSeed\nStart battle\nLoad saved battle\nDemo turn structure\nWhole team\nAlternating units\nAlternating squads\nRun demo battle\nImport battle\nAdvanced movement and terrain checks\nSetup files\n\nSetup ready. Select a unit, then arm placement on the board.\n\nDeployment ready. Select a unit to place.",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure initiative",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 2494,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "reaction-rules",
+      "width": 1440,
+      "height": 900,
+      "text": "Reaction rules\nRETURN FIRE TRIGGERS\nAfter being attacked\nAfter enemy movement\nReactions per unit per round\nCHOICE WINDOW\nHow this works\nSave reactions\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure initiative",
+        "Configure reactions",
+        "Close Reaction rules",
+        "After being attacked",
+        "After enemy movement",
+        "Save reactions",
+        "Cancel",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "How this works",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 2494,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 416,
+          "scrollHeight": 416,
+          "width": 463,
+          "scrollWidth": 463
+        }
+      ]
+    },
+    {
+      "name": "advanced-system",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nVERSIONED PACKAGE\nPackage name\nDescription\nPackage ID\n57f04740-7667-4aff-8d2c-D88aba35c19b\nRevision on save\n2\n\nStarting a battle freezes this package, stable references, actions, statuses and equipment snapshots.\n\nDuplicate package\nExport\nImport\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure initiative",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Duplicate package",
+        "Export",
+        "Import",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 2494,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 520,
+          "scrollHeight": 520,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "advanced-pools",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nPools\nRecovery\nSHARED POOLS\nTeam Alpha command\nTeam Bravo command\nAdd definition\nPool name\nScope\nteam\nsquad\nOwner ID\nSpend policy\nowner members\nlisted units\nInitial amount\nCapacity\nAllowed unit IDs\nAllowed unit IDs\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure initiative",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Pools",
+        "Recovery",
+        "Team Alpha command",
+        "Team Bravo command",
+        "Add definition",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 2494,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 810,
+          "scrollHeight": 810,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "advanced-recovery",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nPools\nRecovery\nRECOVERY RULES\nround:command:example.alpha.team\nteam:command:example.alpha.team\nactivation:command:example.alpha.team\nrest:command:example.alpha.team\nround:command:example.bravo.team\nteam:command:example.bravo.team\nactivation:command:example.bravo.team\nrest:command:example.bravo.team\nAdd definition\nRecovery target kind\nshared pool\nunit resource\nRecovery target (structured JSON) · Expert JSON\nRecovery boundary\nbattle_start\nround_start\nteam_turn_start\nactivation_start\nrest\nRecovery amount\nRecovery cap\nUses per battle\nCooldown boundaries\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure initiative",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Pools",
+        "Recovery",
+        "round:command:example.alpha.team",
+        "team:command:example.alpha.team",
+        "activation:command:example.alpha.team",
+        "rest:command:example.alpha.team",
+        "round:command:example.bravo.team",
+        "team:command:example.bravo.team",
+        "activation:command:example.bravo.team",
+        "rest:command:example.bravo.team",
+        "Add definition",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Recovery target (structured JSON) · Expert JSON",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 2494,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 924,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "advanced-movement",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nMovement\nForced movement\nADVANCED AND FORCED MOVEMENT\nClimb\nJump\nFlight\nDisengage\nMovement name\nMode\nclimb\njump\nflight\ndisengage\nMaximum distance\nMaximum ascent\nMaximum descent\nMovement cost per inch\nClearance\nEngagement range\nFall damage per inch\nRequires check\nMovement check\nUse default check\nAttack check\nHacking check\nAllow while engaged\nFlight may hover\nOff-board policy\nforbid\neliminate\nCheck failure\nstay\nfall\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure initiative",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Movement",
+        "Forced movement",
+        "Climb",
+        "Jump",
+        "Flight",
+        "Disengage",
+        "Requires check",
+        "Allow while engaged",
+        "Flight may hover",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 2494,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 1159,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "advanced-forced",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nMovement\nForced movement\nFORCED MOVEMENT\nPush\nPull\nRetreat\nAdd definition\nForced movement name\nForced movement mode\npush\npull\nretreat\nForced movement distance\nForced fall damage per inch\nForced off-board policy\nstop\neliminate\nForced collision policy\nstop\nfall\nRemove forced movement\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure initiative",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Movement",
+        "Forced movement",
+        "Push",
+        "Pull",
+        "Retreat",
+        "Add definition",
+        "Remove forced movement",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 610,
+          "scrollHeight": 2494,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 796,
+          "scrollHeight": 796,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "board",
+      "width": 1440,
+      "height": 900,
+      "text": "Board settings\nBoard name\nNew board · dimensions\nClear board\n\nRemoves objects; keeps settings. Undo available.\n\nGrid\nOne square equals one inch\nSnap to grid\nOff enables ¼-inch placement\nBoard surface\nDeep teal\nGraphite\nBoard files\nNext steps\nOpen Field Guide",
+      "buttons": [
+        "Close Board settings",
+        "",
+        "Clear board",
+        "Grid\nOne square equals one inch",
+        "Snap to grid\nOff enables ¼-inch placement",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Open Field Guide"
+      ],
+      "disclosures": [
+        "New board · dimensions",
+        "Board files",
+        "Next steps"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 577,
+          "scrollHeight": 577,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "structures",
+      "width": 1440,
+      "height": 900,
+      "text": "Structures\nStructure types\nOn board 14\n\nChoose a type, then right-drag to draw.\n\nTERRAIN CLASS\nQTY\nCLR\nTerrain\nROADS\n0.25″ DEFAULT HEIGHT\n01\nRIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n01\nWOODS\n0.5″ DEFAULT HEIGHT\n01\nBuildings and props\nBUILDING\n3″ PER FLOOR\n03\nRUINS\n2″ DEFAULT HEIGHT\n01\nSCATTER\n0.75″ DEFAULT HEIGHT\n01\nOBSTACLES\n1.5″ DEFAULT HEIGHT\n01\nCONTAINER\n2″ DEFAULT HEIGHT\n01\nWalls and surfaces\nPLATFORM\n1″ DEFAULT HEIGHT\n01\nWALL\n3″ DEFAULT HEIGHT\n01\nBARRIER\n1″ DEFAULT HEIGHT\n02\nBuilding\n3″ / FLOOR\nPlacement tips",
+      "buttons": [
+        "Close Structures",
+        "Structure types",
+        "On board 14",
+        "ROADS\n0.25″ DEFAULT HEIGHT\n01",
+        "RIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n01",
+        "WOODS\n0.5″ DEFAULT HEIGHT\n01",
+        "BUILDING\n3″ PER FLOOR\n03",
+        "RUINS\n2″ DEFAULT HEIGHT\n01",
+        "SCATTER\n0.75″ DEFAULT HEIGHT\n01",
+        "OBSTACLES\n1.5″ DEFAULT HEIGHT\n01",
+        "CONTAINER\n2″ DEFAULT HEIGHT\n01",
+        "PLATFORM\n1″ DEFAULT HEIGHT\n01",
+        "WALL\n3″ DEFAULT HEIGHT\n01",
+        "BARRIER\n1″ DEFAULT HEIGHT\n02"
+      ],
+      "disclosures": [
+        "Terrain",
+        "Buildings and props",
+        "Walls and surfaces",
+        "Placement tips"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 718,
+          "scrollHeight": 890,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "objects",
+      "width": 1440,
+      "height": 900,
+      "text": "Board objects\nAdd\nOn board 5\n\nChoose an object, then click to place. Drag for deployment zones.\n\nOBJECTIVE\n01\nTERMINAL\n01\nPOINT OF INTEREST\n01\nLOOT CACHE\n01\nDEPLOYMENT ZONE\n01",
+      "buttons": [
+        "Close Board objects",
+        "Add",
+        "On board 5",
+        "OBJECTIVE\n01",
+        "TERMINAL\n01",
+        "POINT OF INTEREST\n01",
+        "LOOT CACHE\n01",
+        "DEPLOYMENT ZONE\n01"
+      ],
+      "disclosures": [],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 315,
+          "scrollHeight": 315,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "camera",
+      "width": 1440,
+      "height": 900,
+      "text": "Camera\nIsometric\nTop down\nLow angle\nReset camera\nCamera controls\nDisplay\nSolid\nX-ray\n\nX-ray reveals hidden geometry for editing only.\n\nMap glow\n100%\nClean display\nReduce map effects and camera motion\nGuides\nSelection guides\nDimensions, coordinates and height slices\n\nSelect a structure to see measurements.",
+      "buttons": [
+        "Close Camera",
+        "Isometric",
+        "Top down",
+        "Low angle",
+        "Reset camera",
+        "Solid",
+        "X-ray",
+        "Clean display\nReduce map effects and camera motion",
+        "Selection guides\nDimensions, coordinates and height slices"
+      ],
+      "disclosures": [
+        "Camera controls",
+        "Display",
+        "Guides"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 678,
+          "scrollHeight": 678,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "field-guide",
+      "width": 1440,
+      "height": 900,
+      "text": "Field guide\nFrom board to battle\nBoard: set dimensions. Build: draw terrain. Place: add objects.\nLibrary: create stats, unit profiles and teams.\nMechanics: create and test dice checks.\nBattle: choose teams, deploy units, review rules, then start.\n\nNeed help with a control? Look for its label or expandable section. All board dimensions are in inches.\n\nKeyboard & camera\nStructures & attachments\nSaving & returning\nTerms & display",
+      "buttons": [
+        "Close Field guide"
+      ],
+      "disclosures": [
+        "From board to battle",
+        "Keyboard & camera",
+        "Structures & attachments",
+        "Saving & returning",
+        "Terms & display"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 626,
+          "scrollHeight": 626,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "unit-editor",
+      "width": 1440,
+      "height": 900,
+      "text": "Edit Unit\nUNIT PROFILE / SAVED TEMPLATE\nProfile name\nFaction\nNo faction\nAlpha\nBravo\nSTAT VALUES\nHealth\nArmor\nMove\nToken appearance\nUNIT TAGS\nUnit tags\nBase point cost\nSlot capacities (3)\nLoadout (2)\nItem 1\nTraining rifle · weapon\nLight armor · armor\nField kit · equipment\nQuantity for item 1\nItem 2\nTraining rifle · weapon\nLight armor · armor\nField kit · equipment\nQuantity for item 2\nAdd loadout item\nLOADOUT PREVIEW\nTotal points\n30\nStat bonuses\nArmor +1\n\nBonuses contribute when a matching stat is used in a check.\n\nCircle bases use the diameter. Rectangle bases use width and depth. Token color is used when no faction color is available. Facing is saved in degrees.\n\nSave\nClose",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Unit",
+        "Alpha Leader",
+        "Edit Alpha Leader",
+        "Delete Alpha Leader",
+        "Alpha Trooper",
+        "Edit Alpha Trooper",
+        "Delete Alpha Trooper",
+        "Alpha Scout",
+        "Edit Alpha Scout",
+        "Delete Alpha Scout",
+        "Bravo Leader",
+        "Edit Bravo Leader",
+        "Delete Bravo Leader",
+        "Bravo Trooper",
+        "Edit Bravo Trooper",
+        "Delete Bravo Trooper",
+        "Bravo Scout",
+        "Edit Bravo Scout",
+        "Delete Bravo Scout",
+        "Duplicate",
+        "",
+        "",
+        "Close Edit Unit",
+        "Remove hand slot",
+        "Remove body slot",
+        "Remove utility slot",
+        "",
+        "Remove Training rifle from loadout",
+        "Remove Light armor from loadout",
+        "Add loadout item",
+        "Save",
+        "Close"
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content",
+        "Token appearance",
+        "Slot capacities (3)",
+        "Loadout (2)"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 718,
+          "scrollHeight": 773,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 895,
+          "width": 1063,
+          "scrollWidth": 1063
+        }
+      ]
+    },
+    {
+      "name": "equipment-editor",
+      "width": 1440,
+      "height": 900,
+      "text": "Edit Equipment\nEQUIPMENT / SAVED ITEM\nItem name\nItem point cost\nCatalog kind\nweapon\narmor\nequipment\nability\nstatus\nskill\nSlots & restrictions\nStat modifiers\nNotes\nWEAPON PROFILE\n\nConfigure range, damage, targeting, ammunition, and an optional saved check for this weapon.\n\nConfigure weapon\n\nBonuses are available to checks that use the matching stat. Catalog kind alone does not execute combat or status effects.\n\nSave\nClose",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New equipment",
+        "Training rifle",
+        "Edit Training rifle",
+        "Delete Training rifle",
+        "Light armor",
+        "Edit Light armor",
+        "Delete Light armor",
+        "Field kit",
+        "Edit Field kit",
+        "Delete Field kit",
+        "Duplicate",
+        "",
+        "",
+        "",
+        "",
+        "Close Edit Equipment",
+        "Configure weapon",
+        "Save",
+        "Close"
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content",
+        "Slots & restrictions",
+        "Stat modifiers",
+        "Notes"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 560,
+          "scrollHeight": 560,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 611,
+          "scrollHeight": 611,
+          "width": 1063,
+          "scrollWidth": 1063
+        }
+      ]
+    },
+    {
+      "name": "compact-library",
+      "width": 768,
+      "height": 480,
+      "text": "Game library\nSearch library\nUnits 6\nTeams 2\nEquipment 3\nStats 3\nFactions 2\nStats 3\nHealth\n0–20\nArmor\n0–20\nMove\n0–20\nLibrary files\nTest content\n\nUse saved teams in Battle.",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Stat",
+        "Health",
+        "Edit Health",
+        "Delete Health",
+        "Armor",
+        "Edit Armor",
+        "Delete Armor",
+        "Move",
+        "Edit Move",
+        "Delete Move",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 298,
+          "scrollHeight": 433,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "compact-stat",
+      "width": 768,
+      "height": 480,
+      "text": "Edit Stat\nSTAT DEFINITION\nStat name\nMinimum\nMaximum\n\nRenaming a stat keeps existing unit values connected.\n\nSave\nClose",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Stat",
+        "Health",
+        "Edit Health",
+        "Delete Health",
+        "Armor",
+        "Edit Armor",
+        "Delete Armor",
+        "Move",
+        "Edit Move",
+        "Delete Move",
+        "",
+        "",
+        "",
+        "",
+        "Close Edit Stat",
+        "Save",
+        "Close"
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 298,
+          "scrollHeight": 433,
+          "width": 448,
+          "scrollWidth": 448
+        },
+        {
+          "class": "authoring-body",
+          "height": 354,
+          "scrollHeight": 354,
+          "width": 463,
+          "scrollWidth": 463
+        }
+      ]
+    },
+    {
+      "name": "compact-deploy",
+      "width": 768,
+      "height": 480,
+      "text": "Battle setup\nBack to board editor\n✓ Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\n8 units in reserve\n\nDeploy · 0/8\nRules & play\nDEPLOY YOUR UNITS\n\n8 of 8 units remain in reserve. Select a unit → Arm placement → click the board.\n\nBattle\nUntitled Battle\nPlaced\n00\nReserve\n08\nDeployment readiness · 1 to check\nROSTER\nTeam Alpha\nAlpha Leader · Reserve\nTeam Alpha\nAlpha Trooper · Reserve\nTeam Alpha\nAlpha Trooper · Reserve\nTeam Alpha\nAlpha Scout · Reserve\nTeam Bravo\nBravo Leader · Reserve\nTeam Bravo\nBravo Trooper · Reserve\nTeam Bravo\nBravo Trooper · Reserve\nTeam Bravo\nBravo Scout · Reserve\nReview rules\nSetup files\n\nDeployment resumed.\n\nDeployment resumed.",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Team Alpha\nAlpha Leader · Reserve",
+        "Team Alpha\nAlpha Trooper · Reserve",
+        "Team Alpha\nAlpha Trooper · Reserve",
+        "Team Alpha\nAlpha Scout · Reserve",
+        "Team Bravo\nBravo Leader · Reserve",
+        "Team Bravo\nBravo Trooper · Reserve",
+        "Team Bravo\nBravo Trooper · Reserve",
+        "Team Bravo\nBravo Scout · Reserve",
+        "Review rules",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Deployment readiness · 1 to check",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 190,
+          "scrollHeight": 960,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "compact-rules",
+      "width": 768,
+      "height": 480,
+      "text": "Battle setup\nBack to board editor\n✓ Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\n8 units in reserve\n\nDeploy · 0/8\nRules & play\nBATTLE CONFIGURATION\nHealth stat\nChoose health stat\nHealth\nArmor\nMove\nArmor stat\nNo armor stat\nHealth\nArmor\nMove\nMovement stat\nNo movement stat\nHealth\nArmor\nMove\nTurn structure\nWhole team\nAlternating units\nAlternating squads\nInitiative units\nReactions\nOff\nConfigure reactions\nRound recovery\nOff\nConfigure resource recovery\nResource costs\nNone\nConfigure resource costs\nAction allowance\n2 AP Per Unit\n\nAll actions cost 1 AP.\n\nConfigure action economy\nGAME SYSTEM PACKAGE\nSystem\nManual Mechanics Package\nDefinitions\n10 Actions / 4 Statuses\nAuthor actions, effects and advanced rules\nMove allowance\nRanged range\nMelee range\nInteraction range\nDamage\nDangerous terrain damage\nPenetration\nRound limit\nChecks and objective\nSeed\nStart battle\nLoad saved battle\nDemo turn structure\nWhole team\nAlternating units\nAlternating squads\nRun demo battle\nImport battle\nAdvanced movement and terrain checks\nSetup files\n\nDeployment resumed.\n\nDeployment resumed.",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 190,
+          "scrollHeight": 1525,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "rules-1024",
+      "width": 1024,
+      "height": 720,
+      "text": "Battle setup\nBack to board editor\n\n8 units in reserve\n\nDeploy · 0/8\nRules & play\n\nSelect a unit, arm placement, then click the board.\n\nDeployment readiness · 1 to check\nROSTER\nTeam Alpha\nAlpha Leader · Reserve\nTeam Alpha\nAlpha Trooper · Reserve\nTeam Alpha\nAlpha Trooper · Reserve\nTeam Alpha\nAlpha Scout · Reserve\nTeam Bravo\nBravo Leader · Reserve\nTeam Bravo\nBravo Trooper · Reserve\nTeam Bravo\nBravo Trooper · Reserve\nTeam Bravo\nBravo Scout · Reserve\nReview rules\nSetup files\n\nDeployment resumed.",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Team Alpha\nAlpha Leader · Reserve",
+        "Team Alpha\nAlpha Trooper · Reserve",
+        "Team Alpha\nAlpha Trooper · Reserve",
+        "Team Alpha\nAlpha Scout · Reserve",
+        "Team Bravo\nBravo Leader · Reserve",
+        "Team Bravo\nBravo Trooper · Reserve",
+        "Team Bravo\nBravo Trooper · Reserve",
+        "Team Bravo\nBravo Scout · Reserve",
+        "Review rules",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Deployment readiness · 1 to check",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 454,
+          "scrollHeight": 555,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "live-1024",
+      "width": 1024,
+      "height": 720,
+      "text": "Battle controls\nBack to board editor\n\nLeaving pauses the battle.\n\nBattle in progress\n\nBATTLE / ROUND 1\nTURN\nCyan\nSTATUS\nPLAYING\nSCORES\nCyan: 0 / Amber: 0\nMODE\nWHOLE TEAM\nActive unit\nScout #1 / Cyan\nScout #2 / Cyan\nScout #3 / Amber\nScout #4 / Amber\n\nScout / HP 3 / actions 2/2 AP\n\nAction costs · 2 AP available\nTarget\nChoose enemy\nScout #3 / Amber\nScout #4 / Amber\nWeapon\nDefault weapon\nRanged attack\n1 AP\nMelee attack\n1 AP\nManual dice entry\nMovement\nDestination X\nDestination Y\nDestination Z\nPick on board\nPreview move\nCommit move\n1 AP\n\nTerrain and objective\nLatest event / Initiative determined.\n\nSeed 42.\n\nTeam cyan begins.\n\nFull event log / 1\nEnd turn\nPause\nSave\nExport\nBattle files and examples\n\nRelay skirmish ready. Both sides are controlled manually.",
+      "buttons": [
+        "Close Battle controls",
+        "Back to board editor",
+        "Ranged attack\n1 AP",
+        "Melee attack\n1 AP",
+        "Pick on board",
+        "Preview move",
+        "Commit move\n1 AP",
+        "",
+        "",
+        "",
+        "",
+        "End turn",
+        "Pause",
+        "Save",
+        "Export",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Action costs · 2 AP available",
+        "Manual dice entry",
+        "Movement",
+        "Terrain and objective",
+        "Latest event / Initiative determined.",
+        "Full event log / 1",
+        "Battle files and examples"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 427,
+          "scrollHeight": 1250,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "live-768",
+      "width": 768,
+      "height": 480,
+      "text": "Battle controls\nBack to board editor\n\nLeaving pauses the battle.\n\nBattle in progress\n\nBATTLE / ROUND 1\nTURN\nCyan\nSTATUS\nPLAYING\nSCORES\nCyan: 0 / Amber: 0\nMODE\nWHOLE TEAM\nActive unit\nScout #1 / Cyan\nScout #2 / Cyan\nScout #3 / Amber\nScout #4 / Amber\n\nScout / HP 3 / actions 2/2 AP\n\nAction costs · 2 AP available\nTarget\nChoose enemy\nScout #3 / Amber\nScout #4 / Amber\nWeapon\nDefault weapon\nRanged attack\n1 AP\nMelee attack\n1 AP\nManual dice entry\nMovement\nDestination X\nDestination Y\nDestination Z\nPick on board\nPreview move\nCommit move\n1 AP\n\nTerrain and objective\nLatest event / Initiative determined.\n\nSeed 42.\n\nTeam cyan begins.\n\nFull event log / 1\nEnd turn\nPause\nSave\nExport\nBattle files and examples\n\nRelay skirmish ready. Both sides are controlled manually.",
+      "buttons": [
+        "Close Battle controls",
+        "Back to board editor",
+        "Ranged attack\n1 AP",
+        "Melee attack\n1 AP",
+        "Pick on board",
+        "Preview move",
+        "Commit move\n1 AP",
+        "",
+        "",
+        "",
+        "",
+        "End turn",
+        "Pause",
+        "Save",
+        "Export",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Action costs · 2 AP available",
+        "Manual dice entry",
+        "Movement",
+        "Terrain and objective",
+        "Latest event / Initiative determined.",
+        "Full event log / 1",
+        "Battle files and examples"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 187,
+          "scrollHeight": 1250,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "live-top-768",
+      "width": 768,
+      "height": 480,
+      "text": "Battle controls\nBack to board editor\n\nLeaving pauses the battle.\n\nBATTLE / ROUND 1\nTURN\nCyan\nSTATUS\nPLAYING\nSCORES\nCyan: 0 / Amber: 0\nMODE\nWHOLE TEAM\nActive unit\nScout #1 / Cyan\nScout #2 / Cyan\nScout #3 / Amber\nScout #4 / Amber\n\nScout / HP 3 / actions 2/2 AP\n\nAction costs · 2 AP available\nTarget\nChoose enemy\nScout #3 / Amber\nScout #4 / Amber\nWeapon\nDefault weapon\nRanged attack\n1 AP\nMelee attack\n1 AP\nManual dice entry\nMovement\nDestination X\nDestination Y\nDestination Z\nPick on board\nPreview move\nCommit move\n1 AP\n\nTerrain and objective\nLatest event / Initiative determined.\n\nSeed 42.\n\nTeam cyan begins.\n\nFull event log / 1\nEnd turn\nPause\nSave\nExport\nBattle files and examples\n\nRelay skirmish ready. Both sides are controlled manually.",
+      "buttons": [
+        "Close Battle controls",
+        "Back to board editor",
+        "Ranged attack\n1 AP",
+        "Melee attack\n1 AP",
+        "Pick on board",
+        "Preview move",
+        "Commit move\n1 AP",
+        "",
+        "",
+        "",
+        "",
+        "End turn",
+        "Pause",
+        "Save",
+        "Export",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Action costs · 2 AP available",
+        "Manual dice entry",
+        "Movement",
+        "Terrain and objective",
+        "Latest event / Initiative determined.",
+        "Full event log / 1",
+        "Battle files and examples"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 225,
+          "scrollHeight": 1250,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "final-1440-board",
+      "width": 1440,
+      "height": 900,
+      "text": "Board settings\nBoard name\nNew board · dimensions\nClear board\n\nRemoves objects; keeps settings. Undo available.\n\nGrid\nOne square equals one inch\nSnap to grid\nOff enables ¼-inch placement\nBoard surface\nDeep teal\nGraphite\nBoard files\nNext steps\nOpen Field Guide",
+      "buttons": [
+        "Close Board settings",
+        "",
+        "Clear board",
+        "Grid\nOne square equals one inch",
+        "Snap to grid\nOff enables ¼-inch placement",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Open Field Guide"
+      ],
+      "disclosures": [
+        "New board · dimensions",
+        "Board files",
+        "Next steps"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 577,
+          "scrollHeight": 577,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1440-structures",
+      "width": 1440,
+      "height": 900,
+      "text": "Structures\nStructure types\nOn board 14\n\nChoose a type, then right-drag to draw.\n\nTERRAIN CLASS\nQTY\nCLR\nTerrain\nROADS\n0.25″ DEFAULT HEIGHT\n01\nRIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n01\nWOODS\n0.5″ DEFAULT HEIGHT\n01\nBuildings and props\nBUILDING\n3″ PER FLOOR\n03\nRUINS\n2″ DEFAULT HEIGHT\n01\nSCATTER\n0.75″ DEFAULT HEIGHT\n01\nOBSTACLES\n1.5″ DEFAULT HEIGHT\n01\nCONTAINER\n2″ DEFAULT HEIGHT\n01\nWalls and surfaces\nPLATFORM\n1″ DEFAULT HEIGHT\n01\nWALL\n3″ DEFAULT HEIGHT\n01\nBARRIER\n1″ DEFAULT HEIGHT\n02\nBuilding\n3″ / FLOOR\nPlacement tips",
+      "buttons": [
+        "Close Structures",
+        "Structure types",
+        "On board 14",
+        "ROADS\n0.25″ DEFAULT HEIGHT\n01",
+        "RIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n01",
+        "WOODS\n0.5″ DEFAULT HEIGHT\n01",
+        "BUILDING\n3″ PER FLOOR\n03",
+        "RUINS\n2″ DEFAULT HEIGHT\n01",
+        "SCATTER\n0.75″ DEFAULT HEIGHT\n01",
+        "OBSTACLES\n1.5″ DEFAULT HEIGHT\n01",
+        "CONTAINER\n2″ DEFAULT HEIGHT\n01",
+        "PLATFORM\n1″ DEFAULT HEIGHT\n01",
+        "WALL\n3″ DEFAULT HEIGHT\n01",
+        "BARRIER\n1″ DEFAULT HEIGHT\n02"
+      ],
+      "disclosures": [
+        "Terrain",
+        "Buildings and props",
+        "Walls and surfaces",
+        "Placement tips"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 718,
+          "scrollHeight": 890,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1440-objects",
+      "width": 1440,
+      "height": 900,
+      "text": "Board objects\nAdd\nOn board 5\n\nChoose an object, then click to place. Drag for deployment zones.\n\nOBJECTIVE\n01\nTERMINAL\n01\nPOINT OF INTEREST\n01\nLOOT CACHE\n01\nDEPLOYMENT ZONE\n01",
+      "buttons": [
+        "Close Board objects",
+        "Add",
+        "On board 5",
+        "OBJECTIVE\n01",
+        "TERMINAL\n01",
+        "POINT OF INTEREST\n01",
+        "LOOT CACHE\n01",
+        "DEPLOYMENT ZONE\n01"
+      ],
+      "disclosures": [],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 315,
+          "scrollHeight": 315,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1440-camera",
+      "width": 1440,
+      "height": 900,
+      "text": "Camera\nIsometric\nTop down\nLow angle\nReset camera\nCamera controls\nDisplay\nSolid\nX-ray\n\nX-ray reveals hidden geometry for editing only.\n\nMap glow\n100%\nClean display\nReduce map effects and camera motion\nGuides\nSelection guides\nDimensions, coordinates and height slices\n\nSelect a structure to see measurements.",
+      "buttons": [
+        "Close Camera",
+        "Isometric",
+        "Top down",
+        "Low angle",
+        "Reset camera",
+        "Solid",
+        "X-ray",
+        "Clean display\nReduce map effects and camera motion",
+        "Selection guides\nDimensions, coordinates and height slices"
+      ],
+      "disclosures": [
+        "Camera controls",
+        "Display",
+        "Guides"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 678,
+          "scrollHeight": 678,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1440-field-guide",
+      "width": 1440,
+      "height": 900,
+      "text": "Field guide\nFrom board to battle\nBoard → New board: choose dimensions. Structures: draw terrain. Objects: place markers.\nLibrary: choose a category. Use + to add; the pencil edits.\nMechanics: create and test dice checks.\nBattle: choose teams, deploy units, review rules, then start.\n\nExpand a section for options. Hover an icon for its label. Board dimensions use inches.\n\nKeyboard & camera\nStructures & attachments\nSaving & returning\nTerms & display",
+      "buttons": [
+        "Close Field guide"
+      ],
+      "disclosures": [
+        "From board to battle",
+        "Keyboard & camera",
+        "Structures & attachments",
+        "Saving & returning",
+        "Terms & display"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 626,
+          "scrollHeight": 626,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1440-library",
+      "width": 1440,
+      "height": 900,
+      "text": "Game library\nSearch library\nUnits 6\nTeams 2\nEquipment 3\nStats 3\nFactions 2\nStats 3\nHealth\n0–20\nArmor\n0–20\nMove\n0–20\nLibrary files\nTest content\n\nUse saved teams in Battle.",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Stat",
+        "Health",
+        "Edit Health",
+        "Delete Health",
+        "Armor",
+        "Edit Armor",
+        "Delete Armor",
+        "Move",
+        "Edit Move",
+        "Delete Move",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 433,
+          "scrollHeight": 433,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "final-1440-mechanics",
+      "width": 1440,
+      "height": 900,
+      "text": "Mechanics lab\n\nCreate and test reusable dice checks.\n\nBOARD CHECK UTILITIES\nSAVED MECHANICS\n+\nNew mechanic\nOpposed check\n1d6 + 0 · Head to head\nEdit\nTest\nRoll-under check\n1d6 + 0 · Target 4\nEdit\nTest\nSuccess-counting pool\n5d6 + 0 · 3 successes\nEdit\nTest\nSummed roll-over\n2d6 + 0 · Target 8\nEdit\nTest\nLATEST TEST · My check\nSUCCESS · 6\n\nSeed 42 · Board: Outpost / Sector 07\n\nRepeat saved test\nExport test run",
+      "buttons": [
+        "Close Mechanics lab",
+        "",
+        "+\nNew mechanic",
+        "Opposed check\n1d6 + 0 · Head to head",
+        "Edit",
+        "Test",
+        "Roll-under check\n1d6 + 0 · Target 4",
+        "Edit",
+        "Test",
+        "Success-counting pool\n5d6 + 0 · 3 successes",
+        "Edit",
+        "Test",
+        "Summed roll-over\n2d6 + 0 · Target 8",
+        "Edit",
+        "Test",
+        "Repeat saved test",
+        "Export test run"
+      ],
+      "disclosures": [
+        "BOARD CHECK UTILITIES"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 718,
+          "scrollHeight": 770,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "final-1440-battle",
+      "width": 1440,
+      "height": 900,
+      "text": "Battle setup\nBack to board editor\n1 Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\nSelect teams below to begin.\n\nTEAMS / CHOOSE ONE OR MORE\nTeam Alpha\n4 units · 90 points / 100\nTeam Bravo\n4 units · 90 points / 100\nBattle name\nBegin setup\nResume current setup\nDemos and saved battles\nSAVED BATTLE READY\n\nRound 1 / paused / seed 42\n\nResume battle\nLoad saved battle\nDemo turn structure\nWhole team\nAlternating units\nAlternating squads\nRun demo battle\nImport battle\n\nBattle paused. Original editor board restored.\n\nSaved setups & files",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Team Alpha\n4 units · 90 points / 100",
+        "Team Bravo\n4 units · 90 points / 100",
+        "Begin setup",
+        "Resume current setup",
+        "Resume battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Demos and saved battles",
+        "Saved setups & files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 618,
+          "scrollHeight": 794,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "final-1024-board",
+      "width": 1024,
+      "height": 720,
+      "text": "Board settings\nBoard name\nNew board · dimensions\nClear board\n\nRemoves objects; keeps settings. Undo available.\n\nGrid\nOne square equals one inch\nSnap to grid\nOff enables ¼-inch placement\nBoard surface\nDeep teal\nGraphite\nBoard files\nNext steps\nOpen Field Guide",
+      "buttons": [
+        "Close Board settings",
+        "",
+        "Clear board",
+        "Grid\nOne square equals one inch",
+        "Snap to grid\nOff enables ¼-inch placement",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Open Field Guide"
+      ],
+      "disclosures": [
+        "New board · dimensions",
+        "Board files",
+        "Next steps"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 538,
+          "scrollHeight": 577,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1024-structures",
+      "width": 1024,
+      "height": 720,
+      "text": "Structures\nStructure types\nOn board 14\n\nChoose a type, then right-drag to draw.\n\nTERRAIN CLASS\nQTY\nCLR\nTerrain\nROADS\n0.25″ DEFAULT HEIGHT\n01\nRIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n01\nWOODS\n0.5″ DEFAULT HEIGHT\n01\nBuildings and props\nBUILDING\n3″ PER FLOOR\n03\nRUINS\n2″ DEFAULT HEIGHT\n01\nSCATTER\n0.75″ DEFAULT HEIGHT\n01\nOBSTACLES\n1.5″ DEFAULT HEIGHT\n01\nCONTAINER\n2″ DEFAULT HEIGHT\n01\nWalls and surfaces\nPLATFORM\n1″ DEFAULT HEIGHT\n01\nWALL\n3″ DEFAULT HEIGHT\n01\nBARRIER\n1″ DEFAULT HEIGHT\n02\nBuilding\n3″ / FLOOR\nPlacement tips",
+      "buttons": [
+        "Close Structures",
+        "Structure types",
+        "On board 14",
+        "ROADS\n0.25″ DEFAULT HEIGHT\n01",
+        "RIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n01",
+        "WOODS\n0.5″ DEFAULT HEIGHT\n01",
+        "BUILDING\n3″ PER FLOOR\n03",
+        "RUINS\n2″ DEFAULT HEIGHT\n01",
+        "SCATTER\n0.75″ DEFAULT HEIGHT\n01",
+        "OBSTACLES\n1.5″ DEFAULT HEIGHT\n01",
+        "CONTAINER\n2″ DEFAULT HEIGHT\n01",
+        "PLATFORM\n1″ DEFAULT HEIGHT\n01",
+        "WALL\n3″ DEFAULT HEIGHT\n01",
+        "BARRIER\n1″ DEFAULT HEIGHT\n02"
+      ],
+      "disclosures": [
+        "Terrain",
+        "Buildings and props",
+        "Walls and surfaces",
+        "Placement tips"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 538,
+          "scrollHeight": 890,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1024-objects",
+      "width": 1024,
+      "height": 720,
+      "text": "Board objects\nAdd\nOn board 5\n\nChoose an object, then click to place. Drag for deployment zones.\n\nOBJECTIVE\n01\nTERMINAL\n01\nPOINT OF INTEREST\n01\nLOOT CACHE\n01\nDEPLOYMENT ZONE\n01",
+      "buttons": [
+        "Close Board objects",
+        "Add",
+        "On board 5",
+        "OBJECTIVE\n01",
+        "TERMINAL\n01",
+        "POINT OF INTEREST\n01",
+        "LOOT CACHE\n01",
+        "DEPLOYMENT ZONE\n01"
+      ],
+      "disclosures": [],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 315,
+          "scrollHeight": 315,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1024-camera",
+      "width": 1024,
+      "height": 720,
+      "text": "Camera\nIsometric\nTop down\nLow angle\nReset camera\nCamera controls\nDisplay\nSolid\nX-ray\n\nX-ray reveals hidden geometry for editing only.\n\nMap glow\n100%\nClean display\nReduce map effects and camera motion\nGuides\nSelection guides\nDimensions, coordinates and height slices\n\nSelect a structure to see measurements.",
+      "buttons": [
+        "Close Camera",
+        "Isometric",
+        "Top down",
+        "Low angle",
+        "Reset camera",
+        "Solid",
+        "X-ray",
+        "Clean display\nReduce map effects and camera motion",
+        "Selection guides\nDimensions, coordinates and height slices"
+      ],
+      "disclosures": [
+        "Camera controls",
+        "Display",
+        "Guides"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 538,
+          "scrollHeight": 678,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1024-field-guide",
+      "width": 1024,
+      "height": 720,
+      "text": "Field guide\nFrom board to battle\nBoard → New board: choose dimensions. Structures: draw terrain. Objects: place markers.\nLibrary: choose a category. Use + to add; the pencil edits.\nMechanics: create and test dice checks.\nBattle: choose teams, deploy units, review rules, then start.\n\nExpand a section for options. Hover an icon for its label. Board dimensions use inches.\n\nKeyboard & camera\nStructures & attachments\nSaving & returning\nTerms & display",
+      "buttons": [
+        "Close Field guide"
+      ],
+      "disclosures": [
+        "From board to battle",
+        "Keyboard & camera",
+        "Structures & attachments",
+        "Saving & returning",
+        "Terms & display"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 538,
+          "scrollHeight": 626,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-1024-library",
+      "width": 1024,
+      "height": 720,
+      "text": "Game library\nSearch library\nUnits 6\nTeams 2\nEquipment 3\nStats 3\nFactions 2\nStats 3\nHealth\n0–20\nArmor\n0–20\nMove\n0–20\nLibrary files\nTest content\n\nUse saved teams in Battle.",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Stat",
+        "Health",
+        "Edit Health",
+        "Delete Health",
+        "Armor",
+        "Edit Armor",
+        "Delete Armor",
+        "Move",
+        "Edit Move",
+        "Delete Move",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 433,
+          "scrollHeight": 433,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "final-1024-mechanics",
+      "width": 1024,
+      "height": 720,
+      "text": "Mechanics lab\n\nCreate and test reusable dice checks.\n\nBOARD CHECK UTILITIES\nSAVED MECHANICS\n+\nNew mechanic\nOpposed check\n1d6 + 0 · Head to head\nEdit\nTest\nRoll-under check\n1d6 + 0 · Target 4\nEdit\nTest\nSuccess-counting pool\n5d6 + 0 · 3 successes\nEdit\nTest\nSummed roll-over\n2d6 + 0 · Target 8\nEdit\nTest\nLATEST TEST · My check\nSUCCESS · 6\n\nSeed 42 · Board: Outpost / Sector 07\n\nRepeat saved test\nExport test run",
+      "buttons": [
+        "Close Mechanics lab",
+        "",
+        "+\nNew mechanic",
+        "Opposed check\n1d6 + 0 · Head to head",
+        "Edit",
+        "Test",
+        "Roll-under check\n1d6 + 0 · Target 4",
+        "Edit",
+        "Test",
+        "Success-counting pool\n5d6 + 0 · 3 successes",
+        "Edit",
+        "Test",
+        "Summed roll-over\n2d6 + 0 · Target 8",
+        "Edit",
+        "Test",
+        "Repeat saved test",
+        "Export test run"
+      ],
+      "disclosures": [
+        "BOARD CHECK UTILITIES"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 538,
+          "scrollHeight": 770,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "final-1024-battle",
+      "width": 1024,
+      "height": 720,
+      "text": "Battle setup\nBack to board editor\n1 Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\nSelect teams below to begin.\n\nTEAMS / CHOOSE ONE OR MORE\nTeam Alpha\n4 units · 90 points / 100\nTeam Bravo\n4 units · 90 points / 100\nBattle name\nBegin setup\nResume current setup\nDemos and saved battles\nSAVED BATTLE READY\n\nRound 1 / paused / seed 42\n\nResume battle\nLoad saved battle\nDemo turn structure\nWhole team\nAlternating units\nAlternating squads\nRun demo battle\nImport battle\n\nBattle paused. Original editor board restored.\n\nSaved setups & files",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Team Alpha\n4 units · 90 points / 100",
+        "Team Bravo\n4 units · 90 points / 100",
+        "Begin setup",
+        "Resume current setup",
+        "Resume battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Demos and saved battles",
+        "Saved setups & files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 438,
+          "scrollHeight": 794,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "final-768-board",
+      "width": 768,
+      "height": 480,
+      "text": "Board settings\nBoard name\nNew board · dimensions\nClear board\n\nRemoves objects; keeps settings. Undo available.\n\nGrid\nOne square equals one inch\nSnap to grid\nOff enables ¼-inch placement\nBoard surface\nDeep teal\nGraphite\nBoard files\nNext steps\nOpen Field Guide",
+      "buttons": [
+        "Close Board settings",
+        "",
+        "Clear board",
+        "Grid\nOne square equals one inch",
+        "Snap to grid\nOff enables ¼-inch placement",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Open Field Guide"
+      ],
+      "disclosures": [
+        "New board · dimensions",
+        "Board files",
+        "Next steps"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 298,
+          "scrollHeight": 577,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-768-structures",
+      "width": 768,
+      "height": 480,
+      "text": "Structures\nStructure types\nOn board 14\n\nChoose a type, then right-drag to draw.\n\nTERRAIN CLASS\nQTY\nCLR\nTerrain\nROADS\n0.25″ DEFAULT HEIGHT\n01\nRIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n01\nWOODS\n0.5″ DEFAULT HEIGHT\n01\nBuildings and props\nBUILDING\n3″ PER FLOOR\n03\nRUINS\n2″ DEFAULT HEIGHT\n01\nSCATTER\n0.75″ DEFAULT HEIGHT\n01\nOBSTACLES\n1.5″ DEFAULT HEIGHT\n01\nCONTAINER\n2″ DEFAULT HEIGHT\n01\nWalls and surfaces\nPLATFORM\n1″ DEFAULT HEIGHT\n01\nWALL\n3″ DEFAULT HEIGHT\n01\nBARRIER\n1″ DEFAULT HEIGHT\n02\nBuilding\n3″ / FLOOR\nPlacement tips",
+      "buttons": [
+        "Close Structures",
+        "Structure types",
+        "On board 14",
+        "ROADS\n0.25″ DEFAULT HEIGHT\n01",
+        "RIVERS / LAKES\n0.25″ DEFAULT HEIGHT\n01",
+        "WOODS\n0.5″ DEFAULT HEIGHT\n01",
+        "BUILDING\n3″ PER FLOOR\n03",
+        "RUINS\n2″ DEFAULT HEIGHT\n01",
+        "SCATTER\n0.75″ DEFAULT HEIGHT\n01",
+        "OBSTACLES\n1.5″ DEFAULT HEIGHT\n01",
+        "CONTAINER\n2″ DEFAULT HEIGHT\n01",
+        "PLATFORM\n1″ DEFAULT HEIGHT\n01",
+        "WALL\n3″ DEFAULT HEIGHT\n01",
+        "BARRIER\n1″ DEFAULT HEIGHT\n02"
+      ],
+      "disclosures": [
+        "Terrain",
+        "Buildings and props",
+        "Walls and surfaces",
+        "Placement tips"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 298,
+          "scrollHeight": 890,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-768-objects",
+      "width": 768,
+      "height": 480,
+      "text": "Board objects\nAdd\nOn board 5\n\nChoose an object, then click to place. Drag for deployment zones.\n\nOBJECTIVE\n01\nTERMINAL\n01\nPOINT OF INTEREST\n01\nLOOT CACHE\n01\nDEPLOYMENT ZONE\n01",
+      "buttons": [
+        "Close Board objects",
+        "Add",
+        "On board 5",
+        "OBJECTIVE\n01",
+        "TERMINAL\n01",
+        "POINT OF INTEREST\n01",
+        "LOOT CACHE\n01",
+        "DEPLOYMENT ZONE\n01"
+      ],
+      "disclosures": [],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 298,
+          "scrollHeight": 308,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-768-camera",
+      "width": 768,
+      "height": 480,
+      "text": "Camera\nIsometric\nTop down\nLow angle\nReset camera\nCamera controls\nDisplay\nSolid\nX-ray\n\nX-ray reveals hidden geometry for editing only.\n\nMap glow\n100%\nClean display\nReduce map effects and camera motion\nGuides\nSelection guides\nDimensions, coordinates and height slices\n\nSelect a structure to see measurements.",
+      "buttons": [
+        "Close Camera",
+        "Isometric",
+        "Top down",
+        "Low angle",
+        "Reset camera",
+        "Solid",
+        "X-ray",
+        "Clean display\nReduce map effects and camera motion",
+        "Selection guides\nDimensions, coordinates and height slices"
+      ],
+      "disclosures": [
+        "Camera controls",
+        "Display",
+        "Guides"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 298,
+          "scrollHeight": 678,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-768-field-guide",
+      "width": 768,
+      "height": 480,
+      "text": "Field guide\nFrom board to battle\nBoard → New board: choose dimensions. Structures: draw terrain. Objects: place markers.\nLibrary: choose a category. Use + to add; the pencil edits.\nMechanics: create and test dice checks.\nBattle: choose teams, deploy units, review rules, then start.\n\nExpand a section for options. Hover an icon for its label. Board dimensions use inches.\n\nKeyboard & camera\nStructures & attachments\nSaving & returning\nTerms & display",
+      "buttons": [
+        "Close Field guide"
+      ],
+      "disclosures": [
+        "From board to battle",
+        "Keyboard & camera",
+        "Structures & attachments",
+        "Saving & returning",
+        "Terms & display"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 298,
+          "scrollHeight": 626,
+          "width": 288,
+          "scrollWidth": 288
+        }
+      ]
+    },
+    {
+      "name": "final-768-library",
+      "width": 768,
+      "height": 480,
+      "text": "Game library\nSearch library\nUnits 6\nTeams 2\nEquipment 3\nStats 3\nFactions 2\nStats 3\nHealth\n0–20\nArmor\n0–20\nMove\n0–20\nLibrary files\nTest content\n\nUse saved teams in Battle.",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 2",
+        "New Stat",
+        "Health",
+        "Edit Health",
+        "Delete Health",
+        "Armor",
+        "Edit Armor",
+        "Delete Armor",
+        "Move",
+        "Edit Move",
+        "Delete Move",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 298,
+          "scrollHeight": 433,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "final-768-mechanics",
+      "width": 768,
+      "height": 480,
+      "text": "Mechanics lab\n\nCreate and test reusable dice checks.\n\nBOARD CHECK UTILITIES\nSAVED MECHANICS\n+\nNew mechanic\nOpposed check\n1d6 + 0 · Head to head\nEdit\nTest\nRoll-under check\n1d6 + 0 · Target 4\nEdit\nTest\nSuccess-counting pool\n5d6 + 0 · 3 successes\nEdit\nTest\nSummed roll-over\n2d6 + 0 · Target 8\nEdit\nTest\nLATEST TEST · My check\nSUCCESS · 6\n\nSeed 42 · Board: Outpost / Sector 07\n\nRepeat saved test\nExport test run",
+      "buttons": [
+        "Close Mechanics lab",
+        "",
+        "+\nNew mechanic",
+        "Opposed check\n1d6 + 0 · Head to head",
+        "Edit",
+        "Test",
+        "Roll-under check\n1d6 + 0 · Target 4",
+        "Edit",
+        "Test",
+        "Success-counting pool\n5d6 + 0 · 3 successes",
+        "Edit",
+        "Test",
+        "Summed roll-over\n2d6 + 0 · Target 8",
+        "Edit",
+        "Test",
+        "Repeat saved test",
+        "Export test run"
+      ],
+      "disclosures": [
+        "BOARD CHECK UTILITIES"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 298,
+          "scrollHeight": 770,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "final-768-battle",
+      "width": 768,
+      "height": 480,
+      "text": "Battle setup\nBack to board editor\n1 Choose teams\n2 Deploy units\n3 Review rules\n4 Live battle\n\nSelect teams below to begin.\n\nTEAMS / CHOOSE ONE OR MORE\nTeam Alpha\n4 units · 90 points / 100\nTeam Bravo\n4 units · 90 points / 100\nBattle name\nBegin setup\nResume current setup\nDemos and saved battles\nSAVED BATTLE READY\n\nRound 1 / paused / seed 42\n\nResume battle\nLoad saved battle\nDemo turn structure\nWhole team\nAlternating units\nAlternating squads\nRun demo battle\nImport battle\n\nBattle paused. Original editor board restored.\n\nSaved setups & files",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Team Alpha\n4 units · 90 points / 100",
+        "Team Bravo\n4 units · 90 points / 100",
+        "Begin setup",
+        "Resume current setup",
+        "Resume battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Demos and saved battles",
+        "Saved setups & files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 198,
+          "scrollHeight": 794,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "long-name-200percent-equivalent",
+      "width": 720,
+      "height": 450,
+      "text": "Game library\nSearch library\nUnits 6\nTeams 2\nEquipment 3\nStats 3\nFactions 3\nFactions 3\nAlpha\n#82baff\nBravo\n#ff9867\nA deliberately long faction name for responsive wrapping and readable compact row actions A deliberately long faction name for responsive wrapping and readable compact row actions\n#68e8ee\nLibrary files\nTest content\n\nContent library saved.\n\nUse saved teams in Battle.",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 3",
+        "New Faction",
+        "Alpha",
+        "Edit Alpha",
+        "Delete Alpha",
+        "Bravo",
+        "Edit Bravo",
+        "Delete Bravo",
+        "A deliberately long faction name for responsive wrapping and readable compact row actions A deliberately long faction name for responsive wrapping and readable compact row actions ",
+        "Edit A deliberately long faction name for responsive wrapping and readable compact row actions A deliberately long faction name for responsive wrapping and readable compact row actions ",
+        "Delete A deliberately long faction name for responsive wrapping and readable compact row actions A deliberately long faction name for responsive wrapping and readable compact row actions ",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 268,
+          "scrollHeight": 604,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "final-live-768",
+      "width": 768,
+      "height": 480,
+      "text": "Battle controls\nBack to board editor\n\nLeaving pauses the battle.\n\nBATTLE / ROUND 1\nCyan\nplaying\nScores & turn mode\nActive unit\nScout #1 / Cyan\nScout #2 / Cyan\nScout #3 / Amber\nScout #4 / Amber\n\nScout / HP 3 / actions 2/2 AP\n\nAction costs · 2 AP available\nTarget\nChoose enemy\nScout #3 / Amber\nScout #4 / Amber\nWeapon\nDefault weapon\nRanged attack\n1 AP\nMelee attack\n1 AP\nManual dice entry\nMovement\nDestination X\nDestination Y\nDestination Z\nPick on board\nPreview move\nCommit move\n1 AP\n\nTerrain and objective\nLatest event / Initiative determined.\n\nSeed 42.\n\nTeam cyan begins.\n\nFull event log / 1\nEnd turn\nPause\nSave\nExport\nBattle files and examples\n\nRelay skirmish ready. Both sides are controlled manually.",
+      "buttons": [
+        "Close Battle controls",
+        "Back to board editor",
+        "Ranged attack\n1 AP",
+        "Melee attack\n1 AP",
+        "Pick on board",
+        "Preview move",
+        "Commit move\n1 AP",
+        "",
+        "",
+        "",
+        "",
+        "End turn",
+        "Pause",
+        "Save",
+        "Export",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Scores & turn mode",
+        "Action costs · 2 AP available",
+        "Manual dice entry",
+        "Movement",
+        "Terrain and objective",
+        "Latest event / Initiative determined.",
+        "Full event log / 1",
+        "Battle files and examples"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 225,
+          "scrollHeight": 1169,
+          "width": 468,
+          "scrollWidth": 468
+        }
+      ]
+    },
+    {
+      "name": "final-long-name-reflow",
+      "width": 720,
+      "height": 450,
+      "text": "Game library\nSearch library\nUnits 6\nTeams 2\nEquipment 3\nStats 3\nFactions 3\nFactions 3\nAlpha\n#82baff\nBravo\n#ff9867\nA deliberately long faction name for responsive wrapping and readable compact row actions A deliberately long faction name for responsive wrapping and readable compact row actions\n#68e8ee\nLibrary files\nTest content\n\nUse saved teams in Battle.",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 3",
+        "New Faction",
+        "Alpha",
+        "Edit Alpha",
+        "Delete Alpha",
+        "Bravo",
+        "Edit Bravo",
+        "Delete Bravo",
+        "A deliberately long faction name for responsive wrapping and readable compact row actions A deliberately long faction name for responsive wrapping and readable compact row actions ",
+        "Edit A deliberately long faction name for responsive wrapping and readable compact row actions A deliberately long faction name for responsive wrapping and readable compact row actions ",
+        "Delete A deliberately long faction name for responsive wrapping and readable compact row actions A deliberately long faction name for responsive wrapping and readable compact row actions ",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 268,
+          "scrollHeight": 571,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    },
+    {
+      "name": "final-system-system",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nVERSIONED PACKAGE\nPackage name\nDescription\nPackage ID\nAd9a2438-63e3-4abe-Bc08-41089c424e9f\nRevision on save\n2\n\nStarting a battle freezes this package, stable references, actions, statuses and equipment snapshots.\n\nDuplicate package\nExport\nImport\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Duplicate package",
+        "Export",
+        "Import",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 524,
+          "scrollHeight": 524,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-system-actions",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nREUSABLE ACTIONS\nDefinition\nSupport\nOverride\nSuppressive fire\nField dress\nCleanse\nMove\nAttack\nHack\nInteract\nCapture\nTechnical details\nAction name\nDescription\nAction tags\nAction tags\nTarget kinds\nself\nally\nenemy\nterrain\nobjective\nActor tags (comma separated)\nActor status IDs (comma separated)\nTarget tags (comma separated)\nTarget status IDs (comma separated)\nUse scope\naction\nactivation\nteam-turn\nround\nbattle\nAP cost\nUse limit\nMinimum range\nMaximum range\nRequire sight\nRequire contact\nSaved check\nNo roll\nAttack check\nHacking check\nExisting action route\nCustom effects\nmove\nattack\nhack\ninteract\ncapture\nACTION ASSIGNMENTS\nAssignments (structured JSON) · Expert JSON\n\nAssignment rows support game-system, unit and equipment kinds with stable collection/id/version references.\n\nUNIT AND SHARED COST MAPPING\nUnit resource costs (structured JSON) · Expert JSON\nShared pool costs (structured JSON) · Expert JSON\nEFFECT BINDINGS\nEffect bindings (structured JSON) · Expert JSON\nRemove action\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Add definition",
+        "Copy definition ID",
+        "self",
+        "ally",
+        "enemy",
+        "terrain",
+        "objective",
+        "Require sight",
+        "Require contact",
+        "Remove action",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Technical details",
+        "Assignments (structured JSON) · Expert JSON",
+        "Unit resource costs (structured JSON) · Expert JSON",
+        "Shared pool costs (structured JSON) · Expert JSON",
+        "Effect bindings (structured JSON) · Expert JSON",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 1700,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-system-statuses",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nEXECUTABLE STATUSES\nDefinition\nSuppression\nStun\nBurning\nShielded\nTechnical details\nStatus name\nDescription\nStatus tags\nStatus tags\nStacking policy\nreplace\nrefresh\nstrongest\nbounded-additive\nPriority\nDuration\nExpiry boundary\nafter-action\nend-activation\nend-team-turn\nend-round\nModifiers (structured JSON) · Expert JSON\nRestrictions (structured JSON) · Expert JSON\nOngoing effects (structured JSON) · Expert JSON\nRemoval conditions (structured JSON) · Expert JSON\nImmunity status IDs\nImmunity status IDs\nImmunity tags\nImmunity tags\n\nModifiers, restrictions, ongoing damage/resources, removal conditions and immunity tags are stored as explicit definition arrays.\n\nRemove status\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Add definition",
+        "Copy definition ID",
+        "Remove status",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Technical details",
+        "Modifiers (structured JSON) · Expert JSON",
+        "Restrictions (structured JSON) · Expert JSON",
+        "Ongoing effects (structured JSON) · Expert JSON",
+        "Removal conditions (structured JSON) · Expert JSON",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 1243,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-system-sequences",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nMULTI-STEP RESOLUTION\nDefinition\nAttack, defense and injury\nMorale and rally\nTechnical details\nSequence name\nEntry step\nAttack\nDefense or armor\nInjury\nMaximum transitions\nCover binding · Expert JSON\nInjury transitions and healing limits · Expert JSON\nMorale, rally and routing policy · Expert JSON\nSteps, manual dice, branches, bindings and damage policy · Expert JSON\n\nEach step supports a stable ID, manual dice count, optional condition/skip destination, success/failure/critical/tie branches, visit limit, outcome bindings, and fixed or entered damage with target armor or ignored armor plus fixed or bound penetration.\n\nRemove sequence\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Add definition",
+        "Copy definition ID",
+        "Remove sequence",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Technical details",
+        "Cover binding · Expert JSON",
+        "Injury transitions and healing limits · Expert JSON",
+        "Morale, rally and routing policy · Expert JSON",
+        "Steps, manual dice, branches, bindings and damage policy · Expert JSON",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 879,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-system-resources",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nPools\nRecovery\nSHARED POOLS\nDefinition\nTeam Alpha command\nTeam Bravo command\nTechnical details\nPool name\nScope\nteam\nsquad\nOwner ID\nSpend policy\nowner members\nlisted units\nInitial amount\nCapacity\nAllowed unit IDs\nAllowed unit IDs\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Pools",
+        "Recovery",
+        "Add definition",
+        "Copy definition ID",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Technical details",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 825,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-system-equipment",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nUSABLE EQUIPMENT\nDefinition\nService rifle\nMedkit\nShield\nUtility tool\nTechnical details\nEquipment name\nKind\nweapon\nmedkit\nshield\ntool\nother\nMode\nactive\npassive\nRequired tags\nRequired tags\nEffects (target, operation, key, value, duration) · Expert JSON\nUse costs · Expert JSON\nCharges\nUses per battle\nUses per round\nCooldown · Expert JSON\nAmmunition / reload · Expert JSON\nSelection / equip policy · Expert JSON\n\nEquipment definitions retain required tags, effects, costs, cooldowns, round limits, reload settings and equipped-selection policy.\n\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Add definition",
+        "Copy definition ID",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Technical details",
+        "Effects (target, operation, key, value, duration) · Expert JSON",
+        "Use costs · Expert JSON",
+        "Cooldown · Expert JSON",
+        "Ammunition / reload · Expert JSON",
+        "Selection / equip policy · Expert JSON",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 1098,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-system-interrupts",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nREACTION PRIORITY\nDefinition\nOverwatch\nCounter-shot\nTechnical details\nInterrupt name\nTrigger point\nbefore resolution\nmovement path\nAction reference\nChoose action\nSupport\nOverride\nSuppressive fire\nField dress\nCleanse\nMove\nAttack\nHack\nInteract\nCapture\nTrigger tags\nTrigger tags\nResponder tags\nResponder tags\nPriority\nPayment cost\nMaximum depth\nPayment policy\nreserve then spend\nspend on resolution\nInvalid original policy\nrefund\nspend\nOptional choice\nAllow chaining\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Add definition",
+        "Copy definition ID",
+        "Optional choice",
+        "Allow chaining",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Technical details",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 1082,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-system-areas",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nAREA AND MULTIPLE TARGETS\nDefinition\nSuppressive fire\nTechnical details\nShape\ncircle\ncone\nline\nTemplate size\nRange\nCone angle\nLine width\nHeight tolerance\nMaximum targets\nObstruction\nblock\nignore\nTarget order\ndistance\nsetup\nCheck policy\nshared\nper target\nDamage policy\nshared\nper target\nFriendly fire\nInclude self\nSame floor only\nRequire sight\nDistance falloff bands · Expert JSON\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Add definition",
+        "Copy definition ID",
+        "Friendly fire",
+        "Include self",
+        "Same floor only",
+        "Require sight",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Technical details",
+        "Distance falloff bands · Expert JSON",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 1103,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-system-movement",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nMovement\nForced movement\nADVANCED AND FORCED MOVEMENT\nDefinition\nClimb\nJump\nFlight\nDisengage\nTechnical details\nMovement name\nMode\nclimb\njump\nflight\ndisengage\nMaximum distance\nMaximum ascent\nMaximum descent\nMovement cost per inch\nClearance\nEngagement range\nFall damage per inch\nRequires check\nMovement check\nUse default check\nAttack check\nHacking check\nAllow while engaged\nFlight may hover\nOff-board policy\nforbid\neliminate\nCheck failure\nstay\nfall\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Movement",
+        "Forced movement",
+        "Copy definition ID",
+        "Requires check",
+        "Allow while engaged",
+        "Flight may hover",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Technical details",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 817,
+          "scrollHeight": 1139,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-system-scenario-terrain",
+      "width": 1440,
+      "height": 900,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nLINKED TERRAIN / SCENARIO / OBJECTIVES\n\nDefinitions freeze into the battle snapshot. Edit links, hazards, environments, scenarios, reserves, objectives and victory policy as structured JSON.\n\nPhase 2 package (structured JSON) · Expert JSON\nDisable linked Phase 2 package\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Disable linked Phase 2 package",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Phase 2 package (structured JSON) · Expert JSON",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 634,
+          "scrollHeight": 1637,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 389,
+          "scrollHeight": 389,
+          "width": 1023,
+          "scrollWidth": 1023
+        }
+      ]
+    },
+    {
+      "name": "final-structure-inspector",
+      "width": 1440,
+      "height": 900,
+      "text": "Structures\nStructure types\nOn board 14\nRelay station\n2 floors · 6″ high\nOperations\n1 floor · 3″ high\nSupply depot\n1 floor · 3″ high\nBarrier 01\n1 floor · 1″ high\nBarrier 02\n1 floor · 1″ high\nWall 01\n1 floor · 3″ high\nContainer 01\n1 floor · 2″ high\nPlatform 01\n1 floor · 1″ high\nTest Ruins\n1 floor · 2″ high\nTest Scatter\n1 floor · 0.75″ high\nTest Obstacles\n1 floor · 1.5″ high\nTest Roads\n1 floor · 0.25″ high\nTest Rivers / lakes\n1 floor · 0.25″ high\nTest Woods\n1 floor · 0.5″ high",
+      "buttons": [
+        "Close Structures",
+        "Structure types",
+        "On board 14",
+        "Relay station\n2 floors · 6″ high",
+        "Operations\n1 floor · 3″ high",
+        "Supply depot\n1 floor · 3″ high",
+        "Barrier 01\n1 floor · 1″ high",
+        "Barrier 02\n1 floor · 1″ high",
+        "Wall 01\n1 floor · 3″ high",
+        "Container 01\n1 floor · 2″ high",
+        "Platform 01\n1 floor · 1″ high",
+        "Test Ruins\n1 floor · 2″ high",
+        "Test Scatter\n1 floor · 0.75″ high",
+        "Test Obstacles\n1 floor · 1.5″ high",
+        "Test Roads\n1 floor · 0.25″ high",
+        "Test Rivers / lakes\n1 floor · 0.25″ high",
+        "Test Woods\n1 floor · 0.5″ high",
+        "Close Structure",
+        "Decrease floors",
+        "Select floor 1",
+        "Select floor 2",
+        "Increase floors",
+        "Exterior edges",
+        "Inside building",
+        "Access point",
+        "Doorway",
+        "Window",
+        "Wall",
+        "",
+        "",
+        "Duplicate",
+        "Delete"
+      ],
+      "disclosures": [
+        "Dimensions & appearance",
+        "Attached elements"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 718,
+          "scrollHeight": 836,
+          "width": 288,
+          "scrollWidth": 288
+        },
+        {
+          "class": "inspector panel structure-popup",
+          "height": 567,
+          "scrollHeight": 568,
+          "width": 338,
+          "scrollWidth": 339
+        },
+        {
+          "class": "panel-content",
+          "height": 459,
+          "scrollHeight": 459,
+          "width": 328,
+          "scrollWidth": 328
+        }
+      ]
+    },
+    {
+      "name": "final-structure-list-1024",
+      "width": 1024,
+      "height": 720,
+      "buttons": [],
+      "disclosures": [],
+      "scroll": []
+    },
+    {
+      "name": "final-action-restrictions",
+      "width": 1024,
+      "height": 720,
+      "text": "Game system and advanced rules\nsystem\nactions\nstatuses\nsequences\nresources\nequipment\ninterrupts\nareas\nmovement\nscenario / terrain\nREUSABLE ACTIONS\nDefinition\nSupport\nOverride\nSuppressive fire\nField dress\nCleanse\nMove\nAttack\nHack\nInteract\nCapture\nTechnical details\nAction name\nDescription\nAction tags\nTarget kinds\nself\nally\nenemy\nterrain\nobjective\nActor & target restrictions\nUse scope\naction\nactivation\nteam-turn\nround\nbattle\nAP cost\nUse limit\nMinimum range\nMaximum range\nRequire sight\nRequire contact\nSaved check\nNo roll\nAttack check\nHacking check\nExisting action route\nCustom effects\nmove\nattack\nhack\ninteract\ncapture\nACTION ASSIGNMENTS\nAssignments (structured JSON) · Expert JSON\n\nAssignment rows support game-system, unit and equipment kinds with stable collection/id/version references.\n\nUNIT AND SHARED COST MAPPING\nUnit resource costs (structured JSON) · Expert JSON\nShared pool costs (structured JSON) · Expert JSON\nEFFECT BINDINGS\nEffect bindings (structured JSON) · Expert JSON\nRemove action\nSave system\nCancel",
+      "buttons": [
+        "Close Battle setup",
+        "Back to board editor",
+        "Deploy · 0/8",
+        "Rules & play",
+        "Configure reactions",
+        "Configure resource recovery",
+        "Configure resource costs",
+        "Configure action economy",
+        "Author actions, effects and advanced rules",
+        "Close Game system and advanced rules",
+        "system",
+        "actions",
+        "statuses",
+        "sequences",
+        "resources",
+        "equipment",
+        "interrupts",
+        "areas",
+        "movement",
+        "scenario / terrain",
+        "Add definition",
+        "Copy definition ID",
+        "self",
+        "ally",
+        "enemy",
+        "terrain",
+        "objective",
+        "Require sight",
+        "Require contact",
+        "Remove action",
+        "Save system",
+        "Cancel",
+        "Start battle",
+        "Load saved battle",
+        "Run demo battle",
+        "Import battle",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Technical details",
+        "Actor & target restrictions",
+        "Assignments (structured JSON) · Expert JSON",
+        "Unit resource costs (structured JSON) · Expert JSON",
+        "Shared pool costs (structured JSON) · Expert JSON",
+        "Effect bindings (structured JSON) · Expert JSON",
+        "Checks and objective",
+        "Advanced movement and terrain checks",
+        "Movement settings",
+        "Interactive terrain",
+        "Terrain behavior",
+        "Floor / platform access links",
+        "Setup files"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 454,
+          "scrollHeight": 1595,
+          "width": 468,
+          "scrollWidth": 468
+        },
+        {
+          "class": "authoring-body",
+          "height": 637,
+          "scrollHeight": 1473,
+          "width": 959,
+          "scrollWidth": 959
+        }
+      ]
+    },
+    {
+      "name": "final-library-stats",
+      "width": 1440,
+      "height": 900,
+      "text": "Game library\nSearch library\nUnits 6\nTeams 2\nEquipment 3\nStats 3\nFactions 3\nStats 3\nHealth\n0–20\nArmor\n0–20\nMove\n0–20\nLibrary files\nTest content\n\nUse saved teams in Battle.",
+      "buttons": [
+        "Close Game library",
+        "Units 6",
+        "Teams 2",
+        "Equipment 3",
+        "Stats 3",
+        "Factions 3",
+        "New Stat",
+        "Health",
+        "Edit Health",
+        "Delete Health",
+        "Armor",
+        "Edit Armor",
+        "Delete Armor",
+        "Move",
+        "Edit Move",
+        "Delete Move",
+        "",
+        ""
+      ],
+      "disclosures": [
+        "Library files",
+        "Test content"
+      ],
+      "scroll": [
+        {
+          "class": "panel-content",
+          "height": 433,
+          "scrollHeight": 433,
+          "width": 448,
+          "scrollWidth": 448
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -61,19 +61,20 @@ export function EquipmentEditor({
     {item && <><section className="authoring-columns"><div className="editor-section">
       <div className="section-label">EQUIPMENT / SAVED ITEM</div>
       <TextField label="Item name" value={item.name} onChange={name => onChange({ name })} />
+      <NumberField label="Item point cost" value={item.cost} min={0} max={100000000} step={0.1} onChange={cost => onChange({ cost })} />
       <label className="field"><span>Catalog kind</span><select aria-label="Catalog kind" value={item.kind} onChange={event => { const kind = event.target.value; if (isEquipmentKind(kind)) onChange({ kind, ...(kind === 'weapon' ? {} : { weapon: undefined }) }); }}>{KINDS.map(kind => <option key={kind} value={kind}>{kind}</option>)}</select></label>
-      <div className="field-grid">
+      <details><summary>Slots &amp; restrictions</summary><div className="field-grid">
         <TextField label="Slot name" value={item.slot} onChange={slot => onChange({ slot })} />
         <NumberField label="Slot cost" value={item.slotCost} min={0} max={1000000} step={0.1} onChange={slotCost => onChange({ slotCost })} />
       </div>
-      <NumberField label="Item point cost" value={item.cost} min={0} max={100000000} step={0.1} onChange={cost => onChange({ cost })} />
+
       <TextField label="Required unit tags" value={item.requiredTags.join(', ')} onChange={value => onChange({ requiredTags: splitTags(value) })} />
       <TextField label="Item tags" value={(item.tags ?? []).join(', ')} onChange={value => onChange({ tags: splitTags(value) })} />
-      </div><div className="editor-section"><div className="section-label">STAT MODIFIERS</div>
+      </details></div><div className="editor-section"><details><summary>Stat modifiers</summary><div className="field-grid">
       {stats.length === 0 && <p className="hint">Define a stat first. Modifiers will appear here.</p>}
       {stats.map(stat => <NumberField key={stat.id} label={`${stat.name} modifier`} value={item.statModifiers[stat.id] ?? 0} min={-1000000} max={1000000} step={0.1} onChange={value => onChange({ statModifiers: { ...item.statModifiers, [stat.id]: value } })} />)}
-      <label className="field"><span>Notes</span><textarea aria-label="Equipment notes" value={item.notes} maxLength={1000} rows={3} onChange={event => onChange({ notes: event.target.value })} /></label>
-      </div></section>
+      </div></details><details><summary>Notes</summary><label className="field"><span>Notes</span><textarea aria-label="Equipment notes" value={item.notes} maxLength={1000} rows={3} onChange={event => onChange({ notes: event.target.value })} /></label>
+      </details></div></section>
       {item.kind === 'weapon' && <WeaponEditor weapon={weapon} mechanics={mechanics} mechanicError={mechanicError} onConfigure={setWeaponEnabled} onChange={updateWeapon} onBandChange={updateBand} onAddBand={addBand} onRemoveBand={removeBand} />}
       <p className="hint">Bonuses are available to checks that use the matching stat. Catalog kind alone does not execute combat or status effects.</p>
     </>}
@@ -136,26 +137,26 @@ export function UnitLoadoutEditor({
     <div className="section-label">UNIT TAGS</div>
     <TextField label="Unit tags" value={tags.join(', ')} onChange={value => onChange({ tags: splitTags(value) })} />
     <NumberField label="Base point cost" value={unit.baseCost ?? 0} min={0} max={100000000} step={0.1} onChange={baseCost => onChange({ baseCost })} />
-    <div className="section-label">SLOT CAPACITIES</div>
+    <details><summary>Slot capacities ({Object.keys(slots).length})</summary>
     {Object.entries(slots).map(([name, capacity]) => <div key={name} style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: 8, alignItems: 'end', marginBottom: 8 }}>
       <TextField label="Slot name" value={name} onChange={nextName => { if (!nextName || nextName === name || Object.prototype.hasOwnProperty.call(slots, nextName)) return; const next = { ...slots }; delete next[name]; next[nextName] = capacity; onChange({ slots: next }); }} />
       <NumberField label={`${name} capacity`} value={capacity} min={0} max={1000000} step={0.1} onChange={nextCapacity => onChange({ slots: { ...slots, [name]: nextCapacity } })} />
       <button className="icon-button" aria-label={`Remove ${name} slot`} onClick={() => { const next = { ...slots }; delete next[name]; onChange({ slots: next }); }}><Trash2 size={15} /></button>
     </div>)}
     <Action className="full" disabled={false} onClick={addSlot}><Plus size={14} />Add slot capacity</Action>
-    <div className="section-label">LOADOUT</div>
+    </details><details open><summary>Loadout ({loadout.length})</summary>
     {loadout.length === 0 && <p className="hint">No equipment assigned to this unit.</p>}
     {loadout.map((entry, index) => {
       const selected = equipment.find(candidate => candidate.id === entry.equipmentId);
-      return <div key={`${entry.equipmentId}-${index}`} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, alignItems: 'end', marginBottom: 10 }}>
+      return <div key={`${entry.equipmentId}-${index}`} className="roster-edit-row">
         <label className="field"><span>Item {index + 1}</span><select aria-label={`Loadout item ${index + 1}`} value={entry.equipmentId} onChange={event => updateLoadout(index, { equipmentId: event.target.value })}>{equipment.map(candidate => <option key={candidate.id} value={candidate.id}>{candidate.name} · {candidate.kind}</option>)}</select></label>
         <button className="icon-button" aria-label={`Remove ${selected?.name ?? 'item'} from loadout`} onClick={() => onChange({ loadout: loadout.filter((_, row) => row !== index) })}><Trash2 size={15} /></button>
-        <div style={{ gridColumn: '1 / -1' }}><NumberField label={`Quantity for item ${index + 1}`} value={entry.quantity} min={1} max={10000} onChange={quantity => updateLoadout(index, { quantity })} /></div>
+        <div className="roster-quantity"><NumberField label={`Quantity for item ${index + 1}`} value={entry.quantity} min={1} max={10000} onChange={quantity => updateLoadout(index, { quantity })} /></div>
         {selected && selected.requiredTags.length > 0 && <p className="hint" style={{ gridColumn: '1 / -1' }}>Requires tags: {selected.requiredTags.join(', ')}</p>}
       </div>;
     })}
     <Action className="full" disabled={equipment.length === 0} onClick={addItem}><Plus size={14} />Add loadout item</Action>
-    <section className="mechanic-result" aria-label="Loadout preview">
+    </details><section className="mechanic-result" aria-label="Loadout preview">
       <div className="section-label">LOADOUT PREVIEW</div>
       <div className="property-line"><span>Total points</span><b>{totalCost === null ? 'Unavailable until valid' : totalCost}</b></div>
       <div className="property-line"><span>Stat bonuses</span><b>{Object.values(bonuses).every(value => value === 0) ? 'None' : stats.filter(stat => bonuses[stat.id] !== undefined && bonuses[stat.id] !== 0).map(stat => `${stat.name} ${formatModifier(bonuses[stat.id])}`).join(' · ')}</b></div>

@@ -1,0 +1,28 @@
+{
+  "consoleErrors": [],
+  "advancedDialogAxe": [],
+  "livePanelAxe": [],
+  "sourceTests": 252,
+  "sourceTestFiles": 45,
+  "browserRegressionTests": 7,
+  "additionalDensityRetest": 2,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1024,
+      "height": 720
+    },
+    {
+      "width": 768,
+      "height": 480
+    },
+    {
+      "width": 720,
+      "height": 450
+    }
+  ],
+  "reflowNote": "720x450 is the effective viewport of 1440x900 at 200%; native browser zoom was not driven."
+}

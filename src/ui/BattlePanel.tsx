@@ -67,9 +67,13 @@ function exportSetup(setup: BattleSetup, name: string): void {
 }
 
 export default function BattlePanel() {
+  const [setupView,setSetupView]=useState<'deploy'|'rules'>('deploy');
+  const viewNavigation=useRef<HTMLElement>(null);
+  useEffect(()=>{viewNavigation.current?.closest('.panel-content')?.scrollTo(0,0);},[setupView]);
   const board = useEditor(s => s.board);
   const battle = useBattle();
   const runtime=useCombat(s=>s.runtime);
+  useEffect(()=>{if(battle.interactionLocked)document.querySelector('.workspace-battle .panel-content')?.scrollTo(0,0);},[battle.interactionLocked]);
   const [library, setLibrary] = useState<ContentDocument | null>(null);
   const [teamIds, setTeamIds] = useState<string[]>([]);
   const [battleName, setBattleName] = useState(()=>{const id=useBattle.getState().setup?.id;return id?(sessionNames.get(id)??readSavedSetups().find(s=>s.id===id)?.name??'Untitled battle'):'Untitled battle';});
@@ -161,22 +165,24 @@ export default function BattlePanel() {
 
   if(active&&runtime&&battle.interactionLocked)return <CombatPanel/>;
   if (active && setup) return <>
-    <section className="battle-setup-guide" aria-label="Deployment next step"><div className="section-label">{reserve ? 'DEPLOY YOUR UNITS' : 'CONFIGURE YOUR BATTLE'}</div><p className="hint">{reserve ? `${reserve} of ${units.length} units remain in reserve. Select a unit → Arm placement → click the board.` : 'Review readiness and rules, then Start battle.'}</p></section>
-    <div className="property-line"><span>Battle</span><b>{battleName}</b></div>
-    <div className="field-grid"><div className="property-line"><span>Placed</span><b>{placed.toString().padStart(2, '0')}</b></div><div className="property-line"><span>Reserve</span><b>{reserve.toString().padStart(2, '0')}</b></div></div>
+    <nav ref={viewNavigation} className="view-navigation" aria-label="Battle setup views"><button aria-pressed={setupView==='deploy'} onClick={()=>setSetupView('deploy')}>Deploy · {placed}/{units.length}</button><button aria-pressed={setupView==='rules'} onClick={()=>setSetupView('rules')}>Rules &amp; play</button></nav>
+    <div hidden={setupView!=='deploy'}>
+
+    <p className="hint"><b>{battleName}</b> · {reserve ? 'Select a unit, arm placement, then click the board.' : 'Deployment complete. Review rules to start.'}</p>
     <details className="mechanic-result" aria-label="Deployment readiness"><summary>Deployment readiness · {readiness.length ? `${readiness.length} to check` : 'Ready'}</summary>{readiness.length ? <ul>{readiness.map((issue,i)=><li className="hint" key={i}>{issue}</li>)}</ul> : <p className="hint">All models are placed and configured squad coherency checks pass.</p>}<p className="hint">Coherency uses connected squad members within the configured distance. This is a setup check; turn and combat rules come later.</p></details>
     <div className="section-label">ROSTER</div>
-    <div className="entity-list">{units.length === 0 && <p className="hint">No units in this setup.</p>}{units.map(unit => <button key={unit.id} className={currentId === unit.id ? 'selected' : ''} onClick={() => selectUnit(unit.id)}><span className="color-dot" style={{ background: factionColor(unit) }}/><span>{setup.content.teams.find(team => team.id === unit.teamId)?.name ?? unit.teamId}<small>{unit.profileSnapshot.name}{squadName(unit) ? ` / ${squadName(unit)}` : ''} · {unit.position ? `Placed · ${unit.position.x}, ${unit.position.y}″` : 'Reserve'}</small></span><MapPin size={13}/></button>)}</div>
-    {current && <section className="mechanic-result" aria-label="Selected unit"><div className="section-label">SELECTED UNIT</div><h3>{current.profileSnapshot.name}</h3>
+    <div className="entity-list deployment-roster">{units.length === 0 && <p className="hint">No units in this setup.</p>}{units.map(unit => <button key={unit.id} className={currentId === unit.id ? 'selected' : ''} onClick={() => selectUnit(unit.id)}><span className="color-dot" style={{ background: factionColor(unit) }}/><span>{setup.content.teams.find(team => team.id === unit.teamId)?.name ?? unit.teamId}<small>{unit.profileSnapshot.name}{squadName(unit) ? ` / ${squadName(unit)}` : ''} · {unit.position ? `Placed · ${unit.position.x}, ${unit.position.y}″` : 'Reserve'}</small></span><MapPin size={13}/></button>)}</div>
+    {current && <section className="mechanic-result" aria-label="Selected unit"><div className="section-label">SELECTED UNIT</div><h3>{current.profileSnapshot.name}</h3><Action className="primary full" onClick={() => { battle.arm(current.id); setMessage('Placement armed. Click the board to place this unit.'); }}><MapPin size={15}/>Arm placement</Action>{current.position && <Action className="full" onClick={() => { battle.removePosition(current.id); battle.select(current.id); }}><Undo2 size={14}/>Return to reserve</Action>}<details><summary>Facing, stats &amp; equipment</summary>
       <div className="property-line"><span>Base</span><b>{current.baseShape==='rectangle' ? `${current.baseDiameter} × ${current.baseDepth ?? current.baseDiameter}″` : `Ø ${current.baseDiameter}″`}</b></div>
       {squadName(current)&&<div className="property-line"><span>Squad</span><b>{squadName(current)}</b></div>}
       <NumberField label="Live facing" value={current.facing??0} min={0} max={359} suffix="°" onChange={degrees=>battle.updateFacing(current.id,degrees)}/>
       <Action className="full" onClick={()=>battle.updateFacing(current.id,((current.facing??0)+90)%360)}><RotateCcw size={14}/>Rotate unit 90°</Action>
       <details><summary>Equipped profile · {profileCost(setup.content,current.profileSnapshot)} points</summary>{(current.profileSnapshot.loadout??[]).map((entry,i)=><p className="hint" key={i}>{entry.quantity} × {setup.content.equipment?.find(e=>e.id===entry.equipmentId)?.name??'Missing item'}</p>)}{Object.entries(profileStatBonuses(setup.content,current.profileSnapshot)).filter(([,bonus])=>bonus!==0).map(([id,bonus])=><p className="hint" key={id}>{setup.content.stats.find(s=>s.id===id)?.name??'Stat'}: {bonus>=0?'+':''}{bonus} equipped bonus</p>)}</details>
-      {Object.entries(current.stats).map(([statId, value]) => { const definition = setup.content.stats.find(stat => stat.id === statId); return <NumberField key={statId} label={definition?.name ?? statId} value={value} min={definition?.min ?? 0} max={definition?.max ?? 120} onChange={next => battle.updateStats(current.id, { [statId]: next })}/>; }) }<Action className="primary full" onClick={() => { battle.arm(current.id); setMessage('Placement armed. Click the board to place this unit.'); }}><MapPin size={15}/>Arm placement</Action>{current.position && <Action className="full" onClick={() => { battle.removePosition(current.id); battle.select(current.id); }}><Undo2 size={14}/>Return to reserve</Action>}</section>}
+      {Object.entries(current.stats).map(([statId, value]) => { const definition = setup.content.stats.find(stat => stat.id === statId); return <NumberField key={statId} label={definition?.name ?? statId} value={value} min={definition?.min ?? 0} max={definition?.max ?? 120} onChange={next => battle.updateStats(current.id, { [statId]: next })}/>; }) }</details></section>}
+    <Action className="full" onClick={()=>setSetupView('rules')}>Review rules</Action></div><div hidden={setupView!=='rules'}>
     <CombatPanel/>
     <details><summary>Advanced movement and terrain checks</summary><SpatialPanel/></details>
-    <div className="divider"/><div className="button-pair"><Action onClick={save}><Save size={14}/>Save setup</Action><Action onClick={() => exportSetup(setup, battleName)}><Download size={14}/>Export</Action></div>
+    </div><details><summary>Setup files</summary><div className="button-pair"><Action onClick={save}><Save size={14}/>Save setup</Action><Action onClick={() => exportSetup(setup, battleName)}><Download size={14}/>Export</Action></div></details>
 
     {message && <p className="hint" role="status">{message}</p>}<p className="hint">{battle.message}</p>{error && <p className="hazard-note" role="alert">{error}</p>}
   </>;

@@ -1,14 +1,15 @@
 import {test,expect} from '@playwright/test';
 import {battleExample} from '../src/simulation/battleExample';
 import type {BattleRuntime} from '../src/simulation/battleRuntimeTypes';
-for(const exitName of ['Back to board editor','Return to editor','Return to board editing'])test(`reaction survives ${exitName} and saved reload`,async({page:p})=>{
+for(const exitName of ['Back to board editor','Return to board editing'])test(`reaction survives ${exitName} and saved reload`,async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
  await p.getByRole('button',{name:'Toggle Battle panel'}).click();
  const setup=battleExample();
  await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'reactions.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});
+ await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await p.getByRole('button',{name:'Configure reactions',exact:true}).click();
  const dialog=p.getByRole('dialog',{name:'Reaction rules'});await expect(dialog).toBeVisible();
- expect((await dialog.boundingBox())!.width).toBeGreaterThan(700);
+ expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(500);
  await p.getByText('After being attacked',{exact:true}).click();await p.getByText('After enemy movement',{exact:true}).click();
  await p.getByRole('button',{name:'Save reactions',exact:true}).click();
  await p.getByRole('button',{name:'Start battle',exact:true}).click();
@@ -20,6 +21,7 @@ for(const exitName of ['Back to board editor','Return to editor','Return to boar
  const region=p.getByRole('region',{name:'Pending reaction'});await expect(region).toBeInViewport();
  await expect(p.getByRole('button',{name:'End turn',exact:true})).toBeDisabled();
  const pending=await save();expect(pending.reaction?.eligible).toEqual([enemy.id]);
+ if(exitName==='Return to board editing')await p.getByRole('button',{name:'Toggle Battle panel'}).click();
  const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
  await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
  await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
@@ -36,11 +38,12 @@ for(const exitName of ['Back to board editor','Return to editor','Return to boar
 test('deployment return button exits directly and preserves setup for resume',async({page:p})=>{
  await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
  await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'setup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
- const floating=p.getByRole('button',{name:'Return to board editing',exact:true});await expect(floating).toBeInViewport();
+ const floating=p.getByRole('button',{name:'Return to board editing',exact:true});await expect(floating).toHaveCount(0);
  await p.getByRole('button',{name:'Toggle Battle panel'}).click();await expect(floating).toBeInViewport();
  await p.screenshot({path:'verification/board-floating-exit.png'});await floating.click();
  await expect(p.getByTitle('Select (V)',{exact:true})).toBeEnabled();
  await p.getByRole('button',{name:'Toggle Battle panel'}).click();
  await p.getByRole('button',{name:'Resume current setup',exact:true}).click();
+ await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await expect(p.getByRole('button',{name:'Start battle',exact:true})).toBeVisible();
 });

@@ -42,7 +42,7 @@ export default function WorkspacePanelFrame({panel, title, header, children}: {
       if ((event.target as HTMLElement).closest('dialog')) return;
       if (event.key === 'Escape') { event.stopPropagation(); close(); }
       if (event.key !== 'Tab') return;
-      const items = Array.from(root.current!.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,a[href],[tabindex="0"]')).filter(node => node.getClientRects().length > 0);
+      const items = Array.from(root.current!.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,a[href],[tabindex="0"]')).filter(node => node.checkVisibility() && node.getClientRects().length > 0);
       if ((event.shiftKey && document.activeElement === items[0]) || (!event.shiftKey && document.activeElement === items.at(-1))) {
         event.preventDefault(); returnFocus();
       }

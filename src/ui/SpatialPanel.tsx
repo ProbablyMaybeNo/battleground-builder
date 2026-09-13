@@ -1,3 +1,4 @@
+import {Trash2} from 'lucide-react';
 import {useEffect,useState} from 'react';
 import {useBattle} from '../state/battle';
 import {useSpatial} from '../state/spatial';
@@ -58,7 +59,7 @@ export default function SpatialPanel(){
    <TextField label="Access link name" value={linkName} onChange={setLinkName}/>
    {(['From','To'] as const).map(label=><div className="field-grid" key={label}>{(['x','y','z'] as const).map(axis=><NumberField key={axis} label={`${label} ${axis.toUpperCase()}`} value={(label==='From'?from:to)[axis]} min={0} max={300} step={.25} onChange={v=>(label==='From'?setFrom:setTo)({...(label==='From'?from:to),[axis]:v})}/>)}</div>)}
    <NumberField label="Access link cost" value={linkCost} min={0} max={1000} step={.25} onChange={setLinkCost}/><Action className="full" onClick={()=>patch({links:[...config.links,{id:crypto.randomUUID(),name:linkName,from,to,cost:linkCost,enabled:true}]})}>Add access link</Action>
-   {config.links.map(link=><div key={link.id}><p className="hint">{link.name}: {link.from.z}″ → {link.to.z}″ · cost {link.cost}</p><Action className="full" onClick={()=>patch({links:config.links.filter(l=>l.id!==link.id)})}>Remove {link.name}</Action></div>)}
+   {config.links.map(link=><div className="access-link-row" key={link.id}><p className="hint">{link.name}: {link.from.z}″ → {link.to.z}″ · cost {link.cost}</p><button className="icon-button" aria-label={`Remove ${link.name}`} title={`Remove ${link.name}`} data-tone="negative" onClick={()=>patch({links:config.links.filter(l=>l.id!==link.id)})}><Trash2 size={15}/></button></div>)}
   </details>
   {spatial.message&&<p className="hint" role="status">{spatial.message}</p>}
  </section>;
