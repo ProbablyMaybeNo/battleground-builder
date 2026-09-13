@@ -4,7 +4,7 @@ Created September 13, 2026 from `BUILD-ROADMAP-AUDIT-2026-09-13.md`, the approve
 
 This is the current execution queue. Batches 1–24 remain historical records. Their completion claims do not override the reopened Phase 2 gate. Batch numbers continue at 25 to preserve those records.
 
-Authorization: the user requested the full batch/job listing and implementation of the first batch. Batch 25 is implemented and verified, awaiting review. Stop at this checkpoint; do not infer authorization to execute all Phase 3 batches. Every following batch has a review/continuation boundary. Phase 3 implementation requires Phase 2 acceptance.
+Authorization: the user requested the full batch/job listing, Batch 25 implementation, and then continuation of Phase 2. Batch 26 is now implemented and verified, awaiting review. Stop at this checkpoint; do not infer authorization to execute all Phase 3 batches. Every following batch has a review/continuation boundary. Phase 3 implementation requires Phase 2 acceptance.
 
 ## Common completion requirements
 
@@ -16,7 +16,7 @@ Run the build and applicable TypeScript/Python/browser suites. Report baseline f
 
 ### Batch 25 — Objective pickup, drop and delivery correctness
 
-Status: IMPLEMENTED AND VERIFIED; READY FOR REVIEW. See `BATCH25-REVIEW.md`. Batch 26 has not started.
+Status: IMPLEMENTED AND VERIFIED; READY FOR REVIEW. See `BATCH25-REVIEW.md`. The user authorized continuation to Batch 26.
 
 - [x] **25.1** Define valid operations for capture/hold/contest and portable pickup/carry/deliver objectives; reject mismatched operations, invalid carriers and repeated delivery.
 - [x] **25.2** Resolve pickup reach at the source or dropped position, delivery reach at the authored destination, using existing base geometry and authored range. Reject remote/incorrect-elevation delivery without changing state.
@@ -30,17 +30,17 @@ Acceptance: the wrong-location delivery defect is closed; the complete manual ca
 
 ### Batch 26 — Scenario initialization, reserves and reset
 
-Depends on Batch 25 review. Reopens original Batch 20.
+Status: IMPLEMENTED AND VERIFIED; READY FOR REVIEW. See `BATCH26-REVIEW.md`. Reopens original Batch 20. Batch 27 has not started.
 
-- [ ] **26.1** Validate teams/alliances, deployment order/zones, counts, model positions, setup choices and all reserve references before starting; reject invalid packages without replacing valid data.
-- [ ] **26.2** Apply authored starting resources/statuses once through existing resource/status systems; validate IDs, limits and immutable snapshots.
-- [ ] **26.3** Execute battle-start/round-start/team-turn-start/manual reserve timing exactly once, surviving save/resume.
-- [ ] **26.4** Enforce reserve ownership, permitted entry zones, base/elevation/terrain/collision legality and capacity; allow a user to select a legal entry position/alternative zone on the existing board.
-- [ ] **26.5** Execute remain-reserve/choose-entry/eliminate outcomes as real state transitions; preserve distinctions between reserve, undeployed, arrived, incapacitated and eliminated.
-- [ ] **26.6** Reset all scenario/battle state from the original snapshot, including random/check progress, activations, resources, statuses, reserves, objectives, equipment, pending choices and logs; honor reset eligibility without editing the source library/board.
-- [ ] **26.7** Verify blocked arrivals, wrong-team/wrong-zone attempts, boundaries, reset and restart in runtime and browser tests; publish review and commit.
+- [x] **26.1** Validate teams/alliances, deployment order/zones, counts, model positions, setup choices and all reserve references before starting; reject invalid packages without replacing valid data.
+- [x] **26.2** Apply authored starting resources/statuses once through existing resource/status systems; validate IDs, limits and immutable snapshots.
+- [x] **26.3** Execute battle-start/round-start/team-turn-start/manual reserve timing exactly once, surviving save/resume.
+- [x] **26.4** Enforce reserve ownership, permitted entry zones, base/elevation/terrain/collision legality and capacity; allow a user to select a legal entry position/alternative zone on the existing board.
+- [x] **26.5** Execute remain-reserve/choose-entry/eliminate outcomes as real state transitions; preserve distinctions between reserve, undeployed, arrived, incapacitated and eliminated.
+- [x] **26.6** Reset all scenario/battle state from the original snapshot, including random/check progress, activations, resources, statuses, reserves, objectives, equipment, pending choices and logs; honor reset eligibility without editing the source library/board.
+- [x] **26.7** Verify blocked arrivals, wrong-team/wrong-zone attempts, boundaries, reset and restart in runtime and browser tests; publish review and commit.
 
-Acceptance: a custom scenario applies its starts, deploys reserves legally at the intended time and resets to equivalent initial state.
+Acceptance: a custom scenario applies its starts, deploys reserves legally at the intended time and resets to equivalent initial state. See the Batch 26 review for the supported opposing-team contract, deterministic automatic entry search and older-save reset limitation. Phase 2 still requires Batches 27–30.
 
 ### Batch 27 — Executable linked terrain, hazards and environment
 

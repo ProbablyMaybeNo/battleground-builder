@@ -15,7 +15,9 @@ import type { BattleAction, BattleCheckRequest, BattleCheckResolver, BattleRules
 import { activationCandidates, activationGroup, canUnitAct, hasLivingUncompleted, initiativeQueue } from './battleActivations';
 import { actionBudget, actionCost, actionCostKey, canAffordResources, resourceCostsFor, type BattleResourceCostKey } from './battleActionEconomy';
 import {advanceMilestoneBoundary,createMilestoneBattleState,executeMilestoneBattleAction,milestoneLegacyActionCost,milestoneStatValue,milestoneTemplateAvailability,reconcileMilestoneResources,validateMilestoneBattleState} from './milestoneRuntime';
-import {createPhase2Runtime,defaultPhase2Configuration,deployReserve,propagateTerrain,applyHazards,scenarioReset,updateObjectiveState,validatePhase2Runtime} from './phase2Completion';
+import {createPhase2Runtime,defaultPhase2Configuration,propagateTerrain,applyHazards,updateObjectiveState,validatePhase2Runtime} from './phase2Completion';
+
+import {advanceReserveBoundary, applyScenarioStartingState, deployScenarioReserve, scenarioReadiness, scenarioReset} from './scenarioRuntime';
 
 const clone = <T>(value: T): T => structuredClone(value);
 const finite = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
@@ -233,7 +235,42 @@ function recoverRoundResources(runtime: BattleRuntime): string[] {
   return details;
 }
 
+/** Arriving units join the frozen round queue; existing initiative scores stay unchanged. */
+function syncReserveInitiative(runtime: BattleRuntime): void {
+  if (!runtime.initiative) return;
+  const snapshot = initiativeSnapshot(runtime.setup, runtime.rules, runtime.seed, runtime.round, runtime.eliminated);
+  for (const id of snapshot.order) if (!runtime.initiative.order.includes(id)) {
+    runtime.initiative.order.push(id);
+    (runtime.initiative.arrivals ??= []).push(id);
+    runtime.initiative.scores[id] = snapshot.scores[id];
+  }
+}
+
+function pendingReserveTeam(runtime: BattleRuntime): string | undefined {
+  return runtime.teamOrder.find(teamId => runtime.setup.units.some(unit => unit.teamId === teamId && runtime.phase2?.reserves[unit.id]?.undeployed && !runtime.eliminated.includes(unit.id)) && !runtime.phase2?.boundaryKeys.includes(`reserves:team-turn-start:round:${runtime.round}:team:${teamId}`));
+}
+
+function advanceScenarioTurn(previous: BattleRuntime | null, runtime: BattleRuntime): BattleRuntime {
+  let next = runtime;
+  if (!previous || next.round > previous.round) {
+    next = advanceReserveBoundary(next, 'round-start', `round:${next.round}`);
+    if (next.initiative) {
+      next.initiative = initiativeSnapshot(next.setup, next.rules, next.seed, next.round, next.eliminated);
+      const first = initiativeQueue(next)[0];
+      if (first) next.turnIndex = next.teamOrder.indexOf(unit(next, first).teamId);
+    }
+  }
+  next = advanceReserveBoundary(next, 'team-turn-start', `round:${next.round}:team:${currentTeam(next)}`, currentTeam(next));
+  syncReserveInitiative(next);
+  if (next.initiative && !next.activation?.unitIds.length) {
+    const first = initiativeQueue(next)[0];
+    if (first) next.turnIndex = next.teamOrder.indexOf(unit(next, first).teamId);
+  }
+  return next;
+}
+
 export function startBattle(setup: BattleSetup, rules: BattleRules, seed: number): BattleRuntime {
+  const resetSnapshot = {setup: clone(setup), rules: clone(rules), seed};
   const checked = validateBattleSetup(setup),reserveIds=phase2ReserveIds(rules);const readiness=deploymentReadiness(checked,reserveIds);if(readiness.length)throw Error(readiness.join(' ')); if (!finite(seed)) throw new Error('Battle seed must be finite.');
   if (!rules || checked.teamIds.length < 2 || checked.units.some(u => !u.position&&!reserveIds.has(u.id)) || !rules.healthStatId || !checked.content.stats.some(s => s.id === rules.healthStatId) || !finite(rules.actionsPerUnit) || !Number.isInteger(rules.actionsPerUnit) || rules.actionsPerUnit < 1 || !finite(rules.moveAllowance) || rules.moveAllowance < 0 || !finite(rules.rangedRange) || rules.rangedRange < 0 || !finite(rules.meleeRange) || rules.meleeRange < 0 || !finite(rules.interactionRange) || rules.interactionRange < 0 || !finite(rules.objectivePoints) || rules.objectivePoints < 1 || !Number.isInteger(rules.objectivePoints)) throw new Error('Invalid battle rules or battle readiness.');
   if (checked.units.some(u => (u.stats[rules.healthStatId] ?? 0) <= 0)) throw new Error('All deployed units must have positive health.');
@@ -248,14 +285,31 @@ export function startBattle(setup: BattleSetup, rules: BattleRules, seed: number
   const actions = Object.fromEntries(checked.units.map(u => [u.id, alternating ? 0 : (u.teamId === teamOrder[0] ? actionLimits[u.id] : 0)]));
   const scores = Object.fromEntries(checked.teamIds.map(id => [id, 0]));
   const initiative = initiativeMode ? initiativeSnapshot(checked, rules, seed, 1) : undefined;
-  const firstInitiativeTeam = initiativeMode ? checked.units.find(u => u.id === initiative!.order[0])!.teamId : teamOrder[0];
-  const result: BattleRuntime = { schema: 'nexus.battle', version: 1, id: `${checked.id}:battle:${seed}`, setup: checked, rules: clone(rules), seed, checkIndex: 0, round: 1, teamOrder, turnIndex: Math.max(0, teamOrder.indexOf(firstInitiativeTeam)),
+  const firstInitiativeTeam = initiativeMode ? (checked.units.find(u => u.id === initiative!.order[0])?.teamId ?? teamOrder[0]) : teamOrder[0];
+  let result: BattleRuntime = { schema: 'nexus.battle', version: 1, id: `${checked.id}:battle:${seed}`, setup: checked, rules: clone(rules), seed, checkIndex: 0, round: 1, teamOrder, turnIndex: Math.max(0, teamOrder.indexOf(firstInitiativeTeam)),
     actions, actionLimits, scores, eliminated: [], ammunition: {}, objectiveOwner: null, capturedThisTurn: false, status: 'playing', winner: null, events: [], ...(alternating ? { activation: { unitIds: [], completed: [] } } : {}), ...(initiative ? {initiative} : {}) };
   if (rules.reactions) result.reactionsUsed = Object.fromEntries(checked.units.map(u => [u.id,0]));
   if(rules.milestone)result.milestone=createMilestoneBattleState(result,rules.milestone);
   const phase2Configuration = rules.phase2 ?? rules.milestone?.phase2 ?? (rules.milestone ? defaultPhase2Configuration(checked,rules.milestone.system.id,rules.milestone.system.revision) : undefined);
-  if (phase2Configuration) result.phase2=createPhase2Runtime(result, phase2Configuration);
-  pushEvent(result, 'initiative', 'Initiative determined.', initiative ? [`Seed ${seed}; round 1 tie order.`, `Direction: ${rules.initiativeDirection ?? 'highest'}.`, `Order: ${initiative.order.map(id => `${id} (${initiative.scores[id]})`).join(', ')}.`] : [`Seed ${seed}.`, `Team ${teamOrder[0]} begins.`]);
+  if (phase2Configuration) {
+    result.phase2 = createPhase2Runtime(result, phase2Configuration);
+    const readiness = scenarioReadiness(result, result.phase2);
+    if (!readiness.ready) throw Error(readiness.errors.join(' '));
+    resetSnapshot.rules.phase2 = clone(phase2Configuration);
+    result.rules.phase2 = clone(phase2Configuration);
+    result.phase2.resetSnapshot = resetSnapshot;
+    result = applyScenarioStartingState(result);
+    result = advanceReserveBoundary(result, 'battle-start', result.id);
+    result = advanceScenarioTurn(null, result);
+    for (const candidate of result.setup.units) {
+      result.actionLimits![candidate.id] = actionBudget(result, candidate.id);
+      result.actions[candidate.id] = !alternating && candidate.position && !result.eliminated.includes(candidate.id) && candidate.teamId === currentTeam(result) ? result.actionLimits![candidate.id] : 0;
+    }
+    result = reconcileMilestoneResources(result);
+  }
+  const startedInitiative = result.initiative;
+  pushEvent(result, 'initiative', 'Initiative determined.', startedInitiative ? [`Seed ${seed}; round 1 tie order.`, `Direction: ${rules.initiativeDirection ?? 'highest'}.`, `Order: ${startedInitiative.order.map(id => `${id} (${startedInitiative.scores[id]})`).join(', ')}.`] : [`Seed ${seed}.`, `Team ${teamOrder[0]} begins.`]);
+  if (result.phase2) finish(result);
   return validateBattleRuntime(result);
 }
 
@@ -288,14 +342,19 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
   const milestoneTypes=['authored','advancedMove','equipmentUse','equipmentReload','equipmentSwitch','interruptChoice','continueArea','sequenceStart','sequenceDice','sequenceResolve','morale','resourceEffect','recover','forcedMove'];
   const phase2Types=['reserveDeploy','objectiveInteract','scenarioReset'];
   if(!action||!['endTurn','move','attack','hack','interact','capture','demolish','activate','react','passReaction',...milestoneTypes,...phase2Types].includes(action.type))throw Error('Unsupported battle action.');
-  const runtime = validateBattleRuntime(input); if (runtime.status !== 'playing') throw new Error('Battle is not playing.');
-  if (phase2Types.includes(action.type)) {
+  const runtime = validateBattleRuntime(input);
+  if (action.type === 'scenarioReset') return scenarioReset(runtime, startBattle);
+  if (runtime.status !== 'playing') throw new Error('Battle is not playing.');
+  if (action.type === 'reserveDeploy' || action.type === 'objectiveInteract') {
     if (!runtime.phase2) throw Error('This battle has no linked Phase 2 scenario package.');
-    if ('actorId' in action) { assertTurn(runtime, action.actorId); active(runtime, action.actorId); }
+    if (action.type === 'objectiveInteract') { assertTurn(runtime, action.actorId); active(runtime, action.actorId); }
     const next=clone(runtime), state=next.phase2!;
-    if (action.type==='scenarioReset') { const result=scenarioReset(next,state); result.runtime.phase2=result.state; return validateBattleRuntime(result.runtime); }
-    if (action.type==='reserveDeploy') {
-      const reserveAction=action as Extract<BattleAction,{type:'reserveDeploy'}>; const result=deployReserve(next,state,reserveAction.unitId,reserveAction.zoneId); next.phase2=result.state; const arriving=next.setup.units.find(u=>u.id===reserveAction.unitId); if (!arriving) throw Error('Reserve unit was not found.'); arriving.position=result.position; pushEvent(next,action,'Reserve reinforcement arrived.',result.details); finish(next); return validateBattleRuntime(next);
+    if (action.type === 'reserveDeploy') {
+      const arrived = deployScenarioReserve(runtime, action.unitId, action.zoneId, action.position);
+      syncReserveInitiative(arrived);
+      pushEvent(arrived, action, arrived.phase2!.events.at(-1)!.summary, arrived.phase2!.events.at(-1)!.details);
+      finish(arrived);
+      return validateBattleRuntime(reconcileMilestoneResources(arrived));
     }
     const objectiveAction=action as Extract<BattleAction,{type:'objectiveInteract'}>; const result=updateObjectiveState(next,state,objectiveAction.actorId,objectiveAction.objectiveId,objectiveAction.operation,`event:${next.events.length}:objective:${objectiveAction.objectiveId}:${objectiveAction.operation}`); next.phase2=result.state; next.scores[result.teamId]=(next.scores[result.teamId]??0)+result.points; pushEvent(next,action,'Objective interaction resolved.',result.details); finish(next); return validateBattleRuntime(next);
   }
@@ -345,7 +404,7 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
   if (action.type === 'activate') throw new Error('Activation is unavailable in team mode.');
   if (action.type === 'endTurn') {
     if (alternating) {
-      if (!runtime.activation || runtime.activation.unitIds.length === 0) throw new Error('No activation is currently active.');
+      if (!runtime.activation || runtime.activation.unitIds.length === 0 && hasLivingUncompleted(runtime, currentTeam(runtime))) throw new Error('No activation is currently active.');
       const oldTeam = currentTeam(runtime), next = clone(runtime), group = [...next.activation!.unitIds];
       const activation = next.activation!;
       for (const id of group) { if (!activation.completed.includes(id)) activation.completed.push(id); next.actions[id] = 0; }
@@ -355,7 +414,7 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
         const statusTick = advanceBattleStatuses(next, oldTeam);
         next.statuses = statusTick.statuses;
       }
-      const roundFinished = next.setup.units.filter(unit => !next.eliminated.includes(unit.id)).every(unit => activation.completed.includes(unit.id));
+      const roundFinished = next.setup.units.filter(unit => unit.position && !next.eliminated.includes(unit.id)).every(unit => activation.completed.includes(unit.id)) && !pendingReserveTeam(next);
       let recoveryDetails: string[] = [];
       if (roundFinished) {
         activation.completed = []; next.round += 1; next.turnIndex = 0;
@@ -369,13 +428,14 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
       } else if (initiativeMode) {
         const nextId = initiativeQueue(next)[0];
         if (nextId) next.turnIndex = next.teamOrder.indexOf(unit(next, nextId).teamId);
+        else next.turnIndex = next.teamOrder.indexOf(pendingReserveTeam(next) ?? next.teamOrder[0]);
       } else {
         let steps = 0;
-        do { next.turnIndex = (next.turnIndex + 1) % next.teamOrder.length; steps++; } while (steps <= next.teamOrder.length && !hasLivingUncompleted(next, currentTeam(next)));
+        do { next.turnIndex = (next.turnIndex + 1) % next.teamOrder.length; steps++; } while (steps <= next.teamOrder.length && !hasLivingUncompleted(next, currentTeam(next)) && !next.setup.units.some(candidate => candidate.teamId === currentTeam(next) && next.phase2?.reserves[candidate.id]?.undeployed && !next.eliminated.includes(candidate.id)));
       }
       next.capturedThisTurn = false;
       pushEvent(next, action, 'Activation ended.', [...(initiativeMode ? [`Unit initiative activation for team ${oldTeam} ended.`, ...(next.initiative ? [`Remaining order: ${initiativeQueue(next).map(id => `${id} (${next.initiative!.scores[id]})`).join(', ') || 'none'}.`] : [])] : [`Team ${oldTeam} ended its activation.`]), ...recoveryDetails]);
-      let advanced=advanceMilestoneBoundary(reconcileMilestoneResources(next),'end-activation',`round:${next.round}:group:${group.join(',')}`,group[0],oldTeam);if(teamFinished)advanced=advanceMilestoneBoundary(advanced,'end-team-turn',`round:${advanced.round}:team:${oldTeam}`,undefined,oldTeam);if(roundFinished)advanced=advanceMilestoneBoundary(advanced,'end-round',`round:${runtime.round}`);finish(advanced); return validateBattleRuntime(reconcileMilestoneResources(advanced));
+      let advanced=advanceMilestoneBoundary(reconcileMilestoneResources(next),'end-activation',`round:${next.round}:group:${group.join(',')}`,group[0],oldTeam);if(teamFinished)advanced=advanceMilestoneBoundary(advanced,'end-team-turn',`round:${advanced.round}:team:${oldTeam}`,undefined,oldTeam);if(roundFinished)advanced=advanceMilestoneBoundary(advanced,'end-round',`round:${runtime.round}`);advanced = advanceScenarioTurn(runtime, advanced); finish(advanced); return validateBattleRuntime(reconcileMilestoneResources(advanced));
     }
     const oldTeam = currentTeam(runtime);const next = advanceBattleStatuses(runtime,oldTeam);
     next.actionLimits ??= Object.fromEntries(next.setup.units.map(candidate => [candidate.id, next.rules.actionsPerUnit]));
@@ -383,8 +443,8 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
     let steps = 0; const priorIndex = next.turnIndex; do { next.turnIndex = (next.turnIndex + 1) % next.teamOrder.length; steps += 1; } while (steps <= next.teamOrder.length && !next.setup.units.some(u => u.teamId === currentTeam(next) && !next.eliminated.includes(u.id)));
     let recoveryDetails: string[] = [];
     if (next.turnIndex <= priorIndex) { next.round += 1; if (next.reactionsUsed) for (const id of Object.keys(next.reactionsUsed)) next.reactionsUsed[id] = 0; recoveryDetails = recoverRoundResources(next); }
-    next.capturedThisTurn = false; for (const u of next.setup.units) if (u.teamId === currentTeam(next) && !next.eliminated.includes(u.id)) { next.actionLimits![u.id] = actionBudget(next, u.id); next.actions[u.id] = next.actionLimits![u.id]; }
-    pushEvent(next, action, 'Turn ended.', [`Team ${oldTeam} ended its turn.`, `Team ${currentTeam(next)} began its turn.`, ...recoveryDetails]);let advanced=advanceMilestoneBoundary(reconcileMilestoneResources(next),'end-team-turn',`round:${runtime.round}:team:${oldTeam}`,undefined,oldTeam);if(next.round>runtime.round)advanced=advanceMilestoneBoundary(advanced,'end-round',`round:${runtime.round}`); finish(advanced); return validateBattleRuntime(reconcileMilestoneResources(advanced));
+    next.capturedThisTurn = false; for (const u of next.setup.units) if (u.position && u.teamId === currentTeam(next) && !next.eliminated.includes(u.id)) { next.actionLimits![u.id] = actionBudget(next, u.id); next.actions[u.id] = next.actionLimits![u.id]; }
+    pushEvent(next, action, 'Turn ended.', [`Team ${oldTeam} ended its turn.`, `Team ${currentTeam(next)} began its turn.`, ...recoveryDetails]);let advanced=advanceMilestoneBoundary(reconcileMilestoneResources(next),'end-team-turn',`round:${runtime.round}:team:${oldTeam}`,undefined,oldTeam);if(next.round>runtime.round)advanced=advanceMilestoneBoundary(advanced,'end-round',`round:${runtime.round}`); advanced = advanceScenarioTurn(runtime, advanced); finish(advanced); return validateBattleRuntime(reconcileMilestoneResources(advanced));
   }
   assertTurn(runtime, action.actorId); const actor = active(runtime, action.actorId);
   if (alternating && !canUnitAct(runtime, action.actorId)) throw new Error('That unit is not in the active group.');

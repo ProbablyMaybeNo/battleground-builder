@@ -1,0 +1,77 @@
+import {expect, test} from '@playwright/test';
+import {battleExample} from '../src/simulation/battleExample';
+import {defaultBattleRules, startBattle} from '../src/simulation/battleRuntime';
+import {defaultPhase2Configuration} from '../src/simulation/phase2Completion';
+
+for(const width of [1440,1024]) test(`reserve preview, ownership, alternate entry, reload and reset at ${width}`, async ({page},testInfo) => {
+  await page.setViewportSize({width,height:900});
+  const errors:string[]=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+  page.on('response',response=>{if(response.status()>=400)errors.push(`${response.status()} ${response.url()}`);});
+  const setup=battleExample();setup.units[1].position=null;setup.units[2].position=null;setup.units[0].position={x:2,y:2,z:0};
+  setup.board.markers.push({id:'entry',name:'North entry',type:'deployment',x:1,y:1,w:3,d:3,color:'#ffffff',notes:''});
+  setup.board.markers.push({id:'alternate',name:'East entry',type:'deployment',x:13,y:1,w:3,d:3,color:'#ffffff',notes:''});
+  const rules=defaultBattleRules(setup);rules.phase2=defaultPhase2Configuration(setup);
+  rules.phase2.scenarios[0].reserves=[1,2].map(index=>({unitIds:[setup.units[index].id],teamId:setup.units[index].teamId,arrivalBoundary:'manual',entryZoneIds:['entry','alternate'],capacity:1,blockedArrival:'choose-entry'}));
+  const initial=startBattle(setup,rules,42);
+  await page.goto('/');
+  await expect(page.locator('body')).not.toBeEmpty();
+  await expect(page.locator('vite-error-overlay')).toHaveCount(0);
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'reserves.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(initial))});
+  const reserve=page.getByRole('region',{name:'Reserve reinforcements',exact:true});
+  await expect(reserve).toContainText('Entry zone is at capacity');
+  const confirm=reserve.getByRole('button',{name:'Confirm reserve deployment',exact:true});
+  await expect(confirm).toBeDisabled();
+  await reserve.getByLabel('Reserve unit',{exact:true}).selectOption(setup.units[2].id);
+  await reserve.getByLabel('Reserve entry zone',{exact:true}).selectOption('alternate');
+  await expect(confirm).toBeDisabled();
+  await reserve.getByLabel('Reserve unit',{exact:true}).selectOption(setup.units[1].id);
+  await expect(confirm).toBeEnabled();
+  await reserve.getByRole('button',{name:'Pick reserve position on board',exact:true}).click();
+  await expect(reserve).toContainText('Click the board to preview entry');
+  const canvas=page.locator('canvas').first();const bounds=await canvas.boundingBox();expect(bounds).not.toBeNull();
+  await canvas.click({position:{x:bounds!.width*0.8,y:bounds!.height*0.5}});
+  await expect(reserve.getByRole('button',{name:'Pick reserve position on board',exact:true})).toBeVisible();
+  for(const [axis,value] of [['X',14],['Y',2],['Z',0]] as const) {
+    const field=reserve.getByLabel(`Reserve ${axis}`,{exact:true});await field.fill(String(value));await field.press('Tab');
+  }
+  await expect(reserve).toContainText('Legal reserve entry position.');
+  await expect(confirm).toBeEnabled();
+  await reserve.scrollIntoViewIfNeeded();
+  expect(await reserve.evaluate(element=>element.scrollWidth<=element.clientWidth+1)).toBe(true);
+  await page.screenshot({path:testInfo.outputPath(`reserve-preview-${width}.png`)});
+  await confirm.click();
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  const deployed=await page.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!));
+  expect(deployed.setup.units[1].position).toEqual({x:14,y:2,z:0});
+  expect(deployed.phase2.reserves[setup.units[1].id]).toMatchObject({arrived:true,undeployed:false});
+  expect(deployed.setup.board).toEqual(setup.board);
+  await page.reload();await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('button',{name:'Load saved battle',exact:true}).click();
+  await expect(reserve.getByLabel('Reserve unit',{exact:true})).toHaveValue(setup.units[2].id);
+  await page.getByRole('button',{name:'Pause',exact:true}).click();
+  await page.getByRole('button',{name:'Reset scenario snapshot',exact:true}).click();
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  const reset=await page.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!));
+  expect(reset).toEqual(initial);
+  await expect(reserve.getByLabel('Reserve unit',{exact:true})).toHaveValue(setup.units[1].id);
+  expect(errors).toEqual([]);
+});
+
+test('automatic blocked elimination and finished-battle reset are visible without an active actor', async ({page})=>{
+  const setup=battleExample();const rules=defaultBattleRules(setup);rules.phase2=defaultPhase2Configuration(setup);
+  setup.units[0].position={x:9,y:9,z:0};setup.units[1].position=null;
+  rules.phase2.scenarios[0].reserves=[{unitIds:[setup.units[1].id],teamId:'cyan',arrivalBoundary:'battle-start',entryZoneIds:['demo-objective'],capacity:1,blockedArrival:'eliminate'}];
+  const runtime=startBattle(setup,rules,42);runtime.status='finished';
+  await page.goto('/');await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'blocked.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});
+  await page.getByText(/Phase 2 event log/).click();
+  await expect(page.getByText('Blocked reserve eliminated.',{exact:false})).toBeVisible();
+  await page.getByRole('button',{name:'Reset scenario snapshot',exact:true}).click();
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  const reset=await page.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!));
+  expect(reset.status).toBe('playing');expect(reset.eliminated).toContain(setup.units[1].id);
+  expect(reset.phase2.events.filter((event:{summary:string})=>event.summary==='Blocked reserve eliminated.')).toHaveLength(1);
+});

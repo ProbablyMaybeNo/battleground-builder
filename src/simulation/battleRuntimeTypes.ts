@@ -49,9 +49,9 @@ export type BattleAction =
  | {type:'resourceEffect';actorId:string;effect:BattleResourceEffect}
  | {type:'recover';actorId:string}
  | {type:'forcedMove';actorId:string;targetId:string;ruleId:string}
- | {type:'reserveDeploy';actorId:string;unitId:string;zoneId:string}
+ | {type:'reserveDeploy';actorId?:string;unitId:string;zoneId:string;position?:UnitPosition}
  | {type:'objectiveInteract';actorId:string;objectiveId:string;operation:'capture'|'pickup'|'drop'|'deliver'|'hold'|'contest'}
- | {type:'scenarioReset';actorId:string}
+ | {type:'scenarioReset';actorId?:string}
  | {type:'endTurn'};
 export interface BattleEvent {
  seq:number;round:number;teamId:string;action:BattleAction|string;summary:string;
@@ -66,7 +66,7 @@ export interface BattleRuntime {
  status:'playing'|'paused'|'finished';winner:string|null;events:BattleEvent[];
  statuses?:Record<string,Record<string,{value:number;remaining:number|null}>>;
  activation?:{unitIds:string[];completed:string[]};
- initiative?:{order:string[];scores:Record<string,number>};
+ initiative?:{order:string[];scores:Record<string,number>;arrivals?:string[]};
  reaction?:{triggerActorId:string;trigger:'move'|'attack';eligible:string[];index:number};
  reactionsUsed?:Record<string,number>;
  milestone?:MilestoneBattleState;

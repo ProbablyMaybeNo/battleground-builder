@@ -122,15 +122,18 @@ export function validateRuntimeFields(candidate: BattleRuntime): void {
     if (!record(candidate.initiative) || !Array.isArray(candidate.initiative.order) || !record(candidate.initiative.scores)) fail('initiative-unit mode requires initiative state.');
     const initiative = candidate.initiative!;
     for (const unit of candidate.setup.units) if (!finite(unit.stats[candidate.rules.initiativeStatId!])) fail(`Unit ${unit.id} is missing initiative stat ${candidate.rules.initiativeStatId}.`);
-    exactKeys(initiative as unknown as Record<string, unknown>, ['order','scores'], 'initiative');
+    exactKeys(initiative as unknown as Record<string, unknown>, ['order','scores','arrivals'], 'initiative');
     const order = initiative.order;
     if (new Set(order).size !== order.length || order.some(id => typeof id !== 'string' || !unitIds.has(id))) fail('initiative.order contains invalid or duplicate units.');
     exactKeys(initiative.scores, order, 'initiative.scores');
     for (const id of order) if (!finite(initiative.scores[id])) fail(`initiative.scores.${id} must be finite.`);
-    const tieOrder = seededOrder(candidate.setup.units.map(unit => unit.id).filter(id => order.includes(id)), (candidate.seed + Math.imul(candidate.round, 2654435761)) >>> 0);
+    const arrivals = initiative.arrivals ?? [];
+    if (!Array.isArray(arrivals) || new Set(arrivals).size !== arrivals.length || arrivals.some(id => !order.includes(id) || !candidate.phase2?.reserves[id]?.arrived)) fail('initiative.arrivals must reference unique arrived reserves.');
+    const frozenOrder = order.filter(id => !arrivals.includes(id));
+    const tieOrder = seededOrder(candidate.setup.units.map(unit => unit.id).filter(id => frozenOrder.includes(id)), (candidate.seed + Math.imul(candidate.round, 2654435761)) >>> 0);
     const tieIndex = new Map(tieOrder.map((id, index) => [id, index]));
     const direction = candidate.rules.initiativeDirection ?? 'highest';
-    const expected = [...order].sort((a,b) => (direction === 'highest' ? initiative.scores[b] - initiative.scores[a] : initiative.scores[a] - initiative.scores[b]) || tieIndex.get(a)! - tieIndex.get(b)!);
+    const expected = [...frozenOrder].sort((a,b) => (direction === 'highest' ? initiative.scores[b] - initiative.scores[a] : initiative.scores[a] - initiative.scores[b]) || tieIndex.get(a)! - tieIndex.get(b)!).concat(arrivals);
     if (expected.some((id,index) => order[index] !== id)) fail('initiative.order does not match frozen scores and tie order.');
     const completed = new Set(candidate.activation?.completed ?? []);
     for (const unit of candidate.setup.units) if (!order.includes(unit.id) && !candidate.eliminated.includes(unit.id) && unit.position !== null) fail(`initiative.order is missing living unit ${unit.id}.`);
@@ -181,15 +184,15 @@ export function validateRuntimeFields(candidate: BattleRuntime): void {
       } else if (activeIds.length !== 1) fail('Unit activation must contain one unit.');
     }
     if (turnMode === 'alternating-squad') {
-      for (const unit of candidate.setup.units.filter(u => u.squadId && !candidate.eliminated.includes(u.id))) {
-        const peers = candidate.setup.units.filter(u => u.teamId === unit.teamId && u.squadId === unit.squadId && !candidate.eliminated.includes(u.id));
+      for (const unit of candidate.setup.units.filter(u => u.position && u.squadId && !candidate.eliminated.includes(u.id))) {
+        const peers = candidate.setup.units.filter(u => u.teamId === unit.teamId && u.squadId === unit.squadId && u.position && !candidate.eliminated.includes(u.id));
         if (peers.some(u => completedIds.includes(u.id)) && peers.some(u => !completedIds.includes(u.id))) fail('Completed squad is incomplete.');
       }
     }
     if (turnMode === 'initiative-unit') {
       const completed = new Set(completedIds);
       const nextId = activeIds[0] ?? candidate.initiative!.order.find(id => { const u=candidate.setup.units.find(unit=>unit.id===id)!; return !completed.has(id) && u.position !== null && !candidate.eliminated.includes(id); });
-      if (candidate.status !== 'finished' && !nextId) fail('Initiative queue has no eligible activation.');
+      if (candidate.status !== 'finished' && !nextId && !candidate.setup.units.some(unit => candidate.phase2?.reserves[unit.id]?.undeployed && !candidate.eliminated.includes(unit.id))) fail('Initiative queue has no eligible activation.');
       if (nextId && candidate.setup.units.find(u=>u.id===nextId)!.teamId !== candidate.teamOrder[candidate.turnIndex]) fail('turnIndex does not match the next initiative unit.');
       if (activeIds.length && activeIds[0] !== nextId) fail('Only the next initiative unit may be active.');
     } else if (!activeIds.length && candidate.status !== 'finished' && !candidate.setup.units.some(u=>u.teamId===candidate.teamOrder[candidate.turnIndex] && !candidate.eliminated.includes(u.id) && !completedIds.includes(u.id))) fail('Current team has no eligible activation.');

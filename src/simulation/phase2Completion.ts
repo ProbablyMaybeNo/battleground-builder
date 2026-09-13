@@ -6,8 +6,9 @@
  * products. Nothing in here chooses an action or performs a simulation.
  */
 import type { Board, Marker } from '../domain/model';
+import { validateBattleSetup } from './deployment';
 import type { BattleSetup, DeployedUnit, UnitPosition } from './deployment';
-import type { BattleRuntime, BattleAction } from './battleRuntimeTypes';
+import type { BattleRuntime, BattleAction, BattleRules } from './battleRuntimeTypes';
 
 export const PHASE2_SCHEMA = 'nexus.phase2' as const;
 export const PHASE2_VERSION = 1 as const;
@@ -170,17 +171,20 @@ export interface Phase2RuntimeState {
   configuration: Phase2Configuration;
   scenarioId: string;
   initialSetup: BattleSetup;
+  resetSnapshot?: {setup: BattleSetup; rules: BattleRules; seed: number};
   terrain: Record<string, TerrainRuntimeState>;
   hazardEnabled: Record<string, boolean>;
   environment: Record<string, { enabled: boolean; remaining: number | null }>;
   objectives: Record<string, ObjectiveRuntimeState>;
-  reserves: Record<string, { reserve: boolean; undeployed: boolean; arrived: boolean }>;
+  reserves: Record<string, { reserve: boolean; undeployed: boolean; arrived: boolean; available?: boolean }>;
   score: Record<string, number>;
   scoringHistory: Array<{ objectiveId: string; teamId: string; points: number; eventKey: string }>;
   events: Phase2Event[];
   boundaryKeys: string[];
   lastProgressRound: number;
 }
+
+import { validateScenarioDefinitions } from './scenarioRuntime';
 
 const clone = <T>(value: T): T => structuredClone(value);
 const text = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
@@ -190,7 +194,7 @@ const markers = (board: Board): Marker[] => board.markers;
 
 function fail(message: string): never { throw new Error(`Invalid Phase 2 configuration: ${message}`); }
 
-export function validatePhase2Configuration(value: unknown, setup?: Pick<BattleSetup, 'board' | 'teamIds' | 'content'>): Phase2Configuration {
+export function validatePhase2Configuration(value: unknown, setup?: Pick<BattleSetup, 'board' | 'teamIds' | 'content'> & Partial<Pick<BattleSetup, 'units'>>): Phase2Configuration {
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail('expected an object');
   const c = clone(value as Phase2Configuration);
   if (c.schema !== PHASE2_SCHEMA || c.version !== PHASE2_VERSION || !text(c.id) || !text(c.name) || !Number.isInteger(c.revision) || c.revision < 1) fail('expected a named version 1 package with a positive revision');
@@ -229,6 +233,7 @@ export function validatePhase2Configuration(value: unknown, setup?: Pick<BattleS
       for (const rule of scenario.deployment) if (!setup.teamIds.includes(rule.teamId)) fail(`deployment rule references team ${rule.teamId}`);
     }
   }
+  validateScenarioDefinitions(c, setup);
   return c;
 }
 
@@ -236,8 +241,7 @@ export function defaultPhase2Configuration(setup: BattleSetup, systemId = 'start
   const terminal = setup.board.markers.find(marker => marker.type === 'terminal');
   const door = setup.board.elements.find(element => element.type === 'doorway');
   const objective = setup.board.markers.find(marker => marker.type === 'objective');
-  const firstZone = setup.board.markers.find(marker => marker.type === 'deployment');
-  const scenario: ScenarioDefinition = { id: 'standard-scenario', version: 1, name: 'Standard manual scenario', boardId: setup.id, systemId, systemVersion, deployment: setup.teamIds.map((teamId, order) => ({zoneId: firstZone?.id ?? 'board:ground', teamId, order, minUnits: 0, maxUnits: 500, allowReserves: true})), startingResources: {}, startingStatuses: [], reserves: [], roundLimit: 0, resettable: true };
+  const scenario: ScenarioDefinition = { id: 'standard-scenario', version: 1, name: 'Standard manual scenario', boardId: setup.id, systemId, systemVersion, deployment: setup.teamIds.map((teamId, order) => ({zoneId: 'board:ground', teamId, order, minUnits: 0, maxUnits: 500, allowReserves: true})), startingResources: {}, startingStatuses: [], reserves: [], roundLimit: 0, resettable: true };
   return validatePhase2Configuration({schema: PHASE2_SCHEMA, version: 1, id: crypto.randomUUID(), revision: 1, name: 'Phase 2 scenario package', systemId, systemVersion, terrainLinks: terminal && door ? [{id: 'terminal-door-link', name: 'Terminal unlocks door', sourceId: terminal.id, trigger: 'hack', targetId: door.id, requiresSuccess: true, uses: null, cost: 0, effects: [{type: 'state', targetId: door.id, patch: {locked: false, open: true}}]}] : [], hazards: [], environment: [], scenarios: [scenario], activeScenarioId: scenario.id, objectives: objective ? [{id: objective.id, name: objective.name, markerId: objective.id, kind: 'capture', points: 1, interactionRange: 2, scoreBoundary: 'interaction', contestedBlocksScore: true}] : [], victory: {mode: 'any', threshold: 1, elimination: true, survival: true, extraction: false, drawOnSimultaneous: true, noProgressRounds: null} }, setup);
 }
 
@@ -252,8 +256,8 @@ export function createPhase2Runtime(runtime: BattleRuntime, configurationInput: 
   for (const [id, state] of Object.entries(runtime.setup.spatial?.states ?? {})) terrain[id] = clone(state);
   for (const link of configuration.terrainLinks) for (const effect of link.effects) if (!terrain[effect.targetId]) terrain[effect.targetId] = {};
   const objectives = Object.fromEntries(configuration.objectives.map(objective => [objective.id, {ownerId: null, carrierId: null, contested: false, heldBy: null, delivered: false} satisfies ObjectiveRuntimeState]));
-  const reserves = Object.fromEntries(runtime.setup.units.map(unit => [unit.id, {reserve: false, undeployed: !unit.position, arrived: !!unit.position}]));
-  for (const reserve of scenario.reserves) for (const unitId of reserve.unitIds) if (reserves[unitId]) reserves[unitId] = {reserve: true, undeployed: true, arrived: false};
+  const reserves: Phase2RuntimeState['reserves'] = Object.fromEntries(runtime.setup.units.map(unit => [unit.id, {reserve: false, undeployed: !unit.position, arrived: !!unit.position}]));
+  for (const reserve of scenario.reserves) for (const unitId of reserve.unitIds) if (reserves[unitId]) reserves[unitId] = {reserve: true, undeployed: true, arrived: false, available: reserve.arrivalBoundary === 'manual'};
   const state: Phase2RuntimeState = {schema: 'nexus.phase2_runtime', version: 1, configuration, scenarioId: scenario.id, initialSetup: clone(runtime.setup), terrain, hazardEnabled: Object.fromEntries(configuration.hazards.map(hazard => [hazard.id, true])), environment: Object.fromEntries(configuration.environment.map(item => [item.id, {enabled: item.enabled, remaining: item.duration}])), objectives, reserves, score: Object.fromEntries(runtime.teamOrder.map(team => [team, 0])), scoringHistory: [], events: [], boundaryKeys: [], lastProgressRound: runtime.round};
   phaseEvent(state, runtime, 'scenario', `Scenario ${scenario.name} started.`, [`Board snapshot ${runtime.setup.board.name}; system ${configuration.systemId} r${configuration.systemVersion}.`, `Reset is ${scenario.resettable ? 'available' : 'disabled'}.`]);
   return state;
@@ -265,7 +269,21 @@ export function validatePhase2Runtime(runtime: BattleRuntime): void {
   if (state.schema !== 'nexus.phase2_runtime' || state.version !== 1) throw Error('Invalid Phase 2 runtime schema.');
   validatePhase2Configuration(state.configuration, runtime.setup);
   if (!state.configuration.scenarios.some(scenario => scenario.id === state.scenarioId)) throw Error('Phase 2 runtime references a missing scenario.');
-  for (const unit of runtime.setup.units) if (!state.reserves[unit.id]) throw Error(`Phase 2 reserve state is missing ${unit.id}.`);
+  const reserveIds = new Set(state.configuration.scenarios.find(scenario => scenario.id === state.scenarioId)!.reserves.flatMap(rule => rule.unitIds));
+  if (state.scenarioId !== state.configuration.activeScenarioId) throw Error('Phase 2 active scenario does not match its runtime.');
+  for (const unit of runtime.setup.units) {
+    const live = state.reserves?.[unit.id];
+    if (!live || [live.reserve, live.undeployed, live.arrived].some(value => typeof value !== 'boolean') || (live.available !== undefined && typeof live.available !== 'boolean')) throw Error(`Invalid reserve state for ${unit.id}.`);
+    if (live.reserve !== reserveIds.has(unit.id)) throw Error(`Reserve membership does not match ${unit.id}.`);
+    if (live.reserve && (live.undeployed && (live.arrived || unit.position !== null || runtime.eliminated.includes(unit.id)) || !live.undeployed && !live.arrived && !runtime.eliminated.includes(unit.id) || live.arrived && !runtime.eliminated.includes(unit.id) && !unit.position)) throw Error(`Reserve arrival state does not match ${unit.id}.`);
+    if (live.available && (!live.undeployed || !live.reserve)) throw Error(`Reserve availability does not match ${unit.id}.`);
+  }
+  if (!Array.isArray(state.boundaryKeys) || state.boundaryKeys.some(key => !text(key)) || new Set(state.boundaryKeys).size !== state.boundaryKeys.length) throw Error('Invalid scenario boundary ledger.');
+  if (state.resetSnapshot) {
+    const snapshot = state.resetSnapshot;
+    const original = validateBattleSetup(snapshot.setup);
+    if (!snapshot.rules || !Number.isInteger(snapshot.seed) || snapshot.seed < 0 || snapshot.seed > 2147483647 || original.id !== runtime.setup.id) throw Error('Invalid scenario reset snapshot.');
+  }
   for (const objective of state.configuration.objectives) {
     const live = state.objectives[objective.id];
     if (!live) throw Error(`Phase 2 objective state is missing ${objective.id}.`);
@@ -322,16 +340,9 @@ export function applyHazards(runtime: BattleRuntime, stateInput: Phase2RuntimeSt
   const ordered = [...hazards].sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id)); const damage = ordered.reduce((sum, hazard) => sum + (hazard.stacking === 'additive' ? hazard.damage : sum ? 0 : hazard.damage), 0); const movementCost = ordered.reduce((sum, hazard) => sum + hazard.movementCost, 0); if (ordered.length) { for (const hazard of ordered) details.push(`${hazard.name}: +${hazard.damage} damage, +${hazard.movementCost} movement cost.`); phaseEvent(state, runtime, 'hazard', `Hazards applied to ${unit.profileSnapshot.name}.`, details); } return {state, damage, movementCost, hazardIds: ordered.map(hazard => hazard.id), details};
 }
 
-export interface ScenarioReadiness {ready: boolean; errors: string[]; warnings: string[];}
-export function scenarioReadiness(runtime: BattleRuntime, state: Phase2RuntimeState): ScenarioReadiness { const scenario = state.configuration.scenarios.find(item => item.id === state.scenarioId); if (!scenario) return {ready: false, errors: ['Scenario definition is missing.'], warnings: []}; const errors: string[] = [], warnings: string[] = []; for (const rule of scenario.deployment) { const teamUnits = runtime.setup.units.filter(unit => unit.teamId === rule.teamId && unit.position); if (teamUnits.length < rule.minUnits) errors.push(`${rule.teamId} needs at least ${rule.minUnits} deployed unit(s).`); if (teamUnits.length > rule.maxUnits) errors.push(`${rule.teamId} exceeds the ${rule.maxUnits}-unit deployment limit.`); if (rule.zoneId !== 'board:ground' && !markerFor(runtime.setup, rule.zoneId)) errors.push(`Deployment zone ${rule.zoneId} is missing.`); } for (const unit of runtime.setup.units) if (state.reserves[unit.id]?.reserve && unit.position) warnings.push(`${unit.profileSnapshot.name} is marked reserve but already deployed.`); return {ready: errors.length === 0, errors, warnings}; }
-
-export function deployReserve(runtime: BattleRuntime, stateInput: Phase2RuntimeState, unitId: string, zoneId: string): {state: Phase2RuntimeState; position: UnitPosition; details: string[]} {
-  const state = clone(stateInput), unit = runtime.setup.units.find(candidate => candidate.id === unitId), zone = markerFor(runtime.setup, zoneId); if (!unit || !state.reserves[unitId]?.reserve) throw Error('Unit is not in reserve.'); if (!zone) throw Error(`Entry zone ${zoneId} was not found.`); if (!state.reserves[unitId].undeployed) throw Error('Reserve unit has already arrived.'); const occupants = runtime.setup.units.filter(candidate => candidate.position && candidate.position.x >= zone.x && candidate.position.x <= zone.x + zone.w && candidate.position.y >= zone.y && candidate.position.y <= zone.y + zone.d); const scenario = state.configuration.scenarios.find(item => item.id === state.scenarioId)!; const rule = scenario.reserves.find(candidate => candidate.unitIds.includes(unitId)); if (rule && occupants.length >= rule.capacity) { if (rule.blockedArrival === 'eliminate') throw Error('Entry zone is full; this reserve is eliminated by the scenario policy.'); throw Error('Entry zone is full; choose another legal entry zone.'); } const position = {x: zone.x + Math.min(zone.w / 2, Math.max(unit.baseDiameter / 2, .5)), y: zone.y + Math.min(zone.d / 2, Math.max(unit.baseDiameter / 2, .5)), z: 0}; state.reserves[unitId] = {reserve: true, undeployed: false, arrived: true}; const details = [`${unit.profileSnapshot.name} entered from reserve at ${zone.name}.`]; phaseEvent(state, runtime, 'reserve', 'Reserve reinforcement arrived.', details); return {state, position, details};
-}
+export { scenarioReadiness } from './scenarioRuntime';
 
 export { updateObjectiveState } from './objectiveInteractions';
-
-export function scenarioReset(runtime: BattleRuntime, stateInput: Phase2RuntimeState): {runtime: BattleRuntime; state: Phase2RuntimeState} { const state = clone(stateInput), next = clone(runtime); next.setup = clone(state.initialSetup); next.eliminated = []; next.scores = Object.fromEntries(next.teamOrder.map(team => [team, 0])); next.round = 1; next.turnIndex = 0; next.actions = Object.fromEntries(next.setup.units.map(unit => [unit.id, next.rules.actionsPerUnit])); next.status = 'playing'; next.winner = null; next.events = []; state.terrain = clone(state.initialSetup.spatial?.states ?? {}); state.score = Object.fromEntries(next.teamOrder.map(team => [team, 0])); state.scoringHistory = []; state.events = []; state.boundaryKeys = []; state.objectives = Object.fromEntries(state.configuration.objectives.map(objective => [objective.id, {ownerId: null, carrierId: null, contested: false, heldBy: null, delivered: false}])); phaseEvent(state, next, 'scenario', 'Scenario reset to its original snapshot.', [`${next.setup.units.length} unit state(s) restored.`]); return {runtime: next, state}; }
 
 export function phase2Victory(runtime: BattleRuntime, state: Phase2RuntimeState): {status: 'playing'|'finished'; winner: string|null; tie: boolean; explanation: string[]} { const totals = state.score, highest = Math.max(...Object.values(totals), 0), leaders = Object.keys(totals).filter(team => totals[team] === highest), threshold = state.configuration.victory.threshold ?? Infinity, objectiveWin = highest >= threshold && threshold !== Infinity; const elimination = state.configuration.victory.elimination ? runtime.teamOrder.filter(team => runtime.setup.units.some(unit => unit.teamId === team && !runtime.eliminated.includes(unit.id))).length <= 1 : false; const tie = leaders.length !== 1 && (objectiveWin || elimination); return {status: objectiveWin || elimination ? 'finished' : 'playing', winner: tie ? null : objectiveWin || elimination ? leaders[0] ?? null : null, tie, explanation: [`Scores: ${Object.entries(totals).map(([team, score]) => `${team} ${score}`).join(', ') || 'none'}.`, objectiveWin ? `Threshold ${threshold} reached.` : elimination ? 'Elimination condition reached.' : 'Victory conditions remain unresolved.']}; }
 
