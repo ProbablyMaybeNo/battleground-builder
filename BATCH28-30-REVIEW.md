@@ -52,3 +52,7 @@ Server stop/start and page reload do not prove an operating-system restart. Actu
 | 24.1-24.3 | This reconciliation; three distinct frozen reference contracts, real-Python manual command stories, supported authoring/import and existing combat/area/reaction/elevation UI matrix | Verified coverage is explicitly split between command integration and interface workflows |
 | 24.4-24.6 | Final suites, supported operations, quickstart, fixtures, evidence and source archive/hash manifest | Release evidence provided |
 | 24.7 | User acceptance before Phase 3 | Pending; Phase 3 remains unstarted |
+
+## Release snapshot
+
+Implementation commit: `440d38f`. The recoverable source archive is `verification/battleground-phase2-440d38f.zip`; its SHA-256, size, source revision and integrity result are recorded in `verification/phase2-release-manifest.json`. The manifest is outside the archive to avoid self-referential hashes. Extract to a new directory and use the included launch script to restore dependencies and build. No Phase 3 work or remote push is included.

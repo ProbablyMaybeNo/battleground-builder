@@ -1,0 +1,17 @@
+{
+  "schema": "battleground.phase2-release",
+  "version": 1,
+  "sourceCommit": "440d38fe1fd065f9e90870e846ee4441818be945",
+  "branch": "Build",
+  "archive": "verification/battleground-phase2-440d38f.zip",
+  "archiveBytes": 212989491,
+  "sha256": "9cf057b990b9a5aed64afcdf69fbc14fd946c98ffd8e829dba0cf4e25cbef243",
+  "archiveEntries": 1263,
+  "integrity": "all CRC checks passed",
+  "restore": "Extract to a new folder, then run Start-Battleground.ps1. The archive excludes installed dependencies and generated dist assets.",
+  "note": "This manifest is intentionally outside the source archive. The later manifest commit does not change application code.",
+  "outstanding": [
+    "Actual computer restart verification",
+    "User acceptance before Phase 3"
+  ]
+}
