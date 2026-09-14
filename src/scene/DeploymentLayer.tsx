@@ -1,3 +1,4 @@
+import {useCombat} from '../state/combat';
 import {Line} from '@react-three/drei';
 import {useSpatial} from '../state/spatial';
 import {useEffect,useState} from 'react';
@@ -14,6 +15,7 @@ import {UnitToken,type TokenPosition} from './UnitTokens';
 export default function DeploymentLayer(){
  const active=useBattle(s=>s.active),setup=useBattle(s=>s.setup),selected=useBattle(s=>s.selectedId),placing=useBattle(s=>s.placingId);
  const spatial=useSpatial();
+ const reserve=useCombat(state=>state.reservePlacement);
  const {camera,gl,scene}=useThree();
  const [ghost,setGhost]=useState<{position:TokenPosition;error:string|null}|null>(null);
  useEffect(()=>{setGhost(null);},[active,placing]);
@@ -45,6 +47,7 @@ export default function DeploymentLayer(){
    const click=Math.hypot(e.clientX-down.x,e.clientY-down.y)<5;down=null;
    if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
    if(!click)return;const p=point(e),s=useBattle.getState();if(!p||!s.setup)return;
+   if(useCombat.getState().reservePlacement?.armed){useCombat.getState().previewReserveAt(p);setGhost(null);return;}
    if(useSpatial.getState().armed){useSpatial.getState().previewAt(p);setGhost(null);return;}
    if(s.placingId){s.place(p.x,p.y);setGhost(null);return;}
    scene.updateMatrixWorld(true);let id:string|null=null;
@@ -52,7 +55,7 @@ export default function DeploymentLayer(){
    s.select(id);if(id)useEditor.setState({panel:'battle'});
   };
   const cancel=()=>{const id=down?.id;down=null;setGhost(null);if(id!==undefined&&canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);};
-  const key=(e:KeyboardEvent)=>{if(e.key==='Escape')useSpatial.getState().clear();};window.addEventListener('keydown',key);
+  const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){useSpatial.getState().clear();useCombat.getState().armReserve(false);}};window.addEventListener('keydown',key);
   canvas.addEventListener('pointerdown',start,true);canvas.addEventListener('pointermove',update);canvas.addEventListener('pointerup',end);canvas.addEventListener('pointerleave',cancel);canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',cancel);window.addEventListener('blur',cancel);
   return()=>{cancel();window.removeEventListener('keydown',key);canvas.removeEventListener('pointerdown',start,true);canvas.removeEventListener('pointermove',update);canvas.removeEventListener('pointerup',end);canvas.removeEventListener('pointerleave',cancel);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('lostpointercapture',cancel);window.removeEventListener('blur',cancel);};
  },[active,camera,gl,scene]);
@@ -69,6 +72,7 @@ export default function DeploymentLayer(){
   {spatial.sight?.rays.map((r,i)=><Line key={i} points={[[r.from.x,r.from.z,r.from.y],[r.to.x,r.to.z,r.to.y]]} color={!spatial.sight?.inRange?"#e9b96a":r.clear?"#6bf5ee":"#ff634d"} lineWidth={1.5} dashed dashSize={.2} gapSize={.1}/>)}
   {spatial.destination&&selected&&(()=>{const u=setup.units.find(u=>u.id===selected);return u?<UnitToken unit={displayUnit(u)} position={spatial.destination} preview invalid={!spatial.preview?.legal}/>:null;})()}
   {setup.units.filter(u=>u.position).map(u=><UnitToken key={u.id} unit={displayUnit(u)} position={u.position!} selected={u.id===selected}/>) }
+  {reserve&&(()=>{const unit=setup.units.find(unit=>unit.id===reserve.unitId);return unit&&!unit.position?<UnitToken unit={displayUnit(unit)} position={reserve.position} preview invalid={!!reserve.error}/>:null;})()}
   {ghost&&armed&&<><UnitToken unit={displayUnit(armed)} position={ghost.position} preview invalid={!!ghost.error}/><Html position={[ghost.position.x,ghost.position.z+armed.silhouette+.5,ghost.position.y]} center style={{pointerEvents:'none'}} zIndexRange={[4,0]}><div className={`dimension-label ${ghost.error?'invalid':''}`} style={{transform:'translate(12px,-42px)',maxWidth:240,whiteSpace:'normal'}} data-testid="unit-placement-preview">{armed.profileSnapshot.name}<span>{ghost.error??'CLICK TO DEPLOY'}</span></div></Html></>}
  </>;
 }

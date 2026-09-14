@@ -1,3 +1,4 @@
+import {scenarioPathEffects} from './scenarioSpatial';
 import type { Board, Rect } from '../domain/model';
 import type { BattleSetup, DeployedUnit, UnitPosition } from './deployment';
 import { footprintBounds, footprintCoveredByRects, footprintOverlaps, footprintPolygon, polygonsOverlap, translatePolygon, type FootprintSpec } from './footprint';
@@ -194,7 +195,7 @@ function segmentLegal(setup: BattleSetup, unit: DeployedUnit, a: UnitPosition, b
 
 function terrainCost(setup: BattleSetup, unit: DeployedUnit, path: UnitPosition[], config: SpatialConfig): { cost: number; dangerous: boolean } {
   const geometry = buildSpatialGeometry(setup.board, config);
-  let cost = 0, dangerous = false;
+  let cost = scenarioPathEffects(setup.board, config, path).cost, dangerous = false;
   for (let i = 1; i < path.length; i += 1) {
     const status = segmentLegal(setup, unit, path[i - 1], path[i], config, geometry);
     if (!status.legal) return { cost: Infinity, dangerous };

@@ -1,3 +1,4 @@
+import type {ScenarioSpatialEffects} from './scenarioSpatial';
 import type {Board, Element, Rect, Structure, StructureKind} from '../domain/model';
 import {elevation, footprintTiles} from '../domain/model';
 
@@ -9,6 +10,7 @@ export interface SpatialConfig {
  profiles: Record<string, TerrainProfile>;
  states: Record<string, TerrainState>;
  links: AccessLink[];
+ scenario?: ScenarioSpatialEffects;
 }
 
 export interface TerrainProfile {
@@ -30,6 +32,8 @@ export interface TerrainState {
  destroyed?: boolean;
  durability?: number;
  used?: boolean;
+ enabled?: boolean;
+ ownerId?: string|null;
 }
 
 export interface AccessLink {
@@ -121,9 +125,10 @@ export function defaultSpatialConfig(board: Board): SpatialConfig {
 
 function parseState(value: unknown, path: string): TerrainState {
  const object = record(value, path);
- exact(object, ['open', 'locked', 'destroyed', 'durability', 'used'], path);
+ exact(object, ['open', 'locked', 'destroyed', 'durability', 'used', 'enabled', 'ownerId'], path);
  const result: TerrainState = {};
- for (const key of ['open', 'locked', 'destroyed', 'used'] as const) if (object[key] !== undefined) result[key] = bool(object[key], `${path}.${key}`);
+ for (const key of ['open', 'locked', 'destroyed', 'used', 'enabled'] as const) if (object[key] !== undefined) result[key] = bool(object[key], `${path}.${key}`);
+ if (object.ownerId !== undefined) result.ownerId = object.ownerId === null ? null : text(object.ownerId, `${path}.ownerId`);
  if (object.durability !== undefined) result.durability = numberIn(object.durability, `${path}.durability`, 0, MAX_BUDGET);
  return result;
 }
@@ -138,7 +143,7 @@ function parsePoint(value: unknown, path: string, board: Board): {x: number; y: 
 export function validateSpatialConfig(value: unknown, board: Board): SpatialConfig {
  const defaults = defaultSpatialConfig(board);
  const input = value === undefined || value === null ? {} : record(value, '$.spatial');
- exact(input, ['distance', 'gridSize', 'mode', 'budget', 'profiles', 'states', 'links'], '$.spatial');
+ exact(input, ['distance', 'gridSize', 'mode', 'budget', 'profiles', 'states', 'links', 'scenario'], '$.spatial');
  const distance = input.distance === undefined ? defaults.distance : input.distance;
  if (distance !== 'euclidean' && distance !== 'manhattan' && distance !== 'chebyshev') throw new Error('$.spatial.distance: unsupported distance policy');
  const mode = input.mode === undefined ? defaults.mode : input.mode;
@@ -176,7 +181,15 @@ export function validateSpatialConfig(value: unknown, board: Board): SpatialConf
    links.push({id, name: text(object.name, `${path}.name`), from: parsePoint(object.from, `${path}.from`, board), to: parsePoint(object.to, `${path}.to`, board), cost: numberIn(object.cost, `${path}.cost`, 0, MAX_BUDGET), enabled: bool(object.enabled, `${path}.enabled`)});
   });
  }
- return {distance, gridSize, mode, budget, profiles, states, links};
+ let scenario:ScenarioSpatialEffects|undefined;
+ if(input.scenario!==undefined){
+  const value=record(input.scenario,'$.spatial.scenario');exact(value,['movementCostAdd','sightRangeMultiplier','hazards'],'$.spatial.scenario');
+  if(!Array.isArray(value.hazards)||value.hazards.length>64)throw Error('Invalid scenario hazards.');
+  const ids=new Set<string>();
+  const hazards=value.hazards.map((raw,index)=>{const h=record(raw,`scenario.hazards[${index}]`);exact(h,['id','markerId','movementCost','priority','stacking'],'scenario hazard');const id=text(h.id,'hazard.id'),markerId=text(h.markerId,'hazard.markerId');if(ids.has(id)||!board.markers.some(marker=>marker.id===markerId)||!['highest','additive'].includes(String(h.stacking)))throw Error('Invalid scenario hazard reference or stacking.');ids.add(id);return {id,markerId,movementCost:numberIn(h.movementCost,'hazard.movementCost',0,1000),priority:numberIn(h.priority,'hazard.priority',-1000,1000),stacking:h.stacking as 'highest'|'additive'};});
+  scenario={movementCostAdd:numberIn(value.movementCostAdd,'scenario.movementCostAdd',0,64000),sightRangeMultiplier:numberIn(value.sightRangeMultiplier,'scenario.sightRangeMultiplier',0.000001,1000000),hazards};
+ }
+ return {distance, gridSize, mode, budget, profiles, states, links,...(scenario?{scenario}:{})};
 }
 
 interface Edge {a: {x: number; y: number}; b: {x: number; y: number}; side: 'north'|'east'|'south'|'west'}
@@ -205,7 +218,7 @@ function pointAlong(a: {x: number; y: number}, b: {x: number; y: number}, point:
  return {a: {x: cx - dx * half / length, y: cy - dy * half / length}, b: {x: cx + dx * half / length, y: cy + dy * half / length}};
 }
 function floorHeight(structure: Structure): number { return structure.floors > 0 ? structure.height / structure.floors : structure.height; }
-function destroyed(config: SpatialConfig, id: string): boolean { return config.states[id]?.destroyed === true; }
+function destroyed(config: SpatialConfig, id: string): boolean { return config.states[id]?.destroyed === true || config.states[id]?.enabled === false; }
 function profile(config: SpatialConfig, type: string, id: string): TerrainProfile { return config.profiles[id] ?? config.profiles[type] ?? profileForKind(type); }
 function lineForElement(element: Element, parent: Structure, candidates: WallDraft[]): WallDraft | undefined {
  const x = element.x + parent.x, y = element.y + parent.y, point = {x, y};
@@ -266,7 +279,7 @@ export function buildSpatialGeometry(board: Board, configInput: unknown = undefi
   const floorHeightValue = floorHeight(parent);
   const isDoor = element.type === 'doorway';
   const state = config.states[element.id];
-  const passable = isDoor && (state?.destroyed === true || (state?.open === true && state?.locked !== true));
+  const passable = isDoor && (state?.destroyed === true || state?.enabled === false || (state?.open === true && state?.locked !== true));
   const openingHeight = isDoor ? Math.min(1.6, floorHeightValue * 0.8) : Math.min(0.65, floorHeightValue * 0.3);
   const openingBottom = isDoor ? wall.bottom : wall.bottom + floorHeightValue * 0.55 - openingHeight / 2;
   const openingTop = Math.min(wall.top, isDoor ? openingBottom + openingHeight : openingBottom + openingHeight);

@@ -931,7 +931,7 @@ export default function CombatPanel() {
         </>
       )}
       {active.milestone&&current&&<MilestonePlay runtime={active} actorId={actorId} targetId={target} destination={destination} busy={busy} dispatch={dispatch}/>} 
-      {active.phase2&&current&&<Phase2BattleControls runtime={active} actorId={actorId} busy={busy} dispatch={dispatch}/>} 
+      {active.phase2&&<Phase2BattleControls runtime={active} actorId={actorId} busy={busy} dispatch={dispatch}/>}
 
       {last && (
         <details open>
@@ -946,7 +946,7 @@ export default function CombatPanel() {
       <BattleEventLog key={active.id} battleId={active.id} events={active.events}/>
       <div className="field-grid">
         <Action
-          disabled={busy || !!active.reaction || active.status !== "playing" || (turnMode !== "team" && !activationIds.length)}
+          disabled={busy || !!active.reaction || active.status !== "playing" || (turnMode !== "team" && !activationIds.length && activationCandidatesList.length > 0)}
           onClick={() => dispatch({ type: "endTurn" })}
         >
           {turnMode === "team" ? "End turn" : "End activation"}

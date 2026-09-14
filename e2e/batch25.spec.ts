@@ -1,0 +1,74 @@
+import { expect, test } from '@playwright/test';
+import { battleExample } from '../src/simulation/battleExample';
+import { defaultBattleRules, startBattle } from '../src/simulation/battleRuntime';
+import { defaultPhase2Configuration } from '../src/simulation/phase2Completion';
+
+for (const width of [1440, 1024]) test(`objective pickup, move, drop, reload and delivery at ${width}`, async ({ page }, testInfo) => {
+  await page.setViewportSize({ width, height: 900 });
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
+  const setup = battleExample();
+  setup.units[0].position = { x: 9, y: 9, z: 0 };
+  setup.board.markers.push({ id: 'extraction', type: 'deployment', name: 'Extraction zone', x: 1, y: 1, w: 2, d: 2, color: '#ffffff', notes: '' });
+  const configuration = defaultPhase2Configuration(setup);
+  Object.assign(configuration.objectives[0], { kind: 'pickup', deliveryMarkerId: 'extraction', interactionRange: 0 });
+  configuration.victory.threshold = 1;
+  const rules = defaultBattleRules(setup);
+  Object.assign(rules, { healthStatId: 'health', actionsPerUnit: 10, moveAllowance: 30, objectivePoints: 100, phase2: configuration });
+  const runtime = startBattle(setup, rules, 42);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
+  await page.getByLabel('Import battle', { exact: true }).setInputFiles({ name: 'courier-battle.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(runtime)) });
+  await page.getByLabel('Active unit', { exact: true }).selectOption(setup.units[0].id);
+  const objective = page.getByRole('region', { name: 'Objective Relay objective', exact: true });
+  await expect(objective).toContainText('Extraction zone');
+  await expect(objective.getByRole('button', { name: 'deliver objective', exact: true })).toBeDisabled();
+  await objective.getByRole('button', { name: 'pickup objective', exact: true }).click();
+  await expect(objective).toContainText('Carried by Scout');
+  await expect(objective).toContainText('0 points');
+  await expect(objective).toContainText('Move within range of the delivery destination');
+  await expect(objective.getByRole('button', { name: 'pickup objective', exact: true })).toBeDisabled();
+
+  const move = async (x: number, y: number) => {
+    for (const [axis, value] of [['X', x], ['Y', y]] as const) {
+      const field = page.getByLabel(`Destination ${axis}`, { exact: true });
+      await field.fill(String(value));
+      await field.press('Tab');
+    }
+    await page.getByRole('button', { name: 'Preview move', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Commit move', exact: true })).toBeEnabled();
+    await page.getByRole('button', { name: 'Commit move', exact: true }).click();
+  };
+  await move(7, 5);
+  await objective.getByRole('button', { name: 'drop objective', exact: true }).click();
+  await expect(objective).toContainText('Dropped at 7, 5, height 0');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!));
+  expect(saved.phase2.objectives['demo-objective'].droppedPosition).toEqual({ x: 7, y: 5, z: 0 });
+  expect(saved.setup.board).toEqual(setup.board);
+  await page.reload();
+  await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
+  await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
+  await page.getByLabel('Active unit', { exact: true }).selectOption(setup.units[0].id);
+  await expect(objective).toContainText('Dropped at 7, 5, height 0');
+  await objective.getByRole('button', { name: 'pickup objective', exact: true }).click();
+  await move(2, 2);
+  await expect(objective.getByRole('button', { name: 'deliver objective', exact: true })).toBeEnabled();
+  await objective.scrollIntoViewIfNeeded();
+  expect(await objective.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath(`objective-ready-${width}.png`) });
+  await objective.getByRole('button', { name: 'deliver objective', exact: true }).click();
+  await expect(objective).toContainText('Delivered.');
+  await expect(objective).toContainText('1 points');
+  await expect(objective.getByRole('button', { name: 'deliver objective', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  const delivered = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!));
+  expect(delivered.status).toBe('finished');
+  expect(delivered.phase2.objectives['demo-objective']).toMatchObject({ delivered: true, carrierId: null });
+  expect(delivered.phase2.scoringHistory).toHaveLength(1);
+  expect(delivered.scores.cyan).toBe(1);
+  expect(delivered.setup.board).toEqual(setup.board);
+  expect(errors).toEqual([]);
+});
