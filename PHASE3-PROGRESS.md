@@ -2,7 +2,7 @@
 
 ## Current status — September 13, 2026
 
-**Not started; blocked on Phase 2 acceptance.** The approved phase-boundary revision moved manual tactical rules/scenarios into Phase 2. The current plan is [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md); the audit reopened Phase 2 and assigned its remaining work to Batches 25–30.
+**Not started; blocked on Phase 2 acceptance.** The approved phase-boundary revision moved manual tactical rules/scenarios into Phase 2. The detailed delivery plan is [PHASE3-BATCHES.md](PHASE3-BATCHES.md), with 34 jobs across Batches 31-36 and individual job documents. The checkbox queue is [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md); the audit reopened Phase 2 and assigned its remaining work to Batches 25–30.
 
 | Phase 3 batch | Delivery | Status |
 | --- | --- | --- |

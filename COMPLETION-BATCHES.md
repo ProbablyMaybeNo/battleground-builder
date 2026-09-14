@@ -101,6 +101,8 @@ Acceptance: all mandatory manual-platform jobs pass or have an explicit accepted
 
 ## Phase 3
 
+Detailed job listings and full roadmap coverage: [PHASE3-BATCHES.md](PHASE3-BATCHES.md). The user has authorized synchronizing completed work across main, Build, Testing and UI/UX and preparing these six batches. This supersedes the earlier no-push scope for the synchronization task; implementation and Phase 2 acceptance status remain unchanged.
+
 The streams below implement the remaining 3.1–3.3 requirements from `PHASE2-PLAN.md`; its old 3.0 scope is now Phase 2. All are PLANNED, not started.
 
 ### Batch 31 — Deterministic automated player
