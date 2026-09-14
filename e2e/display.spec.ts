@@ -7,12 +7,14 @@ test('terminal display settings persist without modifying board data',async({pag
  expect(await p.evaluate(()=>document.fonts.check('600 16px "JetBrains Mono"'))).toBe(true);
  const before=await p.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));
  await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();
+ await p.getByText('DISPLAY AND GUIDES',{exact:true}).click();
  await p.getByRole('button',{name:'X-ray',exact:true}).click();
  await p.getByRole('switch',{name:/Selection guides/}).click();
  await p.getByLabel('Glow intensity').fill('1.7');
  await p.getByRole('switch',{name:/Clean display/}).click();
  await expect(p.locator('.app')).toHaveClass(/clean-display/);await expect(p.getByLabel('Glow intensity')).toBeDisabled();
  await p.reload();await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();
+ await p.getByText('DISPLAY AND GUIDES',{exact:true}).click();
  await expect(p.getByRole('button',{name:'X-ray',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(p.getByLabel('Glow intensity')).toHaveValue('1.7');
  await p.getByRole('switch',{name:/Clean display/}).click();
