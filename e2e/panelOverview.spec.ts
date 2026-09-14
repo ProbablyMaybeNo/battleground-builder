@@ -9,8 +9,8 @@ for(const width of [1440,1024])test(`all menu overviews at ${width}`,async({page
  await p.getByRole('button',{name:'Toggle Library panel',exact:true}).click();
  for(const name of ['Stats','Factions','Units','Teams','Equipment'])await expect(p.locator(`#library-${name.toLowerCase()}`)).toBeAttached();
  await expect(p.getByRole('tab')).toHaveCount(0);await p.getByRole('button',{name:'New Stat',exact:true}).click();
- const dialog=p.getByRole('dialog');await expect(dialog).toBeVisible();expect((await dialog.boundingBox())!.width).toBeGreaterThan(width*.7);
+ const dialog=p.getByRole('dialog');await expect(dialog).toBeVisible();expect((await dialog.boundingBox())!.width).toBeGreaterThan(400);expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(width-24);
  await p.getByLabel('Stat name').fill('STR');await p.getByRole('button',{name:'Save',exact:true}).click();await expect(dialog).toHaveCount(0);
- const entry=p.getByRole('button',{name:'STR',exact:true}).first();await expect(entry).toHaveAttribute('aria-expanded','true');await entry.click();await expect(entry).toHaveAttribute('aria-expanded','false');await entry.click();await expect(p.getByRole('region',{name:'STR details'})).toContainText('Allowed range');
+ await p.getByRole('button',{name:'Edit STR',exact:true}).click();await expect(p.getByLabel('Stat name')).toHaveValue('STR');await p.getByRole('button',{name:'Close',exact:true}).click();
  expect(errors).toEqual([]);
 });

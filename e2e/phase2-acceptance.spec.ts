@@ -1,3 +1,4 @@
+import {defaultBattleRules,startBattle} from '../src/simulation/battleRuntime';
 import { test, expect, type Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -33,7 +34,7 @@ function authoredPackage(kind: 'summed-roll-over' | 'success-pool' | 'opposed-ro
 async function importSetup(page: Page, setup: ReturnType<typeof battleExample>) {
   await page.goto('/');
   await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
-  await page.getByLabel('Import battle setup', { exact: true }).setInputFiles({ name: 'phase2-setup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(setup)) });
+  await page.getByLabel('Import battle setup', { exact: true }).setInputFiles({ name: 'phase2-setup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(setup)) });if(await page.getByRole('button',{name:'Review rules',exact:true}).isVisible())await page.getByRole('button',{name:'Review rules',exact:true}).click();
 }
 
 async function importPackageThroughAuthoring(page: Page, value: unknown) {
@@ -42,6 +43,7 @@ async function importPackageThroughAuthoring(page: Page, value: unknown) {
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'scenario / terrain', exact: true }).click();
   await expect(dialog.getByText('LINKED TERRAIN / SCENARIO / OBJECTIVES', { exact: true })).toBeVisible();
+  await dialog.locator('summary').filter({hasText:'Phase 2 package (structured JSON)'}).click();
   await expect(dialog.getByLabel('Phase 2 package (structured JSON)', { exact: true })).toBeVisible();
   await dialog.getByRole('button', { name: 'system', exact: true }).click();
   const chooser = page.waitForEvent('filechooser');
@@ -75,7 +77,7 @@ test('authors and plays the three reference systems through the Phase 2 browser 
     expect(runtime.phase2.score.cyan).toBe(1);
     expect(runtime.status).toBe('finished');
     await page.screenshot({ path: `verification/phase2-reference-${kind}.png`, fullPage: true });
-    await page.getByRole('button', { name: 'Return to editor', exact: true }).click();
+    await page.getByRole('button', { name: 'Back to board editor', exact: true }).click();
     expect(errors).toEqual([]);
   }
 });
@@ -130,8 +132,18 @@ test('captures fresh 50-unit/25-structure and 100-unit/100-structure browser per
     const p95 = ordered[Math.floor(ordered.length * 0.95)];
     const evidence = { workload: { units: workload.units * 2, structures: workload.structures }, sampleFrames: frames.length, medianMs: Number(median.toFixed(2)), p95Ms: Number(p95.toFixed(2)), blockingThresholdMs: 200, browser: 'Chrome via Playwright', host: `${os.platform()} ${os.arch()} ${os.cpus()[0]?.model ?? 'unknown'}`, capturedAt: new Date().toISOString() };
     await writeFile(`verification/${workload.file}`, JSON.stringify(evidence, null, 2), 'utf8');
-    expect(evidence.medianMs).toBeLessThanOrEqual(50);
+    expect(evidence.medianMs).toBeLessThanOrEqual(workload.structures===25?33:50);
     expect(evidence.p95Ms).toBeLessThanOrEqual(100);
     expect(Math.max(...frames)).toBeLessThanOrEqual(200);
   }
+});
+
+test('sustained 50-unit manual movement keeps input work bounded and saves exact state',async({page},info)=>{
+ test.setTimeout(120000);const setup=performanceSetup(25,25),rules=defaultBattleRules(setup);rules.actionsPerUnit=40;rules.phase2=defaultPhase2Configuration(setup);rules.phase2.victory.threshold=100;const runtime=startBattle(setup,rules,42);
+ await page.goto('/');await page.getByRole('button',{name:'Toggle Battle panel'}).click();await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'sustained.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});await page.getByLabel('Active unit',{exact:true}).selectOption(setup.units[0].id);
+ await page.getByLabel('Destination Y',{exact:true}).fill('56');await page.getByLabel('Destination Y',{exact:true}).press('Tab');
+ await page.evaluate(()=>{const timings:number[]=[];Object.assign(window,{phase2LongTasks:timings});new PerformanceObserver(list=>timings.push(...list.getEntries().map(e=>e.duration))).observe({type:'longtask'});});
+ for(let index=0;index<20;index++){const x=page.getByLabel('Destination X',{exact:true});await x.fill(index%2?'56':'55');await x.press('Tab');await page.getByRole('button',{name:'Preview move',exact:true}).click();await page.getByRole('button',{name:'Commit move',exact:true}).click();}
+ await page.getByRole('button',{name:'Save',exact:true}).click();const result=await page.evaluate(()=>({longTasks:(window as unknown as {phase2LongTasks:number[]}).phase2LongTasks,saved:JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!)}));
+ expect(result.saved.actions[setup.units[0].id]).toBe(20);expect(result.saved.setup.units[0].position).toEqual({x:56,y:56,z:0});await writeFile(info.outputPath('sustained-input.json'),JSON.stringify({actions:20,units:50,structures:25,longTasks:result.longTasks,maxLongTaskMs:Math.max(0,...result.longTasks)},null,2));expect(Math.max(0,...result.longTasks)).toBeLessThanOrEqual(200);
 });

@@ -1,3 +1,5 @@
+import {createPhase2Bundle,parsePhase2Bundle} from '../simulation/phase2Completion';
+import {savePortableBattle,loadPortableBattle,MAX_PORTABLE_BYTES} from '../simulation/portableBattleStorage';
 import {create} from 'zustand';
 import {useBattle} from './battle';
 import {useEditor} from './editor';
@@ -14,6 +16,7 @@ import {defaultReservePosition, reservePlacementError} from '../simulation/scena
 const KEY='nexus.battle.runtime.v1',BACKUP='nexus.battle.editor-backup.v1';
 interface CombatState {
  runtime:BattleRuntime|null;busy:boolean;message:string;
+ savePortable:()=>Promise<void>;loadPortable:(previous?:boolean)=>Promise<void>;recoverSaved:()=>boolean;
  reservePlacement: {unitId:string;zoneId:string;position:UnitPosition;error:string|null;armed:boolean}|null;
  prepareReserve:(unitId:string,zoneId:string)=>void;
  previewReserveAt:(position:UnitPosition)=>void;
@@ -32,7 +35,10 @@ function open(runtime:BattleRuntime){
  useEditor.setState({panel:'battle',mode:'select',selected:[],elementParent:null});display(runtime);
 }
 export const useCombat=create<CombatState>((set,get)=>({
- runtime:null,busy:false,message:'',reservePlacement:null,
+ runtime:null,busy:false,message:'',
+ savePortable:async()=>{const {runtime,busy}=get();if(!runtime?.phase2||busy)return;set({busy:true});try{await savePortableBattle(createPhase2Bundle(runtime.setup,runtime.phase2.configuration,runtime));set({message:'Portable battle saved in the local database with its previous copy.'});}catch(e){set({message:(e as Error).message});}finally{set({busy:false});}},
+ loadPortable:async(previous=false)=>{if(get().busy)return;set({busy:true});try{const bundle=await loadPortableBattle(previous);set({busy:false});const loaded=get().importBattle(JSON.stringify(bundle));if(previous&&loaded)set({message:'Previous portable save recovered. Save explicitly to make it current.'});}catch(e){set({message:(e as Error).message});}finally{set({busy:false});}},
+ recoverSaved:()=>{if(get().busy)return false;try{const raw=localStorage.getItem(KEY+'.previous');if(!raw){set({message:'No previous battle save is available.'});return false;}return get().importBattle(raw);}catch(e){set({message:(e as Error).message});return false;}},reservePlacement:null,
  prepareReserve:(unitId,zoneId)=>{
   const runtime=get().runtime;if(!runtime)return;
   const zone=runtime.setup.board.markers.find(marker=>marker.id===zoneId);if(!zone){set({reservePlacement:null});return;}
@@ -60,9 +66,9 @@ export const useCombat=create<CombatState>((set,get)=>({
  },
  pause:()=>{const {runtime,busy}=get();if(!runtime||busy||runtime.status!=='playing')return;set({runtime:{...runtime,status:'paused'},reservePlacement:null,message:'Battle paused.'});},
  resume:()=>{const {runtime,busy}=get();if(!runtime||busy)return;const next=runtime.status==='paused'?{...runtime,status:'playing' as const}:runtime;open(next);set({runtime:next,message:next.status==='finished'?'Finished battle restored.':'Battle resumed.'});},
- save:()=>{const {runtime,busy}=get();if(!runtime||busy)return false;try{localStorage.setItem(KEY,JSON.stringify(validateBattleRuntime(runtime)));set({message:'Battle saved with turns, dice log and live state.'});return true;}catch(e){set({message:(e as Error).message});return false;}},
+ save:()=>{const {runtime,busy}=get();if(!runtime||busy)return false;try{const raw=JSON.stringify(validateBattleRuntime(runtime)),previous=localStorage.getItem(KEY);if(previous){try{validateBattleRuntime(JSON.parse(previous));localStorage.setItem(KEY+'.previous',previous);}catch(error){if(error instanceof DOMException)throw error;}}localStorage.setItem(KEY,raw);set({message:'Battle saved with turns, dice log and live state.'});return true;}catch(e){set({message:(e as Error).message});return false;}},
  loadSaved:()=>{if(get().busy)return false;try{const raw=localStorage.getItem(KEY);if(!raw)throw Error('No saved battle is available.');return get().importBattle(raw);}catch(e){set({message:(e as Error).message});return false;}},
- importBattle:raw=>{if(get().busy)return false;try{if(raw.length>10_000_000)throw Error('Choose a battle under 10 MB.');const runtime=validateBattleRuntime(JSON.parse(raw));open(runtime);set({runtime,reservePlacement:null,message:'Battle restored with its original state.'});return true;}catch(e){set({message:(e as Error).message});return false;}},
+ importBattle:raw=>{if(get().busy)return false;try{if(new Blob([raw]).size>MAX_PORTABLE_BYTES)throw Error('Choose a battle under 50 MB.');const value=JSON.parse(raw);const bundle=value?.schema==='nexus.phase2_bundle'?parsePhase2Bundle(raw):undefined;const runtime=bundle?(bundle.runtime??startBattle(bundle.setup,bundle.rules??{...defaultBattleRules(bundle.setup),phase2:bundle.package,milestone:bundle.system},42)):validateBattleRuntime(value);open(runtime);set({runtime,reservePlacement:null,message:'Battle restored with its original state.'});return true;}catch(e){set({message:(e as Error).message});return false;}},
  leave:()=>{
   if(get().busy)return;get().pause();
   useBattle.setState({active:false,interactionLocked:false,placingId:null,selectedId:null});

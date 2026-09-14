@@ -11,7 +11,7 @@ export function objectiveOperations(definition: ObjectiveDefinition): ObjectiveO
   return definition.deliveryMarkerId ? ['pickup', 'drop', 'deliver'] : ['pickup', 'drop'];
 }
 
-function withinReach(unit: DeployedUnit, range: number, marker?: Marker, position?: UnitPosition): boolean {
+export function withinReach(unit: DeployedUnit, range: number, marker?: Marker, position?: UnitPosition): boolean {
   if (!unit.position || (!marker && !position)) return false;
   const target = position ?? { x: marker!.x + marker!.w / 2, y: marker!.y + marker!.d / 2, z: 0 };
   const distance = footprintDistance(
@@ -27,7 +27,7 @@ function isLiving(runtime: BattleRuntime, unit: DeployedUnit): boolean {
 
 function isContested(runtime: BattleRuntime, teamId: string, marker: Marker, position?: UnitPosition): boolean {
   return runtime.setup.units.some(unit => {
-    if (unit.teamId === teamId || !isLiving(runtime, unit)) return false;
+    if (unit.teamId === teamId || !isLiving(runtime, unit) || runtime.milestone?.injuries[unit.id]?.condition === 'incapacitated') return false;
     if (position) return withinReach(unit, 0, undefined, position);
     // Preserve the existing centre-in-zone contest rule; boundary scoring is a separate policy.
     return unit.position!.z === 0 && unit.position!.x >= marker.x && unit.position!.x <= marker.x + marker.w && unit.position!.y >= marker.y && unit.position!.y <= marker.y + marker.d;
@@ -54,7 +54,8 @@ export function objectiveInteractionError(runtime: BattleRuntime, state: Phase2R
   if ((operation === 'drop' || operation === 'deliver') && objective.carrierId !== unitId) return 'Only the current carrier can drop or deliver this objective.';
   // Dropping releases an item at the carrier, even when a later check is required to acquire it.
   if (operation === 'drop') return null;
-  if (definition.interactionCheckId) return 'Objective interaction checks are not supported yet.';
+  if((runtime.actions[unitId]??0)<(definition.apCost??0))return 'Not enough AP for this objective.';
+  for(const cost of definition.resourceCosts??[])if((unit.stats[cost.statId]??0)-cost.amount<Math.max(0,runtime.setup.content.stats.find(stat=>stat.id===cost.statId)?.min??0))return `Not enough ${cost.statId} for this objective.`;
   const marker = runtime.setup.board.markers.find(candidate => candidate.id === (operation === 'deliver' ? definition.deliveryMarkerId : definition.markerId));
   const position = operation === 'pickup' ? objective.droppedPosition : undefined;
   if (!marker) return 'The objective interaction marker is missing.';
@@ -78,10 +79,10 @@ export function updateObjectiveState(runtime: BattleRuntime, stateInput: Phase2R
   if (operation === 'capture' || operation === 'hold') { objective.ownerId = teamId; objective.heldBy = teamId; }
   if (operation === 'pickup') { objective.carrierId = unitId; delete objective.droppedPosition; }
   if (operation === 'drop') { objective.carrierId = null; objective.droppedPosition = { ...unit.position! }; }
-  if (operation === 'deliver') { objective.delivered = true; objective.carrierId = null; delete objective.droppedPosition; }
+  if (operation === 'deliver') { objective.deliveredBy=teamId; objective.delivered = true; objective.carrierId = null; delete objective.droppedPosition; }
   const portable = ['pickup', 'carry', 'deliver'].includes(definition.kind);
   const scores = operation !== 'drop' && operation !== 'contest' && !(operation === 'pickup' && definition.deliveryMarkerId);
-  const alreadyScored = state.scoringHistory.some(item => item.eventKey === eventKey || (portable && item.objectiveId === objectiveId));
+  const alreadyScored = state.scoringHistory.some(item => item.eventKey === eventKey || (item.objectiveId === objectiveId && (portable || item.teamId===teamId && item.eventKey.startsWith(`round:${runtime.round}:`))));
   const points = scores && !alreadyScored && definition.scoreBoundary === 'interaction' ? definition.points : 0;
   if (points > 0) {
     state.score[teamId] = (state.score[teamId] ?? 0) + points;

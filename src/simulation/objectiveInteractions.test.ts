@@ -143,7 +143,7 @@ describe('objective pickup, drop and delivery', () => {
   it('does not silently bypass a configured interaction check', async () => {
     const runtime = fixture();
     runtime.phase2!.configuration.objectives[0].interactionCheckId = 'needs-check';
-    await expect(act(runtime, 'pickup')).rejects.toThrow('checks are not supported yet');
+    await expect(act(runtime, 'pickup')).rejects.toThrow('Objective check needs-check is missing');
   });
 
   it('does not credit deferred boundary scoring or repeatedly farm pickup-only objectives', async () => {

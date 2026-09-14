@@ -102,3 +102,5 @@
 .app.app :is(.workspace-structures,.workspace-objects) .entity-list > button { border:0; border-bottom:1px solid #36516a; }
 .app.app :is(.workspace-structures,.workspace-objects) .entity-list > button[aria-pressed=true] { border-left:2px solid var(--blue); }
 .app.app :is(.workspace-structures,.workspace-objects) .entity-list > button > span { color:#fff !important; }
+
+.app.app .initiative-summary > .hint { grid-column:1 / -1; margin:0; }

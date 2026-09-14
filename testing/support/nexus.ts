@@ -60,8 +60,7 @@ export class Nexus {
    */
   async reveal(locator: Locator) {
     if (!(await locator.isVisible().catch(() => false))) {
-      const section = this.page.getByText('Dimensions & appearance', { exact: true });
-      if (await section.isVisible().catch(() => false)) await section.click();
+      for(const label of ['New board · dimensions','Dimensions & appearance']){const section=this.page.getByText(label,{exact:true});if(await section.isVisible()&&(await section.locator('..').getAttribute('open'))===null)await section.click();if(await locator.isVisible())break;}
     }
     return locator;
   }

@@ -4,7 +4,7 @@ import {battleExample} from '../src/simulation/battleExample';
 
 test('authored battle uses its selected turn structure',async({page:p})=>{
  await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
- await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'setup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'setup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  const mode=p.getByLabel('Turn structure',{exact:true});await expect(mode).toHaveCount(1);await mode.selectOption('alternating-unit');
  await p.getByRole('button',{name:'Start battle',exact:true}).click();await p.getByRole('button',{name:'Save',exact:true}).click();
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!) as BattleRuntime);

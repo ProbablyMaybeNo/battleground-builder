@@ -26,7 +26,7 @@ test('play both teams through hacking, attacks, pause/save/resume and eliminatio
  await shoot(cyan[0].id,amber[0].id);await shoot(cyan[1].id,amber[1].id);await shoot(cyan[1].id,amber[1].id);await p.getByRole('button',{name:'End turn',exact:true}).click();
  await shoot(amber[1].id,cyan[0].id,'1');await p.getByRole('button',{name:'End turn',exact:true}).click();await shoot(cyan[0].id,amber[1].id);
  const finished=await save();expect(finished.status).toBe('finished');expect(finished.winner).toBe('cyan');expect(finished.eliminated).toHaveLength(2);expect(finished.events.filter(e=>e.check).every(e=>e.check?.manual?.length===1)).toBe(true);expect(finished.setup.board).toEqual(initial.setup.board);
- await p.screenshot({path:'verification/batch4-victory.png'});await p.getByRole('button',{name:'Return to editor',exact:true}).click();await expect(p.getByTitle('Build (B)',{exact:true})).toBeEnabled();expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(editorBackup);expect(errors).toEqual([]);
+ await p.screenshot({path:'verification/batch4-victory.png'});await p.getByRole('button',{name:'Back to board editor',exact:true}).click();await expect(p.getByTitle('Build (B)',{exact:true})).toBeEnabled();expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(editorBackup);expect(errors).toEqual([]);
 });
 
 test('configured objective victory, legal movement and invalid manual input are usable at compact width',async({page:p})=>{

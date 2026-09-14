@@ -6,7 +6,7 @@ for(const width of [1440,1024])test(`resource authoring, spending and reload at 
  setup.content.stats.push({id:'energy',name:'Energy',min:0,max:20});
  setup.content.profiles.forEach(u=>u.stats.energy=3);setup.units.forEach(u=>{u.stats.energy=3;u.profileSnapshot.stats.energy=3;});
  p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
- await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'resources.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'resources.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await p.getByRole('button',{name:'Configure resource costs',exact:true}).click();
  const dialog=p.getByRole('dialog',{name:'Resource costs'});await expect(dialog).toBeVisible();expect((await dialog.boundingBox())!.width).toBeGreaterThan(700);
  await expect(dialog.getByLabel('Health cost',{exact:true})).toHaveCount(0);

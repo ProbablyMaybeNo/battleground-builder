@@ -50,7 +50,7 @@ for (const width of [1440, 1024]) test(`objective pickup, move, drop, reload and
   expect(saved.setup.board).toEqual(setup.board);
   await page.reload();
   await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
-  await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
+  await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
   await page.getByLabel('Active unit', { exact: true }).selectOption(setup.units[0].id);
   await expect(objective).toContainText('Dropped at 7, 5, height 0');
   await objective.getByRole('button', { name: 'pickup objective', exact: true }).click();

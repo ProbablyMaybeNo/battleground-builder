@@ -50,8 +50,9 @@ export type BattleAction =
  | {type:'recover';actorId:string}
  | {type:'forcedMove';actorId:string;targetId:string;ruleId:string}
  | {type:'reserveDeploy';actorId?:string;unitId:string;zoneId:string;position?:UnitPosition}
- | {type:'objectiveInteract';actorId:string;objectiveId:string;operation:'capture'|'pickup'|'drop'|'deliver'|'hold'|'contest'}
+ | {type:'objectiveInteract';actorId:string;objectiveId:string;operation:'capture'|'pickup'|'drop'|'deliver'|'hold'|'contest';manualRolls?:number[];resolveCheck?:boolean}
  | {type:'scenarioReset';actorId?:string}
+ | {type:'endBattle'}
  | {type:'endTurn'};
 export interface BattleEvent {
  seq:number;round:number;teamId:string;action:BattleAction|string;summary:string;

@@ -4,13 +4,13 @@ Created September 13, 2026 from `BUILD-ROADMAP-AUDIT-2026-09-13.md`, the approve
 
 This is the current execution queue. Batches 1–24 remain historical records. Their completion claims do not override the reopened Phase 2 gate. Batch numbers continue at 25 to preserve those records.
 
-Authorization: the user requested the full batch/job listing, Batch 25 implementation, and then continuation of Phase 2. Batch 27 is now implemented and verified, awaiting review. Stop at this checkpoint; do not infer authorization to execute all Phase 3 batches. Every following batch has a review/continuation boundary. Phase 3 implementation requires Phase 2 acceptance.
+Authorization: the user explicitly authorized merging completed work into main and completing Batches 27-30 in one continuous pass. Batch 27 was already verified. Batches 28-29 and the Batch 30 implementation/verification work are now delivered; see `BATCH28-30-REVIEW.md`. Phase 2 user acceptance and actual computer-restart verification remain outstanding. Phase 3 implementation is not authorized by this pass.
 
 ## Common completion requirements
 
 Every implementation job includes its domain contract, runtime execution, validation, authoring/control wiring, persistence and readable errors/logs where relevant. Add meaningful legal/illegal/boundary and save/resume tests; verify affected browser workflows on the original board. Invalid/cancelled operations must not mutate state or spend resources. Preserve old saves and frozen system snapshots. Unsupported operations must be rejected explicitly rather than silently stored or ignored.
 
-Run the build and applicable TypeScript/Python/browser suites. Report baseline failures separately from regressions. Commit only verified changes on `Build`, without branch switches, merges or pushes. Record evidence and remaining limitations in the batch review. Phase completion requires execution and acceptance, not checked documentation boxes.
+Run the build and applicable TypeScript/Python/browser suites. Report baseline failures separately from regressions. Commit verified implementation changes on `Build`. The separately authorized pre-implementation merge into main is recorded in the review; no remote push is included. Record evidence and remaining limitations in the batch review. Phase completion requires execution and acceptance, not checked documentation boxes.
 
 ## Phase 2
 
@@ -44,7 +44,7 @@ Acceptance: a custom scenario applies its starts, deploys reserves legally at th
 
 ### Batch 27 — Executable linked terrain, hazards and environment
 
-Status: IMPLEMENTED AND VERIFIED; READY FOR REVIEW. See `BATCH27-REVIEW.md`. Reopens original Batch 19. Batch 28 has not started.
+Status: IMPLEMENTED AND VERIFIED; READY FOR REVIEW. See `BATCH27-REVIEW.md`. Reopens original Batch 19. The user authorized continuation through Batch 30.
 
 - [x] **27.1** Validate and execute linked terrain triggers, requirements/tags, success conditions, uses and resource costs; enforce bounded deterministic propagation and missing-reference errors.
 - [x] **27.2** Wire ownership, enable/disable, durability/destruction, door and hazard effects into authoritative spatial/runtime state and logs, including chained interactions and support-loss handling.
@@ -59,42 +59,42 @@ Acceptance: terrain/environment definitions measurably affect legality/results, 
 
 Depends on Batches 25–27. Reopens original Batch 21.
 
-- [ ] **28.1** Resolve authored objective interaction checks and explicit action/resource payment policies through the existing check/action engine; explain failed checks and preserve pending/manual dice state.
-- [ ] **28.2** Execute hold/contest and interaction/activation/team-turn/round/battle-end scoring once per intended boundary; reconcile legacy and Phase 2 score totals and prevent repeat-award exploits.
-- [ ] **28.3** Define and execute carrier casualty/incapacitation, forced movement, handoff/drop and contested eligibility policies; display moving/dropped objective state on the existing board.
-- [ ] **28.4** Execute authored threshold/elimination/survival/extraction and bounded AND/OR combinations; validate required parameters and preserve legacy configurations explicitly.
-- [ ] **28.5** Apply scenario round limits, reserve-aware elimination, simultaneous victory/ties and no-progress/manual-end policies with one authoritative finish path.
-- [ ] **28.6** Provide readable objective/check/scoring/victory controls and explanations without silently mapping operations to capture; preserve source snapshots.
-- [ ] **28.7** Verify multi-objective play, boundary transitions, failed checks, pending reactions, repeated commands and save/reload through legitimate victories; publish review and commit.
+- [x] **28.1** Resolve authored objective interaction checks and explicit action/resource payment policies through the existing check/action engine; explain failed checks and preserve pending/manual dice state.
+- [x] **28.2** Execute hold/contest and interaction/activation/team-turn/round/battle-end scoring once per intended boundary; reconcile legacy and Phase 2 score totals and prevent repeat-award exploits.
+- [x] **28.3** Define and execute carrier casualty/incapacitation, forced movement, handoff/drop and contested eligibility policies; display moving/dropped objective state on the existing board.
+- [x] **28.4** Execute authored threshold/elimination/survival/extraction and bounded AND/OR combinations; validate required parameters and preserve legacy configurations explicitly.
+- [x] **28.5** Apply scenario round limits, reserve-aware elimination, simultaneous victory/ties and no-progress/manual-end policies with one authoritative finish path.
+- [x] **28.6** Provide readable objective/check/scoring/victory controls and explanations without silently mapping operations to capture; preserve source snapshots.
+- [x] **28.7** Verify multi-objective play, boundary transitions, failed checks, pending reactions, repeated commands and save/reload through legitimate victories; publish review and commit.
 
 Acceptance: configured scoring and victory rules determine results, with logs that reconcile to state and no duplicate awards.
 
 ### Batch 29 — Portable persistence, recovery and local launch
 
-Depends on Batch 28. Reopens original Batch 23 reliability obligations.
+Implemented and verified; see `BATCH28-30-REVIEW.md`. Reopens original Batch 23 reliability obligations. Actual OS restart remains a separate user-side verification.
 
-- [ ] **29.1** Connect portable board/system/scenario/optional-runtime bundles to app save/load/import/export; validate manifests, all references and runtime snapshots before replacement.
-- [ ] **29.2** Integrate previous-copy backup, recoverable interrupted writes and visible recovery choices; test first save, subsequent saves, corruption, quota failures and interrupted operations.
-- [ ] **29.3** Provide the required larger-record local storage path where browser quota is insufficient; retain migrations and atomic replacement semantics across existing save formats.
-- [ ] **29.4** Preserve pending sequences/interrupts, random state/version metadata, costs and effects exactly through bundle round trips; no reroll or duplicate effects on resume.
-- [ ] **29.5** Deliver a supported local launch/stop workflow outside Codex, dependency detection for Python/service runtime and actionable failures; verify production preview/service connectivity.
-- [ ] **29.6** Verify restart/reopen, backup recovery, import/export and sustained manual play. Record any OS-restart step requiring the user's actual restart rather than claiming a server restart is equivalent.
-- [ ] **29.7** Publish persistence/launch guidance, exact evidence, limitations and review; commit.
+- [x] **29.1** Connect portable board/system/scenario/optional-runtime bundles to app save/load/import/export; validate manifests, all references and runtime snapshots before replacement.
+- [x] **29.2** Integrate previous-copy backup, recoverable interrupted writes and visible recovery choices; test first save, subsequent saves, corruption, quota failures and interrupted operations.
+- [x] **29.3** Provide the required larger-record local storage path where browser quota is insufficient; retain migrations and atomic replacement semantics across existing save formats.
+- [x] **29.4** Preserve pending sequences/interrupts, random state/version metadata, costs and effects exactly through bundle round trips; no reroll or duplicate effects on resume.
+- [x] **29.5** Deliver a supported local launch/stop workflow outside Codex, dependency detection for Python/service runtime and actionable failures; verify production preview/service connectivity.
+- [x] **29.6** Verify restart/reopen, backup recovery, import/export and sustained manual play. Record any OS-restart step requiring the user's actual restart rather than claiming a server restart is equivalent.
+- [x] **29.7** Publish persistence/launch guidance, exact evidence, limitations and review; commit.
 
 Acceptance: a user can launch locally, reopen the same battle and recover valid data after simulated storage failures.
 
 ### Batch 30 — Phase 2 acceptance and handoff
 
-Depends on Batches 25–29. Reopens original Batches 22–24.
+Implementation and verification delivered; acceptance remains pending. See `BATCH28-30-REVIEW.md`. Reopens original Batches 22–24.
 
-- [ ] **30.1** Reconcile every original Batches 19–24 requirement with code, controls, persistence and evidence; close remaining functional gaps, reject unsupported fields and replace stale completion claims.
-- [ ] **30.2** Repair inherited spatial/display test navigation; review each visual mismatch and update only accepted baselines, retaining layout/interaction assertions and renderer tolerances.
-- [ ] **30.3** Complete editor field/error/focus/keyboard review, compact layout, long-name libraries and direct reduced-motion camera runtime checks. Fix workflow blockers without unrelated redesign.
-- [ ] **30.4** Author three distinct reference systems: summed roll-over, success pool and opposed/roll-under, with materially different turn/resource/scenario rules.
-- [ ] **30.5** Play those systems to legitimate results across interior/elevated combat, reactions, area effects, reserves, hazards, carrier objectives and scoring; include pending-choice save/resume and restart.
-- [ ] **30.6** Run all TypeScript/Python and inherited/independent QA browser suites, old-save migrations, invalid references and original board-editor regressions; resolve failures rather than importing another branch's pass counts.
-- [ ] **30.7** Profile ordinary and stress scenes plus sustained manual play/input latency. Meet documented 50-unit/25-structure and 100-unit/100-structure targets; investigate the large bundle and measured slow paths.
-- [ ] **30.8** Publish accurate supported operations, quickstart, troubleshooting, fixtures and a recoverable release snapshot/hash manifest; list any explicitly accepted limitations.
+- [x] **30.1** Reconcile every original Batches 19–24 requirement with code, controls, persistence and evidence; close remaining functional gaps, reject unsupported fields and replace stale completion claims.
+- [x] **30.2** Repair inherited spatial/display test navigation; review each visual mismatch and update only accepted baselines, retaining layout/interaction assertions and renderer tolerances.
+- [x] **30.3** Complete editor field/error/focus/keyboard review, compact layout, long-name libraries and direct reduced-motion camera runtime checks. Fix workflow blockers without unrelated redesign.
+- [x] **30.4** Author three distinct reference systems: summed roll-over, success pool and opposed/roll-under, with materially different turn/resource/scenario rules.
+- [x] **30.5** Play those systems to legitimate results across interior/elevated combat, reactions, area effects, reserves, hazards, carrier objectives and scoring; include pending-choice save/resume and restart.
+- [x] **30.6** Run all TypeScript/Python and inherited/independent QA browser suites, old-save migrations, invalid references and original board-editor regressions; resolve failures rather than importing another branch's pass counts.
+- [x] **30.7** Profile ordinary and stress scenes plus sustained manual play/input latency. Meet documented 50-unit/25-structure and 100-unit/100-structure targets; investigate the large bundle and measured slow paths.
+- [x] **30.8** Publish accurate supported operations, quickstart, troubleshooting, fixtures and a recoverable release snapshot/hash manifest; list any explicitly accepted limitations.
 - [ ] **30.9** Present Phase 2 acceptance evidence to the user and obtain acceptance before Phase 3 implementation. Never mark the phase complete based solely on the final batch's code presence.
 
 Acceptance: all mandatory manual-platform jobs pass or have an explicit accepted scope change; no unresolved illegal-resolution/data-loss/core-workflow/reproducibility defect.

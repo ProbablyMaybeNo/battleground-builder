@@ -97,7 +97,7 @@ test('[VIS-003] A placed marker is actually drawn on the board', async ({ nexus,
   const before = await nexus.samplePatch(18.5, 18.5);
 
   await nexus.setMode('Place P');
-  await page.getByRole('button', { name: /^Objective 3 inch circle/ }).click();
+  await page.getByRole('button', { name: /^Objective \d/ }).click();
   await nexus.clickBoard(18.5, 18.5);
 
   const markers = (await nexus.draft()).markers;

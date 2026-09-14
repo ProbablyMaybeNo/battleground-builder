@@ -12,7 +12,7 @@ __pycache__/
 *.zip
 
 # Stray artifact from a shell quoting accident
-({text
+\(\{text
 
 # QA runner scratch (reports and evidence ARE committed)
 testing/reports/.*.json
@@ -21,3 +21,5 @@ testing/screenshots/**/*-error-context
 
 # Playwright MCP session scratch (QA exploratory runs)
 .playwright-mcp/
+
+.local-launch/

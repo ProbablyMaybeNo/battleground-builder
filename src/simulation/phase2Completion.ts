@@ -1,3 +1,5 @@
+import {validateMilestoneConfiguration,type MilestoneConfiguration} from './milestoneDefinitions';
+import {validateBattleRuntime,startBattle,defaultBattleRules} from './battleRuntime';
 /**
  * Phase 2 completion contracts.
  *
@@ -113,6 +115,9 @@ export interface ObjectiveDefinition {
   points: number;
   interactionRange: number;
   interactionCheckId?: string;
+  apCost?: number;
+  resourceCosts?: Array<{statId:string;amount:number}>;
+  payment?: 'attempt'|'success';
   carrierTags?: string[];
   eligibleTeamIds?: string[];
   scoreBoundary: 'interaction' | 'activation' | 'team-turn' | 'round' | 'battle-end';
@@ -153,6 +158,7 @@ export interface ObjectiveRuntimeState {
   contested: boolean;
   heldBy: string | null;
   delivered: boolean;
+  deliveredBy?: string;
   /** Omitted until dropped; older saves locate uncarried objectives at their source marker. */
   droppedPosition?: UnitPosition;
 }
@@ -184,8 +190,12 @@ export interface Phase2RuntimeState {
   events: Phase2Event[];
   boundaryKeys: string[];
   lastProgressRound: number;
+  progressSignature?: string;
+  pendingObjective?: {actorId:string;objectiveId:string;operation:import('./objectiveInteractions').ObjectiveOperation};
+  outcome?: {reason:string;winner:string|null};
 }
 
+import {validateObjectiveConfiguration,validateObjectiveRuntime} from './objectiveLifecycle';
 import {validateTerrainConfiguration, scenarioEffects} from './scenarioTerrain';
 import { validateScenarioDefinitions } from './scenarioRuntime';
 
@@ -237,6 +247,7 @@ export function validatePhase2Configuration(value: unknown, setup?: Pick<BattleS
   }
   validateScenarioDefinitions(c, setup);
   validateTerrainConfiguration(c, setup);
+  validateObjectiveConfiguration(c);
   return c;
 }
 
@@ -290,6 +301,7 @@ export function validatePhase2Runtime(runtime: BattleRuntime): void {
   if(state.linkUses&&Object.entries(state.linkUses).some(([id,count])=>!state.configuration.terrainLinks.some(link=>link.id===id)||!Number.isInteger(count)||count<0))throw Error('Invalid terrain link use ledger.');
   if(state.terrainExecutionVersion!==undefined&&state.terrainExecutionVersion!==1)throw Error('Unknown terrain execution version.');
   if(state.terrainExecutionVersion===1&&JSON.stringify(runtime.setup.spatial?.scenario)!==JSON.stringify(scenarioEffects(runtime)))throw Error('Scenario spatial effects do not match their runtime definitions.');
+  validateObjectiveRuntime(runtime);
   for (const objective of state.configuration.objectives) {
     const live = state.objectives[objective.id];
     if (!live) throw Error(`Phase 2 objective state is missing ${objective.id}.`);
@@ -304,12 +316,31 @@ export { scenarioReadiness } from './scenarioRuntime';
 
 export { updateObjectiveState } from './objectiveInteractions';
 
-export function phase2Victory(runtime: BattleRuntime, state: Phase2RuntimeState): {status: 'playing'|'finished'; winner: string|null; tie: boolean; explanation: string[]} { const totals = state.score, highest = Math.max(...Object.values(totals), 0), leaders = Object.keys(totals).filter(team => totals[team] === highest), threshold = state.configuration.victory.threshold ?? Infinity, objectiveWin = highest >= threshold && threshold !== Infinity; const elimination = state.configuration.victory.elimination ? runtime.teamOrder.filter(team => runtime.setup.units.some(unit => unit.teamId === team && !runtime.eliminated.includes(unit.id))).length <= 1 : false; const tie = leaders.length !== 1 && (objectiveWin || elimination); return {status: objectiveWin || elimination ? 'finished' : 'playing', winner: tie ? null : objectiveWin || elimination ? leaders[0] ?? null : null, tie, explanation: [`Scores: ${Object.entries(totals).map(([team, score]) => `${team} ${score}`).join(', ') || 'none'}.`, objectiveWin ? `Threshold ${threshold} reached.` : elimination ? 'Elimination condition reached.' : 'Victory conditions remain unresolved.']}; }
+export {phase2Victory} from './objectiveLifecycle';
 
-export interface Phase2Bundle { schema: typeof PHASE2_BUNDLE_SCHEMA; version: typeof PHASE2_BUNDLE_VERSION; exportedAt: string; package: Phase2Configuration; scenario: ScenarioDefinition; setup: BattleSetup; runtime?: BattleRuntime; manifest: {boardId: string; systemId: string; systemVersion: number; scenarioId: string; files: string[]}; }
-export function createPhase2Bundle(setup: BattleSetup, configuration: Phase2Configuration, runtime?: BattleRuntime): Phase2Bundle { const packageValue = validatePhase2Configuration(configuration, setup), scenario = packageValue.scenarios.find(item => item.id === packageValue.activeScenarioId)!; return {schema: PHASE2_BUNDLE_SCHEMA, version: PHASE2_BUNDLE_VERSION, exportedAt: new Date().toISOString(), package: packageValue, scenario, setup: clone(setup), ...(runtime ? {runtime: clone(runtime)} : {}), manifest: {boardId: setup.id, systemId: packageValue.systemId, systemVersion: packageValue.systemVersion, scenarioId: scenario.id, files: ['board', 'content', 'phase2-package', 'scenario', ...(runtime ? ['battle-runtime'] : [])]}}; }
+export interface Phase2Bundle { schema: typeof PHASE2_BUNDLE_SCHEMA; version: typeof PHASE2_BUNDLE_VERSION; exportedAt: string; package: Phase2Configuration; scenario: ScenarioDefinition; setup: BattleSetup; runtime?: BattleRuntime; system?: MilestoneConfiguration; rules?: BattleRules; manifest: {boardId: string; systemId: string; systemVersion: number; scenarioId: string; files: string[]}; }
+export function createPhase2Bundle(setup: BattleSetup, configuration: Phase2Configuration, runtime?: BattleRuntime, system?: MilestoneConfiguration, rules?: BattleRules): Phase2Bundle {
+ const packageValue=validatePhase2Configuration(configuration,setup),scenario=packageValue.scenarios.find(item=>item.id===packageValue.activeScenarioId)!;
+ const frozenSystem=runtime?.milestone?.configuration??system;
+ const frozenRules=clone(runtime?.rules??rules??{...defaultBattleRules(setup),phase2:packageValue,milestone:frozenSystem});
+ return {schema:PHASE2_BUNDLE_SCHEMA,version:PHASE2_BUNDLE_VERSION,exportedAt:new Date().toISOString(),package:packageValue,scenario,setup:clone(setup),rules:frozenRules,...(frozenSystem?{system:clone(frozenSystem)}:{}),...(runtime?{runtime:clone(runtime)}:{}),manifest:{boardId:setup.id,systemId:packageValue.systemId,systemVersion:packageValue.systemVersion,scenarioId:scenario.id,files:['board','content','phase2-package','scenario','rules',...(frozenSystem?['system']:[]),...(runtime?['battle-runtime']:[]) ]}};
+}
 export function serializePhase2Bundle(bundle: Phase2Bundle): string { const checked = parsePhase2Bundle(JSON.stringify(bundle)); return JSON.stringify(checked, null, 2); }
-export function parsePhase2Bundle(raw: string): Phase2Bundle { let value: unknown; try { value = JSON.parse(raw); } catch { throw Error('Phase 2 bundle is not valid JSON.'); } const bundle = value as Phase2Bundle; if (!bundle || bundle.schema !== PHASE2_BUNDLE_SCHEMA || bundle.version !== PHASE2_BUNDLE_VERSION || !bundle.setup || !bundle.package || !bundle.scenario) throw Error('Expected a version 1 Phase 2 bundle.'); const packageValue = validatePhase2Configuration(bundle.package, bundle.setup); if (bundle.manifest?.boardId !== bundle.setup.id || bundle.manifest.systemId !== packageValue.systemId || bundle.manifest.scenarioId !== packageValue.activeScenarioId) throw Error('Phase 2 bundle manifest does not match its content.'); return {...clone(bundle), package: packageValue, scenario: packageValue.scenarios.find(item => item.id === packageValue.activeScenarioId)!}; }
+export function parsePhase2Bundle(raw: string): Phase2Bundle {
+ let value:unknown;try{value=JSON.parse(raw);}catch{throw Error('Phase 2 bundle is not valid JSON.');}
+ const bundle=value as Phase2Bundle;if(!bundle||bundle.schema!==PHASE2_BUNDLE_SCHEMA||bundle.version!==PHASE2_BUNDLE_VERSION||!bundle.setup||!bundle.package||!bundle.scenario)throw Error('Expected a version 1 Phase 2 bundle.');
+ const setup=validateBattleSetup(bundle.setup),packageValue=validatePhase2Configuration(bundle.package,setup),scenario=packageValue.scenarios.find(s=>s.id===packageValue.activeScenarioId)!;
+ const expectedFiles=['board','content','phase2-package','scenario',...(bundle.rules?['rules']:[]),...(bundle.system?['system']:[]),...(bundle.runtime?['battle-runtime']:[])];
+ if(bundle.manifest?.boardId!==setup.id||bundle.manifest.systemId!==packageValue.systemId||bundle.manifest.systemVersion!==packageValue.systemVersion||bundle.manifest.scenarioId!==scenario.id||JSON.stringify(bundle.manifest.files)!==JSON.stringify(expectedFiles)||JSON.stringify(bundle.scenario)!==JSON.stringify(scenario))throw Error('Phase 2 bundle manifest or scenario does not match its content.');
+ const runtime=bundle.runtime?validateBattleRuntime(bundle.runtime):undefined;
+ const system=bundle.system?validateMilestoneConfiguration(bundle.system):runtime?.milestone?.configuration;
+ if(bundle.rules){if(JSON.stringify(bundle.rules.phase2)!==JSON.stringify(packageValue)||JSON.stringify(bundle.rules.milestone)!==JSON.stringify(system))throw Error('Portable rules do not match their frozen system or scenario.');if(runtime&&JSON.stringify(bundle.rules)!==JSON.stringify(runtime.rules))throw Error('Portable rules do not match the runtime.');if(!runtime)startBattle(setup,bundle.rules,42);}
+ if(system&&(system.system.id!==packageValue.systemId||system.system.revision!==packageValue.systemVersion))throw Error('Portable system version does not match its scenario.');
+ if(bundle.system&&runtime?.milestone&&JSON.stringify(system)!==JSON.stringify(runtime.milestone.configuration))throw Error('Portable system does not match its runtime snapshot.');
+ if(!system&&packageValue.objectives.some(o=>o.interactionCheckId))throw Error('Objective checks require a frozen system in the portable bundle.');
+ if(runtime&&(runtime.setup.id!==setup.id||JSON.stringify(runtime.setup.board)!==JSON.stringify(setup.board)||JSON.stringify(runtime.setup.content)!==JSON.stringify(setup.content)||JSON.stringify(runtime.phase2?.configuration)!==JSON.stringify(packageValue)))throw Error('Portable runtime does not match its board, content or scenario package.');
+ return {...clone(bundle),setup,package:packageValue,scenario,...(runtime?{runtime}:{})};
+}
 
 export const REFERENCE_SYSTEMS = {
   'summed-roll-over': {id: 'reference-summed-roll-over', name: 'Summed roll-over', checkMode: 'sum', target: 7, turnMode: 'team', resourceRule: 'team command pool', scenario: 'capture-and-hold'},
@@ -328,4 +359,4 @@ export const PHASE2_SUPPORTED_OPERATIONS = [
   ['manual continuity', 'pending actions, deterministic dice, save/resume and event logs'],
 ] as const;
 
-export function actionForPhase2Interaction(actorId: string, targetId: string, operation: 'hack'|'interact'|'repair'|'damage'): BattleAction { return operation === 'hack' ? {type: 'hack', actorId, terrainId: targetId} : operation === 'interact' ? {type: 'interact', actorId, terrainId: targetId, operation: 'use'} : {type: 'demolish', actorId, terrainId: targetId}; }
+export function actionForPhase2Interaction(actorId: string, targetId: string, operation: 'hack'|'interact'|'repair'|'damage'): BattleAction { if(operation==='repair')throw Error('Repair requires an authored repair action or positive durability link; it cannot be mapped to demolition.'); return operation === 'hack' ? {type: 'hack', actorId, terrainId: targetId} : operation === 'interact' ? {type: 'interact', actorId, terrainId: targetId, operation: 'use'} : {type: 'demolish', actorId, terrainId: targetId}; }

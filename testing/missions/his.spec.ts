@@ -25,7 +25,7 @@ test('[HIS-001] Undo and redo across a mixed operation sequence return exact pri
   snapshots.push(await nexus.draft());
 
   await nexus.setMode('Place P');
-  await page.getByRole('button', { name: /^Objective 3 inch circle/ }).click();
+  await page.getByRole('button', { name: /^Objective \d/ }).click();
   await nexus.clickBoard(28, 28);
   snapshots.push(await nexus.draft());
 

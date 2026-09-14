@@ -1,3 +1,5 @@
+import {finishPhase2,phase2Victory,reconcileObjectives,scoreObjectiveBoundary} from './objectiveLifecycle';
+import {objectiveInteractionError} from './objectiveInteractions';
 import {advanceTerrainBoundary, afterScenarioAction, applyScenarioHazards, scenarioCheckModifier, syncScenarioTerrain} from './scenarioTerrain';
 import {footprintDistance} from './footprint';
 import {applyBattleCheckEffects,advanceBattleStatuses} from './battleEffects';
@@ -99,12 +101,13 @@ function setTerrainState(runtime: BattleRuntime, id: string, patch: Record<strin
   config.states[id] = { ...(config.states[id] ?? {}), ...patch };
   runtime.setup.spatial = config;
 }
-function finish(runtime: BattleRuntime): void {
+function finish(runtime: BattleRuntime,finalizePhase2=false): void {
+  if(runtime.phase2){if(finalizePhase2)finishPhase2(runtime);else{const outcome=phase2Victory(runtime,runtime.phase2);if(outcome.status==='finished'){runtime.status='finished';runtime.winner=outcome.winner;delete runtime.reaction;}}return;}
   const teamsAlive = runtime.teamOrder.filter(team => runtime.setup.units.some(u => u.teamId === team && !runtime.eliminated.includes(u.id)));
   const reached = runtime.teamOrder.filter(team => runtime.scores[team] >= runtime.rules.objectivePoints && runtime.rules.objectivePoints > 0);
   const scoreWinner = reached.length === 1 ? reached[0] : null;
-  const phaseVictory = runtime.phase2 ? (() => { const highest=Math.max(...Object.values(runtime.phase2.score),0), threshold=runtime.phase2.configuration.victory.threshold; return (threshold !== undefined && highest >= threshold) || (runtime.phase2.configuration.victory.elimination && teamsAlive.length <= 1); })() : false;
-  if (scoreWinner || phaseVictory || teamsAlive.length <= 1 || (runtime.rules.roundLimit > 0 && runtime.round > runtime.rules.roundLimit)) {
+
+  if (scoreWinner || teamsAlive.length <= 1 || (runtime.rules.roundLimit > 0 && runtime.round > runtime.rules.roundLimit)) {
     const highest=Math.max(...Object.values(runtime.scores));const leaders=runtime.teamOrder.filter(t=>runtime.scores[t]===highest);
     runtime.status = 'finished'; runtime.winner = scoreWinner ?? (teamsAlive.length === 1 ? teamsAlive[0] : leaders.length===1?leaders[0]:null);
     delete runtime.reaction;
@@ -254,6 +257,7 @@ function pendingReserveTeam(runtime: BattleRuntime): string | undefined {
 
 function advanceScenarioTurn(previous: BattleRuntime | null, runtime: BattleRuntime): BattleRuntime {
   let next = runtime;
+  if(previous&&next.round>previous.round){reconcileObjectives(previous,next);scoreObjectiveBoundary(next,'round',`round:${previous.round}`);}
   if (!previous || next.round > previous.round) {
     next = advanceReserveBoundary(next, 'round-start', `round:${next.round}`);
     next = advanceTerrainBoundary(next, 'round-start', `round:${next.round}`);
@@ -315,7 +319,7 @@ export function startBattle(setup: BattleSetup, rules: BattleRules, seed: number
   }
   const startedInitiative = result.initiative;
   pushEvent(result, 'initiative', 'Initiative determined.', startedInitiative ? [`Seed ${seed}; round 1 tie order.`, `Direction: ${rules.initiativeDirection ?? 'highest'}.`, `Order: ${startedInitiative.order.map(id => `${id} (${startedInitiative.scores[id]})`).join(', ')}.`] : [`Seed ${seed}.`, `Team ${teamOrder[0]} begins.`]);
-  if (result.phase2) finish(result);
+  if (result.phase2) finish(result,true);
   return validateBattleRuntime(result);
 }
 
@@ -347,6 +351,8 @@ export function validateBattleRuntime(value: unknown): BattleRuntime {
 export async function executeBattleAction(input: BattleRuntime, action: BattleAction, resolver: BattleCheckResolver): Promise<BattleRuntime> {
   const prepared=validateBattleRuntime(input);
   const initialPhaseEvents=prepared.phase2?.events.length??0;
+  const pending=prepared.phase2?.pendingObjective;
+  if(pending&&!(action.type==='objectiveInteract'&&action.actorId===pending.actorId&&action.objectiveId===pending.objectiveId&&action.operation===pending.operation)&&action.type!=='scenarioReset')throw Error('Resolve the pending objective check first.');
   if(action&&'terrainId' in action&&action.terrainId){
     const state=prepared.setup.spatial?.states[action.terrainId],actor='actorId' in action?prepared.setup.units.find(unit=>unit.id===action.actorId):undefined;
     if(state?.enabled===false)throw Error('This terrain entity is disabled.');
@@ -364,22 +370,27 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
   const resolve:BattleCheckResolver=request=>resolver({...request,mechanic:{...request.mechanic,modifier:request.mechanic.modifier+modifier}});
   const next=await executeBattleActionCore(reconcileMilestoneResources(prepared),action,resolve);
   if(action.type!=='scenarioReset'){
+    if(next.phase2&&!next.phase2.outcome&&next.status==='finished'){next.status='playing';next.winner=null;}
     afterScenarioAction(prepared,next,action);
+    reconcileObjectives(prepared,next);
     const details=next.phase2?.events.slice(initialPhaseEvents).filter(event=>['terrain','hazard','environment'].includes(event.type)).flatMap(event=>[event.summary,...event.details])??[];
     if(next.events.at(-1))next.events.at(-1)!.details.push(...details);
     if(modifier&&next.events.at(-1)?.check)next.events.at(-1)!.details.push(`Environment check modifier ${modifier}.`);
   }
-  finish(next);
+  finish(next,true);
   return validateBattleRuntime(reconcileMilestoneResources(next));
 }
 
 async function executeBattleActionCore(input: BattleRuntime, action: BattleAction, resolver: BattleCheckResolver): Promise<BattleRuntime> {
   const milestoneTypes=['authored','advancedMove','equipmentUse','equipmentReload','equipmentSwitch','interruptChoice','continueArea','sequenceStart','sequenceDice','sequenceResolve','morale','resourceEffect','recover','forcedMove'];
-  const phase2Types=['reserveDeploy','objectiveInteract','scenarioReset'];
+  const phase2Types=['reserveDeploy','objectiveInteract','scenarioReset','endBattle'];
   if(!action||!['endTurn','move','attack','hack','interact','capture','demolish','activate','react','passReaction',...milestoneTypes,...phase2Types].includes(action.type))throw Error('Unsupported battle action.');
   const runtime = validateBattleRuntime(input);
   if (action.type === 'scenarioReset') return scenarioReset(runtime, startBattle);
   if (runtime.status !== 'playing') throw new Error('Battle is not playing.');
+  if(action.type==='endBattle'){if(!runtime.phase2||pendingScenarioChoice(runtime))throw Error('Resolve pending choices before ending a scenario.');const next=clone(runtime);reconcileObjectives(runtime,next);finishPhase2(next,true);pushEvent(next,action,'Battle ended.',[next.phase2!.outcome!.reason]);return next;}
+  if(action.type==='capture'&&runtime.phase2&&!runtime.phase2.configuration.objectives.some(o=>o.id===runtime.rules.objectiveId))throw Error('Select an objective from the scenario controls.');
+  if(action.type==='capture'&&runtime.phase2?.configuration.objectives.some(o=>o.id===runtime.rules.objectiveId))return executeBattleActionCore(runtime,{type:'objectiveInteract',actorId:action.actorId,objectiveId:runtime.rules.objectiveId!,operation:'capture'},resolver);
   if (action.type === 'reserveDeploy' || action.type === 'objectiveInteract') {
     if (!runtime.phase2) throw Error('This battle has no linked Phase 2 scenario package.');
     if (action.type === 'objectiveInteract') { assertTurn(runtime, action.actorId); active(runtime, action.actorId); }
@@ -391,7 +402,18 @@ async function executeBattleActionCore(input: BattleRuntime, action: BattleActio
       finish(arrived);
       return validateBattleRuntime(reconcileMilestoneResources(arrived));
     }
-    const objectiveAction=action as Extract<BattleAction,{type:'objectiveInteract'}>; const result=updateObjectiveState(next,state,objectiveAction.actorId,objectiveAction.objectiveId,objectiveAction.operation,`event:${next.events.length}:objective:${objectiveAction.objectiveId}:${objectiveAction.operation}`); next.phase2=result.state; next.scores[result.teamId]=(next.scores[result.teamId]??0)+result.points; pushEvent(next,action,'Objective interaction resolved.',result.details); finish(next); return validateBattleRuntime(next);
+    const objectiveAction=action as Extract<BattleAction,{type:'objectiveInteract'}>;
+    const definition=state.configuration.objectives.find(o=>o.id===objectiveAction.objectiveId);
+    const error=objectiveInteractionError(next,state,objectiveAction.actorId,objectiveAction.objectiveId,objectiveAction.operation);if(error)throw Error(error);
+    const needsCheck=definition!.interactionCheckId&&objectiveAction.operation!=='drop';
+    if(needsCheck&&!objectiveAction.resolveCheck&&objectiveAction.manualRolls===undefined){state.pendingObjective={actorId:objectiveAction.actorId,objectiveId:objectiveAction.objectiveId,operation:objectiveAction.operation};pushEvent(next,action,'Objective check awaits dice.',['Enter manual dice or resolve with seeded dice.']);return next;}
+    delete state.pendingObjective;
+    let check:CheckRun|undefined;const actor=unit(next,objectiveAction.actorId);
+    if(needsCheck){const mechanic=next.milestone!.configuration.system.mechanics.find(m=>m.id===definition!.interactionCheckId)!.value;check=await resolver({mechanic:mechanicFor(next,actor,undefined,mechanic as Mechanic),setup:next.setup,actorId:actor.id,seed:next.seed+next.checkIndex++,manualRolls:objectiveAction.manualRolls,statuses:next.statuses});Object.assign(next,applyBattleCheckEffects(next,check,actor.id));}
+    const details:string[]=[];
+    if(!check||check.result.success){const result=updateObjectiveState(next,next.phase2!,actor.id,objectiveAction.objectiveId,objectiveAction.operation,`round:${next.round}:event:${next.events.length}:objective:${objectiveAction.objectiveId}`);next.phase2=result.state;details.push(...result.details);}else details.push('Objective check failed; objective state unchanged.');
+    if(objectiveAction.operation!=='drop'&&(definition!.payment!=='success'||!check||check.result.success)){next.actions[actor.id]-=definition!.apCost??0;for(const cost of definition!.resourceCosts??[])unit(next,actor.id).stats[cost.statId]-=cost.amount;details.push(`Objective payment: ${definition!.apCost??0} AP (${definition!.payment??'attempt'} policy).`);}
+    pushEvent(next,action,check&&!check.result.success?'Objective check failed.':'Objective interaction resolved.',details,check);return reconcileMilestoneResources(next);
   }
   if(milestoneTypes.includes(action.type)){
     if(action.type!=='interruptChoice'&&'actorId' in action){assertTurn(runtime,action.actorId);active(runtime,action.actorId);const alternatingMode=runtime.rules.turnMode==='alternating-unit'||runtime.rules.turnMode==='alternating-squad'||runtime.rules.turnMode==='initiative-unit';if(alternatingMode&&!canUnitAct(runtime,action.actorId))throw Error('That unit is not in the active group.');}
@@ -470,6 +492,7 @@ async function executeBattleActionCore(input: BattleRuntime, action: BattleActio
       }
       next.capturedThisTurn = false;
       pushEvent(next, action, 'Activation ended.', [...(initiativeMode ? [`Unit initiative activation for team ${oldTeam} ended.`, ...(next.initiative ? [`Remaining order: ${initiativeQueue(next).map(id => `${id} (${next.initiative!.scores[id]})`).join(', ') || 'none'}.`] : [])] : [`Team ${oldTeam} ended its activation.`]), ...recoveryDetails]);
+      reconcileObjectives(runtime,next);scoreObjectiveBoundary(next,'activation',`event:${next.events.length}`,oldTeam);if(teamFinished)scoreObjectiveBoundary(next,'team-turn',`round:${runtime.round}:team:${oldTeam}`,oldTeam);
       let advanced=advanceMilestoneBoundary(reconcileMilestoneResources(next),'end-activation',`round:${next.round}:group:${group.join(',')}`,group[0],oldTeam);if(teamFinished)advanced=advanceMilestoneBoundary(advanced,'end-team-turn',`round:${advanced.round}:team:${oldTeam}`,undefined,oldTeam);if(roundFinished)advanced=advanceMilestoneBoundary(advanced,'end-round',`round:${runtime.round}`);advanced = advanceScenarioTurn(runtime, advanced); finish(advanced); return validateBattleRuntime(reconcileMilestoneResources(advanced));
     }
     const oldTeam = currentTeam(runtime);const next = advanceBattleStatuses(runtime,oldTeam);
@@ -479,6 +502,7 @@ async function executeBattleActionCore(input: BattleRuntime, action: BattleActio
     let recoveryDetails: string[] = [];
     if (next.turnIndex <= priorIndex) { next.round += 1; if (next.reactionsUsed) for (const id of Object.keys(next.reactionsUsed)) next.reactionsUsed[id] = 0; recoveryDetails = recoverRoundResources(next); }
     next.capturedThisTurn = false; for (const u of next.setup.units) if (u.position && u.teamId === currentTeam(next) && !next.eliminated.includes(u.id)) { next.actionLimits![u.id] = actionBudget(next, u.id); next.actions[u.id] = next.actionLimits![u.id]; }
+    reconcileObjectives(runtime,next);scoreObjectiveBoundary(next,'activation',`event:${next.events.length}`,oldTeam);scoreObjectiveBoundary(next,'team-turn',`round:${runtime.round}:team:${oldTeam}`,oldTeam);
     pushEvent(next, action, 'Turn ended.', [`Team ${oldTeam} ended its turn.`, `Team ${currentTeam(next)} began its turn.`, ...recoveryDetails]);let advanced=advanceMilestoneBoundary(reconcileMilestoneResources(next),'end-team-turn',`round:${runtime.round}:team:${oldTeam}`,undefined,oldTeam);if(next.round>runtime.round)advanced=advanceMilestoneBoundary(advanced,'end-round',`round:${runtime.round}`); advanced = advanceScenarioTurn(runtime, advanced); finish(advanced); return validateBattleRuntime(reconcileMilestoneResources(advanced));
   }
   assertTurn(runtime, action.actorId); const actor = active(runtime, action.actorId);

@@ -49,7 +49,7 @@ for(const width of [1440,1024]) test(`reserve preview, ownership, alternate entr
   expect(deployed.phase2.reserves[setup.units[1].id]).toMatchObject({arrived:true,undeployed:false});
   expect(deployed.setup.board).toEqual(setup.board);
   await page.reload();await page.getByRole('button',{name:'Toggle Battle panel'}).click();
-  await page.getByRole('button',{name:'Load saved battle',exact:true}).click();
+  await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button',{name:'Load saved battle',exact:true}).click();
   await expect(reserve.getByLabel('Reserve unit',{exact:true})).toHaveValue(setup.units[2].id);
   await page.getByRole('button',{name:'Pause',exact:true}).click();
   await page.getByRole('button',{name:'Reset scenario snapshot',exact:true}).click();

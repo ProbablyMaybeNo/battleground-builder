@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('click a structure directly after building without switching tools',async({page:p})=>{
- await p.goto('/');await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByRole('button',{name:'Create blank board',exact:true}).click();await p.getByRole('button',{name:'Close Board settings',exact:true}).click();
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByText('New board · dimensions',{exact:true}).click();await p.getByRole('button',{name:'Create blank board',exact:true}).click();await p.getByRole('button',{name:'Close Board settings',exact:true}).click();
  await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();await p.getByRole('button',{name:'Build B',exact:true}).click();
  await p.mouse.move(486,198);await p.mouse.down({button:'right'});await p.mouse.move(574,321,{steps:8});await p.mouse.up({button:'right'});
  const before=await p.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));

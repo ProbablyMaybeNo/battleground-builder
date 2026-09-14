@@ -10,7 +10,7 @@ async function importExample(page: Page, name = 'batch-11-18.json') {
     name,
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(battleExample())),
-  });
+  });if(await page.getByRole('button',{name:'Review rules',exact:true}).isVisible())await page.getByRole('button',{name:'Review rules',exact:true}).click();
 }
 
 async function saveRuntime(page: Page) {

@@ -6,10 +6,10 @@ import type {BattleRules} from '../simulation/battleRuntimeTypes';
 export default function InitiativeEditor({rules,stats,onSave}:{rules:BattleRules;stats:Array<{id:string;name:string}>;onSave:(rules:BattleRules)=>void}) {
  const [draft,setDraft]=useState<BattleRules|null>(null);
  const configured=stats.find(s=>s.id===rules.initiativeStatId);
- return <section className="economy-summary" aria-label="Initiative settings">
+ return <section className="economy-summary initiative-summary" aria-label="Initiative settings">
   <div className="property-line"><span>Initiative stat</span><b>{configured?.name??'Choose a stat'}</b></div>
-  <p className="hint">{rules.initiativeDirection==='lowest'?'Lowest':'Highest'} first. All teams share one unit sequence.</p>
   <Action onClick={()=>setDraft(structuredClone(rules))}>Configure initiative</Action>
+  <p className="hint">{rules.initiativeDirection==='lowest'?'Lowest':'Highest'} first. All teams share one unit sequence.</p>
   {!configured&&<p className="hint">Choose the ordering stat before starting this battle.</p>}
   {draft&&<AuthoringDialog title="Initiative ordering" onClose={()=>setDraft(null)}>
    <div className="authoring-columns"><section className="editor-section">

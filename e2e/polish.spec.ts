@@ -8,7 +8,7 @@ for(const width of [1440,1024])test(`final panel review at ${width}`,async({page
  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
-  if(name==='Camera'){await p.getByText('DISPLAY AND GUIDES',{exact:true}).click();await p.getByRole('switch',{name:/Selection guides/}).scrollIntoViewIfNeeded();await shot('display-controls');}
+  if(name==='Camera'){await p.getByRole('switch',{name:/Selection guides/}).scrollIntoViewIfNeeded();await shot('display-controls');}
  }
  await p.getByRole('button',{name:'Toggle Structures panel',exact:true}).click();await p.getByRole('button',{name:/On board/}).click();await p.getByRole('button',{name:/Communications and Operations/}).click();await p.getByRole('button',{name:'Close Structures',exact:true}).click();
  await shot('long-name');await p.getByRole('button',{name:'Select floor 12',exact:true}).click();await expect(p.getByRole('button',{name:'Select floor 12',exact:true})).toHaveAttribute('aria-pressed','true');

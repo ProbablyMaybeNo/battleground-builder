@@ -40,6 +40,7 @@ test('[PER-001] Save board, reload the page, board is identical', async ({ nexus
 
   // Explicit browser save must be restorable after the draft is discarded.
   await nexus.openPanel('Board');
+  if(!(await page.getByRole('button',{name:'Create blank board',exact:true}).isVisible()))await page.getByText('New board · dimensions',{exact:true}).click();
   await page.getByRole('button', { name: 'Create blank board', exact: true }).click();
   const cleared = await nexus.draft();
   expect(cleared.structures, 'new board clears the draft').toHaveLength(0);
@@ -67,6 +68,7 @@ test('[PER-002] Export JSON, start a new board, import, board is identical', asy
   await download.saveAs(exported);
   expect(download.suggestedFilename(), 'export uses the documented file naming').toMatch(/\.nexus\.json$/);
 
+  if(!(await page.getByRole('button',{name:'Create blank board',exact:true}).isVisible()))await page.getByText('New board · dimensions',{exact:true}).click();
   await page.getByRole('button', { name: 'Create blank board', exact: true }).click();
   expect((await nexus.draft()).structures, 'board cleared before import').toHaveLength(0);
 

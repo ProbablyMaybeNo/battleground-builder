@@ -97,6 +97,7 @@ export function applyScenarioStartingState(runtime: BattleRuntime): BattleRuntim
 }
 
 export function pendingScenarioChoice(runtime: BattleRuntime): boolean {
+  if(runtime.phase2?.pendingObjective)return true;
   const state = runtime.milestone;
   return !!(runtime.reaction || state?.pendingInterrupt || state?.pendingArea || state?.pendingAction || state?.pendingMove || state?.sequence?.status === 'pending');
 }

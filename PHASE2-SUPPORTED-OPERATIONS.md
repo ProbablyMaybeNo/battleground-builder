@@ -1,26 +1,22 @@
 # Phase 2 supported operations
 
-Current qualification (September 13, 2026): Phase 2 acceptance is reopened. See [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md) and [BATCH25-REVIEW.md](BATCH25-REVIEW.md). The original matrix below is an implementation target and historical claim, not certification of all listed operations. Unconnected environment/scenario settings, reserves, scoring/victory and portable bundle recovery remain assigned to Batches 26–29; Batch 30 verifies the complete supported matrix.
+Current qualification: Batches 25-29 and Batch 30 implementation/verification are delivered. See `BATCH28-30-REVIEW.md` for final evidence and limitations. Actual computer restart and Phase 2 user acceptance remain outstanding; Phase 3 has not started.
 
-## Batch 25 objective interaction contract
-
-- Capture, hold and contest each dispatch their named operation. Portable pickup/carry/deliver kinds expose pickup and drop, plus delivery when a destination marker is authored.
-- Pickup measures base-to-marker reach at the source, or base-to-point reach at the saved drop position. Delivery measures reach at the destination, including vertical separation from ground-level markers. `interactionRange` is in inches; zero means contact. Existing circle/rotated-rectangle geometry is reused.
-- Only the carrier can drop or deliver. Drop stores its current world position without moving the source board marker; old saves without that optional position retain source-marker behavior. Carrier position while moving remains the unit's position.
-- A delivered objective cannot be delivered/picked up again. Portable objectives with a destination score on delivery, not pickup; those without a destination award their interaction score at most once. Drop/contest do not award interaction points. Non-interaction scoring is deferred to Batch 28 and does not falsely add points to the legacy score total.
-- Battle/turn/activation and pending-choice guards apply. Configured objective checks are explicitly unavailable until Batch 28, rather than silently bypassed. These controls retain the prior cost-free interaction policy; authored payment/status/morale and boundary-scoring integration belongs to Batch 28.
-- The existing stationary centre-in-zone contest policy remains. Carrier casualty/forced-movement lifecycle policies, board overlays for carried/dropped objectives and full scoring/victory combinations remain Batch 28 work.
-
-## Original matrix — subject to the qualifications above
-
-| Area | Supported behavior | Boundary |
+| System | Implemented behavior | Explicit boundary |
 | --- | --- | --- |
-| Linked terrain | Terminal hack, door state, ownership, durability, enable/disable and bounded link propagation | 64 link propagation steps per event |
-| Environment | Hazard zones, movement cost, damage, status references and time-bound modifiers | Hazard overlap uses authored highest or additive policy |
-| Scenario | Versioned board/system reference, deployment limits, starting state, reserves, entry capacity and reset snapshot | Reserve route finding is not automatic; a legal entry zone is selected |
-| Objectives | Capture, hold, contest, pickup, carry, drop and deliver state, carriers and one-time scoring keys | Delivery requires an authored delivery marker and carrier eligibility |
-| Victory | Objective threshold, elimination, survival, ties and explanations | No-progress/manual end remains an explicit boundary policy |
-| Persistence | Portable package/battle bundle, manifest, import preflight, backup restore and deterministic event state | Browser local storage remains subject to browser quota |
-| Manual continuity | Manual dice, pending action state, event logs and exact resume | Phase 3 automation/replay/analysis is intentionally excluded |
+| Terrain | Requirements, costs, bounded links, ownership, enable/disable, durability, doors, hazards and support loss | 64 propagation steps; repair needs an authored repair action or positive durability link |
+| Environment | Enter/activation/round hazards, damage, status, movement cost, temporary sight/check/movement modifiers | Authored highest/additive overlap; unsupported triggers are rejected |
+| Scenario | Frozen references, deployment validation, starting resources/statuses, timed/manual reserves, capacity, entry choices and reset | Two opposing teams; deterministic legal entry search is not tactical route finding |
+| Objective lifecycle | Capture, hold, contest, pickup, carry, drop, delivery, casualty drop, carried/dropped board labels | Ground-level marker reach uses existing base geometry; eligible contact controls hold/contest |
+| Objective checks | Frozen authored mechanic, manual or seeded dice, pending choice, AP/resource attempt/success payment | Drop is free; unresolved choice blocks unrelated commands |
+| Scoring | Interaction, activation, team-turn, round and final boundaries with deduplicated ledger | Capture interaction at most once per team/objective/round; portable scoring once per objective |
+| Victory | Flat any/all threshold, elimination, survival, extraction, simultaneous draw, round/no-progress cap, manual finish | Survival requires a finite round cap to become true; reserves count as living; no nested expression tree |
+| Persistence | Validated portable board/content/system/scenario/runtime, frozen random/pending state, explicit current/previous recovery | IndexedDB up to 50 MB per record, browser quota applies; quick saves retain the older localStorage format |
+| Local launch | PowerShell dependency/build/start/stop, Python bridge, instance-owned process checks and logs | Windows scripts; actual OS restart must be checked separately |
+| References | Summed roll-over/team, success-pool/alternating-unit, opposed plus roll-under/initiative | Curated examples demonstrate supported contracts, not game balance |
 
-The existing board editor, 3D geometry, deployment, mechanics and Batches 1–18 runtime remain the source of truth. Phase 2 attaches versioned state to those contracts instead of replacing them.
+Imports validate manifests and runtime/configuration correspondence before replacing the open battle. Scores must reconcile with scoring history. A malformed current portable record does not overwrite the previous valid backup during the next save. Storage failures retain the open battle and expose an export/recovery path.
+
+Capture with the legacy button is routed to the configured scenario objective; an unmatched legacy objective is rejected. Health cannot be used as an objective resource cost. No-progress tracks position, health, objective state and scores, rather than every logged action. A zero scenario round limit means unlimited rounds.
+
+The original board editor, Three.js geometry, Zustand stores and shared manual battle engine remain authoritative. Automated players, headless batches, replay and experiment analysis remain Phase 3 work. User acceptance is required before starting Phase 3.

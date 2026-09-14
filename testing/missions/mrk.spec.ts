@@ -10,10 +10,10 @@ test('[MRK-001] Place all five marker kinds including a multi-cell deployment zo
   const singles: [string, RegExp, number, number][] = [
     // Cell centres, not integer corners: an integer coordinate sits on the
     // boundary between two cells and can floor into either one.
-    ['objective', /^Objective 3 inch circle/, 8.5, 8.5],
-    ['terminal', /^Terminal Single grid cell/, 14.5, 8.5],
-    ['poi', /^Point of interest Single grid cell/, 20.5, 8.5],
-    ['loot', /^Loot cache Single grid cell/, 26.5, 8.5],
+    ['objective', /^Objective \d/, 8.5, 8.5],
+    ['terminal', /^Terminal \d/, 14.5, 8.5],
+    ['poi', /^Point of interest \d/, 20.5, 8.5],
+    ['loot', /^Loot cache \d/, 26.5, 8.5],
   ];
 
   for (const [type, button, x, y] of singles) {
@@ -23,7 +23,7 @@ test('[MRK-001] Place all five marker kinds including a multi-cell deployment zo
     expect(board.markers.at(-1)!.type, `${type} placed`).toBe(type);
   }
 
-  await page.getByRole('button', { name: /^Deployment zone Drag an area/ }).click();
+  await page.getByRole('button', { name: /^Deployment zone \d/ }).click();
   await nexus.dragBoard([6.5, 20.5], [13.5, 25.5], 'left');
 
   const board = await nexus.draft();

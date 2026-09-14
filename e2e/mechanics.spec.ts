@@ -21,10 +21,10 @@ test('pool and opposed controls remain usable at compact desktop width',async({p
  await p.setViewportSize({width:1024,height:800});await p.goto('/');await p.getByRole('button',{name:'Toggle Mechanics panel',exact:true}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
  await p.getByLabel('Combine dice').selectOption('count_successes');await expect(p.getByLabel('Goal',{exact:true})).toBeDisabled();
  await p.getByLabel('Each die succeeds at').fill('1');await p.getByLabel('Each die succeeds at').press('Tab');
- await p.getByRole('button',{name:'Test mechanic',exact:true}).click();await expect(p.getByRole('region',{name:'Check result'})).toContainText('SUCCESS');
- await p.getByLabel('Combine dice').selectOption('sum');await p.getByLabel('Goal',{exact:true}).selectOption('opposed');
+ await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Test mechanic',exact:true}).click();await expect(p.getByRole('region',{name:'Check result'})).toContainText('SUCCESS');
+ await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Definition',exact:true}).click();await p.getByLabel('Combine dice').selectOption('sum');await p.getByLabel('Goal',{exact:true}).selectOption('opposed');
  await p.getByLabel('Modifier',{exact:true}).fill('100');await p.getByLabel('Modifier',{exact:true}).press('Tab');
- await p.getByRole('button',{name:'Test mechanic',exact:true}).click();await expect(p.getByRole('region',{name:'Check result'})).toContainText('Opponent score');
+ await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Test mechanic',exact:true}).click();await expect(p.getByRole('region',{name:'Check result'})).toContainText('Opponent score');
  expect(await p.locator('.side-panel .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
  await p.getByRole('region',{name:'Check result'}).scrollIntoViewIfNeeded();await p.screenshot({path:'verification/mechanics-1024.png'});
 });

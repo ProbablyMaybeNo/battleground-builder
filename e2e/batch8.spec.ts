@@ -5,8 +5,7 @@ for(const exitName of ['Back to board editor','Return to board editing'])test(`r
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
  await p.getByRole('button',{name:'Toggle Battle panel'}).click();
  const setup=battleExample();
- await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'reactions.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});
- await p.getByRole('button',{name:'Review rules',exact:true}).click();
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'reactions.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await p.getByRole('button',{name:'Configure reactions',exact:true}).click();
  const dialog=p.getByRole('dialog',{name:'Reaction rules'});await expect(dialog).toBeVisible();
  expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(500);
@@ -37,7 +36,7 @@ for(const exitName of ['Back to board editor','Return to board editing'])test(`r
 
 test('deployment return button exits directly and preserves setup for resume',async({page:p})=>{
  await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
- await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'setup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'setup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  const floating=p.getByRole('button',{name:'Return to board editing',exact:true});await expect(floating).toHaveCount(0);
  await p.getByRole('button',{name:'Toggle Battle panel'}).click();await expect(floating).toBeInViewport();
  await p.screenshot({path:'verification/board-floating-exit.png'});await floating.click();

@@ -5,6 +5,7 @@ test('all Library editors announce failed saves, keep drafts and recover without
   const board=await page.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));
   await page.getByRole('button',{name:'Toggle Library panel'}).click();
   for(const [kind,label] of [['Stat','Stat name'],['Faction','Faction name'],['Unit','Profile name'],['Team','Team name'],['equipment','Item name']]){
+    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
     const trigger=page.getByRole('button',{name:`New ${kind}`,exact:true});await trigger.click();
     const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();
     const field=dialog.getByLabel(label,{exact:true});await field.fill('');await field.press('Tab');
@@ -28,6 +29,7 @@ test('Library dialogs retain drafts, isolate shortcuts and wrap focus at a narro
   await page.setViewportSize({width:600,height:600});await page.goto('/');
   await page.getByRole('button',{name:'Toggle Library panel'}).click();
   for(const [kind,label] of [['Stat','Stat name'],['Faction','Faction name'],['Unit','Profile name'],['Team','Team name'],['equipment','Item name']]){
+    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
     const trigger=page.getByRole('button',{name:`New ${kind}`,exact:true});await trigger.click();
     const dialog=page.getByRole('dialog');const close=dialog.locator('.authoring-header button');
     await dialog.getByLabel(label,{exact:true}).fill(`Draft ${kind}`);await dialog.getByLabel(label,{exact:true}).press('Tab');

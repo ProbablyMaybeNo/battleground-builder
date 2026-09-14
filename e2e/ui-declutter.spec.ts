@@ -8,6 +8,7 @@ test('interface uses the loaded font, black surfaces and consistent action seman
   await page.getByRole('button',{name:'Toggle Board panel'}).click();
   await expect(page.locator('.side-panel')).toHaveCSS('background-color','rgb(0, 0, 0)');
   await expect(page.getByRole('button',{name:'Clear board',exact:true})).toHaveCSS('color',red);
+  await page.getByText('New board · dimensions',{exact:true}).click();
   await expect(page.getByRole('button',{name:'Create blank board',exact:true})).toHaveCSS('color',green);
   await expect(page.getByRole('button',{name:'Close Board settings',exact:true})).toHaveCSS('color',red);
   await expect(page.getByText('Board files',{exact:true})).toHaveCSS('color',blue);
@@ -39,7 +40,7 @@ test('secondary tools stay discoverable while main tasks remain concise',async({
 
 test('long names wrap while editing and resize without losing the draft',async({page})=>{
   await page.goto('/');await page.getByRole('button',{name:'Toggle Library panel'}).click();
-  await page.getByRole('button',{name:'New Unit',exact:true}).click();
+  await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();await page.getByRole('button',{name:'New Unit',exact:true}).click();
   const name=page.getByRole('dialog').getByLabel('Profile name',{exact:true});
   const draft='Communications and reinforcement operations headquarters '.repeat(3);
   await name.fill(draft);

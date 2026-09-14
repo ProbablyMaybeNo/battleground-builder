@@ -50,6 +50,7 @@ async function seedIsolatedLibrary(page: Page, document = stressLibrary()) {
   }), document);
   await page.goto('/');
   await page.getByRole('button', { name: 'Toggle Library panel', exact: true }).click();
+  await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();
   await expect(page.locator('#library-units')).toContainText('120');
 }
 
@@ -61,10 +62,10 @@ test('large library supports long-name search and stays within 1024px panel widt
   await expect(panel).toBeVisible();
   expect(await panel.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 
-  const units = page.locator('#library-list-Units');
-  await expect(units.locator('.catalog-row')).toHaveCount(120);
-  await units.getByRole('searchbox').fill(targetName);
-  await expect(units.locator('.catalog-row')).toHaveCount(1);
+  const units = page.getByRole('group',{name:'Units in this library'});
+  await expect(units.locator('.compact-library-row')).toHaveCount(120);
+  await page.getByLabel('Search library',{exact:true}).fill(targetName);await page.getByLabel('Search library',{exact:true}).press('Tab');
+  await expect(units.locator('.compact-library-row')).toHaveCount(1);
   await expect(units.getByRole('button', { name: targetName, exact: true })).toBeVisible();
   await expect(units).toContainText(targetName);
   expect(await panel.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
@@ -90,6 +91,7 @@ test('each content kind opens an authoring dialog and closes with Escape at 1024
   await page.setViewportSize({ width: 1024, height: 800 });
 
   for (const kind of ['Stat', 'Faction', 'Unit', 'Team', 'equipment']) {
+    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
     const trigger = page.getByRole('button', { name: `New ${kind}`, exact: true });
     await expect(trigger).toBeVisible();
     await trigger.click();

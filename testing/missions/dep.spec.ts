@@ -56,7 +56,7 @@ test('[DEP-001] Deploy units from the content library into the battle setup', as
   await expect(page.getByTestId('selected-unit-label')).toContainText('Scout');
 
   // A per-unit stat edit must not write back into the shared library profile.
-  await page.getByLabel('Speed', { exact: true }).fill('9');
+  await page.getByText('Facing, stats & equipment',{exact:true}).click();await page.getByLabel('Speed', { exact: true }).fill('9');
   await page.getByLabel('Speed', { exact: true }).press('Tab');
   await page.getByRole('button', { name: /Scout/ }).nth(1).click();
   await expect(page.getByLabel('Speed', { exact: true }), 'the second unit keeps the profile value').toHaveValue('4');
@@ -72,7 +72,7 @@ test('[DEP-001] Deploy units from the content library into the battle setup', as
   await expect(page.getByTestId('unit-placement-preview')).toContainText('CLICK TO DEPLOY');
   await page.mouse.click(platform.x, platform.y);
 
-  await page.getByRole('button', { name: 'Save setup', exact: true }).click();
+  await page.getByText('Setup files',{exact:true}).click();await page.getByRole('button', { name: 'Save setup', exact: true }).click();
 
   const saved = await nexus.storage<{
     units: { position: { x: number; y: number; z: number } | null; stats: Record<string, number> }[];

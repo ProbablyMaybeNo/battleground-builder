@@ -2,7 +2,7 @@
 
 ## Current status — September 13, 2026
 
-Phase 2 acceptance is **reopened**, following [the build audit](BUILD-ROADMAP-AUDIT-2026-09-13.md). The current job list is [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md): Batches 25–30 close manual-platform defects, incomplete integration, persistence and acceptance coverage. Batch 25 implements objective carrying/delivery; see [BATCH25-REVIEW.md](BATCH25-REVIEW.md) for verification and remaining work. Phase 3 is blocked pending Phase 2 acceptance.
+Batches 25-29 and the Batch 30 build/verification work are implemented. See [the integration review](BATCH28-30-REVIEW.md), [current checklist](COMPLETION-BATCHES.md), and [quickstart](PHASE2-QUICKSTART.md). Phase 2 is ready for acceptance review, not yet declared accepted. Actual computer-restart verification remains outstanding; production server restart and pending-choice resume are verified. Phase 3 has not started.
 
 ## Historical progress under the earlier phase split
 

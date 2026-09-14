@@ -21,15 +21,17 @@ for (const width of [1440, 1024]) {
       await expect(page.locator('.side-panel .panel-content')).toBeVisible();
     }
 
+    await page.getByText('Demos and saved battles',{exact:true}).click();
     await page.getByRole('button', { name: 'Run demo battle', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Combat controls', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: /^Build(?: B)?$/, exact: true })).toBeDisabled();
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await page.reload();
     await page.getByRole('button', { name: 'Toggle Battle panel', exact: true }).click();
+    await page.getByText('Demos and saved battles',{exact:true}).click();
     await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Combat controls', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Return to board editing', exact: true }).click();
+    await page.getByRole('button', { name: 'Back to board editor', exact: true }).click();
     await expect(page.getByRole('button', { name: /^Build(?: B)?$/, exact: true })).toBeEnabled();
     await testInfo.attach('browser-health.json', {
       body: JSON.stringify({ errors }), contentType: 'application/json',

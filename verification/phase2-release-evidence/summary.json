@@ -1,0 +1,36 @@
+{
+  "schema": "battleground.phase2-verification",
+  "version": 1,
+  "branch": "Build",
+  "integrationBase": "00ff5c1",
+  "baseline": {
+    "typescriptTests": 346,
+    "initialBrowserPassed": 58,
+    "initialBrowserFailed": 48
+  },
+  "final": {
+    "typescriptFiles": 51,
+    "typescriptTests": 382,
+    "pythonTests": 16,
+    "applicationBrowserTests": 111,
+    "independentQaTests": 25,
+    "productionWorkflowTests": 3,
+    "productionServerRestartTests": 1,
+    "build": "passed"
+  },
+  "performance": {
+    "ordinaryUnits": 50,
+    "ordinaryStructures": 25,
+    "stressUnits": 100,
+    "stressStructures": 100,
+    "medianMs": 16.7,
+    "p95Ms": 16.8,
+    "sustainedMoves": 20,
+    "maxInputTaskMs": 182
+  },
+  "outstanding": [
+    "Actual operating-system restart verification",
+    "User acceptance before Phase 3"
+  ],
+  "remotePush": false
+}

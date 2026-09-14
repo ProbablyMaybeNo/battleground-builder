@@ -1,3 +1,4 @@
+import PortableBattleControls from './PortableBattleControls';
 import BattleEventLog from './BattleEventLog';
 import RecoveryEditor from './RecoveryEditor';
 import ResourceEditor from './ResourceEditor';
@@ -220,7 +221,7 @@ export default function CombatPanel() {
   const importBattle = async (file: File) => {
     setError("");
     try {
-      if (file.size > 10000000) throw Error("Choose a battle under 10 MB.");
+      if (file.size > 50_000_000) throw Error("Choose a battle under 50 MB.");
       if (!combat.importBattle(await file.text()))
         throw Error("That battle file could not be loaded.");
     } catch (e) {
@@ -234,7 +235,7 @@ export default function CombatPanel() {
     }
   };
   const entry = (
-    <>
+    <><PortableBattleControls/>
       <Action
         className="full"
         disabled={busy}

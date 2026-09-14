@@ -9,7 +9,7 @@ test('stat checks include equipment and repeat original values after library edi
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(b=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),board);
  await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
- const upload=async()=>{await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.locator('p[role=status]')).toContainText('imported');};
+ const upload=async()=>{await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Validated and imported content library.',{exact:true})).toBeVisible();};
  await upload();await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
  await p.getByLabel('Modifier',{exact:true}).fill('-1');await p.getByLabel('Modifier',{exact:true}).press('Tab');
  await p.getByText('Unit stat bindings',{exact:true}).click();

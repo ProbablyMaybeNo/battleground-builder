@@ -67,6 +67,7 @@ for(const clean of [true,false])test(`panels and authoring dialogs pass accessib
   }
   await page.getByRole('button',{name:'Toggle Library panel'}).click();
   for(const kind of ['Stat','Faction','Unit','Team','equipment']){
+    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
     await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();
     const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     violations.push(...result.violations.map(v=>({dialog:kind,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));

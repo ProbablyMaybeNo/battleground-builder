@@ -10,7 +10,7 @@ for(const direction of ['highest','lowest'] as const)test(`initiative ${directio
  writeFileSync('verification/batch7-example-setup.json',JSON.stringify(setup,null,2));
  p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
  await p.getByRole('button',{name:'Toggle Battle panel'}).click();
- await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'initiative.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'initiative.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await p.getByLabel('Turn structure',{exact:true}).selectOption('initiative-unit');
  await expect(p.getByRole('button',{name:'Start battle',exact:true})).toBeDisabled();
  await p.getByRole('button',{name:'Configure initiative',exact:true}).click();

@@ -5,7 +5,7 @@ for(const width of [1440,1024])test(`round recovery authors and resumes once at 
  await p.setViewportSize({width,height:900});const setup=battleExample(),errors:string[]=[];
  setup.content.stats.push({id:'energy',name:'Energy',min:0,max:20});setup.content.profiles.forEach(u=>u.stats.energy=1);setup.units.forEach(u=>{u.stats.energy=1;u.profileSnapshot.stats.energy=1;});
  p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
- await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'recovery.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'recovery.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await p.getByRole('button',{name:'Configure resource recovery',exact:true}).click();const dialog=p.getByRole('dialog',{name:'Resource recovery'});await expect(dialog).toBeVisible();expect((await dialog.boundingBox())!.width).toBeGreaterThan(700);
  await expect(p.getByRole('switch',{name:'Recover Health',exact:true})).toHaveCount(0);
  await p.getByRole('switch',{name:'Recover Energy',exact:true}).click();await p.getByLabel('Energy recovery amount',{exact:true}).fill('2');await p.getByLabel('Energy recovery cap',{exact:true}).fill('4');await p.getByLabel('Energy recovery cap',{exact:true}).press('Tab');

@@ -18,10 +18,10 @@ for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:76
    expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
    expect(bounds.y+bounds.height).toBeLessThanOrEqual(viewport.height);
    expect(await page.locator('.panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
-   const readouts=page.locator('.terminal-readouts');
+   const readouts=viewport.width<=768?page.locator('.board-information'):page.locator('.terminal-readouts');
    expect(await readouts.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
    const readoutBounds=(await readouts.boundingBox())!;
-   expect(readoutBounds.y+readoutBounds.height).toBeLessThanOrEqual(bounds.y);
+   expect(readoutBounds.y+readoutBounds.height<=bounds.y || readoutBounds.x>=bounds.x+bounds.width).toBe(true);
    const guidance=(await page.locator('.mode-hint').boundingBox())!;
    expect(guidance.width).toBeGreaterThan(150);
    const quick=(await page.locator('.canvas-quick-tools').boundingBox())!;

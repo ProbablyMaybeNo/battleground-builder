@@ -1,0 +1,122 @@
+
+Running 111 tests using 1 worker
+
+
+
+(node:13864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/111] e2e\audit.spec.ts:2:1 › board dimensions follow history while settings remain open
+[2/111] e2e\audit.spec.ts:13:1 › undo during footprint drawing cancels the pending edit
+[3/111] e2e\audit.spec.ts:30:1 › lost pointer capture cancels a footprint and the next drag still works
+[4/111] e2e\authoringWindows.spec.ts:3:1 › authoring window isolates board input, retains a closed draft and saves to the browser
+[5/111] e2e\batch1.spec.ts:5:1 › Batch 1 forces retain weapons, squads, shapes and independent live facing on the original board
+[6/111] e2e\batch1.spec.ts:29:1 › invalid roster budget and faction explain why deployment is blocked
+[7/111] e2e\batch10.spec.ts:4:32 › round recovery authors and resumes once at 1440
+[8/111] e2e\batch10.spec.ts:4:32 › round recovery authors and resumes once at 1024
+[9/111] e2e\batch11-18-board.spec.ts:19:1 › previews an authored area on the board with the exact affected models
+[10/111] e2e\batch11-18-board.spec.ts:31:1 › previews, interrupts, saves and resumes an authored flight path
+[11/111] e2e\batch11-18-board.spec.ts:45:1 › previews and executes an existing circle weapon through the original attack controls
+[12/111] e2e\batch11-18-complete.spec.ts:21:1 › authors, duplicates, exports and persists the complete advanced package
+[13/111] e2e\batch11-18-complete.spec.ts:92:1 › plays authored support and hacking, inspects resources, and reloads equipment
+[14/111] e2e\batch11-18.spec.ts:5:1 › authors a versioned system and plays persisted actions, equipment and pending sequences
+[15/111] e2e\batch11-18.spec.ts:19:1 › shows plain-language authored action unavailability and compact layout
+[16/111] e2e\batch1Authoring.spec.ts:4:1 › Batch 1 authoring captures weapons and preserves faction, shape, squad and zero settings
+[17/111] e2e\batch2.spec.ts:7:1 › Batch 2 authored critical rule is repeatable, saved, and isolated from the board
+[18/111] e2e\batch2.spec.ts:36:1 › Batch 2 distributions and bounded explosion errors are visible
+[19/111] e2e\batch2.spec.ts:43:1 › Batch 2 source values and invalid opponent drafts recover correctly
+[20/111] e2e\batch25.spec.ts:6:35 › objective pickup, move, drop, reload and delivery at 1440
+[21/111] e2e\batch25.spec.ts:6:35 › objective pickup, move, drop, reload and delivery at 1024
+[22/111] e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1440
+[23/111] e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1024
+[24/111] e2e\batch26.spec.ts:63:1 › automatic blocked elimination and finished-battle reset are visible without an active actor
+[25/111] e2e\batch27.spec.ts:6:32 › terrain costs, hazard crossing, expiry and reload at 1440
+[26/111] e2e\batch27.spec.ts:6:32 › terrain costs, hazard crossing, expiry and reload at 1024
+[27/111] e2e\batch28-30.spec.ts:9:32 › pending objective, portable save, recovery and victory at 1440
+[28/111] e2e\batch28-30.spec.ts:9:32 › pending objective, portable save, recovery and victory at 1024
+[29/111] e2e\batch28-30.spec.ts:19:1 › database transaction keeps valid recovery after corruption, abort and records above quick-save quota
+[30/111] e2e\batch28-30.spec.ts:32:1 › scenario template export preserves authored base rules and starts a fresh battle
+[31/111] e2e\batch3.spec.ts:8:1 › spatial doorway movement, sight and saved interior position use the existing board
+[32/111] e2e\batch4.spec.ts:6:1 › authored live effects and status duration survive battle save and turns
+[33/111] e2e\batch4.spec.ts:15:1 › play both teams through hacking, attacks, pause/save/resume and elimination victory
+[34/111] e2e\batch4.spec.ts:32:1 › configured objective victory, legal movement and invalid manual input are usable at compact width
+[35/111] e2e\batch5.spec.ts:5:1 › authored battle uses its selected turn structure
+[36/111] e2e\batch5.spec.ts:14:69 › alternating-unit selection, action lock, round transition and exact resume
+[37/111] e2e\batch5.spec.ts:14:69 › alternating-squad selection, action lock, round transition and exact resume
+[38/111] e2e\batch6.spec.ts:5:56 › action economy authored and resumed in team
+[39/111] e2e\batch6.spec.ts:5:56 › action economy authored and resumed in alternating-unit
+[40/111] e2e\batch7.spec.ts:6:54 › initiative highest authors, orders and resumes on the existing board
+[41/111] e2e\batch7.spec.ts:6:54 › initiative lowest authors, orders and resumes on the existing board
+[42/111] e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload
+[43/111] e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload
+[44/111] e2e\batch8.spec.ts:37:1 › deployment return button exits directly and preserves setup for resume
+[45/111] e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1440
+[46/111] e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1024
+[47/111] e2e\clear-board.spec.ts:3:1 › clear board preserves settings and supports undo, redo and reload
+[48/111] e2e\clipboard.spec.ts:3:1 › structure keyboard clipboard includes children, undo, repeated paste and text-field isolation
+[49/111] e2e\content.spec.ts:3:1 › custom stats, units and teams save and reload without changing the board
+[50/111] e2e\content.spec.ts:22:1 › closed draft can be resumed and invalid save/import preserves saved library
+[51/111] e2e\deployment.spec.ts:12:1 › teams deploy on the existing board and save independent live values
+[52/111] e2e\display.spec.ts:2:1 › terminal display settings persist without modifying board data
+[53/111] e2e\duplication.spec.ts:4:1 › duplicates equipped units, teams and equipment without sharing editable data
+[54/111] e2e\element-save.spec.ts:3:1 › element Save finishes editing and Cancel discards only the placement preview
+[55/111] e2e\equipment.spec.ts:3:1 › equipment authoring, unit loadouts and referenced deletion protection persist
+[56/111] e2e\extended.spec.ts:10:1 › floor targeting, type defaults, child resizing, and laptop layout
+[57/111] e2e\extended.spec.ts:42:1 › dense board remains editable and preserves imported domain data
+e2e\extended.spec.ts:42:1 › dense board remains editable and preserves imported domain data
+Dense board: 100 structures, 20 elements, 20 markers; median frame 16.7ms, p95 16.8ms
+
+[58/111] e2e\interior-snapping.spec.ts:3:1 › live wall length, boundary snapping and attached interior openings
+[59/111] e2e\interior.spec.ts:3:1 › interior preview, floor cutaway, rotation, selection and persistence
+[60/111] e2e\marquee.spec.ts:3:1 › live box selection, shift add, cancel and join with children preserved
+[61/111] e2e\mechanics.spec.ts:3:1 › mechanics save, repeat, reload and export on the original board
+[62/111] e2e\mechanics.spec.ts:20:1 › pool and opposed controls remain usable at compact desktop width
+[63/111] e2e\mechanics.spec.ts:32:1 › duplicated mechanic saves independently of its original
+[64/111] e2e\orbit.spec.ts:14:1 › orbit keeps board center fixed before and after panning, presets and Build mode
+[65/111] e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1440
+[66/111] e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1024
+[67/111] e2e\phase1.spec.ts:6:1 › complete board workflow, persisted domain data and input separation
+[68/111] e2e\phase2-acceptance.spec.ts:57:1 › authors and plays the three reference systems through the Phase 2 browser matrix
+[69/111] e2e\phase2-acceptance.spec.ts:123:1 › captures fresh 50-unit/25-structure and 100-unit/100-structure browser performance evidence
+[70/111] e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state
+[71/111] e2e\phase2-reference-integration.spec.ts:2:85 › reference summed-roll-over resolves real Python checks and portable manual commands
+[72/111] e2e\phase2-reference-integration.spec.ts:2:85 › reference success-pool resolves real Python checks and portable manual commands
+[73/111] e2e\phase2-reference-integration.spec.ts:2:85 › reference opposed-roll-under resolves real Python checks and portable manual commands
+[74/111] e2e\polish.spec.ts:3:32 › final panel review at 1440
+[75/111] e2e\polish.spec.ts:3:32 › final panel review at 1024
+[76/111] e2e\polish.spec.ts:21:32 › element and marker panels at 1440
+[77/111] e2e\polish.spec.ts:21:32 › element and marker panels at 1024
+[78/111] e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1440
+[79/111] e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1024
+[80/111] e2e\selection.spec.ts:2:1 › click a structure directly after building without switching tools
+[81/111] e2e\statBindings.spec.ts:4:1 › stat checks include equipment and repeat original values after library edits
+[82/111] e2e\terrain-rules.spec.ts:3:1 › hover labels, anchored controls, objective diameter and layered terrain
+[83/111] e2e\terrain.spec.ts:2:1 › expanded terrain catalog places, counts, and reloads all requested categories
+[84/111] e2e\ui-audit-closure.spec.ts:5:1 › panel keyboard order, Escape, disclosure and scroll position survive navigation
+[85/111] e2e\ui-audit-closure.spec.ts:22:1 › compact selection handoff preserves selected objects and avoids competing panels
+[86/111] e2e\ui-audit-closure.spec.ts:34:1 › empty board guidance and compact information expose direct next actions
+[87/111] e2e\ui-audit-closure.spec.ts:45:1 › many structures retain readable names, selection and list position
+[88/111] e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in clean display
+[89/111] e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in maximum glow display
+[90/111] e2e\ui-authoring-accessibility.spec.ts:3:1 › all Library editors announce failed saves, keep drafts and recover without changing the board
+[91/111] e2e\ui-authoring-accessibility.spec.ts:28:1 › Library dialogs retain drafts, isolate shortcuts and wrap focus at a narrow viewport
+[92/111] e2e\ui-authoring-accessibility.spec.ts:46:1 › Mechanics failed saves announce the error and retain the editable draft
+[93/111] e2e\ui-declutter.spec.ts:3:1 › interface uses the loaded font, black surfaces and consistent action semantics
+[94/111] e2e\ui-declutter.spec.ts:27:1 › secondary tools stay discoverable while main tasks remain concise
+[95/111] e2e\ui-declutter.spec.ts:41:1 › long names wrap while editing and resize without losing the draft
+[96/111] e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 1440
+[97/111] e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 1024
+[98/111] e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 768
+[99/111] e2e\ui-density.spec.ts:7:1 › compact library preserves CRUD, search, draft focus and responsive readability
+[100/111] e2e\ui-density.spec.ts:31:1 › separate mechanic and battle views keep drafts and distinct rule editor identities
+[101/111] e2e\ui-library-stress.spec.ts:57:1 › large library supports long-name search and stays within 1024px panel width
+[102/111] e2e\ui-library-stress.spec.ts:74:1 › large stat lists remain editable inside the Unit dialog at compact width
+[103/111] e2e\ui-library-stress.spec.ts:89:1 › each content kind opens an authoring dialog and closes with Escape at 1024px
+[104/111] e2e\ui-motion-and-log.spec.ts:18:1 › camera settles immediately with clean display or live OS reduced motion
+[105/111] e2e\ui-motion-and-log.spec.ts:35:1 › large battle log is searchable, retains its position and keeps progress visible
+[106/111] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1440x900
+[107/111] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x720
+[108/111] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x600
+[109/111] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x480
+[110/111] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x480
+[111/111] e2e\ui-workspace-chrome.spec.ts:40:1 › sidebar keyboard navigation does not modify selected board objects
+  111 passed (5.2m)
