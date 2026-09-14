@@ -1,3 +1,4 @@
+import AutomatedPlayerControls from './AutomatedPlayerControls';
 import PortableBattleControls from './PortableBattleControls';
 import BattleEventLog from './BattleEventLog';
 import RecoveryEditor from './RecoveryEditor';
@@ -932,6 +933,7 @@ export default function CombatPanel() {
         </>
       )}
       {active.milestone&&current&&<MilestonePlay runtime={active} actorId={actorId} targetId={target} destination={destination} busy={busy} dispatch={dispatch}/>} 
+      <AutomatedPlayerControls />
       {active.phase2&&<Phase2BattleControls runtime={active} actorId={actorId} busy={busy} dispatch={dispatch}/>}
 
       {last && (

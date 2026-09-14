@@ -104,3 +104,9 @@
 .app.app :is(.workspace-structures,.workspace-objects) .entity-list > button > span { color:#fff !important; }
 
 .app.app .initiative-summary > .hint { grid-column:1 / -1; margin:0; }
+
+.automated-player-controls .automation-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.automated-player-controls .field { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.automated-player-controls input,.automated-player-controls select { width:100%; min-width:0; box-sizing:border-box; }
+.automation-team { border:1px solid var(--line, #334155); padding:8px; margin:8px 0; }
+.automation-decision { border-top:1px solid var(--line, #334155); padding:8px 0; font-size:12px; overflow-wrap:anywhere; }

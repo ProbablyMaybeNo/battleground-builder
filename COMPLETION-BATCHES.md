@@ -4,7 +4,7 @@ Created September 13, 2026 from `BUILD-ROADMAP-AUDIT-2026-09-13.md`, the approve
 
 This is the current execution queue. Batches 1–24 remain historical records. Their completion claims do not override the reopened Phase 2 gate. Batch numbers continue at 25 to preserve those records.
 
-Authorization: the user explicitly authorized merging completed work into main and completing Batches 27-30 in one continuous pass. Batch 27 was already verified. Batches 28-29 and the Batch 30 implementation/verification work are now delivered; see `BATCH28-30-REVIEW.md`. Phase 2 user acceptance and actual computer-restart verification remain outstanding. Phase 3 implementation is not authorized by this pass.
+Authorization: the user explicitly authorized merging completed work into main and completing Batches 27-30 in one continuous pass. Batch 27 was already verified. Batches 28-29 and the Batch 30 implementation/verification work are now delivered; see `BATCH28-30-REVIEW.md`. Phase 2 was subsequently accepted through the user instruction to begin Phase 3. Windows restart recovery passed on September 14; see verification/phase2-windows-restart.md. Batch 31 is in progress; see BATCH31-REVIEW.md.
 
 ## Common completion requirements
 
@@ -85,7 +85,7 @@ Acceptance: a user can launch locally, reopen the same battle and recover valid 
 
 ### Batch 30 — Phase 2 acceptance and handoff
 
-Implementation and verification delivered; acceptance remains pending. See `BATCH28-30-REVIEW.md`. Reopens original Batches 22–24.
+Implementation and verification delivered; user acceptance and Windows restart recovery completed September 14. See `BATCH28-30-REVIEW.md`. Reopens original Batches 22–24.
 
 - [x] **30.1** Reconcile every original Batches 19–24 requirement with code, controls, persistence and evidence; close remaining functional gaps, reject unsupported fields and replace stale completion claims.
 - [x] **30.2** Repair inherited spatial/display test navigation; review each visual mismatch and update only accepted baselines, retaining layout/interaction assertions and renderer tolerances.
@@ -95,7 +95,7 @@ Implementation and verification delivered; acceptance remains pending. See `BATC
 - [x] **30.6** Run all TypeScript/Python and inherited/independent QA browser suites, old-save migrations, invalid references and original board-editor regressions; resolve failures rather than importing another branch's pass counts.
 - [x] **30.7** Profile ordinary and stress scenes plus sustained manual play/input latency. Meet documented 50-unit/25-structure and 100-unit/100-structure targets; investigate the large bundle and measured slow paths.
 - [x] **30.8** Publish accurate supported operations, quickstart, troubleshooting, fixtures and a recoverable release snapshot/hash manifest; list any explicitly accepted limitations.
-- [ ] **30.9** Present Phase 2 acceptance evidence to the user and obtain acceptance before Phase 3 implementation. Never mark the phase complete based solely on the final batch's code presence.
+- [x] **30.9** Present Phase 2 acceptance evidence to the user and obtain acceptance before Phase 3 implementation. Never mark the phase complete based solely on the final batch's code presence.
 
 Acceptance: all mandatory manual-platform jobs pass or have an explicit accepted scope change; no unresolved illegal-resolution/data-loss/core-workflow/reproducibility defect.
 
@@ -103,7 +103,7 @@ Acceptance: all mandatory manual-platform jobs pass or have an explicit accepted
 
 Detailed job listings and full roadmap coverage: [PHASE3-BATCHES.md](PHASE3-BATCHES.md). The user has authorized synchronizing completed work across main, Build, Testing and UI/UX and preparing these six batches. This supersedes the earlier no-push scope for the synchronization task; implementation and Phase 2 acceptance status remain unchanged.
 
-The streams below implement the remaining 3.1–3.3 requirements from `PHASE2-PLAN.md`; its old 3.0 scope is now Phase 2. All are PLANNED, not started.
+The streams below implement the remaining 3.1–3.3 requirements from `PHASE2-PLAN.md`; its old 3.0 scope is now Phase 2. Batch 31 has a verified initial implementation; its remaining jobs stay open. Batches 32-36 are planned, not started.
 
 ### Batch 31 — Deterministic automated player
 

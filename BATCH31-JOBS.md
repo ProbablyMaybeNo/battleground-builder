@@ -1,6 +1,6 @@
 # Batch 31 jobs - Deterministic automated player
 
-Status: PLANNED. Planning does not mark implementation or acceptance complete.
+Status: IN PROGRESS. The first automated-player increment is verified; see [BATCH31-REVIEW.md](BATCH31-REVIEW.md). The full batch is not complete. Phase 2 acceptance and Windows restart recovery are complete.
 
 Depends on: Phase 2 acceptance, including recorded computer-restart recovery verification.
 

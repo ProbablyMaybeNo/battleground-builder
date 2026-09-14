@@ -59,6 +59,7 @@ export interface BattleEvent {
  details:string[];check?:CheckRun;
 }
 export interface BattleRuntime {
+ automation?: import('./automationTypes').AutomationState;
  schema:'nexus.battle';version:1;id:string;setup:BattleSetup;rules:BattleRules;
  seed:number;checkIndex:number;round:number;teamOrder:string[];turnIndex:number;
  actions:Record<string,number>;scores:Record<string,number>;eliminated:string[];

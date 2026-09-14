@@ -1,3 +1,4 @@
+import {validateAutomation} from './automationTypes';
 import {finishPhase2,phase2Victory,reconcileObjectives,scoreObjectiveBoundary} from './objectiveLifecycle';
 import {objectiveInteractionError} from './objectiveInteractions';
 import {advanceTerrainBoundary, afterScenarioAction, applyScenarioHazards, scenarioCheckModifier, syncScenarioTerrain} from './scenarioTerrain';
@@ -345,6 +346,7 @@ export function validateBattleRuntime(value: unknown): BattleRuntime {
   validateRuntimeFields({...candidate,setup});
   validateMilestoneBattleState({...candidate,setup});
   validatePhase2Runtime({...candidate,setup});
+  validateAutomation({...candidate,setup});
   return clone({ ...candidate, setup });
 }
 

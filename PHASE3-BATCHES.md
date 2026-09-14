@@ -1,6 +1,6 @@
 # Phase 3 delivery batches
 
-Status: fully planned, implementation not started. The user authorized branch synchronization and creation of this plan. Phase 2 acceptance and actual computer-restart recovery verification remain open; planning does not close those checks.
+Status: Batch 31 in progress after user acceptance of Phase 2 and successful Windows restart recovery on September 14. See [Batch 31 review](BATCH31-REVIEW.md). The initial automated-player increment is verified; Batches 32-36 remain planned.
 
 ## Execution order
 
@@ -43,4 +43,4 @@ Start each repository session by checking the branch and dirty state, fetching c
 
 Before coding each batch, inspect the relevant engine, domain types, stores, persistence and current tests. Use the same manual command engine for automated and headless execution; do not duplicate game rules. Freeze and version scenario, system, policy, engine and random inputs in run records. Unsupported decisions must produce explicit diagnostics.
 
-Review each batch with its implementation, tests, browser evidence and limitations before proceeding unless the user authorizes a continuous pass. No Phase 3 implementation is included in this planning change. Begin Batch 31 once the Phase 2 gate is closed and implementation is authorized.
+Review each batch with its implementation, tests, browser evidence and limitations before proceeding unless the user authorizes a continuous pass. Phase 3 implementation was subsequently authorized. Complete the remaining Batch 31 jobs before moving to Batch 32.

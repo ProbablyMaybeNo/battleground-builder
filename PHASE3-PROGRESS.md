@@ -2,18 +2,18 @@
 
 ## Current status — September 13, 2026
 
-**Not started; blocked on Phase 2 acceptance.** The approved phase-boundary revision moved manual tactical rules/scenarios into Phase 2. The detailed delivery plan is [PHASE3-BATCHES.md](PHASE3-BATCHES.md), with 34 jobs across Batches 31-36 and individual job documents. The checkbox queue is [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md); the audit reopened Phase 2 and assigned its remaining work to Batches 25–30.
+**In progress: Batch 31 initial automated-player increment.** Phase 2 acceptance and the Windows restart check are complete; see [restart evidence](verification/phase2-windows-restart.md) and [Batch 31 review](BATCH31-REVIEW.md). The approved phase-boundary revision moved manual tactical rules/scenarios into Phase 2. The detailed delivery plan is [PHASE3-BATCHES.md](PHASE3-BATCHES.md), with 34 jobs across Batches 31-36 and individual job documents. The checkbox queue is [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md); the audit reopened Phase 2 and assigned its remaining work to Batches 25–30.
 
 | Phase 3 batch | Delivery | Status |
 | --- | --- | --- |
-| 31 | Deterministic automated player | Planned |
+| 31 | Deterministic automated player | Initial implementation verified; full batch remains open |
 | 32 | Headless execution and durable run records | Planned |
 | 33 | Repeatable simulation batches | Planned |
 | 34 | Explained replay | Planned |
 | 35 | Controlled experiments, metrics and heatmaps | Planned |
 | 36 | Full release acceptance | Planned |
 
-Legal-action enumeration, seeded checks, frozen packages and saved events are foundations, not completed Phase 3 products. Each batch requires implementation, tests, real browser evidence where applicable and review. No Phase 3 execution is authorized by creating this list.
+Legal-action enumeration, seeded checks, frozen packages and saved events are foundations, not completed Phase 3 products. Each batch requires implementation, tests, real browser evidence where applicable and review. The user subsequently authorized starting Phase 3. Batches 32-36 remain planned.
 
 ## Historical September 8 checkpoint — superseded phase split
 

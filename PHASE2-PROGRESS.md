@@ -2,7 +2,7 @@
 
 ## Current status — September 13, 2026
 
-Batches 25-29 and the Batch 30 build/verification work are implemented. See [the integration review](BATCH28-30-REVIEW.md), [current checklist](COMPLETION-BATCHES.md), and [quickstart](PHASE2-QUICKSTART.md). Phase 2 is ready for acceptance review, not yet declared accepted. Actual computer-restart verification remains outstanding; production server restart and pending-choice resume are verified. Phase 3 has not started.
+Batches 25-29 and the Batch 30 build/verification work are implemented. See [the integration review](BATCH28-30-REVIEW.md), [current checklist](COMPLETION-BATCHES.md), and [quickstart](PHASE2-QUICKSTART.md). Phase 2 was accepted when the user authorized Phase 3 on September 14. Actual Windows restart and pending-choice continuation passed; see [restart evidence](verification/phase2-windows-restart.md). Phase 3 Batch 31 is now in progress.
 
 ## Historical progress under the earlier phase split
 

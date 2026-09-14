@@ -1,3 +1,5 @@
+import {stepAutomatedPlayer} from '../simulation/automatedPlayer';
+import {createAutomation,validateAutomation,type AutomationState} from '../simulation/automationTypes';
 import {createPhase2Bundle,parsePhase2Bundle} from '../simulation/phase2Completion';
 import {savePortableBattle,loadPortableBattle,MAX_PORTABLE_BYTES} from '../simulation/portableBattleStorage';
 import {create} from 'zustand';
@@ -16,6 +18,7 @@ import {defaultReservePosition, reservePlacementError} from '../simulation/scena
 const KEY='nexus.battle.runtime.v1',BACKUP='nexus.battle.editor-backup.v1';
 interface CombatState {
  runtime:BattleRuntime|null;busy:boolean;message:string;
+ configureAutomation:(patch:Partial<AutomationState>)=>void;stepAutomation:()=>Promise<void>;stopAutomation:()=>void;
  savePortable:()=>Promise<void>;loadPortable:(previous?:boolean)=>Promise<void>;recoverSaved:()=>boolean;
  reservePlacement: {unitId:string;zoneId:string;position:UnitPosition;error:string|null;armed:boolean}|null;
  prepareReserve:(unitId:string,zoneId:string)=>void;
@@ -36,6 +39,9 @@ function open(runtime:BattleRuntime){
 }
 export const useCombat=create<CombatState>((set,get)=>({
  runtime:null,busy:false,message:'',
+ configureAutomation:patch=>{const {runtime,busy}=get();if(!runtime||busy)return;try{const next={...runtime,automation:{...(runtime.automation??createAutomation(runtime)),...patch}};validateAutomation(next);set({runtime:next});}catch(e){set({message:(e as Error).message});}},
+ stopAutomation:()=>{const runtime=get().runtime;if(runtime?.automation)set({runtime:{...runtime,automation:{...runtime.automation,status:'paused',message:'Automation paused.'}}});},
+ stepAutomation:async()=>{const {runtime,busy}=get();if(!runtime||busy||!useBattle.getState().active)return;set({busy:true});try{const next=await stepAutomatedPlayer(runtime,resolveBattleCheck);if(get().runtime?.automation?.status==='paused'&&runtime.automation?.status!=='paused'&&next.automation)next.automation.status='paused';display(next);set({runtime:next,message:next.automation?.message??''});}catch(e){get().stopAutomation();set({message:(e as Error).message});}finally{set({busy:false});}},
  savePortable:async()=>{const {runtime,busy}=get();if(!runtime?.phase2||busy)return;set({busy:true});try{await savePortableBattle(createPhase2Bundle(runtime.setup,runtime.phase2.configuration,runtime));set({message:'Portable battle saved in the local database with its previous copy.'});}catch(e){set({message:(e as Error).message});}finally{set({busy:false});}},
  loadPortable:async(previous=false)=>{if(get().busy)return;set({busy:true});try{const bundle=await loadPortableBattle(previous);set({busy:false});const loaded=get().importBattle(JSON.stringify(bundle));if(previous&&loaded)set({message:'Previous portable save recovered. Save explicitly to make it current.'});}catch(e){set({message:(e as Error).message});}finally{set({busy:false});}},
  recoverSaved:()=>{if(get().busy)return false;try{const raw=localStorage.getItem(KEY+'.previous');if(!raw){set({message:'No previous battle save is available.'});return false;}return get().importBattle(raw);}catch(e){set({message:(e as Error).message});return false;}},reservePlacement:null,
@@ -59,16 +65,17 @@ export const useCombat=create<CombatState>((set,get)=>({
  },
  dispatch:async action=>{
   const state=get();if(state.busy)return;if(!state.runtime||!useBattle.getState().active){set({message:'Resume the battle first.'});return;}
+  if(state.runtime.automation?.status==='running')get().stopAutomation();
   set({busy:true,message:'Resolving action…'});
-  try{const runtime=await executeBattleAction(state.runtime,action,resolveBattleCheck);display(runtime);set({runtime,reservePlacement:null,message:runtime.events.at(-1)?.summary??'Action resolved.'});}
+  try{const runtime=await executeBattleAction(state.runtime,action,resolveBattleCheck);if(runtime.automation)runtime.automation.status=state.runtime.automation?.status==='waiting'?'waiting':'paused';display(runtime);set({runtime,reservePlacement:null,message:runtime.events.at(-1)?.summary??'Action resolved.'});}
   catch(e){set({message:(e as Error).message});}
   finally{set({busy:false});}
  },
- pause:()=>{const {runtime,busy}=get();if(!runtime||busy||runtime.status!=='playing')return;set({runtime:{...runtime,status:'paused'},reservePlacement:null,message:'Battle paused.'});},
+ pause:()=>{get().stopAutomation();const {runtime,busy}=get();if(!runtime||busy||runtime.status!=='playing')return;set({runtime:{...runtime,status:'paused'},reservePlacement:null,message:'Battle paused.'});},
  resume:()=>{const {runtime,busy}=get();if(!runtime||busy)return;const next=runtime.status==='paused'?{...runtime,status:'playing' as const}:runtime;open(next);set({runtime:next,message:next.status==='finished'?'Finished battle restored.':'Battle resumed.'});},
  save:()=>{const {runtime,busy}=get();if(!runtime||busy)return false;try{const raw=JSON.stringify(validateBattleRuntime(runtime)),previous=localStorage.getItem(KEY);if(previous){try{validateBattleRuntime(JSON.parse(previous));localStorage.setItem(KEY+'.previous',previous);}catch(error){if(error instanceof DOMException)throw error;}}localStorage.setItem(KEY,raw);set({message:'Battle saved with turns, dice log and live state.'});return true;}catch(e){set({message:(e as Error).message});return false;}},
  loadSaved:()=>{if(get().busy)return false;try{const raw=localStorage.getItem(KEY);if(!raw)throw Error('No saved battle is available.');return get().importBattle(raw);}catch(e){set({message:(e as Error).message});return false;}},
- importBattle:raw=>{if(get().busy)return false;try{if(new Blob([raw]).size>MAX_PORTABLE_BYTES)throw Error('Choose a battle under 50 MB.');const value=JSON.parse(raw);const bundle=value?.schema==='nexus.phase2_bundle'?parsePhase2Bundle(raw):undefined;const runtime=bundle?(bundle.runtime??startBattle(bundle.setup,bundle.rules??{...defaultBattleRules(bundle.setup),phase2:bundle.package,milestone:bundle.system},42)):validateBattleRuntime(value);open(runtime);set({runtime,reservePlacement:null,message:'Battle restored with its original state.'});return true;}catch(e){set({message:(e as Error).message});return false;}},
+ importBattle:raw=>{if(get().busy)return false;try{if(new Blob([raw]).size>MAX_PORTABLE_BYTES)throw Error('Choose a battle under 50 MB.');const value=JSON.parse(raw);const bundle=value?.schema==='nexus.phase2_bundle'?parsePhase2Bundle(raw):undefined;const runtime=bundle?(bundle.runtime??startBattle(bundle.setup,bundle.rules??{...defaultBattleRules(bundle.setup),phase2:bundle.package,milestone:bundle.system},42)):validateBattleRuntime(value);if(runtime.automation){runtime.automation.status='paused';runtime.automation.message='Saved automation restored paused. Resume explicitly.';}open(runtime);set({runtime,reservePlacement:null,message:'Battle restored with its original state.'});return true;}catch(e){set({message:(e as Error).message});return false;}},
  leave:()=>{
   if(get().busy)return;get().pause();
   useBattle.setState({active:false,interactionLocked:false,placingId:null,selectedId:null});

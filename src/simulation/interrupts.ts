@@ -34,7 +34,7 @@ export function openInterrupt(ruleInput:InterruptRule,original:{id:string;actorI
  const responders=candidates.filter(c=>c.eligible&&c.affordable&&rule.responderTags.every(tag=>c.tags.includes(tag)))
   .sort((a,b)=>a.teamId.localeCompare(b.teamId)||a.unitId.localeCompare(b.unitId)).map(c=>c.unitId);
  if(!responders.length)return null;
- return {id:crypto.randomUUID(),ruleId:rule.id,point:rule.point,originalActionId:original.id,originalActorId:original.actorId,responders,index:0,depth,reservedCost:0,resolved:[],status:'choosing',...(original.pathIndex===undefined?{}:{pathIndex:original.pathIndex}),log:[`${rule.name} opened at ${rule.point}; ${responders.length} responder(s).`]};
+ return {id:JSON.stringify([original.id,rule.id,depth,original.pathIndex??null]),ruleId:rule.id,point:rule.point,originalActionId:original.id,originalActorId:original.actorId,responders,index:0,depth,reservedCost:0,resolved:[],status:'choosing',...(original.pathIndex===undefined?{}:{pathIndex:original.pathIndex}),log:[`${rule.name} opened at ${rule.point}; ${responders.length} responder(s).`]};
 }
 
 export function currentResponder(pending:PendingInterrupt):string|null{return pending.responders[pending.index]??null;}
