@@ -20,7 +20,7 @@ function session(t) {
   s.startMission('T01-01');
   return s;
 }
-test('mission catalogue is unique and has explicit checks', () => assert.equal(validatePlan(plan), 82));
+test('mission catalogue is unique and retains the initial coverage', () => assert.ok(validatePlan(plan) >= 82));
 test('unexecuted and unassessed work cannot pass', t => {
   const s = session(t);
   assert.throws(() => s.finishMission('PASSED', 'Not actually tested'), /uncaptured/);

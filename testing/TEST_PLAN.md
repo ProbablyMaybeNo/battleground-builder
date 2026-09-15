@@ -1,5 +1,7 @@
 # NEXUS Battleground Builder — QA Test Plan
 
+> Historical design document. The suite described here has since been implemented. For the September 2026 visible acceptance campaign, use [the readiness audit](LIVE-READINESS-AUDIT.md) and [live mission protocol](live/README.md).
+
 **Author:** Independent QA agent
 **Created:** 2026-09-09
 **Repository state at authoring:** `main` @ `650c7e5` — https://github.com/ProbablyMaybeNo/battleground-builder (private)

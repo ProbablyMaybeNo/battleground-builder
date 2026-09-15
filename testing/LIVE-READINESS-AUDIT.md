@@ -40,6 +40,8 @@ The existing mission framework correctly records provenance and missing results.
 - Added guardrails against false passes: checklist and screenshot requirements, per-interaction observations, diagnostic review, immutable completed attempts, and blocking when source changes.
 - Added harness-only tests and an operator protocol in `testing/live/README.md`. This does not alter or replace the existing regression suites.
 
+Verification of the preparation: all nine harness tests passed. A real headed-Chrome calibration on an explicitly labelled synthetic page passed navigation, pointer/click and text-entry checks, captured six before/after PNGs, and finalized video and trace. The clicked-state screenshot was visually reviewed and showed the yellow test cursor and interaction caption. No Battleground Builder page was opened by that calibration. Its local evidence is `test-results/live/2026-09-15T05-22-47-403Z/` (UTC timestamp; September 14 local time).
+
 ## Execution boundaries
 
 The full visible application run is intentionally not started. No new application mission is marked PASSED. Start only after the user says begin, using the final synchronized commit and dedicated production preview on port 5231. Announce missions, capture every meaningful interaction, inspect rendered screenshots, record observations and statuses, and reconcile discovered controls at each batch boundary.

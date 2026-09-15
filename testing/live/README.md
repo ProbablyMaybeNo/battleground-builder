@@ -42,3 +42,5 @@ Each run writes `test-results/live/<timestamp>/report.md`, `report.json`, `event
 Do not assert the entire app passed while any planned or newly discovered control is untested. Finite user journeys do not certify every combination of game rules, every browser/GPU, or balance. The first campaign targets Chrome on this Windows workstation; multiple viewport sizes and reference systems are planned explicitly. The full campaign will require multiple batches and can span sessions.
 
 Harness-only tests: `node --test testing/live/session.test.mjs`. Existing automated suites remain separate and unchanged: `npm test`, `npm run test:e2e`, and `npx playwright test --config=testing/playwright.config.ts`.
+
+Browser plumbing can be checked separately with `node testing/live/calibrate.mjs` from a clean checkout. It opens a labelled synthetic page in visible Chrome and verifies screenshot, trace and video capture; it never opens the application or counts as an application acceptance mission.
