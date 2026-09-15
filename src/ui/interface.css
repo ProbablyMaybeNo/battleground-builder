@@ -46,6 +46,8 @@
 .app.app :is(button,summary,a,input,select,textarea,[tabindex]):focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
 .app.app :is([data-tone=positive],.save-button,.save-element-action,button:has(> svg.lucide-check),button:has(> svg.lucide-check-check)) { color:var(--positive) !important; border-color:var(--positive); }
 .app.app :is([data-tone=negative],.danger,.dismiss-action,.board-exit-floating,.panel-header button,.authoring-header button,button:has(> svg.lucide-x),button:has(> svg.lucide-trash-2),button:has(> svg.lucide-x-circle)) { color:var(--negative) !important; border-color:var(--negative); }
+.app.app .panel-header .icon-button { opacity:1; visibility:visible; display:grid; place-items:center; }
+.app.app .panel-header .icon-button > svg { display:block; opacity:1; visibility:visible; stroke:currentColor; }
 .app.app :is(.tool-group button.active,.rail button.active,.segmented button.active,.catalog-pick[aria-pressed=true],.entity-list button.selected,.camera-presets button.active) { color:var(--blue) !important; border-color:var(--blue); background:#101a28; }
 .app.app .rail button.active { border-left:3px solid var(--blue); }
 .app.app button:disabled { opacity:.45; cursor:not-allowed; }

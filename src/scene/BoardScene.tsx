@@ -151,6 +151,12 @@ function Scene() {
     const up = (e: PointerEvent) => {
       const d = drag.current; if (!d || e.pointerId !== d.pointerId || e.button !== d.button) return;
       const state = useEditor.getState(); if (state.revision !== d.revision) { cancel(); return; }
+      const bounds = canvas.getBoundingClientRect();
+      const outside = e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom;
+      // Pointer capture keeps the release event routed to the canvas, even when
+      // the pointer is outside it. Treat that as an interrupted gesture so a
+      // partial footprint can never be committed by a release on the chrome.
+      if (outside) { cancel(); return; }
       const p = point(e) ?? d.last; const pv = previewRef.current;
       drag.current = null;
       if (d.kind === 'pick' && !d.moved && d.hit) { state.setMode('select'); state.select([d.hit]); }
