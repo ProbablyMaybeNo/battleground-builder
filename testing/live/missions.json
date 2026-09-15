@@ -1,0 +1,928 @@
+{
+  "version": 1,
+  "scope": "User-perspective live acceptance; no missions executed during preparation. Expand inventory during execution; finite checks do not prove every rule combination.",
+  "batches": [
+    {
+      "id": "L01",
+      "name": "Workspace and navigation",
+      "missions": [
+        {
+          "id": "L01-01",
+          "name": "First launch",
+          "precondition": "Fresh isolated browser profile; production preview running; no saved user data.",
+          "checks": [
+            "Board, toolbar, navigation, status and 3D canvas render without errors",
+            "Read all startup guidance and open every workspace panel",
+            "Close each panel and confirm the board remains usable"
+          ]
+        },
+        {
+          "id": "L01-02",
+          "name": "Toolbar and shortcuts",
+          "precondition": "Fresh isolated browser profile; production preview running; no saved user data.",
+          "checks": [
+            "Exercise Select, Build and Place by click and their keyboard shortcuts",
+            "Check disabled tools during live battle and restoration on exit",
+            "Type shortcut letters in text fields and confirm they edit text only"
+          ]
+        },
+        {
+          "id": "L01-03",
+          "name": "Camera controls",
+          "precondition": "Fresh isolated browser profile; production preview running; no saved user data.",
+          "checks": [
+            "Exercise every camera preset, reset, orbit, pan and wheel zoom",
+            "Check camera controls with a panel and inspector open",
+            "Confirm camera navigation never moves or edits board objects"
+          ]
+        },
+        {
+          "id": "L01-04",
+          "name": "Display controls",
+          "precondition": "Fresh isolated browser profile; production preview running; no saved user data.",
+          "checks": [
+            "Exercise Solid, X-ray, glow, texture, clean display and selection guides",
+            "Check disabled controls and explanations in clean mode",
+            "Reload and verify each chosen preference persists"
+          ]
+        },
+        {
+          "id": "L01-05",
+          "name": "Keyboard and focus",
+          "precondition": "Fresh isolated browser profile; production preview running; no saved user data.",
+          "checks": [
+            "Tab and Shift-Tab through all controls; activate with Enter and Space",
+            "Check Escape, modal focus containment and focus return",
+            "Check scrolling and sidebar arrow keys do not alter selected board items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "name": "Board and file lifecycle",
+      "missions": [
+        {
+          "id": "L02-01",
+          "name": "Create and rename",
+          "precondition": "Editor mode; use only the acceptance profile and test files.",
+          "checks": [
+            "Create square and rectangular boards and rename each",
+            "Test minimum, maximum, empty, negative, decimal and oversized dimensions",
+            "Confirm dimensions and grid coordinates agree visually"
+          ]
+        },
+        {
+          "id": "L02-02",
+          "name": "Grid and surface",
+          "precondition": "Editor mode; use only the acceptance profile and test files.",
+          "checks": [
+            "Toggle grid visibility and snapping from every available control",
+            "Exercise every board surface choice",
+            "Reload and verify chosen settings without geometry changes"
+          ]
+        },
+        {
+          "id": "L02-03",
+          "name": "Save and restore",
+          "precondition": "Editor mode; use only the acceptance profile and test files.",
+          "checks": [
+            "Save a populated board, make changes and reload",
+            "Load the explicitly saved version and compare objects and settings",
+            "Check save feedback and distinguish saved state from current draft"
+          ]
+        },
+        {
+          "id": "L02-04",
+          "name": "Export and import",
+          "precondition": "Editor mode; use only the acceptance profile and test files.",
+          "checks": [
+            "Export a populated board and inspect the downloaded JSON",
+            "Create a fresh board, import the export and compare all visible objects",
+            "Test malformed JSON, wrong schema and invalid values without losing current work"
+          ]
+        },
+        {
+          "id": "L02-05",
+          "name": "Clear and undo",
+          "precondition": "Editor mode; use only the acceptance profile and test files.",
+          "checks": [
+            "Clear a populated board and inspect all collections",
+            "Undo and redo the clear while settings stay open",
+            "Reload and confirm the intended final state"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "name": "Terrain construction and editing",
+      "missions": [
+        {
+          "id": "L03-01",
+          "name": "Terrain catalogue",
+          "precondition": "Blank 36 by 36 board; top-down camera; Build mode.",
+          "checks": [
+            "Expand every terrain category and select every available type",
+            "Place one of each type and inspect its label, appearance and count",
+            "Exercise type defaults and verify existing objects are unaffected"
+          ]
+        },
+        {
+          "id": "L03-02",
+          "name": "Footprint drawing",
+          "precondition": "Blank 36 by 36 board; top-down camera; Build mode.",
+          "checks": [
+            "Draw small, long, overlapping and edge-touching footprints with the right mouse button",
+            "Check live dimensions, snapped and unsnapped placement",
+            "Cancel through Escape, lost capture and release outside the canvas"
+          ]
+        },
+        {
+          "id": "L03-03",
+          "name": "Selection and transforms",
+          "precondition": "Blank 36 by 36 board; top-down camera; Build mode.",
+          "checks": [
+            "Select from board and list, move by drag and inspector fields",
+            "Resize each supported footprint and test board-boundary validation",
+            "Check object name, colour, opacity and independent duplicate state"
+          ]
+        },
+        {
+          "id": "L03-04",
+          "name": "Floors and cutaway",
+          "precondition": "Blank 36 by 36 board; top-down camera; Build mode.",
+          "checks": [
+            "Exercise floor count, height, floor selection and interior view",
+            "Move between floors with children on different levels",
+            "Close and reopen the inspector and verify active-floor persistence"
+          ]
+        },
+        {
+          "id": "L03-05",
+          "name": "Join and multi-select",
+          "precondition": "Blank 36 by 36 board; top-down camera; Build mode.",
+          "checks": [
+            "Marquee-select, Shift-add and deselect structures and markers",
+            "Join compatible structures and exercise visible blocked-join cases",
+            "Undo and redo joins; verify footprint and attached children"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "name": "Openings and interior elements",
+      "missions": [
+        {
+          "id": "L04-01",
+          "name": "Exterior openings",
+          "precondition": "Multi-floor building with room for edge openings and interior walls.",
+          "checks": [
+            "Place doorway, window and access point on every side",
+            "Exercise floor, width, position and edge reposition controls",
+            "Test corners, invalid placement and persistence after reload"
+          ]
+        },
+        {
+          "id": "L04-02",
+          "name": "Interior walls",
+          "precondition": "Multi-floor building with room for edge openings and interior walls.",
+          "checks": [
+            "Draw and edit interior walls in both orientations",
+            "Rotate previews by keyboard and placed walls using controls",
+            "Test length bounds, snapping, cancel, save and delete"
+          ]
+        },
+        {
+          "id": "L04-03",
+          "name": "Hosted openings",
+          "precondition": "Multi-floor building with room for edge openings and interior walls.",
+          "checks": [
+            "Attach doors and windows to interior walls",
+            "Move, resize and rotate hosts while checking attachment",
+            "Delete hosts and verify children are handled consistently"
+          ]
+        },
+        {
+          "id": "L04-04",
+          "name": "Element lifecycle",
+          "precondition": "Multi-floor building with room for edge openings and interior walls.",
+          "checks": [
+            "Exercise every element inspector control and both save routes",
+            "Reposition and cancel without duplication or unexpected deletion",
+            "Reload and reselect every element on its original floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "name": "Objects, history and clipboard",
+      "missions": [
+        {
+          "id": "L05-01",
+          "name": "Object catalogue",
+          "precondition": "Editor with structures, attached elements and all marker types.",
+          "checks": [
+            "Place objective, terminal, point of interest, loot and deployment zone",
+            "Test click placement versus drag-size placement",
+            "Inspect and save each type, colour, label, notes and size"
+          ]
+        },
+        {
+          "id": "L05-02",
+          "name": "Selection and delete",
+          "precondition": "Editor with structures, attached elements and all marker types.",
+          "checks": [
+            "Select each object through canvas, list and keyboard",
+            "Test empty-space deselect and overlapping-object selection",
+            "Delete single and mixed selections and verify undo restores them"
+          ]
+        },
+        {
+          "id": "L05-03",
+          "name": "Clipboard",
+          "precondition": "Editor with structures, attached elements and all marker types.",
+          "checks": [
+            "Copy, cut and paste structures with children and mixed selections",
+            "Repeat paste and duplication; check offsets, independent IDs and bounds",
+            "Verify clipboard shortcuts in text fields do not act on the board"
+          ]
+        },
+        {
+          "id": "L05-04",
+          "name": "Mixed history",
+          "precondition": "Editor with structures, attached elements and all marker types.",
+          "checks": [
+            "Build, move, resize, recolour, place, join and delete in sequence",
+            "Undo to the original board and redo to the final board",
+            "Reload and inspect saved geometry and content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "name": "Game library authoring",
+      "missions": [
+        {
+          "id": "L06-01",
+          "name": "Library navigation",
+          "precondition": "Empty acceptance library; retain a populated editor board for isolation checks.",
+          "checks": [
+            "Expand every collection and every item detail section",
+            "Exercise search and long lists with empty and nonempty results",
+            "Verify all authoring actions are reachable at desktop and compact widths"
+          ]
+        },
+        {
+          "id": "L06-02",
+          "name": "Stats and factions",
+          "precondition": "Empty acceptance library; retain a populated editor board for isolation checks.",
+          "checks": [
+            "Create, edit, duplicate and delete stats and factions",
+            "Test numeric bounds, empty names, colour and references",
+            "Save, reload, export and import the library"
+          ]
+        },
+        {
+          "id": "L06-03",
+          "name": "Unit profiles",
+          "precondition": "Empty acceptance library; retain a populated editor board for isolation checks.",
+          "checks": [
+            "Exercise every profile field, stat, tag, faction and base shape",
+            "Test circular and rectangular sizes, facing and silhouette bounds",
+            "Duplicate and verify changes do not affect the original"
+          ]
+        },
+        {
+          "id": "L06-04",
+          "name": "Teams and squads",
+          "precondition": "Empty acceptance library; retain a populated editor board for isolation checks.",
+          "checks": [
+            "Create teams, quantities, squads, point limits and coherency",
+            "Test zero values, invalid references and independent duplication",
+            "Check team validation, save, reload and export"
+          ]
+        },
+        {
+          "id": "L06-05",
+          "name": "Equipment and weapons",
+          "precondition": "Empty acceptance library; retain a populated editor board for isolation checks.",
+          "checks": [
+            "Exercise equipment categories, slots, costs, requirements and modifiers",
+            "Author melee, ranged and area weapon settings including checks and ammunition",
+            "Test loadout validation and referenced-item deletion protection"
+          ]
+        },
+        {
+          "id": "L06-06",
+          "name": "Dialogs and recovery",
+          "precondition": "Empty acceptance library; retain a populated editor board for isolation checks.",
+          "checks": [
+            "Exercise save, cancel, close, resume draft and keyboard dismissal for each editor",
+            "Check validation messages preserve invalid drafts for correction",
+            "Verify board data never changes while editing library content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "name": "Dice and mechanics",
+      "missions": [
+        {
+          "id": "L07-01",
+          "name": "Basic checks",
+          "precondition": "Library with several stats and two unit profiles; Mechanics panel.",
+          "checks": [
+            "Create summed, success-pool, opposed and roll-under checks",
+            "Exercise dice count, sides, target, modifiers and manual input",
+            "Run valid and invalid inputs and inspect readable results"
+          ]
+        },
+        {
+          "id": "L07-02",
+          "name": "Advanced dice",
+          "precondition": "Library with several stats and two unit profiles; Mechanics panel.",
+          "checks": [
+            "Exercise rerolls, explosions, keep/drop and custom faces",
+            "Check bounded invalid combinations and correction after errors",
+            "Compare visible score, faces and critical outcomes with the declared rules"
+          ]
+        },
+        {
+          "id": "L07-03",
+          "name": "Stat bindings",
+          "precondition": "Library with several stats and two unit profiles; Mechanics panel.",
+          "checks": [
+            "Bind actor and target stats to authored checks",
+            "Change profiles and live values and verify results use the intended source",
+            "Test missing and invalid bindings without corrupting saved mechanics"
+          ]
+        },
+        {
+          "id": "L07-04",
+          "name": "Mechanic lifecycle",
+          "precondition": "Library with several stats and two unit profiles; Mechanics panel.",
+          "checks": [
+            "Save, edit, duplicate, rename, cancel, export and import mechanics",
+            "Reload and verify independent original and duplicate values",
+            "Test malformed imports and referenced mechanics"
+          ]
+        },
+        {
+          "id": "L07-05",
+          "name": "Distribution and experiment controls",
+          "precondition": "Library with several stats and two unit profiles; Mechanics panel.",
+          "checks": [
+            "Run bounded distributions and sequential experiments",
+            "Inspect totals, labels, configuration and exported results",
+            "Test invalid and excessive input limits with usable recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "name": "Deployment and battle configuration",
+      "missions": [
+        {
+          "id": "L08-01",
+          "name": "Setup lifecycle",
+          "precondition": "User-authored teams and board; no automated run active.",
+          "checks": [
+            "Name a battle, choose teams and begin setup",
+            "Exercise resume, save, export, import and return to board controls",
+            "Verify editor locking and restoration on exit"
+          ]
+        },
+        {
+          "id": "L08-02",
+          "name": "Ground deployment",
+          "precondition": "User-authored teams and board; no automated run active.",
+          "checks": [
+            "Select roster entries and arm placement",
+            "Test legal ground, overlap, boundaries and blocked terrain",
+            "Deploy, reposition, rotate, reserve and restore units"
+          ]
+        },
+        {
+          "id": "L08-03",
+          "name": "Elevated deployment",
+          "precondition": "User-authored teams and board; no automated run active.",
+          "checks": [
+            "Deploy to platforms and each supported building floor",
+            "Check surfaces, elevations, silhouette and spatial footprint",
+            "Save and reload exact positions and live per-unit stats"
+          ]
+        },
+        {
+          "id": "L08-04",
+          "name": "Rules and readiness",
+          "precondition": "User-authored teams and board; no automated run active.",
+          "checks": [
+            "Exercise health, armour, movement, turn structure and required setup fields",
+            "Inspect all readiness warnings and disabled-start conditions",
+            "Start only when valid and confirm the authored configuration"
+          ]
+        },
+        {
+          "id": "L08-05",
+          "name": "Portable saves",
+          "precondition": "User-authored teams and board; no automated run active.",
+          "checks": [
+            "Export scenario and in-progress battle from supported routes",
+            "Import into a fresh acceptance context and compare state",
+            "Test malformed and incompatible archives without losing the existing battle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "name": "Battle turns and actions",
+      "missions": [
+        {
+          "id": "L09-01",
+          "name": "Team turns",
+          "precondition": "Valid small battle with both teams deployed and explicit manual controls.",
+          "checks": [
+            "Select actors and enemies; exercise ranged and melee attacks",
+            "Inspect costs, rolls, health, armour, ammunition and event explanations",
+            "End turns and rounds; check illegal actors and defeated targets"
+          ]
+        },
+        {
+          "id": "L09-02",
+          "name": "Alternating activations",
+          "precondition": "Valid small battle with both teams deployed and explicit manual controls.",
+          "checks": [
+            "Exercise alternating-unit and alternating-squad configurations",
+            "Check actor locking, completion and queue progression",
+            "Save and resume mid-activation without resetting costs or order"
+          ]
+        },
+        {
+          "id": "L09-03",
+          "name": "Initiative",
+          "precondition": "Valid small battle with both teams deployed and explicit manual controls.",
+          "checks": [
+            "Exercise high-first and low-first initiative authoring",
+            "Inspect ties, queues and round transitions",
+            "Save and resume exact initiative state"
+          ]
+        },
+        {
+          "id": "L09-04",
+          "name": "Resources and recovery",
+          "precondition": "Valid small battle with both teams deployed and explicit manual controls.",
+          "checks": [
+            "Author AP costs, shared pools and recovery caps",
+            "Spend resources and test insufficient funds and zero values",
+            "Cross recovery boundaries and confirm recovery happens once"
+          ]
+        },
+        {
+          "id": "L09-05",
+          "name": "Reactions and interrupts",
+          "precondition": "Valid small battle with both teams deployed and explicit manual controls.",
+          "checks": [
+            "Trigger, accept, decline and resolve supported reactions",
+            "Try unrelated controls while a decision is pending",
+            "Save, leave, reload and resume the same pending decision"
+          ]
+        },
+        {
+          "id": "L09-06",
+          "name": "Pause, logs and exit",
+          "precondition": "Valid small battle with both teams deployed and explicit manual controls.",
+          "checks": [
+            "Pause and resume; inspect latest event and full event log",
+            "Use every return-to-editor and save/load route",
+            "Confirm selected targets, objectives and errors recover after changing battles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "name": "Spatial and environmental gameplay",
+      "missions": [
+        {
+          "id": "L10-01",
+          "name": "Movement validation",
+          "precondition": "Scenario with doors, walls, cover, woods, water, platform and access links.",
+          "checks": [
+            "Preview and commit ground movement with legal and blocked paths",
+            "Exercise costs, budgets, diagonal movement and footprint clearance",
+            "Check preview cancellation and unchanged state on rejection"
+          ]
+        },
+        {
+          "id": "L10-02",
+          "name": "Doors and destructible terrain",
+          "precondition": "Scenario with doors, walls, cover, woods, water, platform and access links.",
+          "checks": [
+            "Open, close, lock and unlock doors",
+            "Exercise authored damage and destruction and inspect traversability",
+            "Save and resume exact terrain state"
+          ]
+        },
+        {
+          "id": "L10-03",
+          "name": "Sight, range and cover",
+          "precondition": "Scenario with doors, walls, cover, woods, water, platform and access links.",
+          "checks": [
+            "Check clear, obstructed and partially covered targets",
+            "Test height, large footprints, facing and weapon range edges",
+            "Eliminate or remove selected targets and confirm cover inspection remains stable"
+          ]
+        },
+        {
+          "id": "L10-04",
+          "name": "Vertical and special movement",
+          "precondition": "Scenario with doors, walls, cover, woods, water, platform and access links.",
+          "checks": [
+            "Exercise stairs, platform links, climb, jump, flight and disengage",
+            "Inspect takeoff, landing, interrupted and invalid paths",
+            "Save and resume before and after movement commits"
+          ]
+        },
+        {
+          "id": "L10-05",
+          "name": "Environment and areas",
+          "precondition": "Scenario with doors, walls, cover, woods, water, platform and access links.",
+          "checks": [
+            "Exercise woods, water, bridges, hazards and environment controls",
+            "Preview circles, cones and other supported area shapes",
+            "Confirm affected units and terrain match the visible preview"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "name": "Game systems and advanced rules",
+      "missions": [
+        {
+          "id": "L11-01",
+          "name": "System package lifecycle",
+          "precondition": "Open package authoring from an acceptance battle; retain the original package.",
+          "checks": [
+            "Visit every package tab and subsection; record a control inventory",
+            "Create, duplicate, save, export, import and reopen a package",
+            "Test validation, cancel and expert JSON correction without losing the last valid value"
+          ]
+        },
+        {
+          "id": "L11-02",
+          "name": "Actions, statuses and sequences",
+          "precondition": "Open package authoring from an acceptance battle; retain the original package.",
+          "checks": [
+            "Author targets, costs, conditions, effects and timed statuses",
+            "Run sequential checks and inspect intermediate results",
+            "Verify expiry boundaries, illegal actions and saved pending state"
+          ]
+        },
+        {
+          "id": "L11-03",
+          "name": "Shared pools and equipment runtime",
+          "precondition": "Open package authoring from an acceptance battle; retain the original package.",
+          "checks": [
+            "Author shared pools, caps, recovery and runtime equipment effects",
+            "Exercise transfer, use, reload, depletion and duplicate isolation",
+            "Save and resume exact pools, equipment and ammunition"
+          ]
+        },
+        {
+          "id": "L11-04",
+          "name": "Interrupts, areas and movement authoring",
+          "precondition": "Open package authoring from an acceptance battle; retain the original package.",
+          "checks": [
+            "Exercise each supported interrupt, area and movement option",
+            "Use the authored options in a real battle",
+            "Test invalid combinations and readable unsupported-operation feedback"
+          ]
+        },
+        {
+          "id": "L11-05",
+          "name": "Phase 2 rule features",
+          "precondition": "Open package authoring from an acceptance battle; retain the original package.",
+          "checks": [
+            "Inventory and exercise every Phase 2 authoring subsection",
+            "Verify reserves, forced movement and other exposed runtime actions",
+            "Check save/load and event history for each newly discovered rule control"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "name": "Objectives, reserves and victory",
+      "missions": [
+        {
+          "id": "L12-01",
+          "name": "Objective interactions",
+          "precondition": "Battle with objective zones, reserve units and explicit scenario victory rules.",
+          "checks": [
+            "Inspect objective eligibility, control and interactions",
+            "Move units into and out of contested zones",
+            "Check visible score changes against event history"
+          ]
+        },
+        {
+          "id": "L12-02",
+          "name": "Scoring and victory",
+          "precondition": "Battle with objective zones, reserve units and explicit scenario victory rules.",
+          "checks": [
+            "Exercise each offered scoring timing and victory condition",
+            "Test draws, elimination and end-of-round outcomes",
+            "Confirm terminal games cannot accept illegal extra actions"
+          ]
+        },
+        {
+          "id": "L12-03",
+          "name": "Reserves and reinforcement",
+          "precondition": "Battle with objective zones, reserve units and explicit scenario victory rules.",
+          "checks": [
+            "Inspect reserve eligibility and all entry controls",
+            "Test blocked, overlapping and legal reinforcement placement",
+            "Save and resume exact reserve status and round timing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "name": "Automated players",
+      "missions": [
+        {
+          "id": "L13-01",
+          "name": "Policy controls",
+          "precondition": "Small valid battle; human control initially; known bounded seed.",
+          "checks": [
+            "Switch each team between human and automated control",
+            "Exercise every behaviour, preference, priority and check selection field",
+            "Save and reload independent per-team policies"
+          ]
+        },
+        {
+          "id": "L13-02",
+          "name": "Step and paced play",
+          "precondition": "Small valid battle; human control initially; known bounded seed.",
+          "checks": [
+            "Step a single automated decision and inspect explanation and rejected alternatives",
+            "Run at each supported speed, then pause and resume",
+            "Confirm manual controls and busy-state restrictions stay consistent"
+          ]
+        },
+        {
+          "id": "L13-03",
+          "name": "Limits and failure recovery",
+          "precondition": "Small valid battle; human control initially; known bounded seed.",
+          "checks": [
+            "Set step and round limits and reach each cap",
+            "Exercise unsupported or stalled decisions and readable diagnostics",
+            "Save and resume without repeating an already committed action"
+          ]
+        },
+        {
+          "id": "L13-04",
+          "name": "Human takeover",
+          "precondition": "Small valid battle; human control initially; known bounded seed.",
+          "checks": [
+            "Pause automation and take a manual action",
+            "Change control and resume from the new state",
+            "Return to the editor, reopen and verify exact progress"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "name": "Simulation batches",
+      "missions": [
+        {
+          "id": "L14-01",
+          "name": "Create and validate batch",
+          "precondition": "Saved valid battle with policies configured; isolated browser storage.",
+          "checks": [
+            "Exercise name, seeds, worker count, delay and time-limit inputs",
+            "Reject empty, duplicate or invalid seeds and out-of-range values as specified",
+            "Save and reopen a batch with the declared settings"
+          ]
+        },
+        {
+          "id": "L14-02",
+          "name": "Run and cancel",
+          "precondition": "Saved valid battle with policies configured; isolated browser storage.",
+          "checks": [
+            "Start a small batch and observe individual run progression",
+            "Cancel, restart and inspect completion and failure diagnostics",
+            "Edit the board during execution and verify frozen run scenarios remain unchanged"
+          ]
+        },
+        {
+          "id": "L14-03",
+          "name": "Persistence and recovery",
+          "precondition": "Saved valid battle with policies configured; isolated browser storage.",
+          "checks": [
+            "Reload while runs exist and explicitly resume eligible work",
+            "Inspect checkpoint counts and completed-run preservation",
+            "Close and reopen the acceptance browser profile without losing saved batches"
+          ]
+        },
+        {
+          "id": "L14-04",
+          "name": "Archive lifecycle",
+          "precondition": "Saved valid battle with policies configured; isolated browser storage.",
+          "checks": [
+            "Export and import batches and inspect downloaded records",
+            "Reject malformed, oversized and incompatible archives",
+            "Confirm existing saved records survive rejected imports"
+          ]
+        },
+        {
+          "id": "L14-05",
+          "name": "Results and drill-down",
+          "precondition": "Saved valid battle with policies configured; isolated browser storage.",
+          "checks": [
+            "Inspect every run status, win summary, counts and denominator",
+            "Open a run on the board and return safely",
+            "Compare two seeds and confirm their state and diagnostics remain distinct"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "name": "Replay and controlled experiments",
+      "missions": [
+        {
+          "id": "L15-01",
+          "name": "Replay controls",
+          "precondition": "Completed small simulation batch with recorded actions.",
+          "checks": [
+            "Open replay and exercise play, pause, step and seek in both directions",
+            "Inspect timeline, actor, target, event and recorded dice at selected frames",
+            "Confirm playback is read-only and closing restores the live battle"
+          ]
+        },
+        {
+          "id": "L15-02",
+          "name": "Replay rendering and errors",
+          "precondition": "Completed small simulation batch with recorded actions.",
+          "checks": [
+            "Inspect unit positions, terrain, effects and elevations at multiple frames",
+            "Load a long replay and check responsive seeking and bounded controls",
+            "Test a corrupt or unsupported replay with readable recovery"
+          ]
+        },
+        {
+          "id": "L15-03",
+          "name": "Create comparison",
+          "precondition": "Completed small simulation batch with recorded actions.",
+          "checks": [
+            "Create baseline and variant using identical seed sets",
+            "Exercise every supported stat, rule and weapon variation input",
+            "Reject invalid variations without changing the live scenario"
+          ]
+        },
+        {
+          "id": "L15-04",
+          "name": "Comparison results",
+          "precondition": "Completed small simulation batch with recorded actions.",
+          "checks": [
+            "Run and inspect paired outcomes, draws, exclusions and denominators",
+            "Exercise sorting, details, source-run links and CSV export",
+            "Confirm incomplete runs do not silently count as completed comparisons"
+          ]
+        },
+        {
+          "id": "L15-05",
+          "name": "Heatmaps and experiment archives",
+          "precondition": "Completed small simulation batch with recorded actions.",
+          "checks": [
+            "Exercise heatmap type, elevation filter and source drill-down",
+            "Export, import and reload experiments and their source runs",
+            "Confirm filtering and inspection never modify editor or live battle state"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "name": "Reference journeys and recovery",
+      "missions": [
+        {
+          "id": "L16-01",
+          "name": "Summed roll-over journey",
+          "precondition": "Fresh acceptance context for each journey; use shipped reference examples through the UI.",
+          "checks": [
+            "Load the reference and inspect its authored rules",
+            "Play from deployment through actions to a declared terminal state",
+            "Save, reload, automate a small run and inspect replay"
+          ]
+        },
+        {
+          "id": "L16-02",
+          "name": "Success-pool journey",
+          "precondition": "Fresh acceptance context for each journey; use shipped reference examples through the UI.",
+          "checks": [
+            "Load the reference and inspect its authored rules",
+            "Play from deployment through actions to a declared terminal state",
+            "Save, reload, automate a small run and inspect replay"
+          ]
+        },
+        {
+          "id": "L16-03",
+          "name": "Opposed roll-under journey",
+          "precondition": "Fresh acceptance context for each journey; use shipped reference examples through the UI.",
+          "checks": [
+            "Load the reference and inspect its authored rules",
+            "Play from deployment through actions to a declared terminal state",
+            "Save, reload, automate a small run and inspect replay"
+          ]
+        },
+        {
+          "id": "L16-04",
+          "name": "Cross-tab and offline recovery",
+          "precondition": "Fresh acceptance context for each journey; use shipped reference examples through the UI.",
+          "checks": [
+            "Open two acceptance tabs and exercise edits and saves",
+            "Test browser reload and temporary network interruption",
+            "Check conflict notices and that later operations do not silently lose work"
+          ]
+        },
+        {
+          "id": "L16-05",
+          "name": "Storage and corrupt data",
+          "precondition": "Fresh acceptance context for each journey; use shipped reference examples through the UI.",
+          "checks": [
+            "Import invalid files through every visible import route",
+            "Exercise unavailable-storage and quota cases only in an isolated profile",
+            "Verify last valid data and an actionable error survive; mark unavailable fault injection BLOCKED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L17",
+      "name": "Responsive, accessibility and final sweep",
+      "missions": [
+        {
+          "id": "L17-01",
+          "name": "Responsive layout",
+          "precondition": "All major views and authoring fixtures available; prior mission results retained.",
+          "checks": [
+            "Visit every panel and modal at 1440x900, 1024x720, 768x600 and 1024x480",
+            "Check clipping, scrolling, labels, footers and control reachability",
+            "Expand every disclosure and record any untested controls as new missions"
+          ]
+        },
+        {
+          "id": "L17-02",
+          "name": "Accessibility and visual states",
+          "precondition": "All major views and authoring fixtures available; prior mission results retained.",
+          "checks": [
+            "Check accessible names, keyboard focus, disabled states and validation announcements",
+            "Inspect hover, selected, error, empty and long-content states",
+            "Check browser zoom and reduced-motion behaviour without claiming a complete accessibility certification"
+          ]
+        },
+        {
+          "id": "L17-03",
+          "name": "Dense and sustained usage",
+          "precondition": "All major views and authoring fixtures available; prior mission results retained.",
+          "checks": [
+            "Edit sparse and dense boards while observing input response",
+            "Run simulation and replay alongside ordinary navigation",
+            "Record elapsed time, stalls, console errors and reproducible performance symptoms"
+          ]
+        },
+        {
+          "id": "L17-04",
+          "name": "Control inventory reconciliation",
+          "precondition": "All major views and authoring fixtures available; prior mission results retained.",
+          "checks": [
+            "Compare each panel and modal control inventory against completed missions",
+            "Append and execute a mission for every uncovered control or newly discovered defect path",
+            "Mark unresolved dependencies BLOCKED and give each defect clear reproduction steps"
+          ]
+        },
+        {
+          "id": "L17-05",
+          "name": "Final acceptance report",
+          "precondition": "All major views and authoring fixtures available; prior mission results retained.",
+          "checks": [
+            "Review every mission and evidence link batch by batch",
+            "List passed, failed, blocked and not-run counts without hiding incomplete work",
+            "Produce the full report, defect index and retest queue; preserve the tested commit and browser details"
+          ]
+        }
+      ]
+    }
+  ]
+}
