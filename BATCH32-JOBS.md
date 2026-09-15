@@ -1,6 +1,6 @@
 # Batch 32 jobs - Headless execution and durable run records
 
-Status: PLANNED. Planning does not mark implementation or acceptance complete.
+Status: IMPLEMENTED; targeted acceptance verified in the continuous Batches 31-33 job. See [combined review](BATCH31-33-REVIEW.md), including the broader visual-release follow-up.
 
 Depends on: Batch 31 implemented, verified and reviewed.
 
@@ -18,31 +18,31 @@ Keep React controls, Zustand state, Three.js overlays and persistence within the
 
 ### Job 32.1
 
-- [ ] Establish a shared battle-run contract and choose the worker/service boundary using the existing TypeScript battle engine and Python numeric resolver; do not create a divergent rules implementation.
+- [x] Establish a shared battle-run contract and choose the worker/service boundary using the existing TypeScript battle engine and Python numeric resolver; do not create a divergent rules implementation.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 32.2
 
-- [ ] Run complete battles without rendering while retaining legal actions, decisions, events and final state; isolate work from the editor.
+- [x] Run complete battles without rendering while retaining legal actions, decisions, events and final state; isolate work from the editor.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 32.3
 
-- [ ] Persist initial snapshots, commands/decisions, engine/system/scenario/policy versions, seeds and outcome diagnostics with stable run IDs.
+- [x] Persist initial snapshots, commands/decisions, engine/system/scenario/policy versions, seeds and outcome diagnostics with stable run IDs.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 32.4
 
-- [ ] Implement run cancellation, failures, time/turn/action caps and resumable checkpoints with explicit status records.
+- [x] Implement run cancellation, failures, time/turn/action caps and resumable checkpoints with explicit status records.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 32.5
 
-- [ ] Verify interactive/headless equivalence, deterministic resume, unavailable Python/service handling and editor responsiveness; publish review and commit.
+- [x] Verify interactive/headless equivalence, deterministic resume, unavailable Python/service handling and editor responsiveness; publish review and commit.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 

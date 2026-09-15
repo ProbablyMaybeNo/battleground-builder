@@ -1,0 +1,303 @@
+Running 119 tests using 1 worker
+
+
+
+(node:40008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/119] e2e\audit.spec.ts:2:1 › board dimensions follow history while settings remain open
+[2/119] e2e\audit.spec.ts:13:1 › undo during footprint drawing cancels the pending edit
+[3/119] e2e\audit.spec.ts:30:1 › lost pointer capture cancels a footprint and the next drag still works
+[4/119] e2e\authoringWindows.spec.ts:3:1 › authoring window isolates board input, retains a closed draft and saves to the browser
+[5/119] e2e\batch1.spec.ts:5:1 › Batch 1 forces retain weapons, squads, shapes and independent live facing on the original board
+[6/119] e2e\batch1.spec.ts:29:1 › invalid roster budget and faction explain why deployment is blocked
+[7/119] e2e\batch10.spec.ts:4:32 › round recovery authors and resumes once at 1440
+[8/119] e2e\batch10.spec.ts:4:32 › round recovery authors and resumes once at 1024
+[9/119] e2e\batch11-18-board.spec.ts:19:1 › previews an authored area on the board with the exact affected models
+[10/119] e2e\batch11-18-board.spec.ts:31:1 › previews, interrupts, saves and resumes an authored flight path
+[11/119] e2e\batch11-18-board.spec.ts:45:1 › previews and executes an existing circle weapon through the original attack controls
+[12/119] e2e\batch11-18-complete.spec.ts:21:1 › authors, duplicates, exports and persists the complete advanced package
+[13/119] e2e\batch11-18-complete.spec.ts:92:1 › plays authored support and hacking, inspects resources, and reloads equipment
+[14/119] e2e\batch11-18.spec.ts:5:1 › authors a versioned system and plays persisted actions, equipment and pending sequences
+[15/119] e2e\batch11-18.spec.ts:19:1 › shows plain-language authored action unavailability and compact layout
+[16/119] e2e\batch1Authoring.spec.ts:4:1 › Batch 1 authoring captures weapons and preserves faction, shape, squad and zero settings
+[17/119] e2e\batch2.spec.ts:7:1 › Batch 2 authored critical rule is repeatable, saved, and isolated from the board
+[18/119] e2e\batch2.spec.ts:36:1 › Batch 2 distributions and bounded explosion errors are visible
+[19/119] e2e\batch2.spec.ts:43:1 › Batch 2 source values and invalid opponent drafts recover correctly
+[20/119] e2e\batch25.spec.ts:6:35 › objective pickup, move, drop, reload and delivery at 1440
+[21/119] e2e\batch25.spec.ts:6:35 › objective pickup, move, drop, reload and delivery at 1024
+[22/119] e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1440
+[23/119] e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1024
+[24/119] e2e\batch26.spec.ts:63:1 › automatic blocked elimination and finished-battle reset are visible without an active actor
+[25/119] e2e\batch27.spec.ts:6:32 › terrain costs, hazard crossing, expiry and reload at 1440
+[26/119] e2e\batch27.spec.ts:6:32 › terrain costs, hazard crossing, expiry and reload at 1024
+[27/119] e2e\batch28-30.spec.ts:9:32 › pending objective, portable save, recovery and victory at 1440
+[28/119] e2e\batch28-30.spec.ts:9:32 › pending objective, portable save, recovery and victory at 1024
+[29/119] e2e\batch28-30.spec.ts:19:1 › database transaction keeps valid recovery after corruption, abort and records above quick-save quota
+[30/119] e2e\batch28-30.spec.ts:32:1 › scenario template export preserves authored base rules and starts a fresh battle
+[31/119] e2e\batch3.spec.ts:8:1 › spatial doorway movement, sight and saved interior position use the existing board
+[32/119] e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1024
+[33/119] e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1440
+[34/119] e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1024
+  1) e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1024
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'Simulation batches', exact: true })
+    Expected substring: "3 finished"
+    Timeout: 90000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'Simulation batches', exact: true }) with timeout 90000ms
+      - waiting for getByRole('region', { name: 'Simulation batches', exact: true })
+        - locator resolved to <section class="milestone-play" aria-label="Simulation batches">…</section>
+        - unexpected value "Each seed starts a fresh copy of this battle’s frozen scenario and team policies. Runs save after every action and continue while you edit the board. Closing the app stops work; reopen and resume explicitly.Create a batchNameSeeds (1–100 runs)WorkersDelay per action (ms)Time limit per run (seconds)Save new batchSaved batchChoose a batchRestart verification · 3 runs3 runs · 2 workers · Start / resume batchCancel batchExport batch recordsOnly finished battles count as wins: none yet. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics. Running 3 unfinished runs with up to 2 workers."
+        - locator resolved to <section class="milestone-play" aria-label="Simulation batches">…</section>
+        - unexpected value "Each seed starts a fresh copy of this battle’s frozen scenario and team policies. Runs save after every action and continue while you edit the board. Closing the app stops work; reopen and resume explicitly.Create a batchNameSeeds (1–100 runs)WorkersDelay per action (ms)Time limit per run (seconds)Save new batchSaved batchChoose a batchRestart verification · 3 runs3 runs · 2 workers · 2 cancelled, 1 readyStart / resume batchCancel batchExport batch recordsOnly finished battles count as wins: none yet. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics.Seed 42 · cancelled · 1 actionsCancelled at the last committed action.Round 1 · Checks 0Open run on boardSeed 44 · cancelled · 1 actionsCancelled at the last committed action.Round 1 · Checks 0Open run on boardSeed 46 · ready · 0 actionsReady.Round 1 · Checks 0Open run on board Running 3 unfinished runs with up to 2 workers."
+        - locator resolved to <section class="milestone-play" aria-label="Simulation batches">…</section>
+        - unexpected value "Each seed starts a fresh copy of this battle’s frozen scenario and team policies. Runs save after every action and continue while you edit the board. Closing the app stops work; reopen and resume explicitly.Create a batchNameSeeds (1–100 runs)WorkersDelay per action (ms)Time limit per run (seconds)Save new batchSaved batchChoose a batchRestart verification · 3 runs3 runs · 2 workers · 2 finished, 1 readyStart / resume batchCancel batchExport batch recordsOnly finished battles count as wins: cyan: 2. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics.Seed 42 · finished · 2 actionsPrioritise objective interaction and scoring. Authored priority 0.Round 1 · Checks 1Open run on boardSeed 44 · finished · 2 actionsPrioritise objective interaction and scoring. Authored priority 0.Round 1 · Checks 1Open run on boardSeed 46 · ready · 0 actionsReady.Round 1 · Checks 0Open run on board Running 3 unfinished runs with up to 2 workers."
+        3 × locator resolved to <section class="milestone-play" aria-label="Simulation batches">…</section>
+          - unexpected value "Each seed starts a fresh copy of this battle’s frozen scenario and team policies. Runs save after every action and continue while you edit the board. Closing the app stops work; reopen and resume explicitly.Create a batchNameSeeds (1–100 runs)WorkersDelay per action (ms)Time limit per run (seconds)Save new batchSaved batchChoose a batchRestart verification · 3 runs3 runs · 2 workers · 2 finished, 1 runningStart / resume batchCancel batchExport batch recordsOnly finished battles count as wins: cyan: 2. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics.Seed 42 · finished · 2 actionsPrioritise objective interaction and scoring. Authored priority 0.Round 1 · Checks 1Open run on boardSeed 44 · finished · 2 actionsPrioritise objective interaction and scoring. Authored priority 0.Round 1 · Checks 1Open run on boardSeed 46 · running · 1 actionsPrioritise objective interaction and scoring. Authored priority 0.Round 1 · Checks 0Open run on board Running 3 unfinished runs with up to 2 workers."
+        2 × locator resolved to <section class="milestone-play" aria-label="Simulation batches">…</section>
+          - unexpected value "Each seed starts a fresh copy of this battle’s frozen scenario and team policies. Runs save after every action and continue while you edit the board. Closing the app stops work; reopen and resume explicitly.Create a batchNameSeeds (1–100 runs)WorkersDelay per action (ms)Time limit per run (seconds)Save new batchSaved batchChoose a batchRestart verification · 3 runs3 runs · 2 workers · 2 finished, 1 runningStart / resume batchCancel batchExport batch recordsOnly finished battles count as wins: cyan: 2. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics.Seed 42 · finished · 2 actionsPrioritise objective interaction and scoring. Authored priority 0.Round 1 · Checks 1Open run on boardSeed 44 · finished · 2 actionsPrioritise objective interaction and scoring. Authored priority 0.Round 1 · Checks 1Open run on boardSeed 46 · running · 2 actionsPrioritise objective interaction and scoring. Authored priority 0.Round 1 · Checks 1Open run on board Running 3 unfinished runs with up to 2 workers."
+
+
+      14 |  // Navigate away while workers run; panel state is not their execution owner.
+      15 |  await page.getByRole('button',{name:'Toggle Board panel'}).click();await expect(page.getByLabel('Board name',{exact:true})).toBeEditable();await page.getByLabel('Board name',{exact:true}).fill('Editor responsive during simulation');await page.getByRole('button',{name:'Toggle Battle panel'}).click();await page.getByText('Simulation batches',{exact:true}).click();await panel.getByLabel('Saved batch',{exact:true}).selectOption({label:'Restart verification · 3 runs'});
+    > 16 |  await expect(panel).toContainText('3 finished',{timeout:90000});await expect(panel.getByRole('status')).toContainText('Queue finished');expect(await page.evaluate(()=>localStorage.getItem('nexus.battle.runtime.v1'))).toBe(saved);
+         |                      ^
+      17 |  const download=page.waitForEvent('download');await panel.getByRole('button',{name:'Export batch records',exact:true}).click();const file=await download;const raw=JSON.parse(await readFile((await file.path())!,'utf8'));expect(raw.runs).toHaveLength(3);for(const r of raw.runs){expect(r.value.status).toBe('finished');expect(Object.keys(raw.decisions).filter(k=>k.startsWith(r.value.id+':'))).toHaveLength(r.value.checkpoint.automation.steps);}
+      18 |  await panel.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath(`batch-${width}.png`)});expect(errors).toEqual([]);
+      19 | });
+        at D:\AI-Workstation\Battleground builder\e2e\batch32-33.spec.ts:16:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch32-33-batch-create-ca-e424a-th-editor-isolation-at-1024\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch32-33-batch-create-ca-e424a-th-editor-isolation-at-1024\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch32-33-batch-create-ca-e424a-th-editor-isolation-at-1024\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch32-33-batch-create-ca-e424a-th-editor-isolation-at-1024\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:43800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[35/119] e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1440
+[36/119] e2e\batch32-33.spec.ts:21:1 › durable transactions reject stale writers and corruption and preserve atomic journals
+[37/119] e2e\batch32-33.spec.ts:36:1 › seeded worker batches agree across concurrency and with interactive engine commands
+[38/119] e2e\batch32-33.spec.ts:49:1 › abrupt page restart resumes the last action once and keeps its full journal
+[39/119] e2e\batch32-33.spec.ts:62:1 › mixed failed, capped and complete runs retain outcomes and retry only unfinished work
+[40/119] e2e\batch4.spec.ts:6:1 › authored live effects and status duration survive battle save and turns
+[41/119] e2e\batch4.spec.ts:15:1 › play both teams through hacking, attacks, pause/save/resume and elimination victory
+[42/119] e2e\batch4.spec.ts:32:1 › configured objective victory, legal movement and invalid manual input are usable at compact width
+[43/119] e2e\batch5.spec.ts:5:1 › authored battle uses its selected turn structure
+[44/119] e2e\batch5.spec.ts:14:69 › alternating-unit selection, action lock, round transition and exact resume
+[45/119] e2e\batch5.spec.ts:14:69 › alternating-squad selection, action lock, round transition and exact resume
+[46/119] e2e\batch6.spec.ts:5:56 › action economy authored and resumed in team
+[47/119] e2e\batch6.spec.ts:5:56 › action economy authored and resumed in alternating-unit
+[48/119] e2e\batch7.spec.ts:6:54 › initiative highest authors, orders and resumes on the existing board
+[49/119] e2e\batch7.spec.ts:6:54 › initiative lowest authors, orders and resumes on the existing board
+[50/119] e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload
+[51/119] e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload
+[52/119] e2e\batch8.spec.ts:37:1 › deployment return button exits directly and preserves setup for resume
+[53/119] e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1440
+[54/119] e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1024
+[55/119] e2e\clear-board.spec.ts:3:1 › clear board preserves settings and supports undo, redo and reload
+[56/119] e2e\clipboard.spec.ts:3:1 › structure keyboard clipboard includes children, undo, repeated paste and text-field isolation
+[57/119] e2e\content.spec.ts:3:1 › custom stats, units and teams save and reload without changing the board
+[58/119] e2e\content.spec.ts:22:1 › closed draft can be resumed and invalid save/import preserves saved library
+[59/119] e2e\deployment.spec.ts:12:1 › teams deploy on the existing board and save independent live values
+[60/119] e2e\display.spec.ts:2:1 › terminal display settings persist without modifying board data
+[61/119] e2e\duplication.spec.ts:4:1 › duplicates equipped units, teams and equipment without sharing editable data
+[62/119] e2e\element-save.spec.ts:3:1 › element Save finishes editing and Cancel discards only the placement preview
+[63/119] e2e\equipment.spec.ts:3:1 › equipment authoring, unit loadouts and referenced deletion protection persist
+[64/119] e2e\extended.spec.ts:10:1 › floor targeting, type defaults, child resizing, and laptop layout
+[65/119] e2e\extended.spec.ts:42:1 › dense board remains editable and preserves imported domain data
+e2e\extended.spec.ts:42:1 › dense board remains editable and preserves imported domain data
+Dense board: 100 structures, 20 elements, 20 markers; median frame 16.7ms, p95 16.8ms
+
+[66/119] e2e\interior-snapping.spec.ts:3:1 › live wall length, boundary snapping and attached interior openings
+[67/119] e2e\interior.spec.ts:3:1 › interior preview, floor cutaway, rotation, selection and persistence
+[68/119] e2e\marquee.spec.ts:3:1 › live box selection, shift add, cancel and join with children preserved
+[69/119] e2e\mechanics.spec.ts:3:1 › mechanics save, repeat, reload and export on the original board
+[70/119] e2e\mechanics.spec.ts:20:1 › pool and opposed controls remain usable at compact desktop width
+[71/119] e2e\mechanics.spec.ts:32:1 › duplicated mechanic saves independently of its original
+[72/119] e2e\orbit.spec.ts:14:1 › orbit keeps board center fixed before and after panning, presets and Build mode
+[73/119] e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1440
+[74/119] e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1024
+[75/119] e2e\phase1.spec.ts:6:1 › complete board workflow, persisted domain data and input separation
+[76/119] e2e\phase2-acceptance.spec.ts:57:1 › authors and plays the three reference systems through the Phase 2 browser matrix
+[77/119] e2e\phase2-acceptance.spec.ts:123:1 › captures fresh 50-unit/25-structure and 100-unit/100-structure browser performance evidence
+[78/119] e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state
+[79/119] e2e\phase2-reference-integration.spec.ts:2:85 › reference summed-roll-over resolves real Python checks and portable manual commands
+[80/119] e2e\phase2-reference-integration.spec.ts:2:85 › reference success-pool resolves real Python checks and portable manual commands
+[81/119] e2e\phase2-reference-integration.spec.ts:2:85 › reference opposed-roll-under resolves real Python checks and portable manual commands
+[82/119] e2e\polish.spec.ts:3:32 › final panel review at 1440
+[83/119] e2e\polish.spec.ts:3:32 › final panel review at 1024
+[84/119] e2e\polish.spec.ts:21:32 › element and marker panels at 1440
+  2) e2e\polish.spec.ts:21:32 › element and marker panels at 1440 ──────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      2479 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: 1440-element.png
+
+    Call log:
+      - Expect "toHaveScreenshot(1440-element.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 2479 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 2479 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      24 |  await p.addInitScript(board=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');await p.evaluate(()=>document.fonts.ready);await p.keyboard.press('Control+a');await p.getByText('Attached elements',{exact:true}).click();await p.getByRole('button',{name:/Doorway.*Floor 1/}).click();
+      25 |  expect((await p.locator('.scene-label').boundingBox())!.width).toBeGreaterThan(60);
+    > 26 |  await expect(p).toHaveScreenshot(`${width}-element.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+         |                  ^
+      27 |  const m=emptyBoard();m.markers=[{id:'review-marker',name:'Eastern deployment and reinforcement staging area',type:'deployment',x:8,y:8,w:8,d:6,color:'#68e8ee',notes:'Deployment notes remain readable and editable. The panel must scroll without hiding its fixed action buttons.'}];
+      28 |  await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'markers.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await p.getByRole('button',{name:'Close Board settings',exact:true}).click();await p.keyboard.press('Control+a');await expect(p.getByLabel('Marker notes')).toHaveValue(m.markers[0].notes);await expect(p).toHaveScreenshot(`${width}-marker.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);expect(errors).toEqual([]);
+      29 | });
+        at D:\AI-Workstation\Battleground builder\e2e\polish.spec.ts:26:18
+
+    attachment #1: 1440-element (image/png) ────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-element-win32.png
+    Received: test-results\polish-element-and-marker-panels-at-1440\1440-element-actual.png
+    Diff:     test-results\polish-element-and-marker-panels-at-1440\1440-element-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\polish-element-and-marker-panels-at-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\polish-element-and-marker-panels-at-1440\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\polish-element-and-marker-panels-at-1440\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\polish-element-and-marker-panels-at-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:39296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[85/119] e2e\polish.spec.ts:21:32 › element and marker panels at 1024
+  3) e2e\polish.spec.ts:21:32 › element and marker panels at 1024 ──────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      2480 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: 1024-element.png
+
+    Call log:
+      - Expect "toHaveScreenshot(1024-element.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 2480 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 2480 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      24 |  await p.addInitScript(board=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');await p.evaluate(()=>document.fonts.ready);await p.keyboard.press('Control+a');await p.getByText('Attached elements',{exact:true}).click();await p.getByRole('button',{name:/Doorway.*Floor 1/}).click();
+      25 |  expect((await p.locator('.scene-label').boundingBox())!.width).toBeGreaterThan(60);
+    > 26 |  await expect(p).toHaveScreenshot(`${width}-element.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+         |                  ^
+      27 |  const m=emptyBoard();m.markers=[{id:'review-marker',name:'Eastern deployment and reinforcement staging area',type:'deployment',x:8,y:8,w:8,d:6,color:'#68e8ee',notes:'Deployment notes remain readable and editable. The panel must scroll without hiding its fixed action buttons.'}];
+      28 |  await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'markers.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await p.getByRole('button',{name:'Close Board settings',exact:true}).click();await p.keyboard.press('Control+a');await expect(p.getByLabel('Marker notes')).toHaveValue(m.markers[0].notes);await expect(p).toHaveScreenshot(`${width}-marker.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);expect(errors).toEqual([]);
+      29 | });
+        at D:\AI-Workstation\Battleground builder\e2e\polish.spec.ts:26:18
+
+    attachment #1: 1024-element (image/png) ────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-element-win32.png
+    Received: test-results\polish-element-and-marker-panels-at-1024\1024-element-actual.png
+    Diff:     test-results\polish-element-and-marker-panels-at-1024\1024-element-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\polish-element-and-marker-panels-at-1024\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\polish-element-and-marker-panels-at-1024\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\polish-element-and-marker-panels-at-1024\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\polish-element-and-marker-panels-at-1024\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:35664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[86/119] e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1440
+[87/119] e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1024
+[88/119] e2e\selection.spec.ts:2:1 › click a structure directly after building without switching tools
+[89/119] e2e\statBindings.spec.ts:4:1 › stat checks include equipment and repeat original values after library edits
+[90/119] e2e\terrain-rules.spec.ts:3:1 › hover labels, anchored controls, objective diameter and layered terrain
+[91/119] e2e\terrain.spec.ts:2:1 › expanded terrain catalog places, counts, and reloads all requested categories
+[92/119] e2e\ui-audit-closure.spec.ts:5:1 › panel keyboard order, Escape, disclosure and scroll position survive navigation
+[93/119] e2e\ui-audit-closure.spec.ts:22:1 › compact selection handoff preserves selected objects and avoids competing panels
+[94/119] e2e\ui-audit-closure.spec.ts:34:1 › empty board guidance and compact information expose direct next actions
+[95/119] e2e\ui-audit-closure.spec.ts:45:1 › many structures retain readable names, selection and list position
+[96/119] e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in clean display
+[97/119] e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in maximum glow display
+[98/119] e2e\ui-authoring-accessibility.spec.ts:3:1 › all Library editors announce failed saves, keep drafts and recover without changing the board
+[99/119] e2e\ui-authoring-accessibility.spec.ts:28:1 › Library dialogs retain drafts, isolate shortcuts and wrap focus at a narrow viewport
+[100/119] e2e\ui-authoring-accessibility.spec.ts:46:1 › Mechanics failed saves announce the error and retain the editable draft
+[101/119] e2e\ui-declutter.spec.ts:3:1 › interface uses the loaded font, black surfaces and consistent action semantics
+[102/119] e2e\ui-declutter.spec.ts:27:1 › secondary tools stay discoverable while main tasks remain concise
+[103/119] e2e\ui-declutter.spec.ts:41:1 › long names wrap while editing and resize without losing the draft
+[104/119] e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 1440
+[105/119] e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 1024
+[106/119] e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 768
+[107/119] e2e\ui-density.spec.ts:7:1 › compact library preserves CRUD, search, draft focus and responsive readability
+[108/119] e2e\ui-density.spec.ts:31:1 › separate mechanic and battle views keep drafts and distinct rule editor identities
+[109/119] e2e\ui-library-stress.spec.ts:57:1 › large library supports long-name search and stays within 1024px panel width
+[110/119] e2e\ui-library-stress.spec.ts:74:1 › large stat lists remain editable inside the Unit dialog at compact width
+[111/119] e2e\ui-library-stress.spec.ts:89:1 › each content kind opens an authoring dialog and closes with Escape at 1024px
+[112/119] e2e\ui-motion-and-log.spec.ts:18:1 › camera settles immediately with clean display or live OS reduced motion
+[113/119] e2e\ui-motion-and-log.spec.ts:35:1 › large battle log is searchable, retains its position and keeps progress visible
+[114/119] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1440x900
+[115/119] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x720
+[116/119] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x600
+[117/119] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x480
+[118/119] e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x480
+[119/119] e2e\ui-workspace-chrome.spec.ts:40:1 › sidebar keyboard navigation does not modify selected board objects
+  3 failed
+    e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1024
+    e2e\polish.spec.ts:21:32 › element and marker panels at 1440 ───────────────────────────────────
+    e2e\polish.spec.ts:21:32 › element and marker panels at 1024 ───────────────────────────────────
+  116 passed (6.9m)

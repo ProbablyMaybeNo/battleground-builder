@@ -1,6 +1,6 @@
 # Batch 33 jobs - Repeatable simulation batches
 
-Status: PLANNED. Planning does not mark implementation or acceptance complete.
+Status: IMPLEMENTED; targeted acceptance verified in the continuous Batches 31-33 job. See [combined review](BATCH31-33-REVIEW.md), including the broader visual-release follow-up.
 
 Depends on: Batch 32 implemented, verified and reviewed.
 
@@ -18,31 +18,31 @@ Keep React controls, Zustand state, Three.js overlays and persistence within the
 
 ### Job 33.1
 
-- [ ] Author run count, seed sets, scenarios, policies and speed/concurrency with validation and immutable batch manifests.
+- [x] Author run count, seed sets, scenarios, policies and speed/concurrency with validation and immutable batch manifests.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 33.2
 
-- [ ] Schedule isolated workers with bounded resource use and deterministic run identities/order-independent aggregation.
+- [x] Schedule isolated workers with bounded resource use and deterministic run identities/order-independent aggregation.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 33.3
 
-- [ ] Expose progress, cancellation, partial results, failed/capped/unsupported diagnostics and restart/resume checkpoints.
+- [x] Expose progress, cancellation, partial results, failed/capped/unsupported diagnostics and restart/resume checkpoints.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 33.4
 
-- [ ] Persist completed results before cancellation/worker failure; prevent duplicate run accounting on resume/retry.
+- [x] Persist completed results before cancellation/worker failure; prevent duplicate run accounting on resume/retry.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 33.5
 
-- [ ] Verify repeatable batches, crash recovery, mixed failures, cancellation and UI responsiveness under representative load; publish review and commit.
+- [x] Verify repeatable batches, crash recovery, mixed failures, cancellation and UI responsiveness under representative load; publish review and commit.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 

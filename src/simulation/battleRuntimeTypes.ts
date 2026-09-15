@@ -26,6 +26,8 @@ export interface BattleRules {
  phase2?:Phase2Configuration;
 }
 export type BattleAction =
+ | {type:'decisionCheck';actorId:string;kind:'morale'|'rally'|'sequence';mechanicId:string}
+ | {type:'retreatMove';actorId:string;distance:number}
  | {type:'move';actorId:string;destination:UnitPosition}
  | {type:'attack';actorId:string;targetId:string;mode:'ranged'|'melee';weaponId?:string;manualRolls?:number[]}
  | {type:'hack';actorId:string;terrainId:string;manualRolls?:number[]}

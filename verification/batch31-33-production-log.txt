@@ -1,0 +1,11 @@
+Running 4 tests using 1 worker
+
+
+
+(node:43044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/4] e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1024
+[2/4] e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1440
+[3/4] e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1024
+[4/4] e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1440
+  4 passed (25.9s)

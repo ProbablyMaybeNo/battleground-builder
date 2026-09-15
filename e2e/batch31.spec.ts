@@ -2,16 +2,20 @@ import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 
 for(const width of [1024,1440])test(`automated objective, policy persistence and human ownership at ${width}`,async({page},info)=>{
-  await page.setViewportSize({width,height:900});const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.setViewportSize({width,height:900});const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto('/');await page.getByRole('button',{name:'Toggle Battle panel'}).click();
   const fixture=await readFile('verification/phase2-first-battle.json');
   await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'battle.json',mimeType:'application/json',buffer:fixture});
   await page.getByText('Automated players',{exact:true}).click();
   const controls=page.getByRole('region',{name:'Automated players',exact:true});
   await controls.getByLabel('amber control',{exact:true}).selectOption('automated');
+  await controls.getByRole('group',{name:'Amber',exact:true}).getByText('Behaviour settings',{exact:true}).click();
+  await controls.getByLabel('amber morale check',{exact:true}).selectOption('hacking');await controls.getByLabel('amber rally check',{exact:true}).selectOption('hacking');await controls.getByLabel('amber retreat distance',{exact:true}).fill('2');
   await controls.getByRole('button',{name:'Run automation',exact:true}).click();
   await expect(controls.getByRole('status')).toContainText('Waiting for human team cyan');
   await controls.getByLabel('cyan control',{exact:true}).selectOption('automated');
+  await controls.getByRole('group',{name:'Cyan',exact:true}).getByText('Behaviour settings',{exact:true}).click();
+  await controls.getByLabel('cyan morale check',{exact:true}).selectOption('hacking');await controls.getByLabel('cyan rally check',{exact:true}).selectOption('hacking');await controls.getByLabel('cyan retreat distance',{exact:true}).fill('2');
   await controls.getByLabel('Automation speed',{exact:true}).selectOption('1000');
   await controls.getByRole('button',{name:'Run automation',exact:true}).click();
   await expect(page.getByRole('group',{name:'Pending objective check'})).toBeVisible();

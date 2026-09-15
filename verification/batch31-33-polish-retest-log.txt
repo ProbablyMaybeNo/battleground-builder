@@ -1,0 +1,125 @@
+Running 2 tests using 1 worker
+
+
+
+(node:43648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/2] e2e\polish.spec.ts:21:32 › element and marker panels at 1440
+  1) e2e\polish.spec.ts:21:32 › element and marker panels at 1440 ──────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      2479 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: 1440-element.png
+
+    Call log:
+      - Expect "toHaveScreenshot(1440-element.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 2479 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 2479 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      24 |  await p.addInitScript(board=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');await p.evaluate(()=>document.fonts.ready);await p.keyboard.press('Control+a');await p.getByText('Attached elements',{exact:true}).click();await p.getByRole('button',{name:/Doorway.*Floor 1/}).click();
+      25 |  expect((await p.locator('.scene-label').boundingBox())!.width).toBeGreaterThan(60);
+    > 26 |  await expect(p).toHaveScreenshot(`${width}-element.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+         |                  ^
+      27 |  const m=emptyBoard();m.markers=[{id:'review-marker',name:'Eastern deployment and reinforcement staging area',type:'deployment',x:8,y:8,w:8,d:6,color:'#68e8ee',notes:'Deployment notes remain readable and editable. The panel must scroll without hiding its fixed action buttons.'}];
+      28 |  await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'markers.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await p.getByRole('button',{name:'Close Board settings',exact:true}).click();await p.keyboard.press('Control+a');await expect(p.getByLabel('Marker notes')).toHaveValue(m.markers[0].notes);await expect(p).toHaveScreenshot(`${width}-marker.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);expect(errors).toEqual([]);
+      29 | });
+        at D:\AI-Workstation\Battleground builder\e2e\polish.spec.ts:26:18
+
+    attachment #1: 1440-element (image/png) ────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-element-win32.png
+    Received: verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1440\1440-element-actual.png
+    Diff:     verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1440\1440-element-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1440\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1440\trace.zip
+    Usage:
+
+        npx playwright show-trace verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:39148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/2] e2e\polish.spec.ts:21:32 › element and marker panels at 1024
+  2) e2e\polish.spec.ts:21:32 › element and marker panels at 1024 ──────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      2480 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: 1024-element.png
+
+    Call log:
+      - Expect "toHaveScreenshot(1024-element.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 2480 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 2480 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      24 |  await p.addInitScript(board=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');await p.evaluate(()=>document.fonts.ready);await p.keyboard.press('Control+a');await p.getByText('Attached elements',{exact:true}).click();await p.getByRole('button',{name:/Doorway.*Floor 1/}).click();
+      25 |  expect((await p.locator('.scene-label').boundingBox())!.width).toBeGreaterThan(60);
+    > 26 |  await expect(p).toHaveScreenshot(`${width}-element.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+         |                  ^
+      27 |  const m=emptyBoard();m.markers=[{id:'review-marker',name:'Eastern deployment and reinforcement staging area',type:'deployment',x:8,y:8,w:8,d:6,color:'#68e8ee',notes:'Deployment notes remain readable and editable. The panel must scroll without hiding its fixed action buttons.'}];
+      28 |  await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'markers.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await p.getByRole('button',{name:'Close Board settings',exact:true}).click();await p.keyboard.press('Control+a');await expect(p.getByLabel('Marker notes')).toHaveValue(m.markers[0].notes);await expect(p).toHaveScreenshot(`${width}-marker.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);expect(errors).toEqual([]);
+      29 | });
+        at D:\AI-Workstation\Battleground builder\e2e\polish.spec.ts:26:18
+
+    attachment #1: 1024-element (image/png) ────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-element-win32.png
+    Received: verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1024\1024-element-actual.png
+    Diff:     verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1024\1024-element-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1024\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1024\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1024\trace.zip
+    Usage:
+
+        npx playwright show-trace verification\batch31-33-polish-retest\polish-element-and-marker-panels-at-1024\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  2 failed
+    e2e\polish.spec.ts:21:32 › element and marker panels at 1440 ───────────────────────────────────
+    e2e\polish.spec.ts:21:32 › element and marker panels at 1024 ───────────────────────────────────

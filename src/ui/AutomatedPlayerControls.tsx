@@ -3,7 +3,7 @@ import {useEffect} from 'react';
 import {useCombat} from '../state/combat';
 import {useBattle} from '../state/battle';
 import {createAutomation,defaultPlayerPolicy,type PlayerPolicy} from '../simulation/automationTypes';
-import {automatedChoiceOwner} from '../simulation/automatedPlayer';
+import {automatedChoiceOwner,automationUnsupported} from '../simulation/automatedPlayer';
 
 export default function AutomatedPlayerControls(){
   const {runtime,busy,configureAutomation,stepAutomation,stopAutomation}=useCombat();
@@ -23,7 +23,7 @@ export default function AutomatedPlayerControls(){
   return <details className="automated-player-controls">
     <summary>Automated players</summary>
     <section aria-label="Automated players" className="milestone-play">
-      <p className="hint">Policies choose from legal actions. Manual sequence outcomes, morale and retreat require human adjudication and stop automation. Movement uses a bounded destination search; narrow routes may need manual help.</p>
+      <p className="hint">Policies choose from legal actions. Bind checks for morale and authored sequences before starting. Routes use a bounded search through legal movement; unsupported rules stop with an explanation.</p>
       {runtime.teamOrder.map(id=><fieldset key={id} disabled={busy} className="automation-team">
         <legend>{runtime.setup.content.teams.find(t=>t.id===id)?.name??id}</legend>
         <label className="field">Control <select aria-label={`${id} control`} value={state.teams[id]?'automated':'human'} onChange={e=>configureAutomation({teams:{...state.teams,[id]:e.target.value==='human'?null:defaultPlayerPolicy()},status:'paused'})}>
@@ -34,6 +34,12 @@ export default function AutomatedPlayerControls(){
           <label className="field">Target <select aria-label={`${id} target preference`} value={state.teams[id]!.target} onChange={e=>policyChange(id,{target:e.target.value as PlayerPolicy['target']})}><option value="weakest">Weakest</option><option value="nearest">Nearest</option></select></label>
           <label className="field">Movement <select aria-label={`${id} movement preference`} value={state.teams[id]!.movement} onChange={e=>policyChange(id,{movement:e.target.value as PlayerPolicy['movement']})}><option value="advance">Advance</option><option value="hold">Hold position</option></select></label>
           <label className="field">Reactions <select aria-label={`${id} reaction preference`} value={state.teams[id]!.reactions} onChange={e=>policyChange(id,{reactions:e.target.value as PlayerPolicy['reactions']})}><option value="take">React</option><option value="pass">Pass</option></select></label>
+          {runtime.milestone&&<>
+            {(['morale','rally'] as const).map(kind=><label className="field" key={kind}>{kind} check<select aria-label={`${id} ${kind} check`} value={state.teams[id]!.checks?.[kind]??''} onChange={e=>policyChange(id,{checks:{...state.teams[id]!.checks,[kind]:e.target.value||undefined}})}><option value="">Choose a saved check</option>{runtime.milestone!.system.system.mechanics.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>)}
+            <label className="field">Retreat distance<input aria-label={`${id} retreat distance`} type="number" min="0.1" max="24" step="0.5" value={state.teams[id]!.checks?.retreatDistance??''} onChange={e=>policyChange(id,{checks:{...state.teams[id]!.checks,retreatDistance:Number(e.target.value)||undefined}})}/></label>
+            {runtime.milestone.configuration.sequences.flatMap(seq=>seq.steps.map(step=>{const key=`${seq.id}/${step.id}`;return <label className="field" key={key}>{seq.name} / {step.name}<select aria-label={`${id} sequence ${key}`} value={state.teams[id]!.checks?.sequences?.[key]??''} onChange={e=>{const sequences={...state.teams[id]!.checks?.sequences};if(e.target.value)sequences[key]=e.target.value;else delete sequences[key];policyChange(id,{checks:{...state.teams[id]!.checks,sequences}});}}><option value="">Not automated</option>{runtime.milestone!.system.system.mechanics.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>;}))}
+          </>}
+          {[...new Set(['attack','move','objectiveInteract',...(runtime.milestone?.system.system.actions??[]).map(a=>a.id)])].map(key=><label className="field" key={key}>{key} priority<input aria-label={`${id} ${key} priority`} type="number" min="-1000" max="1000" value={state.teams[id]!.priorities?.[key]??0} onChange={e=>policyChange(id,{priorities:{...state.teams[id]!.priorities,[key]:Number(e.target.value)}})}/></label>)}
         </div></details>}
       </fieldset>)}
       <div className="automation-fields">
@@ -41,6 +47,7 @@ export default function AutomatedPlayerControls(){
         <label className="field">Step limit <input className="w-20" type="number" min="1" max="10000" disabled={busy} aria-label="Automation step limit" value={state.maxSteps} onChange={e=>configureAutomation({maxSteps:Number(e.target.value)})}/></label>
         <label className="field">Round limit <input className="w-20" type="number" min="1" max="1000" disabled={busy} aria-label="Automation round limit" value={state.maxRounds} onChange={e=>configureAutomation({maxRounds:Number(e.target.value)})}/></label>
       </div>
+      {!!automationUnsupported({...runtime,automation:state}).length&&<p className="hint">{automationUnsupported({...runtime,automation:state}).join(' ')}</p>}
       <p role="status">{state.status} · {state.steps} steps · Decision owner: {owner}. {state.message}</p>
       <div className="automation-fields">
         <Action disabled={busy||runtime.status!=='playing'||!Object.values(state.teams).some(Boolean)} onClick={()=>configureAutomation({status:'running'})}>Run automation</Action>

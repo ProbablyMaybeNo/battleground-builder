@@ -1,0 +1,15 @@
+Running 8 tests using 1 worker
+
+
+
+(node:41104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/8] e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1024
+[2/8] e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1440
+[3/8] e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1024
+[4/8] e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1440
+[5/8] e2e\batch32-33.spec.ts:21:1 › durable transactions reject stale writers and corruption and preserve atomic journals
+[6/8] e2e\batch32-33.spec.ts:36:1 › seeded worker batches agree across concurrency and with interactive engine commands
+[7/8] e2e\batch32-33.spec.ts:49:1 › abrupt page restart resumes the last action once and keeps its full journal
+[8/8] e2e\batch32-33.spec.ts:62:1 › mixed failed, capped and complete runs retain outcomes and retry only unfinished work
+  8 passed (40.5s)

@@ -1,6 +1,6 @@
 # Phase 3 delivery batches
 
-Status: Batch 31 in progress after user acceptance of Phase 2 and successful Windows restart recovery on September 14. See [Batch 31 review](BATCH31-REVIEW.md). The initial automated-player increment is verified; Batches 32-36 remain planned.
+Status: Batches 31-33 implemented and targeted acceptance verified as one continuous job. Batches 34-36 remain planned. See [combined review](BATCH31-33-REVIEW.md), including the outstanding inspector visual-reference follow-up.
 
 ## Execution order
 

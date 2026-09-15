@@ -1,3 +1,4 @@
+import {executeDecision,validateDecision} from './automatedDecisions';
 import {validateAutomation} from './automationTypes';
 import {finishPhase2,phase2Victory,reconcileObjectives,scoreObjectiveBoundary} from './objectiveLifecycle';
 import {objectiveInteractionError} from './objectiveInteractions';
@@ -386,8 +387,9 @@ export async function executeBattleAction(input: BattleRuntime, action: BattleAc
 async function executeBattleActionCore(input: BattleRuntime, action: BattleAction, resolver: BattleCheckResolver): Promise<BattleRuntime> {
   const milestoneTypes=['authored','advancedMove','equipmentUse','equipmentReload','equipmentSwitch','interruptChoice','continueArea','sequenceStart','sequenceDice','sequenceResolve','morale','resourceEffect','recover','forcedMove'];
   const phase2Types=['reserveDeploy','objectiveInteract','scenarioReset','endBattle'];
-  if(!action||!['endTurn','move','attack','hack','interact','capture','demolish','activate','react','passReaction',...milestoneTypes,...phase2Types].includes(action.type))throw Error('Unsupported battle action.');
+  if(!action||!['endTurn','move','attack','hack','interact','capture','demolish','activate','react','passReaction','decisionCheck','retreatMove',...milestoneTypes,...phase2Types].includes(action.type))throw Error('Unsupported battle action.');
   const runtime = validateBattleRuntime(input);
+  if(action.type==='decisionCheck'||action.type==='retreatMove'){validateDecision(runtime,action);const result=await executeDecision(runtime,action,resolver);pushEvent(result.runtime,action,result.summary,result.details,result.check);return result.runtime;}
   if (action.type === 'scenarioReset') return scenarioReset(runtime, startBattle);
   if (runtime.status !== 'playing') throw new Error('Battle is not playing.');
   if(action.type==='endBattle'){if(!runtime.phase2||pendingScenarioChoice(runtime))throw Error('Resolve pending choices before ending a scenario.');const next=clone(runtime);reconcileObjectives(runtime,next);finishPhase2(next,true);pushEvent(next,action,'Battle ended.',[next.phase2!.outcome!.reason]);return next;}

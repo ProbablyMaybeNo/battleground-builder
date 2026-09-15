@@ -4,7 +4,7 @@ Created September 13, 2026 from `BUILD-ROADMAP-AUDIT-2026-09-13.md`, the approve
 
 This is the current execution queue. Batches 1–24 remain historical records. Their completion claims do not override the reopened Phase 2 gate. Batch numbers continue at 25 to preserve those records.
 
-Authorization: the user explicitly authorized merging completed work into main and completing Batches 27-30 in one continuous pass. Batch 27 was already verified. Batches 28-29 and the Batch 30 implementation/verification work are now delivered; see `BATCH28-30-REVIEW.md`. Phase 2 was subsequently accepted through the user instruction to begin Phase 3. Windows restart recovery passed on September 14; see verification/phase2-windows-restart.md. Batch 31 is in progress; see BATCH31-REVIEW.md.
+Authorization: the user explicitly authorized merging completed work into main and completing Batches 27-30 in one continuous pass. Batch 27 was already verified. Batches 28-29 and the Batch 30 implementation/verification work are now delivered; see `BATCH28-30-REVIEW.md`. Phase 2 was subsequently accepted through the user instruction to begin Phase 3. Windows restart recovery passed on September 14; see verification/phase2-windows-restart.md. The user then authorized Batches 31-33 as one continuous job. Those batches are implemented and targeted acceptance is verified; see BATCH31-33-REVIEW.md and its remaining release-verification notes.
 
 ## Common completion requirements
 
@@ -103,19 +103,19 @@ Acceptance: all mandatory manual-platform jobs pass or have an explicit accepted
 
 Detailed job listings and full roadmap coverage: [PHASE3-BATCHES.md](PHASE3-BATCHES.md). The user has authorized synchronizing completed work across main, Build, Testing and UI/UX and preparing these six batches. This supersedes the earlier no-push scope for the synchronization task; implementation and Phase 2 acceptance status remain unchanged.
 
-The streams below implement the remaining 3.1–3.3 requirements from `PHASE2-PLAN.md`; its old 3.0 scope is now Phase 2. Batch 31 has a verified initial implementation; its remaining jobs stay open. Batches 32-36 are planned, not started.
+The streams below implement the remaining 3.1–3.3 requirements from `PHASE2-PLAN.md`; its old 3.0 scope is now Phase 2. Batches 31-33 are implemented with targeted acceptance verified. Batches 34-36 remain planned; the combined review records two inspector visual-reference checks for release follow-up.
 
 ### Batch 31 — Deterministic automated player
 
 Depends on Phase 2 user acceptance.
 
-- [ ] **31.1** Define versioned policy contracts for objective priorities, aggression/risk, targets, movement preferences, tie-breaks and fallbacks.
-- [ ] **31.2** Enumerate legal candidates for every supported action and pending decision: equipment/loadouts, checks, morale, objectives, reserves, reactions and interrupts. Reject unsupported configurations before execution.
-- [ ] **31.3** Implement deterministic route/destination selection respecting the existing measured-inch geometry, bases, floors, links, costs and authored movement policies.
-- [ ] **31.4** Select and execute through the same manual engine; record candidate rejection and decision explanations, policy version and deterministic random inputs.
-- [ ] **31.5** Expose human/human, human/automated and automated/automated control, speed/pause and explicit pending-choice ownership on the existing board.
-- [ ] **31.6** Detect no legal action/stalemate and bound action/reaction/turn loops; distinguish stalled/capped/unsupported from valid victory.
-- [ ] **31.7** Verify identical seed/policy outcomes and manual-command parity with representative mechanics and browser workflows; publish review and commit.
+- [x] **31.1** Define versioned policy contracts for objective priorities, aggression/risk, targets, movement preferences, tie-breaks and fallbacks.
+- [x] **31.2** Enumerate legal candidates for every supported action and pending decision: equipment/loadouts, checks, morale, objectives, reserves, reactions and interrupts. Reject unsupported configurations before execution.
+- [x] **31.3** Implement deterministic route/destination selection respecting the existing measured-inch geometry, bases, floors, links, costs and authored movement policies.
+- [x] **31.4** Select and execute through the same manual engine; record candidate rejection and decision explanations, policy version and deterministic random inputs.
+- [x] **31.5** Expose human/human, human/automated and automated/automated control, speed/pause and explicit pending-choice ownership on the existing board.
+- [x] **31.6** Detect no legal action/stalemate and bound action/reaction/turn loops; distinguish stalled/capped/unsupported from valid victory.
+- [x] **31.7** Verify identical seed/policy outcomes and manual-command parity with representative mechanics and browser workflows; publish review and commit.
 
 Acceptance: one complete inspectable bot battle, with deterministic decisions and no bypass of legality.
 
@@ -123,11 +123,11 @@ Acceptance: one complete inspectable bot battle, with deterministic decisions an
 
 Depends on Batch 31.
 
-- [ ] **32.1** Establish a shared battle-run contract and choose the worker/service boundary using the existing TypeScript battle engine and Python numeric resolver; do not create a divergent rules implementation.
-- [ ] **32.2** Run complete battles without rendering while retaining legal actions, decisions, events and final state; isolate work from the editor.
-- [ ] **32.3** Persist initial snapshots, commands/decisions, engine/system/scenario/policy versions, seeds and outcome diagnostics with stable run IDs.
-- [ ] **32.4** Implement run cancellation, failures, time/turn/action caps and resumable checkpoints with explicit status records.
-- [ ] **32.5** Verify interactive/headless equivalence, deterministic resume, unavailable Python/service handling and editor responsiveness; publish review and commit.
+- [x] **32.1** Establish a shared battle-run contract and choose the worker/service boundary using the existing TypeScript battle engine and Python numeric resolver; do not create a divergent rules implementation.
+- [x] **32.2** Run complete battles without rendering while retaining legal actions, decisions, events and final state; isolate work from the editor.
+- [x] **32.3** Persist initial snapshots, commands/decisions, engine/system/scenario/policy versions, seeds and outcome diagnostics with stable run IDs.
+- [x] **32.4** Implement run cancellation, failures, time/turn/action caps and resumable checkpoints with explicit status records.
+- [x] **32.5** Verify interactive/headless equivalence, deterministic resume, unavailable Python/service handling and editor responsiveness; publish review and commit.
 
 Acceptance: a headless run and its interactive counterpart agree, and interrupted execution resumes without duplicate work.
 
@@ -135,11 +135,11 @@ Acceptance: a headless run and its interactive counterpart agree, and interrupte
 
 Depends on Batch 32.
 
-- [ ] **33.1** Author run count, seed sets, scenarios, policies and speed/concurrency with validation and immutable batch manifests.
-- [ ] **33.2** Schedule isolated workers with bounded resource use and deterministic run identities/order-independent aggregation.
-- [ ] **33.3** Expose progress, cancellation, partial results, failed/capped/unsupported diagnostics and restart/resume checkpoints.
-- [ ] **33.4** Persist completed results before cancellation/worker failure; prevent duplicate run accounting on resume/retry.
-- [ ] **33.5** Verify repeatable batches, crash recovery, mixed failures, cancellation and UI responsiveness under representative load; publish review and commit.
+- [x] **33.1** Author run count, seed sets, scenarios, policies and speed/concurrency with validation and immutable batch manifests.
+- [x] **33.2** Schedule isolated workers with bounded resource use and deterministic run identities/order-independent aggregation.
+- [x] **33.3** Expose progress, cancellation, partial results, failed/capped/unsupported diagnostics and restart/resume checkpoints.
+- [x] **33.4** Persist completed results before cancellation/worker failure; prevent duplicate run accounting on resume/retry.
+- [x] **33.5** Verify repeatable batches, crash recovery, mixed failures, cancellation and UI responsiveness under representative load; publish review and commit.
 
 Acceptance: a batch can finish or stop safely, retaining completed runs and reproducing them from its manifest.
 

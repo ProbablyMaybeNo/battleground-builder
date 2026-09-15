@@ -1,6 +1,6 @@
 # Batch 31 jobs - Deterministic automated player
 
-Status: IN PROGRESS. The first automated-player increment is verified; see [BATCH31-REVIEW.md](BATCH31-REVIEW.md). The full batch is not complete. Phase 2 acceptance and Windows restart recovery are complete.
+Status: IMPLEMENTED; targeted acceptance verified in the continuous Batches 31-33 job. See [combined review](BATCH31-33-REVIEW.md), including the broader visual-release follow-up.
 
 Depends on: Phase 2 acceptance, including recorded computer-restart recovery verification.
 
@@ -18,43 +18,43 @@ Keep React controls, Zustand state, Three.js overlays and persistence within the
 
 ### Job 31.1
 
-- [ ] Define versioned policy contracts for objective priorities, aggression/risk, targets, movement preferences, tie-breaks and fallbacks.
+- [x] Define versioned policy contracts for objective priorities, aggression/risk, targets, movement preferences, tie-breaks and fallbacks.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 31.2
 
-- [ ] Enumerate legal candidates for every supported action and pending decision: equipment/loadouts, checks, morale, objectives, reserves, reactions and interrupts. Reject unsupported configurations before execution.
+- [x] Enumerate legal candidates for every supported action and pending decision: equipment/loadouts, checks, morale, objectives, reserves, reactions and interrupts. Reject unsupported configurations before execution.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 31.3
 
-- [ ] Implement deterministic route/destination selection respecting the existing measured-inch geometry, bases, floors, links, costs and authored movement policies.
+- [x] Implement deterministic route/destination selection respecting the existing measured-inch geometry, bases, floors, links, costs and authored movement policies.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 31.4
 
-- [ ] Select and execute through the same manual engine; record candidate rejection and decision explanations, policy version and deterministic random inputs.
+- [x] Select and execute through the same manual engine; record candidate rejection and decision explanations, policy version and deterministic random inputs.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 31.5
 
-- [ ] Expose human/human, human/automated and automated/automated control, speed/pause and explicit pending-choice ownership on the existing board.
+- [x] Expose human/human, human/automated and automated/automated control, speed/pause and explicit pending-choice ownership on the existing board.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 31.6
 
-- [ ] Detect no legal action/stalemate and bound action/reaction/turn loops; distinguish stalled/capped/unsupported from valid victory.
+- [x] Detect no legal action/stalemate and bound action/reaction/turn loops; distinguish stalled/capped/unsupported from valid victory.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 31.7
 
-- [ ] Verify identical seed/policy outcomes and manual-command parity with representative mechanics and browser workflows; publish review and commit.
+- [x] Verify identical seed/policy outcomes and manual-command parity with representative mechanics and browser workflows; publish review and commit.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
