@@ -110,3 +110,12 @@
 .automated-player-controls input,.automated-player-controls select { width:100%; min-width:0; box-sizing:border-box; }
 .automation-team { border:1px solid var(--line, #334155); padding:8px; margin:8px 0; }
 .automation-decision { border-top:1px solid var(--line, #334155); padding:8px 0; font-size:12px; overflow-wrap:anywhere; }
+
+/* Recorded simulations use the existing control style with room for long explanations. */
+.simulation-runs .automation-fields,.simulation-review .automation-fields { display:flex; flex-wrap:wrap; gap:8px; align-items:end; margin:10px 0; }
+.simulation-runs label,.simulation-review label { display:flex; flex-direction:column; gap:4px; margin:8px 0; min-width:0; }
+.simulation-review { display:grid; gap:12px; }
+.simulation-review table { width:100%; border-collapse:collapse; }
+.simulation-review :is(th,td) { text-align:left; padding:6px; border-bottom:1px solid #26384d; }
+.simulation-review pre { max-height:300px; overflow:auto; overflow-wrap:anywhere; }
+.simulation-review section { min-width:0; }

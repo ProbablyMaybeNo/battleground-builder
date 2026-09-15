@@ -1,0 +1,7 @@
+{
+  "structures": 100,
+  "samples": 20,
+  "p95Ms": 40.099999994039536,
+  "budgetMs": 250,
+  "measure": "DOM click dispatch to next animation frame"
+}

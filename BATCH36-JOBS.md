@@ -1,6 +1,6 @@
 # Batch 36 jobs - Phase 3 release acceptance
 
-Status: PLANNED. Planning does not mark implementation or acceptance complete.
+Status: IMPLEMENTED AND VERIFIED. See BATCH36-REVIEW.md. Presented for final user acceptance; approval remains pending.
 
 Depends on: Batches 31-35 implemented, verified and reviewed.
 
@@ -18,37 +18,37 @@ Keep React controls, Zustand state, Three.js overlays and persistence within the
 
 ### Job 36.1
 
-- [ ] Run the three distinct reference systems through complete manual and automated battles, covering interiors/elevation/bridges/woods/destruction/reactions/objective victory.
+- [x] Run the three distinct reference systems through complete manual and automated battles, covering interiors/elevation/bridges/woods/destruction/reactions/objective victory.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 36.2
 
-- [ ] Prove interactive/headless/replay equivalence, batch cancellation/restart, corrupted/interrupted saves, old board migration and frozen version handling.
+- [x] Prove interactive/headless/replay equivalence, batch cancellation/restart, corrupted/interrupted saves, old board migration and frozen version handling.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 36.3
 
-- [ ] Run complete engine/Python/browser/QA regressions and real designer workflows; verify original editor functionality, console/network failures, keyboard conflicts and readable interfaces.
+- [x] Run complete engine/Python/browser/QA regressions and real designer workflows; verify original editor functionality, console/network failures, keyboard conflicts and readable interfaces.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 36.4
 
-- [ ] Measure sustained worker throughput, memory, large replay/experiment data, ordinary/stress rendering and input latency against recorded targets; fix bottlenecks.
+- [x] Measure sustained worker throughput, memory, large replay/experiment data, ordinary/stress rendering and input latency against recorded targets; fix bottlenecks.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 36.5
 
-- [ ] Deliver examples, supported policy/rule operations, limitations, local setup, recovery and troubleshooting documentation; archive reproducible fixtures and a release snapshot.
+- [x] Deliver examples, supported policy/rule operations, limitations, local setup, recovery and troubleshooting documentation; archive reproducible fixtures and a release snapshot.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 36.6
 
-- [ ] Audit the complete Phase 3 checklist against evidence, report remaining accepted limitations and present final user acceptance.
+- [x] Audit the complete Phase 3 checklist against evidence, report remaining accepted limitations and present final user acceptance.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 

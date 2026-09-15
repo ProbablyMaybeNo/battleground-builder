@@ -1,6 +1,6 @@
 # Batch 34 jobs - Explained replay
 
-Status: PLANNED. Planning does not mark implementation or acceptance complete.
+Status: IMPLEMENTED AND VERIFIED. See BATCH34-REVIEW.md. Presented for final user acceptance; approval remains pending.
 
 Depends on: Batch 32 run records; execute after Batch 33 review.
 
@@ -18,31 +18,31 @@ Keep React controls, Zustand state, Three.js overlays and persistence within the
 
 ### Job 34.1
 
-- [ ] Reconstruct playback from stored snapshots/events without new dice draws; validate event order/version compatibility and missing/corrupt records.
+- [x] Reconstruct playback from stored snapshots/events without new dice draws; validate event order/version compatibility and missing/corrupt records.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 34.2
 
-- [ ] Implement event stepping, round navigation, play/pause/speed and seek with deterministic intermediate states.
+- [x] Implement event stepping, round navigation, play/pause/speed and seek with deterministic intermediate states.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 34.3
 
-- [ ] Render movement/attack/objective/casualty overlays on the original board and readable roll/modifier/cover/effect/decision explanations.
+- [x] Render movement/attack/objective/casualty overlays on the original board and readable roll/modifier/cover/effect/decision explanations.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 34.4
 
-- [ ] Keep replay state separate from editable boards and live battles; support reopen/export of run records without mutating sources.
+- [x] Keep replay state separate from editable boards and live battles; support reopen/export of run records without mutating sources.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 34.5
 
-- [ ] Verify replay final/intermediate state against recorded runs, interrupted actions, seek order, large logs and browser controls; publish review and commit.
+- [x] Verify replay final/intermediate state against recorded runs, interrupted actions, seek order, large logs and browser controls; publish review and commit.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 

@@ -1,0 +1,10 @@
+
+Running 2 tests using 1 worker
+
+
+
+(node:42244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/2] e2e\phase3-restore.spec.ts:6:1 › loading a different portable battle clears targets from the previous game
+[2/2] e2e\phase3-restore.spec.ts:22:1 › eliminating the selected enemy keeps the battle controls usable
+  2 passed (2.6s)

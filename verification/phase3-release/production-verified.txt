@@ -1,0 +1,18 @@
+
+Running 10 tests using 1 worker
+
+
+
+(node:40940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/10] e2e\batch1Authoring.spec.ts:4:1 › Batch 1 authoring captures weapons and preserves faction, shape, squad and zero settings
+[2/10] e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1024
+[3/10] e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1440
+[4/10] e2e\content.spec.ts:3:1 › custom stats, units and teams save and reload without changing the board
+[5/10] e2e\content.spec.ts:36:1 › closed draft can be resumed and invalid save/import preserves saved library
+[6/10] e2e\phase3-examples.spec.ts:2:76 › load and complete the Summed roll-over reference from the interface
+[7/10] e2e\phase3-examples.spec.ts:2:76 › load and complete the Success pool reference from the interface
+[8/10] e2e\phase3-examples.spec.ts:2:76 › load and complete the Opposed roll-under reference from the interface
+[9/10] e2e\phase3-restore.spec.ts:6:1 › loading a different portable battle clears targets from the previous game
+[10/10] e2e\phase3-restore.spec.ts:22:1 › eliminating the selected enemy keeps the battle controls usable
+  10 passed (1.2m)

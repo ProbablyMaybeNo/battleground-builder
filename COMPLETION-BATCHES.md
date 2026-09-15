@@ -4,7 +4,7 @@ Created September 13, 2026 from `BUILD-ROADMAP-AUDIT-2026-09-13.md`, the approve
 
 This is the current execution queue. Batches 1–24 remain historical records. Their completion claims do not override the reopened Phase 2 gate. Batch numbers continue at 25 to preserve those records.
 
-Authorization: the user explicitly authorized merging completed work into main and completing Batches 27-30 in one continuous pass. Batch 27 was already verified. Batches 28-29 and the Batch 30 implementation/verification work are now delivered; see `BATCH28-30-REVIEW.md`. Phase 2 was subsequently accepted through the user instruction to begin Phase 3. Windows restart recovery passed on September 14; see verification/phase2-windows-restart.md. The user then authorized Batches 31-33 as one continuous job. Those batches are implemented and targeted acceptance is verified; see BATCH31-33-REVIEW.md and its remaining release-verification notes.
+Authorization: the user explicitly authorized merging completed work into main and completing Batches 27-30 in one continuous pass. Batch 27 was already verified. Batches 28-29 and the Batch 30 implementation/verification work are now delivered; see `BATCH28-30-REVIEW.md`. Phase 2 was subsequently accepted through the user instruction to begin Phase 3. Windows restart recovery passed on September 14; see verification/phase2-windows-restart.md. The user then authorized Batches 31-33 as one continuous job. Those batches are implemented and targeted acceptance is verified; see BATCH31-33-REVIEW.md. The user subsequently authorized Batches 34-36 and a complete browser pass. All six Phase 3 batches are now implemented and verified; see BATCH36-REVIEW.md. Final user release acceptance remains pending.
 
 ## Common completion requirements
 
@@ -147,11 +147,11 @@ Acceptance: a batch can finish or stop safely, retaining completed runs and repr
 
 Depends on Batch 32; present after Batch 33 review.
 
-- [ ] **34.1** Reconstruct playback from stored snapshots/events without new dice draws; validate event order/version compatibility and missing/corrupt records.
-- [ ] **34.2** Implement event stepping, round navigation, play/pause/speed and seek with deterministic intermediate states.
-- [ ] **34.3** Render movement/attack/objective/casualty overlays on the original board and readable roll/modifier/cover/effect/decision explanations.
-- [ ] **34.4** Keep replay state separate from editable boards and live battles; support reopen/export of run records without mutating sources.
-- [ ] **34.5** Verify replay final/intermediate state against recorded runs, interrupted actions, seek order, large logs and browser controls; publish review and commit.
+- [x] **34.1** Reconstruct playback from stored snapshots/events without new dice draws; validate event order/version compatibility and missing/corrupt records.
+- [x] **34.2** Implement event stepping, round navigation, play/pause/speed and seek with deterministic intermediate states.
+- [x] **34.3** Render movement/attack/objective/casualty overlays on the original board and readable roll/modifier/cover/effect/decision explanations.
+- [x] **34.4** Keep replay state separate from editable boards and live battles; support reopen/export of run records without mutating sources.
+- [x] **34.5** Verify replay final/intermediate state against recorded runs, interrupted actions, seek order, large logs and browser controls; publish review and commit.
 
 Acceptance: users can inspect why a result happened and reproduce its state without rerunning the battle.
 
@@ -159,12 +159,12 @@ Acceptance: users can inspect why a result happened and reproduce its state with
 
 Depends on Batches 33–34.
 
-- [ ] **35.1** Define version comparisons using shared scenarios, seed sets and policy versions; vary only selected rules/units/weapons and store experiment metadata.
-- [ ] **35.2** Aggregate win/draw rates, casualties, damage, objective scores, game length, resource use and action effectiveness from underlying run records.
-- [ ] **35.3** Present distributions, sample counts, uncertainty intervals and explicit failed/capped/unsupported exclusions; explain limits of conclusions about balance.
-- [ ] **35.4** Add board heatmaps for movement, casualties and contested objectives with interpretable scales and traceability to runs.
-- [ ] **35.5** Provide reproducible reopen and JSON/CSV exports for manifests, raw results and summaries; reconcile exported totals to logs.
-- [ ] **35.6** Verify controlled comparisons, determinism, statistical edge cases, filtering/exclusions, exports and browser exploration; publish review and commit.
+- [x] **35.1** Define version comparisons using shared scenarios, seed sets and policy versions; vary only selected rules/units/weapons and store experiment metadata.
+- [x] **35.2** Aggregate win/draw rates, casualties, damage, objective scores, game length, resource use and action effectiveness from underlying run records.
+- [x] **35.3** Present distributions, sample counts, uncertainty intervals and explicit failed/capped/unsupported exclusions; explain limits of conclusions about balance.
+- [x] **35.4** Add board heatmaps for movement, casualties and contested objectives with interpretable scales and traceability to runs.
+- [x] **35.5** Provide reproducible reopen and JSON/CSV exports for manifests, raw results and summaries; reconcile exported totals to logs.
+- [x] **35.6** Verify controlled comparisons, determinism, statistical edge cases, filtering/exclusions, exports and browser exploration; publish review and commit.
 
 Acceptance: an experiment can be reopened/reproduced and each comparison reconciles to its underlying runs.
 
@@ -172,12 +172,12 @@ Acceptance: an experiment can be reopened/reproduced and each comparison reconci
 
 Depends on Batches 31–35.
 
-- [ ] **36.1** Run the three distinct reference systems through complete manual and automated battles, covering interiors/elevation/bridges/woods/destruction/reactions/objective victory.
-- [ ] **36.2** Prove interactive/headless/replay equivalence, batch cancellation/restart, corrupted/interrupted saves, old board migration and frozen version handling.
-- [ ] **36.3** Run complete engine/Python/browser/QA regressions and real designer workflows; verify original editor functionality, console/network failures, keyboard conflicts and readable interfaces.
-- [ ] **36.4** Measure sustained worker throughput, memory, large replay/experiment data, ordinary/stress rendering and input latency against recorded targets; fix bottlenecks.
-- [ ] **36.5** Deliver examples, supported policy/rule operations, limitations, local setup, recovery and troubleshooting documentation; archive reproducible fixtures and a release snapshot.
-- [ ] **36.6** Audit the complete Phase 3 checklist against evidence, report remaining accepted limitations and present final user acceptance.
+- [x] **36.1** Run the three distinct reference systems through complete manual and automated battles, covering interiors/elevation/bridges/woods/destruction/reactions/objective victory.
+- [x] **36.2** Prove interactive/headless/replay equivalence, batch cancellation/restart, corrupted/interrupted saves, old board migration and frozen version handling.
+- [x] **36.3** Run complete engine/Python/browser/QA regressions and real designer workflows; verify original editor functionality, console/network failures, keyboard conflicts and readable interfaces.
+- [x] **36.4** Measure sustained worker throughput, memory, large replay/experiment data, ordinary/stress rendering and input latency against recorded targets; fix bottlenecks.
+- [x] **36.5** Deliver examples, supported policy/rule operations, limitations, local setup, recovery and troubleshooting documentation; archive reproducible fixtures and a release snapshot.
+- [x] **36.6** Audit the complete Phase 3 checklist against evidence, report remaining accepted limitations and present final user acceptance.
 
 Acceptance: the full Phase 3 checklist passes with recorded evidence, not just the presence of the new interfaces.
 

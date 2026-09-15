@@ -466,7 +466,8 @@ function parseProfile(value: unknown, path: string, seen: Set<string>, statDefin
  if (object.baseDepth !== undefined) {
   const baseDepth = finiteNumber(object.baseDepth, `${path}.baseDepth`);
   if (baseDepth <= 0) fail('invalid_range', `${path}.baseDepth`, 'must be greater than zero');
-  profile.baseDepth = baseDepth;
+  // Older authoring saved a default depth even for circles. Normalize that unused field.
+  if (profile.baseShape === 'rectangle') profile.baseDepth = baseDepth;
  }
  if (object.facing !== undefined) profile.facing = parseOptionalFacing(object.facing, `${path}.facing`);
  if (object.tags !== undefined) profile.tags = parseTags(object.tags, `${path}.tags`);

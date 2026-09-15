@@ -1,0 +1,32 @@
+
+Running 25 tests using 1 worker
+
+(node:41976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 testing\missions\bld.spec.ts:4:1 › [BLD-001] Right-drag builds an exact snapped footprint with a live size readout (1.5s)
+  ok  2 testing\missions\bld.spec.ts:43:1 › [BLD-002] Overlapping placement is rejected and edge-to-edge placement is allowed (1.5s)
+  ok  3 testing\missions\brd.spec.ts:11:1 › [BRD-001] Create a 36x36 inch board and confirm the 1 inch grid and coordinate system (1.4s)
+  ok  4 testing\missions\brd.spec.ts:63:1 › [BRD-002] Board dimension bounds are enforced and the grid follows non-square boards (1.2s)
+  ok  5 testing\missions\cam.spec.ts:17:1 › [CAM-001] Orbit, pan, zoom and reset never mutate board data (1.4s)
+  ok  6 testing\missions\dep.spec.ts:5:1 › [DEP-001] Deploy units from the content library into the battle setup (1.5s)
+  ok  7 testing\missions\elm.spec.ts:31:1 › [ELM-001] Add doorway, window, access point and wall; all four are stored in the model (998ms)
+  ok  8 testing\missions\elm.spec.ts:81:1 › [ELM-002] An opening attached to an interior wall stays attached when the parent changes (941ms)
+  ok  9 testing\missions\his.spec.ts:4:1 › [HIS-001] Undo and redo across a mixed operation sequence return exact prior states (1.9s)
+  ok 10 testing\missions\his.spec.ts:64:1 › [HIS-002] Copy, cut and paste round-trip preserves geometry and child elements (620ms)
+  ok 11 testing\missions\mrk.spec.ts:4:1 › [MRK-001] Place all five marker kinds including a multi-cell deployment zone (1.2s)
+  ok 12 testing\missions\per.spec.ts:25:1 › [PER-001] Save board, reload the page, board is identical (781ms)
+  ok 13 testing\missions\per.spec.ts:56:1 › [PER-002] Export JSON, start a new board, import, board is identical (669ms)
+  ok 14 testing\missions\per.spec.ts:89:1 › [PER-003] Malformed and out-of-spec board JSON is rejected with a readable error (567ms)
+  ok 15 testing\missions\sel.spec.ts:16:1 › [SEL-001] Selection works across structures and markers and empty space deselects (680ms)
+  ok 16 testing\missions\sim.spec.ts:49:1 › [SIM-001] An eliminated unit cannot act and leaves the activation queue (1.9s)
+  ok 17 testing\missions\sim.spec.ts:136:1 › [SIM-002] Save and resume mid-activation preserves action points, health and pending state (1.4s)
+  ok 18 testing\missions\str.spec.ts:13:1 › [STR-001] Full structure edit lifecycle: select, move, resize, recolour, opacity, delete (774ms)
+  ok 19 testing\missions\str.spec.ts:61:1 › [STR-002] Change structure floor, close, reopen: floor persists and height equals floors times three (941ms)
+  ok 20 testing\missions\str.spec.ts:109:1 › [STR-003] Join two touching buildings preserves the footprint and attached elements (609ms)
+  ok 21 testing\missions\ui.spec.ts:17:1 › [UI-001] Workspace mode indicator and hint are fully readable at desktop widths (379ms)
+  ok 22 testing\missions\ui.spec.ts:36:1 › [UI-002] Board readouts, status bar and quick tools stay on screen at desktop widths (400ms)
+  ok 23 testing\missions\vis.spec.ts:15:1 › [VIS-001] A structure is actually drawn at the board coordinates it was placed at (1.1s)
+  ok 24 testing\missions\vis.spec.ts:60:1 › [VIS-002] A structure colour change is actually visible on the board (716ms)
+  ok 25 testing\missions\vis.spec.ts:92:1 › [VIS-003] A placed marker is actually drawn on the board (637ms)
+
+  25 passed (26.8s)

@@ -1,0 +1,20 @@
+
+Running 2 tests using 1 worker
+
+
+
+(node:40456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/2] e2e\polish.spec.ts:23:32 › element and marker panels at 1440
+e2e\polish.spec.ts:23:32 › element and marker panels at 1440
+D:\AI-Workstation\Battleground builder\e2e\polish.spec.ts-snapshots\1440-element-win32.png is re-generated, writing actual.
+
+D:\AI-Workstation\Battleground builder\e2e\polish.spec.ts-snapshots\1440-marker-win32.png is re-generated, writing actual.
+
+[2/2] e2e\polish.spec.ts:23:32 › element and marker panels at 1024
+e2e\polish.spec.ts:23:32 › element and marker panels at 1024
+D:\AI-Workstation\Battleground builder\e2e\polish.spec.ts-snapshots\1024-element-win32.png is re-generated, writing actual.
+
+D:\AI-Workstation\Battleground builder\e2e\polish.spec.ts-snapshots\1024-marker-win32.png is re-generated, writing actual.
+
+  2 passed (4.7s)

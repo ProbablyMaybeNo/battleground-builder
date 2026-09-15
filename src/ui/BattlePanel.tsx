@@ -163,7 +163,7 @@ export default function BattlePanel() {
     setMessage('Deployment resumed.');
   };
 
-  if(active&&runtime&&battle.interactionLocked)return <CombatPanel/>;
+  if(active&&runtime&&battle.interactionLocked)return <CombatPanel key={runtime.id}/>;
   if (active && setup) return <>
     <nav ref={viewNavigation} className="view-navigation" aria-label="Battle setup views"><button aria-pressed={setupView==='deploy'} onClick={()=>setSetupView('deploy')}>Deploy · {placed}/{units.length}</button><button aria-pressed={setupView==='rules'} onClick={()=>setSetupView('rules')}>Rules &amp; play</button></nav>
     <div hidden={setupView!=='deploy'}>

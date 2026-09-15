@@ -1,0 +1,63 @@
+
+Running 19 tests using 1 worker
+
+
+
+(node:37072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/19] e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1024
+[2/19] e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1440
+[3/19] e2e\batch34-36.spec.ts:29:1 › archive round trip preserves replay, refuses duplicates and corruption atomically
+[4/19] e2e\phase2-acceptance.spec.ts:57:1 › authors and plays the three reference systems through the Phase 2 browser matrix
+[5/19] e2e\phase2-acceptance.spec.ts:123:1 › captures fresh 50-unit/25-structure and 100-unit/100-structure browser performance evidence
+[6/19] e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state
+  1) e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 200
+    Received:    204
+
+      146 |  for(let index=0;index<20;index++){const x=page.getByLabel('Destination X',{exact:true});await x.fill(index%2?'56':'55');await x.press('Tab');await page.getByRole('button',{name:'Preview move',exact:true}).click();await page.getByRole('button',{name:'Commit move',exact:true}).click();}
+      147 |  await page.getByRole('button',{name:'Save',exact:true}).click();const result=await page.evaluate(()=>({longTasks:(window as unknown as {phase2LongTasks:number[]}).phase2LongTasks,inputDurations:(window as unknown as {phase3InputDurations:number[]}).phase3InputDurations,saved:JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!)}));
+    > 148 |  expect(result.saved.actions[setup.units[0].id]).toBe(20);expect(result.saved.setup.units[0].position).toEqual({x:56,y:56,z:0});await writeFile(info.outputPath('sustained-input.json'),JSON.stringify({actions:20,units:50,structures:25,inputDurations:result.inputDurations,inputP95Ms:[...(result.inputDurations??[])].sort((a,b)=>a-b)[Math.floor((result.inputDurations?.length??0)*.95)]??0,longTasks:result.longTasks,maxLongTaskMs:Math.max(0,...result.longTasks)},null,2));expect(Math.max(0,...result.longTasks)).toBeLessThanOrEqual(200);
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+      149 | });
+      150 |
+        at D:\AI-Workstation\Battleground builder\e2e\phase2-acceptance.spec.ts:148:511
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase3-final-browser\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase3-final-browser\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase3-final-browser\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase3-final-browser\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:40920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[7/19] e2e\phase3-examples.spec.ts:2:76 › load and complete the Summed roll-over reference from the interface
+[8/19] e2e\phase3-examples.spec.ts:2:76 › load and complete the Success pool reference from the interface
+[9/19] e2e\phase3-examples.spec.ts:2:76 › load and complete the Opposed roll-under reference from the interface
+[10/19] e2e\phase3-input.spec.ts:5:28 › release editor input response with 8 structures
+[11/19] e2e\phase3-input.spec.ts:5:28 › release editor input response with 100 structures
+[12/19] e2e\phase3-performance.spec.ts:4:1 › large recorded replay and comparison stay within release budgets
+[13/19] e2e\phase3-performance.spec.ts:17:85 › release summed-roll-over real automated commands match manual execution and replay
+[14/19] e2e\phase3-performance.spec.ts:17:85 › release success-pool real automated commands match manual execution and replay
+[15/19] e2e\phase3-performance.spec.ts:17:85 › release opposed-roll-under real automated commands match manual execution and replay
+[16/19] e2e\polish.spec.ts:3:32 › final panel review at 1440
+[17/19] e2e\polish.spec.ts:3:32 › final panel review at 1024
+[18/19] e2e\polish.spec.ts:23:32 › element and marker panels at 1440
+[19/19] e2e\polish.spec.ts:23:32 › element and marker panels at 1024
+  1 failed
+    e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state
+  18 passed (2.6m)

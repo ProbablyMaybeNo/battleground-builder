@@ -1,0 +1,12 @@
+
+> battleground-builder@1.0.0 test
+> vitest run src
+
+
+ RUN  v5.0.0 D:/AI-Workstation/Battleground builder
+
+
+ Test Files  55 passed (55)
+      Tests  425 passed (425)
+   Start at  21:23:18
+   Duration  51.28s (tests 90%, transform 5%, import 4%)

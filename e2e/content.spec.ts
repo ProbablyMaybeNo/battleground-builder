@@ -18,6 +18,20 @@ test('custom stats, units and teams save and reload without changing the board',
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
  await p.setViewportSize({width:1024,height:800});expect(await p.locator('.side-panel .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
  await p.screenshot({path:'verification/content-library.png'});expect(errors).toEqual([]);
+ // A freshly authored default circle must be deployable, including after shape edits.
+ await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();
+ await p.getByRole('button',{name:'Edit Scout',exact:true}).click();
+ const appearance=p.getByText('Token appearance',{exact:true});
+ if(!await p.getByLabel('Base shape').isVisible())await appearance.click();
+ await p.getByLabel('Base shape').selectOption('rectangle');
+ await p.getByLabel('Base depth').fill('2');await p.getByLabel('Base depth').press('Tab');
+ await p.getByLabel('Base shape').selectOption('circle');await saveDraft();
+ await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('button',{name:'Begin setup',exact:true}).click();
+ await expect(p.getByRole('button',{name:'Deploy \u00b7 0/3',exact:true})).toBeVisible();
+ await p.getByRole('button',{name:'Blue team Scout \u00b7 Reserve',exact:true}).first().click();
+ await expect(p.getByRole('button',{name:'Arm placement',exact:true})).toBeVisible();
+ expect(errors).toEqual([]);
 });
 test('closed draft can be resumed and invalid save/import preserves saved library',async({page:p})=>{
  await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();

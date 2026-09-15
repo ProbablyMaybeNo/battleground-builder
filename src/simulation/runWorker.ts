@@ -10,7 +10,7 @@ self.onmessage=async(event:MessageEvent<{type:'start'|'cancel';id?:string;delayM
     while(!cancelled){
       const next=await advanceSimulationRun(record,resolveBattleCheck);
       if(next.record.revision===record.revision)break;
-      await checkpointRun(next.record,record.revision,next.decision);record=next.record;
+      await checkpointRun(next.record,record.revision,next.decision,next.frame);record=next.record;
       self.postMessage({type:'progress',id});
       if(record.status!=='running')break;
       await new Promise(resolve=>setTimeout(resolve,event.data.delayMs??0));

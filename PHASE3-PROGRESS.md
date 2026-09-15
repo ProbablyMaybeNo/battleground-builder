@@ -1,19 +1,19 @@
 # Phase 3 progress
 
-## Current status - September 14, 2026
+## Current status — September 14, 2026
 
-**Batches 31-33 implemented and targeted acceptance verified.** The user authorized these three batches as one continuous job. See [combined review](BATCH31-33-REVIEW.md) for evidence, supported boundaries and two outstanding inspector screenshot comparisons in the broader suite. Phase 2 acceptance and Windows restart recovery remain complete.
+**All six Phase 3 batches are implemented and verified. Final user release acceptance is pending.** See [release review](BATCH36-REVIEW.md), [hands-on browser matrix](PHASE3-MANUAL-ACCEPTANCE.md) and [quickstart](PHASE3-QUICKSTART.md).
 
 | Batch | Delivery | Status |
 | --- | --- | --- |
-| 31 | Deterministic automated players | Implemented; targeted acceptance verified |
-| 32 | Headless execution and durable records | Implemented; targeted acceptance verified |
-| 33 | Repeatable simulation batches | Implemented; targeted acceptance verified |
-| 34 | Explained replay | Planned |
-| 35 | Controlled experiments, metrics and heatmaps | Planned |
-| 36 | Full release acceptance | Planned, including visual-reference follow-up |
+| 31 | Deterministic automated players | Implemented and regression verified |
+| 32 | Headless execution and durable records | Implemented and regression verified |
+| 33 | Repeatable simulation batches | Implemented and regression verified |
+| 34 | Explained replay | Implemented and verified |
+| 35 | Controlled experiments, metrics and heatmaps | Implemented and verified |
+| 36 | Release verification and documentation | Delivered for user acceptance |
 
-The delivery plan contains 34 jobs across six batches; 17 jobs in the first three batches are delivered. This is a scope count, not an estimate of remaining effort. Automated battle execution, saved batches and basic outcome counts are available. Full replay, comparative analysis and release acceptance are still to come. The canonical checkbox queue is [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md).
+All 34 planned jobs are delivered. Final evidence: build pass, 425 TypeScript tests, 16 Python tests, complete application browser suite 131 passes, final production regression set 10 passes, independent production QA 25 passes. The browser pass found and fixed designer-authoring, objective-target, saved-game transition and casualty-preview defects. Details, measurements, baseline failures and coverage limits are recorded in the release review. The canonical queue is [COMPLETION-BATCHES.md](COMPLETION-BATCHES.md).
 
 ## Historical September 8 checkpoint — superseded phase split
 

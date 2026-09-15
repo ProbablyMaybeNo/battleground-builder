@@ -22,7 +22,7 @@ test('durable transactions reject stale writers and corruption and preserve atom
  await page.goto('/');const result=await page.evaluate(async source=>{
   const {createSimulationBatch,advanceSimulationRun}=await import('/src/simulation/simulationRuns.ts');const {saveNewBatch,checkpointRun,loadRun,loadDecisions}=await import('/src/simulation/runStorage.ts');const {resolveBattleCheck}=await import('/src/simulation/battleCheck.ts');
   const b=createSimulationBatch(source,{name:'Atomic',seeds:[42],concurrency:1,delayMs:0,maxTimeMs:120000});await saveNewBatch(b.manifest,b.runs);const next=await advanceSimulationRun(b.runs[0],resolveBattleCheck);
-  const writers=await Promise.allSettled([checkpointRun(next.record,0,next.decision),checkpointRun(next.record,0,next.decision)]);
+  const writers=await Promise.allSettled([checkpointRun(next.record,0,next.decision,next.frame),checkpointRun(next.record,0,next.decision,next.frame)]);
   const saved=await loadRun(b.runs[0].id),journal=await loadDecisions(saved.id);
   const second=await advanceSimulationRun(saved,resolveBattleCheck);let aborted=false;
   try{await checkpointRun(second.record,saved.revision,next.decision);}catch{aborted=true;}

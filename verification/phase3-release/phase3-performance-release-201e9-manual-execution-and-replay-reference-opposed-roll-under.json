@@ -1,0 +1,9 @@
+{
+  "kind": "opposed-roll-under",
+  "status": "finished",
+  "message": "Prioritise objective interaction and scoring. Authored priority 0.",
+  "steps": 5,
+  "checks": 0,
+  "elapsedMs": 321.90000000596046,
+  "winner": "amber"
+}

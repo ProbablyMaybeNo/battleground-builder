@@ -1,0 +1,23 @@
+
+> battleground-builder@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 2515 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                               0.92 kB │ gzip:   0.53 kB
+dist/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2   21.16 kB
+dist/assets/jetbrains-mono-latin-600-normal-C8RAYTDA.woff2   21.86 kB
+dist/assets/jetbrains-mono-latin-400-normal-6-qcROiO.woff    27.49 kB
+dist/assets/jetbrains-mono-latin-600-normal-BfsvjouI.woff    28.18 kB
+dist/assets/runWorker-BF1rBfFJ.js                           296.95 kB
+dist/assets/index-C3IlvxTH.css                               86.01 kB │ gzip:  16.89 kB
+dist/assets/rolldown-runtime-hePW80VL.js                      0.71 kB │ gzip:   0.42 kB
+dist/assets/SimulationRunsPanel-BhMCvm1b.js                  47.63 kB │ gzip:  14.57 kB
+dist/assets/react-D48Lzm2I.js                               189.60 kB │ gzip:  59.61 kB
+dist/assets/three-D3QW0TZ9.js                               743.04 kB │ gzip: 188.73 kB
+dist/assets/index-D1CFwy4o.js                               866.44 kB │ gzip: 243.63 kB
+
+✓ built in 283ms

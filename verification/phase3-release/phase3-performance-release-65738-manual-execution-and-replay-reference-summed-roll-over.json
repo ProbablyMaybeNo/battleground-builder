@@ -1,0 +1,9 @@
+{
+  "kind": "summed-roll-over",
+  "status": "finished",
+  "message": "No higher-priority useful legal action remains; end the activation. Authored priority 0.",
+  "steps": 131,
+  "checks": 51,
+  "elapsedMs": 42409.39999999851,
+  "winner": "cyan"
+}

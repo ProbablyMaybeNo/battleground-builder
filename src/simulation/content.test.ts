@@ -98,3 +98,14 @@ describe('generic game content foundation', () => {
   library.profiles[0].silhouette=1;library.profiles[0].color='not-a-color';expect(()=>validateContentDocument(library)).toThrow();
  });
 });
+
+
+it('normalizes legacy circular depth while preserving rectangle dimensions', () => {
+ const library=fixture();library.profiles[0].baseShape='circle';library.profiles[0].baseDepth=2;
+ const checked=validateContentDocument(library);
+ expect(checked.profiles[0].baseDepth).toBeUndefined();
+ expect(instantiateTeam(checked,'blue')[0].profileSnapshot.baseDepth).toBeUndefined();
+ expect(library.profiles[0].baseDepth).toBe(2);
+ library.profiles[0].baseShape='rectangle';
+ expect(validateContentDocument(library).profiles[0].baseDepth).toBe(2);
+});

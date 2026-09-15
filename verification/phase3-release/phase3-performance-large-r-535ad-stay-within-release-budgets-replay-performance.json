@@ -1,0 +1,9 @@
+{
+  "loadMs": 985.1000000014901,
+  "seekP95Ms": 85.20000000298023,
+  "analysisMs": 67.30000000447035,
+  "heapGrowthBytes": 66423650,
+  "frames": 1000,
+  "kind": "Synthetic 1000 appended events; 100 synthetic replicas of a completed small run with full observation and paired analysis",
+  "capturedAt": "2026-09-15T04:17:49.896Z"
+}

@@ -31,6 +31,8 @@ const status=(id:string,name:string,patch:Partial<StatusDefinition>):StatusDefin
 function mechanics(attack:Mechanic,hacking:Mechanic){return [{id:'attack',version:1,name:'Attack check',value:structuredClone(attack)},{id:'hacking',version:1,name:'Hacking check',value:structuredClone(hacking)}];}
 
 export function defaultMilestoneConfiguration(setup:BattleSetup,attack:Mechanic,hacking:Mechanic):MilestoneConfiguration{
+ const healthId=setup.content.stats.find(stat=>/health|hp|wound/i.test(stat.id+' '+stat.name))?.id??setup.content.stats[0]?.id;
+ const armorId=setup.content.stats.find(stat=>/armor|armour/i.test(stat.id+' '+stat.name))?.id;
  const statuses:StatusDefinition[]=[
   status('suppression','Suppression',{stacking:{policy:'bounded-additive',maxStacks:3,maxMagnitude:3},duration:{count:2,boundary:'end-activation'},modifiers:[{target:'check',key:'attack',operation:'add',value:-1,scaleByMagnitude:true,priority:10},{target:'action-cost',key:'move',operation:'add',value:1,scaleByMagnitude:false,priority:10}]}),
   status('stun','Stun',{duration:{count:1,boundary:'end-activation'},restrictions:[{kind:'action',reason:'Stunned units cannot take actions.',priority:50},{kind:'movement',reason:'Stunned units cannot move.',priority:50}]}),
@@ -70,6 +72,15 @@ export function defaultMilestoneConfiguration(setup:BattleSetup,attack:Mechanic,
  const areas:Record<string,AreaRule>={'suppressive-fire':{shape:'circle',size:3,coneAngle:90,lineWidth:1,range:18,sameFloor:true,heightTolerance:1,requireSight:true,obstruction:'block',includeSelf:false,friendlyFire:true,maxTargets:12,order:'distance',checks:'per-target',damage:'per-target',falloff:[{distance:0,multiplier:1},{distance:2,multiplier:.5}]}};
  const forcedMovement:AuthoredForcedMovementRule[]=[{id:'push',name:'Push',mode:'push',distance:2,offBoard:'stop',collision:'stop',fallDamagePerInch:1},{id:'pull',name:'Pull',mode:'pull',distance:2,offBoard:'stop',collision:'stop',fallDamagePerInch:1},{id:'retreat',name:'Retreat',mode:'retreat',distance:3,offBoard:'stop',collision:'fall',fallDamagePerInch:1}];
  const configuration={schema:'nexus.manual_mechanics' as const,version:1 as const,id:crypto.randomUUID(),revision:1,name:'Manual mechanics package',system,sequences,cover:{minimumFraction:.25,effect:{kind:'numeric_modifier',modifier:-1}},injury:{woundedAtOrBelow:2,incapacitatedAtOrBelow:1,eliminatedAtOrBelow:0,maxHealingPerBattle:4,maxRecoveryUses:2,allowHealIncapacitated:true},morale:{failureState:'routing' as const,criticalFailureState:'routing' as const,retreatOnRouting:true,routingAllowedActions:['rally','retreat']},pools,recovery,actionSharedCosts:{'suppressive-fire':[{poolId:'@team',amount:1}]},equipment,interrupts,areas,movement,forcedMovement} satisfies Omit<MilestoneConfiguration,'phase2'>;
+ // Starter examples bind to this designer's stat IDs, never inject demo-only stats.
+ const statId=(key:string)=>key==='health'?healthId:key==='armor'?armorId:key;
+ for(const definition of statuses){
+  definition.modifiers=definition.modifiers.flatMap(modifier=>{const key=modifier.target==='stat'?statId(modifier.key):modifier.key;return key?[{...modifier,key}]:[];});
+  definition.ongoing=definition.ongoing.flatMap(effect=>{const id=statId(effect.statId);return id?[{...effect,statId:id}]:[];});
+  definition.removeWhen=definition.removeWhen.flatMap(condition=>{const key=condition.source==='stat'?statId(condition.key):condition.key;return key?[{...condition,key}]:[];});
+ }
+ for(const effect of effects)if(effect.operation==='stat-add'&&effect.value.stat)effect.value.stat=statId(effect.value.stat)??effect.value.stat;
+ configuration.equipment=equipment.flatMap(template=>{const bound=template.effects.flatMap(effect=>{const key=effect.operation==='status'?effect.key:statId(effect.key);return key?[{...effect,key}]:[];});return bound.length?[{...template,effects:bound}]:[];});
  return configuration;
 }
 

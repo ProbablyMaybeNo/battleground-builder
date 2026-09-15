@@ -1,0 +1,7 @@
+{
+  "runs": 6,
+  "workers": 2,
+  "actions": 20,
+  "elapsedSeconds": 1.526,
+  "actionsPerSecond": 13.106159895150721
+}

@@ -301,6 +301,12 @@ export function startBattle(setup: BattleSetup, rules: BattleRules, seed: number
   if (rules.reactions) result.reactionsUsed = Object.fromEntries(checked.units.map(u => [u.id,0]));
   if(rules.milestone)result.milestone=createMilestoneBattleState(result,rules.milestone);
   const phase2Configuration = rules.phase2 ?? rules.milestone?.phase2 ?? (rules.milestone ? defaultPhase2Configuration(checked,rules.milestone.system.id,rules.milestone.system.revision) : undefined);
+  if (phase2Configuration && !rules.phase2 && !rules.milestone?.phase2 && rules.objectiveId) {
+    // Basic battle controls remain authoritative when no scenario package was authored.
+    const marker=checked.board.markers.find(item=>item.id===rules.objectiveId);
+    if(marker)phase2Configuration.objectives=[{id:marker.id,name:marker.name,markerId:marker.id,kind:'capture',points:1,interactionRange:rules.interactionRange,scoreBoundary:'interaction',contestedBlocksScore:true}];
+    phase2Configuration.victory.threshold=rules.objectivePoints;
+  }
   if (phase2Configuration) {
     result.phase2 = createPhase2Runtime(result, phase2Configuration);
     const readiness = scenarioReadiness(result, result.phase2);

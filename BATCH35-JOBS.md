@@ -1,6 +1,6 @@
 # Batch 35 jobs - Controlled experiments, metrics and heatmaps
 
-Status: PLANNED. Planning does not mark implementation or acceptance complete.
+Status: IMPLEMENTED AND VERIFIED. See BATCH35-REVIEW.md. Presented for final user acceptance; approval remains pending.
 
 Depends on: Batches 33 and 34 implemented, verified and reviewed.
 
@@ -18,37 +18,37 @@ Keep React controls, Zustand state, Three.js overlays and persistence within the
 
 ### Job 35.1
 
-- [ ] Define version comparisons using shared scenarios, seed sets and policy versions; vary only selected rules/units/weapons and store experiment metadata.
+- [x] Define version comparisons using shared scenarios, seed sets and policy versions; vary only selected rules/units/weapons and store experiment metadata.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 35.2
 
-- [ ] Aggregate win/draw rates, casualties, damage, objective scores, game length, resource use and action effectiveness from underlying run records.
+- [x] Aggregate win/draw rates, casualties, damage, objective scores, game length, resource use and action effectiveness from underlying run records.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 35.3
 
-- [ ] Present distributions, sample counts, uncertainty intervals and explicit failed/capped/unsupported exclusions; explain limits of conclusions about balance.
+- [x] Present distributions, sample counts, uncertainty intervals and explicit failed/capped/unsupported exclusions; explain limits of conclusions about balance.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 35.4
 
-- [ ] Add board heatmaps for movement, casualties and contested objectives with interpretable scales and traceability to runs.
+- [x] Add board heatmaps for movement, casualties and contested objectives with interpretable scales and traceability to runs.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 35.5
 
-- [ ] Provide reproducible reopen and JSON/CSV exports for manifests, raw results and summaries; reconcile exported totals to logs.
+- [x] Provide reproducible reopen and JSON/CSV exports for manifests, raw results and summaries; reconcile exported totals to logs.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 
 ### Job 35.6
 
-- [ ] Verify controlled comparisons, determinism, statistical edge cases, filtering/exclusions, exports and browser exploration; publish review and commit.
+- [x] Verify controlled comparisons, determinism, statistical edge cases, filtering/exclusions, exports and browser exploration; publish review and commit.
 
 Required handoff: working implementation and relevant controls/storage, meaningful regression evidence for success and failure paths, and the affected files plus remaining limitations recorded in the batch review. Check this job and its queue entry only when that evidence exists.
 

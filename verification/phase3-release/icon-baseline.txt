@@ -1,0 +1,10 @@
+
+Running 2 tests using 1 worker
+
+
+
+(node:9240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/2] e2e\polish.spec.ts:21:32 › element and marker panels at 1440
+[2/2] e2e\polish.spec.ts:21:32 › element and marker panels at 1024
+  2 passed (4.2s)

@@ -1,0 +1,282 @@
+{
+  "current": {
+    "fonts": [
+      {
+        "family": "JetBrains Mono",
+        "status": "loaded",
+        "weight": "400"
+      },
+      {
+        "family": "JetBrains Mono",
+        "status": "loaded",
+        "weight": "600"
+      }
+    ],
+    "samples": [
+      {
+        "selector": ".inspector h2",
+        "styles": {
+          "color": "rgb(130, 186, 255)",
+          "display": "block",
+          "font-family": "\"JetBrains Mono\", monospace",
+          "font-feature-settings": "normal",
+          "font-kerning": "auto",
+          "font-language-override": "normal",
+          "font-optical-sizing": "auto",
+          "font-palette": "normal",
+          "font-size": "18px",
+          "font-size-adjust": "none",
+          "font-stretch": "100%",
+          "font-style": "normal",
+          "font-synthesis-small-caps": "none",
+          "font-synthesis-style": "none",
+          "font-synthesis-weight": "none",
+          "font-variant": "normal",
+          "font-variant-alternates": "normal",
+          "font-variant-caps": "normal",
+          "font-variant-east-asian": "normal",
+          "font-variant-emoji": "normal",
+          "font-variant-ligatures": "normal",
+          "font-variant-numeric": "normal",
+          "font-variant-position": "normal",
+          "font-variation-settings": "normal",
+          "font-weight": "600",
+          "line-height": "25.2px"
+        }
+      },
+      {
+        "selector": ".rail button span",
+        "styles": {
+          "color": "rgb(130, 186, 255)",
+          "display": "block",
+          "font-family": "\"JetBrains Mono\", monospace",
+          "font-feature-settings": "normal",
+          "font-kerning": "auto",
+          "font-language-override": "normal",
+          "font-optical-sizing": "auto",
+          "font-palette": "normal",
+          "font-size": "10px",
+          "font-size-adjust": "none",
+          "font-stretch": "100%",
+          "font-style": "normal",
+          "font-synthesis-small-caps": "none",
+          "font-synthesis-style": "none",
+          "font-synthesis-weight": "none",
+          "font-variant": "normal",
+          "font-variant-alternates": "normal",
+          "font-variant-caps": "normal",
+          "font-variant-east-asian": "normal",
+          "font-variant-emoji": "normal",
+          "font-variant-ligatures": "normal",
+          "font-variant-numeric": "normal",
+          "font-variant-position": "normal",
+          "font-variation-settings": "normal",
+          "font-weight": "400",
+          "line-height": "normal"
+        }
+      },
+      {
+        "selector": "body",
+        "styles": {
+          "color": "rgb(255, 255, 255)",
+          "display": "block",
+          "font-family": "\"JetBrains Mono\", monospace",
+          "font-feature-settings": "normal",
+          "font-kerning": "auto",
+          "font-language-override": "normal",
+          "font-optical-sizing": "auto",
+          "font-palette": "normal",
+          "font-size": "16px",
+          "font-size-adjust": "none",
+          "font-stretch": "100%",
+          "font-style": "normal",
+          "font-synthesis-small-caps": "none",
+          "font-synthesis-style": "none",
+          "font-synthesis-weight": "none",
+          "font-variant": "normal",
+          "font-variant-alternates": "normal",
+          "font-variant-caps": "normal",
+          "font-variant-east-asian": "normal",
+          "font-variant-emoji": "normal",
+          "font-variant-ligatures": "normal",
+          "font-variant-numeric": "normal",
+          "font-variant-position": "normal",
+          "font-variation-settings": "normal",
+          "font-weight": "400",
+          "line-height": "normal"
+        }
+      },
+      {
+        "selector": "button",
+        "styles": {
+          "color": "rgb(130, 186, 255)",
+          "display": "flex",
+          "font-family": "\"JetBrains Mono\", monospace",
+          "font-feature-settings": "normal",
+          "font-kerning": "auto",
+          "font-language-override": "normal",
+          "font-optical-sizing": "auto",
+          "font-palette": "normal",
+          "font-size": "13px",
+          "font-size-adjust": "none",
+          "font-stretch": "100%",
+          "font-style": "normal",
+          "font-synthesis-small-caps": "none",
+          "font-synthesis-style": "none",
+          "font-synthesis-weight": "none",
+          "font-variant": "normal",
+          "font-variant-alternates": "normal",
+          "font-variant-caps": "normal",
+          "font-variant-east-asian": "normal",
+          "font-variant-emoji": "normal",
+          "font-variant-ligatures": "normal",
+          "font-variant-numeric": "normal",
+          "font-variant-position": "normal",
+          "font-variation-settings": "normal",
+          "font-weight": "600",
+          "line-height": "18.85px"
+        }
+      }
+    ]
+  },
+  "baseline": {
+    "fonts": [
+      {
+        "family": "JetBrains Mono",
+        "status": "error",
+        "weight": "400"
+      },
+      {
+        "family": "JetBrains Mono",
+        "status": "error",
+        "weight": "600"
+      }
+    ],
+    "samples": [
+      {
+        "selector": ".inspector h2",
+        "styles": {
+          "color": "rgb(130, 186, 255)",
+          "display": "block",
+          "font-family": "\"JetBrains Mono\", monospace",
+          "font-feature-settings": "normal",
+          "font-kerning": "auto",
+          "font-language-override": "normal",
+          "font-optical-sizing": "auto",
+          "font-palette": "normal",
+          "font-size": "18px",
+          "font-size-adjust": "none",
+          "font-stretch": "100%",
+          "font-style": "normal",
+          "font-synthesis-small-caps": "none",
+          "font-synthesis-style": "none",
+          "font-synthesis-weight": "none",
+          "font-variant": "normal",
+          "font-variant-alternates": "normal",
+          "font-variant-caps": "normal",
+          "font-variant-east-asian": "normal",
+          "font-variant-emoji": "normal",
+          "font-variant-ligatures": "normal",
+          "font-variant-numeric": "normal",
+          "font-variant-position": "normal",
+          "font-variation-settings": "normal",
+          "font-weight": "600",
+          "line-height": "25.2px"
+        }
+      },
+      {
+        "selector": ".rail button span",
+        "styles": {
+          "color": "rgb(130, 186, 255)",
+          "display": "block",
+          "font-family": "\"JetBrains Mono\", monospace",
+          "font-feature-settings": "normal",
+          "font-kerning": "auto",
+          "font-language-override": "normal",
+          "font-optical-sizing": "auto",
+          "font-palette": "normal",
+          "font-size": "10px",
+          "font-size-adjust": "none",
+          "font-stretch": "100%",
+          "font-style": "normal",
+          "font-synthesis-small-caps": "none",
+          "font-synthesis-style": "none",
+          "font-synthesis-weight": "none",
+          "font-variant": "normal",
+          "font-variant-alternates": "normal",
+          "font-variant-caps": "normal",
+          "font-variant-east-asian": "normal",
+          "font-variant-emoji": "normal",
+          "font-variant-ligatures": "normal",
+          "font-variant-numeric": "normal",
+          "font-variant-position": "normal",
+          "font-variation-settings": "normal",
+          "font-weight": "400",
+          "line-height": "normal"
+        }
+      },
+      {
+        "selector": "body",
+        "styles": {
+          "color": "rgb(255, 255, 255)",
+          "display": "block",
+          "font-family": "\"JetBrains Mono\", monospace",
+          "font-feature-settings": "normal",
+          "font-kerning": "auto",
+          "font-language-override": "normal",
+          "font-optical-sizing": "auto",
+          "font-palette": "normal",
+          "font-size": "16px",
+          "font-size-adjust": "none",
+          "font-stretch": "100%",
+          "font-style": "normal",
+          "font-synthesis-small-caps": "none",
+          "font-synthesis-style": "none",
+          "font-synthesis-weight": "none",
+          "font-variant": "normal",
+          "font-variant-alternates": "normal",
+          "font-variant-caps": "normal",
+          "font-variant-east-asian": "normal",
+          "font-variant-emoji": "normal",
+          "font-variant-ligatures": "normal",
+          "font-variant-numeric": "normal",
+          "font-variant-position": "normal",
+          "font-variation-settings": "normal",
+          "font-weight": "400",
+          "line-height": "normal"
+        }
+      },
+      {
+        "selector": "button",
+        "styles": {
+          "color": "rgb(130, 186, 255)",
+          "display": "flex",
+          "font-family": "\"JetBrains Mono\", monospace",
+          "font-feature-settings": "normal",
+          "font-kerning": "auto",
+          "font-language-override": "normal",
+          "font-optical-sizing": "auto",
+          "font-palette": "normal",
+          "font-size": "13px",
+          "font-size-adjust": "none",
+          "font-stretch": "100%",
+          "font-style": "normal",
+          "font-synthesis-small-caps": "none",
+          "font-synthesis-style": "none",
+          "font-synthesis-weight": "none",
+          "font-variant": "normal",
+          "font-variant-alternates": "normal",
+          "font-variant-caps": "normal",
+          "font-variant-east-asian": "normal",
+          "font-variant-emoji": "normal",
+          "font-variant-ligatures": "normal",
+          "font-variant-numeric": "normal",
+          "font-variant-position": "normal",
+          "font-variation-settings": "normal",
+          "font-weight": "600",
+          "line-height": "18.85px"
+        }
+      }
+    ]
+  }
+}

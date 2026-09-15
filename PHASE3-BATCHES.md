@@ -1,6 +1,6 @@
 # Phase 3 delivery batches
 
-Status: Batches 31-33 implemented and targeted acceptance verified as one continuous job. Batches 34-36 remain planned. See [combined review](BATCH31-33-REVIEW.md), including the outstanding inspector visual-reference follow-up.
+Status: Batches 31-36 implemented and verified. Phase 3 build work is complete, with final user acceptance pending. See [release review](BATCH36-REVIEW.md) and [hands-on browser evidence](PHASE3-MANUAL-ACCEPTANCE.md).
 
 ## Execution order
 
@@ -43,4 +43,4 @@ Start each repository session by checking the branch and dirty state, fetching c
 
 Before coding each batch, inspect the relevant engine, domain types, stores, persistence and current tests. Use the same manual command engine for automated and headless execution; do not duplicate game rules. Freeze and version scenario, system, policy, engine and random inputs in run records. Unsupported decisions must produce explicit diagnostics.
 
-Review each batch with its implementation, tests, browser evidence and limitations before proceeding unless the user authorizes a continuous pass. Phase 3 implementation was subsequently authorized. Complete the remaining Batch 31 jobs before moving to Batch 32.
+Review each batch with its implementation, tests, browser evidence and limitations before proceeding unless the user authorizes a continuous pass. The user authorized Batches 31-33 and then 34-36 as continuous jobs. Both groups are delivered; the next step is final user review.
