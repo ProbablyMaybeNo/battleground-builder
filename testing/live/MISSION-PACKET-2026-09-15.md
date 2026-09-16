@@ -105,8 +105,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The sample board "Outpost / Sector 07" (36 × 36) renders with toolbar, eight rail buttons, readouts, mode strip and status bar
   2. The status bar reads LOCAL WORKSPACE, the object count matches the board, and there are no console or page errors beyond known warnings
   3. A read-only storage check shows the sample board is not saved until the first edit
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** The sample board "Outpost / Sector 07" (36 × 36, 8 structures plus the Uplink objective) rendered with toolbar, all eight rail buttons, readouts, mode strip, quick tools and status bar. Undo and Redo were correctly disabled on a fresh load. The readouts, "9 OBJECTS" and LOCAL WORKSPACE all agreed, localStorage held no keys at all, and the only console output was the known THREE.Clock deprecation warning from Three.js. Evidence: `2026-09-16T18-01-59-539Z/M01-01-*`.
 
 ### M01-02 — Field guide
 - **Tests:** The in-app help opens, reads correctly and closes cleanly.
@@ -116,8 +116,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Guide opens "Field guide" with five disclosures, and "From board to battle" is open by default
   2. Every disclosure expands and its content is readable after scrolling the "Field Guide content" region
   3. The close button and Esc both close the guide, and focus returns to the rail button
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** The guide opened with exactly five sections and "From board to battle" open by default. All five expanded (198–426 characters each) and the panel scrolled to the end with the text readable in the screenshots. The close button and Escape each closed it, both times returning focus to "Toggle Field guide". Observation, not a defect: reopening resets the sections to their default state rather than keeping what was expanded. Evidence: `2026-09-16T18-01-59-539Z/M01-02-*`.
 
 ### M01-03 — Rail panels open, switch and close
 - **Tests:** All eight workspace panels, their titles, widths and close icons.
@@ -127,8 +127,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Each rail button opens the panel with the right title (Board settings, Structures, Board objects, Camera, Mechanics lab, Game library, Battle setup, Field guide)
   2. Clicking the open panel's button closes it, and clicking another switches panels without leaving stale content
   3. The close icon is visible on first open for Board, Objects and Camera, with no hover needed, across three reopen cycles
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** All eight panels opened with the right titles and widths (Board settings, Structures, Board objects, Camera and Field guide at 300px; Mechanics lab and Game library at 460px; Battle setup at 480px), each with a matching "Close …" control. Clicking an active rail button closed its panel, and switching straight from Board to Structures left no stale content. **L01-06 does not reproduce:** across three open cycles each for Board, Objects and Camera, the close icon measured 17 × 17 px at opacity 1 and was visibly rendered in the screenshots before any hover. Evidence: `2026-09-16T18-01-59-539Z/M01-03-*`.
 
 ### M01-04 — Panel keyboard behaviour
 - **Tests:** Focus management inside side panels.
@@ -137,8 +137,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Opening a panel moves focus to its close button
   2. Esc inside a panel closes it and returns focus to the rail toggle without running the editor Esc action
   3. Tab past the last control, or Shift+Tab before the first, returns focus to the rail toggle, and each panel keeps its scroll position when reopened
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Opening a panel moves focus to its close button. Escape inside the panel closes it and returns focus to the rail toggle **without** running the editor Escape action — the Relay station inspector stayed open and the mode badge stayed SELECT. Shift+Tab from the first control and Tab past the last both return focus to the rail toggle. Structures panel scroll position (163 of 163) was retained across close and reopen, confirmed visually. ⚠️ HOLD → ✅ CLEARED: interactions 1–8 reported "no selection" and "no scroll" because I queried an aria-label the inspector doesn't have and scrolled the `aside` instead of `.panel-content`; both were harness bugs and the corrected interactions 9–18 show the app behaving correctly. Evidence: `2026-09-16T18-01-59-539Z/M01-04-*`.
 
 ### M01-05 — Top bar, readouts and status bar
 - **Tests:** Live readouts follow the board and the pointer.
@@ -147,8 +147,30 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. BOARD, STRUCTURES, SNAP and CAMERA readouts update when the board, snap and camera change
   2. Moving the pointer over the board updates the X/Y coordinates, and they read "—" off-board
   3. Notices appear in the status area after actions, and the top-bar board name follows a rename
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Harness locator error, not an app defect. At interaction 4 my locator for "Isometric" matched both the Camera preset and the canvas quick tool "Reset to isometric view", so the step errored, and the harness forbids PASSED for a mission containing a failed interaction. Interactions 1–3 (snap off, snap on, camera Top down) completed normally. Re-run appended as M01-06 with exact locators. Evidence: `2026-09-16T18-01-59-539Z/M01-05-*`.
+
+### M01-06 — Top bar, readouts and status bar (corrected run)
+- **Tests:** Re-run of M01-05 with unambiguous locators.
+- **Precondition:** Sample board loaded; re-run of M01-05, which was blocked at interaction 4 by an ambiguous "Isometric" locator in the harness.
+- **Related:** M01-05
+- **Checks:**
+  1. BOARD, STRUCTURES, SNAP and CAMERA readouts update when the board, snap and camera change
+  2. Moving the pointer over the board updates the X/Y coordinates, and they read dashes off-board
+  3. Notices appear in the status area after actions, and the top-bar board name follows a rename
+- **Status:** BLOCKED
+- **Result:** Harness state assumption, not an app defect. The Camera panel was still open from M01-05, so my "open the Camera panel" click toggled it **closed** and the "Top down" preset timed out. Interactions 1–2 (snap off, snap on) completed normally. Re-run appended as M01-07, and the driver now checks `aria-expanded` before toggling any panel and pre-flights every locator. Evidence: `2026-09-16T18-01-59-539Z/M01-06-*`.
+
+### M01-07 — Top bar, readouts and status bar (second corrected run)
+- **Tests:** Re-run of M01-05 and M01-06 with exact locators and state-aware panel handling.
+- **Precondition:** Sample board loaded; re-run after two harness errors (ambiguous locator, then an assumed panel state).
+- **Related:** M01-05, M01-06
+- **Checks:**
+  1. BOARD, STRUCTURES, SNAP and CAMERA readouts update when the board, snap and camera change
+  2. Moving the pointer over the board updates the X/Y coordinates, and they read dashes off-board
+  3. Notices appear in the status area after actions, and the top-bar board name follows a rename
+- **Status:** PASSED
+- **Result:** CAMERA followed the presets both ways (TOP ↔ ISO), SNAP followed the quick tool (ON ↔ OFF), and STRUCTURES moved 08 → 09 → 08 with the status bar at 9 → 10 → 9 OBJECTS across a Duplicate and Undo. Coordinates read X 07 Y 08 and X 26 Y 21 over the board and fell back to "X — Y —" off it. Notices appeared for every action, and renaming to "Outpost / Sector 07 QA" updated the top bar, then restored. All verified in screenshots. Observation, not a defect: Undo clears the selection, closing the inspector. Evidence: `2026-09-16T18-01-59-539Z/M01-07-*`.
 
 ## B02 — Editor modes, keyboard and history
 
@@ -159,8 +181,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Build B" sets aria-pressed, opens Structures, and the badge reads BUILD with hint "Right-drag to build · Left-drag to orbit"
   2. "Place P" opens Board objects, and the badge and hint describe placement
   3. "Select V" closes the panel, the badge reads SELECT with "Drag to select · Shift adds", and each switch clears the selection
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Build set `aria-pressed` true (others false), opened Structures with BUILDING highlighted, and showed "BUILD / BUILDING" with "Right-drag to build · Left-drag to orbit". Place opened Board objects with the Objective diameter field and showed "PLACE OBJECT / OBJECTIVE" with "Click a grid cell to place". Select closed the panel both times and restored "SELECT · Drag to select · Shift adds". A structure was selected before each switch and the inspector was gone after it, so every switch clears the selection. Verified in screenshots. Evidence: `2026-09-16T18-01-59-539Z/M02-01-*`.
 
 ### M02-02 — Mode shortcuts with canvas and panel focus
 - **Tests:** V, B and P keyboard shortcuts, including the 7abdfb7 fix.
@@ -170,8 +192,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. B, P and V from canvas focus switch modes and badges
   2. Pressing B (focus moves into Structures), then P, then V works with no canvas click in between
   3. Record what a mode shortcut does to an open Library or Battle panel and to the current selection (observation)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** **L01-02 does not reproduce.** From canvas focus, b/p/v switched BUILD → PLACE OBJECT → SELECT correctly. With the Structures panel owning focus after "b", pressing "p" then "v" still switched modes with no canvas click in between — the fix in `7abdfb7` holds, verified in the interaction 6 screenshot. Observation for **S12**: with the Game library open and a structure selected, "b" closed the Library, opened Structures, set BUILD and cleared the selection. Nothing documents a different intent, so it is recorded as behaviour, not a defect. Evidence: `2026-09-16T18-01-59-539Z/M02-02-*`.
 
 ### M02-03 — Shortcuts inside text fields
 - **Tests:** Typing never triggers board shortcuts.
@@ -181,8 +203,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Typing b, p, v, r and Delete in "Board name" edits the text only; mode and board are unchanged
   2. Ctrl+A, Ctrl+C and Ctrl+V inside a text field act on the text, not on board objects
   3. Arrow keys in a number field change the field, not the selected object's position
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Typing b, p, v and r into Board name inserted them as text with the badge still SELECT and STRUCTURES still 08; Backspace and Delete removed characters and deleted no board object. Ctrl+A, Ctrl+C and Ctrl+V acted on the text only — no inspector opened, and the board stayed at 8 structures and 1 marker with no pasted copies. ArrowUp in the Position X field moved the field 7 → 8 while the stored structure stayed at x 7, y 7, so the board-level nudge did not fire; the value was then committed back to 7. Verified in screenshots. Evidence: `2026-09-16T18-01-59-539Z/M02-03-*`.
 
 ### M02-04 — Escape in every editor mode
 - **Tests:** Esc returns cleanly from each mode and gesture.
@@ -191,8 +213,19 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Esc in Build and in Place returns to SELECT, deselects, and closes the panel
   2. Esc in element placement returns to SELECT and keeps the parent structure selected
   3. Esc during a marquee drag cancels the box and keeps the existing selection
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Harness errors, not app defects. (1) After clicking a mode button, focus sits on the panel close button, so Escape reached the panel frame handler — which closes the panel and stops propagation — and the editor Escape never ran, leaving the badge on BUILD/PLACE. That is documented panel behaviour; the mission tested the wrong focus. (2) Because the mode stayed PLACE OBJECT, two "select the structure" clicks **placed objective markers** instead, taking the board from 1 to 3 markers (9 → 11 objects). (3) With no selection the Doorway control did not exist (pre-flight count 0), so the element check was unreachable. Corrected re-run appended as M02-07, which first undoes the stray markers. Evidence: `2026-09-16T18-01-59-539Z/M02-04-*`.
+
+### M02-07 — Escape in every editor mode (corrected run)
+- **Tests:** Re-run of M02-04 with the canvas focused, after restoring the board.
+- **Precondition:** Re-run of M02-04 after harness errors. Starts by undoing the two stray objective markers that run created, then tests Escape with the canvas focused.
+- **Related:** M02-04
+- **Checks:**
+  1. Esc in Build and in Place returns to SELECT, deselects, and closes the panel
+  2. Esc in element placement returns to SELECT and keeps the parent structure selected
+  3. Esc during a marquee drag cancels the box and keeps the existing selection
+- **Status:** PASSED
+- **Result:** With the **canvas** focused, Escape in Build and in Place both returned the badge to SELECT, closed the panel and cleared the selection, leaving the board at 8 structures and 1 marker. "+ Doorway" entered ATTACH ELEMENT / doorway ("Click to attach · R rotates · Esc cancels"); Escape returned to SELECT, kept the Relay station inspector open and created no element. A left-drag drew a visible marquee, and Escape mid-drag cancelled it with the existing selection intact. All four states verified in screenshots. The run first undid the two stray markers left by M02-04. Evidence: `2026-09-16T18-01-59-539Z/M02-07-*`.
 
 ### M02-05 — Keyboard navigation and focus visibility
 - **Tests:** The toolbar, rail and panels are fully keyboard-operable.
@@ -201,8 +234,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Tab and Shift+Tab reach every toolbar, rail and panel control with a visible focus outline
   2. Enter and Space activate buttons, switches and disclosures
   3. With focus in a panel, inspector or rail, Delete and the arrow keys do not delete or move the selected object
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Tab walked the toolbar (Select, Build, Place, Undo, Redo, Save board), the 3D workspace, both canvas quick tools, every Board settings control (Grid and Snap switches, Board surface, the Board files and Next steps disclosures, Load browser save, Export JSON, Import JSON, the file input, Open Field Guide) and all seven rail toggles; Shift+Tab walked them in reverse. All 32 sampled stops reported a focus outline and none was unoutlined, with the ring visible in screenshots. Enter activated the rail button (opening Board settings), Space flipped the Grid switch — visibly removing the grid from the board — and Enter expanded the "Board files" disclosure. With focus on the Grid switch and the Relay station selected, Delete, ArrowLeft and ArrowUp changed nothing: 8 structures, 1 marker, still at x 7, y 7, still selected. Evidence: `2026-09-16T18-01-59-539Z/M02-05-*`.
 
 ### M02-06 — Undo and redo
 - **Tests:** History buttons, shortcuts and bounds.
@@ -211,8 +244,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Undo and Redo buttons and Ctrl+Z, Ctrl+Shift+Z and Ctrl+Y step through edits exactly
   2. Undo is disabled at the start of history and Redo at the end, and undo clears the selection
   3. After a reload the board keeps its latest state and history is empty (Undo disabled)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Undo and Redo stepped exactly, by button and by all three shortcut forms: from 10 structures with snap off, the Undo button reverted the snap edit, Ctrl+Z twice took 10 → 9 → 8, Ctrl+Y redid one duplicate, Ctrl+Shift+Z redid the second, and the Redo button reapplied the snap edit. Both bounds held — after the reload **both** buttons were greyed out (empty history), Undo disabled at the start of history and Redo disabled at the end — and Undo cleared the selection. The reload preserved the board exactly (8 structures, 1 marker, snap and grid on) while emptying history. The board was returned to baseline. Verified in screenshots. Evidence: `2026-09-16T18-01-59-539Z/M02-06-*`.
 
 ## B03 — Camera and display
 
@@ -224,8 +257,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Isometric, Top down and Low angle set aria-pressed and the CAMERA readout; Reset camera and the Reset view quick tool return to isometric
   2. Right-drag orbit (Select), left-drag orbit (Build), middle-drag pan and wheel zoom work, and zoom stops at its limits
   3. Camera navigation leaves object positions unchanged and adds no undo entry
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** All three presets set their pressed state and drove the CAMERA readout (ISO / TOP / LOW), with screenshots confirming a true plan view and a shallow view. Right-drag orbit in Select, left-drag orbit in Build, middle-drag pan and wheel zoom all moved the view (a fixed screen point remapped from X 20 Y 19 to X 01 Y 29 after orbiting). **Both zoom limits are enforced**, measured by hashing the rendered canvas: 60 steps out gave `93937eef` and 12 further steps gave the identical hash; 90 steps in gave `c90fce48`, likewise unchanged — with a stable control pair proving the instrument. Reset camera and Reset view restored a frame byte-identical to the pre-movement control (`bc69a9b6`). Throughout, the board stayed at 8 structures / 1 marker with the reference structure at x 7, y 7 and Undo disabled, so no camera action edited the board or added history. Earlier coordinate-probe attempts were discarded as unsound (they bottomed out at 2–3 samples zoomed out and saturated at 39/39 zoomed in). Evidence: `2026-09-16T18-01-59-539Z/M03-01-*`.
 
 ### M03-02 — Display settings
 - **Tests:** Rendering, glow, clean display and selection guides, including persistence.
@@ -235,8 +268,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Solid and X-ray change the structure rendering, and the Glow intensity slider moves 0–200% with visible effect
   2. Clean display disables the glow slider with an explanatory note, and turning it off re-enables the slider
   3. Selection guides show W, D and H measurements on a selected structure, and rendering, glow, clean and guides survive a reload
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** X-ray rendered structures as transparent shells (frame `8b6ff475` vs solid `bc69a9b6`) and returning to Solid reproduced the original frame exactly. Map glow spanned 0–200% with visible bloom changes (`3436a32b` at 0%, `c0d243e3` at 200%). Clean display disabled the glow slider with the explanation "Clean display is on. Turn it off to adjust glow." and re-enabled it when switched off. Selection guides annotated the Relay station with W 6 IN, D 7 IN, H 6 IN · X 7 Y 7 and height slices. All preferences survived a reload (stored view solid, glow 2, clean false, guides true → same after reload). Observations, not defects: glow 0 alone renders identically to Clean display (same frame hash), and a stored `texture` key has no UI control in this build. Evidence: `2026-09-16T18-01-59-539Z/M03-02-*`.
 
 ## B04 — Board settings and lifecycle
 
@@ -247,8 +280,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The name commits on Enter and on blur, updates the top bar, and is undoable
   2. Newlines are stripped and input is capped at 200 characters
   3. Emoji, quotes and `<script>` are stored and shown as inert text and survive a reload
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Enter and blur both commit the name and update the top bar, and Undo reverts the rename. A three-line entry was stored as one line with no newline characters, and 250 typed characters clamped to exactly 200 (field grows, top bar truncates with an ellipsis). `Sector "07" <script>alert(1)</script> and & 100% 🛰` was stored byte-identically (51 chars), displayed literally in field and top bar with no markup executed and no injected script element, and survived a reload unchanged. Original name restored. Evidence: `2026-09-16T18-01-59-539Z/M04-01-*`.
 
 ### M04-02 — New board dimensions
 - **Tests:** Creating blank boards and dimension validation.
@@ -258,8 +291,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Width and Depth clamp to whole inches 4–120 on blur for 0, -5, 3, 121, 500 and 10.6, and the cell count follows
   2. "Create blank board" makes an empty "Untitled sector" whose rulers and readout match the entered size (square and rectangular)
   3. Undo restores the previous board exactly, including type colours
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Width entries clamped to whole inches in 4–120 on commit: 0, -5 and 3 → 4; 121 and 500 → 120; 10.6 → 11, with the cell readout tracking each value (144 / 4320 / 396 cells). Editing the fields never altered the live board, which stayed 36 × 36 with 8 structures. "Create blank board" built both shapes — a 24 × 40 rectangle (rulers 24 IN / X, 40 IN / Y, STRUCTURES 00, 0 OBJECTS, renamed "Untitled sector", Clear board correctly greyed out) and a 12 × 12 square (144 cells). Undo restored the previous board exactly each time: name, 36 × 36, 8 structures, 1 marker, 9 OBJECTS and the full 11-entry type colour table. Evidence: `2026-09-16T18-01-59-539Z/M04-02-*`.
 
 ### M04-03 — Clear board
 - **Tests:** Clearing contents while keeping settings.
@@ -269,8 +302,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Clear board" removes structures, elements and markers and keeps name, size, grid and surface
   2. Clear board is disabled on an already empty board
   3. Undo and Redo toggle between populated and cleared exactly
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Clear board emptied the board (8 structures + 1 marker → 0/0, STRUCTURES 00, 0 OBJECTS) while keeping the name, 36 × 36 size, grid, snap and the Deep teal surface, with the notice "Board cleared. Undo restores all objects." On the emptied board the Clear board control was greyed out and Redo was disabled. Undo restored all 8 structures, the objective and 9 OBJECTS; Redo emptied it again; a final Undo returned the populated board. Verified in screenshots. Note on my own instrumentation: the surface and element probes I used here read `null`/0 — corrected in M04-04, where the board stores `appearance: "teal"` and elements in a **top-level `elements` array** (6 on the sample board). Evidence: `2026-09-16T18-01-59-539Z/M04-03-*`.
 
 ### M04-04 — Empty-board prompt
 - **Tests:** The "Start your board" shortcuts on an empty board.
@@ -280,8 +313,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The prompt shows Set board, Add structure, Place object and Open Field Guide
   2. Each button opens its intended panel or mode and creates no object
   3. The prompt hides when a panel opens or an object exists, and returns when the board is empty and idle again
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** On an empty board with no panel open, the "Start your board" card appeared with the guidance "Set the size, then add terrain and objectives." and all four buttons. Each opened its intended target and created nothing: Set board → Board settings (badge still SELECT), Add structure → BUILD / BUILDING with the Structures catalog, Place object → PLACE OBJECT / OBJECTIVE with Board objects, Open Field Guide → the guide; the board stayed at 0 structures / 0 markers throughout. The card hid as soon as a panel opened and stayed hidden after Undo restored 8 structures and 9 OBJECTS. This run also corrected my storage probe: elements live in a top-level `elements` array (6 on the sample board) and the surface under `appearance` (`"teal"`). Evidence: `2026-09-16T18-01-59-539Z/M04-04-*`.
 
 ### M04-05 — Grid, snap and surface
 - **Tests:** Grid visibility, snapping and board surface.
@@ -291,8 +324,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The Board-panel Grid and Snap switches and the canvas quick tools stay in sync, and the SNAP readout follows
   2. With Snap off, a moved structure lands on a ¼-inch position, and with Snap on it lands on whole inches
   3. Board surface Deep teal and Graphite change the board; every toggle is undoable, and settings survive a reload
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** The panel Grid switch and the canvas quick tool stay in sync both ways, and the SNAP readout follows the snapping control (SNAP ON ↔ SNAP OFF). With snapping off a drag placed the structure at x 8.5 (sub-inch, matching the hint "Off enables ¼-inch placement"); with snapping on, a drag from a whole-inch start landed exactly on x 10, y 7. **Observation, not a defect:** snapping moves the selection in whole-inch *increments from its current position* rather than re-aligning an off-grid object — which is why an earlier snapped drag from x 8.5 produced x 7.5. Board surface Deep teal → Graphite (`appearance` "teal" → "slate") changed the board and Undo reverted it; after setting Graphite and snapping off, a reload preserved both with the board intact (8 structures, 1 marker, 6 elements). Defaults restored. Evidence: `2026-09-16T18-01-59-539Z/M04-05-*`.
 
 ## B05 — Board files and persistence
 
@@ -304,8 +337,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Before any save, "Load browser save" reports "No saved board yet…"
   2. Save board and Ctrl+S show the saved notice; after further edits, Load browser save restores the saved version exactly
   3. The load is undoable and returns the edited draft
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Run before any save existed in the campaign: `nexus.board.saved.v1` was absent and Load browser save reported "No saved board yet. Use Save in the toolbar first." Save board then wrote an 8-structure copy ("Board saved in this browser. Export JSON for a portable copy."), and duplicating took the draft to 9 while the save stayed at 8 — proving they are independent. Ctrl+S saved the 9-structure version, a further duplicate took the draft to 10, and Load browser save restored exactly 9 ("Board loaded", STRUCTURES 09 / 10 OBJECTS in the screenshot). Undo immediately after the load returned the 10-structure draft, so loading is a normal undoable entry. Evidence: `2026-09-16T18-01-59-539Z/M05-01-*`.
 
 ### M05-02 — Autosave across reload
 - **Tests:** Unsaved work survives a reload; session-only state resets.
@@ -314,8 +347,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. After a reload, every unsaved edit is present with identical geometry
   2. Selection, open panel, camera preset and undo history reset after the reload
   3. Structure and object counts in the panels match the board after the reload
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Unsaved edits (a duplicate plus two arrow-key nudges) survived the reload: the same 9 structures by name with the same positions, 1 marker and 8 elements, readouts STRUCTURES 09 and 10 OBJECTS. Session-only state reset as documented — the Camera panel and CAMERA TOP became no panel and CAMERA ISO, and Undo went from enabled to disabled (history emptied). The Structures panel then read "On board 9", agreeing with the readouts and status bar. *Scope note:* the comparison covered names, positions and counts, not footprint dimensions — my serialiser read `w`/`d` from the structure root while the app stores footprints in a `parts` array; corrected for later batches. *Harness note:* my post-reload undo was a no-op because the reload empties history, so the duplicate was removed explicitly via the inspector to restore the 8-structure baseline. Evidence: `2026-09-16T18-01-59-539Z/M05-02-*`.
 
 ### M05-03 — Export board JSON
 - **Tests:** The downloaded board file.
@@ -324,8 +357,8 @@ These come from reading the code. None is a finding until it is reproduced in th
 - **Checks:**
   1. "Export JSON" downloads `{name-slug}.nexus.json`
   2. The downloaded file's structures, elements, markers, name and dimensions match what is on screen
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Export JSON downloaded `outpost-sector-07.nexus.json` — slugged from the board name "Outpost / Sector 07" — as 5,651 bytes of valid JSON (the harness prefixes saved downloads with a timestamp). Every compared field matched the live board: name, 36 × 36, 8 structures, 1 marker, 6 elements, the identical sorted structure-name list, and the same ten top-level keys as the stored draft (`version, name, width, depth, grid, appearance, types, structures, elements, markers`). Evidence: `2026-09-16T18-01-59-539Z/M05-03-*`.
 
 ### M05-04 — Import board JSON
 - **Tests:** Round-trip import and rejection of bad files.
@@ -335,8 +368,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. On a blank board, importing the export recreates every object, and the import is undoable
   2. Malformed JSON, a wrong version, overlapping structures and a file over 5 MB are each rejected with a readable notice
   3. After every rejected import the current board is unchanged
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** On a blank 20 × 20 board, importing the exported file recreated the whole board — name, 36 × 36, 8 structures, 1 marker, 6 elements, identical name list and **byte-identical footprints** (compared through the `parts` arrays) — with "Board loaded". Undo returned the blank board and Redo restored the import, so it's a normal history entry. All three invalid files were refused: malformed JSON → "Expected property name or '}' in JSON at position 45 (line 1 column 46)"; wrong version → "Invalid board: unsupported file version."; 6.29 MB file → "Choose a board file under 5 MB." After each rejection the board was unchanged, and a reload confirmed nothing was half-applied to storage. **Observation, not a defect:** the malformed-JSON case surfaces the raw browser parser text instead of an app-authored message like the other two — inconsistent and it leaks internals, but the app documents no friendly message for syntax errors and the rejection itself is correct. Evidence: `2026-09-16T18-01-59-539Z/M05-04-*`.
 
 ### M05-05 — Two tabs editing the same board
 - **Tests:** Conflict handling on shared browser storage.
@@ -346,8 +379,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. An edit in tab A makes tab B show "Another browser tab changed this board. Reload before editing." with EXPORT TO BACK UP
   2. Tab B refuses edits, undo and save until reloaded, while tab A keeps working
   3. After reloading, tab B shows tab A's board, and neither tab lost work silently
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Duplicating in tab A immediately put tab B into the conflict state: "Another browser tab changed this board. Reload before editing." with the indicator flipping to **EXPORT TO BACK UP** — captured in a screenshot of tab B itself, which still rendered STRUCTURES 08 / 9 OBJECTS. The stale tab then refused an edit (Duplicate left it unchanged, Undo still disabled) while tab A kept working to 10 structures. Reloading tab B cleared the warning and showed tab A's current board with matching names, and no work was lost in either direction. *Nuance:* tab B's storage read already returned the newer board while its UI deliberately kept the pre-conflict view until reload — documented behaviour, not stale-data corruption. Evidence: `2026-09-16T18-01-59-539Z/M05-05-*`.
 
 ### M05-06 — Corrupt draft and storage failure (fault injection)
 - **Tests:** Recovery from bad or unavailable browser storage.
@@ -357,8 +390,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. With invalid JSON in the draft key, a reload shows the sample board, a warning and EXPORT TO BACK UP, not a blank screen
   2. When storage writes throw, an edit is refused with "Storage unavailable — export JSON to keep your work." and the app stays usable
   3. Export JSON still works while storage is failing
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** With invalid JSON injected into `nexus.board.draft.v1`, a reload produced **no blank screen**: the canvas rendered a full 36 × 36 board (STRUCTURES 08 / 9 OBJECTS) with "Browser storage unavailable or draft invalid. Use JSON export to keep your work." and EXPORT TO BACK UP. *Detail:* the corrupt value was still unparseable in storage immediately after the reload and was only rewritten by the next successful edit — recovery is in-memory first, storage repaired on the following write. With every `setItem` forced to throw QuotaExceededError, an edit still applied on screen with "Board updated. Storage unavailable — export JSON to keep your work.", the app stayed fully usable, and Export JSON still downloaded — the exact escape route the warning recommends. Normal storage restored and the board intact at the end. Evidence: `2026-09-16T18-01-59-539Z/M05-06-*`.
 
 ## B06 — Structure catalogue and footprint drawing
 
@@ -370,8 +403,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Terrain, Buildings and props, and Walls and surfaces each collapse and expand
   2. All 11 types select with aria-pressed and a readout showing per-floor or default height
   3. The On board tab lists structures, and its empty state reads "No structures yet…"
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** The catalogue lists three groups — Terrain, Buildings and props, Walls and surfaces — all open by default with a collapsed "Placement tips" disclosure, each type showing a colour swatch and quantity. Every group collapsed and reopened. All **11 types** selected with `aria-pressed=true`, the correct mode badge and default-height readout: Roads (road, 0.25″), Rivers / lakes (water, 0.25″), Woods (woods, 0.5″), Building (building, 3″ per FLOOR), Ruins (2″), Scatter (0.75″), Obstacles (1.5″), Container (2″), Platform (1″), Wall (3″), Barrier (1″). The On board tab read "On board 0" with "No structures yet. Choose a type to start building." Evidence: `2026-09-16T18-01-59-539Z/M06-01-*`.
 
 ### M06-02 — Draw one of every type
 - **Tests:** Placement and appearance of all 11 types.
@@ -381,8 +414,19 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. A right-drag places each type with a label, the matching per-type count, and the STRUCTURES readout
   2. Woods render as a circle, rivers/lakes and roads show line markings, and heights match the type defaults
   3. Woods, water and roads may overlap other structures, while solid types may not
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Harness tab-state error, not an app defect. M06-01 left the Structures panel on its **"On board"** tab and the panel remembers that choice, so the terrain type buttons were absent from the DOM and my first type pick timed out. Interaction 1 (top-down camera) completed normally. Re-run appended as M06-07, which activates the "Structure types" tab first and pre-flights every type button outside the recorded step so a missing locator can never error an interaction. Evidence: `2026-09-16T18-01-59-539Z/M06-02-*`.
+
+### M06-07 — Draw one of every type (corrected run)
+- **Tests:** Re-run of M06-02 with the Structure types tab activated and every type button pre-flighted.
+- **Precondition:** Blank 36 × 36 board, top-down camera, Build mode; re-run of M06-02 after a harness tab-state error.
+- **Related:** M06-02
+- **Checks:**
+  1. A right-drag places each type with a label, the matching per-type count, and the STRUCTURES readout
+  2. Woods render as a circle, rivers/lakes and roads show line markings, and heights match the type defaults
+  3. Woods, water and roads may overlap other structures, while solid types may not
+- **Status:** PASSED
+- **Result:** All 11 types placed by right-drag, each with its own named structure, per-type count 01 and a STRUCTURES readout climbing 01 → 11, announced as "&lt;name&gt; placed · W × D″". Stored heights match the catalogue defaults exactly (road 0.25, water 0.25, woods 0.5, building 3/floor, ruins 2, scatter 0.75, obstacle 1.5, container 2, platform 1, wall 3, barrier 1). Screenshots show woods rendered as a **circle** with tree glyphs, roads with dashed markings and rivers/lakes with surface markings. A road drawn across the Building was accepted (ROADS 02, STRUCTURES 12); a building over a building was refused with "Structures cannot overlap. Place them edge to edge to join." and the count stayed 12. **Observation:** the woods notice reported "placed · 5 × 4″" while the stored footprint is a 4 × 4 square — the notice reports the drawn drag, not the squared result. Evidence: `2026-09-16T18-01-59-539Z/M06-07-*`.
 
 ### M06-03 — Footprint preview and snapping
 - **Tests:** The live preview while drawing.
@@ -392,8 +436,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The preview shows "W × D″" and RELEASE TO PLACE while valid
   2. The preview turns red with OVERLAP or OUTSIDE BOARD over a building or the board edge
   3. Snap on produces whole-inch footprints; Snap off produces ¼-inch positions; a 1 × 1, a long strip and an edge-touching footprint all place
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** A drag over free board space showed a teal live caption "3 × 3″ / RELEASE TO PLACE", and releasing placed Building 07 at exactly x 1, y 23. Invalid drags — over an existing structure and past the board edge — both showed a **red** caption with the size plus "OVERLAP / OUTSIDE BOARD"; releasing while rejected created nothing (17 → 17) with "Structures cannot overlap. Place them edge to edge to join." Snap on gave whole-inch results (2 × 1 minimum, a 34 × 3 strip, an edge-touching placement at exactly 0,0); snap off placed Building 05 at x 31.75, y 30.5 with a 4.25 × 3 footprint. **Observation:** one shared caption "OVERLAP / OUTSIDE BOARD" covers both rejection causes. ⚠️ HOLD → ✅ CLEARED: my first "valid preview" attempt read as rejected, but an occupancy map computed from stored geometry showed the point sat on the 34 × 3 Building 04 strip — my coordinates were wrong, not the app. Evidence: `2026-09-16T18-01-59-539Z/M06-03-*`.
 
 ### M06-04 — Placement rules and platforms
 - **Tests:** Overlap, bounds and platform stacking rules.
@@ -402,8 +446,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. An overlapping solid structure is refused with "Structures cannot overlap…" and the count is unchanged
   2. A platform accepts a structure that fits on it (the structure is raised), refuses one that doesn't fit, and refuses an overlapping platform
   3. A structure dragged partly off-board is refused or cancelled with a readable notice
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** An overlapping building at cell 5,9 was refused with "Structures cannot overlap. Place them edge to edge to join." (18 → 18). Platform 02 was drawn 7 × 5 at x 24, y 3, and a container drawn inside it was accepted as Container 02, 3 × 2 at x 25, y 4 — wholly within the platform's x 24–31 / y 3–8 span. A second platform over it was refused with its own message, "Platforms cannot overlap other platforms." (21 → 21). **Observation, not a defect:** a drag that overshoots the board edge is **clamped** to the board rather than rejected — my first bounds attempt therefore placed a legal 2 × 2 Building 08 at x 34, y 34 and tested nothing; the corrected step, a drag starting *and* ending off the board, drew no preview and created nothing. *Harness note:* this mission ran slowly (~45 min) because my coordinate lookup swept thousands of pointer positions; replaced with a three-point affine mapping, verified to land exactly on the requested cell. Evidence: `2026-09-16T18-01-59-539Z/M06-04-*`.
 
 ### M06-05 — Cancelling a drawing gesture
 - **Tests:** Interrupted footprint drags create nothing.
@@ -413,8 +457,19 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Esc mid-drag cancels the preview and creates nothing
   2. Releasing the right button outside the canvas, over the toolbar and below the canvas, creates nothing
   3. A press that starts off-board is ignored, and the next normal drag after any cancel places a structure
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Harness error, not an app defect. The editor was left in **Select** mode with the Structures panel on its "On board" tab after the M06-04 cleanup, so my type pick never landed and every "right-drag" was an **orbit** gesture, not a build gesture — the board is visibly rotated in the interaction 5 screenshot and the toolbar read `Select V = true` throughout. All five 20 → 20 readings are therefore void, including the one that was supposed to *create* a structure. Re-run appended as M06-08, which resets the camera and asserts the BUILD badge before every drag. Evidence: `2026-09-16T18-01-59-539Z/M06-05-*`.
+
+### M06-08 — Cancelling a drawing gesture (corrected run)
+- **Tests:** Re-run of M06-05 with Build mode asserted before each drag and the camera reset.
+- **Precondition:** Blank area available on the 36 × 36 board; re-run of M06-05, which orbited instead of building because Build mode was never active.
+- **Related:** M06-05, L03-06 (fixed in `7abdfb7`)
+- **Checks:**
+  1. Esc mid-drag cancels the preview and creates nothing
+  2. Releasing the right button outside the canvas, over the toolbar and below the canvas, creates nothing
+  3. A press that starts off-board is ignored, and the next normal drag after any cancel places a structure
+- **Status:** PASSED
+- **Result:** **L03-06 does not reproduce.** With `BUILD / building` asserted and verified before every drag, all four interrupted gestures created nothing (20 structures throughout): Escape mid-drag, release over the toolbar, release below the canvas, and a press beginning over the rail. The control case proves the gesture path was live — an identical drag then placed Building 08, 4 × 3 at x 24, y 9, taking the board 20 → 21 with "Building 08 placed · 4 × 3″" and the catalogue showing BUILDING 08 / On board 21. Screenshots confirm the top-down view intact with nothing drawn after Escape, and the new structure present after the control drag. **Observation:** Escape also returns the editor from BUILD to SELECT, matching M02-07. Evidence: `2026-09-16T18-01-59-539Z/M06-08-*`.
 
 ### M06-06 — Type colours
 - **Tests:** The shared type palette and per-object colour overrides.
@@ -424,8 +479,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Changing "Barrier type color" recolours every barrier that has no custom colour
   2. The barrier with a custom colour keeps it, and "Use type color" returns it to the shared colour
   3. Each colour change is undoable
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Changing the Barrier type colour (`#d5c080` → `#33ddff`) recoloured Barrier 02, which carries no override (stored `null`), while Barrier 01 kept its custom `#ff33aa` — visible in the screenshot as a cyan barrier beside an amber-pink one, with the catalogue swatch cyan. "Use type color" dropped the override (`#ff33aa` → `null`, "Board updated"), and Undo restored both the shared colour and, separately, the override. **Correction recorded in-run:** my first attempt at "Use type color" did nothing because the step never expanded "Dimensions & appearance"; the control was present, visible and enabled once revealed — my miss, not a missing control. Evidence: `2026-09-16T18-01-59-539Z/M06-06-*`.
 
 ## B07 — Selection, transforms and structure inspector
 
@@ -437,8 +492,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Clicking a structure on the canvas opens the Structure inspector, and hovering shows its name and size label
   2. The Structures "On board" list selects without closing the panel, and a Build-mode click on a structure switches to Select and selects it
   3. Clicking empty board or "Close Structure" deselects and closes the inspector
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** A canvas click opened the inspector for "Building 08 · Building · 4 × 3″ / 3″ H", and hovering another structure showed the label "Barrier 02 6 × 2″ · 1″ H". Selecting Barrier 02 from the Structures "On board" list switched the inspector to it **without closing the panel** (screenshot shows the row highlighted, the panel open, and the barrier rendering in its custom colour), and a Build-mode click on a structure returned the editor to SELECT with it selected. Clicking empty board at cell 1,5 cleared the selection and closed the inspector; "Close Structure" (probe: count 1, visible, enabled) did the same, verified in a corrective step. **Correction recorded in-run:** my first close-button step reported no inspector and so proved nothing, and my probe had been reading the Opacity field rather than Name — identity in those steps is evidenced by the inspector summary text. Evidence: `2026-09-16T18-01-59-539Z/M07-01-*`.
 
 ### M07-02 — Marquee and multi-select
 - **Tests:** Box selection, Shift behaviour and select-all.
@@ -448,8 +503,30 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. A marquee drag selects the structures and markers inside it, never elements, with the "n selected" counter
   2. Shift+click toggles an object, and Shift+drag adds to the selection with the ADD counter
   3. Ctrl+A selects every structure and marker and shows the "N selected" inspector
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Harness failure, not an app defect. The camera was on **ISO**, not top-down, so one of my three fixed calibration sample points (980,300) fell outside the isometric board diamond and read "X — Y —". Calibration returned `null`, every computed screen point was `null`, and the marquee drag, both Shift-clicks and the empty-board click acted on nothing — they reported "no selection" because nothing happened, not because the app failed. Only Ctrl+A, which needs no coordinates, did anything real, and it correctly selected **22 objects** ("22 selected · 22 objects selected", matching the board's 22 structures / 0 markers). My selection-count regex was also faulty, scraping the panel id to report "522". Re-run appended as M07-09. Evidence: `2026-09-16T18-01-59-539Z/M07-02-*`.
+
+### M07-09 — Marquee and multi-select (corrected run)
+- **Tests:** Re-run of M07-02 with the top-down camera forced and calibration verified before use.
+- **Precondition:** Top-down camera forced and calibration verified; re-run of M07-02, whose coordinate mapping failed in the isometric view.
+- **Related:** M07-02
+- **Checks:**
+  1. A marquee drag selects the structures and markers inside it, never elements, with the "n selected" counter
+  2. Shift+click toggles an object, and Shift+drag adds to the selection with the ADD counter
+  3. Ctrl+A selects every structure and marker and shows the "N selected" inspector
+- **Status:** BLOCKED
+- **Result:** Second harness failure on this mission, again mine. A diagnostic trace settled the cause: "Top down" works (ISO → TOP, `aria-pressed=true`), and then **"Reset camera" returns the view to ISO** (TOP → ISO). My step clicked Top down *and then* Reset camera, undoing the view it had just set, so calibration again ran in the isometric projection where a fixed sample point falls outside the board diamond. The marquee and Shift-click steps were no-ops on nothing; the app behaved correctly throughout. With top-down actually applied, all 16 sampled grid points land on the board. Re-run appended as M07-10. Evidence: `2026-09-16T18-01-59-539Z/M07-09-*`.
+
+### M07-10 — Marquee and multi-select (second corrected run)
+- **Tests:** Re-run with the CAMERA readout asserted as TOP, no Reset camera call, and calibration verified on a real cell.
+- **Precondition:** Camera readout asserted as TOP without using Reset camera, and calibration verified on a real board cell; re-run after two harness failures.
+- **Related:** M07-02, M07-09
+- **Checks:**
+  1. A marquee drag selects the structures and markers inside it, never elements, with the "n selected" counter
+  2. Shift+click toggles an object, and Shift+drag adds to the selection with the ADD counter
+  3. Ctrl+A selects every structure and marker and shows the "N selected" inspector
+- **Status:** PASSED
+- **Result:** A marquee begun on empty board at cell 0,4 drew a selection box with the live counter **"7 selected"** (visible in the screenshot with seven structures highlighted), and released to exactly 7 selected. That reconciles precisely with stored geometry: **7 structures intersect** the box while only 4 are fully enclosed — the app selects by intersection, so my containment predicate was the wrong model, not a defect. Positions were byte-identical before and after, so the marquee selected without moving anything. Shift+click toggled membership 7 → 6 → 7. Ctrl+A reported "22 objects selected" against a board of exactly 22 structures, and Escape cleared it. **Scope limitation:** this board has 0 markers and 0 elements, so "includes markers, never elements" could not be exercised — carried to the marker missions in B10. **Harness corrections:** two earlier attempts were voided by my errors (calibration run in isometric after "Reset camera" undid top-down; then a marquee started inside Building 06 at cell 3,2, which picked the structure up). Mapping rebuilt from 72 spread samples by least squares, verified exact on 8/8 cells. Evidence: `2026-09-16T18-01-59-539Z/M07-10-*`.
 
 ### M07-03 — Moving structures
 - **Tests:** Drag, nudge, position fields and group offset.
@@ -459,8 +536,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Dragging moves the building; an invalid destination previews red and the move is refused
   2. Arrow keys from canvas focus nudge by 1″ with Snap on and ¼″ with Snap off; Position X and Y fields move it exactly
   3. For a multi-selection, Offset X/Y plus "Apply movement" moves every item together
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Dragging moved Building 03 from x 31, y 8 to x 29, y 16 ("Selection moved"). Dragging it onto occupied cell 6,10 was refused with "Structures cannot overlap. Place them edge to edge to join.", the structure stayed put and every board position was byte-identical afterwards. Arrow nudging respected snap exactly: **1″ per press with snap on** (29,16 → 30,17) and **0.25″ with snap off** (30 → 30.25). Inspector Position fields placed it at exactly 29,19. A 7-object selection with Offset X/Y = 1,1 and "Apply movement" moved all seven by precisely +1,+1 (Roads 01 4,3→5,4; Rivers/lakes 01 11,3→12,4; Woods 01 18,3→19,4; Building 01 4,8→5,9; Ruins 01 11,8→12,9; Scatter 01 18,8→19,9; Roads 02 4,8→5,9), confirmed in the screenshot. *Instrument note:* my snap probe string reads "ONCAMERA"/"OFFCAMERA" (regex captures the next label), so snap state is evidenced by the measured nudge deltas. Evidence: `2026-09-16T18-01-59-539Z/M07-03-*`.
 
 ### M07-04 — Resize and structure type
 - **Tests:** Footprint fields, bounds and changing type.
@@ -470,8 +547,19 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Footprint width and depth, and Woods diameter for woods, resize to whole inches, even with Snap off
   2. A size that would overlap or leave the board is refused with a notice and the field reverts
   3. Changing "Structure type" applies valid changes; an invalid one is refused and reverts
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. Interaction 9 called a panel helper with an accessible name that does not exist in this build ("Toggle Structures"), so the action timed out and errored, and an errored interaction makes a mission un-PASSable. Nothing was committed by the failed step; the board was verified unchanged afterwards (22 structures, original geometry, SNAP ON). Evidence gathered before the error still stands and is re-proven below. Re-run as M07-04A.
+
+### M07-04A — Resize and structure type (re-run of M07-04)
+- **Tests:** Footprint fields, bounds and changing type.
+- **Precondition:** Board loaded with the sample structures; Structures panel reachable and the On board tab listing all 22 structures.
+- **Related:** L03-03, M07-04
+- **Checks:**
+  1. Footprint width and depth, and Woods diameter for woods, resize to whole inches, even with Snap off
+  2. A size that would overlap or leave the board is refused with a notice and the field reverts
+  3. Changing "Structure type" applies valid changes; an invalid one is refused and reverts
+- **Status:** PASSED
+- **Result:** Footprint width 6→5 and depth 4→3 applied exactly, each with notice "Footprint resized". With the readout showing SNAP OFF, a typed 3.5 still produced a whole-inch 4 × 3, so footprint fields round to whole inches independently of grid snapping. Woods 01 exposes a single "Woods diameter" field and no "Footprint depth" field at all; typing 6 resized it 4 × 4 → 6 × 6, staying square, and undo restored it. Both rejection causes behaved identically and correctly: width 200 on a 36″ board was refused with "Keep the entire footprint inside the board." leaving 4 × 3 with the field reverting to 4; widening Building 01 to 8 into Ruins 01 was refused with "Structures cannot overlap. Place them edge to edge to join." leaving 6 × 4 with the field reverting to 6. Type changes: Container 01 → Building applied ("Board updated") and recomputed height 2 → 3 = floors × 3; retyping the ground-layer Roads 02, which lies exactly beneath Building 01 and overlaps it legally only because ground layers are exempt from the overlap rule, as Container was refused with the overlap notice, leaving the stored type "road" and the Structure type select reverted to "Roads" — verified specifically, since a refused change leaves board state untouched and need not have re-rendered. Observation, not a defect: a type change preserves the structure's height rather than adopting the new type default (a height-2 container retyped as a wall stayed 2 despite the wall default of 3); `editor.ts:51` recomputes height only for buildings, which is what upholds the persistence invariant that a building's height equals floors × 3. Board restored to starting geometry; no console or network diagnostics.
 
 ### M07-05 — Floors, opacity and colour
 - **Tests:** Building floors and appearance controls.
@@ -481,8 +569,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Decrease/Increase floors and Total floors set floors 1–12, height stays floors × 3, and the buttons disable at the limits
   2. Floor controls are disabled or limited to 1 for ground layers
   3. Opacity moves 10–100% in steps of 5; Structure color sets a custom colour and "Use type color" appears; Active floor selection sets aria-pressed
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Floors: Increase took Building 03 from 1 to 3 floors with the height tracking floors × 3 throughout (3″ → 9″), and Decrease returned it to 2 floors / 6″. Typing 20 into Total floors was capped by the field maximum of 12, giving 12 floors / 36″ with Increase disabled at the limit; back at 1 floor / 3″ Decrease was disabled, as it also was on entry. The floor tab strip grew to twelve tabs, and selecting floor 2 left exactly one tab reporting aria-pressed true. Ground layers: Roads 02 had both floor buttons disabled and its Total floors field capped at a maximum of 1, held at a single floor. Opacity: the range is declared min 10, max 100, step 5; setting 50 stored 0.5 and restoring 100 stored 1. Colour: Structure color stored #ff8800 and raised the "Use type color" button; pressing it cleared the custom colour to null, removed the button, and returned the swatch to the type colour #65cbd1. Instrument caveat, stated rather than hidden: Playwright refuses an out-of-range fill on a range input ("Malformed value"), so the below-minimum test drove the slider with a dispatched input/change event instead of a real drag — the app still clamped to 10% (stored 0.1), but that single sub-step was not a pure user gesture; every other opacity change was a genuine field interaction. Board restored to 1 floor, 3″, opacity 1, no custom colour. No console or network diagnostics.
 
 ### M07-06 — Inspector content and disclosures
 - **Tests:** The Structure inspector's summary and attached-elements list.
@@ -491,8 +579,8 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The TYPE and SIZE summary matches the building, and Dimensions & appearance expands with all fields
   2. The Attached elements list shows each element with floor and side, and clicking one selects it
   3. The leader line from the structure to the inspector is drawn while selected
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** The precondition was built rather than assumed — the board held no elements, so Building 01 was raised to 2 floors (height 6 = floors × 3) and given two children by canvas click in ATTACH ELEMENT mode: a Doorway on the south edge (local 3.5, 4) and a Window on the east edge (local 6, 1.5), each confirmed by the "ATTACH ELEMENT / doorway" and "ATTACH ELEMENT / window" mode badges read before the click and the notices "Doorway added" / "Window added". Building 01 hosted rather than Building 03 because the leader path's endpoint revealed the inspector's left edge at canvas x ≈ 1003, and Building 03 maps to sx 1005–1040 — underneath the panel. Check 1: the summary read "TYPE Building SIZE 6 × 4″ / 6″ H", matching stored state exactly, and Dimensions & appearance expanded to expose Position X/Y, Footprint width/depth, Total floors, Opacity, Structure color and the Structure type select. Check 2: the Attached elements list showed "Doorway Floor 2 · south" and "Window Floor 2 · east", matching stored state, and clicking the Window entry switched the panel to "Structure element" with a ← Building 01 back link, Element type Window, Edge East, Local position 6, 1.5″, Floor 2. Check 3: with the structure selected the leader line was drawn and visible on both measurements — a three-segment path from the anchor dot at (507.4, 271.3) to the inspector edge — and selecting the child element removed it entirely, which is by design since `SelectionGuides` renders only for a single selected structure. Observation, not a defect: Increase floors also moves the active floor to the new top floor (`Inspector.tsx:17`), so the doorway started immediately afterwards attached to floor 2 rather than floor 1; the two children therefore share a floor and differ by side. Correction recorded in the open: check 2 first scored FAILED from my own over-specific predicate demanding "Floor 1", and was re-assessed against the check's actual wording — floor and side shown per element, and clicking one selects it — not weakened. Board state deliberately left changed for later batches: Building 01 now has 2 floors with a doorway and a window, which B09 needs. No console or network diagnostics.
 
 ## B08 — Join, duplicate, clipboard, delete and mixed history
 
