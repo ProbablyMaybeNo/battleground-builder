@@ -826,8 +826,14 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Units, Teams, Equipment, Stats and Factions switch with counts and aria-pressed, and each shows "No … yet. Use + to add one."
   2. Search filters when Enter is pressed or focus leaves the field (record that it does not filter while typing), and no results shows "No matches…"
   3. The search query is remembered per category while the panel stays open
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Precondition verified read-only before starting: IndexedDB `nexus.content.v1` held no library record, so every category was genuinely empty.
+  - **Check 1:** choosing Units, Teams, Equipment, Stats and Factions in turn made each the only category with `aria-pressed=true` and revealed exactly its own section. Every count read 0, and each showed its empty state: "No units yet. Use + to add one.", "No teams yet…", "No equipment yet…", "No stats yet…", "No factions yet…".
+  - **Setup (recorded):** search needs items, so two stats, "Search alpha" and "Search beta" (0–5), were created through the New Stat dialog. Each reported "Content library saved." and was stored in IndexedDB.
+  - **Check 2:** search filters only when the query is committed, and **as recorded, it does not filter while typing**. With "alpha" typed but uncommitted the list still showed both, and Enter filtered it to Search alpha. Typing "beta" left that result until Tab moved focus away, which then filtered to Search beta. "zzz" emptied the list and showed "No matches. Clear the search to see all items."
+  - **Check 3:** Stats searching "alpha", then Factions, showed an empty search. After "fac" was committed in Factions, returning to Stats restored "alpha" (list still filtered), and returning to Factions restored "fac". Both queries were then cleared.
+
+  **Observation from the code, not exercised live:** the queries are held in module state (`libraryUiState`), so they should also outlive closing and reopening the panel until a page reload. No console, page or network diagnostics. **Library carried forward:** stats Search alpha and Search beta (0–5); nothing else. Evidence: `2026-09-16T18-01-59-539Z/M11-01-*`.
 
 ### M11-02 — Stats
 - **Tests:** The stat lifecycle and validation.
