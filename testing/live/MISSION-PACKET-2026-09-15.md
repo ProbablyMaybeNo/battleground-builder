@@ -730,8 +730,22 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Moving the building carries all its elements with it
   2. A resize that would push an interior element outside is refused with a notice
   3. After a reload every element can be reselected on its original floor and side
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Host was Building 01 at 5,9 (6 × 4, two floors). Its 10 children cover all three kinds: edge elements on both floors, an interior wall, and three openings hosted on that wall.
+  - **Check 1:** element coordinates are parent-relative, so storage alone cannot prove they travel with the building. The instrument was the **on-screen centre of each selected element's scene label**, measured before and after the move. Position X = 4 and Position Y = 8 moved Building 01 to 4,8 ("Board updated" each). The labels of the edge access point, the interior wall and the wall-hosted doorway each shifted by exactly **−17.5, −17.5 px**: one inch west and one inch north at this view's 17.5 px/inch, identical for all three. All 10 children still reference Building 01 with unchanged local floor, side, position, length and wall link, and the element count stayed at 11.
+  - **Check 2:** `resize` scales interior *positions* but not element *lengths*, and attached openings re-glue to their wall. The 3″ interior wall therefore fits any width ≥ 3, which makes a width of **2** the smallest resize that must fail. Typing 2 into Footprint width was refused with "This resize would push an interior element outside the building." The field reverted to 6, and the host and every child are byte-identical to before.
+  - **Check 3:** after a full page reload Building 01 returned with the same 10 element ids. Each one was reselected through Attached elements and matched its pre-reload record on:
+    - the list row (floor and side)
+    - the inspector name
+    - the floor: the editable field, or "N · follows wall" for the three wall-hosted openings
+    - the edge side or interior orientation
+    - the local position
+
+    The set spans the floor-2 south doorway, east window and north QA window; the floor-1 access point, east doorway and west exterior wall; and the interior wall with its doorway / doorway / window.
+
+  One console warning (the `THREE.Clock` deprecation on scene re-init after the reload) was reviewed. **Board carried forward:** 23 structures, 11 elements, 2 markers. Building 01 is now at **4,8** (Roads 02 stays at 5,9 beneath it), and the reload left the camera in ISO. Evidence: `2026-09-16T18-01-59-539Z/M09-05-*`.
+
+**B09 complete (2026-09-17):** `M09-01 P, M09-02 P, M09-03 P, M09-04 P, M09-05 P`, with no application defects. One observation worth a product decision came out of it, S9: Save element overwrites the named browser save.
 
 ## B10 — Board objects and deployment zones
 
