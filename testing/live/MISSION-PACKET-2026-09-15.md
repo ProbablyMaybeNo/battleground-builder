@@ -866,8 +866,14 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. New faction saves with name and colour, and Edit changes both
   2. Deleting a faction used by a unit or team is refused with the reason
   3. An unused faction deletes
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** New Faction saved "Red Legion" #cc2222. Edit opened "Edit Faction" pre-filled with Red Legion / #cc2222. Changing both fields updated the *same id* to "Crimson Legion" #aa1144 (row "Crimson Legion #aa1144"), with the count still 1.
+  - **Setup (recorded):** factions "Blue Order" #2255cc and "Green Watch" #22aa55 were created. Unit profile "Stat user" got Crimson Legion. Team "Faction team" (empty roster, valid per `parseTeam`) got Blue Order. Both references were confirmed in IndexedDB.
+  - **Check 2:** deleting Crimson Legion (**unit** reference) and deleting Blue Order (**team** reference) were each refused with "This faction is used by a unit or team. Remove those references first.", and both stayed stored. The second alert was freshly raised, because a successful deletion had cleared the alert list just before.
+  - **Check 3:** deleting the unused Green Watch removed it from the list and storage, with "Template removed."
+
+  **Observation for Ross, not a defect:** a refused delete does not clear the previous success message. After the Blue Order refusal the panel showed "Template removed." directly above "This faction is used by a unit or team…", which reads as contradictory. No console, page or network diagnostics. **Library carried forward:** stats Search alpha, Vitality, Range test; factions Crimson Legion, Blue Order; unit Stat user (Crimson Legion); team Faction team (Blue Order, empty). Evidence: `2026-09-16T18-01-59-539Z/M11-03-*`.
 
 ### M11-04 — Library files
 - **Tests:** Save, export and import of the library.
