@@ -974,8 +974,24 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Slot capacities add and remove, and each capacity number saves
   2. Loadout items add with quantity and remove; "Add loadout item" is disabled when no equipment exists
   3. The Loadout preview shows total points and stat bonuses, or "Unavailable until valid" for an invalid loadout
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. Interaction 1 threw looking for the field "hand capacity". **Cause:** renaming a slot rebuilds the slots object as `{...slots}` minus the old key plus the new key, so a **renamed slot moves to the end of the key order** and later rows shift up. The script renamed rows by fixed index, so the names became `["slot 2", "body", "spare"]` and no slot was ever called "hand". An errored interaction makes a mission un-PASSable. Nothing was saved (the dialog was still open; stored slots and loadout stayed empty), and the half-edited draft was discarded by unmounting the panel. **App behaviour recorded, not a defect:** renaming a slot capacity moves that row to the bottom of the list. Re-run as **M12-02A**.
+
+### M12-02A — Slots and loadout (re-run of M12-02)
+- **Tests:** Slot capacities, loadout items and the preview.
+- **Precondition:** Profiles and equipment items exist; QA Ranger Copy has no slots or loadout.
+- **Related:** M12-02, L06-05
+- **Checks:**
+  1. Slot capacities add and remove, and each capacity number saves
+  2. Loadout items add with quantity and remove; "Add loadout item" is disabled when no equipment exists
+  3. The Loadout preview shows total points and stat bonuses, or "Unavailable until valid" for an invalid loadout
+- **Status:** PASSED
+- **Result:** Subject "QA Ranger Copy" (base cost 99). Each rename resolved its row by reading current names first, and every rename landed at index 0, exactly as the reordering predicts.
+  - **Check 1:** three presses of Add slot capacity created slot 1/2/3 at capacity 1. Renaming to body, hand and spare with 2, 3 and 1 stored `{body: 2, hand: 3, spare: 1}`. Removing the spare row stored `{body: 2, hand: 3}`.
+  - **Check 2:** the first Add loadout item inserted the library's first equipment at quantity 1. Light armor ×2 and Training rifle ×3 both saved with quantities, and removing the rifle left Light armor ×2. For the **no-equipment** clause the library was exported, an equipment-free copy of that export was imported (0 equipment), and New Unit then showed **"Add loadout item" disabled** with "No equipment assigned to this unit." Re-importing the export restored the library **byte-identically**.
+  - **Check 3:** base 99 + Light armor ×2 + Training rifle ×3 at 5 pts each read **"Total points: 124"** and **"Stat bonuses: Armor +2"**; after removing the rifle, "Total points: 109". For the invalid case a draft was left holding a new "Loadout probe" item (Close keeps drafts), that equipment was deleted, and reopening showed **"Total points: Unavailable until valid"**. Removing the orphaned row restored 109 and saved.
+
+  **Observation for Ross, not a defect:** the orphaned row still rendered a *selected* option — the library's first item, "File test gear · equipment" — because the select's value matches no option while the draft still references the deleted id, and its remove button degrades to the generic "Remove item from loadout". Only the preview reveals the problem. No console, page or network diagnostics. **Carried forward:** QA Ranger Copy has slots `{body: 2, hand: 3}` and loadout Light armor ×2. Evidence: `2026-09-16T18-01-59-539Z/M12-02-*`, `M12-02A-*`.
 
 ### M12-03 — Equipment
 - **Tests:** Equipment fields, kinds and deletion protection.
