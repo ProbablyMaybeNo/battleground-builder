@@ -806,8 +806,15 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The "On board" list selects each marker, and the view resets to Add when the panel reopens
   2. Duplicate creates an independent marker, and Delete removes one
   3. Undo restores a deleted marker exactly once
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** every one of the seven On board rows selected its own marker, in board order. The inspector opened "Board object" with the matching name and position (Terminal 30,24; Point of interest 16,24; Objective 8,30; Terminal 13,31; Point of interest 15,31; Loot QA 35,0; Deployment zone 20,30). The clicked row was the only one with `aria-pressed=true`, and the editor stayed in SELECT. With On board active, closing Objects from the rail and reopening it showed **Add=true / On board=false**, because the view lives in component state and resets on remount.
+  - **Check 2:** Duplicate on the Point of interest at 15,31 created "Point of interest copy" with its own id at 16,31, one inch east (the first free offset `duplicate()` tries). It selected the copy and reported "Selection duplicated into free space". Renaming the copy "POI copy edited" and moving it to y 34 changed **only the copy**, and the original stayed at 15,31 with the same name, size and colour. Delete on the Terminal at 13,31, after its inspector confirmed the position, removed exactly that marker (8 → 7). It added nothing, left every other marker unchanged, closed the inspector and reported "1 selected object deleted".
+  - **Check 3:** a single Undo restored the Terminal **exactly once**: 7 → 8, id present once, notice "Undone". Its type, name, position, size, colour and **full 4,000-character note** were identical to before the delete, and the whole marker list matched the state just before Delete. After a full reload the board held 8 markers with 8 unique ids and exactly one Terminal at 13,31, content unchanged.
+
+  One console warning (the `THREE.Clock` deprecation after the reload) was reviewed. **Board carried forward:** 23 structures, 11 elements, 8 markers, including "POI copy edited" at 16,34. Evidence: `2026-09-16T18-01-59-539Z/M10-03-*`.
+
+**B10 complete (2026-09-17):** `M10-01 P, M10-02 B, M10-03 P, M10-02A P`. The one block was my own harness error, and its re-run passed. There are still no application defects in the campaign.
 
 ## B11 — Library: navigation, stats, factions and files
 
