@@ -918,8 +918,28 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Add test content" adds Team Alpha and Team Bravo, stats, factions, equipment, profiles and board examples, with the ready notice
   2. The board examples arrive as one undoable commit
   3. Clicking again adds no duplicates; during a battle the button is disabled
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** **Precondition gap, handled as recorded setup:** this board already held every structure kind and marker type, so the board examples would have been a no-op. The board's only Scatter ("Scatter 01") and only Loot marker ("Loot QA") were deleted first.
+  - **Check 1:** Add test content reported "Test content ready: Team Alpha, Team Bravo, library entries, checks and board objects." with no alert. The library gained:
+    - teams Team Alpha and Team Bravo
+    - stats Health, Armor and Move
+    - factions Alpha and Bravo
+    - equipment Training rifle, Light armor and Field kit
+    - profiles Alpha and Bravo Leader / Trooper / Scout
+
+    Every existing entry was kept. Saved checks went 0 → 4 (Opposed check, Roll-under check, Success-counting pool, Summed roll-over). On the board it filled **exactly the two gaps**, with "Test Scatter" (`example.structure.scatter`) and "Test Loot cache" (`example.marker.loot`), and the notice "Test board examples added. Undo available."
+  - **Check 2:** **one Undo removed both examples together**, leaving the board byte-identical to just before, and one Redo restored both, byte-identical to just after. The library (not part of board history) was unaffected.
+  - **Check 3:** a second press left the library byte-identical (one Team Alpha, one Team Bravo, all ids unique), the board byte-identical, and saved checks unchanged. In Battle, "Faction team" was deselected, Team Alpha and Team Bravo (each "4 units · 90 points / 100") were chosen, and Begin setup opened BATTLE SETUP. Library → Test content then showed **Add test content disabled** with "Return to board editing to add examples." After Back to board editor the button was enabled again and the hint was gone.
+
+  No console, page or network diagnostics. **Carried forward:**
+  - Board: 23 structures and 8 markers, including the two test examples.
+  - Library: stats 6, factions 4, equipment 4, profiles 7, teams 3.
+  - Saved checks: 4.
+  - Battle: per source (`battle.stop()` keeps `setup`; not yet checked live), Back to board editor *pauses* the Team Alpha vs Team Bravo setup rather than discarding it, so B14 should expect a resumable setup.
+
+  Evidence: `2026-09-16T18-01-59-539Z/M11-05-*`.
+
+**B11 complete (2026-09-17):** `M11-01 P, M11-02 F (✅ CLEARED — plan mismatch), M11-03 P, M11-04 B (environment — Chrome download crash, fixed), M11-05 P, M11-04A P`. No application defects.
 
 ## B12 — Library: units, equipment, weapons and teams
 
