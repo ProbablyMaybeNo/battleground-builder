@@ -773,8 +773,30 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Name, Position X/Y and Marker color apply, and positions clamp inside the board
   2. Objective diameter and Zone width/depth apply within their limits
   3. Marker notes accept text up to the 4000-character cap and survive a reload
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. Interaction 7 (the notes cap) threw inside its step. The script found the Notes `<details>` with `filter({ has: page.locator('.inspector summary') })`, but a has-locator is evaluated *relative to each candidate* `<details>`, so a selector starting from the `.inspector` ancestor can never match inside it. `locator.evaluate` timed out after 10 s before anything was clicked or typed. The pre-flight had probed the Notes summary itself but not the details filter built on it. An errored interaction makes a mission un-PASSable, so it is closed BLOCKED.
+
+  Before the error, checks 1 and 2 were fully exercised and assessed PASSED:
+  - **Check 1:** rename, Position 18,33, the 99 / −4 clamps to 35 / 0, and colour #ff3399.
+  - **Check 2:** Objective diameter max 6 with 10→6 and 0.1→0.25; zone width max 16 and depth max 6, with 40→16, 0→1 and 20→6.
+
+  The failed step changed nothing (the Terminal note stayed empty). The attempt left the Loot cache as "QA cache" at 35,0 in #ff3399, with the objective and zone restored. Re-run as **M10-02A**.
+
+### M10-02A — Marker inspector (re-run of M10-02)
+- **Tests:** Every marker field and its limits.
+- **Precondition:** One of each marker type placed; the Loot cache is "QA cache" at 35,0 from the M10-02 attempt.
+- **Related:** M10-02, L05-01, L05-02
+- **Checks:**
+  1. Name, Position X/Y and Marker color apply, and positions clamp inside the board
+  2. Objective diameter and Zone width/depth apply within their limits
+  3. Marker notes accept text up to the 4000-character cap and survive a reload
+- **Status:** PASSED
+- **Result:** Fixed harness: the Notes `<details>` is located relative to its own summary, and that exact locator was pre-flighted. Markers were chosen from Objects → On board by board order and confirmed through their Position fields, because two Terminals and two Points of interest share names.
+  - **Check 1** (the Loot cache): Name "Loot QA" applied on Enter. Position X 18 / Y 33 moved it to 18,33. **Typing 99 into Position X settled the field on 35 and stored x 35** (36″ board − 1″ marker), and **typing −4 into Position Y settled on 0 and stored y 0**. Filling Marker color with #33ccff changed the stored colour from #ff3399, and the On board colour dot renders rgb(51, 204, 255).
+  - **Check 2:** for the Objective at 8,30, Objective diameter declares min 0.25 and max 6, i.e. min(36−8, 36−30). 5 stored 5 × 5, **10 clamped to 6 × 6, 0.1 clamped to 0.25 × 0.25**, and 3 restored 3 × 3. Width and depth always moved together. For the Deployment zone at 20,30, Zone width declares max 16 and Zone depth max 6, both min 1. Width 8 / 40 / 0 stored 8 / 16 / 1, depth 4 / 20 stored 4 / 6, and the zone was restored to 5 × 3.
+  - **Check 3:** the Terminal at 13,31's Notes field declares maxlength 4000. A 3,990-character paste was accepted in full, and **typing 20 more characters on the keyboard stopped at exactly 4,000**: only the first 10 were accepted, and the field ends "QA note 0285. 0123456789". The stored note is 4,000 characters, byte-identical to the paste plus those 10. After a full reload both the stored note and the reopened Notes field are still 4,000 characters and identical.
+
+  One console warning (the `THREE.Clock` deprecation after the reload) was reviewed. **Board carried forward:** 23 structures, 11 elements, 7 markers. The Loot cache is "Loot QA" at 35,0 in #33ccff, the Terminal at 13,31 carries a 4,000-character note, the Objective is 3 × 3 and the zone 5 × 3. Evidence: `2026-09-16T18-01-59-539Z/M10-02-*`, `M10-02A-*`.
 
 ### M10-03 — Objects list, duplicate and delete
 - **Tests:** Managing markers from the list.
