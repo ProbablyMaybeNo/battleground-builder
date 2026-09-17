@@ -757,8 +757,13 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Objective, Terminal, Point of interest and Loot cache place by click with updated counts
   2. Deployment zone places by left-drag with a labelled size, and "Objective diameter" appears only in Place mode with Objective chosen
   3. A marker outside the board is refused with "Keep markers inside the board."
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Placements went onto empty ground chosen from a stored occupancy map. Aim used two regional mappings fitted to exact readout crossings: the bottom band (80/80 boundary probes within 0.2″) and the east edge (24/24). A place gesture only draws its preview while the button is held, so each click held, nudged 1 px to read the live label, then released.
+  - **Check 1:** each of Objective, Terminal, Point of interest and Loot cache placed at the clicked cell, anchored top-left. The Objective went to 8,30 as a 3 × 3 (default diameter); Terminal to 13,31; Point of interest to 15,31; Loot cache to 17,31. Each previewed "W × D″ · RELEASE TO PLACE" and reported "‹name› placed". Each catalog count rose by exactly one (Objective 00→01, Terminal 01→02, Point of interest 01→02, Loot cache 00→01). The status bar rose by one per placement (25→29 objects), and the On board tab went from 2 to 6.
+  - **Check 2:** with Deployment zone chosen, a left-drag from cell 20,30 to 24,32 showed the live label "5 × 3″ · RELEASE TO PLACE". It placed a 5 × 3 zone at 20,30 ("Deployment zone placed", count 00→01), which then keeps a "Deployment zone 5 × 3″" scene label. **"Objective diameter"** (value 3) appeared only in Place mode with Objective chosen. It was hidden in Select mode and with Terminal, Point of interest, Loot cache and Deployment zone chosen.
+  - **Check 3:** an Objective anchored in the last column at cell 35,13 would span to 38″ on a 36″ board. It previewed "3 × 3″ · OVERLAP / OUTSIDE BOARD", and on release was refused with "Keep markers inside the board.", replacing the previous notice. Nothing was created and the Objective count stayed 01. The toolbar Select button then left Place mode with exactly 5 markers added.
+
+  **Observation, not a defect:** single-cell markers and dragged zones clamp every corner into the board, and a press that starts off the board is ignored. An objective wider than the space left before the edge is therefore the only click route to this refusal. No console, page or network diagnostics. **Board carried forward:** 23 structures, 11 elements, 7 markers: Terminal 30,24; Point of interest 16,24; Objective 8,30; Terminal 13,31; Point of interest 15,31; Loot cache 17,31; and Deployment zone 20,30 (5 × 3). Evidence: `2026-09-16T18-01-59-539Z/M10-01-*`.
 
 ### M10-02 — Marker inspector
 - **Tests:** Every marker field and its limits.
