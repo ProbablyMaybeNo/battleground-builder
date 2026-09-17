@@ -882,8 +882,34 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Save library confirms, and the library survives a reload
   2. Export JSON downloads `nexus-content-library.json`, and its contents match the lists
   3. Import JSON round-trips, and a malformed file is refused without changing the library
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** **Environment failure, not attributed to the application (cause since found and fixed; see M11-04A).**
+  - **What happened:** interaction 4 pressed Export JSON, and 2.8 s later the Chrome **browser process** crashed. A Crashpad dump was written in the same second, followed by `page-closed` and the harness's `download.saveAs` failing. No "Page crashed" diagnostic appeared, so it was not a renderer crash.
+  - **Before the crash:** check 1 was fully exercised and assessed PASSED. A setup step created equipment "File test gear" so every category held an entry. Save library confirmed "Content library saved.", and after a reload the counts matched and the stored document was byte-identical.
+  - **Afterwards:** checks 2–3 did not run, and the library was unchanged apart from the setup equipment.
+
+  **Diagnosis:**
+  1. The app was cleared first. A **synthetic blob download with no app code** crashed the relaunched browser identically, while the same Chrome build (153.0.8010.48) had downloaded the board export twice in M05-03 yesterday.
+  2. Two hypotheses were disproved: an explicit, existing `downloadsPath` still crashed, and `History` passed `integrity_check`.
+  3. On a **brand-new throwaway profile**, download → close → relaunch → download reproduced the crash with its own dump. Deleting the stale `downloads` rows cured it.
+  4. **Mechanism (Chrome 153 + Playwright 1.63):** a persistent profile relaunched after a Playwright download crashes on its next download, because `History` still lists downloads whose `playwright-artifacts-*` folder Playwright deleted when the earlier browser closed. This run's browser had been relaunched after the IDE crash, with M05-03's two download rows still in History.
+  5. **Fix:** those rows were cleared (History backed up first). Two synthetic downloads then succeeded, and the cleanup is now automatic in the reattach procedure. Re-run as **M11-04A**.
+
+### M11-04A — Library files (re-run of M11-04)
+- **Tests:** Save, export and import of the library.
+- **Precondition:** Library with at least one of each category (File test gear equipment exists from M11-04); downloads proven working in the relaunched browser.
+- **Related:** M11-04
+- **Checks:**
+  1. Save library confirms, and the library survives a reload
+  2. Export JSON downloads `nexus-content-library.json`, and its contents match the lists
+  3. Import JSON round-trips, and a malformed file is refused without changing the library
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** Save library confirmed "Content library saved." with no alert. After a full reload the Library reopened with counts Units 1 / Teams 1 / Equipment 1 / Stats 3 / Factions 2, lists matching storage, and a stored document byte-identical to the one present at Save.
+  - **Check 2:** Export JSON downloaded exactly one file, **`nexus-content-library.json`** (1,891 bytes; the harness adds a timestamp prefix), with "Content library exported." Its contents by category match the on-screen lists exactly, and the file is byte-for-byte the stored library document.
+  - **Check 3:** the round trip was made non-trivial. After "Faction team" was deleted, importing the export reported "Validated and imported content library.", restored the team, and left the stored library byte-identical to the export. **Truncated JSON** was refused with "That file is not valid JSON.", and **well-formed JSON with the wrong schema** was refused with `$.schema: expected "nexus.game_library"`. Both left the library unchanged. Import files were set directly on the hidden "Import content JSON" input, because the visible button opens the OS file picker.
+
+  One console warning (the `THREE.Clock` deprecation after the reload) was reviewed. Library unchanged across the mission. Evidence: `2026-09-16T18-01-59-539Z/M11-04-*`, `M11-04A-*`, and the export `1789668254816-nexus-content-library.json`.
 
 ### M11-05 — Add test content
 - **Tests:** The built-in example content button.
