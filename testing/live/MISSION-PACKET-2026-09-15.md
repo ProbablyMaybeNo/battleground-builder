@@ -951,8 +951,20 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Profile name, faction, per-stat values, tags and base point cost save and show in the row summary
   2. Token appearance: Circle diameter; Rectangle width and depth; silhouette; facing 0–359; colour. Switching back to Circle clears depth
   3. Duplicate creates "… Copy", and editing the copy leaves the original unchanged
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — 🔴 CONFIRMED application defect (low severity)
+- **Result:** **Defect D1: number fields store and display floating-point noise.** Typing **1.4** into the step-0.1 *Base diameter* field showed **`1.4000000000000001`**, and the profile saved `baseDiameter: 1.4000000000000001`. Reopening Edit shows "1.4000000000000001 in" (screenshot `M12-01-0008-after.png`).
+  - **Cause, verified:** `Controls.tsx` `NumberField` commits `Math.round(n / step) * step`, and in IEEE-754 `14 * 0.1 = 1.4000000000000001`. The harness typed exactly "1.4".
+  - **Scope:** a direct JS check of the same expression gives 0.3 → 0.30000000000000004, 0.7 → 0.7000000000000001 and 2.3 → 2.3000000000000003, while 1.5, 2.5 and 1.1 are exact. Every step-0.1 `NumberField` (base size, silhouette, point costs, slot costs, range bands and more) can show and persist noise for ordinary values.
+  - **Severity:** low. Cosmetic plus stored-precision noise; no crash and no data loss.
+  - **Suggested fix:** round the product to the step's decimals, e.g. `Number((Math.round(n / step) * step).toFixed(decimals))`.
+  - **Disclosure:** check 2 was *first* scored FAILED because I typed an off-step 1.25, which correctly rounds to 1.3. That was operator error. The confirming on-step value 1.4 then exposed D1. Every assessment remains in the event log.
+
+  **The rest of the mission:**
+  - **Check 1 (PASSED):** New Unit saved "QA Ranger" with faction Alpha, Health 7, Armor 2, Move 5, tags de-duplicated from "scout, infantry, scout" to `scout, infantry`, and base cost 15. The row summary reads "15 pts", and "QA Ranger details" shows Base cost 15 pts, Health 7, Armor 2 and Move 5. By design the summary never shows faction or tags, so those were read back from Edit.
+  - **Check 2, the other clauses:** Rectangle swapped *Base diameter* for *Base width* + *Base depth*, and 2 × 1.5, silhouette 2.5, facing 90 and colour #ff8800 saved exactly. **Facing is limited to 0–359** (400 → 359, −5 → 0). Switching back to Circle removed Base depth and cleared `baseDepth`.
+  - **Check 3 (PASSED):** Duplicate created "QA Ranger Copy" with its own id and opened it in Edit Unit. Changing the copy's cost to 99, Health to 3 and tags to "veteran" left the original byte-identical.
+
+  No console, page or network diagnostics. **Library carried forward:** QA Ranger (circle 1.4000000000000001, silhouette 2.5, facing 90, #ff8800, 15 pts) and QA Ranger Copy (99 pts). Evidence: `2026-09-16T18-01-59-539Z/M12-01-*`.
 
 ### M12-02 — Slots and loadout
 - **Tests:** Slot capacities, loadout items and the preview.
