@@ -692,8 +692,19 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. A door or window placed near the wall shows SNAPPED TO WALL and attaches
   2. An attached element shows "N · follows wall" for floor, and Rotate 90° is disabled with the tooltip
   3. An overlapping opening on the same wall and a duplicate at the same position are refused with readable notices
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** **Run note, disclosed:** the IDE crash at 16:56:37Z closed the test browser *between* missions (M09-02 had finished, and nothing was active). The driver and its run ledger survived, so Chrome was relaunched on the **same profile and run directory**, with the harness setup replayed (cursor, caption, diagnostics listeners, navigation log, tracing and video) and the relaunch logged as a `session-reattached` event. The carried-forward board came back intact from local storage: 23 structures, 10 elements, 2 markers. The global board↔screen fit read about ½″ low in x near this wall, which a pre-flight bracket test caught before any mission ID was spent. Aim therefore used a local mapping built from the exact pixels where the `floor()` coordinate readout flips (17.4 px per inch), verified to ±0.15″ at every slot boundary.
+
+  Host was Building 01's floor-1 interior wall `10ee5b70`: north-facing, 3″ long, centred at local 3,3, with the M08-05 doorway at its centre, leaving 1″ slots free at local x 2 and 4.
+  - **Check 1:** a Window aimed 1.2″ east of the wall centre previewed "CLICK TO PLACE · SNAPPED TO WALL · Floor 1 · 1″ · 0°" and stored at local 4,3 (side north, floor 1, `wallId 10ee5b70`, notice "Window added"). A Doorway aimed 1.2″ west previewed the same way and stored at local 2,3 with the same `wallId` ("Doorway added"). Each selected element still labels itself "SNAPPED TO WALL", and the wall now hosts three openings at x 2, 3 and 4.
+  - **Check 2:** the attached Doorway's inspector shows Floor as a read-only line, "1 · follows wall" (CSS title-cases it), with no editable Floor input. It adds the hint "Attached to interior wall. Moving or rotating the wall carries this element with it." Rotate 90° is disabled, with title "Orientation follows the attached wall". A native tooltip is drawn outside the page, so the title attribute is the evidence. For contrast, the *unattached* interior wall on the same floor, opened from Attached elements, has an editable Floor field (value 1), no follows-wall line, and an enabled Rotate 90° with no title. That shows the lock comes from the wall link, not from interior placement.
+  - **Check 3:** every refusal created nothing, and each notice replaced the arming prompt shown just before its click, so none was stale.
+    - A 2″ Window snapped to offset 0.5, spanning local 2.5–4.5 across the doorway and the window, and was refused with "Openings on the same wall must not overlap."
+    - A 1″ Window over the doorway at the wall centre got the *same overlap* notice rather than a duplicate refusal, because `addElement`'s duplicate guard compares type.
+    - A Window on the slot the check-1 Window holds was refused with "This element already exists at that position on this floor."
+    - The tool stayed armed after each refusal ("ATTACH ELEMENT / window"), and Escape returned to SELECT with exactly the two check-1 openings added (elements 10 → 12).
+
+  **Operator note:** the inspector name probe used a selector that does not match `TextField`, so two observations recorded the name as `null`. The screenshots show "Doorway" and "Wall", and no assessment depended on it. No console, page or network diagnostics. **Board carried forward:** 23 structures, 12 elements, 2 markers. The interior wall hosts doorway / doorway / window at local x 2 / 3 / 4, which M09-05 needs. Evidence: `2026-09-16T18-01-59-539Z/M09-03-*`.
 
 ### M09-04 — Element inspector
 - **Tests:** Editing, repositioning, saving and deleting elements.
