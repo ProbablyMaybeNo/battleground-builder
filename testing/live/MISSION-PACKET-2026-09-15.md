@@ -843,8 +843,20 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. New stat creates Health 0–20, and Edit changes its name and range
   2. An empty name, minimum greater than maximum, and a value past ±1,000,000 are refused with a focused alert, and the draft is kept
   3. Deleting an unused stat removes it immediately (record: no confirmation), and deleting a stat a profile uses is refused with the reason
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — ✅ CLEARED: plan mismatch, not an application defect
+- **Result:** Checks 1 and 3 PASSED. Check 2 FAILED on its third clause only, and that was verified as an error in this packet's check wording.
+  - **Check 1 (PASSED):** New Stat saved "Health" 0–20. Edit opened pre-filled with Health 0 / 20 and renamed the *same stat id* to "Vitality" 1–25, with the count unchanged.
+  - **Check 2, clauses 1–2 (as written):** an empty name was refused with the focused alert "$.stats[3].name: expected a non-empty string". Minimum 10 / Maximum 5 was refused with the focused alert "$.stats[3]: min must be less than or equal to max". Both times the dialog kept the draft and the library was unchanged.
+  - **Check 2, clause 3 (not as written):** typing −5,000,000 and 5,000,000 **clamped the fields to −1,000,000 and 1,000,000 as soon as focus left them**. No alert appeared, and Save stored "Range test" at −1,000,000 to 1,000,000.
+  - **Check 3 (PASSED):** deleting the unused "Search beta" removed it immediately. **As recorded, there was no confirmation** (no native or authoring dialog), and the notice read "Template removed." After a recorded setup step created the unit profile "Stat user" (which stores a value for every stat), deleting "Search alpha" was refused with "This stat is used by a profile, equipment item, or weapon check. Remove those references first."
+
+  **Why it is cleared:** `content.ts` `parseStat` has no ±1,000,000 rule; it only requires finite numbers with min ≤ max. The limit exists only as the Minimum/Maximum fields' declared `min`/`max`, which `NumberField` enforces by clamping on blur, so no out-of-range value can reach validation through the UI. The check assumed an alert where the control clamps. The behaviour the app actually implements was observed and evidenced in interaction 5.
+
+  **For Ross:**
+  - **Observation:** the clamp gives no feedback, so a typed 5,000,000 silently becomes 1,000,000.
+  - **Plan correction** for the next packet revision: "An empty name and a minimum greater than maximum are refused with a focused alert and the draft is kept; values past ±1,000,000 clamp to the field limit."
+
+  No console, page or network diagnostics. **Library carried forward:** stats Search alpha 0–5, Vitality 1–25, Range test −1,000,000–1,000,000; unit profile "Stat user" (0 pts) referencing all three. Evidence: `2026-09-16T18-01-59-539Z/M11-02-*`.
 
 ### M11-03 — Factions
 - **Tests:** The faction lifecycle.
