@@ -2049,8 +2049,49 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Visit every tab (system through scenario / terrain) and record the control inventory for each
   2. Invalid Expert JSON shows "Invalid JSON. Last valid value is retained.", and Save system with valid changes persists after a reload
   3. Duplicate package, Export, Import (valid, and malformed refused) and "Disable linked Phase 2 package" behave as labelled
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. In interaction 3 my script located "Package name" as an input, but the field is a textarea. The step timed out. I hadn't checked that locator outside the step.
+  - **Evidence already captured:** every tab opened and was inventoried (interaction 1). Invalid Expert JSON showed the retained-value alert, and a saved Description survived a reload at revision 2 (interaction 2).
+  - Re-run as **M16-07A**.
+
+### M16-07A — Game system package authoring (re-run of M16-07)
+- **Tests:** The "Game system and advanced rules" dialog.
+- **Precondition:** Setup; Rules & play → "Author actions, effects and advanced rules". The dialog M16-07 left open with a duplicated draft is cancelled first.
+- **Related:** M16-07, L11-01, L11-05
+- **Checks:**
+  1. Visit every tab (system through scenario / terrain) and record the control inventory for each
+  2. Invalid Expert JSON shows "Invalid JSON. Last valid value is retained.", and Save system with valid changes persists after a reload
+  3. Duplicate package, Export, Import (valid, and malformed refused) and "Disable linked Phase 2 package" behave as labelled
+- **Status:** PASSED
+- **Result:**
+  - **Check 1 (inventory):** the dialog opened from Rules & play, with System "Manual mechanics package" and "10 actions / 4 statuses".
+
+    | Tab | Sections | Fields | Definitions | Expert JSON |
+    | --- | --- | --- | --- | --- |
+    | system | VERSIONED PACKAGE | 3 (Package name, Description, Import game system) | — | 0 |
+    | actions | REUSABLE ACTIONS, ACTION ASSIGNMENTS, UNIT AND SHARED COST MAPPING, EFFECT BINDINGS | 19 | 10 | 4 |
+    | statuses | EXECUTABLE STATUSES | 14 | 4 | 4 |
+    | sequences | MULTI-STEP RESOLUTION | 8 | 2 | 4 |
+    | resources: Pools / Recovery | SHARED POOLS, RECOVERY RULES | 9 / 8 | 2 | 1 |
+    | equipment | USABLE EQUIPMENT | 13 | 4 | 5 |
+    | interrupts | REACTION PRIORITY | 11 | 2 | 0 |
+    | areas | AREA AND MULTIPLE TARGETS | 13 | 1 | 1 |
+    | movement: Movement / Forced movement | ADVANCED AND FORCED MOVEMENT, FORCED MOVEMENT | 13 / 7 | 4 / 3 | 0 |
+    | scenario / terrain | LINKED TERRAIN / SCENARIO / OBJECTIVES | Phase 2 package JSON | — | 1 |
+
+    Every tab also has Save system and Cancel. The system tab adds Duplicate package, Export and Import. The definition tabs add Add, Copy ID and Remove.
+  - **Check 2:**
+    - **Invalid JSON:** broken JSON in "Assignments (structured JSON)" raised **"Invalid JSON. Last valid value is retained."** (`aria-invalid="true"`), and fixing it cleared the alert.
+    - **Save and reload:** Description "QA M16-07A description" plus **Save system** closed the dialog and stored revision 3 in `nexus.manual-mechanics.v1`. After a reload the dialog still showed it ("Revision on save 4").
+  - **Check 3:**
+    - **Duplicate package:** "Independent package copy created.", with the name "… copy", a new Package ID and the revision reset.
+    - **Export:** downloaded `manual-mechanics-package-copy.json` (revision 1, new id).
+    - **Import (valid):** re-importing that file gave **"Package imported and validated."** and restored the name after a temporary rename.
+    - **Import (malformed):** refused with **"Manual mechanics file is not valid JSON."**.
+    - **Disable linked Phase 2 package:** the saved system has no linked package, so I pasted the M16-05 Summed roll-over package (2,968 characters, valid). Disable emptied the editor.
+    - **Cancel** discarded the draft; the saved system stayed at revision 3 with no Phase 2 package.
+
+  **Side effect left in place:** the saved system (`nexus.manual-mechanics.v1`) is now revision 3 with the QA description. Later UI battles will use it. Diagnostics: three.js deprecation warnings at reload, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M16-07*`.
 
 ### M16-08 — Authored actions, interrupts and areas
 - **Tests:** Playing authored actions in a live battle.
