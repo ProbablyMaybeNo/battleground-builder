@@ -1017,8 +1017,22 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The saved attack check selects, and range bands add, edit and remove, but the last band cannot be removed
   2. Damage, Penetration, Ammunition and Unlimited ammunition save
   3. Target shape Single, Circle, Cone and Line each show and save their size fields (cone angle, line width)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Subject: a new weapon-kind item, "QA Blaster". Training rifle was deliberately left untouched, because all six test-content profiles carry it and the battle batches depend on it.
+  - **Check 1:**
+    - Configure weapon created one "Effective" band (0–12) whose remove button is disabled.
+    - Choosing the saved check "Summed roll-over" showed "Captured check: Summed roll-over · 2d6 >= 8" and stored a full captured copy (`reference.sum-rollover`). Reopening showed it selected.
+    - Add range band appended "Band 2" (0–0), with both remove buttons enabled.
+    - Editing stored `[Close 0–12 +1, Long 12–24 −1]`, and removing Long stored `[Close 0–12 +1]`. The last band's remove button was then disabled.
+  - **Check 2:** a new weapon starts with Unlimited ammunition ticked and the field showing 0. Damage 3, Penetration 2 and Ammunition 6 unticked Unlimited and stored 3 / 2 / 6. Ticking Unlimited reset the field to 0 and stored `ammunition: null`, keeping damage and penetration.
+  - **Check 3:**
+    - Single shows no size field.
+    - Circle shows "Circle diameter" (default 3) and stored circle / 4.
+    - Cone shows "Cone length" (4, carried over from the circle) and "Cone angle" (60), and stored cone / 6 / 45°.
+    - Line shows "Line length" (6, carried over from the cone) and "Line width" (1), and stored line / 8 / 1.5.
+    - Switching back to Single hides the fields but keeps the values (areaSize 8).
+
+  Every save closed the dialog with "Content library saved." No console, page or network diagnostics. **Carried forward:** QA Blaster, a weapon with check Summed roll-over, band Close 0–12 +1, damage 3, penetration 2, unlimited ammunition and a single target. Evidence: `2026-09-16T18-01-59-539Z/M12-04-*`.
 
 ### M12-05 — Teams and squads
 - **Tests:** Team roster authoring and validation.
