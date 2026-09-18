@@ -1600,8 +1600,20 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The Initiative queue shows each unit with Score and State (Active, Next, Waiting, Done)
   2. Queue row select buttons select that unit, and only the Active or Next unit can activate
   3. A new round re-rolls the order, and eliminated units show "Eliminated"
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Recorded setup: an Initiative units battle on QA Squad Battle (initiative stat Move, Highest first; Damage 5 and no armor stat, so a single hit can kill).
+  - **Check 1:** the queue ("ROUND 1 / INITIATIVE", "Move · Highest first · scores fixed this round") listed all 8 units with **Score** (Bravo Scout 8; the Bravo Troopers and Leader 6; the QA units 5) and **State**. **Next, Waiting, Active, Done and Eliminated** all appeared during the round.
+  - **Check 2 — ⚠️ first scored FAILED by my hint lookup, ✅ CLEARED and re-assessed.**
+    - **The error:** my lookup matched the Activation-rules paragraph instead of the short hint.
+    - **Evidence:** a Waiting row's button selected that unit, with **Activate unit disabled** and "Select the next unit from the initiative queue below." The Next row's button enabled Activate, and the unit became Active.
+  - **Check 3 — ⚠️ first scored FAILED by my predicate, then re-assessed twice.**
+    - **The errors:** my predicate expected Eliminated rows in round 2. The second re-assessment corrected my own target-list evidence.
+    - **Evidence:**
+      - Round 2 **recomputed the order and re-broke the 5-point ties**: QA Ranger Copy moved from last to second among the QA units.
+      - Bravo Leader, eliminated by a 5-damage hit in round 1, showed **"Eliminated"** (button disabled) for the rest of that round.
+      - It is omitted from the round 2 snapshot and from QA Ranger #5's Target list, and its readout is "Bravo Leader / ELIMINATED / HP 0".
+
+  **Observation:** the elimination and activation lines name units and teams by **raw id** ("example.bravo.team:unit:1:example.bravo.leader was eliminated.", "…for team team-85a48ea0-… ended."). No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M15-04-*`.
 
 ### M15-05 — Manual dice entry
 - **Tests:** Manual rolls for combat actions.
