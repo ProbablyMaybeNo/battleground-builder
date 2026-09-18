@@ -1042,8 +1042,27 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Team name, faction and point limit on/off save, and roster rows add profiles with quantities
   2. Squads add with coherency, roster rows assign to squads, and "Remove squad" is disabled while a row is assigned
   3. The Roster summary shows models, points and budget errors; a duplicated team is independent
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Subject: a new team, "QA Squad Team". The roster was QA Ranger (Alpha, 15 pts) ×3 plus QA Ranger Copy (Alpha, 109 pts) ×1.
+  - **Check 1:**
+    - Faction Alpha, point limit 200 and both roster rows stored.
+    - Ticking "Point limit enabled" reveals the field at 0.
+    - Add unit profile inserts the library's first profile ("Stat user") at quantity 1.
+    - Reopening showed every value.
+    - Unticking hid the field and saved the team with **no** `pointLimit` key.
+  - **Check 2:**
+    - Two presses of Add squad gave "Squad 1" and "Squad 2". The coherency field shows 0 but stores `null`.
+    - Naming squad 1 "Fire team" at 2.5 and assigning roster row 1 to it disabled **"Remove Fire team"**, with the tooltip "Unassign roster rows before removing this squad". A forced click changed nothing.
+    - The unassigned "Remove Squad 2" removed its squad.
+    - Stored: squads `[Fire team, 2.5]` and units `QA Ranger ×3 @Fire team, QA Ranger Copy ×1`.
+  - **Check 3:**
+    - With no limit the summary read Models 4 and Points 154, with no Budget line.
+    - A limit of 100 added "Budget: 100" and **"Roster exceeds point limit (154 > 100)."**
+    - At exactly 154 the error cleared, so the limit is inclusive.
+    - Saving at 100 was allowed: the budget error is a diagnostic, not a save block.
+    - **Duplicate** created "QA Squad Team Copy" with a new team id and a re-created squad id, with the row remapped to that squad. Setting the copy's first quantity to 5 and renaming its squad "Copy squad" stored ×5 @Copy squad (6 models, 184 pts), and the original stayed **byte-identical**.
+
+  **Observation:** the quantity field is labelled "Quantity" for a one-row roster and "Quantity N" once there are two or more rows. No console, page or network diagnostics. **Carried forward:** QA Squad Team (limit 100, Fire team squad) and QA Squad Team Copy. Evidence: `2026-09-16T18-01-59-539Z/M12-05-*`.
 
 ### M12-06 — Library dialog behaviour
 - **Tests:** Save, close, validation and board isolation.
