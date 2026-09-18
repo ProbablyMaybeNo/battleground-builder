@@ -1987,8 +1987,21 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The Reserve unit and entry zone selects, and "Pick reserve position on board", preview a position
   2. Confirm reserve deployment places the unit; an out-of-zone or blocked position is refused with its reason
   3. Deploying out of turn or with a pending action shows its unavailable reason; "Attempt automatic reserve entry" works when allowed
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Played on the reference battles, with Cyan Scout #2 as a manual reserve for "Reinforcement entry" (1–4 × 1–4).
+  - **Check 1:**
+    - The Reserve unit and Reserve entry zone selects show, with Reserve X/Y/Z at 2.5 / 2.5 / 0 and "Legal reserve entry position.".
+    - **"Pick reserve position on board"** arms ("Click the board to preview entry; then confirm deployment.", with Confirm disabled). A board click previewed **12.5 / 5.5**.
+  - **Check 2:**
+    - That pick, and a typed 6 / 2.5, were refused with **"Keep the entire base inside the entry zone."**, with Confirm disabled.
+    - 2.5 / 2.5 was legal. **Confirm reserve deployment** gave "Reserve reinforcement arrived." ("Scout entered at 2.5, 2.5, height 0."), and the section changed to "No units waiting in reserve.".
+  - **Check 3:**
+    - **Out of turn** (Amber to act): **"Only the active team may deploy its reserves."**, with every reserve button disabled.
+    - **Unit active** (Success pool, Scout #1 activated): "Finish the active group before deploying reserves.".
+    - **Pending objective check:** **"Resolve the pending action or reaction before deploying reserves."**.
+    - **"Attempt automatic reserve entry"** on Cyan's turn deployed the scout at the zone centre.
+
+  **Observation:** the Reserve unit option shows raw ids ("Scout / cyan / cyan:unit:2:relay-scout"). No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M16-04-*`.
 
 ### M16-05 — Hazards, environment and terrain links
 - **Tests:** Scenario terrain effects in play.
