@@ -1243,8 +1243,24 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. An outcome rule with a condition, cost and effect saves and appears in the outcome audit
   2. A reference example loads through "Load {name}", and Duplicate mechanic creates an independent copy
   3. Edit and save a renamed mechanic, then reload; values persist (record: there is no delete control)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:**
+    - **Rule saved:** on QA binding check, the outcome rule **"QA wound"** saved with every part: trigger success, condition score ≥ 12, cost Actor Move 1, and effect Target Health add −2.
+    - **Seed 42** (Acting unit QA Ranger, Target unit QA Ranger Copy): 6 + Health 7 = 13 SUCCESS. The audit showed **"QA wound · Applied · applied"** and "rules: 1 applied". STATE BEFORE / OUTCOME VALUES moved **actor Move 5 → 4** (the cost) and **target Health 3 → 1** (the effect).
+    - **Seed 7:** 3 + 7 = 10 SUCCESS. The audit showed "QA wound · Skipped · condition score failed", and Move was unchanged.
+  - **Check 2:**
+    - **Reference examples** offers Load Summed roll-over, Success-counting pool, Opposed check and Roll-under check.
+    - **"Load Summed roll-over"** showed "Independent reference mechanic copy loaded." It saved "Summed roll-over copy" under a **new id** (2d6 ≥ 8, faces 1–6), and the reference stayed byte-identical.
+    - **"Duplicate mechanic"** showed "Independent mechanic copy created. Save it to keep this variant." It saved "QA binding check copy" (new id, target 12, with the rule and binding copied), and the original stayed **byte-identical** (target 10).
+  - **Check 3 — ⚠️ first scored FAILED by my predicate typo, ✅ CLEARED and re-assessed PASSED on the same evidence.**
+    - **The typo:** I compared the row buttons against a 29-character literal while the reader sliced 30 characters.
+    - **Evidence:** renaming the copy to "QA renamed check" with target 9 updated the **same record id**. After a **page reload** the library listed "QA renamed check | 2d6 + 0 · Target 9", and Edit showed the name, target and count intact.
+    - **As recorded, there is no delete control:** rows have only Edit and Test, and the Mechanics library has no delete or remove button.
+
+  Diagnostics: one `THREE.Clock` warning from the reload, reviewed. **Mechanics now:** the 4 references, plus QA basic check, QA pool check, QA binding check (with rule QA wound), QA binding check copy and QA renamed check. Evidence: `2026-09-16T18-01-59-539Z/M13-06-*`.
+
+**B13 complete:** M13-01 P, M13-02 P, M13-03 P, M13-04 P (check 2 re-read after my selector error), M13-05 F (✅ CLEARED plan mismatch), M13-06 P (check 3 re-assessed after my predicate typo). No new application defect. Two design observations for Ross: the hard reroll/explode limits, which break distributions, and sandbox values not feeding bindings.
 
 ## B14 — Battle setup and deployment
 
