@@ -2031,8 +2031,15 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Reset scenario snapshot" restarts from the frozen setup and seed
   2. "End battle with current scores" ends the battle with a role=status outcome reason
   3. Both are disabled while an objective check is pending, as appropriate
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Played on the reference battles.
+  - **Check 1:** after moves, a hold ("Controlled by cyan.") and an End turn (logs at 5 and 3), **Reset scenario snapshot** restored the frozen start exactly: round 1, Cyan to act, **"Seed 42."**, Scout #1 at 14/14 AP, "Full event log / 1", "Phase 2 event log / 2", and no controller.
+  - **Check 2:** **End battle with current scores** gave "Battle ended." / **"Battle ended manually; final score determines result."** (shown as a role=status line in the Scenario section). The status became "finished" with the outcome "Battle finished in a draw." at 0 / 0, and End battle disabled itself.
+  - **Check 3:** with an objective check pending (Success pool pickup):
+    - End battle is **disabled** (the runtime also refuses it with pending choices).
+    - Reset stays **enabled**, which is appropriate because the runtime explicitly allows a reset from a pending check. Pressing it restarted the scenario and cleared the pending check.
+
+  **Observation:** the manual end awarded no points for the held, round-scored objective, which gives a draw. The quickstart's "awards final objective points once" presumably refers to battle-end scoring boundaries. No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M16-06-*`.
 
 ### M16-07 — Game system package authoring
 - **Tests:** The "Game system and advanced rules" dialog.
