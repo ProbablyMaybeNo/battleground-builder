@@ -1535,8 +1535,23 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Active unit and Target selects work; Ranged attack resolves through the bridge with dice, damage and AP shown in Latest event
   2. The Action costs table shows AP and affordability; a unit out of AP or out of range cannot attack, with a readable reason
   3. End turn passes play to the other team, and a new round starts when play wraps
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Battle carried over from M15-01 (whole team, Round 1, Team Bravo to act).
+  - **Check 1:** with Bravo Scout #8 active, Target offered **only** the four Team Alpha units. Two ranged attacks on Alpha Scout #4 resolved through the bridge:
+    - First: "Bravo Scout spends 1 AP; 1 remaining.", "Range 1.00 inches; cover 0%.", seeded dice 2, 3, "The attack check failed."
+    - Second: "…0 remaining.", dice 4, 5 (score 9, success), **"Hit for 0 damage (armor 2, penetration 0)."**
+  - **Check 2:**
+    - The **Action costs** table lists all seven actions with AP, resources and "Affordable" for a unit with AP.
+    - It shows **"Insufficient AP/resources"** for the spent Bravo Scout, whose attack buttons were disabled. The waiting team's attack buttons were disabled too.
+    - Bravo Trooper #6's **melee attack beyond 1.5″** was refused with "Attack requires a clear sight line and a valid range band." It spent nothing.
+  - **Check 3:** **End turn** passed play to Team Alpha (Round 1: Alpha at 2/2 AP, Bravo at 0/2). The next End turn **wrapped into Round 2** with Team Bravo refreshed.
+
+  **Observations:**
+  1. The range refusal is generic and doesn't say whether range or sight failed.
+  2. Turn events name teams by **raw id** ("Team example.bravo.team ended its turn."), which is related to S5.
+  3. With an armor stat set and default damage 1, armoured units take 0 damage.
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M15-02-*`.
 
 ### M15-03 — Alternating units and squads
 - **Tests:** The activation-based turn modes.
