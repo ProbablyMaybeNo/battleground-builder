@@ -1646,8 +1646,56 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Pick on board" then "Preview move" draws a green legal or red blocked path with its cost
   2. Commit move moves the unit and spends AP; a blocked move cannot commit and leaves the state unchanged
   3. Esc cancels picking, and entering dangerous terrain applies its damage
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator precondition error, not an application fault.
+  - **The error:** my recorded setup assumed "Resume current setup" would give back a fresh deployment. Interaction 2 waited for Combat controls that never appeared, and the Active unit select timed out.
+  - **Why Start battle refused:** "Place every model before starting the battle. Fire team: place every squad member before starting the battle." After a live battle, the resumed setup is that battle's live setup. The units eliminated in M15-04 and M15-05 (Bravo Leader, QA Ranger #5) come back as unplaced models with HP 0.
+  - **Done before the error:** the Point of interest at 16,24 was made Dangerous and traversable ("Spatial settings updated.").
+  - **Observation:** "Resume current setup" after a battle carries that battle's casualties and damage into the next battle's setup.
+  - Re-run as **M15-06A** from a freshly begun setup.
+
+### M15-06A — Movement in battle (re-run of M15-06)
+- **Tests:** Previewing and committing moves.
+- **Precondition:** A fresh QA Squad Team vs Team Bravo setup begun from the library, with the POI at 16,24 set dangerous and a whole-team battle live.
+- **Related:** M15-06, L10-01
+- **Checks:**
+  1. "Pick on board" then "Preview move" draws a green legal or red blocked path with its cost
+  2. Commit move moves the unit and spends AP; a blocked move cannot commit and leaves the state unchanged
+  3. Esc cancels picking, and entering dangerous terrain applies its damage
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault.
+  - **The error:** "Pick on board" is a toggle. In interaction 3 my script pressed it assuming picking was off, but it was still armed from interaction 2, so the press disarmed it. The next board click did nothing, the blocked preview stayed, and my click on the disabled Commit move timed out.
+  - **Evidence captured in interaction 2** (QA Ranger Copy):
+    - A board click at 18,22 previewed "Legal path / cost 1.77 / ", with Commit move enabled and green pixels around the path's midpoint (0 → 25).
+    - "Preview move" to 18.5 / 28.5, inside Building 04, previewed "Blocked path / cost 0.00 / No legal path reaches the destination.", with Commit move disabled.
+    - No move was committed.
+  - Re-run as **M15-06B** on the same untouched battle. The re-run checks the toggle before arming and checks every button is enabled before clicking it.
+
+### M15-06B — Movement in battle (second re-run of M15-06)
+- **Tests:** Previewing and committing moves.
+- **Precondition:** The untouched whole-team battle "QA Squad Battle 2" from M15-06A, with QA Squad Team to act.
+- **Related:** M15-06, M15-06A, L10-01
+- **Checks:**
+  1. "Pick on board" then "Preview move" draws a green legal or red blocked path with its cost
+  2. Commit move moves the unit and spends AP; a blocked move cannot commit and leaves the state unchanged
+  3. Esc cancels picking, and entering dangerous terrain applies its damage
+- **Status:** PASSED
+- **Result:** Mover: QA Ranger Copy (HP 3, 2 AP). The Point of interest at 16,24 is dangerous and traversable, dangerous terrain does 2 damage, and there is no armor stat.
+  - **Check 1:**
+    - "Pick on board" set the badge to **MOVE PREVIEW**.
+    - A board click on open ground previewed **"Legal path / cost 1.77 / "**, with Commit move enabled and green path pixels (0 → 25).
+    - A typed destination inside Building 04 previewed **"Blocked path / cost 0.00 / No legal path reaches the destination."**, with Commit move disabled.
+    - A blocked destination has no path, so no red line is drawn. The green legal path meets the check.
+  - **Check 2:**
+    - With the blocked preview showing, Commit move was **disabled** and nothing changed.
+    - Re-picking and committing moved the unit ("QA Ranger Copy spends 1 AP; 1 remaining.", "Moved 1.77 inches; cost 1.77."): **2/2 → 1/2 AP**.
+  - **Check 3 — ⚠️ first scored FAILED because of where I aimed, ✅ CLEARED and re-assessed.**
+    - **The error:** my 16,24 board click lands at about 16.25 / 24.75, the same offset that turned the 18,22 pick into 18.25 / 22.75. That point is 0.79 in from Team Bravo's unit at 16.5 / 25.5. Both models have 1-inch bases, so the move was correctly refused as a base overlap ("Destination is blocked or outside the board.", `movement.ts` blockedAt).
+    - **Verification:** interaction 4 typed 16.25 / 24.75 and got that same refusal. A typed 16 / 23.75, inside the POI and clear of every base, previewed "Legal path / cost 2.46 / ".
+    - **Escape:** Escape cancels picking. The badge went MOVE PREVIEW → LIVE BATTLE and the button went "Cancel board pick" → "Pick on board".
+    - **Dangerous terrain:** committing the move to 16 / 23.75 gave "The path crosses dangerous terrain; battle terrain damage applies once per move." and **"Dangerous terrain caused 2 damage."**, taking the unit from **HP 3 → 1** (0/2 AP).
+
+  No diagnostics. **Carried forward:** QA Ranger Copy at 16 / 23.75, HP 1, 0 AP. Evidence: `2026-09-16T18-01-59-539Z/M15-06*`.
 
 ### M15-07 — Reactions
 - **Tests:** Reaction windows opened by attacks or movement.
