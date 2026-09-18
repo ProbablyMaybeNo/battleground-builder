@@ -1849,8 +1849,53 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Play past round 2 and record whether the battle ends at the Round limit
   2. With an Objective chosen, reaching Points to win ends the battle with that team winning
   3. Without an Objective chosen, record what Points to win does
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. In the Battle B step my script clicked the standard Capture button without opening the collapsed "Terrain and objective" section that holds it, and the click timed out.
+  - **Evidence already captured:** a fresh "QA Limit Battle" with **Round limit 2** played on through **"ROUND 8 / playing"** with no outcome.
+  - Re-run as **M15-11A**.
+
+### M15-11A — Round limit and points to win (re-run of M15-11)
+- **Tests:** Whether the configured end conditions actually end the battle.
+- **Precondition:** The "QA Limit Battle" setup from M15-11 (QA Ranger #7 0.8 in from the Objective, no casualties), resumed with Resume current setup.
+- **Related:** M15-11, S2
+- **Checks:**
+  1. Play past round 2 and record whether the battle ends at the Round limit
+  2. With an Objective chosen, reaching Points to win ends the battle with that team winning
+  3. Without an Objective chosen, record what Points to win does
+- **Status:** FAILED — 🔴 **CONFIRMED defect D7** (medium severity); S2 confirmed
+- **Result:** **D7: the Round limit never ends a UI-started battle.**
+  - **What happened:** with Round limit 2 (Rules & play read "Round limit: 2" at Start), End turn took the battle through "ROUND 3 / playing" and on to **"ROUND 8 / QA Squad Team / playing"**, with no outcome and scores 0 / 0. M15-11 showed the same trail.
+  - **Cause (source):**
+    - Every UI-started battle carries a Phase 2 package, the "Standard manual scenario". It is built with **`roundLimit: 0`** (`phase2Completion.ts:258`) instead of the rules' Round limit.
+    - `finish()` hands the decision to `phase2Victory` whenever `runtime.phase2` exists. Only the non-scenario branch reads `rules.roundLimit` (`battleRuntime.ts:107-112`).
+    - So the Round limit field, including its default of 6, has no effect.
+  - **Suggested fix:** pass the rules' Round limit into the standard scenario (or check it in both branches), and name the ending team in the outcome.
+
+  **The other checks:**
+  - **Check 2 (PASSED):** the setup was resumed with Objective "Objective" and Points to win 1. One Capture by QA Ranger #7 gave "Objective interaction resolved." ("scores 1 point(s)", 0 AP). Scores became 1 / 0, and the battle **finished with "Winner: QA Squad Team"**.
+  - **Check 3 (PASSED, recorded):** with **"No objective selected"**:
+    - The standard Capture is refused ("Select an objective from the scenario controls.").
+    - The Scenario panel still lists the board's Objective marker with an enabled **"capture objective"**. Pressing it scored 1 point, and **Points to win 1 then ended the battle** ("Winner: QA Squad Team").
+    - So the Objective select only decides where the standard Capture button routes; Points to win applies to scenario objective points either way.
+
+  **Observations:**
+  - "No objective selected" doesn't remove the scenario objective.
+  - The victory line names the team by raw id (S5).
+
+  No console diagnostics. **Carried forward:** a finished battle, won by QA Squad Team. Evidence: `2026-09-16T18-01-59-539Z/M15-11*`.
+
+**B15 complete:**
+- **M15-01** P.
+- **M15-02** P.
+- **M15-03** B (my hidden-button click); **M15-03A** P.
+- **M15-04** P.
+- **M15-05** P.
+- **M15-06** B and **M15-06A** B (mine: resumed casualties, then a pressed toggle); **M15-06B** P.
+- **M15-07** F, 🔴 **D6**: milestone actions run while a reaction window is pending.
+- **M15-08** B (mine: stale calibration after a reload, and a hidden select); **M15-08A** P, which also widened **D5** to wall clearance.
+- **M15-09** P, with S5 confirmed in the Scenario panel.
+- **M15-10** P.
+- **M15-11** B (my hidden Capture click); **M15-11A** F, 🔴 **D7**: the Round limit is ignored (S2).
 
 ## B16 — Scenario, objectives, reserves and authored systems
 
