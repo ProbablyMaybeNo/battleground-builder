@@ -1623,8 +1623,20 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Rolls entered in Manual dice entry are used by the next attack, and Latest event shows Manual dice
   2. Too few, extra, out-of-range and non-numeric rolls are refused with readable messages, and the battle state is unchanged
   3. Record whether the Rolls value persists and is reused by the following action (observation)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Battle: Initiative units, Round 2. Bravo Scout was activated against QA Ranger #5 (attack 2d6, faces 1–6; Damage 5, no armor stat).
+  - **Check 1:** Rolls "6, 6" made the next Ranged attack resolve with **"Manual dice: 6, 6; score 12; success."** instead of "Seeded dice", plus "Hit for 5 damage…".
+  - **Check 2:** each entry was refused, and after every refusal the unit stayed at 2/2 AP with the Latest event unchanged:
+
+    | Rolls | Refusal |
+    | --- | --- |
+    | "6" | "manualRolls has too few rolls (1 consumed)" |
+    | "6, 6, 6" | "manualRolls has extra rolls (1 unused)" |
+    | "7, 6" | "manualRolls[0] is outside the requested die faces" |
+    | "six, 6" | "Manual rolls must be finite numbers separated by commas." |
+  - **Check 3 (observation):** the Rolls value **persists and is reused**. The following attack again used "Manual dice: 6, 6" and eliminated QA Ranger #5. Manual dice stay in force until the field is cleared, which bears on **S1 / M16-03**. The field was cleared afterwards.
+
+  **Observations:** the three engine refusals use the internal field name "manualRolls" and appear as plain status text, while the panel's own non-numeric refusal is an alert. Diagnostics: the three HTTP 400 pairs from those refusals, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M15-05-*`.
 
 ### M15-06 — Movement in battle
 - **Tests:** Previewing and committing moves.
