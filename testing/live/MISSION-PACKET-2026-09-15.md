@@ -1803,8 +1803,18 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. A unit at 0 health disappears from the board, shows ELIMINATED, and is removed from the target list
   2. When a team wins, "Winner: …" shows in the outcome, and the message line names the same team (record id versus name)
   3. After the finish, action buttons, Pause and Run automation are disabled while Save, Export and Reset scenario snapshot stay available
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED — S5 confirmed, in the Scenario panel
+- **Result:** Battle: a fresh whole-team "QA Victory Battle" (QA at y 22.5, Team Bravo at y 25.5). No armor stat, Damage 10, Summed roll-over attack, no Objective, seed 7. Manual dice "6, 6" made every attack hit.
+  - **Check 1:** QA Ranger #5's attack ("Hit for 10 damage…", "…bravo.leader was eliminated.") took Bravo Leader to 0 health.
+    - **Off the board:** at its position, the share of pixels differing from the open ground beside it fell from 0.755 to 0.195, so the token is gone.
+    - **ELIMINATED:** its readout is "Bravo Leader / ELIMINATED / HP 0 / actions 0/2 AP", with its actions disabled.
+    - **Target list:** it left QA Ranger #5's Target list.
+  - **Check 2:** all four Bravo units fell in round 1.
+    - The outcome reads **"Winner: QA Squad Team"**, and the message line reads the same, by name.
+    - **S5 (id versus name):** the Scenario panel's victory line reads **"Victory conditions reached. team-85a48ea0-… wins."**, using the raw team id, and the elimination lines use raw unit ids. So the inconsistency is real, but it's in the Scenario panel and event details, not the message line.
+  - **Check 3:** after the finish, every standard action button, End turn, Pause, Run automation and "End battle with current scores" is disabled. Save, Export and Reset scenario snapshot stay available.
+
+  **Observation:** the authored-system buttons in collapsed sections (Grant, Rest / recover, Commit Climb, Use item, the morale buttons…) stay **enabled** after the finish. Pressing Rest / recover was refused with **"Battle is not playing."** and nothing changed. That's the same "enabled but refused" pattern as for non-active units (M15-03A). Unlike the pending-reaction case (D6), the finished state is guarded (`battleRuntime.ts:400`). No console diagnostics. **Carried forward:** a finished battle, won by QA Squad Team. Evidence: `2026-09-16T18-01-59-539Z/M15-09-*`.
 
 ### M15-10 — Event logs, pause, save and export
 - **Tests:** Battle logs and battle-file controls.
