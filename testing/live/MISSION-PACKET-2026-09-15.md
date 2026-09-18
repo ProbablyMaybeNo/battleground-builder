@@ -1272,8 +1272,25 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The first two teams are pre-selected, roster issues block "Begin setup", and a Battle name can be entered
   2. Begin setup shows BATTLE SETUP; toolbar modes, undo/redo, Grid/Snap and the Board, Structures and Objects rail buttons disable, and the inspector hides
   3. Record whether "Save board" stays enabled during setup and what it saves (observation)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:**
+    - The Battle panel pre-selects the library's **first two teams**: Faction team and Team Alpha. Team Bravo is third. Begin setup is enabled.
+    - Selecting QA Squad Team raised **"QA Squad Team: Roster exceeds point limit (154 > 100)."**, disabled Begin setup, and showed "Resolve the roster issues above to begin." Deselecting it cleared the issue.
+    - "Battle name" accepted "QA Battle One".
+  - **Check 2:**
+    - **Beforehand:** Undo, Redo, modes, Grid, Snap and every rail button were enabled, and the inspector was visible for Building 01. This was built as recorded setup: three grid toggles and one undo, with the grid left visible.
+    - **After Begin setup:** it showed **"BATTLE SETUP"** in the toolbar and mode badge. It **disabled** Select, Build and Place, Undo, Redo, Grid, Snap and the Board, Structures and Objects rail buttons, and **removed the inspector**. Camera, Mechanics, Library, Battle and Field guide stay enabled.
+  - **Check 3 (S8, observation):**
+    - **"Save board" stays enabled** during setup.
+    - Pressing it **overwrote the named browser save** `nexus.board.saved.v1` with the editor board, making it byte-identical to the draft. It is a terrain-only document, with no units or battle state.
+    - The status bar kept showing the battle message, so **there is no visible save confirmation**.
+
+  **Operator note, and an observation for Ross:**
+  - **What went wrong:** my recorded setup step visited the Structures panel after check 1, which unmounted the Battle panel. On remount, its **team selection reset to the first two teams and the battle name to "Untitled battle"**. The setup that actually began was therefore Faction team (0 units) + Team Alpha (4 units), "Deploy · 0/4", named "Untitled battle". None of the three checks depends on which teams began.
+  - **UX observation:** the Battle name and team choices are panel-local and are **silently lost** if the user opens another panel before pressing Begin setup.
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M14-01-*`.
 
 ### M14-02 — Ground deployment
 - **Tests:** Arming placement and placement validation.
