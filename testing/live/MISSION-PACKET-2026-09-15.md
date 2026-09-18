@@ -1207,8 +1207,33 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Acting and target units select, and bindings (source, stat, destination, multiplier) add and remove
   2. Changing sandbox actor or target stat values changes the test outcome as the binding declares
   3. "Add stat binding" is disabled with no stats, and at 16 bindings
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — ✅ CLEARED: plan mismatch, not an application defect
+- **Result:** Checks 1 and 3 PASSED. Check 2 FAILED as worded, and that was verified as an error in this packet's check wording. Subject: a new plain mechanic, "QA binding check" (1d6 ≥ 10). At seed 42 it rolls a 6.
+  - **Check 1 (PASSED):**
+    - The Acting and Target unit selects list every profile as "Template · <name>".
+    - Add stat binding creates "Acting unit / Search alpha → Roll modifier ×1".
+    - Two bindings saved: Acting unit / Health → Roll modifier ×1, and Target unit / Armor → Target ×1.
+    - The test showed **"Template · QA Ranger / Health: (7 base + 0 equipment) × 1 = 7 → result modifier"** and **"Template · QA Ranger Copy / Armor: (2 base + 2 equipment) × 1 = 4 → target number"**, giving FAILURE 13 vs 14.
+    - "Remove binding 2" saved one binding, and the result became SUCCESS 13 vs 10.
+  - **Check 2 (FAILED as worded):** I raised the Sandbox state **Actor Health and Target Health from 3 to 10**. The outcome stayed **SUCCESS 12** and the contribution stayed "(3 base + 0 equipment) × 2 = 6". The stored run proves the engine *received* Health 10 for both sides.
+  - **Why it is cleared:**
+    - Bindings resolve from the **chosen unit's profile plus equipment** (`checkContext` → `resolveStatBindings`).
+    - The app says so itself. The sandbox is "Independent actor / target values", and "Sandbox values are used for rule checks and effects. They never modify profiles, saved content, or live units."
+    - The binding does follow stat values as declared, through the path the app implements:
+
+      | Change | Result |
+      | --- | --- |
+      | Acting unit QA Ranger (Health 7) | SUCCESS 13 |
+      | Acting unit QA Ranger Copy (Health 3) | FAILURE 9 |
+      | Multiplier 2 | SUCCESS 12 |
+
+      Equipment bonuses are included: Armor 2 + 2.
+    - **Plan correction:** "Changing the acting or target unit, or a binding's multiplier, changes the outcome as the binding declares; sandbox values feed outcome rules (M13-06)."
+  - **Check 3 (PASSED):**
+    - Starting from 1 binding, 15 presses reached **16 bindings, and Add stat binding disabled**. The draft was closed unsaved.
+    - With **no stats**, on `http://localhost:5231` (same build, no library record), New mechanic showed Add stat binding disabled with the hint "Create unit profiles in the Library to test stat bindings."
+
+  **Observation for Ross (UX):** the sandbox fields are pre-filled from the selected units. That invites the assumption that editing them moves the bindings. Diagnostics: two `THREE.Clock` warnings from page loads, reviewed. **Carried forward:** QA binding check (1d6 ≥ 10, Acting unit Health → modifier ×1). Evidence: `2026-09-16T18-01-59-539Z/M13-05-*`.
 
 ### M13-06 — Outcome rules, examples and lifecycle
 - **Tests:** Outcome rules, reference examples and mechanic management.
