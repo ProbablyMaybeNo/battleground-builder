@@ -1907,8 +1907,21 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Summed roll-over, Success pool and Opposed roll-under each load as a live battle with their turn mode
   2. The Scenario / terrain / objectives section shows the package, scenario, hazard and link counts
   3. With "Configure both teams for automation" ticked, both teams load as automated and paused
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** All three reference battles load from Battle files and examples > Portable saves and recovery > Reference battles. Each reports "Battle restored with its original state." and renames the board sector.
+  - **Check 1:**
+    - **Summed roll-over:** LIVE BATTLE, round 1, Cyan to act, **MODE: WHOLE TEAM**.
+    - **Success pool:** Cyan to act, **MODE: ALTERNATING UNITS**.
+    - **Opposed roll-under:** Amber to act, **MODE: INITIATIVE UNITS**, with the Initiative queue shown.
+  - **Check 2:** each Scenario section reads **"<system> · Standard manual scenario · terrain links 1 · hazards 1"**. It lists "Hazard zones / 1" ("Hazard strip: enabled · enter · damage 1 · movement +1/inch · highest priority 1") and "Terrain links / 1" ("Terminal unlocks door").
+  - **Check 3:** with the automation box ticked, both teams load **Automated** ("cyan control" and "amber control"). The status reads **"paused · 0 steps · Decision owner: cyan. Automation paused."**. Without the box, both teams are Human.
+
+  **Observations:**
+  - The decision owner is shown by team id (S5 family).
+  - Pause automation stays enabled while already paused.
+  - Loading a reference battle replaces the current battle without asking.
+
+  No console diagnostics. **Carried forward:** the automated Summed roll-over reference battle, paused. Evidence: `2026-09-16T18-01-59-539Z/M16-01-*`.
 
 ### M16-02 — Objective interactions and scoring
 - **Tests:** Capture, hold, contest, pickup, drop and deliver.
