@@ -1300,8 +1300,27 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Selecting a roster entry and pressing "Arm placement" shows the ghost token with CLICK TO DEPLOY, and a click deploys it
   2. Off-board, on a solid structure and overlapping positions show their placement errors and deploy nothing; Esc cancels
   3. Clicking a placed token selects it, and the readiness list counts down to Ready as units deploy
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — ✅ CLEARED: plan mismatch, not an application defect
+- **Result:** Checks 1 and 2 PASSED. Check 3 failed its "counts down" clause as worded, and that was verified as an error in this packet's check wording.
+  - **Setup:** the leftover M14-01 setup was paused with "Back to board editor". The camera was set to **Top down** and calibrated at 17.5 px/inch, with every target cell verified exact. Interaction 1 then began the **Team Alpha + Team Bravo** setup "QA Battle One" (Deploy · 0/8).
+  - **Check 1 (PASSED):** I armed placement on Alpha Leader. The hint read "Preview then click to deploy · Esc cancels". Hovering cell 10,22 showed the ghost label **"Alpha Leader · CLICK TO DEPLOY"**. The click deployed it at "Placed · 10.5, 22.5″" (Deploy · 1/8).
+  - **Check 2 (PASSED):** with Alpha Trooper armed, three spots each showed their error on the ghost label and, after the click, in the status bar. Each deployed nothing (the unit stayed in Reserve, 1/8).
+
+    | Spot | Error |
+    | --- | --- |
+    | Off-board (37,12) | "Keep the entire model base inside the board." |
+    | Building 08 (26,10) | "Models cannot be placed on solid structures." |
+    | The placed leader (10,22) | "Model bases cannot overlap at the same elevation." |
+
+    Once focus left the panel, **Escape** cancelled the placement: the hint went back to "Select a unit…" and no ghost followed the pointer.
+  - **Check 3:**
+    - **Clicking the placed token selected it (PASSED).**
+    - **Readiness does not count down per unit.** It shows one aggregate issue, "Place every model before starting the battle." ("1 to check"), from 0/8 through 7/8. It turns **"Ready"** only at 8/8.
+    - **Why it is cleared:** `deploymentReadiness()` is issue-based by design: one unplaced-models issue, plus per-squad placement and coherency issues. Per-unit progress is on the **"Deploy · N/8"** tab, which counted 1/8 … 8/8.
+    - **Plan correction:** "The Deploy tab counts placed units up to N/N, and readiness turns Ready when every model is placed."
+    - **Disclosure:** my first check-3 assessment was PASSED from a predicate that tested only the final "Ready". I re-assessed it to the wording. Both assessments are in the event log.
+
+  No diagnostics. **Carried forward:** all 8 units deployed. Alpha is at x 10.5 / 12.5 / 14.5 / 16.5, y 22.5, and Bravo at the same x, y 25.5. Evidence: `2026-09-16T18-01-59-539Z/M14-02-*`.
 
 ### M14-03 — Elevated deployment and live unit edits
 - **Tests:** Platforms, ground layers, facing, stats and reserve.
