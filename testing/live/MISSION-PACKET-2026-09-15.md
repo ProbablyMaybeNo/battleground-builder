@@ -1105,8 +1105,23 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Check current board" returns "Board connected: N structures, N elements, N board objects." with correct counts
   2. The empty state explains mechanics, and "+ New mechanic" opens the dialog with Definition, Advanced and Test views
   3. Closing the dialog with unsaved work offers "Resume draft", which restores it
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** "Check current board", under BOARD CHECK UTILITIES, returned **"Board connected: 23 structures, 11 elements, 8 board objects."** That matches the stored board draft exactly. The counts come from the Python bridge's `validate-board` endpoint.
+  - **Check 2:** "+ New mechanic" opens **"New mechanic"** with three views, each with its own controls:
+    - **Definition:** name, sides, count, combine, modifier, goal, target, acting and target unit, Add stat binding, and the Reroll ones and Explode maximum toggles.
+    - **Advanced:** the "Advanced mechanics enabled" toggle.
+    - **Test:** seed, Test mechanic, trials and Run dice distribution.
+
+    The **empty state** cannot appear on the campaign origin, because four reference mechanics are saved and there is no delete control. It was observed on `http://localhost:5231` instead: the same preview build with separate, empty storage (0 mechanics). It read "No mechanics yet. Create a check, test it, then use it in battle rules." with "Example: 2d6 + Strength ≥ 8". Returning to 127.0.0.1 found the board and the mechanics unchanged.
+  - **Check 3:** I set name "QA draft check", sides 8 and count 2, then closed with the header X. The panel then offered **"Resume draft"**, with nothing saved. Resume draft reopened the dialog with all three values restored.
+
+  **Observations (not failures):**
+  - The resumed dialog is titled "Edit mechanic".
+  - "Resume draft" is offered even after closing an *untouched* New mechanic dialog.
+  - The draft lives in panel memory, so it is lost when the panel unmounts or the page reloads.
+
+  Diagnostics: two `THREE.Clock` deprecation warnings from the two page loads, reviewed (a dependency deprecation, not an app fault). Evidence: `2026-09-16T18-01-59-539Z/M13-01-*`.
 
 ### M13-02 — Basic checks
 - **Tests:** Every combine mode and goal.
