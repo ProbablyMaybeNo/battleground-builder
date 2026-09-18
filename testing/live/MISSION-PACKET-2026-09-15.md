@@ -1561,8 +1561,36 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Activate unit and Activate squad activate only eligible candidates, and Completed/Waiting counts update
   2. End activation forfeits remaining AP and passes to the next team's candidates
   3. Acting with a non-active unit is refused with "That unit is not in the active group." or a similar reason
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. My "enabled actions" probe listed a hidden authored-action button ("Grant", inside a collapsed section) and tried to click it. The click timed out inside the step, which makes the mission un-PASSable. Before the error, interaction 2 had shown Activate unit disabled for a waiting-team unit and enabled for the current team's leader. Re-run as **M15-03A**, with a probe restricted to visible buttons and known actions.
+
+### M15-03A — Alternating units and squads (re-run of M15-03)
+- **Tests:** The activation-based turn modes.
+- **Precondition:** Live battle available to leave; QA Squad Team and Team Bravo in the library.
+- **Related:** M15-03, L09-02
+- **Checks:**
+  1. Activate unit and Activate squad activate only eligible candidates, and Completed/Waiting counts update
+  2. End activation forfeits remaining AP and passes to the next team's candidates
+  3. Acting with a non-active unit is refused with "That unit is not in the active group." or a similar reason
+- **Status:** PASSED
+- **Result:**
+  - **Part A, Alternating units** (QA Battle One, Team Bravo first):
+    - MODE read ALTERNATING UNITS and "Completed 0 / Waiting 8".
+    - For a waiting-team unit, **Activate unit was disabled**, with "Select an eligible unit from the current team."
+    - Bravo Leader activated **alone** (ACTIVE GROUP "Bravo Leader #5 / Team Bravo", 2/2 AP).
+    - **End activation** took it from 2/2 to **0/2 AP**, passed play to Team Alpha ("Completed 1 / Waiting 7") and enabled Alpha's candidates.
+  - **Part B, Alternating squads:**
+    - Recorded setup: QA Squad Team's point limit was switched off in the library, and "QA Squad Battle" (QA Squad Team + Team Bravo) was deployed 8/8 Ready.
+    - **"Activate squad" on a QA Ranger activated the whole Fire team** (#5, #6, #7, each 2/2 AP). The unassigned QA Ranger Copy stayed at 0/2.
+    - End activation passed play to Team Bravo ("Completed 3 / Waiting 5").
+    - Later, Activate squad on the Copy activated **it alone**.
+  - **Check 3:** a unit outside the active group has every standard action button **disabled**. Its authored "Rest / recover" stays enabled, but pressing it was **refused with "That unit is not in the active group."** and nothing was applied.
+
+  **Observations:**
+  - Authored-action buttons are not disabled for non-active units; they rely on the runtime refusal.
+  - Activation events name teams by raw id.
+
+  No diagnostics. **Carried forward:** a live Alternating-squads battle "QA Squad Battle". Evidence: `2026-09-16T18-01-59-539Z/M15-03-*`, `M15-03A-*`.
 
 ### M15-04 — Initiative units
 - **Tests:** The initiative queue.
