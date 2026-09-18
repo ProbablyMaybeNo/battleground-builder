@@ -1185,8 +1185,19 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The same random seed gives the same result twice, and a different seed can differ; the result and outcome audit are readable
   2. "Run dice distribution" works at 1 and 2000 trials, and 0 and 2001 are refused or clamped
   3. "Repeat saved test" reproduces the result, and "Export test run" downloads `nexus-check-run.json`
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Subject: QA pool check, which has no reroll or explode limits.
+  - **Check 1:** seed 7 gave **"FAILURE · 1"** both times (Rolled 3, 2, 4, 6, 1; hint "Seed 7 · Board: Untitled sector"). The two stored run results were **identical**, including the advanced audit steps. Seed 11 rolled differently ("SUCCESS · 5"). The result lines and the Outcome audit's plain-language steps are readable.
+  - **Check 2 — ⚠️ first assessed FAILED, then ✅ CLEARED as my operator error and re-assessed PASSED.**
+    - **The error:** my reader queried `section[aria-label="Dice distribution result"]`, but `DistributionView` renders a `<div>` with that label, so every result read as null. The interaction-2 screenshot already showed the 2000-trial result on screen.
+    - **Re-read (interaction 5, corrected reader):**
+      - 1 trial gave "Trials: 1" (histogram 1=1).
+      - 2000 trials gave "Trials: 2000", success rate 58.9%, mean 1.9325 and 1688 criticals; the histogram sums to 2000.
+      - **Typing 0 snapped to 1**, and **typing 2001 snapped to 2000**; each ran at the clamped count.
+    - The bridge itself also rejects 0 and 2001 with "trials must be an integer from 1 to 2000". Both assessments remain in the event log.
+  - **Check 3:** **"Repeat saved test"** showed "Saved test repeated with its original board and seed." and the same result. It stored one new run identical in result, seed, board snapshot and spec. **"Export test run"** downloaded `nexus-check-run.json` (the harness adds a timestamp prefix when saving). It holds the full run record: QA pool check, seed 7, rolls [3, 2, 4, 6, 1], schema `nexus.check_run`, engine `advanced-python-resolution`.
+
+  **Observation for Ross (extends M13-03):** a mechanic with an advanced reroll or explode limit **cannot produce a distribution at all**. QA basic check failed at both 2000 and 10 trials with "advanced reroll limit reached while condition still matched": one limit error in any trial aborts the whole run. Diagnostics: two HTTP 400 pairs from that observation step, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M13-04-*`, including `…-nexus-check-run.json`.
 
 ### M13-05 — Stat bindings and sandbox
 - **Tests:** Binding unit stats into checks.
