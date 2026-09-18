@@ -1931,8 +1931,22 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Each objective shows its operation buttons, and disabled buttons show the reason
   2. Pickup, then moving and delivering, updates the carried or dropped label and the delivered status
   3. Scores change once per allowed boundary, matching the event log; contesting shows "Contested."
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Played on the reference battles.
+  - **Check 1:** every operation button shows its reason when disabled, both as a title and as a hint line.
+    - **Summed roll-over** ("hold" objective): "Move within range of the objective.", "Objective is contested.", "Select a unit from the active team." and "Resume a playing battle before interacting.".
+    - **Opposed roll-under** ("deliver" objective): pickup, drop and deliver each give their own reason: "This objective is already carried.", "Move within range of the delivery destination." and "Only the current carrier can drop or deliver this objective.".
+  - **Check 2:** played on Opposed roll-under, with the Initiative queue advanced to Cyan's Scout #1.
+    - **Pickup** → "Carried by Scout." (1 AP).
+    - **Drop** → **"Dropped at 7.5, 10, height 0."** (0 AP).
+    - **Pickup again**, then a move to 5,7 beside the Extraction.
+    - **Deliver** → **"Delivered."**, with "Delivered to Extraction.", "cyan scores 1 point(s)." and "Winner: Cyan" (extraction victory).
+  - **Check 3:** played on Summed roll-over (round scoring).
+    - **Hold** → "Controlled by cyan." ("No points awarded.", 0 AP).
+    - An Amber scout in range made the line read **"Contested."**. The round 1 boundary scored nothing, and the Phase 2 log stayed at 3 entries.
+    - With the contest lifted, the round 2 boundary scored **exactly once** ("Relay objective: cyan scores 1. round scoring."; scores 1 / 0; the log went to 4), and Cyan won.
+
+  **Observation:** the victory line reads "cyan wins.", using the team id (S5 family). No console diagnostics. **Carried forward:** a finished Opposed roll-under reference battle. Evidence: `2026-09-16T18-01-59-539Z/M16-02-*`.
 
 ### M16-03 — Objective checks and objective manual dice
 - **Tests:** The pending objective check, including the PHASE2-QUICKSTART walkthrough.
