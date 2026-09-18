@@ -1824,8 +1824,22 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Latest event lists dice, range and cover details; "Full event log" search filters with an "X of N events" count and "No events match your search."
   2. Pause and Resume toggle the status, and actions are refused while paused
   3. Save, a reload, and "Load saved battle" restore the exact state; "Recover previous quick save" and Export (`nexus-battle.json`) work
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Battle: a fresh whole-team "QA Log Battle" (QA at y 22.5, Team Bravo at y 25.5). No armor stat, Damage 1, Summed roll-over, no Objective, seed 7. Four attacks and an End turn were logged.
+  - **Check 1:**
+    - **Latest event:** it showed **"Range 1.81 inches; cover 0%."**, distance, sight, the range modifier, the dice audit and **"Seeded dice: 5, 1; score 6; failure."**.
+    - **Full event log search:** it filters with a count. "Seeded dice" gave **"4 of 6 events"**. A nonsense search gave **"0 of 6 events"** plus **"No events match your search."**. Clearing it gave "6 of 6".
+  - **Check 2:**
+    - **Pause** turned the status to **"paused"**, showed Resume, and disabled the standard actions and End turn.
+    - While paused, the still-enabled Rest / recover was refused with **"Battle is not playing."**, and nothing changed.
+    - **Resume** restored "playing".
+  - **Check 3:**
+    - **Saves:** Save A stored 6 events ("Battle saved with turns, dice log and live state."). Save B came after one more attack and stored 7; the previous-save slot then held save A exactly.
+    - **Reload and load:** after a page reload the app opens in the board editor. **Load saved battle** (under "Demos and saved battles") restored save B ("Battle restored with its original state.").
+    - **Export:** it downloaded `nexus-battle.json`, **key-for-key identical to save B**.
+    - **Recover previous quick save:** it restored save A (6 events).
+
+  **Observation:** "Recover previous quick save" sits two collapsed levels deep ("Battle files and examples" > "Portable saves and recovery"). My first lookup missed it, so the recovery ran as a separate interaction. Diagnostics: one three.js deprecation warning at reload, reviewed. **Carried forward:** a live QA Log Battle at save A, with the camera reset to ISO by the reload. Evidence: `2026-09-16T18-01-59-539Z/M15-10-*`.
 
 ### M15-11 — Round limit and points to win
 - **Tests:** Whether the configured end conditions actually end the battle.
