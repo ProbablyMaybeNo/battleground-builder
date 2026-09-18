@@ -2011,8 +2011,17 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Moving onto the Hazard strip applies 1 damage, logged with hazard details
   2. The environment summary and the Hazard zones and Terrain links lists match the loaded package
   3. A linked-terrain trigger (hack or interact) applies its link, and an invalidating link is refused with its message
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Played on the Summed roll-over reference battle.
+  - **Recorded setup (test fixture):** the only shipped link opens a door, so it can never invalidate anything. I exported the battle and added one authored link, **"QA terminal closes door"** (Interact on the Relay terminal → Shelter door `{open:false, locked:true}`), to its package, rules and runtime copies. Import battle accepted it. The fixture is saved as `M16-05-fixture-qa-close-link.json` in the run folder.
+  - **Check 1:** Scout #1 stepped onto the Hazard strip: "Moved 2.50 inches; cost 3.00.", "enter hazards resolved.", **"Hazard strip: 1 damage to cyan:unit:1:relay-scout."**. HP went 3 → 2, and the Phase 2 log recorded the same.
+  - **Check 2:** "Hazard zones / 1" ("Hazard strip: enabled · enter · damage 1 · movement +1/inch · highest priority 1") and "Terrain links / 2" ("Terminal unlocks door: hack · 0 AP · uses 0/unlimited", "QA terminal closes door: interact · 0 AP · uses 0/unlimited") match the package line for line. The package has no environment effects, so no environment summary is drawn.
+  - **Check 3:**
+    - **Hack trigger:** a hack with Rolls "6, 6" succeeded, and **"Terrain hack links evaluated." / "Terminal unlocks door: state on demo-door."** opened the door (`{"open":true,"locked":false}`).
+    - **Invalidating link:** Scout #1 stood in the open doorway (14, 11.5), and Scout #2 then Interacted with the terminal. That was refused with **"Linked terrain would invalidate a unit position. Move units clear of supports or closing doors first."**: no AP spent, the door stayed open, and nothing moved.
+    - **Control:** with the doorway clear, the same Interact applied the link and the door became `{"open":false,"locked":true}`.
+
+  **Observation:** hazard details name units by raw id. No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M16-05-*`.
 
 ### M16-06 — Scenario reset and ending a battle
 - **Tests:** Resetting and manually ending scenarios.
