@@ -1072,8 +1072,29 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Save and Close work, and Esc closes the dialog with focus returned to the opener
   2. A validation error shows a focused alert and keeps the invalid draft for correction
   3. Board contents are unchanged after authoring (record whether a closed draft survives closing the panel)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED — with 🔴 **CONFIRMED defect D2** (layout, low severity) logged separately
+- **Result:**
+  - **Check 1:**
+    - Save closed Edit QA Kit and stored cost 14, with the status "Content library saved."
+    - **Escape** closed a reopened Edit dialog without saving and returned focus to the opener, "Edit QA Kit". On open, focus sits on the header's "Close Edit Equipment".
+    - The **Close** button and the **header X** each closed a New Equipment dialog, returned focus to "New equipment", and added nothing.
+  - **Check 2:**
+    - Saving with a blank Item name kept the dialog open with a `role=alert` reading "$.equipment[4].name: expected a non-empty string". The alert **held keyboard focus**.
+    - The invalid draft stayed exactly as typed (name blank, notes "Draft kept probe", cost 14), and nothing was written.
+    - Typing the name back and saving stored the corrected draft, including the kept notes.
+  - **Check 3:**
+    - The board draft (`nexus.board.draft.v1`) was **byte-identical** before and after all the authoring, and the readouts were unchanged.
+    - **Recorded as asked:** a closed draft **survives while the Library panel stays open**. Close then Edit showed "Unsaved draft probe", while the stored notes were unchanged. It **does not survive closing the panel**: after the panel unmounted and reopened, Edit showed the stored notes.
+
+  **🔴 D2 — the validation alert is clipped and forces a horizontal scroll (layout, low):**
+  - **Evidence:** at 1440×900 the alert box is 285 px wide but its text is 384 px. The dialog body scrolls horizontally (scrollWidth 1150 vs 1063), and the visible text stops at "…expected a non-emp" (screenshots `M12-06-0004-after.png`, `M12-06-0008-after.png`).
+  - **Cause, verified in source:** `ContentPanel.tsx:284` renders `FormError` as the third child of the Save/Close `.button-pair`. It therefore inherits `.button-pair > * { flex: 1; white-space: nowrap }` (`styles.css:644`), so the message cannot wrap.
+  - **Suggested fix:** render the error below the button pair, or give the alert `white-space: normal` and a full-width row.
+  - **Scoring:** PASSED, because every clause of check 2 holds (the alert is shown, focused, and the draft is kept). D2 is logged as a separate defect rather than a check failure. **Ross may prefer to count it against check 2.**
+
+  **Observations:** the alert wording is a raw data path ("$.equipment[4].name") rather than a field label, and it stays visible after the field is corrected until the next Save. No console, page or network diagnostics. **Carried forward:** QA Kit now costs 14, with notes "Draft kept probe". Evidence: `2026-09-16T18-01-59-539Z/M12-06-*`.
+
+**B12 complete:** M12-01 F (D1), M12-02 B (my error), M12-02A P, M12-03 P, M12-04 P, M12-05 P, M12-06 P (D2).
 
 ## B13 — Mechanics lab
 
