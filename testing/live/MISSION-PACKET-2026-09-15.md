@@ -1355,7 +1355,12 @@ These come from reading the code. None is a finding until it is reproduced in th
 
   **🔴 D3 — an empty-ground click selects the first placed unit (medium-low):**
   - **What happens:** during battle setup, a click on empty board ground selects the **first placed unit** in the roster instead of clearing the selection. From any empty cell (30,12 / 25,33 / 18,25 / 20,21 …) it selects Alpha Leader. With Alpha Leader in reserve, it selects Alpha Trooper. A click on a token still selects that token's unit (Bravo Scout, Alpha Scout and Bravo Trooper were verified).
-  - **Where:** `DeploymentLayer.tsx:56` is the only canvas-click selection path, so the raycast is returning the first token group for rays that miss every token. The exact mechanism is **not verified**.
+  - **Cause, verified after M14-04:**
+    - The empty click itself correctly calls `select(null)` (`DeploymentLayer.tsx:56`).
+    - **`CombatPanel.tsx:122-123`** then runs `const first = setup.units.find(u => u.position); if (first && !selectedId) select(first.id);`.
+    - `CombatPanel` stays mounted inside the hidden "Rules & play" view of the Battle panel, so it re-selects the first placed unit whenever the selection becomes empty.
+    - **Proof:** with the Battle panel closed, which unmounts `CombatPanel`, an empty-ground click cleared the selection and it stayed cleared (no selected-unit label after 800 ms). Reopening the panel immediately selected Alpha Leader.
+    - **Suggested fix:** only auto-select for the live combat view, or only when no selection has been made yet, not whenever the selection becomes empty during setup.
   - **Impact:** a user who clicks the board to clear a selection lands on another unit, and can then arm or edit the wrong one.
   - It is documented again in interaction 4.
 
@@ -1406,8 +1411,33 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Health, Armor and Movement stat selects, Turn structure options and the numeric rule fields accept values within their limits
   2. Attack and Hacking mechanic, Objective, Points to win and Seed accept values
   3. Start battle with undeployed units or only one team is refused with a readable message; with everything valid it starts LIVE BATTLE
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — 🔴 **CONFIRMED defect D5** (medium severity)
+- **Result:** **D5: deployment and the battle disagree about water.**
+  - **What deployment allows:** `previewPlacement` and `placeUnit` refuse only off-board positions, solid structures, unsupported platform edges and overlaps. So a unit can be deployed **in the river**: the ghost says "CLICK TO DEPLOY" and readiness says **Ready**. M14-03 and M14-03A placed three units in water, as that mission's own check expected.
+  - **What Start battle does:** it attaches the default spatial config (`battleRuntime.ts:289`). Its water profile is **`traversable: false`** (`spatialGeometry.ts:94`), so `validateBattleSetup` → `positionErrors` refuses the setup with **"Invalid battle setup: $.units[1].position: The model base overlaps blocked geometry."**
+  - **The message problem:** it names an internal JSON path, not the unit (`units[1]` is Alpha Trooper at 15.5, 5.5), and reports only the first offender.
+  - **Proof:** moving the two river units to open ground made the same setup start **LIVE BATTLE** (interaction 7).
+  - **Suggested fix:** validate deployment with the same spatial rules, refusing water at placement with a readable message, or accept such positions at start. Either way, name the unit in the error.
+
+  **The other checks:**
+  - **Check 1 (PASSED):**
+    - The Health, Armor and Movement stat selects list the library stats. The defaults were Health, No armor stat and No movement stat, and they took Health, Armor and Move.
+    - **Turn structure** offers Whole team, Alternating units, Alternating squads and Initiative units. All are selectable. Initiative adds its editor and disables Start until it is configured.
+    - The numeric fields accepted Move 6, Ranged 24, Melee 1.5 (a typed 150 clamped to its **100** maximum), Interaction 1, Damage 1, Dangerous 1, Penetration 0 and Round limit 8.
+  - **Check 2 (PASSED):** the Attack and Hacking selects offer "Use default" plus every saved mechanic. They took Summed roll-over and Roll-under check. Objective took "Objective", Points to win took 3, and Seed took 7.
+  - **Check 3:**
+    - The refusals pass. An undeployed unit (7/8) gave **"Place every model before starting the battle."**. A one-team setup (Team Alpha, 4/4 Ready) gave **"Invalid battle rules or battle readiness."**, which is generic but readable.
+    - The app-declared Ready setup did not start until the river units were moved (D5).
+
+  **Observation for B15 (related to S5):** the automation line reads "Decision owner: example.bravo.team", a raw team id rather than "Team Bravo". The one-team check replaced the setup temporarily; the saved "Imported battle" was then restored and Bravo Leader deployed on the road. No console diagnostics.
+
+  **Carried forward, LIVE BATTLE running:**
+  - Team Alpha vs Team Bravo, whole-team turns.
+  - Attack Summed roll-over and hacking Roll-under check.
+  - Objective to 3, seed 7, round limit 8.
+  - Alpha Trooper moved to 12.5, 22.5 and Bravo Trooper to 12.5, 25.5.
+
+  Evidence: `2026-09-16T18-01-59-539Z/M14-05-*`.
 
 ### M14-06 — Rule configuration dialogs
 - **Tests:** The initiative, reaction, recovery, resource-cost and action-economy dialogs.
