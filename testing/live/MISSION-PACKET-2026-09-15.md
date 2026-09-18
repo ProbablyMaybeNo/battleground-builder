@@ -1418,6 +1418,7 @@ These come from reading the code. None is a finding until it is reproduced in th
   - **The message problem:** it names an internal JSON path, not the unit (`units[1]` is Alpha Trooper at 15.5, 5.5), and reports only the first offender.
   - **Proof:** moving the two river units to open ground made the same setup start **LIVE BATTLE** (interaction 7).
   - **Suggested fix:** validate deployment with the same spatial rules, refusing water at placement with a readable message, or accept such positions at start. Either way, name the unit in the error.
+  - **Wider scope (M15-08A):** the same disagreement applies to wall clearance. A 1.4-inch base 0.707 in from a building corner is accepted by `previewPlacement`, then refused at Start by `positionErrors`, which applies base radius + 0.06 in to walls.
 
   **The other checks:**
   - **Check 1 (PASSED):**
@@ -1743,8 +1744,56 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Hack near a terminal resolves a check, and Interact with each door operation changes the door
   2. "Damage terrain" damages the chosen terrain, and illegal attempts show their refusal messages
   3. Capture either scores or gives an actionable reason (record behaviour with and without an Objective chosen)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. The recorded setup step failed on two of my errors:
+  - **Stale calibration:** the page reload in M15-07 reset the camera from Top down to ISO, so my board-to-screen calibration no longer matched. Six of eight deployment clicks placed nothing, and the other two landed in the wrong cells.
+  - **Hidden select:** I called `selectOption` on the Objective select, which sits inside the collapsed "Checks and objective" section, and it timed out.
+  - No terrain or objective action was attempted. Re-run as **M15-08A** after restoring Top down and recalibrating (worst error 0 on the check cells, identical to the earlier mapping).
+
+### M15-08A — Terrain and objective actions (re-run of M15-08)
+- **Tests:** Hack, Interact, Capture and Damage terrain.
+- **Precondition:** Top down camera restored and recalibrated. A fresh QA Squad Team vs Team Bravo setup with units beside a terminal, a doorway and the objective.
+- **Related:** M15-08, L10-02; S3
+- **Checks:**
+  1. Hack near a terminal resolves a check, and Interact with each door operation changes the door
+  2. "Damage terrain" damages the chosen terrain, and illegal attempts show their refusal messages
+  3. Capture either scores or gives an actionable reason (record behaviour with and without an Objective chosen)
+- **Status:** PASSED
+- **Result:** Battle: a fresh whole-team "QA Terrain Battle" (seed 7, Damage 1, interaction range 2), first with no Objective, then resumed with Objective "Objective" and Points to win 1.
+  - **Placement:**
+    - QA Ranger #5 was 1.08 in from the Terminal at 13,31 and the Point of interest at 15,31.
+    - QA Ranger #7 was 0.8 in from the Objective.
+    - Bravo Leader was 1.56 in from Building 01's east Doorway. The QA units' 1.4-inch bases can't legally stand at any snapped cell by that doorway, so a Team Bravo unit did the door work (see D5 below).
+  - **Check 1:**
+    - **Hack** resolved seeded checks: "Seeded dice: 3; score 3; failure." and later "Seeded dice: 2 …", each "Hack check failed; action spent.".
+    - **Door:** open, close, lock and unlock each gave "Interaction <op> applied." over three rounds. Opening while locked was refused with **"Door is locked."**, and the final open applied. The saved battle held the door as `{"open":true,"locked":false}`.
+  - **Check 2:**
+    - **Damage terrain** on the Point of interest gave **"Point of interest takes 1 damage; destroyed."** (saved as `{"destroyed":true,"durability":0}`).
+    - Five illegal attempts each showed a refusal, spent no AP and left the Latest event unchanged:
+
+      | Attempt | Refusal |
+      | --- | --- |
+      | Hack on a non-terminal | "Hacking requires a nearby terminal or access point." |
+      | Damage terrain on distant terrain | "Choose nearby terrain to damage." |
+      | Interact with a distant terminal | "Interaction requires a nearby terrain element." |
+      | Damage terrain on destroyed terrain | "Terrain is already destroyed." |
+      | Open a locked door | "Door is locked." |
+  - **Check 3:**
+    - **Without an Objective:** Capture gave **"Select an objective from the scenario controls."** Those controls list the Objective with its own "capture objective" button and a reason when it is unavailable, so the refusal points to a real control.
+    - **With the Objective chosen:** Capture gave **"Objective interaction resolved."** ("… scores 1 point(s)."), with scores QA Squad Team 1 / Team Bravo 0. That reached Points to win, and the status read "Winner: QA Squad Team".
+
+  **More evidence for D5 (interaction 3):** QA Ranger Copy (1.4-inch base), deployed at 10.5, 12.5 with readiness **Ready**, made Start battle fail with **"Invalid battle setup: $.units[7].position: The model base overlaps blocked geometry."**
+  - Running the app's own functions on this board, `previewPlacement` accepts that point but `positionErrors` refuses it. The walls' base-radius + 0.06-inch clearance isn't applied at placement.
+  - So D5 isn't limited to water: deployment and Start battle disagree on spatial geometry in general.
+
+  **Observations:**
+  - The no-Objective refusal says "Select an objective", but the scenario controls have a per-objective capture button, not a selector. I didn't press that button during a QA turn.
+  - The Capture button is labelled 1 AP, but objective capture charged **0 AP** ("Objective payment: 0 AP (attempt policy)").
+  - The event detail and scenario panel name the winner by **raw team id** ("team-85a48ea0-… scores", "Victory conditions reached. team-85a48ea0-… wins.") while the status line says "QA Squad Team" (S5; see M15-09).
+  - Deployment refused the cell touching the ruins with a readable "Models cannot be placed on solid structures."
+  - Harness note: interaction 1's observation was recorded late, after my script stopped early on the unplaced unit.
+
+  No console diagnostics. **Carried forward:** a finished battle, won by QA Squad Team. Evidence: `2026-09-16T18-01-59-539Z/M15-08*`.
 
 ### M15-09 — Casualties and victory display
 - **Tests:** Elimination and the finished-battle state.
