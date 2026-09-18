@@ -1161,8 +1161,21 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Reroll ones and Explode maximum change results, and both disable when custom faces are enabled
   2. Invalid custom faces show "Enter at least two finite numeric faces…" and block save; valid faces work
   3. Advanced reroll and explode (operator, value, limit), keep/drop, critical classification and pool cancellation save and affect the audit
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Seeds were chosen beforehand, using the app's own bridge as an oracle, so that each effect actually occurs. The UI runs are the evidence.
+  - **Check 1:** QA basic check (3d6 + 1 ≥ 10) at seed 42:
+    - **Plain:** rolled 6, 1, 1 → **FAILURE 9**.
+    - **Reroll ones:** "After rerolls: 6, 6, 3" → **SUCCESS 16**.
+    - **Explode maximum:** "Extra dice: 6", kept 12, 1, 1 → **SUCCESS 15**.
+    - With Advanced mechanics and **Custom numeric faces** on, both toggles become **disabled** checkboxes noting "Disabled while custom numeric faces are active; configure Advanced reroll/explode instead."
+  - **Check 2:** the faces "1, x, 3" and "7" each showed **"Enter at least two finite numeric faces separated by commas."** Each also disabled **Save mechanic** and **Test mechanic**. The faces "0, 0, 1, 1, 2, 3" cleared the error, tested with rolls drawn only from those faces, and saved.
+  - **Check 3:**
+    - **Saved config:** reroll ≤ 2 with limit 3, explode ≥ 6 with limit 3, Drop lowest 1 and Critical natural ≥ 6. All of it stored.
+    - **Seed 7 Outcome audit:** original [3, 2, 6]; rerolls [[3], [2, 4], [6], [1, 1, 5]]; explosions [[5]]; selection kept [4, 6, 5]; **16 SUCCESS, critical True**.
+    - **Seed 8:** the engine refused with "advanced reroll limit reached while condition still matched", so **the limit is enforced**.
+    - **Pool cancellation:** a new "QA pool check" (Count successes, 5d6, succeed at 4, need 2) stored cancellation face 1 ×1 and critical total ≥ 1. At seed 7 the audit read **"pool cancellation: 1"**: the successes 4 and 6 lost one to the rolled 1, giving 1 FAILURE, critical True.
+
+  **Observation for Ross (design, not a failure):** an advanced reroll or explode **"limit" is a hard failure, not a cap**. When the condition still matches at the limit, the whole check errors (HTTP 400) instead of keeping the last die. Under this config, **19 of 300 seeds (6%)** fail this way, and the raw engine message is shown to the user. Diagnostics: the seed-8 HTTP 400 and its console line, both reviewed as expected. **Carried forward:** QA basic check (now with advanced reroll, explode, drop and critical) and QA pool check. Evidence: `2026-09-16T18-01-59-539Z/M13-03-*`.
 
 ### M13-04 — Testing and distribution
 - **Tests:** Seeded tests, repeats, distribution and export.
