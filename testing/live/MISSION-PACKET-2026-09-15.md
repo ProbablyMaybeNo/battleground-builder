@@ -1001,8 +1001,13 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Each Catalog kind saves: weapon, armor, equipment, ability, status, skill (record if skill fails validation)
   2. Point cost, slot name and cost, required and item tags, stat modifiers and notes save
   3. Deleting equipment used in a loadout is refused with the reason
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Subject: new equipment "QA Kit". Values were chosen as exact multiples of each field's step, so D1 noise could not mask them.
+  - **Check 1:** the Catalog kind select offers weapon, armor, equipment, ability, status and skill. QA Kit was saved as armor, then re-saved as each of the other five. After every save the stored kind, the row summary and the details "Type" line all matched. **Skill does not fail validation**, because `content.ts` accepts it. As weapon, the dialog offered "Configure weapon" and stored no weapon details until configured. Every kind change left the other fields intact.
+  - **Check 2:** stored cost 12.5; slot "body" at slot cost 1.5; required tags `["infantry","scout"]`; item tags "kit, qa, kit" de-duplicated to `["kit","qa"]`; modifiers Health +2, Armor +1 and Move −0.5, keyed by stat id; and the notes text exactly. Reopening Edit showed every value back.
+  - **Check 3:** Delete Light armor, which QA Ranger Copy's saved loadout uses (×2), raised **"This equipment is used by a unit profile. Remove it from the loadout first."** The stored library stayed byte-identical.
+
+  **Observation for Ross (usability, not a failure):** at 1440×900 the refusal renders at the very end of the Library panel, **below the fold**: the alert's top edge sits at y 852 and the panel viewport ends at 853. The earlier "Content library saved." status line stays visible above it. After pressing Delete, a sighted user sees no visible change until they scroll (interaction 8 scrolled it into view). The alert is `role=alert`, so assistive tech does announce it. No console, page or network diagnostics. **Carried forward:** QA Kit (kind skill, 12.5 pts) is the fifth equipment item. Evidence: `2026-09-16T18-01-59-539Z/M12-03-*`.
 
 ### M12-04 — Weapon configuration
 - **Tests:** Attack checks, range bands, damage, ammunition and target shapes.
