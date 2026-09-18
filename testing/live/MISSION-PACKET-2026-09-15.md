@@ -1131,8 +1131,27 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Add results with ≥ target, Highest die, Lowest die and Count successes save, and each is testable
   2. Head to head shows opponent dice, modifier and "Ties go to", and Goal is disabled for Count successes
   3. Die sides 2–1e6, dice count 1–20, and a missing name are refused or clamped with readable feedback
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Subject: one new mechanic, "QA basic check", re-saved once per combine mode. There is no delete control, so this leaves one test record instead of four.
+  - **Check 1:** each mode was saved and then tested from its library row (seed 42). Each result was recomputed from the stored rolls:
+
+    | Mode | Rolls | Result |
+    | --- | --- | --- |
+    | Add results, 3d6 + 1, ≥ 10 | 6, 1, 1 | **9 FAILURE** |
+    | Highest die, 3d6, ≥ 5 | 6, 1, 1 | kept [6] → **6 SUCCESS** |
+    | Lowest die, 3d6, ≥ 3 | 6, 1, 1 | kept [1] → **1 FAILURE** |
+    | Count successes, 5d6, succeed at 4, need 2 | 6, 1, 1, 6, 3 | kept [6, 6] → **2 SUCCESS** |
+
+    The library summary and details tracked each mode. Changing the mode resets the target to 4 (1 for count successes).
+  - **Check 2:** **Head to head** replaces Target number with "OPPOSING CHECK / SUM": opponent die sides, dice count and modifier, plus **"Ties go to"** (default Opponent; the other option is Acting unit). Opponent 1d8 +1 with ties to the Acting unit stored correctly. The test showed "Opponent dice: 1" and "Opponent score: 2" against 6 + 1 = 7. **Goal is disabled for Count successes** (enabled otherwise) and is stored as "≥".
+  - **Check 3:**
+    - Die sides: typing 1 gave **2**, and 1000001 gave **1000000**.
+    - Dice count: typing 0 gave **1**, and 21 gave **20**.
+    - The clamped 20d1000000 ran through the engine (20 rolls, max 935519).
+    - A blank name was refused with the focused alert **"Enter a mechanic name before saving."**, and nothing was written. This dialog shows the alert on its own full-width row and it is fully readable, unlike D2 in the library dialog.
+    - As in M11-02, a clamp shows no message: the snapped value is the only feedback.
+
+  No diagnostics. **Carried forward:** QA basic check, Add results 3d6 + 1, ≥ 10. Evidence: `2026-09-16T18-01-59-539Z/M13-02-*`.
 
 ### M13-03 — Dice modifiers and advanced dice
 - **Tests:** Rerolls, explosions, custom faces, keep/drop, criticals and pool cancellation.
