@@ -1472,8 +1472,34 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Movement settings save; Move selected unit picks a destination on the board, previews Legal or Blocked with cost, and Confirm movement moves it
   2. "Check visibility" returns Visible or Obstructed, range and cover with sight rays drawn
   3. Door open, close, lock and unlock, terminal use, terrain damage and restore, terrain behaviour fields and access links add/remove all apply (record the stale "next batch" hint)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1 — ⚠️ first scored FAILED by my over-precise predicate, ✅ CLEARED and re-assessed PASSED on the same evidence.**
+    - **The error:** I had hard-coded a landing at 10.5, 24.5. In measured mode, destinations round to **quarter inches**, so the click landed at 10.25, 24.75.
+    - **Settings:** Distance policy "Equal diagonal steps", allowance 8 and grid 1 applied and **persisted** in the saved setup.
+    - **Destination picking on the board:** it showed **MOVE PREVIEW**. A click inside Wall 01 gave **"Blocked path · distance 2.25″ · cost 0.00"** and "Destination is blocked or outside the board.", with Confirm disabled. A click on open ground gave **"Legal path · distance 2.25″ · cost 2.25"**. **Confirm movement** moved Alpha Leader to 10.25, 24.75.
+  - **Check 2:**
+    - Against Alpha Trooper: **"Visible · In range · 1.90″ · cover 0%"**.
+    - Against Bravo Leader, behind Wall 01: **"Obstructed · In range · 18.75″ · cover 100%"**, with "Blocked by Wall 01 exterior wall (floor 1)."
+    - **Sight rays are drawn.** The WebGL canvas image changed when each result appeared and reverted when the target was cleared.
+  - **Check 3:**
+    - **Door:** Open, Close, Lock and Unlock each applied ("Open" / "Intact / closed" / "Locked"). **Opening a locked door was refused** with "This door is locked. Unlock it before opening."
+    - **Terminal:** Use showed "· Used".
+    - **Barrier 02:** damage 1 gave **"Destroyed · durability 0"**, and Restore returned "Intact / closed".
+    - **Terrain behaviour:** on the river, Traversable, movementCost 3, cover 0.5 and "Add costs" applied and **saved into the setup profiles**.
+    - **Access link:** "QA ramp" (0″ → 1″, cost 1.5) was listed after Add and gone after Remove.
+    - **Recorded as asked:** the stale hint "Test spatial rules on this board. Turn order, automatic damage and combat are the next batch." is still shown.
+
+  **Observation:** the Sight target list labels units with raw team ids ("Alpha Trooper / example.alpha.team"). No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M14-07-*`.
+
+**B14 complete:**
+- **M14-01** P.
+- **M14-02** F, ✅ CLEARED as a plan mismatch.
+- **M14-03** B (my locator); **M14-03A** P, logging 🔴 **D3**: an empty-ground click selects the first placed unit.
+- **M14-04** F, 🔴 **D4**: the pause message is never shown.
+- **M14-05** F, 🔴 **D5**: water is deployable but blocks Start battle.
+- **M14-06** P.
+- **M14-07** P.
 
 ## B15 — Live battle: turns, actions and outcomes
 
