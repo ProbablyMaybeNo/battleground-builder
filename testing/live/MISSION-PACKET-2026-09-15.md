@@ -1322,6 +1322,8 @@ These come from reading the code. None is a finding until it is reproduced in th
 
   No diagnostics. **Carried forward:** all 8 units deployed. Alpha is at x 10.5 / 12.5 / 14.5 / 16.5, y 22.5, and Bravo at the same x, y 25.5. Evidence: `2026-09-16T18-01-59-539Z/M14-02-*`.
 
+  **Correction added after M14-03:** check 3's "clicking a placed token selects it" evidence was **confounded**. I clicked Alpha Leader, the first placed unit, and defect **D3** makes *any* empty-ground click select that same unit. The clause itself holds: M14-03A and the diagnosis showed token clicks on Alpha Scout, Bravo Scout and Bravo Trooper each selecting their own unit.
+
 ### M14-03 — Elevated deployment and live unit edits
 - **Tests:** Platforms, ground layers, facing, stats and reserve.
 - **Precondition:** Setup with a platform and woods on the board.
@@ -1330,8 +1332,42 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. A unit deploys onto a platform at its height, and onto woods, water or road
   2. Live facing, Rotate unit 90° and per-stat fields change the unit, and the library profile stays unchanged
   3. "Return to reserve" removes the unit from the board and readiness updates
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault.
+  - **The error:** interaction 4 threw because my locator for the "Facing, stats & equipment" summary also matched the nested "Equipped profile · 30 points" summary inside it (strict mode). Check 2 was never exercised, and an errored interaction makes a mission un-PASSable.
+  - **Evidence captured before the error:** check 1 assessed PASSED. Bravo Scout on Platform 01 stored **z = 1**, and the woods, water and road placements stored z = 0.
+  - **Check 3 ⚠️ HOLD, which led to D3:** Return to reserve worked (8/8 Ready → 7/8, "1 to check"). But clicking the vacated cell selected **Alpha Leader**, a unit 6″ away. The investigation is under M14-03A.
+  - Re-run as **M14-03A**.
+
+### M14-03A — Elevated deployment and live unit edits (re-run of M14-03)
+- **Tests:** Platforms, ground layers, facing, stats and reserve.
+- **Precondition:** QA Battle One with all 8 units placed; top-down camera; M14-03 investigated.
+- **Related:** M14-03, L08-03
+- **Checks:**
+  1. A unit deploys onto a platform at its height, and onto woods, water or road
+  2. Live facing, Rotate unit 90° and per-stat fields change the unit, and the library profile stays unchanged
+  3. "Return to reserve" removes the unit from the board and readiness updates
+- **Status:** PASSED — with 🔴 **CONFIRMED defect D3** logged separately
+- **Result:** Unit elevation, facing and stats were read from the panel's own **Save setup** output (`nexus.battle.setup.v1`), because no on-screen readout exists.
+  - **Check 1:** Alpha Scout over Platform 01 showed "Alpha Scout · CLICK TO DEPLOY" and stored **{x 22.5, y 15.5, z 1}**, which is the platform's 1″ height. The Alpha Troopers deployed onto **woods** (21.5, 6.5) and **water** (15.5, 5.5) at z 0. The blocked run also stored a **road** placement at z 0.
+  - **Check 2:** Alpha Leader's **Live facing went 0 → 45 → 135** ("Rotate unit 90°" gave "Live unit facing updated."). **Health went 4 → 2** ("Live unit stats updated."). The saved setup stores facing 135 and Health 2, and the library profile stayed **byte-identical** (Health 4).
+  - **Check 3:** Return to reserve moved Alpha Scout to Reserve ("Unit removed from the board."). Readiness went from 8/8 Ready to 7/8, "1 to check". Clicking the vacated cell **did not select Alpha Scout**.
+
+  **🔴 D3 — an empty-ground click selects the first placed unit (medium-low):**
+  - **What happens:** during battle setup, a click on empty board ground selects the **first placed unit** in the roster instead of clearing the selection. From any empty cell (30,12 / 25,33 / 18,25 / 20,21 …) it selects Alpha Leader. With Alpha Leader in reserve, it selects Alpha Trooper. A click on a token still selects that token's unit (Bravo Scout, Alpha Scout and Bravo Trooper were verified).
+  - **Where:** `DeploymentLayer.tsx:56` is the only canvas-click selection path, so the raycast is returning the first token group for rays that miss every token. The exact mechanism is **not verified**.
+  - **Impact:** a user who clicks the board to clear a selection lands on another unit, and can then arm or edit the wrong one.
+  - It is documented again in interaction 4.
+
+  No diagnostics. **Setup carried forward (saved to the browser):**
+  - Alpha Leader: 10.5, 22.5, facing 135, Health 2.
+  - Alpha Troopers: water (15.5, 5.5) and woods (21.5, 6.5).
+  - Alpha Scout: Platform 01 (22.5, 15.5, z 1).
+  - Bravo Leader: road (10.5, 5.5).
+  - Bravo Troopers: water (13.5, 5.5) and woods (20.5, 5.5).
+  - Bravo Scout: Platform 01 (20.5, 15.5, z 1).
+
+  Evidence: `2026-09-16T18-01-59-539Z/M14-03-*`, `M14-03A-*`.
 
 ### M14-04 — Setup files and leaving setup
 - **Tests:** Saving, restoring, exporting and importing setups.
