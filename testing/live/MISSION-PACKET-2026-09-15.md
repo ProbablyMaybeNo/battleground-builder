@@ -1447,8 +1447,22 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Configure initiative (Initiative units mode) saves stat and direction, and Save needs a stat
   2. Configure reactions (1–10 per round), resource recovery and resource costs each save, cancel and close with Esc
   3. Configure action economy saves allowance source, actions per activation and seven AP costs, and the summaries reflect saved values
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Setup: "Back to board editor" left the live battle (paused), and "Resume current setup" reopened BATTLE CONFIGURATION.
+  - **Check 1:**
+    - In Initiative units mode the summary read "Initiative stat: Choose a stat", and Start battle was disabled.
+    - "Initiative ordering" opened with **Save initiative disabled until a stat is chosen**.
+    - Move with "Lowest first" saved as **"Initiative stat: Move"** / "Lowest first. All teams share one unit sequence.", and Start became enabled.
+  - **Check 2:** each dialog's Cancel and **Escape** closed it and left the saved values unchanged.
+    - **Reactions:** the per-round field clamps (0 → 1, 11 → 10). With "After being attacked" on and a value of 2, it saved as **"Reactions: 2 per unit / round"**. Cancel (5) and Esc (7) were tested.
+    - **Recovery:** Recover Vitality at +2 with cap 20 saved as **"Round recovery: Configured" / "Vitality: +2, cap 20"**. Cancel (5) and Esc (9) were tested.
+    - **Resource costs:** Ranged attack Vitality 1 turned "None" into **"Configured"**, with the table showing "Ranged attack: 1 Vitality". Cancel (4) and Esc (6) were tested.
+  - **Check 3:**
+    - **Action economy saved:** Fixed allowance, **3 actions per activation**, and all **seven AP costs** (Movement 1, Ranged 2, Melee 2, Hacking 3, Terrain interaction 1, Objective capture 2, Damage terrain 3).
+    - **Summary:** it changed from "2 AP per unit / All actions cost 1 AP." to **"3 AP per unit"** / "Ranged attack: 2 AP · Melee attack: 2 AP · Hacking: 3 AP · Objective capture: 2 AP · Damage terrain: 3 AP. Other actions: 1 AP." Reopening showed every value.
+    - **Stat source:** switching the source to Move hid "Actions per activation" and saved **"Action allowance: Move"**, keeping the overrides.
+
+  **Supports D4:** leaving the live battle also left the stale "Board saved in this browser…" notice in the status bar. The combat store's "Battle paused. Original editor board restored." was not visible. No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M14-06-*`.
 
 ### M14-07 — Advanced movement and terrain checks (setup)
 - **Tests:** The setup-only spatial panel.
