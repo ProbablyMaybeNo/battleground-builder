@@ -1956,8 +1956,28 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Interacting opens "Pending objective check", and other actions are refused with "Resolve the pending objective check first."
   2. Following PHASE2-QUICKSTART (Objective manual dice 6, Resolve objective check) produces the documented result (record whether the check used the entered dice)
   3. Save while the check is pending, reload and load; the pending decision is retained
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — 🔴 **CONFIRMED defect D8** (medium severity); S1 confirmed
+- **Result:** **D8: Objective manual dice are ignored.**
+  - **The documented flow looks right:** following PHASE2-QUICKSTART's "First battle in five minutes" (import `verification/phase2-first-battle.json`, capture, enter **6**, Resolve), the result was "cyan scores 1 point(s).", "Winner: Cyan", one check and one AP.
+  - **The dice actually used** (read from the saved battle's resolving event):
+
+    | Combat Rolls field | Objective manual dice | Dice used | Result |
+    | --- | --- | --- | --- |
+    | empty | 6 | seeded [6], no `manualRolls` | success |
+    | empty | **1** | seeded [6], seed 42 | **still success** |
+    | **"1"** | 6 | **[1]** (`manualRolls: [1]`) | **failed** |
+  - **What that means:** an empty combat Rolls field gives seeded dice, and a filled one replaces the objective dice. The quickstart's "enter 6, Cyan wins" works only because seed 42's first die is a 6.
+  - **Cause (source):** `Phase2BattleControls` receives CombatPanel's `dispatch` (`CombatPanel.tsx:937`). That wrapper (`CombatPanel.tsx:209-216`) overwrites `manualRolls` from the combat Rolls field for every action carrying the key, including `objectiveInteract`.
+  - **Impact:** combined with M15-05 (the Rolls value persists after attacks), stale combat dice can silently decide objective checks.
+  - **Suggested fix:** only apply the combat Rolls field to combat actions, or pass `Phase2BattleControls` the raw `combat.dispatch`.
+
+  **The other checks:**
+  - **Check 1 (PASSED):** "capture objective" opened **"Pending objective check"** ("Objective check awaits dice.", no AP spent). End turn, a committed move and Rest / recover were each refused with **"Resolve the pending objective check first."**
+  - **Check 3 (PASSED):**
+    - With the check pending, quick Save ("Battle saved…") and **Save portable battle** ("Portable battle saved in the local database with its previous copy.") both succeeded.
+    - After a reload, "Load portable battle" restored the **pending** check with AP intact. That portable save was reloaded three more times for the D8 experiments, and it was pending each time.
+
+  Diagnostics: three.js deprecation warnings at reload, reviewed. **Carried forward:** the first-battle fixture, finished, with its pending-check portable save in the local database. Evidence: `2026-09-16T18-01-59-539Z/M16-03-*`.
 
 ### M16-04 — Reserves and reinforcement
 - **Tests:** Reserve deployment controls and validation.
