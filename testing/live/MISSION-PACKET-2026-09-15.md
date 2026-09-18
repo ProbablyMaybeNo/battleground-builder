@@ -1377,8 +1377,26 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Save setup lists the setup under Saved setups, and Restore saved setup returns its deployment
   2. Export downloads the setup JSON; Import accepts it and refuses a malformed file with a message
   3. "Back to board editor" shows "Battle paused. Resume to continue deployment.", and "Resume current setup" restores it
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — 🔴 **CONFIRMED defect D4** (low severity)
+- **Result:** **D4: "Back to board editor" never shows its pause message.**
+  - **Cause, verified:** `stop()` sets `battle.message` to "Battle paused. Resume to continue deployment.", but that text renders in only two places. One is the *active* setup view (`BattlePanel.tsx:187`). The other is the status bar, which shows it only while a battle is active (`battle.active ? battle.message : notice`). Leaving makes the setup inactive and closes the panel, so the message can never be seen.
+  - **Evidence:** right after leaving, neither the page text nor any `title` contained it. The reopened Battle panel didn't either.
+  - **What the user sees instead:**
+    - The status bar shows a **stale editor notice**, "Board saved in this browser. Export JSON for a portable copy.", from the M14-01 Save board press long before.
+    - The panel's progress line reads "Select teams below to begin." even though a paused setup exists. The "Resume current setup" button is the only cue.
+  - **Harness ruled out:** page-wide `innerText` and `title` searches at both moments, plus the source paths above.
+
+  **The rest of the mission passed:**
+  - **Check 1 (PASSED):**
+    - **Save:** with Bravo Leader returned to reserve as recorded setup (7/8), Save setup showed "Battle setup saved with its board and live unit state." and stored "QA Battle One" with 7 placed. The inactive panel's "Saved battle" list offered it.
+    - **Restore:** I then made an unsaved change (Bravo Trooper to reserve, 6/8). **Restore saved setup** returned "Deploy · 7/8" with the trooper back at 13.5, 5.5, and "Saved setup restored."
+  - **Check 2 (PASSED):**
+    - **Export** downloaded `qa-battle-one.json`, containing schema, version, id, board, content, teamIds and units (8 units, 7 placed, 2 teams).
+    - **Importing** that file restored it at 7/8.
+    - A truncated file was refused with **"That saved battle setup is not valid JSON."** A non-setup JSON file was refused with **"Invalid battle setup: $.schema: expected "nexus.battle_setup""**. Nothing was restored either time.
+  - **Check 3, other clause:** "Resume current setup" restored the paused setup exactly, **including the unsaved change** (6/8, "Deployment resumed.").
+
+  **Observation:** importing a file with the same setup id *replaces* the saved entry, so "QA Battle One" is now listed as "Imported battle". No console diagnostics. **Carried forward:** the setup is active at 7/8 (Bravo Leader in reserve). Evidence: `2026-09-16T18-01-59-539Z/M14-04-*`, including `…-qa-battle-one.json`.
 
 ### M14-05 — Rules and play configuration
 - **Tests:** Battle rules fields and Start battle gating.
