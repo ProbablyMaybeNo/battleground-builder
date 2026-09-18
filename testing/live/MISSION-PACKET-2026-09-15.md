@@ -1511,8 +1511,21 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The badge reads LIVE BATTLE, editing controls stay locked, and Esc and Ctrl shortcuts do not edit the board
   2. "Back to board editor" and the floating "Return to board editing" restore the original editor board with "Battle paused. Original editor board restored."
   3. The Battle panel then shows SAVED BATTLE READY, and "Resume battle" returns to the same round and state
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Setup: the Battle panel was remounted to get fresh rules, then a whole-team battle started (Armor stat Armor, Ranged range 24, attack Summed roll-over 2d6 ≥ 8, seed 7).
+  - **Check 1:**
+    - The toolbar and badge read **LIVE BATTLE**. All editing controls are disabled, the Board, Structures and Objects rail buttons are disabled, and there is no inspector.
+    - With focus outside the panel, Escape, Ctrl+Z, Ctrl+Shift+Z, Ctrl+A, Ctrl+D, Ctrl+X, Ctrl+V, Delete and V/B/P left the **board draft byte-identical**.
+    - One action was taken to create state. Bravo Trooper #6 fired on Alpha Leader #1: "attack resolved.", with "Bravo Trooper spends 1 AP; 1 remaining.", "Range 1.37 inches; cover 0%." and seeded dice 3, 2 (score 5, failure).
+  - **Check 2:**
+    - "Back to board editor" and, with the panel closed, the floating **"Return to board editing"** each restored the editor board **byte-identical to the pre-battle board**.
+    - The reopened Battle panel read **"Battle paused. Original editor board restored."** It is visible only there, because exiting closes the panel and the status bar keeps a stale editor notice (the same pattern as D4).
+  - **Check 3:**
+    - The panel shows **"SAVED BATTLE READY"** / "Round 1 / paused / seed 7".
+    - Both resumes returned to LIVE BATTLE: Round 1, Team Bravo playing, the same Latest event, with Bravo Trooper #6 at HP 3 and 1/2 AP and Alpha Leader #1 at HP 2, as before leaving.
+    - My first assessment's prose over-claimed a matching unit readout, so it was re-assessed with interaction 6.
+
+  **Observation:** after a leave and resume, the Active unit select jumps to the first unit, which is the D3 auto-select mechanism. No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M15-01-*`.
 
 ### M15-02 — Whole-team turns and attacks
 - **Tests:** Selecting units and targets, attacking, AP and ending turns.
