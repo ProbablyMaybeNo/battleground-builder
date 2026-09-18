@@ -1705,8 +1705,35 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. An attack or move opens "Pending reaction" naming the responder, weapon and remaining reactions
   2. "Return fire" resolves a reaction attack, and "Pass reaction" logs "Reaction passed."; other actions are refused while it is pending
   3. Save with a pending reaction, reload, and Load saved battle restores the same pending decision
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — 🔴 **CONFIRMED defect D6** (medium severity)
+- **Result:** **D6: milestone actions bypass the pending reaction window.**
+  - **What happened:** with "REACTION / 3 OF 4 … Other actions are waiting." showing, **"Rest / recover"** (Resource operations and recovery) stayed **enabled** for the acting team's QA Ranger #5.
+    - Pressing it was **accepted**. The Latest event became "recover processed." ("3 shared pools initialized.", plus two "Recovery … applied." lines).
+    - The reaction window stayed open.
+  - **Cause (source):**
+    - `battleRuntime.ts` runs the milestone action types (authored, advancedMove, recover, resourceEffect, equipment use/reload/switch, sequence, morale, forcedMove) **before** its `if (runtime.reaction)` guard at line 434, which is where the refusal "Resolve the pending reaction window first." lives.
+    - `MilestonePlay`'s buttons are disabled only while busy.
+  - **Scope:** only Rest / recover was pressed live. Going by the source, the other milestone actions can also run during a reaction window; Grant, Drain, Transfer, Commit Climb, Use item, Reload and the morale buttons were all enabled.
+  - **Suggested fix:** refuse every non-reaction action while `runtime.reaction` is set (move the guard ahead of the milestone dispatch), and disable those buttons in the UI.
+
+  **Recorded setup:**
+  - A fresh whole-team "QA Reaction Battle": QA Squad Team at y 22.5 and Team Bravo at y 25.5, 3 inches apart; seed 7, Damage 1, no armor stat.
+  - Configure reactions changed "Off" to **"1 per unit / round"**, with After being attacked and After enemy movement on.
+
+  **The checks:**
+  - **Check 1 (PASSED):**
+    - QA Ranger Copy's 1.77-inch move opened **Pending reaction**: "REACTION / 1 OF 4", "Team Bravo chooses: Bravo Leader may return fire at QA Ranger Copy after movement. Other actions are waiting.", "Remaining this round 1" and Reaction weapon "Default ranged attack".
+    - **Deviation from the precondition:** Team Bravo has no loadout weapon, so the reactions used the rules-level default ranged attack, and ammunition limits were not exercised.
+  - **Check 2 (FAILED, D6):**
+    - **Pass reaction** logged **"Reaction passed."** ("Bravo Leader declined to react.") and moved the window to 2 OF 4.
+    - **Return fire** resolved **"Reaction attack resolved."** ("Bravo Trooper uses its reaction; normal AP is unchanged.", range 5.23 inches, check failed) and moved it to 3 OF 4.
+    - While the window was pending, the standard actions (attacks, movement, Hack, Interact, Capture, Damage terrain) and End turn were **disabled**. The milestone actions were not, as described above.
+  - **Check 3 (PASSED):**
+    - With 2 OF 4 pending, Save reported "Battle saved with turns, dice log and live state.", and `nexus.battle.runtime.v1` held the reaction (index 1 of 4).
+    - After a page reload the app opened in the board editor. In the Battle panel, "Demos and saved battles" > **"Load saved battle"** reported "Battle restored with its original state." and showed the **identical window**: the same label, hint, remaining count and weapon, with End turn still disabled.
+    - Harness note: my first lookup searched the wrong collapsed section, so the load ran as a separate interaction.
+
+  **Observation:** after a reload, a saved battle is only reachable from the collapsed "Demos and saved battles" section; nothing on the board editor says one is available. Diagnostics: one three.js "THREE.Clock … deprecated" warning at reload, reviewed. **Carried forward:** a live QA Reaction Battle, Round 1, with reaction 3 OF 4 pending. Evidence: `2026-09-16T18-01-59-539Z/M15-07-*`.
 
 ### M15-08 — Terrain and objective actions
 - **Tests:** Hack, Interact, Capture and Damage terrain.
