@@ -2101,8 +2101,29 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Authored action and target selects list the legal options, and Execute resolves one (for example Support, or Override with a check)
   2. A Pending interrupt (Counter-shot) shows responder controls, and "Resolve reaction" and "Pass" complete it
   3. A Pending area resolution steps through "Resolve next target", and "Show template on board" draws the area
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Played on the Summed roll-over reference battle (default authored package) with Cyan Scout #1.
+  - **Check 1:**
+    - **Selects:** "Authored action" lists Support, Override, Suppressive fire, Field dress and Cleanse. "Authored action target" lists self, all four scouts, and the objectives and terrain.
+    - **Support:** with an enemy target, Execute stays disabled. With self, it resolves "Shielded applied…", "Support: no roll required." (1 AP), and the status line shows "shielded".
+    - **Override:** its hacking check resolved ("Override: check failed.", 1 AP).
+  - **Check 2:**
+    - **Suppressive fire** on Amber Scout #3 opened **Counter-shot** ("…before-resolution; 2 responder(s).", costs reserved). The "Pending interrupt" section shows Resolve reaction and Pass, enabled only for the current responder.
+    - Scout #3's **Resolve reaction**: "Service rifle supplied the reaction…", "Counter-shot check failed.", 1 command spent.
+    - Scout #4's **Pass**: "Original action revalidated and resumed without reopening an interrupt."
+  - **Check 3:**
+    - **Area preview:** "CIRCLE 3 INCHES / 2 AFFECTED … Affected: Scout, Scout".
+    - **Show template on board:** changed 925 of 33,600 sampled board pixels, drawing the template.
+    - **Area resolution:** the first target resolved (suppression and 1 area damage), then it paused at **"MULTI-TARGET / 2 OF 2"**. **Resolve next target** finished it with "Area resolution complete.".
+
+  **Observations:**
+  - The target list isn't filtered to the chosen action.
+  - Illegal targets only disable Execute, with no reason text.
+  - The unit options are ambiguous ("Scout · ally" twice).
+  - Details use raw ids.
+  - The paused Suppressive fire was first summarised as "…resolved.".
+
+  No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M16-08-*`.
 
 ### M16-09 — Resources, equipment, sequences and advanced movement
 - **Tests:** The remaining authored-system play controls.
