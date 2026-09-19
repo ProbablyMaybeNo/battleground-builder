@@ -2798,8 +2798,20 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Icon-only buttons have accessible names, and disabled controls expose a reason where the UI provides one
   2. Dialogs trap focus and return it on close, and validation errors are announced through role=alert or role=status
   3. Emulated reduced motion turns off camera damping; this is not a full accessibility certification
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** the scan covered the base UI plus the inspector and all 8 panels (about 180 buttons, 34 fields). It found **0 unnamed buttons** and **0 unlabeled fields**; every icon-only button has an aria-label (Undo/Redo, the "Close …" buttons, Library "New Stat" / "Edit …" / "Delete …").
+  - **Check 2:** New Stat opened with focus inside it.
+    - Nine Tabs cycled its 6 controls without leaving the dialog. Shift+Tab from the first control wrapped to "Close".
+    - **Esc** returned focus to "New Stat".
+    - An empty name gave a **focused role=alert**: "$.stats[7].name: expected a non-empty string".
+  - **Check 3:** after a right-drag orbit, the canvas kept changing for 900 ms normally (4 distinct frames: damping). With **reduced motion emulated**, it stopped at release (1 frame).
+
+  **Observations:**
+  - "Decrease floors" (at 1 floor), "Restore saved setup" and "Export" are disabled with no reason given.
+  - The alert text is a raw validation path.
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M21-02-*`.
 
 ### M21-03 — Dense board responsiveness
 - **Tests:** Editing performance on a large, busy board.
