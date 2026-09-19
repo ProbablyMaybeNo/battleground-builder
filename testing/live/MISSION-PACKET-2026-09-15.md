@@ -2867,8 +2867,15 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. With the bridge returning 503, an attack shows the runtime-unavailable message and the battle state is unchanged
   2. With the request aborted, record the message shown ("Failed to fetch" versus friendly text)
   3. After restoring the bridge the same action succeeds with no stuck busy state
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED — S11 confirmed as an observation
+- **Result:** On the Summed roll-over reference battle, I used `page.route` on `**/api/simulation/**` while Scout #1 attacked Scout #4.
+  - **Check 1:** a 503 response (plain text) gave **"The simulation service is unavailable. Start the app with npm run dev."**. AP (14/14), the event log (1), the latest event and the scores were all unchanged.
+  - **Check 2 (S11):** an aborted request gave raw **"Failed to fetch"**, because a network failure rejects before `simulationRequest`'s friendly handling (`mechanics.ts:78-80`). The state was unchanged.
+  - **Check 3:** with the route removed, the same attack resolved ("attack resolved.", 13/14 AP, event log 2). No "Resolving" state remained, and the buttons were enabled.
+
+  **Observation:** the unavailable message gives developer advice ("npm run dev") to end users.
+
+  Diagnostics: the four injected-fault network errors, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M21-05-*`.
 
 ### M21-06 — Control inventory reconciliation and final report
 - **Tests:** Nothing is left untested silently.
