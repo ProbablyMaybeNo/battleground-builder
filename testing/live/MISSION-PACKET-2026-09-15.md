@@ -2538,9 +2538,11 @@ These come from reading the code. None is a finding until it is reproduced in th
     - The yellow move line at 2 was confirmed by a zoomed pixel diff against action 1.
     - Objective labels change from neutral to Cyan.
   - **Check 3:** Esc and "Close Battle replay" each left the following identical, and returned focus to "Replay recorded battle":
-    - the runtime, draft, backup and setup storage;
-    - the live header;
+    - the live header and status ("BATTLE / ROUND 1", "Amber / playing");
+    - the battle-board draft and the editor backup;
     - the stored run (revision 84, 574 frames).
+
+    Correction: `nexus.battle.runtime.v1` is only the explicit "Save battle" save, not the live state, so its unchanged hash is not evidence. The verdict rests on the items above.
 
   **Observations:**
   - The actor shows only as its profile name ("Scout spends 1 AP"), which is ambiguous when units share a profile. The unique actor appears only as raw ids (in the policy JSON and in lines such as "amber:unit:1:amber-scout was eliminated.").
