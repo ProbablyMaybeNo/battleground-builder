@@ -2422,8 +2422,22 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Save new batch" with a name, seeds 1,2,3, 1 worker, 0 ms delay and 60 s limit saves with "Batch saved. Start it when ready."
   2. Empty or duplicate seeds, more than 100 seeds, 5 workers, a 6000 ms delay and a 0 s limit are each refused with the limits message
   3. With a human team, batch creation is refused with "Configure an automated policy for every team…"
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Played on the Summed roll-over reference battle with every team automated. The form defaults were "Simulation batch", seeds "1, 2, 3", 1 worker, 0 ms and 120 s.
+  - **Check 1:** "QA Batch 1", seeds 1,2,3, 1 worker, 0 ms and 60 s gave **"Batch saved. Start it when ready."**, and the Saved batch select listed "QA Batch 1 · 3 runs".
+  - **Check 2:** each invalid value was refused, and nothing further was saved:
+
+    | Value | Message |
+    | --- | --- |
+    | Empty seeds | "Enter comma-separated integer seeds." |
+    | Duplicate seeds "4, 4" | "Use a name and 1-100 distinct integer seeds (0-2147483647)." |
+    | 101 seeds | the same seeds message |
+    | 5 workers | "Use 1-4 workers, 0-5000 ms delay and a 1-3600 second run limit." |
+    | 6000 ms delay | the same limits message |
+    | 0 s limit | the same limits message |
+  - **Check 3:** with amber set to Human, saving gave **"Configure an automated policy for every team before creating headless runs."**
+
+  No console diagnostics. **Carried forward:** "QA Batch 1" (3 runs, ready). Evidence: `2026-09-16T18-01-59-539Z/M19-01-*`.
 
 ### M19-02 — Running and cancelling a batch
 - **Tests:** Batch execution through the Python bridge.
