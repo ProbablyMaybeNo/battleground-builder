@@ -2183,8 +2183,50 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Save portable battle, then Load portable battle, restores the exact state
   2. After a second save, "Recover previous portable save" restores the earlier state
   3. "Export portable battle" downloads `.nexus.phase2.json`, and "Export scenario template" downloads the bundle without the runtime
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault.
+  - "Resume current setup" reopened the reference battle's setup, with Scout #2 unplaced, so Start was correctly refused with "Place every model before starting the battle.".
+  - My uncalibrated board click placed nothing. My fallback reference-battle load ran while the setup was still open, and my read of the Combat controls then timed out.
+  - **Observation:** the deploy roster showed M16-09's unrounded forced-move coordinates ("Placed · 16.832050294337844, 3.44529980377477″").
+  - Re-run as M17-01A.
+
+### M17-01A — Portable saves (re-run of M17-01)
+- **Tests:** IndexedDB portable saves and exports.
+- **Precondition:** Live battle started from the UI: library teams deployed on the editor board after recalibrating the Top down camera.
+- **Related:** M17-01, L08-05
+- **Checks:** as M17-01.
+- **Status:** BLOCKED — by 🔴 **CONFIRMED defect D9** (medium severity), not by the harness
+- **Result:** **D9: a saved game system breaks Start battle for every other setup.**
+  - **Recorded setup:** the editor draft had become the 18×18 reference board with no editor backup, so I restored the campaign board with Board files > "Load browser save" ("Board loaded"; see M17-03). QA Squad Team and Team Bravo then deployed 8/8 exactly.
+  - **What happened:** Start battle was refused with **"Invalid battle setup: $.units[0].stats.armor: references a missing stat"**.
+  - **Cause (confirmed):**
+    - In M16-07A I saved the game system (`nexus.manual-mechanics.v1`, revision 3) while the reference battle's setup was open.
+    - The saved package snapshots that setup's content (stats health/armor/move, teams cyan/amber).
+    - CombatPanel loads that one saved package for **every** setup (`CombatPanel.tsx:117`), so the library setup (stats `example.stat.*`) no longer validates.
+  - **Proof:** the app's own `startBattle` on the library setup refused with the identical message using the saved system, and started normally with the default system for that setup. The saved system and a repro script are kept in the run folder (`D9-*`).
+  - **Also:** the app has **no control to reset or re-derive** the saved system, and the message names an internal JSON path.
+  - **Suggested fix:** key the saved system to its setup/content (or re-bind content at start), and add "Reset to default system".
+  - **Environment reset (documented):** I removed `nexus.manual-mechanics.v1` (which I had created in M16-07A) so the campaign could continue. Newly begun setups use the default system again.
+
+### M17-01B — Portable saves (second re-run of M17-01)
+- **Tests:** IndexedDB portable saves and exports.
+- **Precondition:** After the environment reset, a newly begun library setup ("QA Portable Battle B") started from the UI.
+- **Related:** M17-01, M17-01A, L08-05
+- **Checks:** as M17-01.
+- **Status:** PASSED
+- **Result:** "QA Portable Battle B" started from the UI with its Phase 2 package, followed by one End turn.
+  - **Check 1:**
+    - Export (X1), then **Save portable battle** ("Portable battle saved in the local database with its previous copy.").
+    - End turn changed the state to round 2.
+    - **Load portable battle** gave "Battle restored with its original state." at round 1, and the re-export is **key-for-key identical** to X1.
+  - **Check 2:**
+    - Save A, End turn, Save B.
+    - **Recover previous portable save** gave "Previous portable save recovered. Save explicitly to make it current.", and the export is **identical to save A**.
+  - **Check 3:**
+    - **Export portable battle** wrote `…phase-2-scenario-package.nexus.phase2.json` (schema `nexus.phase2_bundle` v1, with `runtime`; the manifest includes `battle-runtime`).
+    - **Export scenario template** wrote the same bundle **without `runtime`** (no `battle-runtime` in its manifest).
+
+  **Observation:** both exports are named after the package, so they differ only by timestamp. No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M17-01*`.
 
 ### M17-02 — Importing battles
 - **Tests:** Import battle routes and rejections.
