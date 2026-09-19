@@ -2338,8 +2338,23 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Run automation" at 1 second, 0.5 seconds and Fast advances decisions, and the status shows steps and the decision owner
   2. "Pause automation" stops after the in-flight action, and manual controls behave consistently while it runs
   3. Decision explanations and "Rejected alternatives" list reasons, seed and check index
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Both teams automated and bound (from M18-01), with limits raised to 500 steps and 50 rounds.
+  - **Check 1:**
+    - **1 second:** 0 → 5 steps in about 4 s.
+    - **0.5 seconds:** 5 → 13 in about 3 s.
+    - **Fast:** 13 → 17, then a readable self-stop: "stalled · 17 steps · Decision owner: amber. No legal candidate is available within this policy and destination search. No victory awarded."
+    - The status always read "<status> · N steps · Decision owner: <team>" plus the current reason ("Attack a legal enemy; target preference: nearest…").
+  - **Check 2:** after each **Pause** ("Automation paused.") the step count was unchanged 2.5 s later. While running, manual controls kept their normal state; nothing was locked. (Manual actions during a run are covered in M18-04.)
+  - **Check 3:**
+    - **Decision explanations (17 recent):** e.g. "#1 · cyan · reserveDeploy · Policy v1. Bring an eligible unit into play… **Seed 42, check index 0.**", then "#2… #4 · cyan · attack…" at check indexes 0 / 1 / 2.
+    - **Rejected alternatives:** "attack: Attack requires a clear sight line and a valid range band."
+
+  **Observations:**
+  - The decision owner is shown by team id.
+  - The Fast run stalled on an amber decision while the battle line still read "Cyan / playing".
+
+  No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M18-02-*`.
 
 ### M18-03 — Automation limits and outcomes
 - **Tests:** Caps, waiting states and completion.
