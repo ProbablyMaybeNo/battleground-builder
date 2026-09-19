@@ -1,0 +1,55 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS BOARD EDITOR
+  - text: Untitled sector
+  - navigation "Editor tools":
+    - button "Select V" [pressed]
+    - button "Build B"
+    - button "Place P"
+  - button "Undo"
+  - button "Redo"
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 20 30 10 20 30 36 IN / X 36 IN / Y Deployment zone 5 × 3″
+  - text: BOARD 36 × 36 IN STRUCTURES 23 GRID 1 IN SNAP ON CAMERA TOP SELECT Drag to select · Shift adds
+  - button "Toggle grid visibility" [pressed]: Grid
+  - button "Toggle grid snapping" [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel": Board
+    - button "Toggle Structures panel": Structures
+    - button "Toggle Objects panel": Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel": Library
+    - button "Toggle Battle panel" [expanded]: Battle
+    - button "Toggle Field guide": Guide
+  - complementary "Battle setup":
+    - heading "Battle setup" [level=2]
+    - button "Close Battle setup"
+    - button "Back to board editor"
+    - list:
+      - listitem: Choose teams
+      - listitem: Deploy units
+      - listitem: Review rules
+      - listitem: Live battle
+    - status: Select teams below to begin.
+    - text: TEAMS / CHOOSE ONE OR MORE
+    - button "Faction team 0 units · 0 points" [pressed]
+    - button "Team Alpha 4 units · 90 points / 100" [pressed]
+    - button "Team Bravo 4 units · 90 points / 100"
+    - button "QA Squad Team 4 units · 154 points / 100"
+    - button "QA Squad Team Copy 6 units · 184 points / 100"
+    - text: Battle name
+    - textbox "Battle name": QA Battle One
+    - button "Begin setup"
+    - button "Resume current setup"
+    - group: Demos and saved battles
+    - group: Saved setups & files
+    - group: Simulation batches
+    - group: Controlled experiments
+- contentinfo:
+  - text: 36 × 36″ GRID 1″ 31 OBJECTS
+  - status "Board saved in this browser. Export JSON for a portable copy."
+  - text: X — Y — LOCAL WORKSPACE

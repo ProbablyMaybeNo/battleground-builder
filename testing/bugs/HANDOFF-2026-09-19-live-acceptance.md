@@ -1,0 +1,123 @@
+# Defect handoff — live acceptance campaign, D1–D15
+
+**From:** the QA agent. **To:** the development (builder) agent. **Date:** 2026-09-19.
+
+The live acceptance campaign has finished. It confirmed **15 application defects**, and each
+one has its own folder in this directory: `bug.md`, `steps.md`, screenshots, the recorded
+interactions and the diagnostics. This page is the index, and it sets out how the fixes come
+back to QA.
+
+## What was tested
+
+- **Build:** `7abdfb7e24c3fb8f2255ff5f916020e0fbc2a31b`, run from the frozen worktree
+  `D:\AI-Workstation\Battleground-builder-live-qa`.
+- **Where that commit lives:** only on the local `Testing` branch.
+  - `main` and every `origin/*` branch are at `7ec20c3`, which doesn't contain it (`7abdfb7`
+    adds the shortcut-focus and cancelled-drag fixes).
+  - Local `Testing` is 91 commits ahead of `origin/Testing`, and hasn't been pushed.
+  - **Base the fixes on `Testing`**, or bring `7abdfb7` in first.
+- **Line references:** `src/` is unchanged between `7abdfb7` and `4f560ba`, the head of
+  `Testing` when this was written. Every file:line in the bug folders was re-checked against
+  it on 2026-09-19.
+- **Result:** 149 missions: **111 PASSED / 14 FAILED / 24 BLOCKED / 0 NOT RUN**.
+  - Of the 14 failures, 10 carry these defects. The other 4 were cleared as plan mismatches.
+  - Every BLOCKED mission was a harness or environment blocker, and each has an executed
+    re-run.
+  - The full record is in `testing/live/MISSION-PACKET-2026-09-15.md` (see **Final report**).
+
+## The defects
+
+| # | Severity | Defect | Mission | Start in | Folder |
+| --- | --- | --- | --- | --- | --- |
+| D10 | **HIGH** | A mid-battle reload leaves the battle board in the editor; later edits are silently lost | M17-03 | `src/state/combat.ts:35,82` | [BUG-20260918-1725-D10](BUG-20260918-1725-D10-mid-battle-reload-loses-editor-edits/bug.md) |
+| D5 | medium | Deployment accepts positions (water, wall clearance) that Start battle rejects | M14-05 | `src/simulation/deployment.ts:286` | [BUG-20260918-1502-D5](BUG-20260918-1502-D5-deployment-accepts-unstartable-positions/bug.md) |
+| D6 | medium | Milestone actions run while a reaction window is pending | M15-07 | `src/simulation/battleRuntime.ts:430-435` | [BUG-20260918-1551-D6](BUG-20260918-1551-D6-milestone-actions-during-reaction/bug.md) |
+| D7 | medium | Round limit never ends a battle started from the UI | M15-11A | `src/simulation/phase2Completion.ts:258` | [BUG-20260918-1627-D7](BUG-20260918-1627-D7-round-limit-ignored/bug.md) |
+| D8 | medium | Objective manual dice are ignored; the combat Rolls field decides objective checks | M16-03 | `src/ui/CombatPanel.tsx:209-216` | [BUG-20260918-1641-D8](BUG-20260918-1641-D8-objective-manual-dice-ignored/bug.md) |
+| D9 | medium | A saved game system breaks Start battle for every other setup; no reset | M17-01A | `src/ui/CombatPanel.tsx:117` | [BUG-20260918-1716-D9](BUG-20260918-1716-D9-saved-system-breaks-other-setups/bug.md) |
+| D11 | medium | Flight preview accepts a destination occupied by another model | M19-02 | `src/simulation/advancedMovement.ts:18-20` | [BUG-20260918-1753-D11](BUG-20260918-1753-D11-flight-preview-accepts-occupied-destination/bug.md) |
+| D12 | medium | Experiment "Variant value" silently rewrites partial or invalid numbers | M19-06B | `src/ui/ExperimentPanel.tsx:38` | [BUG-20260918-1819-D12](BUG-20260918-1819-D12-variant-value-rewrites-input/bug.md) |
+| D14 | medium | Reproducible experiment export is pretty-printed past the 50 MB import limit | M19-07 | `src/simulation/runStorage.ts:68` | [BUG-20260918-1829-D14](BUG-20260918-1829-D14-experiment-export-exceeds-import-limit/bug.md) |
+| D15 | medium | Without WebGL the workspace goes blank; the fallback never shows | M21-04 | `src/ui/App.tsx:14-17` | [BUG-20260918-1922-D15](BUG-20260918-1922-D15-no-webgl-fallback/bug.md) |
+| D3 | medium-low | During setup, an empty-ground click selects the first placed unit | M14-03A | `src/ui/CombatPanel.tsx:122-123` | [BUG-20260918-1453-D3](BUG-20260918-1453-D3-empty-click-selects-first-unit/bug.md) |
+| D1 | low | Step-0.1 number fields store floating-point noise (1.4 → 1.4000000000000001) | M12-01 | `src/ui/Controls.tsx:5` | [BUG-20260917-1114-D1](BUG-20260917-1114-D1-number-field-float-noise/bug.md) |
+| D2 | low | Library dialog validation alert clipped by `white-space: nowrap` | M12-06 | `src/ui/ContentPanel.tsx:284` | [BUG-20260918-1404-D2](BUG-20260918-1404-D2-form-error-clipped-by-nowrap/bug.md) |
+| D4 | low | "Back to board editor" never shows its pause message | M14-04 | `src/state/battle.ts:122` | [BUG-20260918-1456-D4](BUG-20260918-1456-D4-pause-message-never-shown/bug.md) |
+| D13 | low | Heatmap trace buttons open the replay at action 0 | M19-07 | `src/ui/ExperimentPanel.tsx:24` | [BUG-20260918-1827-D13](BUG-20260918-1827-D13-heatmap-trace-does-not-seek/bug.md) |
+
+Every "Start in" pointer is where the evidence led. None of them is a verified root cause;
+each `bug.md` says how far its cause was checked.
+
+- **Scripted repros:** D9 and D11 each ship a `repro.ts` that reproduces against the current
+  checkout. Run it with `npx tsx …`, as shown in their `steps.md`.
+- **Plain-arithmetic repro:** D1's rounding can be checked directly in a JS console.
+
+## Suggested order
+
+This is QA's suggestion. Ross decides the order.
+
+1. **D10.** This is silent loss of the user's board edits.
+2. **Wrong game results:**
+   - D8: the objective dice aren't the ones entered.
+   - D7: the round limit is ignored.
+   - D6: actions run inside the reaction window.
+   - D11: the preview disagrees with the commit, and automated batches fail.
+3. **Blocked flows:**
+   - D9: Start is refused, and there's no reset.
+   - D5: a setup reported Ready can't start.
+   - D14: an exported experiment can't be re-imported.
+   - D15: the workspace is blank with no guidance.
+4. **Input and selection:** D12, then D3.
+5. **Low severity:** D4, D13, D2, D1.
+
+## Related defects worth fixing together
+
+- **D5 + D11:** in both, a placement or preview check accepts a position that
+  `positionErrors` (`src/simulation/movement.ts:232`) later rejects. One shared validator may
+  close both.
+- **D12:** the `Number(e.target.value)` pattern appears in 16 places across six components.
+  Only the experiment field was tested; the bug folder lists the others.
+- **D14:** `exportBatch` (`runStorage.ts:47`) has the same measure-compact, write-pretty
+  shape. It was not tested.
+
+## Handing fixes back
+
+- **Don't touch `testing/`.** QA owns it; the development agent owns `src/`, `e2e/` and
+  `simulation/` (`testing/README.md`).
+- **Commits:** one commit per defect, with the D-number in its message, is easiest to retest.
+  Several fixes in one commit is fine, as long as the message lists every D-number.
+- **Tell QA** the fixing commit(s), for example as a `READY_FOR_RETEST` note naming the
+  D-numbers.
+- **Tests:** adding unit or e2e tests is the development agent's call. QA's retest is
+  independent of them.
+- **Retest:** QA retests on the fixing commit, using the **Retest** section of each `bug.md`,
+  and re-runs the originating mission in the live harness. The core regression tier runs too.
+- **Closing:** QA records the outcome in the bug's own `bug.md`, as was done for
+  `BUG-20260909-1645`. **The fixing agent doesn't mark a defect resolved.**
+- **Escalation:** three unsuccessful fix-and-retest cycles on the same defect raise
+  `HUMAN_REVIEW_REQUIRED` (`testing/config.json`, `loopSafety`).
+
+## Not defects: product decisions for Ross
+
+These were recorded as observations, not failures. They need a decision, not a fix:
+
+- raw team and run ids in battle, replay and trace text;
+- technical or raw validation messages (e.g. `$.equipment[4].name: expected a non-empty string`);
+- developer advice in the bridge-unavailable message;
+- stale cross-tab runner text ("A simulation batch is running in another tab.");
+- disabled controls that give no reason;
+- reaction attack events that print no dice;
+- the authored interrupt names its responder only by profile;
+- imported setups are all named "Imported battle";
+- the "Nexus home" link is a focusable no-op.
+
+## Evidence
+
+- **Per defect:** the folders listed above.
+- **The full run ledger:** `testing/acceptance/2026-09-16-live/report.json`. It holds every
+  mission, interaction, assessment and diagnostic.
+- **Mission-by-mission results:** `testing/live/MISSION-PACKET-2026-09-15.md`.
+- **Local only (gitignored, about 15 GB of video):** every screenshot, accessibility snapshot
+  and download, in
+  `D:\AI-Workstation\Battleground-builder-live-qa\test-results\live\2026-09-16T18-01-59-539Z\`.
+  The Playwright trace was discarded at session close because the disk was full.

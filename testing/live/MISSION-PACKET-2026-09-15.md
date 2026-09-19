@@ -3087,7 +3087,7 @@ These come from reading the code. None is a finding until it is reproduced in th
   - S12: mode shortcuts close panels and clear the selection (M02-02).
 
 **Retest queue:**
-1. D1–D15 above, retested on the fixing commit.
+1. D1–D15 above, retested on the fixing commit. They were handed to the development agent on 2026-09-19. The handoff is `testing/bugs/HANDOFF-2026-09-19-live-acceptance.md`, with one evidence folder per defect under `testing/bugs/`. The run ledger was copied to `testing/acceptance/2026-09-16-live/report.json`.
 2. Product decisions (observations, not defects):
    - raw ids in battle and replay text;
    - technical or raw validation messages;

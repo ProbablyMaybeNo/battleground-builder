@@ -1,0 +1,5 @@
+# D14 — diagnostics recorded by the harness during M19-07
+# Source: report.json missions[M19-07].errors (every diagnostic for the whole mission, not only the defect step)
+2026-09-19T01:27:19.960Z  warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+2026-09-19T01:27:35.641Z  warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+2026-09-19T01:29:07.734Z  warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.

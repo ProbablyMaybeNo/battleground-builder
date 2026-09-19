@@ -1,0 +1,145 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS BOARD EDITOR
+  - text: Untitled sector
+  - navigation "Editor tools":
+    - button "Select V" [pressed]
+    - button "Build B"
+    - button "Place P"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 20 30 10 20 30 36 IN / X 36 IN / Y Deployment zone 5 × 3″
+  - text: BOARD 36 × 36 IN STRUCTURES 23 GRID 1 IN SNAP ON CAMERA ISO SELECT Drag to select · Shift adds
+  - button "Toggle grid visibility" [pressed]: Grid
+  - button "Toggle grid snapping" [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel": Board
+    - button "Toggle Structures panel": Structures
+    - button "Toggle Objects panel": Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel" [expanded]: Library
+    - button "Toggle Battle panel": Battle
+    - button "Toggle Field guide": Guide
+  - complementary "Game library":
+    - heading "Game library" [level=2]
+    - button "Close Game library"
+    - text: Search library
+    - textbox "Search library"
+    - navigation "Library categories":
+      - button "Units 9" [pressed]
+      - button "Teams 3"
+      - button "Equipment 4"
+      - button "Stats 6"
+      - button "Factions 4"
+    - region "Units 9 New Unit":
+      - heading "Units 9" [level=3]
+      - button "New Unit"
+      - group "Units in this library":
+        - button "Stat user"
+        - text: 0 pts
+        - button "Edit Stat user"
+        - button "Delete Stat user"
+        - button "Alpha Leader"
+        - text: 20 pts
+        - button "Edit Alpha Leader"
+        - button "Delete Alpha Leader"
+        - button "Alpha Trooper"
+        - text: 10 pts
+        - button "Edit Alpha Trooper"
+        - button "Delete Alpha Trooper"
+        - button "Alpha Scout"
+        - text: 10 pts
+        - button "Edit Alpha Scout"
+        - button "Delete Alpha Scout"
+        - button "Bravo Leader"
+        - text: 20 pts
+        - button "Edit Bravo Leader"
+        - button "Delete Bravo Leader"
+        - button "Bravo Trooper"
+        - text: 10 pts
+        - button "Edit Bravo Trooper"
+        - button "Delete Bravo Trooper"
+        - button "Bravo Scout"
+        - text: 10 pts
+        - button "Edit Bravo Scout"
+        - button "Delete Bravo Scout"
+        - button "QA Ranger" [pressed]
+        - text: 15 pts
+        - button "Edit QA Ranger"
+        - button "Delete QA Ranger"
+        - button "QA Ranger Copy"
+        - text: 99 pts
+        - button "Edit QA Ranger Copy"
+        - button "Delete QA Ranger Copy"
+      - region "QA Ranger details":
+        - heading "QA Ranger" [level=4]
+        - text: Base cost 15 pts Search alpha 0 Vitality 1 Range test -1000000 Health 7 Armor 2 Move 5
+        - button "Duplicate"
+    - group: Library files
+    - group:
+      - text: Test content
+      - paragraph: Two teams, library examples, saved checks and board objects. Adds missing examples; keeps existing content.
+      - button "Add test content"
+    - dialog "Edit Unit":
+      - heading "Edit Unit" [level=2]
+      - button "Close Edit Unit"
+      - text: UNIT PROFILE / SAVED TEMPLATE Profile name
+      - textbox "Profile name": QA Ranger
+      - text: Faction
+      - combobox "Unit faction":
+        - option "No faction"
+        - option "Crimson Legion"
+        - option "Blue Order"
+        - option "Alpha" [selected]
+        - option "Bravo"
+      - text: STAT VALUES Search alpha
+      - spinbutton "Search alpha": "0"
+      - text: Vitality
+      - spinbutton "Vitality": "1"
+      - text: Range test
+      - spinbutton "Range test": "-1000000"
+      - text: Health
+      - spinbutton "Health": "7"
+      - text: Armor
+      - spinbutton "Armor": "2"
+      - text: Move
+      - spinbutton "Move": "5"
+      - group:
+        - text: Token appearance Base shape
+        - combobox "Base shape":
+          - option "Circle" [selected]
+          - option "Rectangle"
+        - text: Base diameter
+        - spinbutton "Base diameter": "1.4000000000000001"
+        - text: in Silhouette height
+        - spinbutton "Silhouette height": "2.5"
+        - text: in Facing
+        - spinbutton "Facing": "90"
+        - text: ° Token color
+        - textbox "Token color": "#ff8800"
+      - text: UNIT TAGS Unit tags
+      - textbox "Unit tags": scout, infantry
+      - text: Base point cost
+      - spinbutton "Base point cost": "15"
+      - group: Slot capacities (0)
+      - group:
+        - text: Loadout (0)
+        - paragraph: No equipment assigned to this unit.
+        - button "Add loadout item"
+      - region "Loadout preview":
+        - text: LOADOUT PREVIEW Total points 15 Stat bonuses None
+        - paragraph: Bonuses contribute when a matching stat is used in a check.
+      - paragraph: Circle bases use the diameter. Rectangle bases use width and depth. Token color is used when no faction color is available. Facing is saved in degrees.
+      - button "Save"
+      - button "Close"
+    - status: Content library saved.
+    - paragraph: Use saved teams in Battle.
+- contentinfo:
+  - text: 36 × 36″ GRID 1″ 31 OBJECTS
+  - status "Redone"
+  - text: X — Y — LOCAL WORKSPACE

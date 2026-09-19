@@ -1,0 +1,167 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS LIVE BATTLE
+  - text: Untitled sector
+  - navigation "Editor tools":
+    - button "Select V" [disabled] [pressed]
+    - button "Build B" [disabled]
+    - button "Place P" [disabled]
+  - button "Undo" [disabled]
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 20 30 10 20 30 36 IN / X 36 IN / Y Deployment zone 5 × 3″ QA Ranger Copy
+  - text: BOARD 36 × 36 IN STRUCTURES 23 GRID 1 IN SNAP ON CAMERA TOP LIVE BATTLE Select a unit · Right-drag to orbit
+  - button "Toggle grid visibility" [disabled] [pressed]: Grid
+  - button "Toggle grid snapping" [disabled] [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel" [disabled]: Board
+    - button "Toggle Structures panel" [disabled]: Structures
+    - button "Toggle Objects panel" [disabled]: Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel": Library
+    - button "Toggle Battle panel" [expanded]: Battle
+    - button "Toggle Field guide": Guide
+  - complementary "Battle controls":
+    - heading "Battle controls" [level=2]
+    - button "Close Battle controls"
+    - button "Back to board editor"
+    - paragraph: Leaving pauses the battle.
+    - status: Battle in progress / Round 1 / QA Squad Team
+    - region "Combat controls":
+      - text: BATTLE / ROUND 1
+      - region "Pending reaction":
+        - text: REACTION / 1 OF 4
+        - paragraph: "Team Bravo chooses: Bravo Leader may return fire at QA Ranger Copy after movement. Other actions are waiting."
+        - text: Remaining this round 1 Reaction weapon
+        - combobox "Reaction weapon":
+          - option "Default ranged attack" [selected]
+        - group: Reaction manual dice
+        - button "Return fire"
+        - button "Pass reaction"
+      - text: QA Squad Team playing
+      - group: Scores & turn mode
+      - text: Active unit
+      - combobox "Active unit":
+        - 'option "Bravo Leader #1 / Team Bravo"'
+        - 'option "Bravo Trooper #2 / Team Bravo"'
+        - 'option "Bravo Trooper #3 / Team Bravo"'
+        - 'option "Bravo Scout #4 / Team Bravo"'
+        - 'option "QA Ranger #5 / QA Squad Team"'
+        - 'option "QA Ranger #6 / QA Squad Team"'
+        - 'option "QA Ranger #7 / QA Squad Team"'
+        - 'option "QA Ranger Copy #8 / QA Squad Team" [selected]'
+      - paragraph: QA Ranger Copy / HP 3 / actions 1/2 AP
+      - group: Action costs · 1 AP available
+      - text: Target
+      - combobox "Target":
+        - option "Choose enemy" [selected]
+        - 'option "Bravo Leader #1 / Team Bravo"'
+        - 'option "Bravo Trooper #2 / Team Bravo"'
+        - 'option "Bravo Trooper #3 / Team Bravo"'
+        - 'option "Bravo Scout #4 / Team Bravo"'
+      - text: Weapon
+      - combobox "Weapon":
+        - option "Default weapon" [selected]
+      - button "Ranged attack" [disabled]
+      - button "Melee attack" [disabled]
+      - group: Manual dice entry
+      - group:
+        - text: Movement Destination X
+        - spinbutton "Destination X": "18.25"
+        - text: Destination Y
+        - spinbutton "Destination Y": "20"
+        - text: Destination Z
+        - spinbutton "Destination Z": "0"
+        - button "Pick on board" [disabled]
+        - button "Preview move" [disabled]
+        - button "Commit move" [disabled]
+      - paragraph
+      - group: Terrain and objective
+      - group:
+        - text: Authored game system · Manual skirmish system r1
+        - paragraph: The battle uses a frozen version. Legal actions, pending choices, balances, previews and equipment state are saved with the battle.
+        - region "Shared resource pools":
+          - text: SHARED RESOURCES Team Bravo command 3 / 5 QA Squad Team command 3 / 5 Fire team supply 2 / 3
+          - group: Resource operations and recovery
+          - group "Full resource ledger": Full resource ledger / 1
+        - text: LEGAL ACTIONS Authored action
+        - combobox "Authored action":
+          - option "Support" [selected]
+          - option "Override"
+          - option "Suppressive fire"
+          - option "Field dress"
+          - option "Cleanse"
+        - text: Authored action target
+        - combobox "Authored action target":
+          - option "Use selected unit / self"
+          - option "Bravo Leader · enemy"
+          - option "Bravo Trooper · enemy"
+          - option "Bravo Trooper · enemy"
+          - option "Bravo Scout · enemy"
+          - option "QA Ranger · ally"
+          - option "QA Ranger · ally"
+          - option "QA Ranger · ally"
+          - option "QA Ranger Copy · ally" [selected]
+          - option "28752213-cba6-49d3-a287-37221c00bc56 · terrain"
+          - option "c456c042-c672-43ae-b33c-ea0b25f27c99 · terrain"
+          - option "a943e2a9-1bf1-4dad-9aaa-e42094539dc7 · objective"
+          - option "f16ef653-973d-4cf1-a5ab-29737a4f3a18 · terrain"
+          - option "bf9910e4-d483-4a46-9b86-70f3248a2d70 · terrain"
+          - option "3f5112d4-02ca-40ec-8a17-02d71196cd70 · terrain"
+          - option "684ebbf0-ef2a-45f9-9da9-c68155deac06 · terrain"
+          - option "example.marker.loot · terrain"
+          - option "e28c2517-4a86-4f9a-afb3-fbdf36758447 · terrain"
+          - option "a99c125d-7f2a-440a-ad2a-0dae110b6559 · terrain"
+          - option "c4c07240-1e1e-4d8b-9d3d-a35a5b43ab6c · terrain"
+          - option "10ee5b70-a439-4f0c-87f1-58780462d79e · terrain"
+          - option "7aa20046-2cf9-4fa6-895a-89e43d4d4d75 · terrain"
+          - option "c8cb7338-e799-4a3c-8efc-74e43bd1a64d · terrain"
+          - option "c25fbca1-b6a4-4837-8a7d-161c00d8aafb · terrain"
+          - option "3c7b22ce-78e7-4514-853e-5201fe2a8792 · terrain"
+          - option "b66fb4f9-57e0-46b3-8ae6-b69262e8e89e · terrain"
+          - option "86a04b25-1f75-427c-8cb6-23ec1e27e0ff · terrain"
+          - option "5586db15-dfaa-4d2f-afa3-422b511b996d · terrain"
+        - paragraph: No-roll support action that grants a temporary shield. · 1 base AP · no roll
+        - button "Execute Support"
+        - group: Advanced and forced movement
+        - group: Equipment and ammunition
+        - group: Resolution sequence and morale
+        - group: Executable statuses and log
+      - group: Automated players
+      - region "Scenario, terrain and objectives":
+        - text: SCENARIO / TERRAIN / OBJECTIVES
+        - paragraph: Phase 2 scenario package · Standard manual scenario · terrain links 1 · hazards 0
+        - region "Terrain and environment":
+          - text: TERRAIN / ENVIRONMENT
+          - group: Terrain links / 1
+        - region "Objective Objective":
+          - text: Objective 0 points
+          - paragraph: "At the source marker. Interaction range: 2″."
+          - paragraph: 0 AP · payment attempt · scoring interaction.
+          - button "capture objective" [disabled]
+          - paragraph: "capture: Resolve the pending action or reaction before interacting."
+        - paragraph: No units waiting in reserve.
+        - button "Reset scenario snapshot"
+        - button "End battle with current scores"
+        - group: Phase 2 event log / 2
+      - group:
+        - text: Latest event / move resolved.
+        - paragraph: QA Ranger Copy spends 1 AP; 1 remaining.
+        - paragraph: Moved 1.77 inches; cost 1.77.
+      - group: Full event log / 2
+      - button "End turn" [disabled]
+      - button "Pause"
+      - button "Save"
+      - button "Export"
+      - group: Battle files and examples
+      - status: move resolved.
+    - group: Simulation batches
+    - group: Controlled experiments
+- contentinfo:
+  - text: 36 × 36″ GRID 1″ 31 OBJECTS
+  - status "move resolved."
+  - text: X — Y — LOCAL WORKSPACE

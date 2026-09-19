@@ -1,0 +1,3 @@
+# D5 — diagnostics recorded by the harness during M14-05
+# Source: report.json missions[M14-05].errors (every diagnostic for the whole mission, not only the defect step)
+No console or page diagnostics were recorded during M14-05.

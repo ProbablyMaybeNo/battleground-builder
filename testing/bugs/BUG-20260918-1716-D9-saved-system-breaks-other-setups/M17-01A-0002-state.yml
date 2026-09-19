@@ -1,0 +1,125 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS BATTLE SETUP
+  - text: Untitled sector
+  - navigation "Editor tools":
+    - button "Select V" [disabled] [pressed]
+    - button "Build B" [disabled]
+    - button "Place P" [disabled]
+  - button "Undo" [disabled]
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 10 36 IN / X 36 IN / Y 20 30 20 30 Deployment zone 5 × 3″ Bravo Scout
+  - text: BOARD 36 × 36 IN STRUCTURES 23 GRID 1 IN SNAP ON CAMERA TOP BATTLE SETUP Select a unit · Right-drag to orbit
+  - button "Toggle grid visibility" [disabled] [pressed]: Grid
+  - button "Toggle grid snapping" [disabled] [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel" [disabled]: Board
+    - button "Toggle Structures panel" [disabled]: Structures
+    - button "Toggle Objects panel" [disabled]: Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel": Library
+    - button "Toggle Battle panel" [expanded]: Battle
+    - button "Toggle Field guide": Guide
+  - complementary "Battle setup":
+    - heading "Battle setup" [level=2]
+    - button "Close Battle setup"
+    - button "Back to board editor"
+    - status: All units placed · review readiness before starting
+    - navigation "Battle setup views":
+      - button "Deploy · 8/8"
+      - button "Rules & play" [pressed]
+    - region "Battle start":
+      - text: BATTLE CONFIGURATION Health stat
+      - combobox "Health stat":
+        - option "Choose health stat"
+        - option "Search alpha"
+        - option "Vitality"
+        - option "Range test"
+        - option "Health" [selected]
+        - option "Armor"
+        - option "Move"
+      - text: Armor stat
+      - combobox "Armor stat":
+        - option "No armor stat" [selected]
+        - option "Search alpha"
+        - option "Vitality"
+        - option "Range test"
+        - option "Health"
+        - option "Armor"
+        - option "Move"
+      - text: Movement stat
+      - combobox "Movement stat":
+        - option "No movement stat" [selected]
+        - option "Search alpha"
+        - option "Vitality"
+        - option "Range test"
+        - option "Health"
+        - option "Armor"
+        - option "Move"
+      - text: Turn structure
+      - combobox "Turn structure":
+        - option "Whole team" [selected]
+        - option "Alternating units"
+        - option "Alternating squads"
+        - option "Initiative units"
+      - region "Reaction settings":
+        - text: Reactions Off
+        - button "Configure reactions"
+      - region "Recovery settings":
+        - text: Round recovery Off
+        - button "Configure resource recovery"
+      - region "Resource settings":
+        - text: Resource costs None
+        - button "Configure resource costs"
+      - region "Action economy settings":
+        - text: Action allowance 2 AP per unit
+        - paragraph: All actions cost 1 AP.
+        - button "Configure action economy"
+      - text: GAME SYSTEM PACKAGE System Manual mechanics package Definitions 10 actions / 4 statuses
+      - button "Author actions, effects and advanced rules"
+      - text: Move allowance
+      - spinbutton "Move allowance": "6"
+      - text: Ranged range
+      - spinbutton "Ranged range": "12"
+      - text: Melee range
+      - spinbutton "Melee range": "1.5"
+      - text: Interaction range
+      - spinbutton "Interaction range": "2"
+      - text: Damage
+      - spinbutton "Damage": "1"
+      - text: Dangerous terrain damage
+      - spinbutton "Dangerous terrain damage": "1"
+      - text: Penetration
+      - spinbutton "Penetration": "0"
+      - text: Round limit
+      - spinbutton "Round limit": "6"
+      - group: Checks and objective
+      - text: Seed
+      - spinbutton "Seed": "7"
+      - button "Start battle"
+      - group: Portable saves and recovery
+      - button "Load saved battle"
+      - text: Demo turn structure
+      - combobox "Demo turn structure":
+        - option "Whole team" [selected]
+        - option "Alternating units"
+        - option "Alternating squads"
+      - button "Run demo battle"
+      - button "Import battle"
+      - button "Import battle"
+      - status: "Invalid battle setup: $.units[0].stats.armor: references a missing stat"
+    - group: Advanced movement and terrain checks
+    - group: Setup files
+    - status: Placement armed. Click the board to place this unit.
+    - paragraph: Unit placed.
+    - group: Simulation batches
+    - group: Controlled experiments
+- contentinfo:
+  - text: 36 × 36″ GRID 1″ 31 OBJECTS
+  - status "Unit placed."
+  - text: X — Y — LOCAL WORKSPACE

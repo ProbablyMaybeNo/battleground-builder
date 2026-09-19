@@ -1,0 +1,3 @@
+# D9 — diagnostics recorded by the harness during M17-01A
+# Source: report.json missions[M17-01A].errors (every diagnostic for the whole mission, not only the defect step)
+No failed requests and no HTTP responses >= 400 were recorded during M17-01A.

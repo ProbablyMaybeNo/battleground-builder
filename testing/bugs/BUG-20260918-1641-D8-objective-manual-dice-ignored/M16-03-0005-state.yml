@@ -1,0 +1,154 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS LIVE BATTLE
+  - text: Relay skirmish
+  - navigation "Editor tools":
+    - button "Select V" [disabled] [pressed]
+    - button "Build B" [disabled]
+    - button "Place P" [disabled]
+  - button "Undo" [disabled]
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 10 18 IN / X 18 IN / Y Scout
+  - text: BOARD 18 × 18 IN STRUCTURES 01 GRID 1 IN SNAP ON CAMERA ISO LIVE BATTLE Select a unit · Right-drag to orbit
+  - button "Toggle grid visibility" [disabled] [pressed]: Grid
+  - button "Toggle grid snapping" [disabled] [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel" [disabled]: Board
+    - button "Toggle Structures panel" [disabled]: Structures
+    - button "Toggle Objects panel" [disabled]: Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel": Library
+    - button "Toggle Battle panel" [expanded]: Battle
+    - button "Toggle Field guide": Guide
+  - complementary "Battle controls":
+    - heading "Battle controls" [level=2]
+    - button "Close Battle controls"
+    - button "Back to board editor"
+    - paragraph: Leaving pauses the battle.
+    - status: Battle in progress / Round 1 / Cyan
+    - region "Combat controls":
+      - text: BATTLE / ROUND 1 Cyan playing
+      - group: Scores & turn mode
+      - text: Active unit
+      - combobox "Active unit":
+        - 'option "Scout #1 / Cyan" [selected]'
+        - 'option "Scout #2 / Cyan"'
+        - 'option "Scout #3 / Amber"'
+        - 'option "Scout #4 / Amber"'
+      - paragraph: Scout / HP 3 / actions 1/2 AP
+      - group: Action costs · 1 AP available
+      - text: Target
+      - combobox "Target":
+        - option "Choose enemy" [selected]
+        - 'option "Scout #3 / Amber"'
+        - 'option "Scout #4 / Amber"'
+      - text: Weapon
+      - combobox "Weapon":
+        - option "Default weapon" [selected]
+      - button "Ranged attack" [disabled]
+      - button "Melee attack" [disabled]
+      - group:
+        - text: Manual dice entry Rolls
+        - textbox "Rolls"
+        - paragraph: Blank uses the seeded resolver.
+      - group:
+        - text: Movement Destination X
+        - spinbutton "Destination X": "8"
+        - text: Destination Y
+        - spinbutton "Destination Y": "8"
+        - text: Destination Z
+        - spinbutton "Destination Z": "0"
+        - button "Pick on board"
+        - button "Preview move"
+        - button "Commit move" [disabled]
+      - paragraph
+      - group: Terrain and objective
+      - group:
+        - text: Authored game system · Manual skirmish system r1
+        - paragraph: The battle uses a frozen version. Legal actions, pending choices, balances, previews and equipment state are saved with the battle.
+        - region "Shared resource pools":
+          - text: SHARED RESOURCES Cyan command 3 / 5 Amber command 3 / 5
+          - group: Resource operations and recovery
+          - group "Full resource ledger": Full resource ledger / 1
+        - text: LEGAL ACTIONS Authored action
+        - combobox "Authored action":
+          - option "Support" [selected]
+          - option "Override"
+          - option "Suppressive fire"
+          - option "Field dress"
+          - option "Cleanse"
+        - text: Authored action target
+        - combobox "Authored action target":
+          - option "Use selected unit / self"
+          - option "Scout · ally" [selected]
+          - option "Scout · ally"
+          - option "Scout · enemy"
+          - option "Scout · enemy"
+          - option "demo-objective · objective"
+          - option "demo-terminal · terrain"
+          - option "demo-door · terrain"
+        - paragraph: No-roll support action that grants a temporary shield. · 1 base AP · no roll
+        - button "Execute Support"
+        - group: Advanced and forced movement
+        - group: Equipment and ammunition
+        - group: Resolution sequence and morale
+        - group: Executable statuses and log
+      - group: Automated players
+      - region "Scenario, terrain and objectives":
+        - text: SCENARIO / TERRAIN / OBJECTIVES
+        - paragraph: Phase 2 scenario package · Standard manual scenario · terrain links 1 · hazards 0
+        - region "Terrain and environment":
+          - text: TERRAIN / ENVIRONMENT
+          - group: Terrain links / 1
+        - region "Objective Relay objective":
+          - text: Relay objective 0 points
+          - paragraph: "At the source marker. Interaction range: 2″."
+          - paragraph: 1 AP · payment attempt · scoring interaction · check hacking.
+          - button "capture objective"
+        - paragraph: No units waiting in reserve.
+        - button "Reset scenario snapshot"
+        - button "End battle with current scores"
+        - group: Phase 2 event log / 2
+      - group:
+        - text: Latest event / Objective check failed.
+        - paragraph: Objective check failed; objective state unchanged.
+        - paragraph: "Objective payment: 1 AP (attempt policy)."
+      - group: Full event log / 3
+      - button "End turn"
+      - button "Pause"
+      - button "Save"
+      - button "Export"
+      - group:
+        - text: Battle files and examples
+        - group:
+          - text: Portable saves and recovery
+          - paragraph: Portable saves include the board, content, frozen system and scenario, dice and pending decisions. Local database saves support up to 50 MB and retain one previous copy.
+          - button "Save portable battle"
+          - button "Load portable battle"
+          - button "Recover previous portable save"
+          - button "Recover previous quick save"
+          - button "Export portable battle"
+          - button "Export scenario template"
+          - group: Reference battles
+          - paragraph: Import a portable file using Import battle. Recovery opens the older copy without overwriting your saves.
+        - button "Load saved battle"
+        - text: Demo turn structure
+        - combobox "Demo turn structure":
+          - option "Whole team" [selected]
+          - option "Alternating units"
+          - option "Alternating squads"
+        - button "Run demo battle"
+        - button "Import battle"
+        - button "Import battle"
+      - status: Objective check failed.
+    - group: Simulation batches
+    - group: Controlled experiments
+- contentinfo:
+  - text: 18 × 18″ GRID 1″ 3 OBJECTS
+  - status "Objective check failed."
+  - text: X — Y — LOCAL WORKSPACE

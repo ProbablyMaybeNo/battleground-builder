@@ -1,0 +1,31 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS BOARD EDITOR
+  - text: QA M17-03 edited
+  - navigation "Editor tools":
+    - button "Select V" [pressed]
+    - button "Build B"
+    - button "Place P"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 10 36 IN / X 36 IN / Y 20 30 20 30 Deployment zone 5 × 3″
+  - text: BOARD 36 × 36 IN STRUCTURES 23 GRID 1 IN SNAP ON CAMERA ISO SELECT Drag to select · Shift adds
+  - button "Toggle grid visibility" [pressed]: Grid
+  - button "Toggle grid snapping" [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel": Board
+    - button "Toggle Structures panel": Structures
+    - button "Toggle Objects panel": Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel": Library
+    - button "Toggle Battle panel": Battle
+    - button "Toggle Field guide": Guide
+- contentinfo:
+  - text: 36 × 36″ GRID 1″ 31 OBJECTS
+  - status "Board loaded"
+  - text: X — Y — LOCAL WORKSPACE

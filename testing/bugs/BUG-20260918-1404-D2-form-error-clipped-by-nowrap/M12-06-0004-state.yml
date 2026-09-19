@@ -1,0 +1,101 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS BOARD EDITOR
+  - text: Untitled sector
+  - navigation "Editor tools":
+    - button "Select V" [pressed]
+    - button "Build B"
+    - button "Place P"
+  - button "Undo" [disabled]
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 20 30 10 20 30 36 IN / X 36 IN / Y Deployment zone 5 × 3″
+  - text: BOARD 36 × 36 IN STRUCTURES 23 GRID 1 IN SNAP ON CAMERA ISO SELECT Drag to select · Shift adds
+  - button "Toggle grid visibility" [pressed]: Grid
+  - button "Toggle grid snapping" [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel": Board
+    - button "Toggle Structures panel": Structures
+    - button "Toggle Objects panel": Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel" [expanded]: Library
+    - button "Toggle Battle panel": Battle
+    - button "Toggle Field guide": Guide
+  - complementary "Game library":
+    - heading "Game library" [level=2]
+    - button "Close Game library"
+    - text: Search library
+    - textbox "Search library"
+    - navigation "Library categories":
+      - button "Units 9"
+      - button "Teams 5"
+      - button "Equipment 6" [pressed]
+      - button "Stats 6"
+      - button "Factions 4"
+    - region "Equipment 6 New equipment":
+      - heading "Equipment 6" [level=3]
+      - button "New equipment"
+      - group "Equipment in this library":
+        - button "File test gear"
+        - text: equipment
+        - button "Edit File test gear"
+        - button "Delete File test gear"
+        - button "Training rifle"
+        - text: weapon
+        - button "Edit Training rifle"
+        - button "Delete Training rifle"
+        - button "Light armor"
+        - text: armor
+        - button "Edit Light armor"
+        - button "Delete Light armor"
+        - button "Field kit"
+        - text: equipment
+        - button "Edit Field kit"
+        - button "Delete Field kit"
+        - button "QA Kit" [pressed]
+        - text: skill
+        - button "Edit QA Kit"
+        - button "Delete QA Kit"
+        - button "QA Blaster"
+        - text: weapon
+        - button "Edit QA Blaster"
+        - button "Delete QA Blaster"
+      - region "QA Kit details":
+        - heading "QA Kit" [level=4]
+        - text: Type skill Health +2 Armor +1 Move -0.5
+        - button "Duplicate"
+    - group: Library files
+    - group: Test content
+    - dialog "Edit Equipment":
+      - heading "Edit Equipment" [level=2]
+      - button "Close Edit Equipment"
+      - text: EQUIPMENT / SAVED ITEM Item name
+      - textbox "Item name"
+      - text: Item point cost
+      - spinbutton "Item point cost": "14"
+      - text: Catalog kind
+      - combobox "Catalog kind":
+        - option "weapon"
+        - option "armor"
+        - option "equipment"
+        - option "ability"
+        - option "status"
+        - option "skill" [selected]
+      - group: Slots & restrictions
+      - group: Stat modifiers
+      - group:
+        - text: Notes Notes
+        - textbox "Equipment notes": Draft kept probe
+      - paragraph: Bonuses are available to checks that use the matching stat. Catalog kind alone does not execute combat or status effects.
+      - button "Save"
+      - button "Close"
+      - alert: "$.equipment[4].name: expected a non-empty string"
+    - paragraph: Use saved teams in Battle.
+- contentinfo:
+  - text: 36 × 36″ GRID 1″ 31 OBJECTS
+  - status "Workspace ready. Open Board to start a blank sector."
+  - text: X 08 Y 22 LOCAL WORKSPACE

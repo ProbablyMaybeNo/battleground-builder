@@ -1,0 +1,3 @@
+# D4 — diagnostics recorded by the harness during M14-04
+# Source: report.json missions[M14-04].errors (every diagnostic for the whole mission, not only the defect step)
+No failed requests and no HTTP responses >= 400 were recorded during M14-04.

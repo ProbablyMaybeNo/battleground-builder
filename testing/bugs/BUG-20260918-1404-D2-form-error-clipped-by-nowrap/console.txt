@@ -1,0 +1,3 @@
+# D2 — diagnostics recorded by the harness during M12-06
+# Source: report.json missions[M12-06].errors (every diagnostic for the whole mission, not only the defect step)
+No console or page diagnostics were recorded during M12-06.

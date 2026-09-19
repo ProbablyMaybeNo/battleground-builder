@@ -1,0 +1,80 @@
+# BUG-20260918-1502 — D5: Deployment accepts positions that Start battle then rejects (water, wall clearance)
+
+| | |
+| --- | --- |
+| **Defect** | **D5** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
+| **Found by** | Mission **M14-05 (Rules and play configuration), check 3; widened in M15-08A** |
+| **Severity** | medium |
+| **Status** | 🔴 **OPEN** — confirmed by QA, awaiting a fix |
+| **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
+| **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
+| **Found** | 2026-09-18 15:02 PDT (2026-09-18 22:02 UTC) |
+| **Affected subsystem** | Deployment vs battle validation — `src/simulation/deployment.ts:286,298` (`previewPlacement`, `placeUnit`), `src/simulation/battleRuntime.ts:289`, `src/simulation/spatialGeometry.ts:94`, `src/simulation/movement.ts:232` (`positionErrors`) |
+
+## OBSERVED FAILURE
+
+**Water.** Units can be deployed **in the river**. The ghost reads "CLICK TO DEPLOY" and
+readiness reports **Ready**. With every unit Ready, **Start battle** refused with:
+
+> Invalid battle setup: $.units[1].position: The model base overlaps blocked geometry.
+
+`units[1]` is Alpha Trooper at 15.5, 5.5, in the water. After both river units were moved to
+open ground, the same setup **started LIVE BATTLE** (interaction 7).
+
+**Wall clearance (M15-08A).** A 1.4-inch base placed 0.707 in from a building corner is
+accepted by deployment, then refused at Start.
+
+**The message:** it names an internal JSON path instead of the unit, and it reports only the
+first offender.
+
+## EXPECTED BEHAVIOUR
+
+Deployment and Start battle should agree. A position that deployment accepts as Ready should
+either start, or be refused at placement with a readable reason. **Which rule is correct is
+a product decision.** QA isn't prescribing whether units may deploy in water.
+
+## POSSIBLE CAUSE
+
+**Traced in source; not fix-tested.**
+
+- **Deployment:** `previewPlacement` and `placeUnit` refuse only off-board positions, solid
+  structures, unsupported platform edges and overlaps.
+- **Start battle:** it attaches the default spatial config (`battleRuntime.ts:289`). Its water
+  profile is `traversable: false` (`spatialGeometry.ts:94`), so `validateBattleSetup` →
+  `positionErrors` refuses the setup.
+- **Walls:** `positionErrors` adds base radius + 0.06 in of clearance to walls, and deployment
+  doesn't.
+
+## Evidence
+
+| File | Shows |
+| --- | --- |
+| `steps.md` | Minimal reproduction |
+| `M14-05-0006-state.yml` | Accessibility snapshot after M14-05 interaction 6 |
+| `M14-05-0007-state.yml` | Accessibility snapshot after M14-05 interaction 7 |
+| `console.txt` | Every console and page diagnostic the harness recorded during the mission |
+| `ledger.md` | Step, expectation and observation for each interaction above, verbatim from the run ledger |
+| `network.txt` | Failed requests and HTTP >= 400 responses recorded during the mission |
+| `screenshots/M14-05-0006-after.png` | M14-05 interaction 6, after the step |
+| `screenshots/M14-05-0007-after.png` | M14-05 interaction 7, after the step |
+
+The full ledger for the run is `testing/acceptance/2026-09-16-live/report.json`. Video and
+every other screenshot stay local, in the frozen worktree's
+`test-results/live/2026-09-16T18-01-59-539Z/` (gitignored).
+
+## Notes for the fixing agent
+
+- **Related:** D11 is the same family, a preview/placement check that disagrees with
+  `positionErrors`. One shared validator may fix both.
+- **Suggested direction:** either validate deployment with the same spatial rules, refusing at
+  placement with a readable, unit-named message, or accept such positions at start. Either way,
+  the Start refusal should name the unit(s), not `$.units[n]`.
+- M14-03/M14-03A's own check expected water deployment to succeed. If water becomes
+  non-deployable, QA will update those checks from the new behaviour. It will not score the
+  change as a regression.
+
+## Retest (QA, on the fixing commit)
+
+Deploy one unit in water and one within base radius + 0.06 in of a wall corner. Each must
+either be refused at placement with a unit-named reason, or the battle must start. No setup
+reported Ready may be refused at Start.

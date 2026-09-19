@@ -1,0 +1,110 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS BOARD EDITOR
+  - text: QA M19-02 edit during batch
+  - navigation "Editor tools":
+    - button "Select V" [pressed]
+    - button "Build B"
+    - button "Place P"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 10 36 IN / X 36 IN / Y 20 30 20 30 Deployment zone 5 × 3″
+  - text: BOARD 36 × 36 IN STRUCTURES 23 GRID 1 IN SNAP ON CAMERA ISO SELECT Drag to select · Shift adds
+  - button "Toggle grid visibility" [pressed]: Grid
+  - button "Toggle grid snapping" [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel": Board
+    - button "Toggle Structures panel": Structures
+    - button "Toggle Objects panel": Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel": Library
+    - button "Toggle Battle panel" [expanded]: Battle
+    - button "Toggle Field guide": Guide
+  - complementary "Battle setup":
+    - heading "Battle setup" [level=2]
+    - button "Close Battle setup"
+    - button "Back to board editor"
+    - list:
+      - listitem: Choose teams
+      - listitem: Deploy units
+      - listitem: Review rules
+      - listitem: Live battle
+    - status: Select teams below to begin.
+    - text: TEAMS / CHOOSE ONE OR MORE
+    - button "Faction team 0 units · 0 points" [pressed]
+    - button "Team Alpha 4 units · 90 points / 100" [pressed]
+    - button "Team Bravo 4 units · 90 points / 100"
+    - button "QA Squad Team 4 units · 154 points"
+    - button "QA Squad Team Copy 6 units · 184 points / 100"
+    - text: Battle name
+    - textbox "Battle name": Untitled battle
+    - button "Begin setup"
+    - button "Resume current setup"
+    - group:
+      - text: Demos and saved battles
+      - region "Resume battle":
+        - text: SAVED BATTLE READY
+        - paragraph: Round 1 / paused / seed 42
+        - button "Resume battle"
+        - group: Portable saves and recovery
+        - button "Load saved battle"
+        - text: Demo turn structure
+        - combobox "Demo turn structure":
+          - option "Whole team" [selected]
+          - option "Alternating units"
+          - option "Alternating squads"
+        - button "Run demo battle"
+        - button "Import battle"
+        - button "Import battle"
+        - status: Battle paused. Original editor board restored.
+    - group: Saved setups & files
+    - group:
+      - text: Simulation batches
+      - region "Simulation batches":
+        - paragraph: Each seed starts a fresh copy of this battle’s frozen scenario and team policies. Runs save after every action and continue while you edit the board. Closing the app stops work; reopen and resume explicitly.
+        - group: Create a batch
+        - text: Import saved batch or experiment
+        - button "Import simulation archive"
+        - text: Saved batch
+        - combobox "Saved batch":
+          - option "Choose a batch"
+          - option "QA Batch 2 · 3 runs"
+          - option "QA Batch 1 · 3 runs" [selected]
+        - paragraph: 3 runs · 1 workers · 1 finished, 2 stalled
+        - button "Start / resume batch"
+        - button "Cancel batch" [disabled]
+        - button "Export batch records"
+        - paragraph: "Only finished battles count as wins: cyan: 1. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics."
+        - list:
+          - listitem:
+            - group:
+              - text: Seed 1 · stalled · 53 actions
+              - paragraph: No legal candidate is available within this policy and destination search. No victory awarded.
+              - button "Replay recorded battle"
+              - paragraph: Round 1 · Checks 14
+              - button "Open run on board"
+          - listitem:
+            - group:
+              - text: Seed 2 · finished · 84 actions
+              - paragraph: No higher-priority useful legal action remains; end the activation. Authored priority 0.
+              - button "Replay recorded battle"
+              - paragraph: Round 2 · Checks 23
+              - button "Open run on board"
+          - listitem:
+            - group:
+              - text: Seed 3 · stalled · 48 actions
+              - paragraph: No legal candidate is available within this policy and destination search. No victory awarded.
+              - button "Replay recorded battle"
+              - paragraph: Round 1 · Checks 12
+              - button "Open run on board"
+        - status: Queue finished. Review each outcome below.
+    - group: Controlled experiments
+- contentinfo:
+  - text: 36 × 36″ GRID 1″ 31 OBJECTS
+  - status "Board updated"
+  - text: X — Y — LOCAL WORKSPACE

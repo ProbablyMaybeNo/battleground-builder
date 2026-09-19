@@ -1,0 +1,3 @@
+# D6 — diagnostics recorded by the harness during M15-07
+# Source: report.json missions[M15-07].errors (every diagnostic for the whole mission, not only the defect step)
+2026-09-18T22:49:59.675Z  warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.

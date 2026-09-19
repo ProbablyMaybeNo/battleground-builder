@@ -1,0 +1,3 @@
+# D7 — diagnostics recorded by the harness during M15-11A
+# Source: report.json missions[M15-11A].errors (every diagnostic for the whole mission, not only the defect step)
+No failed requests and no HTTP responses >= 400 were recorded during M15-11A.

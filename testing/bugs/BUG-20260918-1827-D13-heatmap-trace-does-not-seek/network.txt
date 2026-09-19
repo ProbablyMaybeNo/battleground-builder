@@ -1,0 +1,3 @@
+# D13 — diagnostics recorded by the harness during M19-07
+# Source: report.json missions[M19-07].errors (every diagnostic for the whole mission, not only the defect step)
+No failed requests and no HTTP responses >= 400 were recorded during M19-07.

@@ -1,0 +1,248 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS LIVE BATTLE
+  - text: Summed roll-over
+  - navigation "Editor tools":
+    - button "Select V" [disabled] [pressed]
+    - button "Build B" [disabled]
+    - button "Place P" [disabled]
+  - button "Undo" [disabled]
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 10 18 IN / X 18 IN / Y Reinforcement entry 3 × 3″ Extraction 2 × 2″ Scout
+  - text: BOARD 18 × 18 IN STRUCTURES 01 GRID 1 IN SNAP ON CAMERA ISO LIVE BATTLE Select a unit · Right-drag to orbit
+  - button "Toggle grid visibility" [disabled] [pressed]: Grid
+  - button "Toggle grid snapping" [disabled] [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel" [disabled]: Board
+    - button "Toggle Structures panel" [disabled]: Structures
+    - button "Toggle Objects panel" [disabled]: Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel": Library
+    - button "Toggle Battle panel" [expanded]: Battle
+    - button "Toggle Field guide": Guide
+  - complementary "Battle controls":
+    - heading "Battle controls" [level=2]
+    - button "Close Battle controls"
+    - button "Back to board editor"
+    - paragraph: Leaving pauses the battle.
+    - status: Battle in progress / Round 1 / Cyan
+    - region "Combat controls":
+      - text: BATTLE / ROUND 1 Cyan playing
+      - group: Scores & turn mode
+      - text: Active unit
+      - combobox "Active unit":
+        - 'option "Scout #1 / Cyan" [selected]'
+        - 'option "Scout #2 / Cyan"'
+        - 'option "Scout #3 / Amber"'
+        - 'option "Scout #4 / Amber"'
+      - paragraph: Scout / HP 3 / actions 14/14 AP
+      - group: Action costs · 14 AP available
+      - text: Target
+      - combobox "Target":
+        - option "Choose enemy" [selected]
+        - 'option "Scout #3 / Amber"'
+        - 'option "Scout #4 / Amber"'
+      - text: Weapon
+      - combobox "Weapon":
+        - option "Default weapon" [selected]
+      - button "Ranged attack" [disabled]
+      - button "Melee attack" [disabled]
+      - group: Manual dice entry
+      - group:
+        - text: Movement Destination X
+        - spinbutton "Destination X": "5"
+        - text: Destination Y
+        - spinbutton "Destination Y": "7"
+        - text: Destination Z
+        - spinbutton "Destination Z": "0"
+        - button "Pick on board"
+        - button "Preview move"
+        - button "Commit move" [disabled]
+      - paragraph
+      - group: Terrain and objective
+      - group:
+        - text: Authored game system · Summed roll-over r1
+        - paragraph: The battle uses a frozen version. Legal actions, pending choices, balances, previews and equipment state are saved with the battle.
+        - region "Shared resource pools":
+          - text: SHARED RESOURCES Cyan command 1 / 5 Amber command 1 / 5
+          - group: Resource operations and recovery
+          - group "Full resource ledger": Full resource ledger / 1
+        - text: LEGAL ACTIONS Authored action
+        - combobox "Authored action":
+          - option "Support" [selected]
+          - option "Override"
+          - option "Suppressive fire"
+          - option "Field dress"
+          - option "Cleanse"
+        - text: Authored action target
+        - combobox "Authored action target":
+          - option "Use selected unit / self"
+          - option "Scout · ally" [selected]
+          - option "Scout · ally"
+          - option "Scout · enemy"
+          - option "Scout · enemy"
+          - option "demo-objective · objective"
+          - option "demo-terminal · terrain"
+          - option "entry · terrain"
+          - option "extraction · terrain"
+          - option "hazard · terrain"
+          - option "demo-door · terrain"
+        - paragraph: No-roll support action that grants a temporary shield. · 1 base AP · no roll
+        - button "Execute Support"
+        - group: Advanced and forced movement
+        - group: Equipment and ammunition
+        - group: Resolution sequence and morale
+        - group: Executable statuses and log
+      - group: Automated players
+      - region "Scenario, terrain and objectives":
+        - text: SCENARIO / TERRAIN / OBJECTIVES
+        - paragraph: Summed roll-over · Standard manual scenario · terrain links 1 · hazards 1
+        - region "Terrain and environment":
+          - text: TERRAIN / ENVIRONMENT
+          - group: Hazard zones / 1
+          - group: Terrain links / 1
+        - region "Objective Relay objective":
+          - text: Relay objective 0 points
+          - paragraph: "At the source marker. Interaction range: 2″."
+          - paragraph: 0 AP · payment attempt · scoring round.
+          - button "hold objective" [disabled]
+          - paragraph: "hold: Move within range of the objective."
+        - region "Reserve reinforcements":
+          - text: Reserve unit
+          - combobox "Reserve unit":
+            - option "Scout / cyan / cyan:unit:2:relay-scout" [selected]
+          - paragraph: "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations."
+          - text: Reserve entry zone
+          - combobox "Reserve entry zone":
+            - option "Reinforcement entry" [selected]
+          - text: Reserve X
+          - spinbutton "Reserve X": "2.5"
+          - text: Reserve Y
+          - spinbutton "Reserve Y": "2.5"
+          - text: Reserve Z
+          - spinbutton "Reserve Z": "0"
+          - button "Pick reserve position on board"
+          - status: Legal reserve entry position.
+          - button "Confirm reserve deployment"
+          - button "Attempt automatic reserve entry"
+          - paragraph: Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first.
+        - button "Reset scenario snapshot"
+        - button "End battle with current scores"
+        - group: Phase 2 event log / 2
+      - group:
+        - text: Latest event / Initiative determined.
+        - paragraph: Seed 42.
+        - paragraph: Team cyan begins.
+      - group: Full event log / 1
+      - button "End turn"
+      - button "Pause"
+      - button "Save"
+      - button "Export"
+      - group: Battle files and examples
+      - status: Battle restored with its original state.
+    - group:
+      - text: Simulation batches
+      - region "Simulation batches":
+        - paragraph: Each seed starts a fresh copy of this battle’s frozen scenario and team policies. Runs save after every action and continue while you edit the board. Closing the app stops work; reopen and resume explicitly.
+        - group: Create a batch
+        - text: Import saved batch or experiment
+        - button "Import simulation archive"
+        - text: Saved batch
+        - combobox "Saved batch":
+          - option "Choose a batch"
+          - option "QA Exp weapon B · variant · 3 runs"
+          - option "QA Exp damage · variant · 3 runs"
+          - option "QA Exp non-finite · variant · 3 runs"
+          - option "QA Exp unit move B · baseline · 3 runs"
+          - option "QA Exp non-finite B · baseline · 3 runs"
+          - option "QA Exp damage · baseline · 3 runs"
+          - option "QA Exp unit move · baseline · 3 runs"
+          - option "QA Exp unit move · variant · 3 runs"
+          - option "QA Exp weapon · variant · 3 runs"
+          - option "QA Exp M19-07 · variant · 12 runs"
+          - option "QA Exp damage B · baseline · 3 runs"
+          - option "QA Exp weapon · baseline · 3 runs"
+          - option "QA Exp unit move B · variant · 3 runs"
+          - option "QA Batch 2b · 2 runs"
+          - option "QA Exp damage B · variant · 3 runs"
+          - option "QA Exp non-finite · baseline · 3 runs"
+          - option "QA Batch 3 · 3 runs"
+          - option "QA Exp weapon B · baseline · 3 runs"
+          - option "QA Batch 2 · 3 runs"
+          - option "QA Batch 1 · 3 runs" [selected]
+          - option "QA Exp damage A · variant · 3 runs"
+          - option "QA Exp M19-07 · baseline · 12 runs"
+          - option "QA Exp non-finite B · variant · 3 runs"
+          - option "QA Exp damage A · baseline · 3 runs"
+        - paragraph: 3 runs · 1 workers · 1 finished, 2 stalled
+        - button "Start / resume batch"
+        - button "Cancel batch" [disabled]
+        - button "Export batch records"
+        - paragraph: "Only finished battles count as wins: cyan: 1. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics."
+        - list:
+          - listitem:
+            - group: Seed 1 · stalled · 53 actions
+          - listitem:
+            - group:
+              - text: Seed 2 · finished · 84 actions
+              - paragraph: No higher-priority useful legal action remains; end the activation. Authored priority 0.
+              - button "Replay recorded battle"
+              - paragraph: Round 2 · Checks 23
+              - button "Open run on board"
+          - listitem:
+            - group: Seed 3 · stalled · 48 actions
+        - status: Queue finished. Review each outcome below.
+    - group:
+      - text: Controlled experiments
+      - paragraph: Compare one declared rule, deployed profile stat, or weapon value. Both versions keep the same frozen board, teams, policies and seeds.
+      - group:
+        - text: Create an experiment
+        - group:
+          - text: Name
+          - textbox "Experiment name": QA Exp M19-07
+          - text: Seeds
+          - textbox "Experiment seeds": 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+          - text: Change
+          - combobox "Experiment change":
+            - option "Battle rule" [selected]
+            - option "Unit profile stat"
+            - option "Weapon"
+          - text: Field
+          - combobox "Experiment field":
+            - option "damage" [selected]
+            - option "penetration"
+            - option "actionsPerUnit"
+            - option "moveAllowance"
+            - option "rangedRange"
+          - text: Variant value
+          - spinbutton "Variant value": "2"
+          - button "Save controlled experiment"
+      - text: Saved experiment
+      - combobox "Saved experiment":
+        - option "Choose experiment"
+        - option "QA Exp weapon"
+        - option "QA Exp unit move"
+        - option "QA Exp damage A"
+        - option "QA Exp damage"
+        - option "QA Exp M19-07" [selected]
+        - option "QA Exp weapon B"
+        - option "QA Exp unit move B"
+        - option "QA Exp non-finite"
+        - option "QA Exp non-finite B"
+        - option "QA Exp damage B"
+      - paragraph: "rule change: 1 → 2 · 12 matched seeds"
+      - button "Run baseline"
+      - button "Run variant"
+      - button "Stop runs" [disabled]
+      - button "Compare saved results"
+      - button "Export reproducible experiment"
+      - status: Comparison loaded from saved records. Queue finished. Review each outcome below.
+- contentinfo:
+  - text: 18 × 18″ GRID 1″ 6 OBJECTS
+  - status "Initiative determined."
+  - text: X — Y — LOCAL WORKSPACE

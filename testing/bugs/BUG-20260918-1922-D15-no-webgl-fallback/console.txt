@@ -1,0 +1,8 @@
+# D15 — console of the separate WebGL-disabled Chrome (M21-04 interaction 1)
+# Source: report.json missions[M21-04].interactions[0].observed. The fault browser was not the harness page,
+# so these lines are in the observation, not in missions[M21-04].errors.
+warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+error: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch
+error: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch
+error: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+pageerror: Error: THREE.WebGLRenderer: Error creating WebGL context.

@@ -1,0 +1,3 @@
+# D12 — diagnostics recorded by the harness during M19-06B
+# Source: report.json missions[M19-06B].errors (every diagnostic for the whole mission, not only the defect step)
+No failed requests and no HTTP responses >= 400 were recorded during M19-06B.

@@ -1,0 +1,4 @@
+# D10 — diagnostics recorded by the harness during M17-03
+# Source: report.json missions[M17-03].errors (every diagnostic for the whole mission, not only the defect step)
+2026-09-19T00:25:25.563Z  warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+2026-09-19T00:26:06.678Z  warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.

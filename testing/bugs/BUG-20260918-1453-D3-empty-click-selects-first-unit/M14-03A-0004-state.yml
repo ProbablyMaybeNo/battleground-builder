@@ -1,0 +1,65 @@
+- banner:
+  - link "Nexus home":
+    - /url: "#"
+    - text: NEXUS BATTLE SETUP
+  - text: Untitled sector
+  - navigation "Editor tools":
+    - button "Select V" [disabled] [pressed]
+    - button "Build B" [disabled]
+    - button "Place P" [disabled]
+  - button "Undo" [disabled]
+  - button "Redo" [disabled]
+  - button "Save board"
+- main:
+  - region "3D board workspace": 10 20 30 10 20 30 36 IN / X 36 IN / Y Deployment zone 5 × 3″ Alpha Leader
+  - text: BOARD 36 × 36 IN STRUCTURES 23 GRID 1 IN SNAP ON CAMERA TOP BATTLE SETUP Select a unit · Right-drag to orbit
+  - button "Toggle grid visibility" [disabled] [pressed]: Grid
+  - button "Toggle grid snapping" [disabled] [pressed]: Snap
+  - button "Reset to isometric view": Reset view
+  - navigation "Workspace panels":
+    - button "Toggle Board panel" [disabled]: Board
+    - button "Toggle Structures panel" [disabled]: Structures
+    - button "Toggle Objects panel" [disabled]: Objects
+    - button "Toggle Camera panel": Camera
+    - button "Toggle Mechanics panel": Mechanics
+    - button "Toggle Library panel": Library
+    - button "Toggle Battle panel" [expanded]: Battle
+    - button "Toggle Field guide": Guide
+  - complementary "Battle setup":
+    - heading "Battle setup" [level=2]
+    - button "Close Battle setup"
+    - button "Back to board editor"
+    - status: All units placed · review readiness before starting
+    - navigation "Battle setup views":
+      - button "Deploy · 8/8" [pressed]
+      - button "Rules & play"
+    - paragraph: QA Battle One · Deployment complete. Review rules to start.
+    - group "Deployment readiness": Deployment readiness · Ready
+    - text: ROSTER
+    - button "Team Alpha Alpha Leader · Placed · 10.5, 22.5″"
+    - button "Team Alpha Alpha Trooper · Placed · 15.5, 5.5″"
+    - button "Team Alpha Alpha Trooper · Placed · 21.5, 6.5″"
+    - button "Team Alpha Alpha Scout · Placed · 22.5, 15.5″"
+    - button "Team Bravo Bravo Leader · Placed · 10.5, 5.5″"
+    - button "Team Bravo Bravo Trooper · Placed · 13.5, 5.5″"
+    - button "Team Bravo Bravo Trooper · Placed · 20.5, 5.5″"
+    - button "Team Bravo Bravo Scout · Placed · 20.5, 15.5″"
+    - region "Selected unit":
+      - text: SELECTED UNIT
+      - heading "Alpha Leader" [level=3]
+      - button "Arm placement"
+      - button "Return to reserve"
+      - group: Facing, stats & equipment
+    - button "Review rules"
+    - group:
+      - text: Setup files
+      - button "Save setup"
+      - button "Export"
+    - status: Battle setup saved with its board and live unit state.
+    - paragraph: Deployment saved in this browser.
+    - group: Simulation batches
+    - group: Controlled experiments
+- contentinfo:
+  - text: 36 × 36″ GRID 1″ 31 OBJECTS
+  - status "Deployment saved in this browser."
+  - text: X — Y — LOCAL WORKSPACE
