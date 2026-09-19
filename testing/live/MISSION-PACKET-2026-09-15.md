@@ -2685,8 +2685,18 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The reference loads, and a manual attack shows the success-pool dice and success count
   2. Play reaches a declared terminal state
   3. Save and reload, run a small batch, and replay one run
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** a fresh load gave alternating units, Cyan first. With Scout #1 activated, a **Ranged attack** on Scout #4 read "original rolls: [6, 1, 1, 6, 3]" and "comparison: **score 2**, margin -1, success False": a 5-die pool with two successes, one short.
+  - **Check 2:** **Run automation** (Fast) went to **"finished · 14 steps"**, then "Winner: Cyan" through "Objective interaction resolved." (delivery with the hacking check).
+  - **Check 3:**
+    - **Save**, a reload, and **Load saved battle** restored the finished battle (17 events).
+    - Batch "QA Journey Pool" (seeds 5, 6) ran in 6 s: 2 finished (Amber, then Cyan).
+    - The seed 5 replay opened at "Action 0 / 19", and Next showed "activate · Amber".
+
+  **Observation:** the success count is labelled "score"; "successes" never appears.
+
+  Diagnostics: three.js warnings, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M20-02-*`.
 
 ### M20-03 — Opposed roll-under journey
 - **Tests:** A full reference game from load to replay.
