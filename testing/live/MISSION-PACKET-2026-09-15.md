@@ -2731,8 +2731,39 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Author a board with structures and an objective, a stat, two profiles, two teams and a mechanic, all through the UI
   2. Deploy both teams, play to a custom victory, and save and reload the battle
   3. Return to the editor; the authored board and library content are intact
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** everything was authored through the UI with new names:
+    - a **new blank board** (Board > "New board · dimensions" 24 × 24 → "Create blank board");
+    - an **Objective** (3 × 3 at 13,10);
+    - **two buildings** built by right-button drag (5 × 4 at 3,3; 4 × 4 at 17,17);
+    - stat **Designer Vigour**, profiles **Designer Striker** / **Designer Warden**, and teams **Designer Red** / **Designer Blue** (1 unit each);
+    - mechanic **Designer check** (2d6 sum ≥ 7).
+  - **Check 2:**
+    - Only the two Designer teams were deployed (14.5, 8.5 and 21.5, 3.5).
+    - Rules: whole team, Designer check, Designer Vigour as health, Objective, **Points to win 1**.
+    - Blue started, then End turn. Red's **Capture** of the objective gave **"Winner: Designer Red"**, 1–0.
+    - Save, a reload and Load saved battle kept it finished.
+  - **Check 3:** back in the editor, the draft has the **same structure and marker ids and geometry** ("On board 2"). The stat, profiles, team rosters and mechanic are all intact.
+
+  **Harness false starts, all mine, none errored:**
+  - two guarded no-op steps;
+  - left-button drags in Build mode orbited the camera (Build builds with the right button), so the objective aimed at 10,10 landed at 13,10 before I restored Top down and recalibrated;
+  - team clicks raced the Battle panel's asynchronous default team selection (a Team Alpha setup began, and Start refused);
+  - Capture sits inside the collapsed "Terrain and objective" section.
+
+  **Observations:**
+  - With the health stat authored 1–10, Start refused with raw text: **"Invalid battle runtime: Health must support zero and positive values."**. The Health stat select accepts such a stat without a hint; fixed here by editing the stat to 0–10.
+  - The victory and score lines show raw team ids ("team-e40af878-… wins.", S5).
+
+  Diagnostics: three.js warnings, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M20-04-*`.
+
+**B20 complete:**
+- **M20-01** P.
+- **M20-02** P.
+- **M20-03** P (roll-under suspicion ✅ CLEARED).
+- **M20-04** P (designer journey).
+- No new defects.
 
 ## B21 — Responsive, accessibility, resilience and final report
 
