@@ -2380,8 +2380,37 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. A manual action pauses automation; after changing control, Run resumes from the new state
   2. Save and reload restore automation as paused with "Saved automation restored paused. Resume explicitly."
   3. Record whether closing or switching away from the Battle panel pauses running automation (observation)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. Switching cyan back to Automated reset its bindings. My script then set the morale check inside the collapsed Behaviour settings without its visibility guard, and the call timed out.
+  - **Evidence already captured:** checks 1 and 2 behaved as in M18-04A.
+  - Re-run as **M18-04A**.
+
+### M18-04A — Human takeover and persistence (re-run of M18-04)
+- **Tests:** Mixing manual play with automation.
+- **Precondition:** Automation running on a reference battle loaded with "Configure both teams for automation" ticked.
+- **Related:** M18-04, L13-04; S4
+- **Checks:**
+  1. A manual action pauses automation; after changing control, Run resumes from the new state
+  2. Save and reload restore automation as paused with "Saved automation restored paused. Resume explicitly."
+  3. Record whether closing or switching away from the Battle panel pauses running automation (observation)
+- **Status:** PASSED — S4 confirmed as behaviour
+- **Result:**
+  - **Check 1:**
+    - At "running · 4 steps", a **manual End turn** ("Team cyan ended its turn.") left automation **"paused · 4 steps · Decision owner: amber"**, still paused 2 s later.
+    - With cyan switched to Human, **Run** resumed from that new state on Amber's turn (6 → 10 steps of amber moves and attacks).
+  - **Check 2:** Save, a reload and **Load saved battle** gave **"paused · 11 steps · Decision owner: amber. Saved automation restored paused. Resume explicitly."** The controls were intact (cyan Human, amber Automated).
+  - **Check 3 (recorded, S4):**
+    - **Closing the Battle panel** for about 3 s during a run left automation **"paused · 2 steps … Automation paused."**, still paused after reopening.
+    - **Switching to the Camera panel** did the same (paused at 4 steps).
+    - So automation only runs while the Battle panel is open; at most the in-flight step completes. The cause is the controls' unmount cleanup calling `stopAutomation()`.
+
+  **Observation:** the pause gives no reason (just "Automation paused."). Diagnostics: a three.js warning at the reload, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M18-04*`.
+
+**B18 complete:**
+- **M18-01** P.
+- **M18-02** P.
+- **M18-03** P.
+- **M18-04** B (my unguarded select); **M18-04A** P, with S4 confirmed as behaviour: automation pauses when the Battle panel closes.
 
 ## B19 — Simulation batches, replay and experiments
 
