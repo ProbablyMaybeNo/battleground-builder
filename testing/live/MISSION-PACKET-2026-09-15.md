@@ -93,6 +93,8 @@ These come from reading the code. None is a finding until it is reproduced in th
 | B21 | Responsive, accessibility, resilience and final report | 6 |
 | **Total** | | **119** |
 
+**Outcome:** the campaign finished on 2026-09-19 (UTC). There are 149 missions, counting re-runs and the appended uncovered-control missions: **106 PASSED / 13 FAILED / 24 BLOCKED (all re-run) / 6 NOT RUN**, with **15 confirmed defects (D1–D15)**. See **Final report** at the end.
+
 ---
 
 ## B01 — App shell, first launch and Field guide
