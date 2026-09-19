@@ -2986,8 +2986,25 @@ These come from reading the code. None is a finding until it is reproduced in th
 - **Checks:**
   1. "Reaction rolls" / "Reaction manual dice" resolve a reaction with entered dice
   2. "Equipment instance" selects which carried item an equipment action uses
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** in the restored Designer setup I set **Configure reactions** (After being attacked + After enemy movement, 1 per unit per round). Striker's 1″ move opened "REACTION / 1 OF 1 — Designer Warden may return fire…".
+    - In **Reaction manual dice**, "x" was refused with "Enter finite dice values separated by spaces or commas.".
+    - **"1, 2"** plus Return fire gave "Reaction attack resolved… The attack check failed.". The exported battle records that check with **rolls [1, 2], score 3, manualRolls [1, 2]**.
+  - **Check 2:** Scout #1's **Equipment instance** lists Service rifle, Medkit, Shield and Utility tool, each with its own charges and ammunition.
+    - With **Medkit** chosen, Use item gave "Medkit used.": charges 2 → 1 and HP 3 → 5.
+    - The Service rifle was unchanged (0 used, 3/6).
+    - M16-09 had already switched instances; this adds the proof that the chosen item is the one used.
+
+  **Harness false starts (mine):**
+  - Two no-op steps: the setup's Back to board editor was hidden with the Battle panel closed.
+  - The reference Jump opened the *authored* Overwatch interrupt, a different control with no manual dice. It also blocked Use item until a fresh battle was loaded.
+
+  **Observations:**
+  - Reaction attack events print no dice lines; the entered dice appear only in the exported audit.
+  - The authored interrupt names its responder only as "Scout", and its refusal uses a raw id ("amber:unit:1:amber-scout").
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M21-11-*`, including the exported battle.
 
 ### M21-12 — Top bar home link (uncovered control)
 - **Tests:** App "Nexus home".
