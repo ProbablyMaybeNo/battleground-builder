@@ -2706,8 +2706,22 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The reference loads in initiative order, and a manual attack shows the actor and opponent rolls
   2. Play reaches a declared terminal state
   3. Save and reload, run a small batch, and replay one run
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** a fresh load gave initiative units, with the queue reading "Scout #4 Amber | 6 | Next", then Scout #3 and Scout #1 "Waiting". Activating the Next row made Scout #4 Active.
+    - Its **Ranged attack** on Scout #1 showed the opponent roll ("**Opponent dice: 1; score 1.**") and the actor roll ("**Seeded dice: 6; score 6; success.**"): a hit for 1.
+    - ⚠️ HOLD → ✅ CLEARED: 6 beating 1 is correct, because the attack check is the higher-wins "Opposed check". The "Roll-under check" (≤4) is this reference's hacking check (`mechanics.ts`).
+  - **Check 2:** **Run automation** went to **"finished · 4 steps"**, then "Winner: Amber" through objective interaction.
+  - **Check 3:**
+    - **Save**, a reload, and **Load saved battle** restored the finished battle (7 events).
+    - Batch "QA Journey Opposed" (seeds 5, 6) ran in 4 s: 2 finished.
+    - The seed 5 replay opened at "Action 0 / 5", and Next showed "activate · Amber".
+
+  **Observation:** the reference name "Opposed roll-under" suggests a roll-under attack.
+
+  **Correction to M20-02** (recorded in the driver): the Success pool threshold is 5 (target 3 successes), not 4. The count of two successes is unchanged.
+
+  Diagnostics: three.js warnings, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M20-03-*`.
 
 ### M20-04 — Designer journey from scratch
 - **Tests:** The whole designer loop using only newly authored content.
