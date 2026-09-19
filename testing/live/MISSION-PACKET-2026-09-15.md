@@ -2133,8 +2133,45 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Grant, Drain, Transfer and Rest / recover change pools, with ledger entries; Use item, Reload and Select change charges and ammunition
   2. "Start sequence against selected target", Record dice and Resolve current step complete a sequence, and the morale buttons change the morale state
   3. Climb, Jump, Flight and Disengage preview and commit, and Push, Pull and Retreat forced movement preview and apply
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Played on the Summed roll-over reference battle (default authored package) with Cyan Scout #1.
+  - **Check 1:**
+    - **Resources:** Grant 2, Drain 1, Transfer 1 (to Amber) and Rest / recover moved Cyan command 1 → 3 → 2 → 1 → 3 and Amber 1 → 2. Each added a Full resource ledger entry (1 → 5: grant, drain, transfer, recovery "rest:command:cyan").
+    - **Service rifle:** Use item took ammunition 3/6 → 2/6, **Reload** made it 3/5, and **Select** gave "Service rifle selected.".
+    - **Other equipment:** the Medkit used a charge (2 → 1, then "The round use limit is exhausted."). The Utility tool started a cooldown. The Shield is passive.
+  - **Check 2:**
+    - **Sequence:** "Attack, defense and injury" (with manual dice recorded) ran attack success → defense failure → injury → **"Attack, defense and injury completed."** (injury applied).
+    - **Morale:** Trigger morale logged a check. **Fail morale** → "routing · manual retreat required". **Complete retreat** cleared the retreat. **Rally** → "steady".
+  - **Check 3:** each advanced move opened **Overwatch** (2 responders). Passing both resumed it.
+
+    | Mode | Preview | Result |
+    | --- | --- | --- |
+    | Jump | "5.83″ · 6 AP · landing valid" | Committed; the movement check failed (score 7 vs 8+), so the unit stayed |
+    | Flight | "2.24″ · 3 AP · landing valid" | Committed and moved |
+    | Climb | Too far: "Climb destination must remain against the traversed surface."; 1.5″: "landing valid" | Committed; the check failed (4 vs 8+), so the unit stayed |
+    | Disengage | Without contact: refused; from contact: "3.00″ · 3 AP · landing valid" | Committed and moved |
+    | Pull | "Pull destination 14.1, 4.5" | "Pull moved … 2 inches." |
+    | Push | Toward the edge: refused ("Keep the entire model base inside the board…"); otherwise "Push destination 16.0, 4.0" | "Push moved … 2 inches." |
+    | Retreat | At the edge: "Forced movement stops at the board edge."; otherwise "Retreat destination 16.8, 3.4" | "Retreat moved … 3 inches." |
+
+  **Observations:**
+  - A **failed movement check is silent**: the event only says "Original movement revalidated and resumed…", while the unit stays and its AP are spent. The failure is visible only in the saved check.
+  - Forced moves store unrounded coordinates (14.335899411324313, 5.1094…).
+  - Rally before completing the retreat does nothing and gives no explanation.
+  - Details use raw unit ids.
+
+  No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M16-09-*`.
+
+**B16 complete:**
+- **M16-01** P.
+- **M16-02** P.
+- **M16-03** F, 🔴 **D8**: Objective manual dice are ignored (S1).
+- **M16-04** P.
+- **M16-05** P, using an authored test link.
+- **M16-06** P.
+- **M16-07** B (my locator); **M16-07A** P.
+- **M16-08** P.
+- **M16-09** P.
 
 ## B17 — Battle saves, imports and recovery
 
