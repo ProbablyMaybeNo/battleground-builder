@@ -2364,8 +2364,13 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. A small step limit stops with "Automation limit reached; this is not a victory."
   2. With one human team, automation shows "Waiting for human team …" at that team's decision
   3. An uncapped run reaches finished with a winner, or a stalled or unsupported outcome with a readable reason
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Summed roll-over reference battles, loaded with "Configure both teams for automation" ticked (both teams Automated, checks pre-bound).
+  - **Check 1:** with a step limit of 3 at Fast, the run stopped with **"capped · 3 steps · Decision owner: cyan. Automation limit reached; this is not a victory."** The battle stayed round 1, playing.
+  - **Check 2:** with amber set to Human, automation played Cyan's turn and stopped at **"waiting · 90 steps · Decision owner: amber. Waiting for human team amber."** once Amber was to act.
+  - **Check 3:** an uncapped run (500 steps / 50 rounds, Fast) reached **"finished · 131 steps"** in round 3, with **"Winner: Cyan"** (1 : 0) and "Victory conditions reached. cyan wins." A readable stall reason was also seen in M18-02.
+
+  **Observation:** the finished status line still shows the last decision's reason rather than naming the winner, and it uses team ids. No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M18-03-*`.
 
 ### M18-04 — Human takeover and persistence
 - **Tests:** Mixing manual play with automation.
