@@ -2314,8 +2314,21 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Each team switches between Human and Automated, and the behaviour settings (objectives, aggression, caution, preferences, priorities) accept values within their limits
   2. A missing morale or rally check or retreat distance shows the reason automation cannot run, and binding them clears it
   3. Invalid step or round limits show "Invalid automation limits or state.", and valid policies survive a save and reload
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Played on the Summed roll-over reference battle, with both teams Human at the start.
+  - **Check 1:**
+    - "cyan control" and "amber control" switch to **Automated** and reveal Behaviour settings (defaults: objectives 10, aggression 5, caution 2, Weakest, Advance, React).
+    - Cyan took 5 / **20** / **0**, Nearest, Hold position, Pass. Amber took 10 / 3 / 7.
+    - **Aggression 25 was refused** with "Invalid automated player policy." and stayed at 20.
+  - **Check 2:**
+    - With nothing bound, the section lists, per team, "select a saved morale check before automation.", "…rally check…" and "configure retreat distance before automation."
+    - Binding cyan (Attack check ×2, retreat 2) cleared cyan's lines. Binding amber cleared the rest.
+  - **Check 3:**
+    - Step limit 0 and round limit 0 each gave **"Invalid automation limits or state."**, and the stored values were kept.
+    - Limits 40 / 5 were accepted.
+    - Save → reload → **Load saved battle** restored both teams Automated with every setting, binding and limit intact.
+
+  **Observation:** "Run automation" is not disabled while binding reasons are listed. Diagnostics: a three.js warning at the reload, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M18-01-*`.
 
 ### M18-02 — Running and pausing automation
 - **Tests:** Paced automated play and its explanations.
