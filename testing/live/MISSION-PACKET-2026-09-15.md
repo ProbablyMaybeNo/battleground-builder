@@ -2091,7 +2091,7 @@ These come from reading the code. None is a finding until it is reproduced in th
     - **Disable linked Phase 2 package:** the saved system has no linked package, so I pasted the M16-05 Summed roll-over package (2,968 characters, valid). Disable emptied the editor.
     - **Cancel** discarded the draft; the saved system stayed at revision 3 with no Phase 2 package.
 
-  **Side effect left in place:** the saved system (`nexus.manual-mechanics.v1`) is now revision 3 with the QA description. Later UI battles will use it. Diagnostics: three.js deprecation warnings at reload, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M16-07*`.
+  **Side effect left in place:** the saved system (`nexus.manual-mechanics.v1`) is now revision 3 with the QA description. Later UI battles will use it. **This led to D9** (M17-01A): the package was saved while the reference setup was open, and then broke Start battle for the library setup. It was removed as a documented environment reset in M17-01A. Diagnostics: three.js deprecation warnings at reload, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M16-07*`.
 
 ### M16-08 — Authored actions, interrupts and areas
 - **Tests:** Playing authored actions in a live battle.
