@@ -2821,8 +2821,23 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Counts in panels and readouts stay correct with 100+ structures
   2. Selecting, moving, marquee and camera navigation respond without visible stalls (record long tasks if seen)
   3. Save, reload and export complete on the dense board
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Recorded setup: I generated a 120 × 120 board of **110 buildings** from the draft's own schema (`M21-03-dense-board.json`) and imported it through Board files > Import JSON (540 ms). The campaign board was exported first as a restore point.
+  - **Check 1:** 110 everywhere: the draft, the readouts ("STRUCTURES 110"), Board info, and Structures "On board 110" (110 rows).
+  - **Check 2:** with a long-task observer running, **no long task (≥50 ms) was recorded** for any of these:
+    - select;
+    - a move (inspector "Dimensions & appearance" > Position X 46 → 47);
+    - a 36-structure Shift+marquee;
+    - wheel zoom and orbit.
+
+    Frame intervals held at **16.7 ms** (max 16.9 ms).
+  - **Check 3:** Save board ("Board saved in this browser…"), a reload (110 structures kept) and Export JSON (110 structures) all completed.
+
+  Afterwards the campaign board was re-imported and saved, so the draft and the named save are again 36 × 36 with 23 structures.
+
+  **Harness note (mine):** my first move attempt missed Position X in the collapsed inspector section, so a fourth interaction repeated it.
+
+  Diagnostics: one three.js warning, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M21-03-*`.
 
 ### M21-04 — 3D workspace failure boundary (fault injection)
 - **Tests:** The WebGL error boundary.
