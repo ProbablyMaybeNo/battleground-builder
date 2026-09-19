@@ -5,7 +5,7 @@
 | **Defect** | **D3** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M14-03A (Elevated deployment and live unit edits). The mission PASSED; D3 is logged separately** |
 | **Severity** | medium-low |
-| **Status** | 🔴 **OPEN** — NOT fixed by `6c5c475`; QA retest M22-03 reproduced it on 2026-09-19 |
+| **Status** | 🟠 **PARTLY FIXED — still open** on `2a7714a`; the guard lapses once any battle has been run (QA retest M23-01, 2026-09-19) |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 14:53 PDT (2026-09-18 21:53 UTC) |
@@ -93,3 +93,26 @@ Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the fro
 - **Suggested direction (updated):** gate on the live battle runtime rather than `battle.active` — for example
   `combat.runtime`/`active.status === 'playing'` — or only auto-select on first mount when nothing has been selected yet.
 - Unaffected and still correct: token clicks select their own unit, and live-battle selection is unchanged.
+
+---
+
+## Retest round 2 — 2026-09-19, against `2a7714a`
+
+Retested on `2a7714a` ("fix: close D3 D5 D8 and status regression") in the frozen worktree `Battleground-builder-retest-2a7714a`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-2a7714a.md`. Evidence: `retest2-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest2/report.json`.
+
+**Mission M23-01 — check 1 FAILED, checks 2 and 3 PASSED. D3 is only partly fixed.**
+
+- **State A — after a battle has been run and left in the page session** (the normal working case; a battle was started
+  and left earlier in this run): with the 8/8 setup resumed, empty-ground clicks at cells 32,8; 31,26 and 30,14 — each
+  after selecting a different token — all re-selected the first placed unit, **Alpha Leader**, and it persisted 800 ms
+  later. This is the `7abdfb7` / `6c5c475` behaviour.
+- **State B — a clean page session:** after a reload and a fresh two-unit setup, the same clicks **cleared** the
+  selection and it stayed clear. So the new guard does work when no battle has run.
+- ⚠️ HOLD → 🔴 CONFIRMED: the roster shows the units at exactly 22.5, 19.5 and 24.5, 19.5, every empty cell resolved to
+  bare CANVAS, and both states used identical screen coordinates.
+- **Cause:** the guard is now `runtime && battleActive && first && !selectedId` (`CombatPanel.tsx:123`), but
+  `combat.leave()` (`src/state/combat.ts:80-87`) pauses and resets `useBattle` **without clearing `runtime`**, so
+  `runtime` stays truthy for the rest of the page session.
+- **Suggested direction:** clear `runtime` in `leave()`, or gate on the live battle's status (e.g. `runtime.status ===
+  'playing'`) rather than on the presence of a runtime object.
+- Token clicks and live-battle selection remain correct.
