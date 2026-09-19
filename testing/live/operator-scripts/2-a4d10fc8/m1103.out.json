@@ -1,0 +1,306 @@
+{
+ "steps": [
+  {
+   "label": "Create faction",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-03-0001-after.png",
+   "created": {
+    "id": "faction-95f25ceb-0af6-4741-ad91-df495e3f9f2f",
+    "name": "Red Legion",
+    "color": "#cc2222"
+   },
+   "rows": [
+    "Red Legion #cc2222"
+   ]
+  },
+  {
+   "label": "Edit faction",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-03-0002-after.png",
+   "edited": {
+    "id": "faction-95f25ceb-0af6-4741-ad91-df495e3f9f2f",
+    "name": "Crimson Legion",
+    "color": "#aa1144"
+   },
+   "rows": [
+    "Crimson Legion #aa1144"
+   ]
+  },
+  {
+   "label": "Setup factions",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-03-0003-after.png",
+   "factions": [
+    {
+     "id": "faction-95f25ceb-0af6-4741-ad91-df495e3f9f2f",
+     "name": "Crimson Legion",
+     "color": "#aa1144"
+    },
+    {
+     "id": "faction-61a8565f-337a-4cc5-be89-12a0b11aa01e",
+     "name": "Blue Order",
+     "color": "#2255cc"
+    },
+    {
+     "id": "faction-e7908bc3-7b39-46dc-98de-edc7c18970e2",
+     "name": "Green Watch",
+     "color": "#22aa55"
+    }
+   ]
+  },
+  {
+   "label": "Setup references",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-03-0004-after.png",
+   "profiles": [
+    {
+     "name": "Stat user",
+     "factionId": "faction-95f25ceb-0af6-4741-ad91-df495e3f9f2f"
+    }
+   ],
+   "teams": [
+    {
+     "name": "Faction team",
+     "factionId": "faction-61a8565f-337a-4cc5-be89-12a0b11aa01e",
+     "units": 0
+    }
+   ],
+   "dialogs": [
+    null,
+    null
+   ]
+  },
+  {
+   "label": "Unit-referenced refused",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-03-0005-after.png",
+   "alerts": [
+    "This faction is used by a unit or team. Remove those references first."
+   ],
+   "stored": [
+    "Crimson Legion",
+    "Blue Order",
+    "Green Watch"
+   ]
+  },
+  {
+   "label": "Unused faction deleted",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-03-0006-after.png",
+   "alerts": [],
+   "stored": [
+    "Crimson Legion",
+    "Blue Order"
+   ],
+   "rows": [
+    "Crimson Legion #aa1144",
+    "Blue Order #2255cc"
+   ],
+   "status": [
+    "Template removed."
+   ]
+  },
+  {
+   "label": "Team-referenced refused",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-03-0007-after.png",
+   "alerts": [
+    "This faction is used by a unit or team. Remove those references first."
+   ],
+   "stored": [
+    "Crimson Legion",
+    "Blue Order"
+   ]
+  }
+ ],
+ "preflight": {
+  "probes": {
+   "Factions": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Units": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Teams": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "newFaction": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "newTeam": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "editStatUser": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "factionName": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "factionColor": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "save": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "close": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  },
+  "after": {
+   "dialog": null,
+   "library": {
+    "factions": [],
+    "profiles": [
+     {
+      "name": "Stat user",
+      "factionId": null
+     }
+    ],
+    "teams": []
+   }
+  }
+ },
+ "start": {
+  "factions": [],
+  "profiles": [
+   {
+    "name": "Stat user",
+    "factionId": null
+   }
+  ],
+  "teams": []
+ },
+ "created": {
+  "id": "faction-95f25ceb-0af6-4741-ad91-df495e3f9f2f",
+  "name": "Red Legion",
+  "color": "#cc2222"
+ },
+ "editOpened": {
+  "title": "Edit Faction",
+  "name": "Red Legion",
+  "color": "#cc2222",
+  "alert": null
+ },
+ "edited": {
+  "id": "faction-95f25ceb-0af6-4741-ad91-df495e3f9f2f",
+  "name": "Crimson Legion",
+  "color": "#aa1144"
+ },
+ "afterUnit": null,
+ "afterTeam": null,
+ "refs": {
+  "profiles": [
+   {
+    "name": "Stat user",
+    "factionId": "faction-95f25ceb-0af6-4741-ad91-df495e3f9f2f"
+   }
+  ],
+  "teams": [
+   {
+    "name": "Faction team",
+    "factionId": "faction-61a8565f-337a-4cc5-be89-12a0b11aa01e",
+    "units": 0
+   }
+  ],
+  "dialogs": [
+   null,
+   null
+  ]
+ },
+ "unitRef": {
+  "alerts": [
+   "This faction is used by a unit or team. Remove those references first."
+  ],
+  "stored": [
+   "Crimson Legion",
+   "Blue Order",
+   "Green Watch"
+  ]
+ },
+ "unused": {
+  "alerts": [],
+  "stored": [
+   "Crimson Legion",
+   "Blue Order"
+  ],
+  "rows": [
+   "Crimson Legion #aa1144",
+   "Blue Order #2255cc"
+  ],
+  "status": [
+   "Template removed."
+  ]
+ },
+ "teamRef": {
+  "alerts": [
+   "This faction is used by a unit or team. Remove those references first."
+  ],
+  "stored": [
+   "Crimson Legion",
+   "Blue Order"
+  ]
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "In Factions press New Faction, name it \"Red Legion\" with colour #cc2222, and Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Edit Red Legion: rename it \"Crimson Legion\", set colour #aa1144, and Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Setup: create factions \"Blue Order\" (#2255cc) and \"Green Watch\" (#22aa55)",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Setup: give unit profile \"Stat user\" the Crimson Legion faction, and create team \"Faction team\" with the Blue Order faction",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "In Factions try to delete Crimson Legion, which the unit profile uses",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Delete Green Watch, which nothing uses",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Try to delete Blue Order, which the team uses",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

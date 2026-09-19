@@ -1,0 +1,707 @@
+{
+ "steps": [
+  {
+   "label": "Add slots",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0001-after.png",
+   "slots": {
+    "body": 2,
+    "hand": 3,
+    "spare": 1
+   }
+  },
+  {
+   "label": "Remove slot",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0002-after.png",
+   "slots": {
+    "body": 2,
+    "hand": 3
+   }
+  },
+  {
+   "label": "Add loadout items",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0003-after.png",
+   "loadout": [
+    "Light armor x2",
+    "Training rifle x3"
+   ],
+   "preview": [
+    "Total points: 124",
+    "Stat bonuses: Armor +2"
+   ]
+  },
+  {
+   "label": "Remove loadout item",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0004-after.png",
+   "loadout": [
+    "Light armor x2"
+   ],
+   "preview": [
+    "Total points: 109",
+    "Stat bonuses: Armor +2"
+   ]
+  },
+  {
+   "label": "Strip equipment",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0005-after.png",
+   "equipment": 0,
+   "status": [
+    "Validated and imported content library."
+   ],
+   "alerts": [],
+   "exportFile": "1789669329218-nexus-content-library.json"
+  },
+  {
+   "label": "Add loadout item disabled",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0006-after.png",
+   "noEquipment": {
+    "dialog": {
+     "title": "New Unit",
+     "alert": null
+    },
+    "slotSummary": "Slot capacities (0)",
+    "loadoutSummary": "Loadout (0)",
+    "slotNames": [],
+    "capacities": [],
+    "items": [],
+    "quantities": [],
+    "addItemDisabled": true,
+    "loadoutHint": "No equipment assigned to this unit.",
+    "preview": [
+     "Total points: 0",
+     "Stat bonuses: None"
+    ],
+    "status": [],
+    "panelAlert": []
+   }
+  },
+  {
+   "label": "Restore library",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0007-after.png",
+   "equipment": 4,
+   "loadout": [
+    "Light armor x2"
+   ],
+   "identicalToExport": true,
+   "status": [
+    "Validated and imported content library."
+   ]
+  },
+  {
+   "label": "Draft with probe item",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0008-after.png",
+   "storedLoadout": [
+    "Light armor x2"
+   ],
+   "preview": [
+    "Total points: 109",
+    "Stat bonuses: Armor +2"
+   ],
+   "items": [
+    "Loadout item 1=Light armor · armor",
+    "Loadout item 2=Loadout probe · equipment"
+   ]
+  },
+  {
+   "label": "Invalid loadout preview",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0009-after.png",
+   "invalid": {
+    "dialog": {
+     "title": "Edit Unit",
+     "alert": null
+    },
+    "slotSummary": "Slot capacities (2)",
+    "loadoutSummary": "Loadout (2)",
+    "slotNames": [
+     "body",
+     "hand"
+    ],
+    "capacities": [
+     "body capacity=2",
+     "hand capacity=3"
+    ],
+    "items": [
+     "Loadout item 1=Light armor · armor",
+     "Loadout item 2=File test gear · equipment"
+    ],
+    "quantities": [
+     "Quantity for item 1=2",
+     "Quantity for item 2=1"
+    ],
+    "addItemDisabled": false,
+    "loadoutHint": null,
+    "preview": [
+     "Total points: Unavailable until valid",
+     "Stat bonuses: None"
+    ],
+    "status": [
+     "Template removed."
+    ],
+    "panelAlert": []
+   }
+  },
+  {
+   "label": "Fixed loadout",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-02A-0010-after.png",
+   "loadout": [
+    "Light armor x2"
+   ],
+   "preview": [
+    "Total points: 109",
+    "Stat bonuses: Armor +2"
+   ],
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ]
+  }
+ ],
+ "preflight": {
+  "before": {
+   "dialog": {
+    "title": "Edit Unit",
+    "alert": null
+   },
+   "slotSummary": "Slot capacities (0)",
+   "loadoutSummary": "Loadout (0)",
+   "slotNames": [],
+   "capacities": [],
+   "items": [],
+   "quantities": [],
+   "addItemDisabled": false,
+   "loadoutHint": "No equipment assigned to this unit.",
+   "preview": [
+    "Total points: 99",
+    "Stat bonuses: None"
+   ],
+   "status": [],
+   "panelAlert": []
+  },
+  "probes": {
+   "edit": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "addSlot": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "addItem": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "preview": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "close": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "newEquipment": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  }
+ },
+ "afterAdd": {
+  "dialog": {
+   "title": "Edit Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (3)",
+  "loadoutSummary": "Loadout (0)",
+  "slotNames": [
+   "slot 1",
+   "slot 2",
+   "slot 3"
+  ],
+  "capacities": [
+   "slot 1 capacity=1",
+   "slot 2 capacity=1",
+   "slot 3 capacity=1"
+  ],
+  "items": [],
+  "quantities": [],
+  "addItemDisabled": false,
+  "loadoutHint": "No equipment assigned to this unit.",
+  "preview": [
+   "Total points: 99",
+   "Stat bonuses: None"
+  ],
+  "status": [],
+  "panelAlert": []
+ },
+ "renames": [
+  {
+   "from": "slot 1",
+   "to": "body",
+   "index": 0,
+   "names": [
+    "slot 1",
+    "slot 2",
+    "slot 3"
+   ]
+  },
+  {
+   "from": "slot 2",
+   "to": "hand",
+   "index": 0,
+   "names": [
+    "slot 2",
+    "slot 3",
+    "body"
+   ]
+  },
+  {
+   "from": "slot 3",
+   "to": "spare",
+   "index": 0,
+   "names": [
+    "slot 3",
+    "body",
+    "hand"
+   ]
+  }
+ ],
+ "renamedNames": [
+  "body",
+  "hand",
+  "spare"
+ ],
+ "beforeSlotSave": {
+  "dialog": {
+   "title": "Edit Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (3)",
+  "loadoutSummary": "Loadout (0)",
+  "slotNames": [
+   "body",
+   "hand",
+   "spare"
+  ],
+  "capacities": [
+   "body capacity=2",
+   "hand capacity=3",
+   "spare capacity=1"
+  ],
+  "items": [],
+  "quantities": [],
+  "addItemDisabled": false,
+  "loadoutHint": "No equipment assigned to this unit.",
+  "preview": [
+   "Total points: 99",
+   "Stat bonuses: None"
+  ],
+  "status": [],
+  "panelAlert": []
+ },
+ "slots": {
+  "body": 2,
+  "hand": 3,
+  "spare": 1
+ },
+ "afterRemove": {
+  "dialog": {
+   "title": "Edit Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (2)",
+  "loadoutSummary": "Loadout (0)",
+  "slotNames": [
+   "body",
+   "hand"
+  ],
+  "capacities": [
+   "body capacity=2",
+   "hand capacity=3"
+  ],
+  "items": [],
+  "quantities": [],
+  "addItemDisabled": false,
+  "loadoutHint": "No equipment assigned to this unit.",
+  "preview": [
+   "Total points: 99",
+   "Stat bonuses: None"
+  ],
+  "status": [
+   "Content library saved."
+  ],
+  "panelAlert": []
+ },
+ "slotsAfterRemove": {
+  "body": 2,
+  "hand": 3
+ },
+ "firstItem": {
+  "dialog": {
+   "title": "Edit Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (2)",
+  "loadoutSummary": "Loadout (1)",
+  "slotNames": [
+   "body",
+   "hand"
+  ],
+  "capacities": [
+   "body capacity=2",
+   "hand capacity=3"
+  ],
+  "items": [
+   "Loadout item 1=File test gear · equipment"
+  ],
+  "quantities": [
+   "Quantity for item 1=1"
+  ],
+  "addItemDisabled": false,
+  "loadoutHint": null,
+  "preview": [
+   "Total points: 99",
+   "Stat bonuses: None"
+  ],
+  "status": [
+   "Content library saved."
+  ],
+  "panelAlert": []
+ },
+ "beforeItemSave": {
+  "dialog": {
+   "title": "Edit Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (2)",
+  "loadoutSummary": "Loadout (2)",
+  "slotNames": [
+   "body",
+   "hand"
+  ],
+  "capacities": [
+   "body capacity=2",
+   "hand capacity=3"
+  ],
+  "items": [
+   "Loadout item 1=Light armor · armor",
+   "Loadout item 2=Training rifle · weapon"
+  ],
+  "quantities": [
+   "Quantity for item 1=2",
+   "Quantity for item 2=3"
+  ],
+  "addItemDisabled": false,
+  "loadoutHint": null,
+  "preview": [
+   "Total points: 124",
+   "Stat bonuses: Armor +2"
+  ],
+  "status": [
+   "Content library saved."
+  ],
+  "panelAlert": []
+ },
+ "loadout": [
+  "Light armor x2",
+  "Training rifle x3"
+ ],
+ "afterItemRemove": {
+  "dialog": {
+   "title": "Edit Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (2)",
+  "loadoutSummary": "Loadout (1)",
+  "slotNames": [
+   "body",
+   "hand"
+  ],
+  "capacities": [
+   "body capacity=2",
+   "hand capacity=3"
+  ],
+  "items": [
+   "Loadout item 1=Light armor · armor"
+  ],
+  "quantities": [
+   "Quantity for item 1=2"
+  ],
+  "addItemDisabled": false,
+  "loadoutHint": null,
+  "preview": [
+   "Total points: 109",
+   "Stat bonuses: Armor +2"
+  ],
+  "status": [
+   "Content library saved."
+  ],
+  "panelAlert": []
+ },
+ "loadoutAfterRemove": [
+  "Light armor x2"
+ ],
+ "exportFile": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\1789669329218-nexus-content-library.json",
+ "strippedFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\claude\\D--AI-Workstation-Battleground-builder\\a4d10fc8-6aa3-4486-a186-8d9b1058e052\\scratchpad\\m1202-no-equipment.json",
+ "stripped": {
+  "equipment": 0,
+  "status": [
+   "Validated and imported content library."
+  ],
+  "alerts": [],
+  "exportFile": "1789669329218-nexus-content-library.json"
+ },
+ "noEquipment": {
+  "dialog": {
+   "title": "New Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (0)",
+  "loadoutSummary": "Loadout (0)",
+  "slotNames": [],
+  "capacities": [],
+  "items": [],
+  "quantities": [],
+  "addItemDisabled": true,
+  "loadoutHint": "No equipment assigned to this unit.",
+  "preview": [
+   "Total points: 0",
+   "Stat bonuses: None"
+  ],
+  "status": [],
+  "panelAlert": []
+ },
+ "restored": {
+  "equipment": 4,
+  "loadout": [
+   "Light armor x2"
+  ],
+  "identicalToExport": true,
+  "status": [
+   "Validated and imported content library."
+  ]
+ },
+ "withProbe": {
+  "dialog": {
+   "title": "Edit Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (2)",
+  "loadoutSummary": "Loadout (2)",
+  "slotNames": [
+   "body",
+   "hand"
+  ],
+  "capacities": [
+   "body capacity=2",
+   "hand capacity=3"
+  ],
+  "items": [
+   "Loadout item 1=Light armor · armor",
+   "Loadout item 2=Loadout probe · equipment"
+  ],
+  "quantities": [
+   "Quantity for item 1=2",
+   "Quantity for item 2=1"
+  ],
+  "addItemDisabled": false,
+  "loadoutHint": null,
+  "preview": [
+   "Total points: 109",
+   "Stat bonuses: Armor +2"
+  ],
+  "status": [
+   "Content library saved."
+  ],
+  "panelAlert": []
+ },
+ "probeDraft": {
+  "storedLoadout": [
+   "Light armor x2"
+  ],
+  "preview": [
+   "Total points: 109",
+   "Stat bonuses: Armor +2"
+  ],
+  "items": [
+   "Loadout item 1=Light armor · armor",
+   "Loadout item 2=Loadout probe · equipment"
+  ]
+ },
+ "afterDelete": {
+  "dialog": null,
+  "slotSummary": null,
+  "loadoutSummary": null,
+  "slotNames": [],
+  "capacities": [],
+  "items": [],
+  "quantities": [],
+  "addItemDisabled": null,
+  "loadoutHint": null,
+  "preview": null,
+  "status": [
+   "Template removed."
+  ],
+  "panelAlert": []
+ },
+ "invalid": {
+  "dialog": {
+   "title": "Edit Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (2)",
+  "loadoutSummary": "Loadout (2)",
+  "slotNames": [
+   "body",
+   "hand"
+  ],
+  "capacities": [
+   "body capacity=2",
+   "hand capacity=3"
+  ],
+  "items": [
+   "Loadout item 1=Light armor · armor",
+   "Loadout item 2=File test gear · equipment"
+  ],
+  "quantities": [
+   "Quantity for item 1=2",
+   "Quantity for item 2=1"
+  ],
+  "addItemDisabled": false,
+  "loadoutHint": null,
+  "preview": [
+   "Total points: Unavailable until valid",
+   "Stat bonuses: None"
+  ],
+  "status": [
+   "Template removed."
+  ],
+  "panelAlert": []
+ },
+ "removeLabels": [
+  "Remove Light armor from loadout",
+  "Remove item from loadout"
+ ],
+ "afterFix": {
+  "dialog": {
+   "title": "Edit Unit",
+   "alert": null
+  },
+  "slotSummary": "Slot capacities (2)",
+  "loadoutSummary": "Loadout (1)",
+  "slotNames": [
+   "body",
+   "hand"
+  ],
+  "capacities": [
+   "body capacity=2",
+   "hand capacity=3"
+  ],
+  "items": [
+   "Loadout item 1=Light armor · armor"
+  ],
+  "quantities": [
+   "Quantity for item 1=2"
+  ],
+  "addItemDisabled": false,
+  "loadoutHint": null,
+  "preview": [
+   "Total points: 109",
+   "Stat bonuses: Armor +2"
+  ],
+  "status": [
+   "Template removed."
+  ],
+  "panelAlert": []
+ },
+ "final": {
+  "loadout": [
+   "Light armor x2"
+  ],
+  "preview": [
+   "Total points: 109",
+   "Stat bonuses: Armor +2"
+  ],
+  "dialog": null,
+  "status": [
+   "Content library saved."
+  ]
+ },
+ "check3": {
+  "totals": true,
+  "afterRemove": true,
+  "unavailable": true,
+  "recovered": true
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "Edit QA Ranger Copy: add three slot capacities, name them body, hand and spare, set 2, 3 and 1, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Edit again and remove the spare slot, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Edit QA Ranger Copy: add two loadout items, Light armor x2 and Training rifle x3, read the preview, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Edit again and remove Training rifle from the loadout, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "Export the library, then import a copy of that export with every equipment item and loadout removed",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Open New Unit and look at Add loadout item with no equipment in the library",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Import the exported library again to restore it",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 8,
+   "label": "Create equipment \"Loadout probe\", add it to QA Ranger Copy's loadout, and Close the dialog without saving",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 9,
+   "label": "Delete the Loadout probe equipment, then reopen Edit QA Ranger Copy",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 10,
+   "label": "Remove the missing item from the loadout and Save",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

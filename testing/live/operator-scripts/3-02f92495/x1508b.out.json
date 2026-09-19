@@ -1,0 +1,356 @@
+{
+ "rows": {
+  "leader": "Team BravoBravo Leader · Placed · 10.5, 12.5″",
+  "copy": "QA Squad TeamQA Ranger Copy · Placed · 10.5, 22.5″"
+ },
+ "readiness": "Deployment readiness · Ready",
+ "objective": "No objective selected",
+ "start": "LIVE BATTLE / BATTLE / ROUND 1 / QA Squad Team / playing",
+ "startMsgs": [],
+ "terrainOptions": [
+  "",
+  "ac6003c5",
+  "a85694c0",
+  "ad210888",
+  "629abf76",
+  "2673205e",
+  "f9c892dd",
+  "eff7c0c6",
+  "d07750a4",
+  "90f96073",
+  "7861ced3",
+  "20d5b646",
+  "f6360e01",
+  "9a9a7049",
+  "82a95afc",
+  "40eeb6ff",
+  "96f4d00b",
+  "115f0dc1",
+  "959c2d64",
+  "620c013a",
+  "e2cfbbfe",
+  "02bfe495",
+  "cc9aba0e",
+  "example.",
+  "e28c2517",
+  "a99c125d",
+  "c4c07240",
+  "10ee5b70",
+  "7aa20046",
+  "c8cb7338",
+  "c25fbca1",
+  "3c7b22ce",
+  "b66fb4f9",
+  "86a04b25",
+  "5586db15",
+  "28752213",
+  "c456c042",
+  "a943e2a9",
+  "f16ef653",
+  "bf9910e4",
+  "3f5112d4",
+  "684ebbf0",
+  "example."
+ ],
+ "saved": {
+  "door": {
+   "open": true,
+   "locked": false
+  },
+  "terminal": null,
+  "poi": {
+   "destroyed": true,
+   "durability": 0
+  },
+  "round": 3,
+  "scores": {
+   "team-85a48ea0-6817-43e0-a380-03c07afc81d5": 0,
+   "example.bravo.team": 0
+  }
+ },
+ "R1": [
+  {
+   "unit": "^QA Ranger #5 ",
+   "terrain": "Point of interest / poi",
+   "op": null,
+   "button": "Hack",
+   "state": "enabled",
+   "before": "QA Ranger / HP 7 / actions 2/2 AP",
+   "after": "QA Ranger / HP 7 / actions 2/2 AP",
+   "latest": "Latest event / Initiative determined.",
+   "details": [
+    "Seed 7.",
+    "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins."
+   ],
+   "msgs": [
+    "STATUS: Hacking requires a nearby terminal or access point."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "unit": "^QA Ranger #5 ",
+   "terrain": "Terminal / terminal",
+   "op": null,
+   "button": "Hack",
+   "state": "enabled",
+   "before": "QA Ranger / HP 7 / actions 2/2 AP",
+   "after": "QA Ranger / HP 7 / actions 1/2 AP",
+   "latest": "Latest event / hack resolved.",
+   "details": [
+    "QA Ranger spends 1 AP; 1 remaining.",
+    "Hack check failed; action spent.",
+    "Seeded dice: 3; score 3; failure."
+   ],
+   "msgs": [
+    "STATUS: hack resolved."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "unit": "^QA Ranger #5 ",
+   "terrain": "Point of interest / poi",
+   "op": null,
+   "button": "Damage terrain",
+   "state": "enabled",
+   "before": "QA Ranger / HP 7 / actions 1/2 AP",
+   "after": "QA Ranger / HP 7 / actions 0/2 AP",
+   "latest": "Latest event / demolish resolved.",
+   "details": [
+    "QA Ranger spends 1 AP; 0 remaining.",
+    "Point of interest takes 1 damage; destroyed."
+   ],
+   "msgs": [
+    "STATUS: demolish resolved."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "unit": "^QA Ranger #7 ",
+   "terrain": "Building 03 / building",
+   "op": null,
+   "button": "Damage terrain",
+   "state": "enabled",
+   "before": "QA Ranger / HP 7 / actions 2/2 AP",
+   "after": "QA Ranger / HP 7 / actions 2/2 AP",
+   "latest": "Latest event / demolish resolved.",
+   "details": [
+    "QA Ranger spends 1 AP; 0 remaining.",
+    "Point of interest takes 1 damage; destroyed."
+   ],
+   "msgs": [
+    "STATUS: Choose nearby terrain to damage."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "unit": "^QA Ranger #7 ",
+   "terrain": "Terminal / terminal",
+   "op": null,
+   "button": "Interact",
+   "state": "enabled",
+   "before": "QA Ranger / HP 7 / actions 2/2 AP",
+   "after": "QA Ranger / HP 7 / actions 2/2 AP",
+   "latest": "Latest event / demolish resolved.",
+   "details": [
+    "QA Ranger spends 1 AP; 0 remaining.",
+    "Point of interest takes 1 damage; destroyed."
+   ],
+   "msgs": [
+    "STATUS: Interaction requires a nearby terrain element."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "unit": "^QA Ranger #7 ",
+   "terrain": "Terminal / terminal",
+   "op": null,
+   "button": "Capture",
+   "state": "enabled",
+   "before": "QA Ranger / HP 7 / actions 2/2 AP",
+   "after": "QA Ranger / HP 7 / actions 2/2 AP",
+   "latest": "Latest event / demolish resolved.",
+   "details": [
+    "QA Ranger spends 1 AP; 0 remaining.",
+    "Point of interest takes 1 damage; destroyed."
+   ],
+   "msgs": [
+    "STATUS: Select an objective from the scenario controls."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "end": "BATTLE / ROUND 1 / Team Bravo / playing"
+  },
+  {
+   "unit": "^Bravo Leader #1 ",
+   "terrain": "Doorway / doorway",
+   "op": "open",
+   "button": "Interact",
+   "state": "enabled",
+   "before": "Bravo Leader / HP 4 / actions 2/2 AP",
+   "after": "Bravo Leader / HP 4 / actions 1/2 AP",
+   "latest": "Latest event / interact resolved.",
+   "details": [
+    "Bravo Leader spends 1 AP; 1 remaining.",
+    "Interaction open applied."
+   ],
+   "msgs": [
+    "STATUS: interact resolved."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "unit": "^Bravo Leader #1 ",
+   "terrain": "Doorway / doorway",
+   "op": "close",
+   "button": "Interact",
+   "state": "enabled",
+   "before": "Bravo Leader / HP 4 / actions 1/2 AP",
+   "after": "Bravo Leader / HP 4 / actions 0/2 AP",
+   "latest": "Latest event / interact resolved.",
+   "details": [
+    "Bravo Leader spends 1 AP; 0 remaining.",
+    "Interaction close applied."
+   ],
+   "msgs": [
+    "STATUS: interact resolved."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "end": "BATTLE / ROUND 2 / QA Squad Team / playing"
+  }
+ ],
+ "R2": [
+  {
+   "unit": "^QA Ranger #5 ",
+   "terrain": "Point of interest / poi",
+   "op": null,
+   "button": "Damage terrain",
+   "state": "enabled",
+   "before": "QA Ranger / HP 7 / actions 2/2 AP",
+   "after": "QA Ranger / HP 7 / actions 2/2 AP",
+   "latest": "Latest event / Turn ended.",
+   "details": [
+    "Team example.bravo.team ended its turn.",
+    "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 began its turn."
+   ],
+   "msgs": [
+    "STATUS: Terrain is already destroyed."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "unit": "^QA Ranger #5 ",
+   "terrain": "Terminal / terminal",
+   "op": null,
+   "button": "Hack",
+   "state": "enabled",
+   "before": "QA Ranger / HP 7 / actions 2/2 AP",
+   "after": "QA Ranger / HP 7 / actions 1/2 AP",
+   "latest": "Latest event / hack resolved.",
+   "details": [
+    "QA Ranger spends 1 AP; 1 remaining.",
+    "Hack check failed; action spent.",
+    "Seeded dice: 2; score 2; failure."
+   ],
+   "msgs": [
+    "STATUS: hack resolved."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "end": "BATTLE / ROUND 2 / Team Bravo / playing"
+  },
+  {
+   "unit": "^Bravo Leader #1 ",
+   "terrain": "Doorway / doorway",
+   "op": "lock",
+   "button": "Interact",
+   "state": "enabled",
+   "before": "Bravo Leader / HP 4 / actions 2/2 AP",
+   "after": "Bravo Leader / HP 4 / actions 1/2 AP",
+   "latest": "Latest event / interact resolved.",
+   "details": [
+    "Bravo Leader spends 1 AP; 1 remaining.",
+    "Interaction lock applied."
+   ],
+   "msgs": [
+    "STATUS: interact resolved."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "unit": "^Bravo Leader #1 ",
+   "terrain": "Doorway / doorway",
+   "op": "open",
+   "button": "Interact",
+   "state": "enabled",
+   "before": "Bravo Leader / HP 4 / actions 1/2 AP",
+   "after": "Bravo Leader / HP 4 / actions 1/2 AP",
+   "latest": "Latest event / interact resolved.",
+   "details": [
+    "Bravo Leader spends 1 AP; 1 remaining.",
+    "Interaction lock applied."
+   ],
+   "msgs": [
+    "STATUS: Door is locked."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "unit": "^Bravo Leader #1 ",
+   "terrain": "Doorway / doorway",
+   "op": "unlock",
+   "button": "Interact",
+   "state": "enabled",
+   "before": "Bravo Leader / HP 4 / actions 1/2 AP",
+   "after": "Bravo Leader / HP 4 / actions 0/2 AP",
+   "latest": "Latest event / interact resolved.",
+   "details": [
+    "Bravo Leader spends 1 AP; 0 remaining.",
+    "Interaction unlock applied."
+   ],
+   "msgs": [
+    "STATUS: interact resolved."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  {
+   "end": "BATTLE / ROUND 3 / QA Squad Team / playing"
+  }
+ ],
+ "R3": [
+  {
+   "end": "BATTLE / ROUND 3 / Team Bravo / playing"
+  },
+  {
+   "unit": "^Bravo Leader #1 ",
+   "terrain": "Doorway / doorway",
+   "op": "open",
+   "button": "Interact",
+   "state": "enabled",
+   "before": "Bravo Leader / HP 4 / actions 2/2 AP",
+   "after": "Bravo Leader / HP 4 / actions 1/2 AP",
+   "latest": "Latest event / interact resolved.",
+   "details": [
+    "Bravo Leader spends 1 AP; 1 remaining.",
+    "Interaction open applied."
+   ],
+   "msgs": [
+    "STATUS: interact resolved."
+   ],
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  }
+ ],
+ "errors": [],
+ "interactions": [
+  "1:ok",
+  "2:ok",
+  "3:ok",
+  "4:ok",
+  "5:ok",
+  "6:ok",
+  "7:ok"
+ ]
+}

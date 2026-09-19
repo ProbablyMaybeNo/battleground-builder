@@ -1,0 +1,251 @@
+{
+ "turnDefault": "Whole team",
+ "preBoard": "-1807909148:12027",
+ "started": {
+  "brand": "LIVE BATTLE",
+  "badge": "LIVE BATTLE",
+  "panel": "Battle controls",
+  "header": "BATTLE / ROUND 1",
+  "liveStatus": [
+   "Team Bravo",
+   "playing"
+  ],
+  "outcome": null,
+  "unitHint": "Alpha Leader / HP 2 / actions 0/2 AP",
+  "active": {
+   "value": "example.alpha.team:unit:1:example.alpha.leader",
+   "label": "Alpha Leader #1 / Team Alpha",
+   "options": [
+    "Alpha Leader #1 / Team Alpha",
+    "Alpha Trooper #2 / Team Alpha",
+    "Alpha Trooper #3 / Team Alpha",
+    "Alpha Scout #4 / Team Alpha",
+    "Bravo Leader #5 / Team Bravo",
+    "Bravo Trooper #6 / Team Bravo",
+    "Bravo Trooper #7 / Team Bravo",
+    "Bravo Scout #8 / Team Bravo"
+   ]
+  },
+  "target": {
+   "value": "",
+   "label": "Choose enemy",
+   "options": [
+    "Choose enemy",
+    "Bravo Leader #5 / Team Bravo",
+    "Bravo Trooper #6 / Team Bravo",
+    "Bravo Trooper #7 / Team Bravo",
+    "Bravo Scout #8 / Team Bravo"
+   ]
+  },
+  "weapon": {
+   "value": "",
+   "label": "Default weapon",
+   "options": [
+    "Default weapon"
+   ]
+  },
+  "latest": {
+   "summary": "Latest event / Initiative determined.",
+   "details": [
+    "Seed 7.",
+    "Team example.bravo.team begins."
+   ]
+  },
+  "messages": [
+   "Battle started. Select a unit from the active team."
+  ],
+  "scores": [
+   "Scores: Team Bravo: 0 / Team Alpha: 0",
+   "MODE: WHOLE TEAM"
+  ],
+  "buttons": {
+   "Ranged attack": "disabled",
+   "Melee attack": "disabled",
+   "Pick on board": "disabled",
+   "Preview move": "disabled",
+   "Commit move": "disabled",
+   "Hack": "disabled",
+   "Interact": "disabled",
+   "Capture": "disabled",
+   "Damage terrain": "disabled",
+   "Grant": "enabled",
+   "Drain": "enabled",
+   "Transfer": "enabled",
+   "Rest / recover": "enabled",
+   "Execute Support": "disabled",
+   "Show path on board": "disabled",
+   "Commit Climb": "disabled",
+   "Apply Push": "disabled",
+   "Use item": "enabled",
+   "Reload": "enabled",
+   "Select": "enabled",
+   "Start sequence against selected target": "enabled",
+   "Trigger morale": "enabled",
+   "Fail morale": "enabled",
+   "Rally": "enabled",
+   "Complete retreat": "enabled",
+   "Run automation": "disabled",
+   "Pause automation": "disabled",
+   "capture objective": "disabled",
+   "Reset scenario snapshot": "enabled",
+   "End battle with current scores": "enabled",
+   "End turn": "enabled",
+   "Pause": "enabled",
+   "Save": "enabled",
+   "Export": "enabled",
+   "Save portable battle": "enabled",
+   "Load portable battle": "enabled",
+   "Recover previous portable save": "enabled",
+   "Recover previous quick save": "enabled",
+   "Export portable battle": "enabled",
+   "Export scenario template": "enabled",
+   "Load Summed roll-over": "enabled",
+   "Load Success pool": "enabled",
+   "Load Opposed roll-under": "enabled",
+   "Load saved battle": "enabled",
+   "Run demo battle": "enabled",
+   "Import battle": "enabled"
+  },
+  "resumeSection": null,
+  "status": "Initiative determined.",
+  "floating": false
+ },
+ "c1": {
+  "locks": {
+   "select": "disabled",
+   "build": "disabled",
+   "place": "disabled",
+   "undo": "disabled",
+   "redo": "disabled",
+   "grid": "disabled",
+   "snap": "disabled",
+   "rail": {
+    "Board": "disabled",
+    "Structures": "disabled",
+    "Objects": "disabled",
+    "Camera": "enabled",
+    "Mechanics": "enabled",
+    "Library": "enabled",
+    "Battle": "enabled",
+    "Field guide": "enabled"
+   },
+   "inspector": false
+  },
+  "hash": [
+   "-1807909148:12027",
+   "-1807909148:12027"
+  ],
+  "after": [
+   "LIVE BATTLE",
+   "BATTLE / ROUND 1"
+  ]
+ },
+ "act": {
+  "team": "Team Bravo",
+  "target": "example.alpha.team:unit:1:example.alpha.leader",
+  "latest": {
+   "summary": "Latest event / attack resolved.",
+   "details": [
+    "Bravo Trooper spends 1 AP; 1 remaining.",
+    "Range 1.37 inches; cover 0%.",
+    "Distance 1.37 inches (chebyshev measurement).",
+    "Target is within range.",
+    "At least one measured sight line is clear.",
+    "Range modifier 0.",
+    "Target: Alpha Leader / Team Alpha.",
+    "The attack check failed.",
+    "original rolls: [3, 2]",
+    "rerolls: [[3], [2]]",
+    "explosions: []",
+    "selection kept: [3, 2]",
+    "pool cancellation: 0",
+    "comparison: score 5, margin -3, success False",
+    "critical: False",
+    "rules: 0 applied",
+    "Seeded dice: 3, 2; score 5; failure."
+   ]
+  },
+  "unit": "Bravo Trooper / HP 3 / actions 1/2 AP",
+  "messages": [
+   "attack resolved."
+  ]
+ },
+ "c2": {
+  "leftA": [
+   "BOARD EDITOR",
+   "-1807909148:12027",
+   "Board saved in this browser. Export JSON for a portable copy.",
+   false
+  ],
+  "leftB": [
+   "BOARD EDITOR",
+   "-1807909148:12027"
+  ],
+  "floating": true,
+  "pre": "-1807909148:12027"
+ },
+ "c3": {
+  "panelA": {
+   "label": "SAVED BATTLE READY",
+   "hint": "Round 1 / paused / seed 7",
+   "messages": [
+    "Battle paused. Original editor board restored."
+   ]
+  },
+  "resumedA": [
+   "LIVE BATTLE",
+   "BATTLE / ROUND 1",
+   [
+    "Team Bravo",
+    "playing"
+   ],
+   "Latest event / attack resolved.",
+   "Alpha Leader / HP 2 / actions 0/2 AP"
+  ],
+  "panelB": {
+   "label": "SAVED BATTLE READY",
+   "hint": "Round 1 / paused / seed 7",
+   "messages": [
+    "Battle paused. Original editor board restored."
+   ]
+  },
+  "resumedB": [
+   "LIVE BATTLE",
+   "BATTLE / ROUND 1",
+   "Latest event / attack resolved."
+  ]
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

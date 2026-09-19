@@ -1,0 +1,564 @@
+{
+ "load": {
+  "load": "pressed",
+  "brand": "LIVE BATTLE",
+  "header": "BATTLE / ROUND 1",
+  "live": [
+   "Cyan",
+   "playing"
+  ],
+  "mode": "MODE: WHOLE TEAM",
+  "msgs": [
+   "STATUS: Battle restored with its original state."
+  ]
+ },
+ "start": {
+  "unit": "Scout / HP 3 / actions 14/14 AP",
+  "target": "Scout #3 / Amber",
+  "pools": [
+   "Cyan command1 / 5",
+   "Amber command1 / 5"
+  ],
+  "ledger": {
+   "summary": "Full resource ledger / 1",
+   "last": [
+    "1. pools_initialized · 2 shared pools initialized."
+   ]
+  }
+ },
+ "R": [
+  {
+   "op": "Grant 2",
+   "press": "pressed",
+   "pools": [
+    "Cyan command3 / 5",
+    "Amber command1 / 5"
+   ],
+   "ledger": {
+    "summary": "Full resource ledger / 2",
+    "last": [
+     "1. pools_initialized · 2 shared pools initialized.",
+     "2. grant · grant applied."
+    ]
+   },
+   "ev": [
+    "grant applied."
+   ]
+  },
+  {
+   "op": "Drain 1",
+   "press": "pressed",
+   "pools": [
+    "Cyan command2 / 5",
+    "Amber command1 / 5"
+   ],
+   "ledger": {
+    "summary": "Full resource ledger / 3",
+    "last": [
+     "1. pools_initialized · 2 shared pools initialized.",
+     "2. grant · grant applied.",
+     "3. drain · drain applied."
+    ]
+   },
+   "ev": [
+    "drain applied."
+   ]
+  },
+  {
+   "op": "Transfer 1 to Amber",
+   "press": "pressed",
+   "pools": [
+    "Cyan command1 / 5",
+    "Amber command2 / 5"
+   ],
+   "ledger": {
+    "summary": "Full resource ledger / 4",
+    "last": [
+     "2. grant · grant applied.",
+     "3. drain · drain applied.",
+     "4. transfer · Resource transfer applied."
+    ]
+   },
+   "ev": [
+    "Resource transfer applied."
+   ]
+  },
+  {
+   "op": "Rest / recover",
+   "press": "pressed",
+   "pools": [
+    "Cyan command3 / 5",
+    "Amber command2 / 5"
+   ],
+   "ledger": {
+    "summary": "Full resource ledger / 5",
+    "last": [
+     "3. drain · drain applied.",
+     "4. transfer · Resource transfer applied.",
+     "5. recovery · Recovery \"rest:command:cyan\" applied."
+    ]
+   },
+   "ev": [
+    "2 shared pools initialized.",
+    "grant applied.",
+    "drain applied.",
+    "Resource transfer applied.",
+    "Recovery \"rest:command:cyan\" applied."
+   ]
+  }
+ ],
+ "E": [
+  {
+   "step": "rifle start",
+   "chosen": "Service rifle",
+   "lines": [
+    "Charges / uses— · 0 used",
+    "Ammunition3 / 6",
+    "Cooldown0"
+   ],
+   "notes": [],
+   "buttons": [
+    "Use item:enabled",
+    "Reload:enabled",
+    "Select:enabled"
+   ]
+  },
+  {
+   "step": "Use item",
+   "press": "pressed",
+   "chosen": "Service rifle",
+   "lines": [
+    "Charges / uses— · 1 used",
+    "Ammunition2 / 6",
+    "Cooldown0"
+   ],
+   "notes": [],
+   "buttons": [
+    "Use item:enabled",
+    "Reload:enabled",
+    "Select:enabled"
+   ],
+   "ev": [
+    "Scout must resolve morale after damage.",
+    "Service rifle used."
+   ]
+  },
+  {
+   "step": "Reload",
+   "press": "pressed",
+   "chosen": "Service rifle",
+   "lines": [
+    "Charges / uses— · 1 used",
+    "Ammunition3 / 5",
+    "Cooldown0"
+   ],
+   "notes": [],
+   "buttons": [
+    "Use item:enabled",
+    "Reload:enabled",
+    "Select:enabled"
+   ],
+   "ev": [
+    "Service rifle reloaded."
+   ]
+  },
+  {
+   "step": "example.medkit",
+   "before": {
+    "chosen": "Medkit",
+    "lines": [
+     "Charges / uses2 · 0 used",
+     "Ammunition—",
+     "Cooldown0"
+    ],
+    "notes": [],
+    "buttons": [
+     "Use item:enabled",
+     "Reload:disabled",
+     "Select:disabled"
+    ]
+   },
+   "select": "not offered",
+   "afterSelect": [
+    "Charges / uses2 · 0 used",
+    "Ammunition—",
+    "Cooldown0"
+   ],
+   "use": "pressed",
+   "after": {
+    "chosen": "Medkit",
+    "lines": [
+     "Charges / uses1 · 1 used",
+     "Ammunition—",
+     "Cooldown0"
+    ],
+    "notes": [
+     "The round use limit is exhausted."
+    ],
+    "buttons": [
+     "Use item:disabled",
+     "Reload:disabled",
+     "Select:disabled"
+    ]
+   },
+   "ev": [
+    "Medkit used."
+   ]
+  },
+  {
+   "step": "example.shield",
+   "before": {
+    "chosen": "Shield",
+    "lines": [
+     "Charges / uses— · 0 used",
+     "Ammunition—",
+     "Cooldown0"
+    ],
+    "notes": [
+     "This equipment is passive."
+    ],
+    "buttons": [
+     "Use item:disabled",
+     "Reload:disabled",
+     "Select:disabled"
+    ]
+   },
+   "select": "not offered",
+   "afterSelect": [
+    "Charges / uses— · 0 used",
+    "Ammunition—",
+    "Cooldown0"
+   ],
+   "use": "not available",
+   "after": {
+    "chosen": "Shield",
+    "lines": [
+     "Charges / uses— · 0 used",
+     "Ammunition—",
+     "Cooldown0"
+    ],
+    "notes": [
+     "This equipment is passive."
+    ],
+    "buttons": [
+     "Use item:disabled",
+     "Reload:disabled",
+     "Select:disabled"
+    ]
+   },
+   "ev": [
+    "Medkit used."
+   ]
+  },
+  {
+   "step": "example.tool",
+   "before": {
+    "chosen": "Utility tool",
+    "lines": [
+     "Charges / uses— · 0 used",
+     "Ammunition—",
+     "Cooldown0"
+    ],
+    "notes": [],
+    "buttons": [
+     "Use item:enabled",
+     "Reload:disabled",
+     "Select:disabled"
+    ]
+   },
+   "select": "not offered",
+   "afterSelect": [
+    "Charges / uses— · 0 used",
+    "Ammunition—",
+    "Cooldown0"
+   ],
+   "use": "pressed",
+   "after": {
+    "chosen": "Utility tool",
+    "lines": [
+     "Charges / uses— · 1 used",
+     "Ammunition—",
+     "Cooldown1"
+    ],
+    "notes": [
+     "Cooldown has 1 boundaries remaining."
+    ],
+    "buttons": [
+     "Use item:disabled",
+     "Reload:disabled",
+     "Select:disabled"
+    ]
+   },
+   "ev": [
+    "Utility tool used."
+   ]
+  }
+ ],
+ "S": {
+  "trail": [
+   {
+    "pending": "Pending step: attack · target: Scout · resolved: 0",
+    "record": "pressed",
+    "resolve": "pressed",
+    "ev": [
+     "Attack: success."
+    ]
+   },
+   {
+    "pending": "Pending step: defense · target: Scout · resolved: 1",
+    "record": "pressed",
+    "resolve": "pressed",
+    "ev": [
+     "Defense or armor: failure."
+    ]
+   },
+   {
+    "pending": "Pending step: injury · target: Scout · resolved: 2",
+    "record": "pressed",
+    "resolve": "pressed",
+    "ev": [
+     "Attack, defense and injury completed.",
+     "Injury applied 1 rolled damage after armor 0 and authored penetration 1; healthy.",
+     "Scout already has a pending morale check; the damage trigger was recorded in the action log."
+    ]
+   }
+  ],
+  "start": "pressed",
+  "afterStart": {
+   "hints": [
+    "Pending step: attack · target: Scout · resolved: 0",
+    "Morale: steady"
+   ],
+   "fields": [
+    "Sequence",
+    "Manual dice (1 needed)",
+    "Step outcome",
+    "Score",
+    "Margin",
+    "Successes",
+    "Damage result"
+   ],
+   "buttons": [
+    "Record dice without reroll:disabled",
+    "Resolve current step:disabled",
+    "Trigger morale:enabled",
+    "Fail morale:enabled",
+    "Rally:enabled",
+    "Complete retreat:enabled"
+   ]
+  },
+  "after": {
+   "hints": [
+    "Morale: steady"
+   ],
+   "fields": [
+    "Sequence"
+   ],
+   "buttons": [
+    "Start sequence against selected target:enabled",
+    "Trigger morale:enabled",
+    "Fail morale:enabled",
+    "Rally:enabled",
+    "Complete retreat:enabled"
+   ]
+  },
+  "morale": [
+   {
+    "t": "Trigger morale",
+    "p": "pressed",
+    "line": "Morale: steady",
+    "ev": [
+     "Morale check triggered by casualty."
+    ]
+   },
+   {
+    "t": "Fail morale",
+    "p": "pressed",
+    "line": "Morale: routing · manual retreat required",
+    "ev": [
+     "Morale resolved: routing."
+    ]
+   },
+   {
+    "t": "Rally",
+    "p": "pressed",
+    "line": "Morale: routing · manual retreat required",
+    "ev": [
+     "Morale resolved: routing."
+    ]
+   },
+   {
+    "t": "Complete retreat",
+    "p": "pressed",
+    "line": "Morale: routing",
+    "ev": [
+     "Manual retreat completed."
+    ]
+   }
+  ]
+ },
+ "M": [
+  {
+   "mode": "climb",
+   "dest": [
+    8,
+    4
+   ],
+   "preview": "CLIMB PATH PREVIEWClimb destination must remain against the traversed surface.",
+   "commit": "disabled",
+   "ev": {
+    "latest": "Latest event / morale processed.",
+    "details": [
+     "Manual retreat completed."
+    ],
+    "msgs": [
+     "STATUS: morale processed."
+    ],
+    "unit": "Scout / HP 3 / actions 12/14 AP"
+   }
+  },
+  {
+   "mode": "jump",
+   "dest": [
+    10,
+    4
+   ],
+   "preview": "JUMP PATH PREVIEW(5.0, 7.0, 0.0) → (10.0, 4.0, 0.0) · 5.83″ · 6 AP · landing valid",
+   "commit": "pressed",
+   "ev": {
+    "latest": "Latest event / Advanced movement jump processed.",
+    "details": [
+     "Overwatch opened at movement-path; 2 responder(s).",
+     "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+    ],
+    "msgs": [
+     "STATUS: Advanced movement jump processed."
+    ],
+    "unit": "Scout / HP 3 / actions 12/14 AP"
+   }
+  },
+  {
+   "mode": "flight",
+   "dest": [
+    12,
+    4
+   ],
+   "preview": "FLIGHT PATH PREVIEW(5.0, 7.0, 0.0) → (12.0, 4.0, 0.0) · 7.62″ · 8 AP · landing valid",
+   "commit": "disabled",
+   "ev": {
+    "latest": "Latest event / Advanced movement jump processed.",
+    "details": [
+     "Overwatch opened at movement-path; 2 responder(s).",
+     "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+    ],
+    "msgs": [
+     "STATUS: Advanced movement jump processed."
+    ],
+    "unit": "Scout / HP 3 / actions 12/14 AP"
+   }
+  },
+  {
+   "mode": "disengage",
+   "dest": [
+    14,
+    4.5
+   ],
+   "preview": "DISENGAGE PATH PREVIEWDistance 9.34 exceeds 6. Disengage requires an enemy in contact at the start. Movement cost 10.38 exceeds Disengage's budget. Movement enters contact with amber:unit:2:amber-scout.",
+   "commit": "disabled",
+   "ev": {
+    "latest": "Latest event / Advanced movement jump processed.",
+    "details": [
+     "Overwatch opened at movement-path; 2 responder(s).",
+     "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+    ],
+    "msgs": [
+     "STATUS: Advanced movement jump processed."
+    ],
+    "unit": "Scout / HP 3 / actions 12/14 AP"
+   }
+  },
+  {
+   "forced": "push",
+   "preview": "Keep the entire model base inside the board. The model must stand on a configured surface.",
+   "buttons": [
+    "Apply Push:disabled"
+   ],
+   "apply": "disabled",
+   "ev": {
+    "latest": "Latest event / Advanced movement jump processed.",
+    "details": [
+     "Overwatch opened at movement-path; 2 responder(s).",
+     "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+    ],
+    "msgs": [
+     "STATUS: Advanced movement jump processed."
+    ],
+    "unit": "Scout / HP 3 / actions 12/14 AP"
+   },
+   "target": "Scout #4 / Amber"
+  },
+  {
+   "forced": "pull",
+   "preview": "Pull destination 14.1, 4.5, 0.0",
+   "buttons": [
+    "Apply Pull:enabled"
+   ],
+   "apply": "pressed",
+   "ev": {
+    "latest": "Latest event / Advanced movement jump processed.",
+    "details": [
+     "Overwatch opened at movement-path; 2 responder(s).",
+     "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+    ],
+    "msgs": [
+     "STATUS: Resolve the pending interrupt for amber:unit:1:amber-scout first."
+    ],
+    "unit": "Scout / HP 3 / actions 12/14 AP"
+   },
+   "target": "Scout #4 / Amber"
+  },
+  {
+   "forced": "retreat",
+   "preview": null,
+   "buttons": [
+    "Apply Retreat:disabled"
+   ],
+   "apply": "disabled",
+   "ev": {
+    "latest": "Latest event / Advanced movement jump processed.",
+    "details": [
+     "Overwatch opened at movement-path; 2 responder(s).",
+     "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+    ],
+    "msgs": [
+     "STATUS: Resolve the pending interrupt for amber:unit:1:amber-scout first."
+    ],
+    "unit": "Scout / HP 3 / actions 12/14 AP"
+   },
+   "target": "Scout #4 / Amber"
+  }
+ ],
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  }
+ ]
+}

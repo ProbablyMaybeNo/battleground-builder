@@ -1,0 +1,11 @@
+ERROR
+Error: Error: locator.scrollIntoViewIfNeeded: Error: strict mode violation: locator('aside[id^="workspace-panel-"]').locator('section[aria-label="Selected unit"]').locator('details').filter({ has: locator('summary').filter({ hasText: /^Facing, stats/ }) }).first().locator('summary') resolved to 2 elements:
+    1) <summary>Facing, stats & equipment</summary> aka getByText('Facing, stats & equipment', { exact: true })
+    2) <summary>Equipped profile · 30 points</summary> aka getByText('Equipped profile · 30 points')
+
+Call log:
+[2m  - waiting for locator('aside[id^="workspace-panel-"]').locator('section[aria-label="Selected unit"]').locator('details').filter({ has: locator('summary').filter({ hasText: /^Facing, stats/ }) }).first().locator('summary')[22m
+
+    at LiveSession.step (file:///D:/AI-Workstation/Battleground-builder-live-qa/testing/live/session.mjs:115:24)
+    at async eval (eval at <anonymous> (file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/live-driver.mjs:96:20), <anonymous>:101:5)
+    at async file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/live-driver.mjs:97:43

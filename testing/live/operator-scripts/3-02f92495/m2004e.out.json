@@ -1,0 +1,280 @@
+{
+ "c2": {
+  "top": "pressed",
+  "samples": 256,
+  "verify": [
+   {
+    "want": [
+     3,
+     3
+    ],
+    "got": [
+     3,
+     3
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     7,
+     6
+    ],
+    "got": [
+     7,
+     6
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     17,
+     17
+    ],
+    "got": [
+     17,
+     17
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     20,
+     20
+    ],
+    "got": [
+     20,
+     20
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     13,
+     10
+    ],
+    "got": [
+     13,
+     10
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     8,
+     18
+    ],
+    "got": [
+     8,
+     18
+    ],
+    "ok": true
+   }
+  ],
+  "typeText": "Building3″ per floor00",
+  "type": "pressed",
+  "mode": "BUILD/ building",
+  "label1": "5 × 4″RELEASE TO PLACE",
+  "after1": 1,
+  "label2": "4 × 4″RELEASE TO PLACE",
+  "after2": 2,
+  "select": "pressed",
+  "board": {
+   "name": "Untitled sector",
+   "width": 24,
+   "depth": 24,
+   "structures": [
+    {
+     "id": "deb85020",
+     "name": "Building 01",
+     "type": "building",
+     "x": 3,
+     "y": 3,
+     "parts": "0,0 5x4",
+     "floors": 1
+    },
+    {
+     "id": "68abdfc3",
+     "name": "Building 02",
+     "type": "building",
+     "x": 17,
+     "y": 17,
+     "parts": "0,0 4x4",
+     "floors": 1
+    }
+   ],
+   "markers": [
+    {
+     "id": "cca40edb",
+     "name": "Objective",
+     "type": "objective",
+     "x": 13,
+     "y": 10,
+     "w": 3,
+     "d": 3
+    }
+   ]
+  },
+  "ui": {
+   "brand": "BOARD EDITOR",
+   "badge": "SELECT",
+   "notice": "Building 02 placed · 4 × 4″",
+   "readouts": "BOARD 24 × 24 INSTRUCTURES 02GRID 1 INSNAP ONCAMERA TOP"
+  }
+ },
+ "c3": {
+  "stats": "pressed",
+  "newStat": "pressed",
+  "statFields": [
+   "set",
+   "set",
+   "set"
+  ],
+  "statSave": "pressed",
+  "units": "pressed",
+  "profiles": [
+   {
+    "name": "Designer Striker",
+    "open": "pressed",
+    "fields": [
+     "set",
+     "set"
+    ],
+    "save": "pressed"
+   },
+   {
+    "name": "Designer Warden",
+    "open": "pressed",
+    "fields": [
+     "set",
+     "set"
+    ],
+    "save": "pressed"
+   }
+  ],
+  "teams": "pressed",
+  "teamRows": [
+   {
+    "name": "Designer Red",
+    "open": "pressed",
+    "fields": [
+     "set",
+     "pressed"
+    ],
+    "profile": "chosen Designer Striker",
+    "quantity": "1",
+    "save": "pressed"
+   },
+   {
+    "name": "Designer Blue",
+    "open": "pressed",
+    "fields": [
+     "set",
+     "pressed"
+    ],
+    "profile": "chosen Designer Warden",
+    "quantity": "1",
+    "save": "pressed"
+   }
+  ],
+  "stored": {
+   "stat": {
+    "id": "stat-042f82f5-b786-4c59-97a1-20226e07a758",
+    "min": 1,
+    "max": 10
+   },
+   "profiles": [
+    {
+     "id": "unit-83dbce3f-ddcb-426a-836f-e53ed2befa5f",
+     "name": "Designer Striker",
+     "vigour": 4
+    },
+    {
+     "id": "unit-49d85520-1873-44a9-bd1c-db3ad2a0349a",
+     "name": "Designer Warden",
+     "vigour": 5
+    }
+   ],
+   "teams": [
+    {
+     "id": "team-e40af878-ba93-4e2c-b47f-980de76ce15a",
+     "name": "Designer Red",
+     "roster": [
+      "Designer Striker x1"
+     ]
+    },
+    {
+     "id": "team-3d4b31e0-2dcc-46e5-8f63-854028952c9f",
+     "name": "Designer Blue",
+     "roster": [
+      "Designer Warden x1"
+     ]
+    }
+   ]
+  }
+ },
+ "c4": {
+  "open": "pressed",
+  "fields": [
+   "set",
+   "set",
+   "set"
+  ],
+  "combine": [
+   "sum=Add results",
+   "keep_highest=Highest die",
+   "keep_lowest=Lowest die",
+   "count_successes=Count successes"
+  ],
+  "goals": [
+   ">==At least (≥)",
+   ">=Greater than (>)",
+   "===Equal to (=)",
+   "<==At most (≤)",
+   "<=Less than (<)",
+   "!==Not equal to (≠)",
+   "opposed=Head to head"
+  ],
+  "target": "set",
+  "save": "pressed",
+  "dialog": null,
+  "stored": {
+   "id": "18e0f0fb-1913-4e9c-b6c3-c02e942662ba",
+   "sides": 6,
+   "count": 2,
+   "mode": "sum",
+   "goal": ">=",
+   "target": 7
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  },
+  {
+   "n": 6,
+   "error": null
+  },
+  {
+   "n": 7,
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "c1": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "fresh": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "outcome": null,
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "units": [
+    "Scout / HP 3 / actions 14/14 AP",
+    "Scout / HP 3 / actions 0/14 AP"
+   ],
+   "log": "Full event log / 1",
+   "p2": "Phase 2 event log / 2",
+   "latest": "Latest event / Initiative determined.",
+   "details": [
+    "Seed 42.",
+    "Team cyan begins."
+   ],
+   "statusLines": [
+    "Legal reserve entry position."
+   ],
+   "obj": [
+    "Relay objective0 points",
+    "At the source marker. Interaction range: 2″.",
+    "0 AP · payment attempt · scoring round.",
+    "hold: Select a unit from the active team."
+   ]
+  },
+  "move": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 3.91 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 13/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 3.91 inches; cost 3.91."
+   ]
+  },
+  "hold": "pressed",
+  "end": "pressed",
+  "move3": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 2.00 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 13/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 2.00 inches; cost 2.00."
+   ]
+  },
+  "changed": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Amber",
+    "playing"
+   ],
+   "outcome": null,
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "units": [
+    "Scout / HP 3 / actions 0/14 AP",
+    "Scout / HP 3 / actions 13/14 AP"
+   ],
+   "log": "Full event log / 5",
+   "p2": "Phase 2 event log / 3",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 2.00 inches; cost 2.00."
+   ],
+   "statusLines": [
+    "Legal reserve entry position."
+   ],
+   "obj": [
+    "Relay objective0 points",
+    "At the source marker. Interaction range: 2″.",
+    "0 AP · payment attempt · scoring round. Controlled by cyan.",
+    "hold: Move within range of the objective."
+   ]
+  },
+  "buttons": [
+   "Reset scenario snapshot:enabled",
+   "End battle with current scores:enabled"
+  ],
+  "reset": "pressed",
+  "after": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "outcome": null,
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "units": [
+    "Scout / HP 3 / actions 14/14 AP",
+    "Scout / HP 3 / actions 0/14 AP"
+   ],
+   "log": "Full event log / 1",
+   "p2": "Phase 2 event log / 2",
+   "latest": "Latest event / Initiative determined.",
+   "details": [
+    "Seed 42.",
+    "Team cyan begins."
+   ],
+   "statusLines": [
+    "Legal reserve entry position."
+   ],
+   "obj": [
+    "Relay objective0 points",
+    "At the source marker. Interaction range: 2″.",
+    "0 AP · payment attempt · scoring round.",
+    "hold: Select a unit from the active team."
+   ]
+  },
+  "msgs": [
+   "STATUS: Initiative determined."
+  ]
+ },
+ "c2": {
+  "move": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 3.91 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 13/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 3.91 inches; cost 3.91."
+   ]
+  },
+  "hold": "pressed",
+  "before": [
+   "Reset scenario snapshot:enabled",
+   "End battle with current scores:enabled"
+  ],
+  "end": "pressed",
+  "after": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "finished"
+   ],
+   "outcome": "Battle finished in a draw.",
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "units": [
+    "Scout / HP 3 / actions 13/14 AP",
+    "Scout / HP 3 / actions 0/14 AP"
+   ],
+   "log": "Full event log / 4",
+   "p2": "Phase 2 event log / 3",
+   "latest": "Latest event / Battle ended.",
+   "details": [
+    "Battle ended manually; final score determines result."
+   ],
+   "statusLines": [
+    "Battle ended manually; final score determines result.",
+    "Legal reserve entry position."
+   ],
+   "obj": [
+    "Relay objective0 points",
+    "At the source marker. Interaction range: 2″.",
+    "0 AP · payment attempt · scoring round. Controlled by cyan.",
+    "hold: Resume a playing battle before interacting."
+   ]
+  },
+  "msgs": [
+   "STATUS: Battle finished in a draw.",
+   "STATUS: Battle ended."
+  ],
+  "buttons": [
+   "Reset scenario snapshot:enabled",
+   "End battle with current scores:disabled"
+  ]
+ },
+ "c3": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: ALTERNATING UNITS",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "activate": "pressed",
+  "move": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 3.91 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 12/13 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 12 remaining.",
+    "Moved 3.91 inches; cost 3.91."
+   ]
+  },
+  "pickup": "pressed",
+  "pending": {
+   "latest": "Latest event / Objective check awaits dice.",
+   "group": true,
+   "buttons": [
+    "Reset scenario snapshot:enabled",
+    "End battle with current scores:disabled"
+   ]
+  },
+  "endTry": "disabled",
+  "reset": "pressed",
+  "after": {
+   "group": false,
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "outcome": null,
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "units": [
+    "Scout / HP 3 / actions 0/13 AP",
+    "Scout / HP 3 / actions 0/13 AP"
+   ],
+   "log": "Full event log / 1",
+   "p2": "Phase 2 event log / 2",
+   "latest": "Latest event / Initiative determined.",
+   "details": [
+    "Seed 42.",
+    "Team cyan begins."
+   ],
+   "statusLines": [
+    "Legal reserve entry position."
+   ],
+   "obj": [
+    "Relay objective0 points",
+    "At the source marker. Delivery destination: Extraction. Interaction range: 2″.",
+    "1 AP · payment attempt · scoring interaction · check hacking.",
+    "pickup: Select a unit from the active team.",
+    "drop: Select a unit from the active team.",
+    "deliver: Select a unit from the active team."
+   ]
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

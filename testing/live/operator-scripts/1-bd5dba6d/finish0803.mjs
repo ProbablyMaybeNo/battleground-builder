@@ -1,0 +1,10 @@
+const L = ctx.live;
+const a = L.active.assessments;
+if (a[0]?.status !== 'PASSED' || a[1]?.status !== 'PASSED' || a[2]?.status !== 'PASSED') {
+  return { aborted: 'not every check is PASSED', assessments: Object.entries(a).map(([k, v]) => k + ':' + v.status) };
+}
+
+L.finishMission('PASSED', 'Subject was Building 01, chosen because it carries two child elements on floor 2, which makes the "including copies of the child elements" clause falsifiable rather than vacuous. Check 1, both routes: the footer Duplicate button produced "Building 01 copy" at 5,5 - offset into free space from the original at 5,9 - carrying two copied elements, taking the board from 23 structures / 3 elements to 24 / 5 with the notice "Selection duplicated into free space"; after undoing that, Ctrl+D produced the same result from the keyboard, "Building 01 copy" at 5,5 with two copied elements and the same notice. Both copies took the " copy" suffix and the duplicate landed in genuinely free space rather than overlapping. Check 2, independence: the copy was renamed "Independent copy" and its opacity set to 40%, and the original Building 01 was untouched by both edits - still at x 5, y 9, 6 x 4, 2 floors, opacity 1 - while each building kept its own separate pair of children. The element IDs confirm this is a real copy rather than a shared reference: the original keeps e99abdb1 and 979875e9 while the copy has d435a078 and a3d01cd5. Check 3, the refusal: Building 04 measures 34 x 3 at 1,27 on a 36 inch board, so every candidate offset duplicate() tries either leaves the board or overlaps an existing structure. Pressing Duplicate created nothing - counts stayed at 23 structures, 1 marker, 3 elements - and the notice read exactly "No free space nearby for the duplicate." The board was returned to its pre-mission state by undo after each successful duplicate: 23 structures, 1 marker, 3 elements, with no copies remaining. No console or network diagnostics were raised.');
+
+const m = L.data.batches.flatMap(b => b.missions).find(x => x.id === 'M08-03');
+return { status: m.status, checks: Object.values(m.assessments).map(x => x.status), interactions: m.interactions.length };

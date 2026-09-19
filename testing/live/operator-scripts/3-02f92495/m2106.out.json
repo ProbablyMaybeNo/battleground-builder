@@ -1,0 +1,438 @@
+{
+ "c1": {
+  "live": {
+   "Board panel": 19,
+   "Structures panel": 26,
+   "Objects panel": 16,
+   "Camera panel": 13,
+   "Mechanics panel": 36,
+   "Library panel": 127,
+   "Battle panel": 56,
+   "Field guide": 6
+  },
+  "static": {
+   "total": 609,
+   "unmatched": 89,
+   "files": 23
+  },
+  "appended": [
+   "M21-07",
+   "M21-08",
+   "M21-09",
+   "M21-10",
+   "M21-11",
+   "M21-12"
+  ]
+ },
+ "c2": {
+  "failed": [
+   {
+    "id": "M11-02",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": false,
+    "rerun": null
+   },
+   {
+    "id": "M12-01",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M13-05",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": false,
+    "rerun": null
+   },
+   {
+    "id": "M14-02",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": false,
+    "rerun": null
+   },
+   {
+    "id": "M14-04",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M14-05",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": false,
+    "rerun": null
+   },
+   {
+    "id": "M15-07",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M15-11A",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M16-03",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": false,
+    "rerun": null
+   },
+   {
+    "id": "M17-03",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": false,
+    "rerun": null
+   },
+   {
+    "id": "M19-06B",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": false,
+    "rerun": null
+   },
+   {
+    "id": "M19-07",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M21-04",
+    "kind": "FAILED",
+    "evidence": true,
+    "steps": true,
+    "blocker": false,
+    "rerun": null
+   }
+  ],
+  "blocked": [
+   {
+    "id": "M01-05",
+    "kind": "BLOCKED",
+    "evidence": true,
+    "steps": false,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M01-06",
+    "kind": "BLOCKED",
+    "evidence": true,
+    "steps": false,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M02-04",
+    "kind": "BLOCKED",
+    "evidence": true,
+    "steps": true,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M06-02",
+    "kind": "BLOCKED",
+    "evidence": true,
+    "steps": false,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M06-05",
+    "kind": "BLOCKED",
+    "evidence": true,
+    "steps": true,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M07-02",
+    "kind": "BLOCKED",
+    "evidence": true,
+    "steps": false,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M07-09",
+    "kind": "BLOCKED",
+    "evidence": true,
+    "steps": true,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M07-04",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M08-06",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": "M08-06A"
+   },
+   {
+    "id": "M10-02",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": true,
+    "blocker": true,
+    "rerun": "M10-02A"
+   },
+   {
+    "id": "M11-04",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": true,
+    "blocker": true,
+    "rerun": "M11-04A"
+   },
+   {
+    "id": "M12-02",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": "M12-02A"
+   },
+   {
+    "id": "M14-03",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": true,
+    "blocker": true,
+    "rerun": "M14-03A"
+   },
+   {
+    "id": "M15-03",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": "M15-03A"
+   },
+   {
+    "id": "M15-06",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": false,
+    "rerun": "M15-06A"
+   },
+   {
+    "id": "M15-06A",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": true,
+    "blocker": true,
+    "rerun": "M15-06B"
+   },
+   {
+    "id": "M15-08",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": "M15-08A"
+   },
+   {
+    "id": "M15-11",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": true,
+    "blocker": true,
+    "rerun": "M15-11A"
+   },
+   {
+    "id": "M16-07",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": "M16-07A"
+   },
+   {
+    "id": "M17-01",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M17-01A",
+    "kind": "BLOCKED",
+    "evidence": true,
+    "steps": true,
+    "blocker": true,
+    "rerun": null
+   },
+   {
+    "id": "M18-04",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": "M18-04A"
+   },
+   {
+    "id": "M19-06",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": "M19-06A"
+   },
+   {
+    "id": "M19-06A",
+    "kind": "BLOCKED",
+    "evidence": false,
+    "steps": false,
+    "blocker": true,
+    "rerun": "M19-06B"
+   }
+  ],
+  "gaps": [
+   "M15-06 BLOCKED lacks blocker"
+  ],
+  "ledgerFailed": [
+   "M11-02",
+   "M12-01",
+   "M13-05",
+   "M14-02",
+   "M14-04",
+   "M14-05",
+   "M15-07",
+   "M15-11A",
+   "M16-03",
+   "M17-03",
+   "M19-06B",
+   "M19-07",
+   "M21-04"
+  ],
+  "ledgerBlocked": [
+   "M01-05",
+   "M01-06",
+   "M02-04",
+   "M06-02",
+   "M06-05",
+   "M07-02",
+   "M07-04",
+   "M07-09",
+   "M08-06",
+   "M10-02",
+   "M11-04",
+   "M12-02",
+   "M14-03",
+   "M15-03",
+   "M15-06",
+   "M15-06A",
+   "M15-08",
+   "M15-11",
+   "M16-07",
+   "M17-01",
+   "M17-01A",
+   "M18-04",
+   "M19-06",
+   "M19-06A"
+  ],
+  "match": true,
+  "blockedResolved": [
+   "M01-05→none",
+   "M01-06→none",
+   "M02-04→none",
+   "M06-02→none",
+   "M06-05→none",
+   "M07-02→none",
+   "M07-04→M07-04A PASSED",
+   "M07-09→none",
+   "M08-06→M08-06A PASSED",
+   "M10-02→M10-02A PASSED",
+   "M11-04→M11-04A PASSED",
+   "M12-02→M12-02A PASSED",
+   "M14-03→M14-03A PASSED",
+   "M15-03→M15-03A PASSED",
+   "M15-06→M15-06B PASSED",
+   "M15-08→M15-08A PASSED",
+   "M15-11→M15-11A FAILED",
+   "M15-06A→M15-06B PASSED",
+   "M16-07→M16-07A PASSED",
+   "M17-01→M17-01B PASSED",
+   "M17-01A→M17-01B PASSED",
+   "M18-04→M18-04A PASSED",
+   "M19-06→M19-06B FAILED",
+   "M19-06A→M19-06B FAILED"
+  ]
+ },
+ "c3": {
+  "counts": {
+   "PASSED": 105,
+   "BLOCKED": 24,
+   "FAILED": 13,
+   "IN PROGRESS": 1,
+   "NOT RUN": 6
+  },
+  "total": 149,
+  "notRun": [
+   "M21-07",
+   "M21-08",
+   "M21-09",
+   "M21-10",
+   "M21-11",
+   "M21-12"
+  ],
+  "commit": "7abdfb7e24c3fb8f2255ff5f916020e0fbc2a31b",
+  "run": "2026-09-16T18-01-59-539Z",
+  "started": "2026-09-16T18:01:59.584Z",
+  "browser": "Google Chrome 153.0.8010.48 on Windows 19.0.0",
+  "viewport": "1440×900"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

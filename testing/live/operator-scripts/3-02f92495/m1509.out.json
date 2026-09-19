@@ -1,0 +1,287 @@
+{
+ "roster": [
+  "Team BravoBravo Leader · Placed · 10.5, 25.5″",
+  "Team BravoBravo Trooper · Placed · 12.5, 25.5″",
+  "Team BravoBravo Trooper · Placed · 14.5, 25.5″",
+  "Team BravoBravo Scout · Placed · 16.5, 25.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 10.5, 22.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 12.5, 22.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 14.5, 22.5″",
+  "QA Squad TeamQA Ranger Copy · Placed · 16.5, 22.5″"
+ ],
+ "misplaced": [],
+ "rules": {
+  "Armor stat": "No armor stat",
+  "Damage": "10",
+  "Attack mechanic": "Summed roll-over",
+  "Objective": "No objective selected",
+  "Points to win": "1",
+  "Round limit": "6",
+  "Ranged range": "12"
+ },
+ "reactions": "ReactionsOff",
+ "start": "LIVE BATTLE / BATTLE / ROUND 1 / QA Squad Team / playing",
+ "startMsgs": [],
+ "c1": {
+  "targetsBefore": [
+   "Choose enemy",
+   "Bravo Leader #1 / Team Bravo",
+   "Bravo Trooper #2 / Team Bravo",
+   "Bravo Trooper #3 / Team Bravo",
+   "Bravo Scout #4 / Team Bravo"
+  ],
+  "attack": {
+   "actor": "QA Ranger / HP 7 / actions 2/2 AP",
+   "target": "Bravo Leader #1 / Team Bravo",
+   "state": "enabled",
+   "after": "QA Ranger / HP 7 / actions 1/2 AP",
+   "latest": "Latest event / attack resolved.",
+   "details": [
+    "QA Ranger spends 1 AP; 1 remaining.",
+    "Hit for 10 damage (armor 0, penetration 0).",
+    "example.bravo.team:unit:1:example.bravo.leader was eliminated.",
+    "Manual dice: 6, 6; score 12; success."
+   ],
+   "msgs": [
+    "STATUS: attack resolved."
+   ]
+  },
+  "targetsAfter": [
+   "Choose enemy",
+   "Bravo Trooper #2 / Team Bravo",
+   "Bravo Trooper #3 / Team Bravo",
+   "Bravo Scout #4 / Team Bravo"
+  ],
+  "readout": "Bravo Leader / ELIMINATED / HP 0 / actions 0/2 AP",
+  "leaderButtons": {
+   "ranged": "disabled",
+   "move": "disabled"
+  },
+  "metrics": {
+   "beforeVsGround": 0.755,
+   "afterVsGround": 0.195,
+   "beforeVsAfter": 0.642
+  }
+ },
+ "c2": {
+  "kills": [
+   {
+    "actor": "QA Ranger / HP 7 / actions 1/2 AP",
+    "target": "Bravo Trooper #2 / Team Bravo",
+    "state": "enabled",
+    "after": "QA Ranger / HP 7 / actions 0/2 AP",
+    "latest": "Latest event / attack resolved.",
+    "details": [
+     "QA Ranger spends 1 AP; 0 remaining.",
+     "Hit for 10 damage (armor 0, penetration 0).",
+     "example.bravo.team:unit:2:example.bravo.trooper was eliminated.",
+     "Manual dice: 6, 6; score 12; success."
+    ],
+    "msgs": [
+     "STATUS: attack resolved."
+    ]
+   },
+   {
+    "actor": "QA Ranger / HP 7 / actions 2/2 AP",
+    "target": "Bravo Trooper #3 / Team Bravo",
+    "state": "enabled",
+    "after": "QA Ranger / HP 7 / actions 1/2 AP",
+    "latest": "Latest event / attack resolved.",
+    "details": [
+     "QA Ranger spends 1 AP; 1 remaining.",
+     "Hit for 10 damage (armor 0, penetration 0).",
+     "example.bravo.team:unit:3:example.bravo.trooper was eliminated.",
+     "Manual dice: 6, 6; score 12; success."
+    ],
+    "msgs": [
+     "STATUS: attack resolved."
+    ]
+   },
+   {
+    "actor": "QA Ranger / HP 7 / actions 1/2 AP",
+    "target": "Bravo Scout #4 / Team Bravo",
+    "state": "enabled",
+    "after": "QA Ranger / HP 7 / actions 0/2 AP",
+    "latest": "Latest event / attack resolved.",
+    "details": [
+     "QA Ranger spends 1 AP; 0 remaining.",
+     "Hit for 10 damage (armor 0, penetration 0).",
+     "example.bravo.team:unit:4:example.bravo.scout was eliminated.",
+     "Manual dice: 6, 6; score 12; success."
+    ],
+    "msgs": [
+     "STATUS: Winner: QA Squad Team",
+     "STATUS: attack resolved."
+    ]
+   }
+  ],
+  "state": {
+   "brand": "LIVE BATTLE",
+   "badge": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "QA Squad Team",
+    "finished"
+   ],
+   "outcome": "Winner: QA Squad Team",
+   "status": "attack resolved.",
+   "scores": [
+    "Scores: QA Squad Team: 0 / Team Bravo: 0",
+    "MODE: WHOLE TEAM"
+   ],
+   "messages": [
+    "Winner: QA Squad Team",
+    "attack resolved."
+   ],
+   "latest": "Latest event / attack resolved.",
+   "details": [
+    "QA Ranger spends 1 AP; 0 remaining.",
+    "Range 3.80 inches; cover 0%.",
+    "Distance 3.80 inches (euclidean measurement).",
+    "Target is within range.",
+    "At least one measured sight line is clear.",
+    "Range modifier 0.",
+    "Target: Bravo Scout / Team Bravo.",
+    "Hit for 10 damage (armor 0, penetration 0).",
+    "example.bravo.team:unit:4:example.bravo.scout was eliminated.",
+    "original rolls: [6, 6]",
+    "rerolls: [[6], [6]]",
+    "explosions: []",
+    "selection kept: [6, 6]",
+    "pool cancellation: 0",
+    "comparison: score 12, margin 4, success True",
+    "critical: False",
+    "rules: 0 applied",
+    "Manual dice: 6, 6; score 12; success."
+   ]
+  },
+  "msgs": [
+   "STATUS: Winner: QA Squad Team",
+   "STATUS: attack resolved."
+  ],
+  "statusBar": "attack resolved.",
+  "scenario": "Victory conditions reached. team-85a48ea0-6817-43e0-a380-03c07afc81d5 wins.",
+  "winnerTexts": [
+   "Winner: QA Squad Team",
+   "Victory conditions reached. team-85a48ea0-6817-43e0-a380-03c07afc81d5 wins."
+  ]
+ },
+ "c3": {
+  "buttons": {
+   "Ranged attack": "disabled",
+   "Melee attack": "disabled",
+   "Pick on board": "disabled",
+   "Preview move": "disabled",
+   "Commit move": "disabled",
+   "Hack": "disabled",
+   "Interact": "disabled",
+   "Capture": "disabled",
+   "Damage terrain": "disabled",
+   "Grant": "enabled",
+   "Drain": "enabled",
+   "Transfer": "enabled",
+   "Rest / recover": "enabled",
+   "Execute Support": "enabled",
+   "Show path on board": "enabled",
+   "Commit Climb": "enabled",
+   "Apply Push": "disabled",
+   "Use item": "enabled",
+   "Reload": "enabled",
+   "Select": "enabled",
+   "Start sequence against selected target": "enabled",
+   "Trigger morale": "enabled",
+   "Fail morale": "enabled",
+   "Rally": "enabled",
+   "Complete retreat": "enabled",
+   "Run automation": "disabled",
+   "Pause automation": "disabled",
+   "capture objective": "disabled",
+   "Reset scenario snapshot": "enabled",
+   "End battle with current scores": "disabled",
+   "End turn": "disabled",
+   "Pause": "disabled",
+   "Save": "enabled",
+   "Export": "enabled",
+   "Save portable battle": "enabled",
+   "Load portable battle": "enabled",
+   "Recover previous portable save": "enabled",
+   "Recover previous quick save": "enabled",
+   "Export portable battle": "enabled",
+   "Export scenario template": "enabled",
+   "Load Summed roll-over": "enabled",
+   "Load Success pool": "enabled",
+   "Load Opposed roll-under": "enabled",
+   "Load saved battle": "enabled",
+   "Run demo battle": "enabled",
+   "Import battle": "enabled"
+  },
+  "unit": "QA Ranger / HP 7 / actions 2/2 AP",
+  "visible": [
+   "Ranged attack 1 AP:disabled",
+   "Melee attack 1 AP:disabled",
+   "Pick on board:disabled",
+   "Preview move:disabled",
+   "Commit move 1 AP:disabled",
+   "Hack 1 AP:disabled",
+   "Interact 1 AP:disabled",
+   "Capture 1 AP:disabled",
+   "Damage terrain 1 AP:disabled",
+   "Grant:enabled",
+   "Drain:enabled",
+   "Transfer:enabled",
+   "Rest / recover:enabled",
+   "Execute Support:enabled",
+   "Show path on board:enabled",
+   "Commit Climb:enabled",
+   "Apply Push:disabled",
+   "Use item:enabled",
+   "Reload:enabled",
+   "Select:enabled",
+   "Start sequence against selected target:enabled",
+   "Trigger morale:enabled",
+   "Fail morale:enabled",
+   "Rally:enabled",
+   "Complete retreat:enabled",
+   "Run automation:disabled",
+   "Pause automation:disabled",
+   "capture objective:disabled",
+   "Reset scenario snapshot:enabled",
+   "End battle with current scores:disabled",
+   "End turn:disabled",
+   "Pause:disabled",
+   "Save:enabled",
+   "Export:enabled",
+   "Save portable battle:enabled",
+   "Load portable battle:enabled",
+   "Recover previous portable save:enabled",
+   "Recover previous quick save:enabled",
+   "Export portable battle:enabled",
+   "Export scenario template:enabled",
+   "Load Summed roll-over:enabled",
+   "Load Success pool:enabled",
+   "Load Opposed roll-under:enabled",
+   "Load saved battle:enabled",
+   "Run demo battle:enabled",
+   "Import battle:enabled"
+  ]
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  }
+ ]
+}

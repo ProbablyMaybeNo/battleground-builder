@@ -1,0 +1,181 @@
+{
+ "c1": {
+  "before": {
+   "brand": "LIVE BATTLE",
+   "sector": "Untitled sector",
+   "header": "BATTLE / ROUND 1",
+   "log": "Full event log / 2",
+   "latest": "Latest event / Turn ended.",
+   "latestDetails": [
+    "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 ended its turn.",
+    "Team example.bravo.team began its turn."
+   ],
+   "msgs": [
+    "STATUS: Previous portable save recovered. Save explicitly to make it current."
+   ]
+  },
+  "runtime": {
+   "import": "chosen",
+   "after": {
+    "brand": "LIVE BATTLE",
+    "sector": "Untitled sector",
+    "header": "BATTLE / ROUND 1",
+    "log": "Full event log / 2",
+    "latest": "Latest event / Turn ended.",
+    "latestDetails": [
+     "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 ended its turn.",
+     "Team example.bravo.team began its turn."
+    ],
+    "msgs": [
+     "STATUS: Battle restored with its original state."
+    ]
+   }
+  },
+  "bundle": {
+   "import": "chosen",
+   "after": {
+    "brand": "LIVE BATTLE",
+    "sector": "Untitled sector",
+    "header": "BATTLE / ROUND 1",
+    "log": "Full event log / 2",
+    "latest": "Latest event / Turn ended.",
+    "latestDetails": [
+     "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 ended its turn.",
+     "Team example.bravo.team began its turn."
+    ],
+    "msgs": [
+     "STATUS: Battle restored with its original state."
+    ]
+   }
+  },
+  "template": {
+   "import": "chosen",
+   "after": {
+    "brand": "LIVE BATTLE",
+    "sector": "Untitled sector",
+    "header": "BATTLE / ROUND 1",
+    "log": "Full event log / 1",
+    "latest": "Latest event / Initiative determined.",
+    "latestDetails": [
+     "Seed 42.",
+     "Team example.bravo.team begins."
+    ],
+    "msgs": [
+     "STATUS: Battle restored with its original state."
+    ]
+   }
+  }
+ },
+ "c2": [
+  {
+   "kind": "malformed",
+   "import": "chosen",
+   "before": {
+    "brand": "LIVE BATTLE",
+    "sector": "Untitled sector",
+    "header": "BATTLE / ROUND 1",
+    "log": "Full event log / 1",
+    "latest": "Latest event / Initiative determined.",
+    "latestDetails": [
+     "Seed 42.",
+     "Team example.bravo.team begins."
+    ],
+    "msgs": [
+     "STATUS: Battle restored with its original state."
+    ]
+   },
+   "after": {
+    "brand": "LIVE BATTLE",
+    "sector": "Untitled sector",
+    "header": "BATTLE / ROUND 1",
+    "log": "Full event log / 1",
+    "latest": "Latest event / Initiative determined.",
+    "latestDetails": [
+     "Seed 42.",
+     "Team example.bravo.team begins."
+    ],
+    "msgs": [
+     "ALERT: That battle file could not be loaded."
+    ]
+   },
+   "unchanged": true
+  },
+  {
+   "kind": "wrongSchema",
+   "import": "chosen",
+   "before": {
+    "brand": "LIVE BATTLE",
+    "sector": "Untitled sector",
+    "header": "BATTLE / ROUND 1",
+    "log": "Full event log / 1",
+    "latest": "Latest event / Initiative determined.",
+    "latestDetails": [
+     "Seed 42.",
+     "Team example.bravo.team begins."
+    ],
+    "msgs": [
+     "ALERT: That battle file could not be loaded."
+    ]
+   },
+   "after": {
+    "brand": "LIVE BATTLE",
+    "sector": "Untitled sector",
+    "header": "BATTLE / ROUND 1",
+    "log": "Full event log / 1",
+    "latest": "Latest event / Initiative determined.",
+    "latestDetails": [
+     "Seed 42.",
+     "Team example.bravo.team begins."
+    ],
+    "msgs": [
+     "ALERT: That battle file could not be loaded."
+    ]
+   },
+   "unchanged": true
+  },
+  {
+   "kind": "mismatched",
+   "import": "chosen",
+   "before": {
+    "brand": "LIVE BATTLE",
+    "sector": "Untitled sector",
+    "header": "BATTLE / ROUND 1",
+    "log": "Full event log / 1",
+    "latest": "Latest event / Initiative determined.",
+    "latestDetails": [
+     "Seed 42.",
+     "Team example.bravo.team begins."
+    ],
+    "msgs": [
+     "ALERT: That battle file could not be loaded."
+    ]
+   },
+   "after": {
+    "brand": "LIVE BATTLE",
+    "sector": "Untitled sector",
+    "header": "BATTLE / ROUND 1",
+    "log": "Full event log / 1",
+    "latest": "Latest event / Initiative determined.",
+    "latestDetails": [
+     "Seed 42.",
+     "Team example.bravo.team begins."
+    ],
+    "msgs": [
+     "ALERT: That battle file could not be loaded."
+    ]
+   },
+   "unchanged": true
+  }
+ ],
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  }
+ ]
+}

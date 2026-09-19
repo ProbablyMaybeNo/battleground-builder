@@ -1,0 +1,252 @@
+{
+ "load": {
+  "load": "pressed",
+  "brand": "LIVE BATTLE",
+  "header": "BATTLE / ROUND 1",
+  "live": [
+   "Cyan",
+   "playing"
+  ],
+  "mode": "MODE: WHOLE TEAM",
+  "msgs": [
+   "STATUS: Battle restored with its original state."
+  ]
+ },
+ "export": "pressed",
+ "files": [
+  "1789775220989-summed-roll-over.nexus.phase2.json"
+ ],
+ "copies": [
+  "package",
+  "rules.phase2",
+  "runtime.phase2.configuration",
+  "runtime.rules.phase2"
+ ],
+ "pkg": {
+  "hazards": [
+   {
+    "id": "hazard",
+    "name": "Hazard strip",
+    "markerId": "hazard",
+    "damage": 1,
+    "movementCost": 1,
+    "priority": 1,
+    "stacking": "highest",
+    "trigger": "enter"
+   }
+  ],
+  "links": [
+   {
+    "name": "Terminal unlocks door",
+    "trigger": "hack",
+    "cost": 0,
+    "uses": null
+   },
+   {
+    "name": "QA terminal closes door",
+    "trigger": "interact",
+    "cost": 0,
+    "uses": null
+   }
+  ],
+  "environment": []
+ },
+ "imported": {
+  "brand": "LIVE BATTLE",
+  "live": [
+   "Cyan",
+   "playing"
+  ],
+  "mode": "MODE: WHOLE TEAM",
+  "msgs": [
+   "STATUS: Battle restored with its original state."
+  ]
+ },
+ "c1": {
+  "before": "Scout / HP 3 / actions 14/14 AP",
+  "move": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 3.00 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 2 / actions 13/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 2.50 inches; cost 3.00.",
+    "enter hazards resolved.",
+    "Hazard strip: 1 damage to cyan:unit:1:relay-scout."
+   ]
+  },
+  "p2": "Phase 2 event log / 30. scenario · Scenario Standard manual scenario started.Board snapshot Summed roll-over; system starter-system r1. Reset is available.1. scenario · Scenario starting state applied.2. hazard · enter hazards resolved.Hazard strip: 1 damage to cyan:unit:1:relay-scout."
+ },
+ "c2": {
+  "env": {
+   "summaries": [
+    "Hazard zones / 1",
+    "Terrain links / 2"
+   ],
+   "lines": [
+    "Hazard strip: enabled · enter · damage 1 · movement +1/inch · highest priority 1",
+    "Terminal unlocks door: hack · 0 AP · uses 0/unlimited",
+    "QA terminal closes door: interact · 0 AP · uses 0/unlimited"
+   ]
+  }
+ },
+ "c3": {
+  "hack": {
+   "press": "pressed",
+   "latest": "Latest event / hack resolved.",
+   "details": [
+    "Scout spends 1 AP; 12 remaining.",
+    "Terminal hacked and marked used.",
+    "original rolls: [6, 6]",
+    "rerolls: [[6], [6]]",
+    "explosions: []",
+    "selection kept: [6, 6]",
+    "pool cancellation: 0",
+    "comparison: score 12, margin 4, success True",
+    "critical: False",
+    "rules: 0 applied",
+    "Manual dice: 6, 6; score 12; success.",
+    "Terrain hack links evaluated.",
+    "Terminal unlocks door: state on demo-door."
+   ],
+   "msgs": [
+    "STATUS: hack resolved."
+   ],
+   "unit": "Scout / HP 2 / actions 12/14 AP"
+  },
+  "saved": {
+   "door": {
+    "open": true,
+    "locked": false
+   },
+   "terminal": {
+    "used": true
+   },
+   "units": [
+    "Scout@7.5,7 hp2",
+    "Scout@none hp3",
+    "Scout@16,2 hp3",
+    "Scout@16,4 hp3"
+   ]
+  },
+  "doorway": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 8.51 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 2 / actions 11/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 11 remaining.",
+    "Moved 7.91 inches; cost 8.51."
+   ]
+  },
+  "reserve": "pressed",
+  "move2": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 5.15 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 13/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 5.15 inches; cost 5.15."
+   ]
+  },
+  "interact": {
+   "press": "pressed",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 5.15 inches; cost 5.15."
+   ],
+   "msgs": [
+    "STATUS: Linked terrain would invalidate a unit position. Move units clear of supports or closing doors first."
+   ],
+   "unit": "Scout / HP 3 / actions 13/14 AP"
+  },
+  "savedAfter": {
+   "door": {
+    "open": true,
+    "locked": false
+   },
+   "terminal": {
+    "used": true
+   },
+   "units": [
+    "Scout@14,11.5 hp2",
+    "Scout@5,7 hp3",
+    "Scout@16,2 hp3",
+    "Scout@16,4 hp3"
+   ]
+  },
+  "out": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 2.00 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 2 / actions 10/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 10 remaining.",
+    "Moved 2.00 inches; cost 2.00."
+   ]
+  },
+  "interact2": {
+   "press": "pressed",
+   "latest": "Latest event / interact resolved.",
+   "details": [
+    "Scout spends 1 AP; 12 remaining.",
+    "Interaction use applied.",
+    "Terrain interact links evaluated.",
+    "QA terminal closes door: state on demo-door."
+   ],
+   "msgs": [
+    "STATUS: interact resolved."
+   ],
+   "unit": "Scout / HP 3 / actions 12/14 AP"
+  },
+  "savedFinal": {
+   "door": {
+    "open": false,
+    "locked": true
+   },
+   "terminal": {
+    "used": true
+   },
+   "units": [
+    "Scout@14,9.5 hp2",
+    "Scout@5,7 hp3",
+    "Scout@16,2 hp3",
+    "Scout@16,4 hp3"
+   ]
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  },
+  {
+   "n": 6,
+   "error": null
+  }
+ ]
+}

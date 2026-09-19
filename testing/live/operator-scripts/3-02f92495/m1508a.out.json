@@ -1,0 +1,19 @@
+{
+ "stop": "setup incomplete; mission left IN PROGRESS",
+ "out": {
+  "deployed": "Deployment readiness · 2 to check",
+  "roster": [
+   "Team BravoBravo Leader · Placed · 10.5, 22.5″",
+   "Team BravoBravo Trooper · Placed · 12.5, 22.5″",
+   "Team BravoBravo Trooper · Placed · 14.5, 22.5″",
+   "Team BravoBravo Scout · Placed · 16.5, 22.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 14.5, 33.5″",
+   "QA Squad TeamQA Ranger / Fire team · Reserve",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 9.5, 34.5″",
+   "QA Squad TeamQA Ranger Copy · Placed · 10.5, 12.5″"
+  ],
+  "misplaced": [
+   "QA Squad TeamQA Ranger / Fire team · Reserve"
+  ]
+ }
+}

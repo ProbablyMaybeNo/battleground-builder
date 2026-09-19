@@ -1,0 +1,852 @@
+{
+ "steps": [
+  {
+   "label": "Labels before move",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0001-after.png",
+   "labels": [
+    {
+     "kind": "edge access point",
+     "row": "Access pointFloor 1 · north",
+     "label": {
+      "count": 1,
+      "text": "Access pointFloor 1",
+      "cx": 573.6,
+      "cy": 269.2
+     }
+    },
+    {
+     "kind": "interior wall",
+     "row": "WallFloor 1 · north",
+     "label": {
+      "count": 1,
+      "text": "WallFloor 1 · 3″ · 0°",
+      "cx": 582.4,
+      "cy": 305.4
+     }
+    },
+    {
+     "kind": "wall-hosted doorway",
+     "row": "DoorwayFloor 1 · north",
+     "label": {
+      "count": 1,
+      "text": "DoorwaySNAPPED TO WALL · Floor 1 · 1″ · 0°",
+      "cx": 564.9,
+      "cy": 305.4
+     }
+    }
+   ]
+  },
+  {
+   "label": "Move building",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0002-after.png",
+   "moved": {
+    "host": {
+     "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 4,
+     "y": 8,
+     "w": 6,
+     "d": 4,
+     "parts": 1
+    },
+    "counts": {
+     "structures": 23,
+     "elements": 11,
+     "markers": 2
+    },
+    "notice": "Board updated",
+    "afterX": {
+     "ui": {
+      "notice": "Board updated",
+      "badge": "SELECT"
+     },
+     "host": {
+      "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "x": 4,
+      "y": 9,
+      "w": 6,
+      "d": 4,
+      "parts": 1
+     }
+    }
+   }
+  },
+  {
+   "label": "Labels after move",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0003-after.png",
+   "labels": [
+    {
+     "kind": "edge access point",
+     "row": "Access pointFloor 1 · north",
+     "label": {
+      "count": 1,
+      "text": "Access pointFloor 1",
+      "cx": 556.1,
+      "cy": 251.7
+     }
+    },
+    {
+     "kind": "interior wall",
+     "row": "WallFloor 1 · north",
+     "label": {
+      "count": 1,
+      "text": "WallFloor 1 · 3″ · 0°",
+      "cx": 564.9,
+      "cy": 287.9
+     }
+    },
+    {
+     "kind": "wall-hosted doorway",
+     "row": "DoorwayFloor 1 · north",
+     "label": {
+      "count": 1,
+      "text": "DoorwaySNAPPED TO WALL · Floor 1 · 1″ · 0°",
+      "cx": 547.4,
+      "cy": 287.9
+     }
+    }
+   ],
+   "deltas": [
+    {
+     "kind": "edge access point",
+     "dx": -17.5,
+     "dy": -17.5
+    },
+    {
+     "kind": "interior wall",
+     "dx": -17.5,
+     "dy": -17.5
+    },
+    {
+     "kind": "wall-hosted doorway",
+     "dx": -17.5,
+     "dy": -17.5
+    }
+   ],
+   "localSame": true
+  },
+  {
+   "label": "Resize refused",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0004-after.png",
+   "resize": {
+    "widthBefore": "6",
+    "widthField": "6",
+    "notice": "This resize would push an interior element outside the building.",
+    "host": {
+     "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 4,
+     "y": 8,
+     "w": 6,
+     "d": 4,
+     "parts": 1
+    },
+    "unchanged": true
+   }
+  },
+  {
+   "label": "Reload",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0005-after.png",
+   "host": {
+    "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+    "x": 4,
+    "y": 8,
+    "w": 6,
+    "d": 4,
+    "parts": 1
+   },
+   "sameSet": true
+  },
+  {
+   "label": "Reselect a99c125d",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0006-after.png",
+   "ok": true
+  },
+  {
+   "label": "Reselect c4c07240",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0007-after.png",
+   "ok": true
+  },
+  {
+   "label": "Reselect 10ee5b70",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0008-after.png",
+   "ok": true
+  },
+  {
+   "label": "Reselect 7aa20046",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0009-after.png",
+   "ok": true
+  },
+  {
+   "label": "Reselect c8cb7338",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0010-after.png",
+   "ok": true
+  },
+  {
+   "label": "Reselect c25fbca1",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0011-after.png",
+   "ok": true
+  },
+  {
+   "label": "Reselect 3c7b22ce",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0012-after.png",
+   "ok": true
+  },
+  {
+   "label": "Reselect b66fb4f9",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0013-after.png",
+   "ok": true
+  },
+  {
+   "label": "Reselect 86a04b25",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0014-after.png",
+   "ok": true
+  },
+  {
+   "label": "Reselect 5586db15",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-05-0015-after.png",
+   "ok": true
+  }
+ ],
+ "preflight": {
+  "camera": "TOP",
+  "moveBlockers": [],
+  "kinds": {
+   "edge": true,
+   "interior": true,
+   "wallHosted": true
+  },
+  "probes": {
+   "Position X": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Position Y": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Footprint width": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  },
+  "rows": [
+   {
+    "kind": "edge access point",
+    "row": {
+     "index": 4,
+     "text": "Access pointFloor 1 · north",
+     "clicked": true
+    },
+    "label": {
+     "count": 1,
+     "text": "Access pointFloor 1",
+     "cx": 573.6,
+     "cy": 269.2
+    }
+   },
+   {
+    "kind": "interior wall",
+    "row": {
+     "index": 2,
+     "text": "WallFloor 1 · north",
+     "clicked": true
+    },
+    "label": {
+     "count": 1,
+     "text": "WallFloor 1 · 3″ · 0°",
+     "cx": 582.4,
+     "cy": 305.4
+    }
+   },
+   {
+    "kind": "wall-hosted doorway",
+    "row": {
+     "index": 9,
+     "text": "DoorwayFloor 1 · north",
+     "clicked": true
+    },
+    "label": {
+     "count": 1,
+     "text": "DoorwaySNAPPED TO WALL · Floor 1 · 1″ · 0°",
+     "cx": 564.9,
+     "cy": 305.4
+    }
+   }
+  ]
+ },
+ "start": {
+  "host": {
+   "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+   "x": 5,
+   "y": 9,
+   "w": 6,
+   "d": 4,
+   "parts": 1
+  },
+  "counts": {
+   "structures": 23,
+   "elements": 11,
+   "markers": 2
+  },
+  "children": 10
+ },
+ "labelsBefore": [
+  {
+   "kind": "edge access point",
+   "row": "Access pointFloor 1 · north",
+   "label": {
+    "count": 1,
+    "text": "Access pointFloor 1",
+    "cx": 573.6,
+    "cy": 269.2
+   }
+  },
+  {
+   "kind": "interior wall",
+   "row": "WallFloor 1 · north",
+   "label": {
+    "count": 1,
+    "text": "WallFloor 1 · 3″ · 0°",
+    "cx": 582.4,
+    "cy": 305.4
+   }
+  },
+  {
+   "kind": "wall-hosted doorway",
+   "row": "DoorwayFloor 1 · north",
+   "label": {
+    "count": 1,
+    "text": "DoorwaySNAPPED TO WALL · Floor 1 · 1″ · 0°",
+    "cx": 564.9,
+    "cy": 305.4
+   }
+  }
+ ],
+ "afterX": {
+  "ui": {
+   "notice": "Board updated",
+   "badge": "SELECT"
+  },
+  "host": {
+   "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+   "x": 4,
+   "y": 9,
+   "w": 6,
+   "d": 4,
+   "parts": 1
+  }
+ },
+ "moved": {
+  "host": {
+   "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+   "x": 4,
+   "y": 8,
+   "w": 6,
+   "d": 4,
+   "parts": 1
+  },
+  "counts": {
+   "structures": 23,
+   "elements": 11,
+   "markers": 2
+  },
+  "notice": "Board updated",
+  "afterX": {
+   "ui": {
+    "notice": "Board updated",
+    "badge": "SELECT"
+   },
+   "host": {
+    "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+    "x": 4,
+    "y": 9,
+    "w": 6,
+    "d": 4,
+    "parts": 1
+   }
+  }
+ },
+ "labelsAfter": [
+  {
+   "kind": "edge access point",
+   "row": "Access pointFloor 1 · north",
+   "label": {
+    "count": 1,
+    "text": "Access pointFloor 1",
+    "cx": 556.1,
+    "cy": 251.7
+   }
+  },
+  {
+   "kind": "interior wall",
+   "row": "WallFloor 1 · north",
+   "label": {
+    "count": 1,
+    "text": "WallFloor 1 · 3″ · 0°",
+    "cx": 564.9,
+    "cy": 287.9
+   }
+  },
+  {
+   "kind": "wall-hosted doorway",
+   "row": "DoorwayFloor 1 · north",
+   "label": {
+    "count": 1,
+    "text": "DoorwaySNAPPED TO WALL · Floor 1 · 1″ · 0°",
+    "cx": 547.4,
+    "cy": 287.9
+   }
+  }
+ ],
+ "deltas": [
+  {
+   "kind": "edge access point",
+   "dx": -17.5,
+   "dy": -17.5
+  },
+  {
+   "kind": "interior wall",
+   "dx": -17.5,
+   "dy": -17.5
+  },
+  {
+   "kind": "wall-hosted doorway",
+   "dx": -17.5,
+   "dy": -17.5
+  }
+ ],
+ "check1": {
+  "moved": true,
+  "deltas": true,
+  "consistent": true,
+  "localSame": true,
+  "labels": true
+ },
+ "widthBefore": "6",
+ "resize": {
+  "widthBefore": "6",
+  "widthField": "6",
+  "notice": "This resize would push an interior element outside the building.",
+  "host": {
+   "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+   "x": 4,
+   "y": 8,
+   "w": 6,
+   "d": 4,
+   "parts": 1
+  },
+  "unchanged": true
+ },
+ "reselect": [
+  {
+   "id": "a99c125d",
+   "row": {
+    "index": 0,
+    "text": "DoorwayFloor 2 · south",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "Doorway",
+    "lines": [
+     "Element type: doorway",
+     "Edge: south",
+     "Local position: 3.5, 4″"
+    ],
+    "floorInput": "2",
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 2,
+    "side": "south",
+    "x": 3.5,
+    "y": 4,
+    "placement": "edge",
+    "wallId": null
+   },
+   "ok": true
+  },
+  {
+   "id": "c4c07240",
+   "row": {
+    "index": 1,
+    "text": "WindowFloor 2 · east",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "Window",
+    "lines": [
+     "Element type: window",
+     "Edge: east",
+     "Local position: 6, 1.5″"
+    ],
+    "floorInput": "2",
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 2,
+    "side": "east",
+    "x": 6,
+    "y": 1.5,
+    "placement": "edge",
+    "wallId": null
+   },
+   "ok": true
+  },
+  {
+   "id": "10ee5b70",
+   "row": {
+    "index": 2,
+    "text": "WallFloor 1 · north",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "Wall",
+    "lines": [
+     "Element type: wall",
+     "Interior orientation: 0°",
+     "Local position: 3, 2″"
+    ],
+    "floorInput": "1",
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 1,
+    "side": "north",
+    "x": 3,
+    "y": 2,
+    "placement": "interior",
+    "wallId": null
+   },
+   "ok": true
+  },
+  {
+   "id": "7aa20046",
+   "row": {
+    "index": 3,
+    "text": "DoorwayFloor 1 · north",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "Doorway",
+    "lines": [
+     "Element type: doorway",
+     "Interior orientation: 0°",
+     "Local position: 3, 2″",
+     "Floor: 1 · follows wall"
+    ],
+    "floorInput": null,
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 1,
+    "side": "north",
+    "x": 3,
+    "y": 2,
+    "placement": "interior",
+    "wallId": "10ee5b70-a439-4f0c-87f1-58780462d79e"
+   },
+   "ok": true
+  },
+  {
+   "id": "c8cb7338",
+   "row": {
+    "index": 4,
+    "text": "Access pointFloor 1 · north",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "Access point",
+    "lines": [
+     "Element type: Access point",
+     "Edge: north",
+     "Local position: 2.5, 0″"
+    ],
+    "floorInput": "1",
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 1,
+    "side": "north",
+    "x": 2.5,
+    "y": 0,
+    "placement": "edge",
+    "wallId": null
+   },
+   "ok": true
+  },
+  {
+   "id": "c25fbca1",
+   "row": {
+    "index": 5,
+    "text": "DoorwayFloor 1 · east",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "Doorway",
+    "lines": [
+     "Element type: doorway",
+     "Edge: east",
+     "Local position: 6, 2.5″"
+    ],
+    "floorInput": "1",
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 1,
+    "side": "east",
+    "x": 6,
+    "y": 2.5,
+    "placement": "edge",
+    "wallId": null
+   },
+   "ok": true
+  },
+  {
+   "id": "3c7b22ce",
+   "row": {
+    "index": 6,
+    "text": "QA windowFloor 2 · north",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "QA window",
+    "lines": [
+     "Element type: window",
+     "Edge: north",
+     "Local position: 1.5, 0″"
+    ],
+    "floorInput": "2",
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 2,
+    "side": "north",
+    "x": 1.5,
+    "y": 0,
+    "placement": "edge",
+    "wallId": null
+   },
+   "ok": true
+  },
+  {
+   "id": "b66fb4f9",
+   "row": {
+    "index": 7,
+    "text": "WallFloor 1 · west",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "Wall",
+    "lines": [
+     "Element type: wall",
+     "Edge: west",
+     "Local position: 0, 2.5″"
+    ],
+    "floorInput": "1",
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 1,
+    "side": "west",
+    "x": 0,
+    "y": 2.5,
+    "placement": "edge",
+    "wallId": null
+   },
+   "ok": true
+  },
+  {
+   "id": "86a04b25",
+   "row": {
+    "index": 8,
+    "text": "WindowFloor 1 · north",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "Window",
+    "lines": [
+     "Element type: window",
+     "Interior orientation: 0°",
+     "Local position: 4, 2″",
+     "Floor: 1 · follows wall"
+    ],
+    "floorInput": null,
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 1,
+    "side": "north",
+    "x": 4,
+    "y": 2,
+    "placement": "interior",
+    "wallId": "10ee5b70-a439-4f0c-87f1-58780462d79e"
+   },
+   "ok": true
+  },
+  {
+   "id": "5586db15",
+   "row": {
+    "index": 9,
+    "text": "DoorwayFloor 1 · north",
+    "clicked": true
+   },
+   "ins": {
+    "title": "Structure element",
+    "name": "Doorway",
+    "lines": [
+     "Element type: doorway",
+     "Interior orientation: 0°",
+     "Local position: 2, 2″",
+     "Floor: 1 · follows wall"
+    ],
+    "floorInput": null,
+    "widthInput": null,
+    "posX": null,
+    "posY": null
+   },
+   "expected": {
+    "floor": 1,
+    "side": "north",
+    "x": 2,
+    "y": 2,
+    "placement": "interior",
+    "wallId": "10ee5b70-a439-4f0c-87f1-58780462d79e"
+   },
+   "ok": true
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-17T17:26:33.164Z",
+   "mission": "M09-05"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "Select an edge, an interior and a wall-hosted element in turn and note where each label sits",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Move Building 01 one inch west and one inch north with Position X = 4 and Position Y = 8",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Select the same three elements again and note where each label sits now",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Type 2 into Building 01's Footprint width, narrower than its 3-inch interior wall",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "Reload the page",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Reselect \"Doorway\" (edge, floor 2, south) from Attached elements",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Reselect \"Window\" (edge, floor 2, east) from Attached elements",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 8,
+   "label": "Reselect \"Wall\" (interior, floor 1, north) from Attached elements",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 9,
+   "label": "Reselect \"Doorway\" (interior, floor 1, north) from Attached elements",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 10,
+   "label": "Reselect \"Access point\" (edge, floor 1, north) from Attached elements",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 11,
+   "label": "Reselect \"Doorway\" (edge, floor 1, east) from Attached elements",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 12,
+   "label": "Reselect \"QA window\" (edge, floor 2, north) from Attached elements",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 13,
+   "label": "Reselect \"Wall\" (edge, floor 1, west) from Attached elements",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 14,
+   "label": "Reselect \"Window\" (interior, floor 1, north) from Attached elements",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 15,
+   "label": "Reselect \"Doorway\" (interior, floor 1, north) from Attached elements",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

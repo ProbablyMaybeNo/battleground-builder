@@ -1,0 +1,22 @@
+ERROR
+Error: TimeoutError: locator.click: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('aside[id^="workspace-panel-"]').locator('section[aria-label="Combat controls"]').locator('button').filter({ hasText: /^\s*Grant/ }).first()[22m
+[2m    - locator resolved to <button class="action " data-tone="neutral">Grant</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    18 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at LiveSession.step (file:///D:/AI-Workstation/Battleground-builder-live-qa/testing/live/session.mjs:115:24)
+    at async eval (eval at <anonymous> (file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/live-driver.mjs:96:20), <anonymous>:102:5)
+    at async file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/live-driver.mjs:97:43

@@ -1,0 +1,298 @@
+{
+ "c1": {
+  "how": "resumed",
+  "system": [
+   "SystemManual mechanics package",
+   "Definitions10 actions / 4 statuses"
+  ],
+  "open": "pressed",
+  "title": "AUTHORING WORKSPACEGame system and advanced rules",
+  "storedBefore": {
+   "name": "Manual mechanics package",
+   "revision": 2,
+   "description": "QA M16-07 description",
+   "phase2": false
+  },
+  "tabNames": [
+   "system",
+   "actions",
+   "statuses",
+   "sequences",
+   "resources",
+   "resources / Recovery",
+   "equipment",
+   "interrupts",
+   "areas",
+   "movement",
+   "movement / Forced movement",
+   "scenario / terrain"
+  ],
+  "counts": {
+   "system": {
+    "sections": [
+     "VERSIONED PACKAGE"
+    ],
+    "fields": 3,
+    "buttons": 6,
+    "definitions": null,
+    "expert": 0
+   },
+   "actions": {
+    "sections": [
+     "REUSABLE ACTIONS",
+     "ACTION ASSIGNMENTS",
+     "UNIT AND SHARED COST MAPPING",
+     "EFFECT BINDINGS"
+    ],
+    "fields": 19,
+    "buttons": 13,
+    "definitions": 10,
+    "expert": 4
+   },
+   "statuses": {
+    "sections": [
+     "EXECUTABLE STATUSES"
+    ],
+    "fields": 14,
+    "buttons": 6,
+    "definitions": 4,
+    "expert": 4
+   },
+   "sequences": {
+    "sections": [
+     "MULTI-STEP RESOLUTION"
+    ],
+    "fields": 8,
+    "buttons": 6,
+    "definitions": 2,
+    "expert": 4
+   },
+   "resources": {
+    "sections": [
+     "SHARED POOLS",
+     "RECOVERY RULES"
+    ],
+    "fields": 9,
+    "buttons": 7,
+    "definitions": 2,
+    "expert": 1
+   },
+   "resources / Recovery": {
+    "sections": [
+     "SHARED POOLS",
+     "RECOVERY RULES"
+    ],
+    "fields": 8,
+    "buttons": 7,
+    "definitions": 2,
+    "expert": 1
+   },
+   "equipment": {
+    "sections": [
+     "USABLE EQUIPMENT"
+    ],
+    "fields": 13,
+    "buttons": 5,
+    "definitions": 4,
+    "expert": 5
+   },
+   "interrupts": {
+    "sections": [
+     "REACTION PRIORITY"
+    ],
+    "fields": 11,
+    "buttons": 7,
+    "definitions": 2,
+    "expert": 0
+   },
+   "areas": {
+    "sections": [
+     "AREA AND MULTIPLE TARGETS"
+    ],
+    "fields": 13,
+    "buttons": 9,
+    "definitions": 1,
+    "expert": 1
+   },
+   "movement": {
+    "sections": [
+     "ADVANCED AND FORCED MOVEMENT"
+    ],
+    "fields": 13,
+    "buttons": 9,
+    "definitions": 4,
+    "expert": 0
+   },
+   "movement / Forced movement": {
+    "sections": [
+     "FORCED MOVEMENT"
+    ],
+    "fields": 7,
+    "buttons": 8,
+    "definitions": 3,
+    "expert": 0
+   },
+   "scenario / terrain": {
+    "sections": [
+     "LINKED TERRAIN / SCENARIO / OBJECTIVES"
+    ],
+    "fields": 1,
+    "buttons": 4,
+    "definitions": null,
+    "expert": 1
+   }
+  }
+ },
+ "c2": {
+  "original": "[\n  {\n    \"kind\": \"game-system\"\n  }\n]",
+  "invalid": {
+   "alert": [
+    "Invalid JSON. Last valid value is retained."
+   ],
+   "invalid": "true"
+  },
+  "restored": {
+   "alert": [],
+   "invalid": "false"
+  },
+  "draft": {
+   "name": "Manual mechanics package",
+   "description": "QA M16-07A description",
+   "lines": [
+    "Package ID0a366729-9525-458f-8b82-5489d9e6bb2c",
+    "Revision on save3"
+   ],
+   "status": null
+  },
+  "save": "pressed",
+  "dialogOpen": false,
+  "storedAfterSave": {
+   "name": "Manual mechanics package",
+   "revision": 3,
+   "description": "QA M16-07A description",
+   "phase2": false
+  },
+  "systemLine": [
+   "SystemManual mechanics package",
+   "Definitions10 actions / 4 statuses"
+  ],
+  "how": "resumed",
+  "reopen": "pressed",
+  "afterReload": {
+   "name": "Manual mechanics package",
+   "description": "QA M16-07A description",
+   "lines": [
+    "Package ID0a366729-9525-458f-8b82-5489d9e6bb2c",
+    "Revision on save4"
+   ],
+   "status": null
+  },
+  "storedAfterReload": {
+   "name": "Manual mechanics package",
+   "revision": 3,
+   "description": "QA M16-07A description",
+   "phase2": false
+  }
+ },
+ "c3": {
+  "start": {
+   "name": "Manual mechanics package",
+   "description": "QA M16-07A description",
+   "lines": [
+    "Package ID0a366729-9525-458f-8b82-5489d9e6bb2c",
+    "Revision on save4"
+   ],
+   "status": null
+  },
+  "dup": "pressed",
+  "afterDup": {
+   "name": "Manual mechanics package copy",
+   "description": "QA M16-07A description",
+   "lines": [
+    "Package IDf45438ff-0933-4ea3-9644-4a90f5fad67c",
+    "Revision on save2"
+   ],
+   "status": "Independent package copy created."
+  },
+  "export": "pressed",
+  "files": [
+   "1789775796759-manual-mechanics-package-copy.json"
+  ],
+  "exportedSummary": {
+   "file": "1789775796759-manual-mechanics-package-copy.json",
+   "name": "Manual mechanics package copy",
+   "revision": 1,
+   "idChanged": true,
+   "phase2": false
+  },
+  "renamed": {
+   "name": "QA temporary rename",
+   "description": "QA M16-07A description",
+   "lines": [
+    "Package IDf45438ff-0933-4ea3-9644-4a90f5fad67c",
+    "Revision on save2"
+   ],
+   "status": "Independent package copy created."
+  },
+  "imported": {
+   "name": "Manual mechanics package copy",
+   "description": "QA M16-07A description",
+   "lines": [
+    "Package IDf45438ff-0933-4ea3-9644-4a90f5fad67c",
+    "Revision on save2"
+   ],
+   "status": "Package imported and validated."
+  },
+  "malformed": {
+   "name": "Manual mechanics package copy",
+   "description": "QA M16-07A description",
+   "lines": [
+    "Package IDf45438ff-0933-4ea3-9644-4a90f5fad67c",
+    "Revision on save2"
+   ],
+   "status": "Manual mechanics file is not valid JSON."
+  },
+  "p2before": "",
+  "disable": "pressed",
+  "p2after": {
+   "value": "",
+   "sections": [
+    "LINKED TERRAIN / SCENARIO / OBJECTIVES"
+   ]
+  },
+  "cancel": "pressed",
+  "closed": true,
+  "stored": {
+   "name": "Manual mechanics package",
+   "revision": 3,
+   "description": "QA M16-07A description",
+   "phase2": false
+  },
+  "systemLine": [
+   "SystemManual mechanics package",
+   "Definitions10 actions / 4 statuses"
+  ]
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-18T23:56:19.243Z",
+   "mission": "M16-07A"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

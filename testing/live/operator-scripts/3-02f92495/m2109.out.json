@@ -1,0 +1,159 @@
+{
+ "c1": {
+  "left": "BOARD EDITOR",
+  "files": "Saved setups & files",
+  "choose": "chosen Designer Area Battle",
+  "export": "pressed",
+  "file": "1789806638838-designer-area-battle.json",
+  "fileInfo": {
+   "keys": [
+    "schema",
+    "version",
+    "id",
+    "board",
+    "content",
+    "teamIds",
+    "units"
+   ],
+   "board": "Untitled sector 36x36",
+   "units": [
+    "Designer Striker@31.5,11.5",
+    "Designer Warden@31.5,16.5"
+   ],
+   "teams": 2
+  },
+  "inputs": 1,
+  "afterBad": {
+   "brand": "BOARD EDITOR",
+   "nav": null,
+   "hint": null,
+   "rulesVisible": false,
+   "roster": [],
+   "status": [
+    "Select teams below to begin.",
+    "Battle paused. Original editor board restored."
+   ],
+   "alert": [
+    "That saved battle setup is not valid JSON."
+   ]
+  },
+  "savedAfterBad": [
+   "Designer Area Battle (2/2)",
+   "Imported battle (8/8)"
+  ],
+  "inputs2": 1,
+  "afterImport": {
+   "brand": "BATTLE SETUP",
+   "nav": [
+    "Deploy · 2/2*",
+    "Rules & play"
+   ],
+   "hint": "Imported battle · Deployment complete. Review rules to start.",
+   "rulesVisible": false,
+   "roster": [
+    "Designer RedDesigner Striker · Placed · 31.5, 11.5″",
+    "Designer BlueDesigner Warden · Placed · 31.5, 16.5″"
+   ],
+   "status": [
+    "All units placed · review readiness before starting",
+    "Battle paused. Original editor board restored.",
+    "Saved setup restored."
+   ],
+   "alert": []
+  },
+  "saved": [
+   "Imported battle (2/2)",
+   "Imported battle (8/8)"
+  ]
+ },
+ "c2": {
+  "deploy": {
+   "brand": "BATTLE SETUP",
+   "nav": [
+    "Deploy · 2/2*",
+    "Rules & play"
+   ],
+   "hint": "Imported battle · Deployment complete. Review rules to start.",
+   "rulesVisible": false,
+   "roster": [
+    "Designer RedDesigner Striker · Placed · 31.5, 11.5″",
+    "Designer BlueDesigner Warden · Placed · 31.5, 16.5″"
+   ],
+   "status": [
+    "All units placed · review readiness before starting",
+    "Battle paused. Original editor board restored.",
+    "Saved setup restored."
+   ],
+   "alert": []
+  },
+  "review": "pressed",
+  "rules": {
+   "brand": "BATTLE SETUP",
+   "nav": [
+    "Deploy · 2/2",
+    "Rules & play*"
+   ],
+   "hint": null,
+   "rulesVisible": true,
+   "roster": [
+    "Designer RedDesigner Striker · Placed · 31.5, 11.5″",
+    "Designer BlueDesigner Warden · Placed · 31.5, 16.5″"
+   ],
+   "status": [
+    "All units placed · review readiness before starting",
+    "Battle paused. Original editor board restored.",
+    "Saved setup restored."
+   ],
+   "alert": []
+  },
+  "back": "pressed",
+  "deployAgain": {
+   "brand": "BATTLE SETUP",
+   "nav": [
+    "Deploy · 2/2*",
+    "Rules & play"
+   ],
+   "hint": "Imported battle · Deployment complete. Review rules to start.",
+   "rulesVisible": false,
+   "roster": [
+    "Designer RedDesigner Striker · Placed · 31.5, 11.5″",
+    "Designer BlueDesigner Warden · Placed · 31.5, 16.5″"
+   ],
+   "status": [
+    "All units placed · review readiness before starting",
+    "Battle paused. Original editor board restored.",
+    "Saved setup restored."
+   ],
+   "alert": []
+  },
+  "guide": {
+   "text": "Create a unit profile and team in your library to begin. Open game library",
+   "buttons": [
+    "Open game library"
+   ]
+  },
+  "libraryCounts": "Battle setup Back to board editor 1 Choose teams 2 Deploy units 3 Review rules 4 Live battle Select teams below to begin. Create a unit profile and team in your",
+  "afterGuide": {
+   "panel": "Game library",
+   "text": "Game library Search library Units 0 Teams 0 Equipment 0 Stats 0 Factions 0 Stats 0 No stats yet. Use + to add one. Library files Test content Use saved teams in"
+  }
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T08:30:49.278Z",
+   "mission": "M21-09"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+const L = ctx.live;
+const before = JSON.parse(JSON.stringify(L.active.assessments));
+// Refuse to finish if the scripted assessments did not actually land as PASSED.
+if (before[0]?.status !== 'PASSED' || before[1]?.status !== 'PASSED') {
+  return { aborted: 'checks 1 and 2 are not both PASSED', assessments: before };
+}
+
+L.assess(3, 'PASSED', 'Both directions were exercised on real board geometry. Valid: Container 01 (type container, height 2, 1 floor) was changed to Building at interaction 11 and applied with notice "Board updated", the stored type becoming building and the height recomputing from 2 to 3, which equals floors x 3; undo at interaction 12 restored container at height 2. Invalid: Roads 02 is a ground layer sitting exactly under Building 01 at 5,9 and overlaps it legally only because ground layers are exempt from the overlap rule, so retyping it as Container must collide. At interaction 10 the change was refused with notice "Structures cannot overlap. Place them edge to edge to join.", the stored type stayed "road", and the Structure type select reverted to display "Roads" (value "road"). Height is otherwise carried across a type change rather than re-defaulted; only buildings recompute it.');
+
+L.finishMission('PASSED', 'Re-run of the blocked M07-04, covering all three checks with no errored interaction. Resizing: Footprint width 6 to 5 and Footprint depth 4 to 3 applied exactly, each with notice "Footprint resized". With the readout showing SNAP OFF a typed 3.5 still produced a whole-inch footprint of 4 x 3, so footprint fields round to whole inches independently of grid snapping. Woods 01 exposes a single "Woods diameter" field and no "Footprint depth" field at all; typing 6 resized it 4 x 4 to 6 x 6, staying square, and undo restored 4 x 4. Rejections: both causes behaved identically and correctly. A width of 200 on a 36 inch board was refused with "Keep the entire footprint inside the board." leaving 4 x 3 and the field reverting to 4; widening Building 01 to 8 into Ruins 01 at x 12 was refused with "Structures cannot overlap. Place them edge to edge to join." leaving 6 x 4 and the field reverting to 6. Type changes: container to building applied and recomputed height 2 to 3; retyping the ground-layer Roads 02 under Building 01 as Container was refused with the overlap notice, leaving the stored type "road" with the select reverted to "Roads". The select reverting was verified specifically, since a refused change leaves board state untouched and need not have re-rendered. Observation, not a defect: a type change preserves the structure height rather than adopting the new type default (a container at height 2 retyped as a wall stayed 2 despite the wall default of 3); editor.ts line 51 recomputes height only for buildings, which is what keeps the persistence invariant that a building height equals floors x 3. Board was restored to its starting geometry: Building 03 back to 6 x 4, Woods 01 4 x 4, Container 01 a container at height 2, Roads 02 unchanged. No console or network diagnostics were raised.');
+
+return {
+  status: L.data.batches.flatMap(b => b.missions).find(m => m.id === 'M07-04A').status,
+  blocked: L.data.batches.flatMap(b => b.missions).find(m => m.id === 'M07-04').status,
+  assessments: L.data.batches.flatMap(b => b.missions).find(m => m.id === 'M07-04A').assessments,
+};

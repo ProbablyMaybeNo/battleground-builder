@@ -1,0 +1,545 @@
+{
+ "steps": [
+  {
+   "label": "Setup gaps",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-05-0001-after.png",
+   "scatterGone": true,
+   "lootGone": true,
+   "structures": 22,
+   "markers": 7
+  },
+  {
+   "label": "Add test content",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-05-0002-after.png",
+   "panelStatus": [
+    "Test content ready: Team Alpha, Team Bravo, library entries, checks and board objects."
+   ],
+   "notice": "Test board examples added. Undo available.",
+   "alerts": [],
+   "teamsAdded": [
+    "Team Alpha",
+    "Team Bravo"
+   ],
+   "added": {
+    "stats": [
+     "Health",
+     "Armor",
+     "Move"
+    ],
+    "factions": [
+     "Alpha",
+     "Bravo"
+    ],
+    "equipment": [
+     "Training rifle",
+     "Light armor",
+     "Field kit"
+    ],
+    "profiles": [
+     "Alpha Leader",
+     "Alpha Trooper",
+     "Alpha Scout",
+     "Bravo Leader",
+     "Bravo Trooper",
+     "Bravo Scout"
+    ]
+   },
+   "mechanics": [
+    "Opposed check",
+    "Roll-under check",
+    "Success-counting pool",
+    "Summed roll-over"
+   ],
+   "newStructures": [
+    {
+     "id": "example.structure.scatter",
+     "name": "Test Scatter",
+     "type": "scatter"
+    }
+   ],
+   "newMarkers": [
+    {
+     "id": "example.marker.loot",
+     "name": "Test Loot cache",
+     "type": "loot"
+    }
+   ],
+   "existingKept": true
+  },
+  {
+   "label": "Undo and redo",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-05-0003-after.png",
+   "undoRestoresSetupBoard": true,
+   "undoRemovedStructures": [
+    "Test Scatter"
+   ],
+   "undoRemovedMarkers": [
+    "Test Loot cache"
+   ],
+   "undoNotice": "Undone",
+   "redoRestoresExamples": true,
+   "redoNotice": "Redone",
+   "libraryUntouched": true
+  },
+  {
+   "label": "Second press",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-05-0004-after.png",
+   "libraryIdentical": true,
+   "boardIdentical": true,
+   "mechanicsSame": true,
+   "teams": [
+    "Faction team",
+    "Team Alpha",
+    "Team Bravo"
+   ],
+   "uniqueIds": true,
+   "panelStatus": [
+    "Test content ready: Team Alpha, Team Bravo, library entries, checks and board objects."
+   ],
+   "undoTop": "Redone"
+  },
+  {
+   "label": "Disabled during battle",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-05-0005-after.png",
+   "teamsChosen": [
+    "Team Alpha4 units · 90 points / 100",
+    "Team Bravo4 units · 90 points / 100"
+   ],
+   "setupNav": true,
+   "button": {
+    "disabled": true
+   },
+   "hint": "Return to board editing to add examples."
+  },
+  {
+   "label": "Enabled after leaving",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-05-0006-after.png",
+   "button": {
+    "disabled": false
+   },
+   "hint": null,
+   "notice": "Redone"
+  }
+ ],
+ "preflight": {
+  "probes": {
+   "scatterRow": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "lootRow": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "addTestContent": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "undo": {
+    "count": 1,
+    "visible": true,
+    "enabled": false
+   },
+   "redo": {
+    "count": 1,
+    "visible": true,
+    "enabled": false
+   },
+   "beginSetup": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "backToEditor": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  }
+ },
+ "start": {
+  "structures": 23,
+  "markers": 8,
+  "scatter": [
+   "Scatter 01"
+  ],
+  "loot": [
+   "Loot QA"
+  ],
+  "library": {
+   "stats": 3,
+   "factions": 2,
+   "equipment": 1,
+   "profiles": 1,
+   "teams": [
+    "Faction team"
+   ]
+  },
+  "mechanics": 0
+ },
+ "setup": {
+  "scatterGone": true,
+  "lootGone": true,
+  "structures": 22,
+  "markers": 7
+ },
+ "add": {
+  "panelStatus": [
+   "Test content ready: Team Alpha, Team Bravo, library entries, checks and board objects."
+  ],
+  "notice": "Test board examples added. Undo available.",
+  "alerts": [],
+  "teamsAdded": [
+   "Team Alpha",
+   "Team Bravo"
+  ],
+  "added": {
+   "stats": [
+    "Health",
+    "Armor",
+    "Move"
+   ],
+   "factions": [
+    "Alpha",
+    "Bravo"
+   ],
+   "equipment": [
+    "Training rifle",
+    "Light armor",
+    "Field kit"
+   ],
+   "profiles": [
+    "Alpha Leader",
+    "Alpha Trooper",
+    "Alpha Scout",
+    "Bravo Leader",
+    "Bravo Trooper",
+    "Bravo Scout"
+   ]
+  },
+  "mechanics": [
+   "Opposed check",
+   "Roll-under check",
+   "Success-counting pool",
+   "Summed roll-over"
+  ],
+  "newStructures": [
+   {
+    "id": "example.structure.scatter",
+    "name": "Test Scatter",
+    "type": "scatter"
+   }
+  ],
+  "newMarkers": [
+   {
+    "id": "example.marker.loot",
+    "name": "Test Loot cache",
+    "type": "loot"
+   }
+  ],
+  "existingKept": true
+ },
+ "afterUndo": {
+  "structures": [
+   {
+    "id": "ac6003c5-961a-4023-987b-90ba9b4cf014",
+    "name": "Roads 01",
+    "type": "road"
+   },
+   {
+    "id": "a85694c0-5875-406c-b896-468c3b17b759",
+    "name": "Rivers / lakes 01",
+    "type": "water"
+   },
+   {
+    "id": "ad210888-7654-4b2b-bcc2-b2357fd00bc8",
+    "name": "Woods 01",
+    "type": "woods"
+   },
+   {
+    "id": "629abf76-80c5-4530-a2ec-ccd9b1192d5c",
+    "name": "Ruins 01",
+    "type": "ruins"
+   },
+   {
+    "id": "2673205e-5e42-40a1-992d-73ddb14806fe",
+    "name": "Obstacles 01",
+    "type": "obstacle"
+   },
+   {
+    "id": "f9c892dd-47c7-4f7e-884a-5d066c56dadc",
+    "name": "Container 01",
+    "type": "container"
+   },
+   {
+    "id": "eff7c0c6-caa0-49b8-a2c6-78e1b28d3baf",
+    "name": "Platform 01",
+    "type": "platform"
+   },
+   {
+    "id": "d07750a4-9b62-4e3d-9b12-fe18bd775da3",
+    "name": "Wall 01",
+    "type": "wall"
+   },
+   {
+    "id": "90f96073-b250-4481-8d00-4c36be5a4e36",
+    "name": "Barrier 01",
+    "type": "barrier"
+   },
+   {
+    "id": "7861ced3-f0e8-4b8d-8bd9-bf1354b587dd",
+    "name": "Roads 02",
+    "type": "road"
+   },
+   {
+    "id": "20d5b646-dd39-4a43-a176-45af8b880e1a",
+    "name": "Building 02",
+    "type": "building"
+   },
+   {
+    "id": "f6360e01-0e1c-41aa-8e47-af88f58ea0a8",
+    "name": "Building 03",
+    "type": "building"
+   },
+   {
+    "id": "9a9a7049-6302-4d86-b0f7-cad80ab98f72",
+    "name": "Building 04",
+    "type": "building"
+   },
+   {
+    "id": "82a95afc-ddd0-4e95-bf3d-7931a9f00e85",
+    "name": "Building 05",
+    "type": "building"
+   },
+   {
+    "id": "40eeb6ff-25be-47fb-84a0-5a3fa0300661",
+    "name": "Building 06",
+    "type": "building"
+   },
+   {
+    "id": "96f4d00b-14ac-4561-a7bf-612dbb12f3be",
+    "name": "Building 07",
+    "type": "building"
+   },
+   {
+    "id": "115f0dc1-7ff3-4618-9acf-f6b09c64dad6",
+    "name": "Platform 02",
+    "type": "platform"
+   },
+   {
+    "id": "959c2d64-8210-4433-a546-34cbaea37e8f",
+    "name": "Container 02",
+    "type": "container"
+   },
+   {
+    "id": "620c013a-d170-4c02-984c-426ef5481df9",
+    "name": "Building 08",
+    "type": "building"
+   },
+   {
+    "id": "e2cfbbfe-e15b-4dfc-9abe-9c3a8520cc7c",
+    "name": "Barrier 02",
+    "type": "barrier"
+   },
+   {
+    "id": "02bfe495-5607-4016-ad12-ec29a24d9d85",
+    "name": "Building 10",
+    "type": "building"
+   },
+   {
+    "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+    "name": "Building 01",
+    "type": "building"
+   }
+  ],
+  "markers": [
+   {
+    "id": "28752213-cba6-49d3-a287-37221c00bc56",
+    "name": "Terminal",
+    "type": "terminal"
+   },
+   {
+    "id": "c456c042-c672-43ae-b33c-ea0b25f27c99",
+    "name": "Point of interest",
+    "type": "poi"
+   },
+   {
+    "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+    "name": "Objective",
+    "type": "objective"
+   },
+   {
+    "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+    "name": "Terminal",
+    "type": "terminal"
+   },
+   {
+    "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+    "name": "Point of interest",
+    "type": "poi"
+   },
+   {
+    "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+    "name": "Deployment zone",
+    "type": "deployment"
+   },
+   {
+    "id": "684ebbf0-ef2a-45f9-9da9-c68155deac06",
+    "name": "POI copy edited",
+    "type": "poi"
+   }
+  ],
+  "elements": 11,
+  "raw": "{\"s\":[{\"id\":\"ac6003c5-961a-4023-987b-90ba9b4cf014\",\"name\":\"Roads 01\",\"type\":\"road\",\"x\":5,\"y\":4,\"parts\":[{\"x\":0,\"y\":0,\"w\":6,\"d\":3}],\"floors\":1,\"height\":0.25,\"opacity\":1},{\"id\":\"a85694c0-5875-406c-b896-468c3b17b759\",\"name\":\"Rivers / lakes 01\",\"type\":\"water\",\"x\":12,\"y\":4,\"parts\":[{\"x\":0,\"y\":0,\"w\":5,\"d\":3}],\"floors\":1,\"height\":0.25,\"opacity\":1},{\"id\":\"ad210888-7654-4b2b-bcc2-b2357fd00bc8\",\"name\":\"Woods 01\",\"type\":\"woods\",\"x\":19,\"y\":4,\"parts\":[{\"x\":0,\"y\":0,\"w\":4,\"d\":4}],\"floors\":1,\"height\":0.5,\"opacity\":1},{\"id\":\"629abf76-80c5-4530-a2ec-ccd9b1192d5c\",\"name\":\"Ruins 01\",\"type\":\"ruins\",\"x\":12,\"y\":9,\"parts\":[{\"x\":0,\"y\":0,\"w\":5,\"d\":3}],\"floors\":1,\"height\":2,\"opacity\":1},{\"id\":\"2673205e-5e42-40a1-992d-73ddb14806fe\",\"name\":\"Obstacles 01\",\"type\":\"obstacle\",\"x\":4,\"y\":14,\"parts\":[{\"x\":0,\"y\":0,\"w\":4,\"d\":3}],\"floors\":1,\"height\":1.5,\"opacity\":1},{\"id\":\"f9c892dd-47c7-4f7e-884a-5d066c56dadc\",\"name\":\"Container 01\",\"type\":\"container\",\"x\":11,\"y\":14,\"parts\":[{\"x\":0,\"y\":0,\"w\":4,\"d\":3}],\"floors\":1,\"height\":2,\"opacity\":1},{\"id\":\"eff7c0c6-caa0-49b8-a2c6-78e1b28d3baf\",\"name\":\"Platform 01\",\"type\":\"platform\",\"x\":18,\"y\":14,\"parts\":[{\"x\":0,\"y\":0,\"w\":5,\"d\":3}],\"floors\":1,\"height\":1,\"opacity\":1},{\"id\":\"d07750a4-9b62-4e3d-9b12-fe18bd775da3\",\"name\":\"Wall 01\",\"type\":\"wall\",\"x\":4,\"y\":19,\"parts\":[{\"x\":0,\"y\":0,\"w\":7,\"d\":2}],\"floors\":1,\"height\":3,\"opacity\":1},{\"id\":\"90f96073-b250-4481-8d00-4c36be5a4e36\",\"name\":\"Barrier 01\",\"type\":\"barrier\",\"x\":12,\"y\":19,\"parts\":[{\"x\":0,\"y\":0,\"w\":6,\"d\":2}],\"floors\":1,\"height\":1,\"opacity\":1,\"color\":\"#ff33aa\"},{\"id\":\"7861ced3-f0e8-4b8d-8bd9-bf1354b587dd\",\"name\":\"Roads 02\",\"type\":\"road\",\"x\":5,\"y\":9,\"parts\":[{\"x\":0,\"y\":0,\"w\":6,\"d\":4}],\"floors\":1,\"height\":0.25,\"opacity\":1},{\"id\":\"20d5b646-dd39-4a43-a176-45af8b880e1a\",\"name\":\"Building 02\",\"type\":\"building\",\"x\":24,\"y\":23,\"parts\":[{\"x\":0,\"y\":0,\"w\":5,\"d\":3}],\"floors\":1,\"height\":3,\"opacity\":1},{\"id\":\"f6360e01-0e1c-41aa-8e47-af88f58ea0a8\",\"name\":\"Building 03\",\"type\":\"building\",\"x\":29,\"y\":19,\"parts\":[{\"x\":0,\"y\":0,\"w\":6,\"d\":4}],\"floors\":1,\"height\":3,\"opacity\":1},{\"id\":\"9a9a7049-6302-4d86-b0f7-cad80ab98f72\",\"name\":\"Building 04\",\"type\":\"building\",\"x\":1,\"y\":27,\"parts\":[{\"x\":0,\"y\":0,\"w\":34,\"d\":3}],\"floors\":1,\"height\":3,\"opacity\":1},{\"id\":\"82a95afc-ddd0-4e95-bf3d-7931a9f00e85\",\"name\":\"Building 05\",\"type\":\"building\",\"x\":31.75,\"y\":30.5,\"parts\":[{\"x\":0,\"y\":0,\"w\":4.25,\"d\":3}],\"floors\":1,\"height\":3,\"opacity\":1},{\"id\":\"40eeb6ff-25be-47fb-84a0-5a3fa0300661\",\"name\":\"Building 06\",\"type\":\"building\",\"x\":0,\"y\":0,\"parts\":[{\"x\":0,\"y\":0,\"w\":5,\"d\":4}],\"floors\":1,\"height\":3,\"opacity\":1},{\"id\":\"96f4d00b-14ac-4561-a7bf-612dbb12f3be\",\"name\":\"Building 07\",\"type\":\"building\",\"x\":1,\"y\":23,\"parts\":[{\"x\":0,\"y\":0,\"w\":3,\"d\":3}],\"floors\":1,\"height\":3,\"opacity\":1},{\"id\":\"115f0dc1-7ff3-4618-9acf-f6b09c64dad6\",\"name\":\"Platform 02\",\"type\":\"platform\",\"x\":24,\"y\":3,\"parts\":[{\"x\":0,\"y\":0,\"w\":7,\"d\":5}],\"floors\":1,\"height\":1,\"opacity\":1},{\"id\":\"959c2d64-8210-4433-a546-34cbaea37e8f\",\"name\":\"Container 02\",\"type\":\"container\",\"x\":25,\"y\":4,\"parts\":[{\"x\":0,\"y\":0,\"w\":3,\"d\":2}],\"floors\":1,\"height\":2,\"opacity\":1},{\"id\":\"620c013a-d170-4c02-984c-426ef5481df9\",\"name\":\"Building 08\",\"type\":\"building\",\"x\":24,\"y\":9,\"parts\":[{\"x\":0,\"y\":0,\"w\":4,\"d\":3}],\"floors\":1,\"height\":3,\"opacity\":1},{\"id\":\"e2cfbbfe-e15b-4dfc-9abe-9c3a8520cc7c\",\"name\":\"Barrier 02\",\"type\":\"barrier\",\"x\":0,\"y\":31,\"parts\":[{\"x\":0,\"y\":0,\"w\":6,\"d\":2}],\"floors\":1,\"height\":1,\"opacity\":1},{\"id\":\"02bfe495-5607-4016-ad12-ec29a24d9d85\",\"name\":\"Building 10\",\"type\":\"building\",\"x\":23,\"y\":18,\"parts\":[{\"x\":-4,\"y\":0,\"w\":4,\"d\":3},{\"x\":0,\"y\":0,\"w\":4,\"d\":4}],\"floors\":1,\"height\":3,\"opacity\":1},{\"id\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"name\":\"Building 01\",\"type\":\"building\",\"x\":4,\"y\":8,\"parts\":[{\"x\":0,\"y\":0,\"w\":6,\"d\":4}],\"floors\":2,\"height\":6,\"opacity\":1,\"color\":\"#65cbd1\"}],\"e\":[{\"id\":\"e28c2517-4a86-4f9a-afb3-fbdf36758447\",\"name\":\"Doorway\",\"type\":\"doorway\",\"parentId\":\"02bfe495-5607-4016-ad12-ec29a24d9d85\",\"x\":-4,\"y\":1.5,\"side\":\"west\",\"floor\":1,\"width\":1},{\"id\":\"a99c125d-7f2a-440a-ad2a-0dae110b6559\",\"name\":\"Doorway\",\"type\":\"doorway\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":3.5,\"y\":4,\"side\":\"south\",\"floor\":2,\"width\":1},{\"id\":\"c4c07240-1e1e-4d8b-9d3d-a35a5b43ab6c\",\"name\":\"Window\",\"type\":\"window\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":6,\"y\":1.5,\"side\":\"east\",\"floor\":2,\"width\":1},{\"id\":\"10ee5b70-a439-4f0c-87f1-58780462d79e\",\"name\":\"Wall\",\"type\":\"wall\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":3,\"y\":2,\"side\":\"north\",\"floor\":1,\"width\":3,\"placement\":\"interior\"},{\"id\":\"7aa20046-2cf9-4fa6-895a-89e43d4d4d75\",\"name\":\"Doorway\",\"type\":\"doorway\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":3,\"y\":2,\"side\":\"north\",\"floor\":1,\"width\":1,\"placement\":\"interior\",\"wallId\":\"10ee5b70-a439-4f0c-87f1-58780462d79e\"},{\"id\":\"c8cb7338-e799-4a3c-8efc-74e43bd1a64d\",\"name\":\"Access point\",\"type\":\"access\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":2.5,\"y\":0,\"side\":\"north\",\"floor\":1,\"width\":1},{\"id\":\"c25fbca1-b6a4-4837-8a7d-161c00d8aafb\",\"name\":\"Doorway\",\"type\":\"doorway\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":6,\"y\":2.5,\"side\":\"east\",\"floor\":1,\"width\":1},{\"id\":\"3c7b22ce-78e7-4514-853e-5201fe2a8792\",\"name\":\"QA window\",\"type\":\"window\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":1.5,\"y\":0,\"side\":\"north\",\"floor\":2,\"width\":1},{\"id\":\"b66fb4f9-57e0-46b3-8ae6-b69262e8e89e\",\"name\":\"Wall\",\"type\":\"wall\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":0,\"y\":2.5,\"side\":\"west\",\"floor\":1,\"width\":1},{\"id\":\"86a04b25-1f75-427c-8cb6-23ec1e27e0ff\",\"name\":\"Window\",\"type\":\"window\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":4,\"y\":2,\"side\":\"north\",\"floor\":1,\"width\":1,\"placement\":\"interior\",\"wallId\":\"10ee5b70-a439-4f0c-87f1-58780462d79e\"},{\"id\":\"5586db15-dfaa-4d2f-afa3-422b511b996d\",\"name\":\"Doorway\",\"type\":\"doorway\",\"parentId\":\"cc9aba0e-25c7-4bcf-a7bb-16cc03668861\",\"x\":2,\"y\":2,\"side\":\"north\",\"floor\":1,\"width\":1,\"placement\":\"interior\",\"wallId\":\"10ee5b70-a439-4f0c-87f1-58780462d79e\"}],\"m\":[{\"x\":30,\"y\":24,\"w\":1,\"d\":1,\"id\":\"28752213-cba6-49d3-a287-37221c00bc56\",\"type\":\"terminal\",\"name\":\"Terminal\",\"color\":\"#61ddd9\",\"notes\":\"\"},{\"x\":16,\"y\":24,\"w\":1,\"d\":1,\"id\":\"c456c042-c672-43ae-b33c-ea0b25f27c99\",\"type\":\"poi\",\"name\":\"Point of interest\",\"color\":\"#c9b6fa\",\"notes\":\"\"},{\"x\":8,\"y\":30,\"w\":3,\"d\":3,\"id\":\"a943e2a9-1bf1-4dad-9aaa-e42094539dc7\",\"type\":\"objective\",\"name\":\"Objective\",\"color\":\"#ff9867\",\"notes\":\"\"},{\"x\":13,\"y\":31,\"w\":1,\"d\":1,\"id\":\"f16ef653-973d-4cf1-a5ab-29737a4f3a18\",\"type\":\"terminal\",\"name\":\"Terminal\",\"color\":\"#61ddd9\",\"notes\":\"QA note 0001. QA note 0002. QA note 0003. QA note 0004. QA note 0005. QA note 0006. QA note 0007. QA note 0008. QA note 0009. QA note 0010. QA note 0011. QA note 0012. QA note 0013. QA note 0014. QA note 0015. QA note 0016. QA note 0017. QA note 0018. QA note 0019. QA note 0020. QA note 0021. QA note 0022. QA note 0023. QA note 0024. QA note 0025. QA note 0026. QA note 0027. QA note 0028. QA note 0029. QA note 0030. QA note 0031. QA note 0032. QA note 0033. QA note 0034. QA note 0035. QA note 0036. QA note 0037. QA note 0038. QA note 0039. QA note 0040. QA note 0041. QA note 0042. QA note 0043. QA note 0044. QA note 0045. QA note 0046. QA note 0047. QA note 0048. QA note 0049. QA note 0050. QA note 0051. QA note 0052. QA note 0053. QA note 0054. QA note 0055. QA note 0056. QA note 0057. QA note 0058. QA note 0059. QA note 0060. QA note 0061. QA note 0062. QA note 0063. QA note 0064. QA note 0065. QA note 0066. QA note 0067. QA note 0068. QA note 0069. QA note 0070. QA note 0071. QA note 0072. QA note 0073. QA note 0074. QA note 0075. QA note 0076. QA note 0077. QA note 0078. QA note 0079. QA note 0080. QA note 0081. QA note 0082. QA note 0083. QA note 0084. QA note 0085. QA note 0086. QA note 0087. QA note 0088. QA note 0089. QA note 0090. QA note 0091. QA note 0092. QA note 0093. QA note 0094. QA note 0095. QA note 0096. QA note 0097. QA note 0098. QA note 0099. QA note 0100. QA note 0101. QA note 0102. QA note 0103. QA note 0104. QA note 0105. QA note 0106. QA note 0107. QA note 0108. QA note 0109. QA note 0110. QA note 0111. QA note 0112. QA note 0113. QA note 0114. QA note 0115. QA note 0116. QA note 0117. QA note 0118. QA note 0119. QA note 0120. QA note 0121. QA note 0122. QA note 0123. QA note 0124. QA note 0125. QA note 0126. QA note 0127. QA note 0128. QA note 0129. QA note 0130. QA note 0131. QA note 0132. QA note 0133. QA note 0134. QA note 0135. QA note 0136. QA note 0137. QA note 0138. QA note 0139. QA note 0140. QA note 0141. QA note 0142. QA note 0143. QA note 0144. QA note 0145. QA note 0146. QA note 0147. QA note 0148. QA note 0149. QA note 0150. QA note 0151. QA note 0152. QA note 0153. QA note 0154. QA note 0155. QA note 0156. QA note 0157. QA note 0158. QA note 0159. QA note 0160. QA note 0161. QA note 0162. QA note 0163. QA note 0164. QA note 0165. QA note 0166. QA note 0167. QA note 0168. QA note 0169. QA note 0170. QA note 0171. QA note 0172. QA note 0173. QA note 0174. QA note 0175. QA note 0176. QA note 0177. QA note 0178. QA note 0179. QA note 0180. QA note 0181. QA note 0182. QA note 0183. QA note 0184. QA note 0185. QA note 0186. QA note 0187. QA note 0188. QA note 0189. QA note 0190. QA note 0191. QA note 0192. QA note 0193. QA note 0194. QA note 0195. QA note 0196. QA note 0197. QA note 0198. QA note 0199. QA note 0200. QA note 0201. QA note 0202. QA note 0203. QA note 0204. QA note 0205. QA note 0206. QA note 0207. QA note 0208. QA note 0209. QA note 0210. QA note 0211. QA note 0212. QA note 0213. QA note 0214. QA note 0215. QA note 0216. QA note 0217. QA note 0218. QA note 0219. QA note 0220. QA note 0221. QA note 0222. QA note 0223. QA note 0224. QA note 0225. QA note 0226. QA note 0227. QA note 0228. QA note 0229. QA note 0230. QA note 0231. QA note 0232. QA note 0233. QA note 0234. QA note 0235. QA note 0236. QA note 0237. QA note 0238. QA note 0239. QA note 0240. QA note 0241. QA note 0242. QA note 0243. QA note 0244. QA note 0245. QA note 0246. QA note 0247. QA note 0248. QA note 0249. QA note 0250. QA note 0251. QA note 0252. QA note 0253. QA note 0254. QA note 0255. QA note 0256. QA note 0257. QA note 0258. QA note 0259. QA note 0260. QA note 0261. QA note 0262. QA note 0263. QA note 0264. QA note 0265. QA note 0266. QA note 0267. QA note 0268. QA note 0269. QA note 0270. QA note 0271. QA note 0272. QA note 0273. QA note 0274. QA note 0275. QA note 0276. QA note 0277. QA note 0278. QA note 0279. QA note 0280. QA note 0281. QA note 0282. QA note 0283. QA note 0284. QA note 0285. 0123456789\"},{\"x\":15,\"y\":31,\"w\":1,\"d\":1,\"id\":\"bf9910e4-d483-4a46-9b86-70f3248a2d70\",\"type\":\"poi\",\"name\":\"Point of interest\",\"color\":\"#c9b6fa\",\"notes\":\"\"},{\"x\":20,\"y\":30,\"w\":5,\"d\":3,\"id\":\"3f5112d4-02ca-40ec-8a17-02d71196cd70\",\"type\":\"deployment\",\"name\":\"Deployment zone\",\"color\":\"#82c9ab\",\"notes\":\"\"},{\"x\":16,\"y\":34,\"w\":1,\"d\":1,\"id\":\"684ebbf0-ef2a-45f9-9da9-c68155deac06\",\"type\":\"poi\",\"name\":\"POI copy edited\",\"color\":\"#c9b6fa\",\"notes\":\"\"}]}"
+ },
+ "undoUi": {
+  "notice": "Undone",
+  "panelStatus": [
+   "Test content ready: Team Alpha, Team Bravo, library entries, checks and board objects."
+  ],
+  "alerts": [],
+  "addButton": {
+   "disabled": false
+  },
+  "battleHint": null,
+  "undo": true,
+  "redo": true,
+  "setupNav": false
+ },
+ "history": {
+  "undoRestoresSetupBoard": true,
+  "undoRemovedStructures": [
+   "Test Scatter"
+  ],
+  "undoRemovedMarkers": [
+   "Test Loot cache"
+  ],
+  "undoNotice": "Undone",
+  "redoRestoresExamples": true,
+  "redoNotice": "Redone",
+  "libraryUntouched": true
+ },
+ "again": {
+  "libraryIdentical": true,
+  "boardIdentical": true,
+  "mechanicsSame": true,
+  "teams": [
+   "Faction team",
+   "Team Alpha",
+   "Team Bravo"
+  ],
+  "uniqueIds": true,
+  "panelStatus": [
+   "Test content ready: Team Alpha, Team Bravo, library entries, checks and board objects."
+  ],
+  "undoTop": "Redone"
+ },
+ "battleProbes": {
+  "alpha": {
+   "count": 1,
+   "visible": true,
+   "enabled": true
+  },
+  "bravo": {
+   "count": 1,
+   "visible": true,
+   "enabled": true
+  },
+  "faction": {
+   "count": 1,
+   "visible": true,
+   "enabled": true
+  }
+ },
+ "teamsChosen": [
+  "Team Alpha4 units · 90 points / 100",
+  "Team Bravo4 units · 90 points / 100"
+ ],
+ "afterBegin": {
+  "notice": "Deployment ready. Select a unit to place.",
+  "panelStatus": [
+   "Setup ready. Select a unit, then arm placement on the board."
+  ],
+  "alerts": [],
+  "addButton": null,
+  "battleHint": null,
+  "undo": false,
+  "redo": false,
+  "setupNav": true
+ },
+ "during": {
+  "teamsChosen": [
+   "Team Alpha4 units · 90 points / 100",
+   "Team Bravo4 units · 90 points / 100"
+  ],
+  "setupNav": true,
+  "button": {
+   "disabled": true
+  },
+  "hint": "Return to board editing to add examples."
+ },
+ "afterLeave": {
+  "notice": "Redone",
+  "panelStatus": [],
+  "alerts": [],
+  "addButton": null,
+  "battleHint": null,
+  "undo": true,
+  "redo": false,
+  "setupNav": false
+ },
+ "after": {
+  "button": {
+   "disabled": false
+  },
+  "hint": null,
+  "notice": "Redone"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "Setup: delete Scatter 01 and the Loot QA marker, the board's only scatter and only loot cache",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Open Library > Test content and press Add test content",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Press Undo once, then Redo once",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Press Add test content a second time",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "In Battle choose only Team Alpha and Team Bravo, press Begin setup, then open Library > Test content",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Leave the battle with Back to board editor and look at Test content again",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

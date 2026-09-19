@@ -1,0 +1,1 @@
+return { rail: await P.evaluate(() => [...document.querySelectorAll('nav button, [role="toolbar"] button, aside button')].map(b => b.getAttribute('aria-label') || b.getAttribute('title')).filter(t => t && /panel/i.test(t)).slice(0, 20)), hKeys: Object.keys(ctx.h || {}) };

@@ -1,0 +1,237 @@
+{
+ "roster": [
+  "Team BravoBravo Leader · Placed · 10.5, 25.5″",
+  "Team BravoBravo Trooper · Placed · 12.5, 25.5″",
+  "Team BravoBravo Trooper · Placed · 14.5, 25.5″",
+  "Team BravoBravo Scout · Placed · 16.5, 25.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 10.5, 22.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 12.5, 22.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 14.5, 22.5″",
+  "QA Squad TeamQA Ranger Copy · Placed · 16.5, 22.5″"
+ ],
+ "misplaced": [],
+ "rules": {
+  "Armor stat": "No armor stat",
+  "Damage": "1",
+  "Attack mechanic": "Summed roll-over",
+  "Objective": "No objective selected",
+  "Round limit": "6"
+ },
+ "start": "LIVE BATTLE / BATTLE / ROUND 1 / QA Squad Team / playing",
+ "events": [
+  "Latest event / attack resolved.",
+  "Latest event / attack resolved.",
+  "Latest event / attack resolved."
+ ],
+ "after": {
+  "header": "BATTLE / ROUND 1",
+  "live": [
+   "Team Bravo",
+   "playing"
+  ],
+  "latest": "Latest event / Turn ended.",
+  "log": "Full event log / 5",
+  "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+ },
+ "c1": {
+  "latest": {
+   "summary": "Latest event / attack resolved.",
+   "details": [
+    "Bravo Trooper spends 1 AP; 1 remaining.",
+    "Range 1.81 inches; cover 0%.",
+    "Distance 1.81 inches (euclidean measurement).",
+    "Target is within range.",
+    "At least one measured sight line is clear.",
+    "Range modifier 0.",
+    "Target: QA Ranger / QA Squad Team.",
+    "The attack check failed.",
+    "original rolls: [5, 1]",
+    "rerolls: [[5], [1]]",
+    "explosions: []",
+    "selection kept: [5, 1]",
+    "pool cancellation: 0",
+    "comparison: score 6, margin -2, success False",
+    "critical: False",
+    "rules: 0 applied",
+    "Seeded dice: 5, 1; score 6; failure."
+   ]
+  },
+  "initial": {
+   "summary": "Full event log / 6",
+   "open": true,
+   "count": "6 of 6 events",
+   "articles": 6,
+   "empty": [],
+   "first": "Round 1 / Initiative determined."
+  },
+  "dice": {
+   "summary": "Full event log / 6",
+   "open": true,
+   "count": "4 of 6 events",
+   "articles": 4,
+   "empty": [],
+   "first": "Round 1 / attack resolved."
+  },
+  "none": {
+   "summary": "Full event log / 6",
+   "open": true,
+   "count": "0 of 6 events",
+   "articles": 0,
+   "empty": [
+    "No events match your search."
+   ],
+   "first": null
+  },
+  "cleared": {
+   "summary": "Full event log / 6",
+   "open": true,
+   "count": "6 of 6 events",
+   "articles": 6,
+   "empty": [],
+   "first": "Round 1 / Initiative determined."
+  }
+ },
+ "c2": {
+  "before": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Team Bravo",
+    "playing"
+   ],
+   "latest": "Latest event / attack resolved.",
+   "log": "Full event log / 6",
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  "paused": {
+   "live": [
+    "Team Bravo",
+    "paused"
+   ],
+   "badge": "LIVE BATTLE",
+   "ranged": "disabled",
+   "move": "disabled",
+   "end": "disabled",
+   "resume": "enabled",
+   "save": "enabled"
+  },
+  "restState": "enabled",
+  "refusal": [
+   "STATUS: Battle is not playing."
+  ],
+  "whilePaused": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Team Bravo",
+    "paused"
+   ],
+   "latest": "Latest event / attack resolved.",
+   "log": "Full event log / 6",
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  "resumed": {
+   "live": [
+    "Team Bravo",
+    "playing"
+   ],
+   "ranged": "disabled",
+   "end": "enabled",
+   "pause": "enabled"
+  }
+ },
+ "c3": {
+  "fpA": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Team Bravo",
+    "playing"
+   ],
+   "latest": "Latest event / attack resolved.",
+   "log": "Full event log / 6",
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  "msgA": [
+   "STATUS: Battle saved with turns, dice log and live state."
+  ],
+  "prevIsA": true,
+  "fpB": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Team Bravo",
+    "playing"
+   ],
+   "latest": "Latest event / attack resolved.",
+   "log": "Full event log / 7",
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  "afterReload": "BOARD EDITOR",
+  "loaded": true,
+  "fpLoaded": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Team Bravo",
+    "playing"
+   ],
+   "latest": "Latest event / attack resolved.",
+   "log": "Full event log / 7",
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  "msgLoaded": [
+   "STATUS: Battle restored with its original state."
+  ],
+  "files": [
+   "1789773639075-nexus-battle.json"
+  ],
+  "exportFile": "1789773639075-nexus-battle.json",
+  "exactB": true,
+  "recState": "not visible",
+  "fpRecovered": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Team Bravo",
+    "playing"
+   ],
+   "latest": "Latest event / attack resolved.",
+   "log": "Full event log / 7",
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0"
+  },
+  "msgRecovered": [
+   "STATUS: Battle restored with its original state."
+  ],
+  "evA": 6,
+  "evB": 7
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-18T23:20:28.604Z",
+   "mission": "M15-10"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  },
+  {
+   "n": 6,
+   "error": null
+  }
+ ]
+}

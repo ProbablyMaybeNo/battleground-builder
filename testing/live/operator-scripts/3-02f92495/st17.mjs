@@ -1,0 +1,10 @@
+const o = {};
+for (const l of ['Resource pool', 'Transfer destination', 'Resource amount', 'Equipment instance', 'Sequence', 'Movement mode', 'Forced movement', 'Step outcome']) o[l] = await cc().locator(`[aria-label="${l}"]`).count();
+for (const t of ['Grant', 'Drain', 'Transfer', 'Rest / recover', 'Use item', 'Reload', 'Select', 'Start sequence against selected target', 'Trigger morale', 'Fail morale', 'Rally', 'Complete retreat']) o['btn:' + t] = await cc().locator('button', { hasText: new RegExp('^' + t.replace(/[/]/g, '\/') + '$') }).count();
+o.commitBtn = await cc().locator('button', { hasText: /^Commit (Climb|Jump|Flight|Disengage|movement)$/ }).evaluateAll(b => b.map(x => x.textContent));
+o.applyBtn = await cc().locator('button', { hasText: /^Apply / }).evaluateAll(b => b.map(x => x.textContent));
+o.summaries = await cc().evaluate(c => [...c.querySelectorAll('summary')].map(s => s.textContent).filter(t => /Resource|Equipment|sequence|forced|ledger|Shared/i.test(t)));
+o.pools = await cc().evaluate(c => [...(c.querySelector('section[aria-label="Shared resource pools"]')?.querySelectorAll('.property-line') ?? [])].map(p => p.textContent));
+o.selects = await cc().evaluate(c => Object.fromEntries(['Resource pool', 'Transfer destination', 'Equipment instance', 'Sequence', 'Movement mode', 'Forced movement'].map(l => { const e = c.querySelector(`select[aria-label="${l}"]`); return [l, e ? [...e.options].map(x => x.value + '=' + x.textContent) : null]; })));
+o.ledger = await cc().evaluate(c => { const d = [...c.querySelectorAll('details')].find(x => /ledger/i.test(x.querySelector('summary')?.textContent ?? '')); return d ? d.querySelector('summary').textContent : null; });
+return o;

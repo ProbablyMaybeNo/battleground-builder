@@ -1,0 +1,17 @@
+s = open('m1607.mjs', encoding='utf-8').read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:80])
+    s = s.replace(a, b)
+rep("// M16-07 - Game system package authoring", "// M16-07A - re-run of M16-07 (BLOCKED: Package name is a textarea, my locator used input).\n// M16-07 - Game system package authoring")
+rep("L.startMission('M16-07');", "L.startMission('M16-07A');")
+rep("name: d.querySelector('input[aria-label=\"Package name\"]')?.value ?? [...d.querySelectorAll('label')].find(l => /Package name/.test(l.textContent))?.querySelector('input')?.value ?? null", "name: d.querySelector('textarea[aria-label=\"Package name\"]')?.value ?? null")
+rep("description: [...d.querySelectorAll('label')].find(l => /^Description/.test(l.textContent))?.querySelector('input,textarea')?.value ?? null", "description: d.querySelector('input[aria-label=\"Description\"]')?.value ?? null")
+rep("let r = await L.step('Recorded setup: Back to board editor; open a battle setup", "let r = await L.step('Recorded setup: press Cancel on the dialog left open by M16-07 (discarding its duplicated draft); Back to board editor; open a battle setup")
+rep("  c1.how = await toRules();", "  c1.leftover = (await D().count()) ? await press(D().locator('button', { hasText: /^Cancel$/ })) : 'none'; await P.waitForTimeout(400);\n  c1.how = await toRules();")
+rep("L.observe(`Setup ${c1.how};", "L.observe(`Leftover dialog ${c1.leftover}. Setup ${c1.how};")
+rep("  const desc = D().locator('label', { hasText: /^Description/ }).locator('input, textarea').first();\n  await setValue(desc, 'QA M16-07 description');", "  const desc = D().locator('input[aria-label=\"Description\"]');\n  await setValue(desc, 'QA M16-07A description');")
+rep("change Description to \"QA M16-07 description\"", "change Description to \"QA M16-07A description\"")
+rep("  await setValue(D().locator('label', { hasText: /^Package name/ }).locator('input').first(), 'QA temporary rename');", "  await setValue(D().locator('textarea[aria-label=\"Package name\"]'), 'QA temporary rename');")
+open('m1607a.mjs', 'w', encoding='utf-8').write(s)
+print('ok')

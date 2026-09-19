@@ -1,0 +1,159 @@
+{
+ "kitId": "equipment-5bd20286-4cac-476c-b921-73f88128cf4b",
+ "readouts0": "BOARD 36 × 36 INSTRUCTURES 23GRID 1 INSNAP ONCAMERA ISO",
+ "saveOpen": {
+  "title": "Edit Equipment",
+  "name": "QA Kit",
+  "cost": "12.5",
+  "notes": "QA notes: issued to scouts only.",
+  "alert": null,
+  "alertFocused": false
+ },
+ "saveFocus": "Edit QA Kit",
+ "s1": {
+  "open": false,
+  "stored": {
+   "name": "QA Kit",
+   "cost": 14,
+   "notes": "QA notes: issued to scouts only."
+  },
+  "status": [
+   "Content library saved."
+  ]
+ },
+ "escOpenFocus": "Close Edit Equipment",
+ "escFocus": "Edit QA Kit",
+ "s2": {
+  "open": false,
+  "stored": {
+   "name": "QA Kit",
+   "cost": 14,
+   "notes": "QA notes: issued to scouts only."
+  }
+ },
+ "closeFocus": "New equipment",
+ "closeOpen": false,
+ "xFocus": "New equipment",
+ "xOpen": false,
+ "s3": {
+  "equipment": [
+   "File test gear",
+   "Training rifle",
+   "Light armor",
+   "Field kit",
+   "QA Kit",
+   "QA Blaster"
+  ]
+ },
+ "invalid": {
+  "title": "Edit Equipment",
+  "name": "",
+  "cost": "14",
+  "notes": "Draft kept probe",
+  "alert": "$.equipment[4].name: expected a non-empty string",
+  "alertFocused": true
+ },
+ "invalidFocus": "P:$.equipment[4].name: expected a non-empt",
+ "s4": {
+  "open": true,
+  "stored": {
+   "name": "QA Kit",
+   "cost": 14,
+   "notes": "QA notes: issued to scouts only."
+  }
+ },
+ "beforeFix": {
+  "title": "Edit Equipment",
+  "name": "",
+  "cost": "14",
+  "notes": "Draft kept probe",
+  "alert": "$.equipment[4].name: expected a non-empty string",
+  "alertFocused": true
+ },
+ "fixing": {
+  "title": "Edit Equipment",
+  "name": "QA Kit",
+  "cost": "14",
+  "notes": "Draft kept probe",
+  "alert": "$.equipment[4].name: expected a non-empty string",
+  "alertFocused": false
+ },
+ "s5": {
+  "open": false,
+  "stored": {
+   "name": "QA Kit",
+   "cost": 14,
+   "notes": "Draft kept probe"
+  },
+  "status": [
+   "Content library saved."
+  ]
+ },
+ "storedAfterClose": {
+  "name": "QA Kit",
+  "cost": 14,
+  "notes": "Draft kept probe"
+ },
+ "reopenSamePanel": {
+  "title": "Edit Equipment",
+  "name": "QA Kit",
+  "cost": "14",
+  "notes": "Unsaved draft probe",
+  "alert": null,
+  "alertFocused": false
+ },
+ "panelGone": true,
+ "reopenNewPanel": {
+  "title": "Edit Equipment",
+  "name": "QA Kit",
+  "cost": "14",
+  "notes": "Draft kept probe",
+  "alert": null,
+  "alertFocused": false
+ },
+ "readouts1": "BOARD 36 × 36 INSTRUCTURES 23GRID 1 INSNAP ONCAMERA ISO",
+ "boardSame": true,
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

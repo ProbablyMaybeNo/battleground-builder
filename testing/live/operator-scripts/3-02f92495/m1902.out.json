@@ -1,0 +1,115 @@
+{
+ "c1": {
+  "selected": "526edede-4847-4a17-9040-743b45d28afe",
+  "before": {
+   "summary": "3 runs · 1 workers · 3 ready",
+   "wins": "Only finished battles count as wins: none yet. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics.",
+   "runs": [
+    "Seed 1 · ready · 0 actions",
+    "Seed 2 · ready · 0 actions",
+    "Seed 3 · ready · 0 actions"
+   ]
+  },
+  "start": "pressed",
+  "poll": {
+   "trail": [
+    "Running 3 unfinished runs with up to 1 workers.",
+    "Queue finished. Review each outcome below."
+   ],
+   "final": "Queue finished. Review each outcome below."
+  },
+  "after": {
+   "summary": "3 runs · 1 workers · 1 finished, 2 stalled",
+   "wins": "Only finished battles count as wins: cyan: 1. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics.",
+   "runs": [
+    "Seed 1 · stalled · 53 actions",
+    "Seed 2 · finished · 84 actions",
+    "Seed 3 · stalled · 48 actions"
+   ]
+  },
+  "frozen": {
+   "batch": null,
+   "runs": []
+  }
+ },
+ "c2": {
+  "load": "pressed",
+  "save": "pressed",
+  "saveMsg": "Batch saved. Start it when ready. Queue finished. Review each outcome below.",
+  "selected": "594fd207-4fba-40e7-9b8a-994509f798f1",
+  "start": "pressed",
+  "running": {
+   "msg": "Running 3 unfinished runs with up to 1 workers.",
+   "runs": [
+    "Seed 11 · running · 19 actions",
+    "Seed 12 · ready · 0 actions",
+    "Seed 13 · ready · 0 actions"
+   ]
+  },
+  "cancel": "pressed",
+  "cancelMsg": "Stopped. Completed results and checkpoints are saved.",
+  "stopPoll": {
+   "trail": [
+    "Stopped. Completed results and checkpoints are saved."
+   ],
+   "final": "Stopped. Completed results and checkpoints are saved."
+  },
+  "afterCancel": {
+   "list": {
+    "summary": "3 runs · 1 workers · 1 cancelled, 2 ready",
+    "wins": "Only finished battles count as wins: none yet. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics.",
+    "runs": [
+     "Seed 11 · cancelled · 24 actions",
+     "Seed 12 · ready · 0 actions",
+     "Seed 13 · ready · 0 actions"
+    ]
+   },
+   "stored": {
+    "batch": null,
+    "runs": []
+   }
+  },
+  "resume": "pressed",
+  "resumeMsg": "Running 3 unfinished runs with up to 1 workers."
+ },
+ "c3": {
+  "editor": "QA M19-02 edit during batch 36x36 s23",
+  "midMsg": null,
+  "sel": "594fd207-4fba-40e7-9b8a-994509f798f1",
+  "poll": {
+   "trail": [
+    "Running 3 unfinished runs with up to 1 workers.",
+    "Queue finished. Review each outcome below."
+   ],
+   "final": "Queue finished. Review each outcome below."
+  },
+  "list": {
+   "summary": "3 runs · 1 workers · 1 failed, 2 stalled",
+   "wins": "Only finished battles count as wins: none yet. Failed runs can be retried; capped, stalled and unsupported runs retain their diagnostics.",
+   "runs": [
+    "Seed 11 · stalled · 51 actions",
+    "Seed 12 · stalled · 77 actions",
+    "Seed 13 · failed · 80 actions"
+   ]
+  },
+  "stored": {
+   "batch": null,
+   "runs": []
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

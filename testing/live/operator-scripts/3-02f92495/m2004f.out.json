@@ -1,0 +1,68 @@
+{
+ "stop": "no live battle",
+ "c5": {
+  "teamsBefore": [
+   "Faction team0 units · 0 points [on]",
+   "Team Alpha4 units · 90 points / 100 [on]",
+   "Team Bravo4 units · 90 points / 100",
+   "QA Squad Team4 units · 154 points",
+   "QA Squad Team Copy6 units · 184 points / 100",
+   "Designer Red1 units · 0 points",
+   "Designer Blue1 units · 0 points"
+  ],
+  "teamsAfter": [
+   "Faction team0 units · 0 points",
+   "Team Alpha4 units · 90 points / 100"
+  ],
+  "name": "set",
+  "begin": "pressed",
+  "brand": "BATTLE SETUP",
+  "rosterBefore": [
+   "Team AlphaAlpha Leader · Reserve",
+   "Team AlphaAlpha Trooper · Reserve",
+   "Team AlphaAlpha Trooper · Reserve",
+   "Team AlphaAlpha Scout · Reserve"
+  ],
+  "deploy": [
+   "Designer Striker: no roster row",
+   "Designer Warden: no roster row"
+  ],
+  "rosterAfter": [
+   "Team AlphaAlpha Leader · Reserve",
+   "Team AlphaAlpha Trooper · Reserve",
+   "Team AlphaAlpha Trooper · Reserve",
+   "Team AlphaAlpha Scout · Reserve"
+  ],
+  "rulesView": "pressed",
+  "rules": {
+   "turn": "chosen Whole team",
+   "attack": "unavailable",
+   "health": "chosen Designer Vigour",
+   "objective": "unavailable",
+   "points": "unavailable",
+   "seed": "set"
+  },
+  "rulesRead": {
+   "Turn structure": "Whole team",
+   "Attack mechanic": "Use default attack",
+   "Hacking mechanic": "Use default hack",
+   "Health stat": "Designer Vigour",
+   "Armor stat": "No armor stat",
+   "Movement stat": "No movement stat",
+   "Objective": "No objective selected",
+   "Points to win": "1",
+   "Round limit": "6",
+   "Damage": "1",
+   "Seed": "7"
+  },
+  "start": "pressed",
+  "startMsgs": [
+   "Place every model before starting the battle."
+  ],
+  "live": {
+   "brand": "BATTLE SETUP",
+   "header": null,
+   "live": null
+  }
+ }
+}

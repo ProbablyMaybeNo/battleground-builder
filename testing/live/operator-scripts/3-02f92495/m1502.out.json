@@ -1,0 +1,176 @@
+{
+ "c1": {
+  "attacks": [
+   {
+    "a": "^Bravo Scout #8 ",
+    "t": "^Alpha Scout #4 ",
+    "unitBefore": "Bravo Scout / HP 3 / actions 2/2 AP",
+    "unitAfter": "Bravo Scout / HP 3 / actions 1/2 AP",
+    "latest": [
+     "Bravo Scout spends 1 AP; 1 remaining.",
+     "Range 1.00 inches; cover 0%.",
+     "Distance 1.00 inches (chebyshev measurement).",
+     "Target is within range.",
+     "At least one measured sight line is clear.",
+     "Range modifier 0.",
+     "Target: Alpha Scout / Team Alpha.",
+     "The attack check failed.",
+     "original rolls: [2, 3]",
+     "rerolls: [[2], [3]]",
+     "explosions: []",
+     "selection kept: [2, 3]",
+     "pool cancellation: 0",
+     "comparison: score 5, margin -3, success False",
+     "critical: False",
+     "rules: 0 applied",
+     "Seeded dice: 2, 3; score 5; failure."
+    ],
+    "message": [
+     "attack resolved."
+    ]
+   },
+   {
+    "a": "^Bravo Scout #8 ",
+    "t": "^Alpha Scout #4 ",
+    "unitBefore": "Bravo Scout / HP 3 / actions 1/2 AP",
+    "unitAfter": "Bravo Scout / HP 3 / actions 0/2 AP",
+    "latest": [
+     "Bravo Scout spends 1 AP; 0 remaining.",
+     "Range 1.00 inches; cover 0%.",
+     "Distance 1.00 inches (chebyshev measurement).",
+     "Target is within range.",
+     "At least one measured sight line is clear.",
+     "Range modifier 0.",
+     "Target: Alpha Scout / Team Alpha.",
+     "Hit for 0 damage (armor 2, penetration 0).",
+     "original rolls: [4, 5]",
+     "rerolls: [[4], [5]]",
+     "explosions: []",
+     "selection kept: [4, 5]",
+     "pool cancellation: 0",
+     "comparison: score 9, margin 1, success True",
+     "critical: False",
+     "rules: 0 applied",
+     "Seeded dice: 4, 5; score 9; success."
+    ],
+    "message": [
+     "attack resolved."
+    ]
+   }
+  ],
+  "targetOptions": [
+   "Choose enemy",
+   "Alpha Leader #1 / Team Alpha",
+   "Alpha Trooper #2 / Team Alpha",
+   "Alpha Trooper #3 / Team Alpha",
+   "Alpha Scout #4 / Team Alpha"
+  ]
+ },
+ "c2": {
+  "withAp": {
+   "unit": "Bravo Trooper / HP 3 / actions 1/2 AP",
+   "table": {
+    "summary": "Action costs · 1 AP available",
+    "rows": [
+     "Movement | 1 | None | Affordable",
+     "Ranged attack | 1 | None | Affordable",
+     "Melee attack | 1 | None | Affordable",
+     "Hacking | 1 | None | Affordable",
+     "Terrain interaction | 1 | None | Affordable",
+     "Objective capture | 1 | None | Affordable",
+     "Damage terrain | 1 | None | Affordable"
+    ],
+    "hint": "Costs are per attempt. Range, target and turn rules also apply. End the turn or activation if no affordable action remains."
+   }
+  },
+  "noAp": {
+   "unit": "Bravo Scout / HP 3 / actions 0/2 AP",
+   "table": {
+    "summary": "Action costs · 0 AP available",
+    "rows": [
+     "Movement | 1 | None | Insufficient AP/resources",
+     "Ranged attack | 1 | None | Insufficient AP/resources",
+     "Melee attack | 1 | None | Insufficient AP/resources",
+     "Hacking | 1 | None | Insufficient AP/resources",
+     "Terrain interaction | 1 | None | Insufficient AP/resources",
+     "Objective capture | 1 | None | Insufficient AP/resources",
+     "Damage terrain | 1 | None | Insufficient AP/resources"
+    ],
+    "hint": "Costs are per attempt. Range, target and turn rules also apply. End the turn or activation if no affordable action remains."
+   },
+   "ranged": "disabled",
+   "melee": "disabled"
+  },
+  "otherTeam": {
+   "unit": "Alpha Leader / HP 2 / actions 0/2 AP",
+   "ranged": "disabled"
+  },
+  "meleeBefore": {
+   "unit": "Bravo Trooper / HP 3 / actions 1/2 AP",
+   "latest": "Latest event / attack resolved."
+  },
+  "melee": {
+   "unit": "Bravo Trooper / HP 3 / actions 1/2 AP",
+   "messages": [
+    "Attack requires a clear sight line and a valid range band."
+   ],
+   "latest": "Latest event / attack resolved."
+  }
+ },
+ "c3": {
+  "alpha": [
+   "BATTLE / ROUND 1",
+   [
+    "Team Alpha",
+    "playing"
+   ],
+   {
+    "summary": "Latest event / Turn ended.",
+    "details": [
+     "Team example.bravo.team ended its turn.",
+     "Team example.alpha.team began its turn."
+    ]
+   }
+  ],
+  "alphaUnit": "Alpha Leader / HP 2 / actions 2/2 AP",
+  "bravoWaiting": "Bravo Trooper / HP 3 / actions 0/2 AP",
+  "round2": [
+   "BATTLE / ROUND 2",
+   [
+    "Team Bravo",
+    "playing"
+   ],
+   {
+    "summary": "Latest event / Turn ended.",
+    "details": [
+     "Team example.alpha.team ended its turn.",
+     "Team example.bravo.team began its turn."
+    ]
+   }
+  ],
+  "bravoUnit": "Bravo Trooper / HP 3 / actions 2/2 AP"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

@@ -1,0 +1,650 @@
+{
+ "steps": [
+  {
+   "label": "Rename",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-04-0001-after.png",
+   "element": {
+    "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+    "name": "QA window",
+    "type": "window",
+    "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+    "x": 2.5,
+    "y": 4,
+    "side": "south",
+    "floor": 1,
+    "width": 1
+   },
+   "inspector": {
+    "title": "Structure element",
+    "popupName": null,
+    "name": "QA window",
+    "floor": "1",
+    "back": "Building 01",
+    "lines": [
+     "Element type: window",
+     "Edge: south",
+     "Local position: 2.5, 4″"
+    ],
+    "actions": [
+     "Save element",
+     "Delete"
+    ]
+   },
+   "ui": {
+    "notice": "Board updated",
+    "badge": "SELECT"
+   }
+  },
+  {
+   "label": "Floor",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-04-0002-after.png",
+   "element": {
+    "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+    "name": "QA window",
+    "type": "window",
+    "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+    "x": 2.5,
+    "y": 4,
+    "side": "south",
+    "floor": 2,
+    "width": 1
+   },
+   "inspector": {
+    "title": "Structure element",
+    "popupName": null,
+    "name": "QA window",
+    "floor": "2",
+    "back": "Building 01",
+    "lines": [
+     "Element type: window",
+     "Edge: south",
+     "Local position: 2.5, 4″"
+    ],
+    "actions": [
+     "Save element",
+     "Delete"
+    ]
+   },
+   "ui": {
+    "notice": "Board updated",
+    "badge": "SELECT"
+   }
+  },
+  {
+   "label": "Back-link",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-04-0003-after.png",
+   "inspector": {
+    "title": "Structure",
+    "popupName": "Building 01",
+    "name": "Building 01",
+    "floor": null,
+    "back": null,
+    "lines": [],
+    "actions": [
+     "Duplicate",
+     "Delete"
+    ]
+   }
+  },
+  {
+   "label": "Reposition on edge",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-04-0004-after.png",
+   "element": {
+    "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+    "name": "QA window",
+    "type": "window",
+    "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+    "x": 1.5,
+    "y": 0,
+    "side": "north",
+    "floor": 2,
+    "width": 1
+   },
+   "idsSame": true,
+   "ui": {
+    "notice": "QA window repositioned",
+    "badge": "SELECT"
+   }
+  },
+  {
+   "label": "Cancel edge reposition",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-04-0005-after.png",
+   "element": {
+    "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+    "name": "QA window",
+    "type": "window",
+    "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+    "x": 1.5,
+    "y": 0,
+    "side": "north",
+    "floor": 2,
+    "width": 1
+   },
+   "ui": {
+    "notice": "Placement cancelled. Previously placed elements are unchanged.",
+    "badge": "SELECT"
+   }
+  },
+  {
+   "label": "Reposition inside",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-04-0006-after.png",
+   "element": {
+    "id": "10ee5b70-a439-4f0c-87f1-58780462d79e",
+    "name": "Wall",
+    "type": "wall",
+    "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+    "x": 3,
+    "y": 2,
+    "side": "north",
+    "floor": 1,
+    "width": 3,
+    "placement": "interior"
+   },
+   "openings": [
+    "7aa20046@3,2",
+    "86a04b25@4,2",
+    "5586db15@2,2"
+   ],
+   "ui": {
+    "notice": "Wall repositioned",
+    "badge": "SELECT"
+   }
+  },
+  {
+   "label": "Cancel inside reposition",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-04-0007-after.png",
+   "element": {
+    "id": "10ee5b70-a439-4f0c-87f1-58780462d79e",
+    "name": "Wall",
+    "type": "wall",
+    "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+    "x": 3,
+    "y": 2,
+    "side": "north",
+    "floor": 1,
+    "width": 3,
+    "placement": "interior"
+   },
+   "ui": {
+    "notice": "Placement cancelled. Previously placed elements are unchanged.",
+    "badge": "SELECT"
+   }
+  },
+  {
+   "label": "Save element",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-04-0008-after.png",
+   "save": {
+    "savedBefore": {
+     "name": "Outpost / Sector 07",
+     "structures": 9,
+     "elements": 8,
+     "equalsDraft": false
+    },
+    "savedAfter": {
+     "name": "Untitled sector",
+     "structures": 23,
+     "elements": 12,
+     "equalsDraft": true
+    },
+    "notice": "QA window saved in this browser. You can add another element or close the building.",
+    "inspector": {
+     "title": "Structure",
+     "popupName": "Building 01",
+     "name": "Building 01",
+     "floor": null,
+     "back": null,
+     "lines": [],
+     "actions": [
+      "Duplicate",
+      "Delete"
+     ]
+    },
+    "countsSame": true
+   }
+  },
+  {
+   "label": "Delete element",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M09-04-0009-after.png",
+   "del": {
+    "clicked": true,
+    "removed": [
+     "6a2de1b8"
+    ],
+    "added": 0,
+    "counts": {
+     "structures": 23,
+     "elements": 11,
+     "markers": 2
+    },
+    "hostPresent": true,
+    "notice": "1 selected object deleted",
+    "inspectorOpen": false
+   }
+  }
+ ],
+ "preflight": {
+  "camera": "TOP",
+  "spot": [
+   {
+    "X": 6.2,
+    "Y": 9.2,
+    "got": [
+     6,
+     9
+    ],
+    "ok": true
+   },
+   {
+    "X": 7.8,
+    "Y": 10.8,
+    "got": [
+     7,
+     10
+    ],
+    "ok": true
+   },
+   {
+    "X": 8.2,
+    "Y": 11.2,
+    "got": [
+     8,
+     11
+    ],
+    "ok": true
+   }
+  ],
+  "rowE": {
+   "index": 6,
+   "text": "WindowFloor 1 · south",
+   "clicked": true
+  },
+  "inspectorE": {
+   "title": "Structure element",
+   "popupName": null,
+   "name": "Window",
+   "floor": "1",
+   "back": "Building 01",
+   "lines": [
+    "Element type: window",
+    "Edge: south",
+    "Local position: 2.5, 4″"
+   ],
+   "actions": [
+    "Save element",
+    "Delete"
+   ]
+  },
+  "rowW": {
+   "index": 2,
+   "text": "WallFloor 1 · north",
+   "clicked": true
+  },
+  "rowD": {
+   "index": 8,
+   "text": "DoorwayFloor 1 · east",
+   "clicked": true
+  },
+  "inspectorD": {
+   "title": "Structure element",
+   "popupName": null,
+   "name": "Doorway",
+   "floor": "1",
+   "back": "Building 01",
+   "lines": [
+    "Element type: doorway",
+    "Edge: east",
+    "Local position: 6, 0.5″"
+   ],
+   "actions": [
+    "Save element",
+    "Delete"
+   ]
+  },
+  "probes": {
+   "Name textarea": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Floor input": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "back-link": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Reposition on edge": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Save element": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Delete": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Reposition inside": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  }
+ },
+ "start": {
+  "counts": {
+   "structures": 23,
+   "elements": 12,
+   "markers": 2
+  },
+  "E": "Window [3c7b22ce] edge south floor 1 at local 2.5,4",
+  "W": "Wall [10ee5b70] interior north floor 1 at local 3,3",
+  "D": "Doorway [6a2de1b8] edge east floor 1 at local 6,0.5",
+  "saved": {
+   "name": "Outpost / Sector 07",
+   "structures": 9,
+   "elements": 8,
+   "equalsDraft": false
+  }
+ },
+ "openE": {
+  "index": 6,
+  "text": "WindowFloor 1 · south",
+  "clicked": true
+ },
+ "renamed": {
+  "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+  "name": "QA window",
+  "type": "window",
+  "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+  "x": 2.5,
+  "y": 4,
+  "side": "south",
+  "floor": 1,
+  "width": 1
+ },
+ "floored": {
+  "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+  "name": "QA window",
+  "type": "window",
+  "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+  "x": 2.5,
+  "y": 4,
+  "side": "south",
+  "floor": 2,
+  "width": 1
+ },
+ "backText": "Building 01",
+ "afterBack": {
+  "title": "Structure",
+  "popupName": "Building 01",
+  "name": "Building 01",
+  "floor": null,
+  "back": null,
+  "lines": [],
+  "actions": [
+   "Duplicate",
+   "Delete"
+  ]
+ },
+ "check1": {
+  "name": true,
+  "floor": true,
+  "count": true,
+  "back": true
+ },
+ "openE2": {
+  "index": 6,
+  "text": "QA windowFloor 2 · south",
+  "clicked": true
+ },
+ "edgeArmed": {
+  "notice": "Preview the new position, then click to relocate this element.",
+  "badge": "ATTACH ELEMENT/ window"
+ },
+ "edgePreview": "CLICK TO PLACEFloor 2",
+ "edgeMoved": {
+  "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+  "name": "QA window",
+  "type": "window",
+  "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+  "x": 1.5,
+  "y": 0,
+  "side": "north",
+  "floor": 2,
+  "width": 1
+ },
+ "edgeIdsSame": true,
+ "edgeCancelPreview": "CLICK TO PLACEFloor 2",
+ "edgeCancelMid": {
+  "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+  "name": "QA window",
+  "type": "window",
+  "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+  "x": 1.5,
+  "y": 0,
+  "side": "north",
+  "floor": 2,
+  "width": 1
+ },
+ "edgeAfterCancel": {
+  "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+  "name": "QA window",
+  "type": "window",
+  "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+  "x": 1.5,
+  "y": 0,
+  "side": "north",
+  "floor": 2,
+  "width": 1
+ },
+ "edgeCancelNotice": "Placement cancelled. Previously placed elements are unchanged.",
+ "edgeCancelBadge": "SELECT",
+ "openW": {
+  "index": 2,
+  "text": "WallFloor 1 · north",
+  "clicked": true
+ },
+ "insideArmed": {
+  "notice": "Preview the new position, then click to relocate this element.",
+  "badge": "ATTACH ELEMENT/ wall"
+ },
+ "insidePreview": "CLICK TO PLACEFloor 1 · 3″ · 0°",
+ "wallMoved": {
+  "id": "10ee5b70-a439-4f0c-87f1-58780462d79e",
+  "name": "Wall",
+  "type": "wall",
+  "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+  "x": 3,
+  "y": 2,
+  "side": "north",
+  "floor": 1,
+  "width": 3,
+  "placement": "interior"
+ },
+ "wallIdsSame": true,
+ "openingsAfter": [
+  "7aa20046@3,2",
+  "86a04b25@4,2",
+  "5586db15@2,2"
+ ],
+ "insideCancelPreview": "CLICK TO PLACEFloor 1 · 3″ · 0°",
+ "wallAfterCancel": {
+  "id": "10ee5b70-a439-4f0c-87f1-58780462d79e",
+  "name": "Wall",
+  "type": "wall",
+  "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+  "x": 3,
+  "y": 2,
+  "side": "north",
+  "floor": 1,
+  "width": 3,
+  "placement": "interior"
+ },
+ "insideCancelNotice": "Placement cancelled. Previously placed elements are unchanged.",
+ "check2": {
+  "edgeMoved": true,
+  "edgeCancel": true,
+  "wallMoved": true,
+  "wallCancel": true
+ },
+ "openE3": {
+  "index": 6,
+  "text": "QA windowFloor 2 · north",
+  "clicked": true
+ },
+ "savedBefore": {
+  "name": "Outpost / Sector 07",
+  "structures": 9,
+  "elements": 8,
+  "equalsDraft": false
+ },
+ "save": {
+  "savedBefore": {
+   "name": "Outpost / Sector 07",
+   "structures": 9,
+   "elements": 8,
+   "equalsDraft": false
+  },
+  "savedAfter": {
+   "name": "Untitled sector",
+   "structures": 23,
+   "elements": 12,
+   "equalsDraft": true
+  },
+  "notice": "QA window saved in this browser. You can add another element or close the building.",
+  "inspector": {
+   "title": "Structure",
+   "popupName": "Building 01",
+   "name": "Building 01",
+   "floor": null,
+   "back": null,
+   "lines": [],
+   "actions": [
+    "Duplicate",
+    "Delete"
+   ]
+  },
+  "countsSame": true
+ },
+ "openD": {
+  "index": 8,
+  "text": "DoorwayFloor 1 · east",
+  "clicked": true
+ },
+ "deleteTarget": {
+  "title": "Structure element",
+  "popupName": null,
+  "name": "Doorway",
+  "floor": "1",
+  "back": "Building 01",
+  "lines": [
+   "Element type: doorway",
+   "Edge: east",
+   "Local position: 6, 0.5″"
+  ],
+  "actions": [
+   "Save element",
+   "Delete"
+  ]
+ },
+ "deleteClicked": true,
+ "del": {
+  "clicked": true,
+  "removed": [
+   "6a2de1b8"
+  ],
+  "added": 0,
+  "counts": {
+   "structures": 23,
+   "elements": 11,
+   "markers": 2
+  },
+  "hostPresent": true,
+  "notice": "1 selected object deleted",
+  "inspectorOpen": false
+ },
+ "check3": {
+  "saveReturns": true,
+  "saveWrites": true,
+  "deleteOnly": true
+ },
+ "diagnostics": [],
+ "final": {
+  "counts": {
+   "structures": 23,
+   "elements": 11,
+   "markers": 2
+  },
+  "E": "QA window [3c7b22ce] edge north floor 2 at local 1.5,0",
+  "W": "Wall [10ee5b70] interior north floor 1 at local 3,2"
+ },
+ "interactions": [
+  {
+   "n": 1,
+   "label": "Open the south-edge Window from Attached elements and rename it \"QA window\"",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Set the QA window's Floor field to 2",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Click the \"Building 01\" back-link at the top of the element inspector",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Open the QA window, choose \"Reposition on edge\", and click Building 01's north edge",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "Choose \"Reposition on edge\" again, preview on the west edge, then press Cancel placement",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Open the interior wall, choose \"Reposition inside\", and click one inch north of its current line",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Choose \"Reposition inside\" again, preview nearer the north face, then press Cancel placement",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 8,
+   "label": "Open the QA window and press Save element",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 9,
+   "label": "Open the east-edge Doorway at local 6,0.5 and press Delete",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

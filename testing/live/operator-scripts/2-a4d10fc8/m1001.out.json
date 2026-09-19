@@ -1,0 +1,600 @@
+{
+ "steps": [
+  {
+   "label": "Objects panel",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-01-0001-after.png",
+   "state": {
+    "panelOpen": true,
+    "counts": {
+     "Objective": "00",
+     "Terminal": "01",
+     "Point of interest": "01",
+     "Loot cache": "00",
+     "Deployment zone": "00"
+    },
+    "pressed": [],
+    "tabs": [
+     "Add=true",
+     "On board 2=false"
+    ],
+    "diameterField": [],
+    "badge": "SELECT",
+    "notice": "Workspace ready. Open Board to start a blank sector.",
+    "objects": "25",
+    "label": null
+   }
+  },
+  {
+   "label": "3 × 3″RELEASE TO PLACE",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-01-0002-after.png",
+   "key": "objective",
+   "armed": {
+    "badge": "PLACE OBJECT/ objective",
+    "pressed": [
+     "Objective"
+    ],
+    "field": [
+     "3"
+    ]
+   },
+   "made": [
+    {
+     "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+     "type": "objective",
+     "name": "Objective",
+     "x": 8,
+     "y": 30,
+     "w": 3,
+     "d": 3,
+     "color": "#ff9867"
+    }
+   ],
+   "notice": "Objective placed",
+   "countBefore": "00",
+   "countAfter": "01",
+   "tabs": [
+    "Add=true",
+    "On board 3=false"
+   ],
+   "objectsBefore": "25",
+   "objectsAfter": "26"
+  },
+  {
+   "label": "1 × 1″RELEASE TO PLACE",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-01-0003-after.png",
+   "key": "terminal",
+   "armed": {
+    "badge": "PLACE OBJECT/ terminal",
+    "pressed": [
+     "Terminal"
+    ],
+    "field": []
+   },
+   "made": [
+    {
+     "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+     "type": "terminal",
+     "name": "Terminal",
+     "x": 13,
+     "y": 31,
+     "w": 1,
+     "d": 1,
+     "color": "#61ddd9"
+    }
+   ],
+   "notice": "Terminal placed",
+   "countBefore": "01",
+   "countAfter": "02",
+   "tabs": [
+    "Add=true",
+    "On board 4=false"
+   ],
+   "objectsBefore": "26",
+   "objectsAfter": "27"
+  },
+  {
+   "label": "1 × 1″RELEASE TO PLACE",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-01-0004-after.png",
+   "key": "poi",
+   "armed": {
+    "badge": "PLACE OBJECT/ poi",
+    "pressed": [
+     "Point of interest"
+    ],
+    "field": []
+   },
+   "made": [
+    {
+     "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+     "type": "poi",
+     "name": "Point of interest",
+     "x": 15,
+     "y": 31,
+     "w": 1,
+     "d": 1,
+     "color": "#c9b6fa"
+    }
+   ],
+   "notice": "Point of interest placed",
+   "countBefore": "01",
+   "countAfter": "02",
+   "tabs": [
+    "Add=true",
+    "On board 5=false"
+   ],
+   "objectsBefore": "27",
+   "objectsAfter": "28"
+  },
+  {
+   "label": "1 × 1″RELEASE TO PLACE",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-01-0005-after.png",
+   "key": "loot",
+   "armed": {
+    "badge": "PLACE OBJECT/ loot",
+    "pressed": [
+     "Loot cache"
+    ],
+    "field": []
+   },
+   "made": [
+    {
+     "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+     "type": "loot",
+     "name": "Loot cache",
+     "x": 17,
+     "y": 31,
+     "w": 1,
+     "d": 1,
+     "color": "#d4dc83"
+    }
+   ],
+   "notice": "Loot cache placed",
+   "countBefore": "00",
+   "countAfter": "01",
+   "tabs": [
+    "Add=true",
+    "On board 6=false"
+   ],
+   "objectsBefore": "28",
+   "objectsAfter": "29"
+  },
+  {
+   "label": "Deployment zone",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-01-0006-after.png",
+   "made": [
+    {
+     "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+     "type": "deployment",
+     "name": "Deployment zone",
+     "x": 20,
+     "y": 30,
+     "w": 5,
+     "d": 3,
+     "color": "#82c9ab"
+    }
+   ],
+   "notice": "Deployment zone placed",
+   "armed": {
+    "panelOpen": true,
+    "counts": {
+     "Objective": "01",
+     "Terminal": "02",
+     "Point of interest": "02",
+     "Loot cache": "01",
+     "Deployment zone": "00"
+    },
+    "pressed": [
+     "Deployment zone"
+    ],
+    "tabs": [
+     "Add=true",
+     "On board 6=false"
+    ],
+    "diameterField": [],
+    "badge": "PLACE OBJECT/ deployment",
+    "notice": "Loot cache placed",
+    "objects": "29",
+    "label": null
+   },
+   "countBefore": "00",
+   "countAfter": "01"
+  },
+  {
+   "label": "3 × 3″OVERLAP / OUTSIDE BOARD",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-01-0007-after.png",
+   "made": [],
+   "notice": "Keep markers inside the board.",
+   "armedNotice": "Deployment zone placed",
+   "countBefore": "01",
+   "countAfter": "01"
+  },
+  {
+   "label": "Exit place mode",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-01-0008-after.png",
+   "badge": "SELECT",
+   "total": 7,
+   "added": 5
+  }
+ ],
+ "preflight": {
+  "camera": "TOP",
+  "spot": [
+   {
+    "X": 8.5,
+    "Y": 30.5,
+    "got": [
+     8,
+     30
+    ],
+    "ok": true
+   },
+   {
+    "X": 24.5,
+    "Y": 32.5,
+    "got": [
+     24,
+     32
+    ],
+    "ok": true
+   },
+   {
+    "X": 13.5,
+    "Y": 31.5,
+    "got": [
+     13,
+     31
+    ],
+    "ok": true
+   },
+   {
+    "X": 35.5,
+    "Y": 13.5,
+    "got": [
+     35,
+     13
+    ],
+    "ok": true
+   }
+  ],
+  "probes": {
+   "Objective": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Terminal": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Point of interest": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Loot cache": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Deployment zone": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "toolbar Select": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  },
+  "state": {
+   "panelOpen": true,
+   "counts": {
+    "Objective": "00",
+    "Terminal": "01",
+    "Point of interest": "01",
+    "Loot cache": "00",
+    "Deployment zone": "00"
+   },
+   "pressed": [],
+   "tabs": [
+    "Add=true",
+    "On board 2=false"
+   ],
+   "diameterField": [],
+   "badge": "SELECT",
+   "notice": "Workspace ready. Open Board to start a blank sector.",
+   "objects": "25",
+   "label": null
+  }
+ },
+ "fieldBySituation": [
+  {
+   "situation": "Select mode",
+   "field": []
+  },
+  {
+   "situation": "Place + Objective",
+   "field": [
+    "3"
+   ]
+  },
+  {
+   "situation": "Place + Terminal",
+   "field": []
+  },
+  {
+   "situation": "Place + Point of interest",
+   "field": []
+  },
+  {
+   "situation": "Place + Loot cache",
+   "field": []
+  },
+  {
+   "situation": "Place + Deployment zone",
+   "field": []
+  }
+ ],
+ "placed": [
+  {
+   "key": "objective",
+   "armed": {
+    "badge": "PLACE OBJECT/ objective",
+    "pressed": [
+     "Objective"
+    ],
+    "field": [
+     "3"
+    ]
+   },
+   "label": "3 × 3″RELEASE TO PLACE",
+   "made": [
+    {
+     "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+     "type": "objective",
+     "name": "Objective",
+     "x": 8,
+     "y": 30,
+     "w": 3,
+     "d": 3,
+     "color": "#ff9867"
+    }
+   ],
+   "notice": "Objective placed",
+   "countBefore": "00",
+   "countAfter": "01",
+   "tabs": [
+    "Add=true",
+    "On board 3=false"
+   ],
+   "objectsBefore": "25",
+   "objectsAfter": "26"
+  },
+  {
+   "key": "terminal",
+   "armed": {
+    "badge": "PLACE OBJECT/ terminal",
+    "pressed": [
+     "Terminal"
+    ],
+    "field": []
+   },
+   "label": "1 × 1″RELEASE TO PLACE",
+   "made": [
+    {
+     "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+     "type": "terminal",
+     "name": "Terminal",
+     "x": 13,
+     "y": 31,
+     "w": 1,
+     "d": 1,
+     "color": "#61ddd9"
+    }
+   ],
+   "notice": "Terminal placed",
+   "countBefore": "01",
+   "countAfter": "02",
+   "tabs": [
+    "Add=true",
+    "On board 4=false"
+   ],
+   "objectsBefore": "26",
+   "objectsAfter": "27"
+  },
+  {
+   "key": "poi",
+   "armed": {
+    "badge": "PLACE OBJECT/ poi",
+    "pressed": [
+     "Point of interest"
+    ],
+    "field": []
+   },
+   "label": "1 × 1″RELEASE TO PLACE",
+   "made": [
+    {
+     "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+     "type": "poi",
+     "name": "Point of interest",
+     "x": 15,
+     "y": 31,
+     "w": 1,
+     "d": 1,
+     "color": "#c9b6fa"
+    }
+   ],
+   "notice": "Point of interest placed",
+   "countBefore": "01",
+   "countAfter": "02",
+   "tabs": [
+    "Add=true",
+    "On board 5=false"
+   ],
+   "objectsBefore": "27",
+   "objectsAfter": "28"
+  },
+  {
+   "key": "loot",
+   "armed": {
+    "badge": "PLACE OBJECT/ loot",
+    "pressed": [
+     "Loot cache"
+    ],
+    "field": []
+   },
+   "label": "1 × 1″RELEASE TO PLACE",
+   "made": [
+    {
+     "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+     "type": "loot",
+     "name": "Loot cache",
+     "x": 17,
+     "y": 31,
+     "w": 1,
+     "d": 1,
+     "color": "#d4dc83"
+    }
+   ],
+   "notice": "Loot cache placed",
+   "countBefore": "00",
+   "countAfter": "01",
+   "tabs": [
+    "Add=true",
+    "On board 6=false"
+   ],
+   "objectsBefore": "28",
+   "objectsAfter": "29"
+  }
+ ],
+ "check1": [
+  {
+   "key": "objective",
+   "ok": true
+  },
+  {
+   "key": "terminal",
+   "ok": true
+  },
+  {
+   "key": "poi",
+   "ok": true
+  },
+  {
+   "key": "loot",
+   "ok": true
+  }
+ ],
+ "zoneLabel": "5 × 3″RELEASE TO PLACE",
+ "zone": {
+  "made": [
+   {
+    "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+    "type": "deployment",
+    "name": "Deployment zone",
+    "x": 20,
+    "y": 30,
+    "w": 5,
+    "d": 3,
+    "color": "#82c9ab"
+   }
+  ],
+  "notice": "Deployment zone placed",
+  "armed": {
+   "panelOpen": true,
+   "counts": {
+    "Objective": "01",
+    "Terminal": "02",
+    "Point of interest": "02",
+    "Loot cache": "01",
+    "Deployment zone": "00"
+   },
+   "pressed": [
+    "Deployment zone"
+   ],
+   "tabs": [
+    "Add=true",
+    "On board 6=false"
+   ],
+   "diameterField": [],
+   "badge": "PLACE OBJECT/ deployment",
+   "notice": "Loot cache placed",
+   "objects": "29",
+   "label": null
+  },
+  "countBefore": "00",
+  "countAfter": "01"
+ },
+ "edgeLabel": "3 × 3″OVERLAP / OUTSIDE BOARD",
+ "edge": {
+  "made": [],
+  "notice": "Keep markers inside the board.",
+  "armedNotice": "Deployment zone placed",
+  "label": "3 × 3″OVERLAP / OUTSIDE BOARD",
+  "countBefore": "01",
+  "countAfter": "01"
+ },
+ "exit": {
+  "badge": "SELECT",
+  "total": 7,
+  "added": 5
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "Open Objects on the Add view in Select mode",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Choose Objective and click board cell 8,30",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Choose Terminal and click board cell 13,31",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Choose Point of interest and click board cell 15,31",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "Choose Loot cache and click board cell 17,31",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Choose Deployment zone and left-drag from cell 20,30 to 24,32",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Choose Objective and click the last column at cell 35,13",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 8,
+   "label": "Press the toolbar Select button to leave Place mode",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

@@ -1,0 +1,616 @@
+{
+ "steps": [
+  {
+   "label": "Categories",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-01-0001-after.png",
+   "categories": [
+    {
+     "name": "Units",
+     "key": "units",
+     "pressed": [
+      "Units"
+     ],
+     "counts": [
+      "Units 0",
+      "Teams 0",
+      "Equipment 0",
+      "Stats 0",
+      "Factions 0"
+     ],
+     "visible": [
+      "library-units"
+     ],
+     "hint": "No units yet. Use + to add one."
+    },
+    {
+     "name": "Teams",
+     "key": "teams",
+     "pressed": [
+      "Teams"
+     ],
+     "counts": [
+      "Units 0",
+      "Teams 0",
+      "Equipment 0",
+      "Stats 0",
+      "Factions 0"
+     ],
+     "visible": [
+      "library-teams"
+     ],
+     "hint": "No teams yet. Use + to add one."
+    },
+    {
+     "name": "Equipment",
+     "key": "equipment",
+     "pressed": [
+      "Equipment"
+     ],
+     "counts": [
+      "Units 0",
+      "Teams 0",
+      "Equipment 0",
+      "Stats 0",
+      "Factions 0"
+     ],
+     "visible": [
+      "library-equipment"
+     ],
+     "hint": "No equipment yet. Use + to add one."
+    },
+    {
+     "name": "Stats",
+     "key": "stats",
+     "pressed": [
+      "Stats"
+     ],
+     "counts": [
+      "Units 0",
+      "Teams 0",
+      "Equipment 0",
+      "Stats 0",
+      "Factions 0"
+     ],
+     "visible": [
+      "library-stats"
+     ],
+     "hint": "No stats yet. Use + to add one."
+    },
+    {
+     "name": "Factions",
+     "key": "factions",
+     "pressed": [
+      "Factions"
+     ],
+     "counts": [
+      "Units 0",
+      "Teams 0",
+      "Equipment 0",
+      "Stats 0",
+      "Factions 0"
+     ],
+     "visible": [
+      "library-factions"
+     ],
+     "hint": "No factions yet. Use + to add one."
+    }
+   ]
+  },
+  {
+   "label": "Setup stats",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-01-0002-after.png",
+   "setup": {
+    "names": [
+     "Search alpha",
+     "Search beta"
+    ],
+    "library": {
+     "stats": [
+      "Search alpha 0-5",
+      "Search beta 0-5"
+     ],
+     "factions": 0,
+     "profiles": 0,
+     "teams": 0,
+     "equipment": 0
+    },
+    "status": [
+     "Content library saved."
+    ],
+    "dialog": null
+   }
+  },
+  {
+   "label": "Search on Enter",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-01-0003-after.png",
+   "whileTyping": [
+    "Search alpha",
+    "Search beta"
+   ],
+   "afterEnter": [
+    "Search alpha"
+   ]
+  },
+  {
+   "label": "Search on blur",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-01-0004-after.png",
+   "typing": [
+    "Search alpha"
+   ],
+   "afterBlur": [
+    "Search beta"
+   ]
+  },
+  {
+   "label": "No matches",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-01-0005-after.png",
+   "noMatch": {
+    "names": [],
+    "hint": "No matches. Clear the search to see all items."
+   }
+  },
+  {
+   "label": "Per-category queries",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-01-0006-after.png",
+   "statsBack": {
+    "open": true,
+    "cats": [
+     {
+      "name": "Units",
+      "count": "0",
+      "pressed": "false"
+     },
+     {
+      "name": "Teams",
+      "count": "0",
+      "pressed": "false"
+     },
+     {
+      "name": "Equipment",
+      "count": "0",
+      "pressed": "false"
+     },
+     {
+      "name": "Stats",
+      "count": "2",
+      "pressed": "true"
+     },
+     {
+      "name": "Factions",
+      "count": "0",
+      "pressed": "false"
+     }
+    ],
+    "visible": [
+     "library-stats"
+    ],
+    "hint": null,
+    "names": [
+     "Search alpha"
+    ],
+    "search": "alpha",
+    "dialog": null,
+    "status": [
+     "Content library saved."
+    ]
+   },
+   "factionsFirst": "",
+   "factionsBack": "fac"
+  },
+  {
+   "label": "Cleanup",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-01-0007-after.png",
+   "cleared": {
+    "search": "",
+    "names": [
+     "Search alpha",
+     "Search beta"
+    ]
+   }
+  }
+ ],
+ "preflight": {
+  "library": null,
+  "dialogAfterClose": null,
+  "libraryAfterProbe": null,
+  "view": {
+   "open": true,
+   "cats": [
+    {
+     "name": "Units",
+     "count": "0",
+     "pressed": "false"
+    },
+    {
+     "name": "Teams",
+     "count": "0",
+     "pressed": "false"
+    },
+    {
+     "name": "Equipment",
+     "count": "0",
+     "pressed": "false"
+    },
+    {
+     "name": "Stats",
+     "count": "0",
+     "pressed": "true"
+    },
+    {
+     "name": "Factions",
+     "count": "0",
+     "pressed": "false"
+    }
+   ],
+   "visible": [
+    "library-stats"
+   ],
+   "hint": "No stats yet. Use + to add one.",
+   "names": [],
+   "search": "",
+   "dialog": null,
+   "status": []
+  },
+  "probes": {
+   "Units": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Teams": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Equipment": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Stats": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Factions": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "search": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "newStat": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "dialog": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "statName": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "minimum": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "maximum": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "save": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "close": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  }
+ },
+ "categories": [
+  {
+   "name": "Units",
+   "key": "units",
+   "pressed": [
+    "Units"
+   ],
+   "counts": [
+    "Units 0",
+    "Teams 0",
+    "Equipment 0",
+    "Stats 0",
+    "Factions 0"
+   ],
+   "visible": [
+    "library-units"
+   ],
+   "hint": "No units yet. Use + to add one."
+  },
+  {
+   "name": "Teams",
+   "key": "teams",
+   "pressed": [
+    "Teams"
+   ],
+   "counts": [
+    "Units 0",
+    "Teams 0",
+    "Equipment 0",
+    "Stats 0",
+    "Factions 0"
+   ],
+   "visible": [
+    "library-teams"
+   ],
+   "hint": "No teams yet. Use + to add one."
+  },
+  {
+   "name": "Equipment",
+   "key": "equipment",
+   "pressed": [
+    "Equipment"
+   ],
+   "counts": [
+    "Units 0",
+    "Teams 0",
+    "Equipment 0",
+    "Stats 0",
+    "Factions 0"
+   ],
+   "visible": [
+    "library-equipment"
+   ],
+   "hint": "No equipment yet. Use + to add one."
+  },
+  {
+   "name": "Stats",
+   "key": "stats",
+   "pressed": [
+    "Stats"
+   ],
+   "counts": [
+    "Units 0",
+    "Teams 0",
+    "Equipment 0",
+    "Stats 0",
+    "Factions 0"
+   ],
+   "visible": [
+    "library-stats"
+   ],
+   "hint": "No stats yet. Use + to add one."
+  },
+  {
+   "name": "Factions",
+   "key": "factions",
+   "pressed": [
+    "Factions"
+   ],
+   "counts": [
+    "Units 0",
+    "Teams 0",
+    "Equipment 0",
+    "Stats 0",
+    "Factions 0"
+   ],
+   "visible": [
+    "library-factions"
+   ],
+   "hint": "No factions yet. Use + to add one."
+  }
+ ],
+ "check1": [
+  {
+   "name": "Units",
+   "ok": true
+  },
+  {
+   "name": "Teams",
+   "ok": true
+  },
+  {
+   "name": "Equipment",
+   "ok": true
+  },
+  {
+   "name": "Stats",
+   "ok": true
+  },
+  {
+   "name": "Factions",
+   "ok": true
+  }
+ ],
+ "setup": {
+  "names": [
+   "Search alpha",
+   "Search beta"
+  ],
+  "library": {
+   "stats": [
+    "Search alpha 0-5",
+    "Search beta 0-5"
+   ],
+   "factions": 0,
+   "profiles": 0,
+   "teams": 0,
+   "equipment": 0
+  },
+  "status": [
+   "Content library saved."
+  ],
+  "dialog": null
+ },
+ "whileTyping": [
+  "Search alpha",
+  "Search beta"
+ ],
+ "afterEnter": [
+  "Search alpha"
+ ],
+ "betaTyping": [
+  "Search alpha"
+ ],
+ "afterBlur": [
+  "Search beta"
+ ],
+ "noMatch": {
+  "names": [],
+  "hint": "No matches. Clear the search to see all items."
+ },
+ "statsSet": {
+  "open": true,
+  "cats": [
+   {
+    "name": "Units",
+    "count": "0",
+    "pressed": "false"
+   },
+   {
+    "name": "Teams",
+    "count": "0",
+    "pressed": "false"
+   },
+   {
+    "name": "Equipment",
+    "count": "0",
+    "pressed": "false"
+   },
+   {
+    "name": "Stats",
+    "count": "2",
+    "pressed": "true"
+   },
+   {
+    "name": "Factions",
+    "count": "0",
+    "pressed": "false"
+   }
+  ],
+  "visible": [
+   "library-stats"
+  ],
+  "hint": null,
+  "names": [
+   "Search alpha"
+  ],
+  "search": "alpha",
+  "dialog": null,
+  "status": [
+   "Content library saved."
+  ]
+ },
+ "factionsFirst": "",
+ "statsBack": {
+  "open": true,
+  "cats": [
+   {
+    "name": "Units",
+    "count": "0",
+    "pressed": "false"
+   },
+   {
+    "name": "Teams",
+    "count": "0",
+    "pressed": "false"
+   },
+   {
+    "name": "Equipment",
+    "count": "0",
+    "pressed": "false"
+   },
+   {
+    "name": "Stats",
+    "count": "2",
+    "pressed": "true"
+   },
+   {
+    "name": "Factions",
+    "count": "0",
+    "pressed": "false"
+   }
+  ],
+  "visible": [
+   "library-stats"
+  ],
+  "hint": null,
+  "names": [
+   "Search alpha"
+  ],
+  "search": "alpha",
+  "dialog": null,
+  "status": [
+   "Content library saved."
+  ]
+ },
+ "factionsBack": "fac",
+ "cleared": {
+  "search": "",
+  "names": [
+   "Search alpha",
+   "Search beta"
+  ]
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "Open Library and choose Units, Teams, Equipment, Stats and Factions in turn",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Setup: in Stats, create \"Search alpha\" (0-5) and \"Search beta\" (0-5) through New stat",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Type \"alpha\" into Search library without pressing Enter, then press Enter",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Type \"beta\" into Search library, then move focus away with Tab",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "Search Stats for \"zzz\" and press Enter",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "With Stats searching \"alpha\", switch to Factions, search \"fac\", then go back to Stats and Factions again",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Clean up: clear the Factions and Stats searches",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

@@ -1,0 +1,775 @@
+{
+ "steps": [
+  {
+   "label": "Create profile",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-01-0001-after.png",
+   "saved": {
+    "id": "unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+    "name": "QA Ranger",
+    "stats": {
+     "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+     "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+     "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+     "example.stat.health": 7,
+     "example.stat.armor": 2,
+     "example.stat.move": 5
+    },
+    "baseDiameter": 1,
+    "silhouette": 1,
+    "color": "#68e8ee",
+    "factionId": "example.alpha",
+    "baseShape": "circle",
+    "facing": 0,
+    "tags": [
+     "scout",
+     "infantry"
+    ],
+    "slots": {},
+    "loadout": [],
+    "baseCost": 15
+   }
+  },
+  {
+   "label": "Row summary and read-back",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-01-0002-after.png",
+   "row": {
+    "name": "QA Ranger",
+    "summary": "15 pts",
+    "pressed": "true"
+   },
+   "preview": {
+    "label": "QA Ranger details",
+    "lines": [
+     "Base cost: 15 pts",
+     "Search alpha: 0",
+     "Vitality: 1",
+     "Range test: -1000000",
+     "Health: 7",
+     "Armor: 2",
+     "Move: 5"
+    ]
+   },
+   "reopened": {
+    "title": "Edit Unit",
+    "name": "QA Ranger",
+    "faction": "Alpha",
+    "tags": "scout, infantry",
+    "cost": "15",
+    "shape": "circle",
+    "diameter": "1",
+    "width": null,
+    "depth": null,
+    "silhouette": "1",
+    "facing": "0",
+    "color": "#68e8ee",
+    "health": "7",
+    "armor": "2",
+    "move": "5",
+    "alert": null
+   }
+  },
+  {
+   "label": "Rectangle token",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-01-0003-after.png",
+   "rect": {
+    "id": "unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+    "name": "QA Ranger",
+    "stats": {
+     "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+     "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+     "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+     "example.stat.health": 7,
+     "example.stat.armor": 2,
+     "example.stat.move": 5
+    },
+    "baseDiameter": 2,
+    "silhouette": 2.5,
+    "color": "#ff8800",
+    "factionId": "example.alpha",
+    "baseShape": "rectangle",
+    "baseDepth": 1.5,
+    "facing": 90,
+    "tags": [
+     "scout",
+     "infantry"
+    ],
+    "slots": {},
+    "loadout": [],
+    "baseCost": 15
+   }
+  },
+  {
+   "label": "Back to circle",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-01-0004-after.png",
+   "circle": {
+    "id": "unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+    "name": "QA Ranger",
+    "stats": {
+     "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+     "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+     "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+     "example.stat.health": 7,
+     "example.stat.armor": 2,
+     "example.stat.move": 5
+    },
+    "baseDiameter": 1.3,
+    "silhouette": 2.5,
+    "color": "#ff8800",
+    "factionId": "example.alpha",
+    "baseShape": "circle",
+    "facing": 90,
+    "tags": [
+     "scout",
+     "infantry"
+    ],
+    "slots": {},
+    "loadout": [],
+    "baseCost": 15
+   }
+  },
+  {
+   "label": "Duplicate",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-01-0005-after.png",
+   "copy": {
+    "id": "unit-f96ba5ee-3a2e-4868-80cb-9509dbd4215c",
+    "name": "QA Ranger Copy",
+    "stats": {
+     "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+     "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+     "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+     "example.stat.health": 7,
+     "example.stat.armor": 2,
+     "example.stat.move": 5
+    },
+    "baseDiameter": 1.3,
+    "silhouette": 2.5,
+    "color": "#ff8800",
+    "factionId": "example.alpha",
+    "baseShape": "circle",
+    "facing": 90,
+    "tags": [
+     "scout",
+     "infantry"
+    ],
+    "slots": {},
+    "loadout": [],
+    "baseCost": 15
+   },
+   "dialog": {
+    "title": "Edit Unit",
+    "name": "QA Ranger Copy",
+    "faction": "Alpha",
+    "tags": "scout, infantry",
+    "cost": "15",
+    "shape": "circle",
+    "diameter": "1.3",
+    "width": null,
+    "depth": null,
+    "silhouette": "2.5",
+    "facing": "90",
+    "color": "#ff8800",
+    "health": "7",
+    "armor": "2",
+    "move": "5",
+    "alert": null
+   }
+  },
+  {
+   "label": "Edit copy",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-01-0006-after.png",
+   "copy": {
+    "id": "unit-f96ba5ee-3a2e-4868-80cb-9509dbd4215c",
+    "name": "QA Ranger Copy",
+    "stats": {
+     "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+     "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+     "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+     "example.stat.health": 3,
+     "example.stat.armor": 2,
+     "example.stat.move": 5
+    },
+    "baseDiameter": 1.3,
+    "silhouette": 2.5,
+    "color": "#ff8800",
+    "factionId": "example.alpha",
+    "baseShape": "circle",
+    "facing": 90,
+    "tags": [
+     "veteran"
+    ],
+    "slots": {},
+    "loadout": [],
+    "baseCost": 99
+   },
+   "original": {
+    "id": "unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+    "name": "QA Ranger",
+    "stats": {
+     "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+     "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+     "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+     "example.stat.health": 7,
+     "example.stat.armor": 2,
+     "example.stat.move": 5
+    },
+    "baseDiameter": 1.3,
+    "silhouette": 2.5,
+    "color": "#ff8800",
+    "factionId": "example.alpha",
+    "baseShape": "circle",
+    "facing": 90,
+    "tags": [
+     "scout",
+     "infantry"
+    ],
+    "slots": {},
+    "loadout": [],
+    "baseCost": 15
+   }
+  }
+ ],
+ "preflight": {
+  "probes": {
+   "newUnit": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "textarea[aria-label=\"Profile name\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "select[aria-label=\"Unit faction\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "input[aria-label=\"Health\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "input[aria-label=\"Armor\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "input[aria-label=\"Move\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "input[aria-label=\"Unit tags\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "input[aria-label=\"Base point cost\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "select[aria-label=\"Base shape\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "input[aria-label=\"Base diameter\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "input[aria-label=\"Silhouette height\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "input[aria-label=\"Facing\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "input[aria-label=\"Token color\"]": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "save": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "close": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  }
+ },
+ "saved": {
+  "id": "unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+  "name": "QA Ranger",
+  "stats": {
+   "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+   "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+   "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+   "example.stat.health": 7,
+   "example.stat.armor": 2,
+   "example.stat.move": 5
+  },
+  "baseDiameter": 1,
+  "silhouette": 1,
+  "color": "#68e8ee",
+  "factionId": "example.alpha",
+  "baseShape": "circle",
+  "facing": 0,
+  "tags": [
+   "scout",
+   "infantry"
+  ],
+  "slots": {},
+  "loadout": [],
+  "baseCost": 15
+ },
+ "savedView": {
+  "rows": [
+   {
+    "name": "Stat user",
+    "summary": "0 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Alpha Leader",
+    "summary": "20 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Alpha Trooper",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Alpha Scout",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Bravo Leader",
+    "summary": "20 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Bravo Trooper",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Bravo Scout",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "QA Ranger",
+    "summary": "15 pts",
+    "pressed": "true"
+   }
+  ],
+  "preview": {
+   "label": "QA Ranger details",
+   "lines": [
+    "Base cost: 15 pts",
+    "Search alpha: 0",
+    "Vitality: 1",
+    "Range test: -1000000",
+    "Health: 7",
+    "Armor: 2",
+    "Move: 5"
+   ]
+  },
+  "dialog": null,
+  "status": [
+   "Content library saved."
+  ]
+ },
+ "pressedBeforeClick": "true",
+ "detailsView": {
+  "rows": [
+   {
+    "name": "Stat user",
+    "summary": "0 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Alpha Leader",
+    "summary": "20 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Alpha Trooper",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Alpha Scout",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Bravo Leader",
+    "summary": "20 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Bravo Trooper",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Bravo Scout",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "QA Ranger",
+    "summary": "15 pts",
+    "pressed": "true"
+   }
+  ],
+  "preview": {
+   "label": "QA Ranger details",
+   "lines": [
+    "Base cost: 15 pts",
+    "Search alpha: 0",
+    "Vitality: 1",
+    "Range test: -1000000",
+    "Health: 7",
+    "Armor: 2",
+    "Move: 5"
+   ]
+  },
+  "dialog": null,
+  "status": [
+   "Content library saved."
+  ]
+ },
+ "reopened": {
+  "title": "Edit Unit",
+  "name": "QA Ranger",
+  "faction": "Alpha",
+  "tags": "scout, infantry",
+  "cost": "15",
+  "shape": "circle",
+  "diameter": "1",
+  "width": null,
+  "depth": null,
+  "silhouette": "1",
+  "facing": "0",
+  "color": "#68e8ee",
+  "health": "7",
+  "armor": "2",
+  "move": "5",
+  "alert": null
+ },
+ "row": {
+  "name": "QA Ranger",
+  "summary": "15 pts",
+  "pressed": "true"
+ },
+ "check1": {
+  "stored": true,
+  "row": true,
+  "details": true,
+  "readBack": true
+ },
+ "rectFields": {
+  "rows": [
+   {
+    "name": "Stat user",
+    "summary": "0 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Alpha Leader",
+    "summary": "20 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Alpha Trooper",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Alpha Scout",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Bravo Leader",
+    "summary": "20 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Bravo Trooper",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "Bravo Scout",
+    "summary": "10 pts",
+    "pressed": "false"
+   },
+   {
+    "name": "QA Ranger",
+    "summary": "15 pts",
+    "pressed": "true"
+   }
+  ],
+  "preview": {
+   "label": "QA Ranger details",
+   "lines": [
+    "Base cost: 15 pts",
+    "Search alpha: 0",
+    "Vitality: 1",
+    "Range test: -1000000",
+    "Health: 7",
+    "Armor: 2",
+    "Move: 5"
+   ]
+  },
+  "dialog": {
+   "title": "Edit Unit",
+   "name": "QA Ranger",
+   "faction": "Alpha",
+   "tags": "scout, infantry",
+   "cost": "15",
+   "shape": "rectangle",
+   "diameter": null,
+   "width": "1",
+   "depth": "1",
+   "silhouette": "1",
+   "facing": "0",
+   "color": "#68e8ee",
+   "health": "7",
+   "armor": "2",
+   "move": "5",
+   "alert": null
+  },
+  "status": [
+   "Content library saved."
+  ]
+ },
+ "facingHigh": "359",
+ "facingLow": "0",
+ "rect": {
+  "id": "unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+  "name": "QA Ranger",
+  "stats": {
+   "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+   "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+   "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+   "example.stat.health": 7,
+   "example.stat.armor": 2,
+   "example.stat.move": 5
+  },
+  "baseDiameter": 2,
+  "silhouette": 2.5,
+  "color": "#ff8800",
+  "factionId": "example.alpha",
+  "baseShape": "rectangle",
+  "baseDepth": 1.5,
+  "facing": 90,
+  "tags": [
+   "scout",
+   "infantry"
+  ],
+  "slots": {},
+  "loadout": [],
+  "baseCost": 15
+ },
+ "circleFields": {
+  "title": "Edit Unit",
+  "name": "QA Ranger",
+  "faction": "Alpha",
+  "tags": "scout, infantry",
+  "cost": "15",
+  "shape": "circle",
+  "diameter": "2",
+  "width": null,
+  "depth": null,
+  "silhouette": "2.5",
+  "facing": "90",
+  "color": "#ff8800",
+  "health": "7",
+  "armor": "2",
+  "move": "5",
+  "alert": null
+ },
+ "circle": {
+  "id": "unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+  "name": "QA Ranger",
+  "stats": {
+   "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+   "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+   "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+   "example.stat.health": 7,
+   "example.stat.armor": 2,
+   "example.stat.move": 5
+  },
+  "baseDiameter": 1.3,
+  "silhouette": 2.5,
+  "color": "#ff8800",
+  "factionId": "example.alpha",
+  "baseShape": "circle",
+  "facing": 90,
+  "tags": [
+   "scout",
+   "infantry"
+  ],
+  "slots": {},
+  "loadout": [],
+  "baseCost": 15
+ },
+ "check2": {
+  "rect": true,
+  "rectFields": true,
+  "facingLimits": true,
+  "circle": false
+ },
+ "copy": {
+  "id": "unit-f96ba5ee-3a2e-4868-80cb-9509dbd4215c",
+  "name": "QA Ranger Copy",
+  "stats": {
+   "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+   "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+   "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+   "example.stat.health": 7,
+   "example.stat.armor": 2,
+   "example.stat.move": 5
+  },
+  "baseDiameter": 1.3,
+  "silhouette": 2.5,
+  "color": "#ff8800",
+  "factionId": "example.alpha",
+  "baseShape": "circle",
+  "facing": 90,
+  "tags": [
+   "scout",
+   "infantry"
+  ],
+  "slots": {},
+  "loadout": [],
+  "baseCost": 15
+ },
+ "dupDialog": {
+  "title": "Edit Unit",
+  "name": "QA Ranger Copy",
+  "faction": "Alpha",
+  "tags": "scout, infantry",
+  "cost": "15",
+  "shape": "circle",
+  "diameter": "1.3",
+  "width": null,
+  "depth": null,
+  "silhouette": "2.5",
+  "facing": "90",
+  "color": "#ff8800",
+  "health": "7",
+  "armor": "2",
+  "move": "5",
+  "alert": null
+ },
+ "copyEdited": {
+  "id": "unit-f96ba5ee-3a2e-4868-80cb-9509dbd4215c",
+  "name": "QA Ranger Copy",
+  "stats": {
+   "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+   "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+   "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+   "example.stat.health": 3,
+   "example.stat.armor": 2,
+   "example.stat.move": 5
+  },
+  "baseDiameter": 1.3,
+  "silhouette": 2.5,
+  "color": "#ff8800",
+  "factionId": "example.alpha",
+  "baseShape": "circle",
+  "facing": 90,
+  "tags": [
+   "veteran"
+  ],
+  "slots": {},
+  "loadout": [],
+  "baseCost": 99
+ },
+ "originalAfter": {
+  "id": "unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+  "name": "QA Ranger",
+  "stats": {
+   "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+   "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+   "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+   "example.stat.health": 7,
+   "example.stat.armor": 2,
+   "example.stat.move": 5
+  },
+  "baseDiameter": 1.3,
+  "silhouette": 2.5,
+  "color": "#ff8800",
+  "factionId": "example.alpha",
+  "baseShape": "circle",
+  "facing": 90,
+  "tags": [
+   "scout",
+   "infantry"
+  ],
+  "slots": {},
+  "loadout": [],
+  "baseCost": 15
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "New Unit: name \"QA Ranger\", faction Alpha, Health 7, Armor 2, Move 5, tags \"scout, infantry, scout\", base cost 15, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Select the QA Ranger row to show its details, then reopen Edit to read back faction and tags",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Edit QA Ranger: Token appearance Rectangle 2 x 1.5, silhouette 2.5, facing 400 then -5 then 90, colour #ff8800, and Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Edit QA Ranger again, switch Base shape back to Circle with diameter 1.25, and Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "Select QA Ranger and press Duplicate in its details",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "In the copy's Edit dialog set base cost 99, Health 3 and tags \"veteran\", then Save",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:FAILED",
+  "3:PASSED"
+ ]
+}

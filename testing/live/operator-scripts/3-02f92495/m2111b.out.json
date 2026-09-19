@@ -1,0 +1,183 @@
+{
+ "c1": {
+  "leftTo": "BOARD EDITOR",
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "actor": "chosen Scout #1 / Cyan",
+  "dest": [
+   "set",
+   "set",
+   "set"
+  ],
+  "mode": "chosen Jump",
+  "preview": "JUMP PATH PREVIEW(5.0, 7.0, 0.0) → (10.0, 4.0, 0.0) · 5.83″ · 6 AP · landing valid",
+  "commit": "pressed",
+  "jump": {
+   "latest": "Latest event / Advanced movement jump processed.",
+   "details": [
+    "Overwatch opened at movement-path; 2 responder(s).",
+    "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+   ],
+   "msgs": [
+    "Advanced movement jump processed."
+   ],
+   "unit": "Scout / HP 3 / actions 14/14 AP",
+   "target": "Choose enemy"
+  },
+  "w0": null,
+  "log": [
+   "Round 1 / Initiative determined.Seed 42.Team cyan begins.",
+   "Round 1 / Initiative determined.",
+   "Seed 42.",
+   "Team cyan begins.",
+   "Round 1 / Advanced movement jump processed.Overwatch opened at movement-path; 2 responder(s).Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder.",
+   "Round 1 / Advanced movement jump processed.",
+   "Overwatch opened at movement-path; 2 responder(s).",
+   "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+  ]
+ },
+ "c2": {
+  "actor": "chosen Scout #1 / Cyan",
+  "start": {
+   "chosen": "Service rifle",
+   "options": [
+    "Service rifle",
+    "Medkit",
+    "Shield",
+    "Utility tool"
+   ],
+   "lines": [
+    "Charges / uses— · 0 used",
+    "Ammunition3 / 6",
+    "Cooldown0"
+   ],
+   "buttons": [
+    "Use item:enabled",
+    "Reload:enabled",
+    "Select:enabled"
+   ]
+  },
+  "rifle0": "chosen Service rifle",
+  "rifleBefore": {
+   "chosen": "Service rifle",
+   "options": [
+    "Service rifle",
+    "Medkit",
+    "Shield",
+    "Utility tool"
+   ],
+   "lines": [
+    "Charges / uses— · 0 used",
+    "Ammunition3 / 6",
+    "Cooldown0"
+   ],
+   "buttons": [
+    "Use item:enabled",
+    "Reload:enabled",
+    "Select:enabled"
+   ]
+  },
+  "medkit": "chosen Medkit",
+  "medkitBefore": {
+   "chosen": "Medkit",
+   "options": [
+    "Service rifle",
+    "Medkit",
+    "Shield",
+    "Utility tool"
+   ],
+   "lines": [
+    "Charges / uses2 · 0 used",
+    "Ammunition—",
+    "Cooldown0"
+   ],
+   "buttons": [
+    "Use item:enabled",
+    "Reload:disabled",
+    "Select:disabled"
+   ]
+  },
+  "use": "pressed",
+  "useEv": {
+   "latest": "Latest event / Advanced movement jump processed.",
+   "details": [
+    "Overwatch opened at movement-path; 2 responder(s).",
+    "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+   ],
+   "msgs": [
+    "Resolve the pending interrupt for amber:unit:1:amber-scout first."
+   ],
+   "unit": "Scout / HP 3 / actions 14/14 AP",
+   "target": "Choose enemy"
+  },
+  "medkitAfter": {
+   "chosen": "Medkit",
+   "options": [
+    "Service rifle",
+    "Medkit",
+    "Shield",
+    "Utility tool"
+   ],
+   "lines": [
+    "Charges / uses2 · 0 used",
+    "Ammunition—",
+    "Cooldown0"
+   ],
+   "buttons": [
+    "Use item:enabled",
+    "Reload:disabled",
+    "Select:disabled"
+   ]
+  },
+  "rifle1": "chosen Service rifle",
+  "rifleAfter": {
+   "chosen": "Service rifle",
+   "options": [
+    "Service rifle",
+    "Medkit",
+    "Shield",
+    "Utility tool"
+   ],
+   "lines": [
+    "Charges / uses— · 0 used",
+    "Ammunition3 / 6",
+    "Cooldown0"
+   ],
+   "buttons": [
+    "Use item:enabled",
+    "Reload:enabled",
+    "Select:enabled"
+   ]
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  }
+ ]
+}

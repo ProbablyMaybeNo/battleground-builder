@@ -1,0 +1,328 @@
+{
+ "steps": [
+  {
+   "label": "create",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-03-0001-after.png",
+   "saved": {
+    "kind": "armor",
+    "cost": 12.5,
+    "slot": "body",
+    "slotCost": 1.5,
+    "requiredTags": [
+     "infantry",
+     "scout"
+    ],
+    "tags": [
+     "kit",
+     "qa"
+    ],
+    "modifiers": {
+     "Health": 2,
+     "Armor": 1,
+     "Move": -0.5
+    },
+    "notes": "QA notes: issued to scouts only.",
+    "weapon": null
+   },
+   "panel": {
+    "dialog": null,
+    "status": [
+     "Content library saved."
+    ],
+    "panelAlert": [],
+    "rows": [
+     "File test gear | equipment",
+     "Training rifle | weapon",
+     "Light armor | armor",
+     "Field kit | equipment",
+     "QA Kit | armor"
+    ],
+    "preview": [
+     "QA Kit",
+     "Type: armor",
+     "Health: +2",
+     "Armor: +1",
+     "Move: -0.5"
+    ]
+   }
+  },
+  {
+   "label": "kind weapon",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-03-0002-after.png"
+  },
+  {
+   "label": "kind equipment",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-03-0003-after.png"
+  },
+  {
+   "label": "kind ability",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-03-0004-after.png"
+  },
+  {
+   "label": "kind status",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-03-0005-after.png"
+  },
+  {
+   "label": "kind skill",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-03-0006-after.png"
+  },
+  {
+   "label": "refuse delete",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M12-03-0007-after.png",
+   "refusal": {
+    "alerts": [
+     "This equipment is used by a unit profile. Remove it from the loadout first."
+    ],
+    "rows": [
+     "File test gear | equipment",
+     "Training rifle | weapon",
+     "Light armor | armor",
+     "Field kit | equipment",
+     "QA Kit | skill"
+    ],
+    "unchanged": true,
+    "equipment": [
+     "File test gear",
+     "Training rifle",
+     "Light armor",
+     "Field kit",
+     "QA Kit"
+    ],
+    "loadout": [
+     "Light armor x2"
+    ],
+    "focus": "Delete Light armor"
+   }
+  }
+ ],
+ "beforeSave": {
+  "title": "New Equipment",
+  "name": "QA Kit",
+  "cost": "12.5",
+  "kind": "armor",
+  "slot": "body",
+  "slotCost": "1.5",
+  "required": "infantry, scout",
+  "tags": "kit, qa",
+  "modifiers": [
+   "Search alpha modifier=0",
+   "Vitality modifier=0",
+   "Range test modifier=0",
+   "Health modifier=2",
+   "Armor modifier=1",
+   "Move modifier=-0.5"
+  ],
+  "notes": "QA notes: issued to scouts only.",
+  "weaponSection": false,
+  "configureWeapon": false
+ },
+ "saved": {
+  "kind": "armor",
+  "cost": 12.5,
+  "slot": "body",
+  "slotCost": 1.5,
+  "requiredTags": [
+   "infantry",
+   "scout"
+  ],
+  "tags": [
+   "kit",
+   "qa"
+  ],
+  "modifiers": {
+   "Health": 2,
+   "Armor": 1,
+   "Move": -0.5
+  },
+  "notes": "QA notes: issued to scouts only.",
+  "weapon": null
+ },
+ "kinds": [
+  {
+   "kind": "armor",
+   "stored": "armor",
+   "row": "QA Kit | armor",
+   "type": "Type: armor"
+  },
+  {
+   "kind": "weapon",
+   "stored": "weapon",
+   "row": "QA Kit | weapon",
+   "type": "Type: weapon",
+   "dialog": null,
+   "alerts": [],
+   "status": [
+    "Content library saved."
+   ],
+   "weapon": null,
+   "weaponUi": {
+    "section": false,
+    "configure": true
+   },
+   "othersIntact": true
+  },
+  {
+   "kind": "equipment",
+   "stored": "equipment",
+   "row": "QA Kit | equipment",
+   "type": "Type: equipment",
+   "dialog": null,
+   "alerts": [],
+   "status": [
+    "Content library saved."
+   ],
+   "weapon": null,
+   "weaponUi": {
+    "section": false,
+    "configure": false
+   },
+   "othersIntact": true
+  },
+  {
+   "kind": "ability",
+   "stored": "ability",
+   "row": "QA Kit | ability",
+   "type": "Type: ability",
+   "dialog": null,
+   "alerts": [],
+   "status": [
+    "Content library saved."
+   ],
+   "weapon": null,
+   "weaponUi": {
+    "section": false,
+    "configure": false
+   },
+   "othersIntact": true
+  },
+  {
+   "kind": "status",
+   "stored": "status",
+   "row": "QA Kit | status",
+   "type": "Type: status",
+   "dialog": null,
+   "alerts": [],
+   "status": [
+    "Content library saved."
+   ],
+   "weapon": null,
+   "weaponUi": {
+    "section": false,
+    "configure": false
+   },
+   "othersIntact": true
+  },
+  {
+   "kind": "skill",
+   "stored": "skill",
+   "row": "QA Kit | skill",
+   "type": "Type: skill",
+   "dialog": null,
+   "alerts": [],
+   "status": [
+    "Content library saved."
+   ],
+   "weapon": null,
+   "weaponUi": {
+    "section": false,
+    "configure": false
+   },
+   "othersIntact": true
+  }
+ ],
+ "reopened": {
+  "title": "Edit Equipment",
+  "name": "QA Kit",
+  "cost": "12.5",
+  "kind": "armor",
+  "slot": "body",
+  "slotCost": "1.5",
+  "required": "infantry, scout",
+  "tags": "kit, qa",
+  "modifiers": [
+   "Search alpha modifier=0",
+   "Vitality modifier=0",
+   "Range test modifier=0",
+   "Health modifier=2",
+   "Armor modifier=1",
+   "Move modifier=-0.5"
+  ],
+  "notes": "QA notes: issued to scouts only.",
+  "weaponSection": false,
+  "configureWeapon": false
+ },
+ "refusal": {
+  "alerts": [
+   "This equipment is used by a unit profile. Remove it from the loadout first."
+  ],
+  "rows": [
+   "File test gear | equipment",
+   "Training rifle | weapon",
+   "Light armor | armor",
+   "Field kit | equipment",
+   "QA Kit | skill"
+  ],
+  "unchanged": true,
+  "equipment": [
+   "File test gear",
+   "Training rifle",
+   "Light armor",
+   "Field kit",
+   "QA Kit"
+  ],
+  "loadout": [
+   "Light armor x2"
+  ],
+  "focus": "Delete Light armor"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "New equipment \"QA Kit\": cost 12.5, kind armor, slo",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Edit QA Kit, set Catalog kind to weapon, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Edit QA Kit, set Catalog kind to equipment, then S",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Edit QA Kit, set Catalog kind to ability, then Sav",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "Edit QA Kit, set Catalog kind to status, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Edit QA Kit, set Catalog kind to skill, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Delete Light armor, which QA Ranger Copy's loadout",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

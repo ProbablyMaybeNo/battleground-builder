@@ -1,0 +1,222 @@
+{
+ "board": {
+  "structures": 23,
+  "elements": 11,
+  "markers": 8
+ },
+ "mech0": [
+  "Opposed check",
+  "Roll-under check",
+  "Success-counting pool",
+  "Summed roll-over"
+ ],
+ "s1": {
+  "dialog": null,
+  "library": {
+   "entries": [
+    "Opposed check | 1d6 + 0 · Head to head",
+    "Roll-under check | 1d6 + 0 · Target 4",
+    "Success-counting pool | 5d6 + 0 · 3 successes",
+    "Summed roll-over | 2d6 + 0 · Target 8"
+   ],
+   "resume": false,
+   "status": [
+    "Board connected: 23 structures, 11 elements, 8 board objects."
+   ],
+   "alert": [],
+   "empty": null
+  },
+  "panelResult": null
+ },
+ "opened": {
+  "dialog": {
+   "title": "New mechanic",
+   "views": [
+    "Definition*",
+    "Advanced",
+    "Test"
+   ],
+   "status": [],
+   "alert": null,
+   "alertFocused": false,
+   "result": null,
+   "distribution": null
+  },
+  "library": null,
+  "panelResult": null
+ },
+ "views": {
+  "Advanced": {
+   "nav": [
+    "Definition",
+    "Advanced*",
+    "Test"
+   ],
+   "controls": [
+    "Advanced mechanics enabled"
+   ]
+  },
+  "Test": {
+   "nav": [
+    "Definition",
+    "Advanced",
+    "Test*"
+   ],
+   "controls": [
+    "Random seed",
+    "Test mechanic",
+    "Distribution trials",
+    "Run dice distribution"
+   ]
+  },
+  "Definition": {
+   "nav": [
+    "Definition*",
+    "Advanced",
+    "Test"
+   ],
+   "controls": [
+    "Mechanic name",
+    "Die sides",
+    "Dice count",
+    "Combine dice",
+    "Modifier",
+    "Goal",
+    "Target number",
+    "Acting unit for check",
+    "Target unit for check",
+    "Add stat binding",
+    "Reroll onesReroll each natural 1 once",
+    "Explode maximumOne extra die per maximum; no chain"
+   ]
+  }
+ },
+ "typed": {
+  "name": "QA draft check",
+  "sides": "8",
+  "count": "2"
+ },
+ "s3": {
+  "dialog": null,
+  "library": {
+   "entries": [
+    "Opposed check | 1d6 + 0 · Head to head",
+    "Roll-under check | 1d6 + 0 · Target 4",
+    "Success-counting pool | 5d6 + 0 · 3 successes",
+    "Summed roll-over | 2d6 + 0 · Target 8"
+   ],
+   "resume": true,
+   "status": [],
+   "alert": [],
+   "empty": null
+  },
+  "panelResult": null
+ },
+ "mechAfterClose": [
+  "Opposed check",
+  "Roll-under check",
+  "Success-counting pool",
+  "Summed roll-over"
+ ],
+ "resumed": {
+  "state": {
+   "dialog": {
+    "title": "Edit mechanic",
+    "views": [
+     "Definition*",
+     "Advanced",
+     "Test"
+    ],
+    "status": [],
+    "alert": null,
+    "alertFocused": false,
+    "result": null,
+    "distribution": null
+   },
+   "library": null,
+   "panelResult": null
+  },
+  "fields": {
+   "name": "QA draft check",
+   "sides": "8",
+   "count": "2"
+  }
+ },
+ "empty": {
+  "dialog": null,
+  "library": {
+   "entries": [],
+   "resume": false,
+   "status": [],
+   "alert": [],
+   "empty": "No mechanics yet. Create a check, test it, then use it in battle rules.Example: 2d6 + Strength ≥ 8"
+  },
+  "panelResult": null
+ },
+ "emptyMech": 0,
+ "back": {
+  "board": {
+   "structures": 23,
+   "elements": 11,
+   "markers": 8
+  },
+  "mech": [
+   "Opposed check",
+   "Roll-under check",
+   "Success-counting pool",
+   "Summed roll-over"
+  ],
+  "url": "http://127.0.0.1:5231/"
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-18T21:09:12.618Z",
+   "mission": "M13-01"
+  },
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-18T21:09:18.828Z",
+   "mission": "M13-01"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

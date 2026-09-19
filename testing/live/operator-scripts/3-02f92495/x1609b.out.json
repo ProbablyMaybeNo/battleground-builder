@@ -1,0 +1,176 @@
+{
+ "end1": "pressed -> BATTLE / ROUND 1 / Amber / playing",
+ "end2": "pressed -> BATTLE / ROUND 2 / Cyan / playing",
+ "unit": "Scout / HP 2 / actions 14/14 AP",
+ "where": {
+  "units": [
+   "cyan1@12,4,0",
+   "cyan2@none",
+   "amber1@16,2,0",
+   "amber2@14,4,0"
+  ],
+  "lastCheck": {
+   "seq": 21,
+   "summary": "interruptChoice processed.",
+   "success": false,
+   "score": 7,
+   "target": {
+    "op": ">=",
+    "value": 8
+   }
+  }
+ },
+ "forced": [
+  {
+   "f": "push",
+   "preview": "Push destination 16.0, 4.0, 0.0",
+   "apply": "pressed",
+   "ev": [
+    "Push moved amber:unit:2:amber-scout 2 inches."
+   ],
+   "msgs": [
+    "STATUS: forcedMove processed."
+   ],
+   "passes": [],
+   "where": [
+    "cyan1@12,4,0",
+    "cyan2@none",
+    "amber1@16,2,0",
+    "amber2@16,4,0"
+   ]
+  },
+  {
+   "f": "retreat",
+   "preview": "Forced movement stops at the board edge. outside",
+   "apply": "disabled",
+   "ev": [
+    "Push moved amber:unit:2:amber-scout 2 inches."
+   ],
+   "msgs": [
+    "STATUS: Battle saved with turns, dice log and live state."
+   ],
+   "passes": [],
+   "where": [
+    "cyan1@12,4,0",
+    "cyan2@none",
+    "amber1@16,2,0",
+    "amber2@16,4,0"
+   ]
+  }
+ ],
+ "moves": [
+  {
+   "mode": "flight",
+   "dest": [
+    13,
+    6
+   ],
+   "preview": "FLIGHT PATH PREVIEW(12.0, 4.0, 0.0) → (13.0, 6.0, 0.0) · 2.24″ · 3 AP · landing valid",
+   "commit": "pressed",
+   "ev": [
+    "Overwatch opened at movement-path; 2 responder(s).",
+    "Original movement is paused at path point 1 of 1; 3 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+   ],
+   "msgs": [
+    "STATUS: Advanced movement flight processed."
+   ],
+   "passes": [
+    {
+     "done": "^Scout #3 Pass:pressed",
+     "ev": [
+      "Movement remains paused for amber:unit:2:amber-scout."
+     ]
+    },
+    {
+     "done": "^Scout #4 Pass:pressed",
+     "ev": [
+      "Original movement revalidated and resumed from the saved path point; its saved manual dice were used once."
+     ]
+    }
+   ],
+   "unit": "Scout / HP 2 / actions 10/14 AP",
+   "where": {
+    "units": [
+     "cyan1@13,6,0",
+     "cyan2@none",
+     "amber1@16,2,0",
+     "amber2@16,4,0"
+    ],
+    "lastCheck": {
+     "seq": 21,
+     "summary": "interruptChoice processed.",
+     "success": false,
+     "score": 7,
+     "target": {
+      "op": ">=",
+      "value": 8
+     }
+    }
+   }
+  },
+  {
+   "mode": "climb",
+   "dest": [
+    13,
+    7.5
+   ],
+   "preview": "CLIMB PATH PREVIEW(13.0, 6.0, 0.0) → (13.0, 7.5, 0.0) · 1.50″ · 2 AP · landing valid",
+   "commit": "pressed",
+   "ev": [
+    "Overwatch opened at movement-path; 2 responder(s).",
+    "Original movement is paused at path point 1 of 1; 2 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+   ],
+   "msgs": [
+    "STATUS: Advanced movement climb processed."
+   ],
+   "passes": [
+    {
+     "done": "^Scout #3 Pass:pressed",
+     "ev": [
+      "Movement remains paused for amber:unit:2:amber-scout."
+     ]
+    },
+    {
+     "done": "^Scout #4 Pass:pressed",
+     "ev": [
+      "Original movement revalidated and resumed from the saved path point; its saved manual dice were used once."
+     ]
+    }
+   ],
+   "unit": "Scout / HP 2 / actions 8/14 AP",
+   "where": {
+    "units": [
+     "cyan1@13,6,0",
+     "cyan2@none",
+     "amber1@16,2,0",
+     "amber2@16,4,0"
+    ],
+    "lastCheck": {
+     "seq": 37,
+     "summary": "interruptChoice processed.",
+     "success": false,
+     "score": 4,
+     "target": {
+      "op": ">=",
+      "value": 8
+     }
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "interactions": [
+  "1:ok",
+  "2:ok",
+  "3:ok",
+  "4:ok",
+  "5:ok",
+  "6:ok",
+  "7:ok",
+  "8:ok",
+  "9:ok",
+  "10:ok",
+  "11:ok",
+  "12:ok"
+ ]
+}

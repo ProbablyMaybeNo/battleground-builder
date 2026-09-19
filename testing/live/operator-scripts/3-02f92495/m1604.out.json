@@ -1,0 +1,424 @@
+{
+ "c1": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "before": {
+   "unit": {
+    "value": "Scout / cyan / cyan:unit:2:relay-scout",
+    "options": [
+     "Scout / cyan / cyan:unit:2:relay-scout"
+    ]
+   },
+   "zone": {
+    "value": "Reinforcement entry",
+    "options": [
+     "Reinforcement entry"
+    ]
+   },
+   "fields": [
+    "2.5",
+    "2.5",
+    "0"
+   ],
+   "hints": [
+    "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+    "Legal reserve entry position.",
+    "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+   ],
+   "buttons": [
+    "Pick reserve position on board:enabled",
+    "Confirm reserve deployment:enabled",
+    "Attempt automatic reserve entry:enabled"
+   ]
+  },
+  "arm": "pressed",
+  "armed": {
+   "unit": {
+    "value": "Scout / cyan / cyan:unit:2:relay-scout",
+    "options": [
+     "Scout / cyan / cyan:unit:2:relay-scout"
+    ]
+   },
+   "zone": {
+    "value": "Reinforcement entry",
+    "options": [
+     "Reinforcement entry"
+    ]
+   },
+   "fields": [
+    "2.5",
+    "2.5",
+    "0"
+   ],
+   "hints": [
+    "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+    "Click the board to preview entry; then confirm deployment.",
+    "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+   ],
+   "buttons": [
+    "Cancel reserve board pick:enabled",
+    "Confirm reserve deployment:disabled",
+    "Attempt automatic reserve entry:enabled"
+   ]
+  },
+  "picked": {
+   "unit": {
+    "value": "Scout / cyan / cyan:unit:2:relay-scout",
+    "options": [
+     "Scout / cyan / cyan:unit:2:relay-scout"
+    ]
+   },
+   "zone": {
+    "value": "Reinforcement entry",
+    "options": [
+     "Reinforcement entry"
+    ]
+   },
+   "fields": [
+    "12.5",
+    "5.5",
+    "0"
+   ],
+   "hints": [
+    "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+    "Keep the entire base inside the entry zone.",
+    "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+   ],
+   "buttons": [
+    "Pick reserve position on board:enabled",
+    "Confirm reserve deployment:disabled",
+    "Attempt automatic reserve entry:enabled"
+   ]
+  }
+ },
+ "c2": {
+  "out": {
+   "unit": {
+    "value": "Scout / cyan / cyan:unit:2:relay-scout",
+    "options": [
+     "Scout / cyan / cyan:unit:2:relay-scout"
+    ]
+   },
+   "zone": {
+    "value": "Reinforcement entry",
+    "options": [
+     "Reinforcement entry"
+    ]
+   },
+   "fields": [
+    "6",
+    "2.5",
+    "0"
+   ],
+   "hints": [
+    "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+    "Keep the entire base inside the entry zone.",
+    "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+   ],
+   "buttons": [
+    "Pick reserve position on board:enabled",
+    "Confirm reserve deployment:disabled",
+    "Attempt automatic reserve entry:enabled"
+   ]
+  },
+  "inside": {
+   "unit": {
+    "value": "Scout / cyan / cyan:unit:2:relay-scout",
+    "options": [
+     "Scout / cyan / cyan:unit:2:relay-scout"
+    ]
+   },
+   "zone": {
+    "value": "Reinforcement entry",
+    "options": [
+     "Reinforcement entry"
+    ]
+   },
+   "fields": [
+    "2.5",
+    "2.5",
+    "0"
+   ],
+   "hints": [
+    "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+    "Legal reserve entry position.",
+    "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+   ],
+   "buttons": [
+    "Pick reserve position on board:enabled",
+    "Confirm reserve deployment:enabled",
+    "Attempt automatic reserve entry:enabled"
+   ]
+  },
+  "confirm": "pressed",
+  "after": {
+   "latest": "Latest event / Reserve reinforcement arrived.",
+   "details": [
+    "Scout entered at 2.5, 2.5, height 0."
+   ],
+   "msgs": [
+    "STATUS: Reserve reinforcement arrived."
+   ],
+   "reserve": {
+    "section": null,
+    "noneText": "No units waiting in reserve."
+   }
+  },
+  "unit": "Scout / HP 3 / actions 14/14 AP"
+ },
+ "c3": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "end1": "pressed",
+  "outOfTurn": {
+   "live": [
+    "Amber",
+    "playing"
+   ],
+   "reserve": {
+    "unit": {
+     "value": "Scout / cyan / cyan:unit:2:relay-scout",
+     "options": [
+      "Scout / cyan / cyan:unit:2:relay-scout"
+     ]
+    },
+    "zone": {
+     "value": "Reinforcement entry",
+     "options": [
+      "Reinforcement entry"
+     ]
+    },
+    "fields": [
+     "2.5",
+     "2.5",
+     "0"
+    ],
+    "hints": [
+     "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+     "Only the active team may deploy its reserves.",
+     "Legal reserve entry position.",
+     "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+    ],
+    "buttons": [
+     "Pick reserve position on board:disabled",
+     "Confirm reserve deployment:disabled",
+     "Attempt automatic reserve entry:disabled"
+    ]
+   }
+  },
+  "end2": "pressed",
+  "round2": {
+   "header": "BATTLE / ROUND 2",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "reserve": {
+    "unit": {
+     "value": "Scout / cyan / cyan:unit:2:relay-scout",
+     "options": [
+      "Scout / cyan / cyan:unit:2:relay-scout"
+     ]
+    },
+    "zone": {
+     "value": "Reinforcement entry",
+     "options": [
+      "Reinforcement entry"
+     ]
+    },
+    "fields": [
+     "2.5",
+     "2.5",
+     "0"
+    ],
+    "hints": [
+     "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+     "Legal reserve entry position.",
+     "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+    ],
+    "buttons": [
+     "Pick reserve position on board:enabled",
+     "Confirm reserve deployment:enabled",
+     "Attempt automatic reserve entry:enabled"
+    ]
+   }
+  },
+  "auto": "pressed",
+  "afterAuto": {
+   "latest": "Latest event / Reserve reinforcement arrived.",
+   "details": [
+    "Scout entered at 2.5, 2.5, height 0."
+   ],
+   "msgs": [
+    "STATUS: Reserve reinforcement arrived."
+   ],
+   "reserve": {
+    "section": null,
+    "noneText": "No units waiting in reserve."
+   }
+  },
+  "unit": "Scout / HP 3 / actions 14/14 AP"
+ },
+ "c4": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: ALTERNATING UNITS",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "idle": {
+   "unit": {
+    "value": "Scout / cyan / cyan:unit:2:relay-scout",
+    "options": [
+     "Scout / cyan / cyan:unit:2:relay-scout"
+    ]
+   },
+   "zone": {
+    "value": "Reinforcement entry",
+    "options": [
+     "Reinforcement entry"
+    ]
+   },
+   "fields": [
+    "2.5",
+    "2.5",
+    "0"
+   ],
+   "hints": [
+    "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+    "Legal reserve entry position.",
+    "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+   ],
+   "buttons": [
+    "Pick reserve position on board:enabled",
+    "Confirm reserve deployment:enabled",
+    "Attempt automatic reserve entry:enabled"
+   ]
+  },
+  "activate": "pressed",
+  "active": {
+   "unit": {
+    "value": "Scout / cyan / cyan:unit:2:relay-scout",
+    "options": [
+     "Scout / cyan / cyan:unit:2:relay-scout"
+    ]
+   },
+   "zone": {
+    "value": "Reinforcement entry",
+    "options": [
+     "Reinforcement entry"
+    ]
+   },
+   "fields": [
+    "2.5",
+    "2.5",
+    "0"
+   ],
+   "hints": [
+    "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+    "Finish the active group before deploying reserves.",
+    "Legal reserve entry position.",
+    "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+   ],
+   "buttons": [
+    "Pick reserve position on board:disabled",
+    "Confirm reserve deployment:disabled",
+    "Attempt automatic reserve entry:disabled"
+   ]
+  },
+  "move": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 3.91 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 12/13 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 12 remaining.",
+    "Moved 3.91 inches; cost 3.91."
+   ]
+  },
+  "pickup": "pressed",
+  "pending": {
+   "latest": "Latest event / Objective check awaits dice.",
+   "group": true,
+   "reserve": {
+    "unit": {
+     "value": "Scout / cyan / cyan:unit:2:relay-scout",
+     "options": [
+      "Scout / cyan / cyan:unit:2:relay-scout"
+     ]
+    },
+    "zone": {
+     "value": "Reinforcement entry",
+     "options": [
+      "Reinforcement entry"
+     ]
+    },
+    "fields": [
+     "2.5",
+     "2.5",
+     "0"
+    ],
+    "hints": [
+     "Arrival: manual. Blocked policy: choose-entry. Available. Deploy during this team’s turn, between activations.",
+     "Resolve the pending action or reaction before deploying reserves.",
+     "Legal reserve entry position.",
+     "Automatic entry tries the center and nearby grid positions. If no automatic entry is found in any allowed zone, the blocked policy applies. You can choose a precise position first."
+    ],
+    "buttons": [
+     "Pick reserve position on board:disabled",
+     "Confirm reserve deployment:disabled",
+     "Attempt automatic reserve entry:disabled"
+    ]
+   }
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  }
+ ]
+}

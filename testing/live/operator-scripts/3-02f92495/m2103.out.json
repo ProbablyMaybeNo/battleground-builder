@@ -1,0 +1,113 @@
+{
+ "generated": {
+  "structures": 110,
+  "bytes": 34052,
+  "template": "Building 02"
+ },
+ "c1": {
+  "files": true,
+  "exportCampaign": "pressed",
+  "campaignFile": "1789784382249-untitled-sector.nexus.json",
+  "inputs": 1,
+  "importMs": 540,
+  "counts": {
+   "draft": "QA Dense 120 120x120 s110 m0",
+   "readouts": "BOARD 120 × 120 IN STRUCTURES 110 GRID 1 IN SNAP ON CAMERA ISO",
+   "info": [
+    "NameQA Dense 120",
+    "Board120 × 120 inches",
+    "Structures110",
+    "Objects0",
+    "Grid1 inch · visible",
+    "SnapOn",
+    "CameraIsometric"
+   ],
+   "notice": "Board loaded"
+  },
+  "onBoardTab": "On board 110",
+  "rows": 110
+ },
+ "c2": {
+  "observer": true,
+  "selectMs": 1215,
+  "selected": "Structure",
+  "xBefore": null,
+  "moveMs": 0,
+  "xAfter": 46,
+  "marqueeMs": 2111,
+  "marquee": "36 selected",
+  "zoomFrames": {
+   "meanMs": 16.7,
+   "maxMs": 16.8
+  },
+  "zoomMs": 2699,
+  "orbitFrames": {
+   "meanMs": 16.7,
+   "maxMs": 16.9
+  },
+  "orbitMs": 2117,
+  "idleFrames": {
+   "meanMs": 16.7,
+   "maxMs": 16.8
+  },
+  "longtasks": []
+ },
+ "c3": {
+  "save": "pressed",
+  "saveMs": 1990,
+  "saved": "QA Dense 120 s110",
+  "saveNotice": "Board saved in this browser. Export JSON for a portable copy.",
+  "reloadMs": 1831,
+  "afterReload": {
+   "draft": "QA Dense 120 120x120 s110 m0",
+   "readouts": "BOARD 120 × 120 IN STRUCTURES 110 GRID 1 IN SNAP ON CAMERA ISO",
+   "info": [
+    "NameQA Dense 120",
+    "Board120 × 120 inches",
+    "Structures110",
+    "Objects0",
+    "Grid1 inch · visible",
+    "SnapOn",
+    "CameraIsometric"
+   ],
+   "notice": "Workspace ready. Open Board to start a blank sector."
+  },
+  "export": "pressed",
+  "exportMs": 3016,
+  "exportFile": "1789784414563-qa-dense-120.nexus.json",
+  "exported": {
+   "name": "QA Dense 120",
+   "size": "120x120",
+   "structures": 110,
+   "movedX": 46
+  },
+  "restore": "pressed",
+  "restored": {
+   "draft": "Untitled sector 36x36 s23",
+   "saved": "Untitled sector 36x36 s23"
+  },
+  "longtasks": []
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T02:20:08.759Z",
+   "mission": "M21-03"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

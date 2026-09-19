@@ -1,0 +1,210 @@
+{
+ "c5": {
+  "pi0": {
+   "head": "INTERRUPT / movement-path",
+   "text": "Original movement paused for Scout. 6 AP are reserved until revalidation.",
+   "buttons": [
+    "Resolve reaction:disabled",
+    "Pass:disabled"
+   ]
+  },
+  "passes": [
+   {
+    "who": "Scout",
+    "sel": "no matching option in [\"Scout #1 / Cyan\",\"Scout #2 / Cyan\",\"Scout #3 / Amber\",\"Scout #4 / Amber\"]",
+    "pass": "unavailable (count 1)",
+    "after": "Latest event / Advanced movement jump processed."
+   },
+   {
+    "who": "Scout",
+    "sel": "no matching option in [\"Scout #1 / Cyan\",\"Scout #2 / Cyan\",\"Scout #3 / Amber\",\"Scout #4 / Amber\"]",
+    "pass": "unavailable (count 1)",
+    "after": "Latest event / Advanced movement jump processed."
+   },
+   {
+    "who": "Scout",
+    "sel": "no matching option in [\"Scout #1 / Cyan\",\"Scout #2 / Cyan\",\"Scout #3 / Amber\",\"Scout #4 / Amber\"]",
+    "pass": "unavailable (count 1)",
+    "after": "Latest event / Advanced movement jump processed."
+   }
+  ],
+  "pi1": {
+   "head": "INTERRUPT / movement-path",
+   "text": "Original movement paused for Scout. 6 AP are reserved until revalidation.",
+   "buttons": [
+    "Resolve reaction:disabled",
+    "Pass:disabled"
+   ]
+  },
+  "jumpDone": {
+   "latest": "Latest event / Advanced movement jump processed.",
+   "details": [
+    "Overwatch opened at movement-path; 2 responder(s).",
+    "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+   ],
+   "msgs": [
+    "Resolve the pending interrupt for amber:unit:1:amber-scout first."
+   ],
+   "unit": "Scout / HP 3 / actions 14/14 AP"
+  },
+  "actor": "chosen Scout #1 / Cyan",
+  "r0": "chosen Service rifle",
+  "rifleBefore": {
+   "chosen": "Service rifle",
+   "lines": [
+    "Charges / uses— · 0 used",
+    "Ammunition3 / 6",
+    "Cooldown0"
+   ]
+  },
+  "m0": "chosen Medkit",
+  "medkitBefore": {
+   "chosen": "Medkit",
+   "lines": [
+    "Charges / uses2 · 0 used",
+    "Ammunition—",
+    "Cooldown0"
+   ]
+  },
+  "use": "pressed",
+  "useEv": {
+   "latest": "Latest event / Advanced movement jump processed.",
+   "details": [
+    "Overwatch opened at movement-path; 2 responder(s).",
+    "Original movement is paused at path point 1 of 1; 6 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+   ],
+   "msgs": [
+    "Resolve the pending interrupt for amber:unit:1:amber-scout first."
+   ],
+   "unit": "Scout / HP 3 / actions 14/14 AP"
+  },
+  "medkitAfter": {
+   "chosen": "Medkit",
+   "lines": [
+    "Charges / uses2 · 0 used",
+    "Ammunition—",
+    "Cooldown0"
+   ]
+  },
+  "r1": "chosen Service rifle",
+  "rifleAfter": {
+   "chosen": "Service rifle",
+   "lines": [
+    "Charges / uses— · 0 used",
+    "Ammunition3 / 6",
+    "Cooldown0"
+   ]
+  }
+ },
+ "c6": {
+  "recordId": "898af456-8f43-4e52-ad95-92cc6cc96b61",
+  "choose": "chosen Imported battle",
+  "restore": "pressed",
+  "roster": [
+   "Designer RedDesigner Striker · Placed · 31.5, 11.5″",
+   "Designer BlueDesigner Warden · Placed · 31.5, 16.5″"
+  ],
+  "rules": [
+   "chosen Whole team",
+   "chosen Designer check",
+   "chosen Designer Vigour"
+  ],
+  "reactBefore": "ReactionsOff",
+  "configure": "pressed",
+  "per": "set",
+  "dialog": [
+   "After being attacked=true",
+   "After enemy movement=true"
+  ],
+  "save": "pressed",
+  "reactAfter": "Reactions1 per unit / round",
+  "start": "pressed",
+  "live": {
+   "brand": "LIVE BATTLE",
+   "live": [
+    "Designer Blue",
+    "playing"
+   ]
+  },
+  "endTurn": "pressed",
+  "live2": [
+   "Designer Red",
+   "playing"
+  ],
+  "actor": "chosen Designer Striker #1 / Designer Red",
+  "move": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 1.00 / ",
+   "commit": "pressed",
+   "unit": "Designer Striker / HP 4 / actions 1/2 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Designer Striker spends 1 AP; 1 remaining.",
+    "Moved 1.00 inches; cost 1.00."
+   ]
+  },
+  "w0": {
+   "label": "REACTION / 1 OF 1",
+   "hint": "Designer Blue chooses: Designer Warden may return fire at Designer Striker after movement. Other actions are waiting.",
+   "weapon": "Default ranged attack",
+   "rolls": "",
+   "alert": null
+  },
+  "bad": "set",
+  "badPress": "pressed",
+  "wBad": {
+   "label": "REACTION / 1 OF 1",
+   "hint": "Designer Blue chooses: Designer Warden may return fire at Designer Striker after movement. Other actions are waiting.",
+   "weapon": "Default ranged attack",
+   "rolls": "x",
+   "alert": "Enter finite dice values separated by spaces or commas."
+  },
+  "good": "set",
+  "fire": "pressed",
+  "evFire": {
+   "latest": "Latest event / Reaction attack resolved.",
+   "details": [
+    "Designer Warden uses its reaction; normal AP is unchanged.",
+    "Range 3.00 inches; cover 0%.",
+    "Distance 3.00 inches (euclidean measurement).",
+    "Target is within range.",
+    "At least one measured sight line is clear.",
+    "Range modifier 0.",
+    "Target: Designer Striker / Designer Red.",
+    "The attack check failed."
+   ],
+   "msgs": [
+    "Reaction attack resolved."
+   ],
+   "unit": "Designer Striker / HP 4 / actions 1/2 AP"
+  },
+  "w1": null
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  },
+  {
+   "n": 6,
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "c1": {
+  "select": "selected",
+  "start": {
+   "unit": "Designer Warden: 31.5, 16.5, height 0″",
+   "dest": [
+    "31.5",
+    "16.5",
+    "0"
+   ],
+   "preview": [],
+   "sight": [],
+   "surfaceOptions": [
+    "Choose a floor or platform height",
+    "Board · ground · 0″",
+    "Platform 01 · surface · 1″",
+    "Building 02 · floor 1 · 0″",
+    "Building 02 · roof · 3″",
+    "Building 03 · floor 1 · 0″",
+    "Building 03 · roof · 3″",
+    "Building 04 · floor 1 · 0″",
+    "Building 04 · roof · 3″",
+    "Building 05 · floor 1 · 0″",
+    "Building 05 · roof · 3″",
+    "Building 06 · floor 1 · 0″"
+   ],
+   "stacking": "Highest cost once"
+  },
+  "fields": [
+   "set",
+   "set",
+   "set"
+  ],
+  "p0": "pressed",
+  "at0": {
+   "unit": "Designer Warden: 31.5, 16.5, height 0″",
+   "dest": [
+    "20.5",
+    "15.5",
+    "0"
+   ],
+   "preview": [
+    "Blocked path · distance 11.41″ · cost 11.41",
+    "Movement cost 11.414213562373096 exceeds the budget."
+   ],
+   "sight": [],
+   "surfaceOptions": [
+    "Choose a floor or platform height",
+    "Board · ground · 0″",
+    "Platform 01 · surface · 1″",
+    "Building 02 · floor 1 · 0″",
+    "Building 02 · roof · 3″",
+    "Building 03 · floor 1 · 0″",
+    "Building 03 · roof · 3″",
+    "Building 04 · floor 1 · 0″",
+    "Building 04 · roof · 3″",
+    "Building 05 · floor 1 · 0″",
+    "Building 05 · roof · 3″",
+    "Building 06 · floor 1 · 0″"
+   ],
+   "stacking": "Highest cost once"
+  },
+  "surface": "chosen Platform 01 · surface · 1″",
+  "afterSurface": {
+   "unit": "Designer Warden: 31.5, 16.5, height 0″",
+   "dest": [
+    "20.5",
+    "15.5",
+    "1"
+   ],
+   "preview": [
+    "Blocked path · distance 11.41″ · cost 11.41",
+    "Movement cost 11.414213562373096 exceeds the budget."
+   ],
+   "sight": [],
+   "surfaceOptions": [
+    "Choose a floor or platform height",
+    "Board · ground · 0″",
+    "Platform 01 · surface · 1″",
+    "Building 02 · floor 1 · 0″",
+    "Building 02 · roof · 3″",
+    "Building 03 · floor 1 · 0″",
+    "Building 03 · roof · 3″",
+    "Building 04 · floor 1 · 0″",
+    "Building 04 · roof · 3″",
+    "Building 05 · floor 1 · 0″",
+    "Building 05 · roof · 3″",
+    "Building 06 · floor 1 · 0″"
+   ],
+   "stacking": "Highest cost once"
+  },
+  "p1": "pressed",
+  "at1": {
+   "unit": "Designer Warden: 31.5, 16.5, height 0″",
+   "dest": [
+    "20.5",
+    "15.5",
+    "1"
+   ],
+   "preview": [
+    "Blocked path · distance 11.09″ · cost 0.00",
+    "No legal path reaches the destination."
+   ],
+   "sight": [],
+   "surfaceOptions": [
+    "Choose a floor or platform height",
+    "Board · ground · 0″",
+    "Platform 01 · surface · 1″",
+    "Building 02 · floor 1 · 0″",
+    "Building 02 · roof · 3″",
+    "Building 03 · floor 1 · 0″",
+    "Building 03 · roof · 3″",
+    "Building 04 · floor 1 · 0″",
+    "Building 04 · roof · 3″",
+    "Building 05 · floor 1 · 0″",
+    "Building 05 · roof · 3″",
+    "Building 06 · floor 1 · 0″"
+   ],
+   "stacking": "Highest cost once"
+  }
+ },
+ "c2": {
+  "target": "chosen Designer Striker / team-e40af878-ba93-4e2c-b47f-980de76ce15a",
+  "range": "set",
+  "center": "chosen Center",
+  "chk1": "pressed",
+  "r1": [
+   "Visible · In range · 4.50″ · cover 0%",
+   "Distance 4.50 inches (euclidean measurement).",
+   "Target is within range.",
+   "At least one measured sight line is clear."
+  ],
+  "base": "chosen Base edge",
+  "chk2": "pressed",
+  "r2": [
+   "Visible · In range · 4.00″ · cover 0%",
+   "Distance 4.00 inches (euclidean measurement).",
+   "Target is within range.",
+   "At least one measured sight line is clear."
+  ]
+ },
+ "c3": {
+  "allowance": "set",
+  "fields": [
+   "set",
+   "set",
+   "set"
+  ],
+  "preview": "pressed",
+  "pv": [
+   "Legal path · distance 9.85″ · cost 9.85"
+  ],
+  "confirm": "pressed",
+  "unit": "Designer Warden: 22.5, 12.5, height 0″",
+  "target": "chosen Designer Striker / team-e40af878-ba93-4e2c-b47f-980de76ce15a",
+  "range": "set",
+  "origin": "chosen Center",
+  "sil": "chosen Silhouette samples",
+  "chk1": "pressed",
+  "r1": [
+   "Visible · In range · 8.56″ · cover 69%",
+   "Distance 8.56 inches (euclidean measurement).",
+   "Target is within range.",
+   "Blocked by Building 08 exterior wall (floor 1).",
+   "Partial cover is 69%.",
+   "At least one measured sight line is clear."
+  ],
+  "cen": "chosen Center",
+  "chk2": "pressed",
+  "r2": [
+   "Obstructed · In range · 9.06″ · cover 100%",
+   "Distance 9.06 inches (euclidean measurement).",
+   "Target is within range.",
+   "Blocked by Building 08 exterior wall (floor 1).",
+   "Partial cover is 100%.",
+   "No measured sight line is clear."
+  ],
+  "item": "chosen Rivers / lakes 01 / water",
+  "max": "chosen Highest cost once",
+  "readMax": "Highest cost once",
+  "add": "chosen Add costs",
+  "readAdd": "Add costs",
+  "profile": null
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

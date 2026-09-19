@@ -1,0 +1,225 @@
+{
+ "D1": {
+  "folder": "BUG-20260917-1114-D1-number-field-float-noise",
+  "found_pdt": "2026-09-17 11:14 PDT",
+  "found_utc": "2026-09-17T18:14:47.538Z",
+  "mission": "M12-01",
+  "files": [
+   "M12-01-0007-state.yml",
+   "M12-01-0008-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M12-01-0007-after.png",
+   "screenshots/M12-01-0008-after.png"
+  ]
+ },
+ "D2": {
+  "folder": "BUG-20260918-1404-D2-form-error-clipped-by-nowrap",
+  "found_pdt": "2026-09-18 14:04 PDT",
+  "found_utc": "2026-09-18T21:04:09.187Z",
+  "mission": "M12-06",
+  "files": [
+   "M12-06-0004-state.yml",
+   "M12-06-0008-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M12-06-0004-after.png",
+   "screenshots/M12-06-0008-after.png"
+  ]
+ },
+ "D3": {
+  "folder": "BUG-20260918-1453-D3-empty-click-selects-first-unit",
+  "found_pdt": "2026-09-18 14:53 PDT",
+  "found_utc": "2026-09-18T21:53:39.519Z",
+  "mission": "M14-03A",
+  "files": [
+   "M14-03A-0004-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M14-03A-0004-after.png",
+   "screenshots/M14-03A-0004-before.png"
+  ]
+ },
+ "D4": {
+  "folder": "BUG-20260918-1456-D4-pause-message-never-shown",
+  "found_pdt": "2026-09-18 14:56 PDT",
+  "found_utc": "2026-09-18T21:56:23.015Z",
+  "mission": "M14-04",
+  "files": [
+   "M14-04-0002-state.yml",
+   "M14-04-0003-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M14-04-0002-after.png",
+   "screenshots/M14-04-0002-before.png",
+   "screenshots/M14-04-0003-after.png"
+  ]
+ },
+ "D5": {
+  "folder": "BUG-20260918-1502-D5-deployment-accepts-unstartable-positions",
+  "found_pdt": "2026-09-18 15:02 PDT",
+  "found_utc": "2026-09-18T22:02:45.905Z",
+  "mission": "M14-05",
+  "files": [
+   "M14-05-0006-state.yml",
+   "M14-05-0007-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M14-05-0006-after.png",
+   "screenshots/M14-05-0007-after.png"
+  ]
+ },
+ "D6": {
+  "folder": "BUG-20260918-1551-D6-milestone-actions-during-reaction",
+  "found_pdt": "2026-09-18 15:51 PDT",
+  "found_utc": "2026-09-18T22:51:42.260Z",
+  "mission": "M15-07",
+  "files": [
+   "M15-07-0003-state.yml",
+   "M15-07-0009-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M15-07-0003-after.png",
+   "screenshots/M15-07-0009-after.png",
+   "screenshots/M15-07-0009-before.png"
+  ]
+ },
+ "D7": {
+  "folder": "BUG-20260918-1627-D7-round-limit-ignored",
+  "found_pdt": "2026-09-18 16:27 PDT",
+  "found_utc": "2026-09-18T23:27:16.494Z",
+  "mission": "M15-11A",
+  "files": [
+   "M15-11A-0002-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M15-11A-0002-after.png",
+   "screenshots/M15-11A-0002-before.png"
+  ]
+ },
+ "D8": {
+  "folder": "BUG-20260918-1641-D8-objective-manual-dice-ignored",
+  "found_pdt": "2026-09-18 16:41 PDT",
+  "found_utc": "2026-09-18T23:41:28.006Z",
+  "mission": "M16-03",
+  "files": [
+   "M16-03-0004-state.yml",
+   "M16-03-0005-state.yml",
+   "M16-03-0006-state.yml",
+   "M16-03-0007-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M16-03-0004-after.png",
+   "screenshots/M16-03-0005-after.png",
+   "screenshots/M16-03-0006-after.png",
+   "screenshots/M16-03-0007-after.png"
+  ]
+ },
+ "D9": {
+  "folder": "BUG-20260918-1716-D9-saved-system-breaks-other-setups",
+  "found_pdt": "2026-09-18 17:16 PDT",
+  "found_utc": "2026-09-19T00:16:08.175Z",
+  "mission": "M17-01A",
+  "files": [
+   "D9-saved-system-and-setup.json",
+   "M17-01A-0002-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M17-01A-0002-after.png"
+  ]
+ },
+ "D10": {
+  "folder": "BUG-20260918-1725-D10-mid-battle-reload-loses-editor-edits",
+  "found_pdt": "2026-09-18 17:25 PDT",
+  "found_utc": "2026-09-19T00:25:57.884Z",
+  "mission": "M17-03",
+  "files": [
+   "M17-03-0003-state.yml",
+   "M17-03-0005-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M17-03-0003-after.png",
+   "screenshots/M17-03-0005-after.png",
+   "screenshots/M17-03-0005-before.png"
+  ]
+ },
+ "D11": {
+  "folder": "BUG-20260918-1753-D11-flight-preview-accepts-occupied-destination",
+  "found_pdt": "2026-09-18 17:53 PDT",
+  "found_utc": "2026-09-19T00:53:22.975Z",
+  "mission": "M19-02",
+  "files": [
+   "D11-seed13-run.json",
+   "M19-02-0004-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M19-02-0004-after.png"
+  ]
+ },
+ "D12": {
+  "folder": "BUG-20260918-1819-D12-variant-value-rewrites-input",
+  "found_pdt": "2026-09-18 18:19 PDT",
+  "found_utc": "2026-09-19T01:19:18.709Z",
+  "mission": "M19-06B",
+  "files": [
+   "M19-06B-0003-state.yml",
+   "M19-06B-0004-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M19-06B-0003-after.png",
+   "screenshots/M19-06B-0004-after.png"
+  ]
+ },
+ "D13": {
+  "folder": "BUG-20260918-1827-D13-heatmap-trace-does-not-seek",
+  "found_pdt": "2026-09-18 18:27 PDT",
+  "found_utc": "2026-09-19T01:27:31.134Z",
+  "mission": "M19-07",
+  "files": [
+   "M19-07-0003-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M19-07-0003-after.png",
+   "screenshots/M19-07-0003-before.png"
+  ]
+ },
+ "D14": {
+  "folder": "BUG-20260918-1829-D14-experiment-export-exceeds-import-limit",
+  "found_pdt": "2026-09-18 18:29 PDT",
+  "found_utc": "2026-09-19T01:29:07.426Z",
+  "mission": "M19-07",
+  "files": [
+   "M19-07-0004-state.yml",
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M19-07-0004-after.png"
+  ]
+ },
+ "D15": {
+  "folder": "BUG-20260918-1922-D15-no-webgl-fallback",
+  "found_pdt": "2026-09-18 19:22 PDT",
+  "found_utc": "2026-09-19T02:22:41.863Z",
+  "mission": "M21-04",
+  "files": [
+   "console.txt",
+   "ledger.md",
+   "network.txt",
+   "screenshots/M21-04-webgl-off-panels.png",
+   "screenshots/M21-04-webgl-off.png"
+  ]
+ }
+}

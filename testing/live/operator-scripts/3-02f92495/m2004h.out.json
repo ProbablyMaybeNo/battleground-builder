@@ -1,0 +1,296 @@
+{
+ "c4b": {
+  "left": "BOARD EDITOR",
+  "stats": "pressed",
+  "edit": "pressed",
+  "min": "set",
+  "save": "pressed",
+  "alert": null,
+  "stored": "0–10",
+  "profiles": [
+   "Designer Striker 4",
+   "Designer Warden 5"
+  ]
+ },
+ "c5": {
+  "left": "BOARD EDITOR",
+  "teamsBefore": [
+   "Faction team0 units · 0 points [on]",
+   "Team Alpha4 units · 90 points / 100 [on]",
+   "Team Bravo4 units · 90 points / 100",
+   "QA Squad Team4 units · 154 points",
+   "QA Squad Team Copy6 units · 184 points / 100",
+   "Designer Red1 units · 0 points",
+   "Designer Blue1 units · 0 points"
+  ],
+  "teamsAfter": [
+   "Designer Red1 units · 0 points",
+   "Designer Blue1 units · 0 points"
+  ],
+  "name": "set",
+  "begin": "pressed",
+  "brand": "BATTLE SETUP",
+  "rosterBefore": [
+   "Designer RedDesigner Striker · Reserve",
+   "Designer BlueDesigner Warden · Reserve"
+  ],
+  "deploy": [
+   "Designer Striker: arm pressed, click [825,375]",
+   "Designer Warden: arm pressed, click [1015,244]"
+  ],
+  "rosterAfter": [
+   "Designer RedDesigner Striker · Placed · 14.5, 8.5″",
+   "Designer BlueDesigner Warden · Placed · 21.5, 3.5″"
+  ],
+  "rulesView": "pressed",
+  "checksOpen": true,
+  "rules": {
+   "turn": "chosen Whole team",
+   "attack": "chosen Designer check",
+   "health": "chosen Designer Vigour",
+   "objective": "chosen Objective",
+   "points": "set",
+   "seed": "set"
+  },
+  "rulesRead": {
+   "Turn structure": "Whole team",
+   "Attack mechanic": "Designer check",
+   "Hacking mechanic": "Use default hack",
+   "Health stat": "Designer Vigour",
+   "Armor stat": "No armor stat",
+   "Movement stat": "No movement stat",
+   "Objective": "Objective",
+   "Points to win": "1",
+   "Round limit": "6",
+   "Damage": "1",
+   "Seed": "7"
+  },
+  "start": "pressed",
+  "startMsgs": [],
+  "live": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Designer Blue",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "scores": "Scores: Designer Blue: 0 / Designer Red: 0",
+   "units": [
+    "Designer Striker #1 / Designer Red",
+    "Designer Warden #2 / Designer Blue"
+   ],
+   "active": "Designer Warden #2 / Designer Blue"
+  }
+ },
+ "c6": {
+  "turn0": [
+   "Designer Blue",
+   "playing"
+  ],
+  "endTurn": "pressed",
+  "turn1": [
+   "Designer Red",
+   "playing"
+  ],
+  "actor": "chosen Designer Striker #1 / Designer Red",
+  "capture": "hidden",
+  "after1": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Designer Red",
+    "playing"
+   ],
+   "outcome": null,
+   "scores": "Scores: Designer Blue: 0 / Designer Red: 0",
+   "latest": "Latest event / Turn ended.",
+   "victory": null
+  },
+  "latest1": {
+   "summary": "Latest event / Turn ended.",
+   "details": [
+    "Team team-3d4b31e0-2dcc-46e5-8f63-854028952c9f ended its turn.",
+    "Team team-e40af878-ba93-4e2c-b47f-980de76ce15a began its turn."
+   ],
+   "unit": "Designer Striker / HP 4 / actions 2/2 AP",
+   "msgs": [
+    "Turn ended."
+   ]
+  },
+  "move": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 1.00 / ",
+   "commit": "pressed",
+   "unit": "Designer Striker / HP 4 / actions 1/2 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Designer Striker spends 1 AP; 1 remaining.",
+    "Moved 1.00 inches; cost 1.00."
+   ]
+  },
+  "capture2": "hidden",
+  "after2": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Designer Red",
+    "playing"
+   ],
+   "outcome": null,
+   "scores": "Scores: Designer Blue: 0 / Designer Red: 0",
+   "latest": "Latest event / move resolved.",
+   "victory": null
+  },
+  "latest2": {
+   "summary": "Latest event / move resolved.",
+   "details": [
+    "Designer Striker spends 1 AP; 1 remaining.",
+    "Moved 1.00 inches; cost 1.00."
+   ],
+   "unit": "Designer Striker / HP 4 / actions 1/2 AP",
+   "msgs": [
+    "move resolved."
+   ]
+  }
+ },
+ "c7": {
+  "r": {
+   "save": "pressed",
+   "saveMsgs": [
+    "STATUS: Battle saved with turns, dice log and live state."
+   ],
+   "stored": {
+    "board": "Untitled sector",
+    "status": "playing",
+    "round": 1,
+    "winner": null,
+    "scores": {
+     "team-3d4b31e0-2dcc-46e5-8f63-854028952c9f": 0,
+     "team-e40af878-ba93-4e2c-b47f-980de76ce15a": 0
+    },
+    "events": 3
+   },
+   "afterReload": "BOARD EDITOR",
+   "load": "pressed",
+   "loaded": {
+    "brand": "LIVE BATTLE",
+    "header": "BATTLE / ROUND 1",
+    "live": [
+     "Designer Red",
+     "playing"
+    ],
+    "outcome": null,
+    "scores": "Scores: Designer Blue: 0 / Designer Red: 0",
+    "latest": "Latest event / move resolved.",
+    "victory": null,
+    "msgs": [
+     "STATUS: Battle restored with its original state."
+    ]
+   },
+   "loadedRuntime": {
+    "status": "playing",
+    "round": 1,
+    "winner": null,
+    "events": 3
+   }
+  }
+ },
+ "c8": {
+  "brand": "BOARD EDITOR",
+  "board": {
+   "name": "Untitled sector",
+   "width": 24,
+   "depth": 24,
+   "structures": [
+    "deb85020 Building 01 3,3 5x4",
+    "68abdfc3 Building 02 17,17 4x4"
+   ],
+   "markers": [
+    "cca40edb Objective objective 13,10 3x3"
+   ]
+  },
+  "readouts": "BOARD 24 × 24 INSTRUCTURES 02GRID 1 INSNAP ONCAMERA ISO",
+  "backup": false,
+  "structuresPanel": [
+   "On board 2"
+  ],
+  "library": {
+   "stat": "Designer Vigour 0–10",
+   "profiles": [
+    "Designer Striker vigour 4",
+    "Designer Warden vigour 5"
+   ],
+   "teams": [
+    "Designer Red ",
+    "Designer Blue "
+   ]
+  },
+  "mechanic": "Designer check 2d6 sum >= 7",
+  "intact": true
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T02:05:29.727Z",
+   "mission": "M20-04"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  },
+  {
+   "n": 6,
+   "error": null
+  },
+  {
+   "n": 7,
+   "error": null
+  },
+  {
+   "n": 8,
+   "error": null
+  },
+  {
+   "n": 9,
+   "error": null
+  },
+  {
+   "n": 10,
+   "error": null
+  },
+  {
+   "n": 11,
+   "error": null
+  },
+  {
+   "n": 12,
+   "error": null
+  },
+  {
+   "n": 13,
+   "error": null
+  },
+  {
+   "n": 14,
+   "error": null
+  }
+ ]
+}

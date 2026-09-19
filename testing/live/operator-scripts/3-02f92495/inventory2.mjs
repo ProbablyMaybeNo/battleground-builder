@@ -1,0 +1,7 @@
+import fs from 'node:fs';
+const RUN = 'D:/AI-Workstation/Battleground-builder-live-qa/test-results/live/2026-09-16T18-01-59-539Z/report.json';
+const PACKET = 'D:/AI-Workstation/Battleground builder/testing/live/MISSION-PACKET-2026-09-15.md';
+const packet = fs.readFileSync(PACKET, 'utf8');
+const lines = packet.split('\n');
+const keys = ['economy', 'critical', 'cancellation', 'keep/drop', 'keep_highest', 'custom numeric', 'faces', 'opponent', 'elapsed', 'initiative settings', 'reaction settings', 'recovery settings', 'resource settings', 'save reactions', 'save recovery', 'save resource', 'add condition', 'add effect', 'remove rule', 'spatial', 'destination surface', 'range origin', 'sight', 'terrain item', 'stacking', 'access link', 'preview movement', 'legacy area', 'weapon template', 'faction color', 'token color', 'silhouette', 'equipment notes', 'required', 'unit tags', 'slots', 'battle setup sequence', 'import battle setup', 'review rules', 'resource views', 'target kinds', 'technical details', 'restrictions', 'equipment instance', 'executable statuses', 'reaction rolls', 'manual dice', 'camera controls', 'object views', 'automation speed', 'heatmap', 'experiment', 'replay'];
+for (const k of keys) { const hits = lines.map((l, i) => [i + 1, l]).filter(([, l]) => l.toLowerCase().includes(k)); console.log(`== ${k}: ${hits.length}` + (hits.length ? ' e.g. L' + hits[0][0] + ': ' + hits[0][1].trim().slice(0, 150) : '')); }

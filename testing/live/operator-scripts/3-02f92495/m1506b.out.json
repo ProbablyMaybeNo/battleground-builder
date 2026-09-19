@@ -1,0 +1,97 @@
+{
+ "c1": {
+  "base": {
+   "green": 0,
+   "red": 0
+  },
+  "armedOk": true,
+  "badge": "MOVE PREVIEW",
+  "legal": {
+   "hint": "Legal path / cost 1.77 / ",
+   "commit": "enabled",
+   "col": {
+    "green": 25,
+    "red": 0
+   },
+   "stillArmed": true
+  },
+  "blocked": {
+   "hint": "Blocked path / cost 0.00 / No legal path reaches the destination.",
+   "commit": "disabled",
+   "col": {
+    "green": 0,
+    "red": 0
+   }
+  }
+ },
+ "c2": {
+  "blockedCommit": "disabled",
+  "before": {
+   "unit": "QA Ranger Copy / HP 3 / actions 2/2 AP",
+   "latest": "Latest event / Initiative determined."
+  },
+  "blockedClicked": false,
+  "afterBlocked": {
+   "unit": "QA Ranger Copy / HP 3 / actions 2/2 AP",
+   "latest": "Latest event / Initiative determined."
+  },
+  "armedAgain": true,
+  "preview": "Legal path / cost 1.77 / ",
+  "commitState": "enabled",
+  "committed": true,
+  "after": {
+   "unit": "QA Ranger Copy / HP 3 / actions 1/2 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "QA Ranger Copy spends 1 AP; 1 remaining.",
+    "Moved 1.77 inches; cost 1.77."
+   ],
+   "badge": "LIVE BATTLE"
+  }
+ },
+ "c3": {
+  "armed": true,
+  "armedBadge": "MOVE PREVIEW",
+  "armedBtn": "Cancel board pick",
+  "escBadge": "LIVE BATTLE",
+  "escBtn": "Pick on board",
+  "before": "QA Ranger Copy / HP 3 / actions 1/2 AP",
+  "armed2": true,
+  "preview": {
+   "hint": "Blocked path / cost 0.00 / Destination is blocked or outside the board.",
+   "commit": "disabled"
+  },
+  "committed": false,
+  "after": {
+   "unit": "QA Ranger Copy / HP 3 / actions 1/2 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "QA Ranger Copy spends 1 AP; 1 remaining.",
+    "Moved 1.77 inches; cost 1.77."
+   ]
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:FAILED"
+ ]
+}

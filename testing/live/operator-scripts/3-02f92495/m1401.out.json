@@ -1,0 +1,183 @@
+{
+ "pre": {
+  "teams": [
+   "Faction team [selected] · 0 units · 0 points",
+   "Team Alpha [selected] · 4 units · 90 points / 100",
+   "Team Bravo · 4 units · 90 points / 100",
+   "QA Squad Team · 4 units · 154 points / 100",
+   "QA Squad Team Copy · 6 units · 184 points / 100"
+  ],
+  "issues": [],
+  "begin": "enabled",
+  "hint": [],
+  "name": "Untitled battle"
+ },
+ "c1": {
+  "initial": {
+   "teams": [
+    "Faction team [selected] · 0 units · 0 points",
+    "Team Alpha [selected] · 4 units · 90 points / 100",
+    "Team Bravo · 4 units · 90 points / 100",
+    "QA Squad Team · 4 units · 154 points / 100",
+    "QA Squad Team Copy · 6 units · 184 points / 100"
+   ],
+   "issues": [],
+   "begin": "enabled",
+   "hint": [],
+   "name": "Untitled battle"
+  },
+  "withIssue": {
+   "teams": [
+    "Faction team [selected] · 0 units · 0 points",
+    "Team Alpha [selected] · 4 units · 90 points / 100",
+    "Team Bravo · 4 units · 90 points / 100",
+    "QA Squad Team [selected] · 4 units · 154 points / 100",
+    "QA Squad Team Copy · 6 units · 184 points / 100"
+   ],
+   "issues": [
+    "QA Squad Team: Roster exceeds point limit (154 > 100)."
+   ],
+   "begin": "disabled",
+   "hint": [
+    "Resolve the roster issues above to begin."
+   ],
+   "name": "Untitled battle"
+  },
+  "resolved": {
+   "teams": [
+    "Faction team [selected] · 0 units · 0 points",
+    "Team Alpha [selected] · 4 units · 90 points / 100",
+    "Team Bravo · 4 units · 90 points / 100",
+    "QA Squad Team · 4 units · 154 points / 100",
+    "QA Squad Team Copy · 6 units · 184 points / 100"
+   ],
+   "issues": [],
+   "begin": "enabled",
+   "hint": [],
+   "name": "Untitled battle"
+  },
+  "ready": {
+   "teams": [
+    "Faction team · 0 units · 0 points",
+    "Team Alpha [selected] · 4 units · 90 points / 100",
+    "Team Bravo [selected] · 4 units · 90 points / 100",
+    "QA Squad Team · 4 units · 154 points / 100",
+    "QA Squad Team Copy · 6 units · 184 points / 100"
+   ],
+   "issues": [],
+   "begin": "enabled",
+   "hint": [],
+   "name": "QA Battle One"
+  }
+ },
+ "c2": {
+  "gridVisible": true,
+  "before": {
+   "brand": "BOARD EDITOR",
+   "badge": "SELECT",
+   "hint": "Drag to select · Shift adds",
+   "select": "enabled",
+   "build": "enabled",
+   "place": "enabled",
+   "undo": "enabled",
+   "redo": "enabled",
+   "grid": "enabled",
+   "snap": "enabled",
+   "rail": {
+    "Board": "enabled",
+    "Structures": "enabled",
+    "Objects": "enabled",
+    "Camera": "enabled",
+    "Mechanics": "enabled",
+    "Library": "enabled",
+    "Battle": "enabled",
+    "Field guide": "enabled"
+   },
+   "inspector": true,
+   "saveBoard": "enabled",
+   "status": "Undone"
+  },
+  "after": {
+   "brand": "BATTLE SETUP",
+   "badge": "BATTLE SETUP",
+   "hint": "Select a unit · Right-drag to orbit",
+   "select": "disabled",
+   "build": "disabled",
+   "place": "disabled",
+   "undo": "disabled",
+   "redo": "disabled",
+   "grid": "disabled",
+   "snap": "disabled",
+   "rail": {
+    "Board": "disabled",
+    "Structures": "disabled",
+    "Objects": "disabled",
+    "Camera": "enabled",
+    "Mechanics": "enabled",
+    "Library": "enabled",
+    "Battle": "enabled",
+    "Field guide": "enabled"
+   },
+   "inspector": false,
+   "saveBoard": "enabled",
+   "status": "Deployment ready. Select a unit to place."
+  },
+  "view": {
+   "nav": [
+    "Deploy · 0/4",
+    "Rules & play"
+   ],
+   "hint": "Untitled battle",
+   "status": [
+    "4 units in reserve",
+    "Setup ready. Select a unit, then arm placement on the board.",
+    "",
+    ""
+   ]
+  }
+ },
+ "c3": {
+  "enabled": "enabled",
+  "status": "Deployment ready. Select a unit to place.",
+  "hashes": {
+   "savedBefore": "307546a830af",
+   "savedAfter": "246fd0cc2da1",
+   "draft": "246fd0cc2da1"
+  },
+  "changed": true,
+  "equalsDraft": true
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

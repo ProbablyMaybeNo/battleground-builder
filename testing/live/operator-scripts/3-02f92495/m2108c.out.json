@@ -1,0 +1,73 @@
+{
+ "c6": {
+  "deploy": [
+   "Designer Striker: arm pressed at sx 620",
+   "Designer Warden: arm pressed at sx 988"
+  ],
+  "roster": [
+   "Designer RedDesigner Striker · Placed · 10.5, 5.5″",
+   "Designer BlueDesigner Warden · Placed · 31.5, 11.5″"
+  ],
+  "roadAdd": [
+   "chosen Roads 01 / road",
+   "Terrain stacking chosen Add costs",
+   "{\"item\":\"Roads 01 / road\",\"priority\":\"3\",\"cost\":\"2\",\"stacking\":\"Add costs\"}"
+  ],
+  "woodsAdd": [
+   "chosen Woods 02 / woods",
+   "Terrain stacking chosen Add costs",
+   "{\"item\":\"Woods 02 / woods\",\"priority\":\"3\",\"cost\":\"2\",\"stacking\":\"Add costs\"}"
+  ],
+  "unit": "Designer Striker: 10.5, 5.5, height 0″",
+  "dest": [
+   "set",
+   "set",
+   "set"
+  ],
+  "p1": "pressed",
+  "add": [
+   "Legal path · distance 5.00″ · cost 14.00"
+  ],
+  "roadMax": [
+   "chosen Roads 01 / road",
+   "Terrain stacking chosen Highest cost once",
+   "{\"item\":\"Roads 01 / road\",\"priority\":\"3\",\"cost\":\"2\",\"stacking\":\"Highest cost once\"}"
+  ],
+  "woodsMax": [
+   "chosen Woods 02 / woods",
+   "Terrain stacking chosen Highest cost once",
+   "{\"item\":\"Woods 02 / woods\",\"priority\":\"3\",\"cost\":\"2\",\"stacking\":\"Highest cost once\"}"
+  ],
+  "p2": "pressed",
+  "max": [
+   "Legal path · distance 5.00″ · cost 10.00"
+  ]
+ },
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  },
+  {
+   "n": 6,
+   "error": null
+  }
+ ],
+ "diagnostics": []
+}

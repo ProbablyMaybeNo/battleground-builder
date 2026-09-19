@@ -1,0 +1,22 @@
+ERROR
+Error: TimeoutError: locator.selectOption: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('aside[id^="workspace-panel-"]').locator('section[aria-label="Battle start"]').locator('select[aria-label="Objective"]')[22m
+[2m    - locator resolved to <select aria-label="Objective">…</select>[22m
+[2m  - attempting select option action[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m      - waiting 100ms[22m
+[2m    19 × waiting for element to be visible and enabled[22m
+[2m       - element is not visible[22m
+[2m     - retrying select option action[22m
+[2m       - waiting 500ms[22m
+
+    at LiveSession.step (file:///D:/AI-Workstation/Battleground-builder-live-qa/testing/live/session.mjs:115:24)
+    at async eval (eval at <anonymous> (file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/live-driver.mjs:96:20), <anonymous>:92:9)
+    at async file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/live-driver.mjs:97:43

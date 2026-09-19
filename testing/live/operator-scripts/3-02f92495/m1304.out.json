@@ -1,0 +1,135 @@
+{
+ "c1": {
+  "a": {
+   "head": "FAILURE · 1",
+   "lines": [
+    "Rolled: 3, 2, 4, 6, 1",
+    "Kept: 3, 2, 4, 6, 1",
+    "Modifier: 0",
+    "Goal: ≥ 2"
+   ],
+   "hints": [
+    "Seed 7 · Board: Untitled sector"
+   ],
+   "steps": [
+    "original rolls: [3, 2, 4, 6, 1]",
+    "rerolls: [[3], [2], [4], [6], [1]]",
+    "explosions: []",
+    "selection kept: [3, 2, 4, 6, 1]",
+    "pool cancellation: 1",
+    "comparison: score 1, margin -1, success False",
+    "critical: True",
+    "rules: 0 applied"
+   ],
+   "status": [
+    "Test saved with a snapshot of this board."
+   ],
+   "alert": null
+  },
+  "c": "SUCCESS · 5"
+ },
+ "c2": {
+  "one": null,
+  "zero": [
+   "1",
+   null
+  ],
+  "over": [
+   "2000",
+   null
+  ]
+ },
+ "c3": {
+  "repeat": [
+   "Saved test repeated with its original board and seed."
+  ],
+  "same": true,
+  "runsAdded": 1,
+  "files": [
+   "1789766659728-nexus-check-run.json",
+   "M13-04-0003-before.png"
+  ],
+  "export": {
+   "keys": [
+    "id",
+    "createdAt",
+    "mechanic",
+    "input",
+    "run",
+    "sandboxState",
+    "elapsedTicks"
+   ],
+   "mechanic": "QA pool check",
+   "seed": 7,
+   "rolls": [
+    3,
+    2,
+    4,
+    6,
+    1
+   ],
+   "score": 1,
+   "schema": "nexus.check_run",
+   "engine": "advanced-python-resolution"
+  }
+ },
+ "obs": {
+  "big": "advanced reroll limit reached while condition still matched",
+  "bigResult": null,
+  "small": "advanced reroll limit reached while condition still matched",
+  "smallResult": null
+ },
+ "diagnostics": [
+  {
+   "kind": "http",
+   "detail": "400 http://127.0.0.1:5231/api/simulation/distribution",
+   "at": "2026-09-18T21:24:30.457Z",
+   "mission": "M13-04"
+  },
+  {
+   "kind": "error",
+   "detail": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+   "at": "2026-09-18T21:24:30.463Z",
+   "mission": "M13-04"
+  },
+  {
+   "kind": "http",
+   "detail": "400 http://127.0.0.1:5231/api/simulation/distribution",
+   "at": "2026-09-18T21:24:39.603Z",
+   "mission": "M13-04"
+  },
+  {
+   "kind": "error",
+   "detail": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+   "at": "2026-09-18T21:24:39.610Z",
+   "mission": "M13-04"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:FAILED",
+  "3:PASSED"
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "c7": {
+  "export": "pressed",
+  "file": "1789808373766-nexus-battle.json",
+  "event": {
+   "summary": "Reaction attack resolved.",
+   "details": [
+    "Designer Warden uses its reaction; normal AP is unchanged.",
+    "Range 3.00 inches; cover 0%.",
+    "Distance 3.00 inches (euclidean measurement).",
+    "Target is within range.",
+    "At least one measured sight line is clear.",
+    "Range modifier 0.",
+    "Target: Designer Striker / Designer Red.",
+    "The attack check failed."
+   ]
+  },
+  "dice": [
+   {
+    "path": "event.check.events.0.payload.result",
+    "rolls": [
+     1,
+     2
+    ],
+    "manual": null,
+    "success": false,
+    "score": 3
+   },
+   {
+    "path": "event.check.events.0.payload.result.audit",
+    "rolls": [
+     1,
+     2
+    ],
+    "manual": [
+     1,
+     2
+    ],
+    "success": null,
+    "score": 3
+   },
+   {
+    "path": "event.check.result",
+    "rolls": [
+     1,
+     2
+    ],
+    "manual": null,
+    "success": false,
+    "score": 3
+   },
+   {
+    "path": "event.check.result.audit",
+    "rolls": [
+     1,
+     2
+    ],
+    "manual": [
+     1,
+     2
+    ],
+    "success": null,
+    "score": 3
+   }
+  ],
+  "keys": [
+   "schema",
+   "version",
+   "id",
+   "setup",
+   "rules",
+   "seed",
+   "checkIndex",
+   "round",
+   "teamOrder",
+   "turnIndex",
+   "actions",
+   "actionLimits",
+   "scores",
+   "eliminated",
+   "ammunition",
+   "objectiveOwner",
+   "capturedThisTurn",
+   "status",
+   "winner",
+   "events",
+   "reactionsUsed",
+   "milestone",
+   "phase2"
+  ],
+  "manualFlags": [
+   "\"manualRolls\":[1,2]",
+   "\"manualRolls\":[1,2]",
+   "\"manualRolls\":[1,2]"
+  ]
+ },
+ "c8": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "actor": "chosen Scout #1 / Cyan",
+  "options": [
+   "Service rifle",
+   "Medkit",
+   "Shield",
+   "Utility tool"
+  ],
+  "r0": "chosen Service rifle",
+  "rifleBefore": {
+   "chosen": "Service rifle",
+   "options": [
+    "Service rifle",
+    "Medkit",
+    "Shield",
+    "Utility tool"
+   ],
+   "lines": [
+    "Charges / uses— · 0 used",
+    "Ammunition3 / 6",
+    "Cooldown0"
+   ]
+  },
+  "m0": "chosen Medkit",
+  "medkitBefore": {
+   "chosen": "Medkit",
+   "options": [
+    "Service rifle",
+    "Medkit",
+    "Shield",
+    "Utility tool"
+   ],
+   "lines": [
+    "Charges / uses2 · 0 used",
+    "Ammunition—",
+    "Cooldown0"
+   ]
+  },
+  "use": "pressed",
+  "useEv": {
+   "latest": "Latest event / equipmentUse processed.",
+   "details": [
+    "Medkit used."
+   ],
+   "msgs": [
+    "equipmentUse processed."
+   ],
+   "unit": "Scout / HP 5 / actions 14/14 AP"
+  },
+  "medkitAfter": {
+   "chosen": "Medkit",
+   "options": [
+    "Service rifle",
+    "Medkit",
+    "Shield",
+    "Utility tool"
+   ],
+   "lines": [
+    "Charges / uses1 · 1 used",
+    "Ammunition—",
+    "Cooldown0"
+   ]
+  },
+  "r1": "chosen Service rifle",
+  "rifleAfter": {
+   "chosen": "Service rifle",
+   "options": [
+    "Service rifle",
+    "Medkit",
+    "Shield",
+    "Utility tool"
+   ],
+   "lines": [
+    "Charges / uses— · 0 used",
+    "Ammunition3 / 6",
+    "Cooldown0"
+   ]
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  },
+  {
+   "n": 6,
+   "error": null
+  },
+  {
+   "n": 7,
+   "error": null
+  },
+  {
+   "n": 8,
+   "error": null
+  }
+ ]
+}

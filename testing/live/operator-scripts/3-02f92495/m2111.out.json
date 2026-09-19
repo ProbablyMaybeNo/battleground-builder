@@ -1,0 +1,54 @@
+{
+ "c1": {
+  "load": {
+   "load": "hidden",
+   "brand": "BATTLE SETUP",
+   "header": null,
+   "live": null,
+   "msgs": null
+  },
+  "actor": "unavailable",
+  "dest": [
+   "unavailable",
+   "unavailable",
+   "unavailable"
+  ],
+  "mode": "unavailable",
+  "modeOptions": [],
+  "preview": null,
+  "commit": "unavailable (count 0)",
+  "jump": {
+   "msgs": null,
+   "unit": null
+  },
+  "w0": null,
+  "log": null
+ },
+ "c2": {
+  "actor": "unavailable",
+  "start": null,
+  "rifle0": "unavailable",
+  "rifleBefore": null,
+  "medkit": "unavailable",
+  "medkitBefore": null,
+  "use": "unavailable (count 0)",
+  "useEv": {
+   "msgs": null,
+   "unit": null
+  },
+  "medkitAfter": null,
+  "rifle1": "unavailable",
+  "rifleAfter": null
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "R": {
+  "summed": {
+   "path": [
+    "Battle files and examples:true",
+    "Portable saves and recovery:true",
+    "Reference battles:true"
+   ],
+   "boxVisible": true,
+   "boxChecked": false,
+   "button": "enabled",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "board": "NEXUSLIVE BATTLESECTOR Summed roll-overSelectVBuildBPlacePSave board",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ],
+   "scen": "SCENARIO / TERRAIN / OBJECTIVESSummed roll-over · Standard manual scenario · terrain links 1 · hazards 1TERRAIN / ENVIRONMENTHazard zones / 1Hazard strip: enabled · enter · damage 1 · movement +1/inch · highest priority 1Terrain links / 1Terminal unlocks door:",
+   "auto": {
+    "controls": [
+     "cyan=human",
+     "amber=human"
+    ],
+    "status": null
+   },
+   "initiative": false
+  },
+  "pool": {
+   "path": [
+    "Battle files and examples:true",
+    "Portable saves and recovery:true",
+    "Reference battles:true"
+   ],
+   "boxVisible": true,
+   "boxChecked": false,
+   "button": "enabled",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: ALTERNATING UNITS",
+   "board": "NEXUSLIVE BATTLESECTOR Success poolSelectVBuildBPlacePSave board",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ],
+   "scen": "SCENARIO / TERRAIN / OBJECTIVESSuccess pool · Standard manual scenario · terrain links 1 · hazards 1TERRAIN / ENVIRONMENTHazard zones / 1Hazard strip: enabled · enter · damage 1 · movement +1/inch · highest priority 1Terrain links / 1Terminal unlocks door: hac",
+   "auto": {
+    "controls": [
+     "cyan=human",
+     "amber=human"
+    ],
+    "status": null
+   },
+   "initiative": false
+  },
+  "opposed": {
+   "path": [
+    "Battle files and examples:true",
+    "Portable saves and recovery:true",
+    "Reference battles:true"
+   ],
+   "boxVisible": true,
+   "boxChecked": false,
+   "button": "enabled",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Amber",
+    "playing"
+   ],
+   "mode": "MODE: INITIATIVE UNITS",
+   "board": "NEXUSLIVE BATTLESECTOR Opposed roll-underSelectVBuildBPlacePSave board",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ],
+   "scen": "SCENARIO / TERRAIN / OBJECTIVESOpposed roll-under · Standard manual scenario · terrain links 1 · hazards 1TERRAIN / ENVIRONMENTHazard zones / 1Hazard strip: enabled · enter · damage 1 · movement +1/inch · highest priority 1Terrain links / 1Terminal unlocks doo",
+   "auto": {
+    "controls": [
+     "cyan=human",
+     "amber=human"
+    ],
+    "status": null
+   },
+   "initiative": true
+  },
+  "auto": {
+   "path": [
+    "Battle files and examples:true",
+    "Portable saves and recovery:true",
+    "Reference battles:true"
+   ],
+   "boxVisible": true,
+   "boxChecked": false,
+   "button": "enabled",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "board": "NEXUSLIVE BATTLESECTOR Summed roll-overSelectVBuildBPlacePSave board",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ],
+   "scen": "SCENARIO / TERRAIN / OBJECTIVESSummed roll-over · Standard manual scenario · terrain links 1 · hazards 1TERRAIN / ENVIRONMENTHazard zones / 1Hazard strip: enabled · enter · damage 1 · movement +1/inch · highest priority 1Terrain links / 1Terminal unlocks door:",
+   "auto": {
+    "controls": [
+     "cyan=automated",
+     "amber=automated"
+    ],
+    "status": null
+   },
+   "initiative": false
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  }
+ ]
+}

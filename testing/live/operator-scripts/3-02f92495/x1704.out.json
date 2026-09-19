@@ -1,0 +1,110 @@
+{
+ "m1": {
+  "preview": "pressed",
+  "hint": "Legal path / cost 1.50 / ",
+  "commit": "pressed",
+  "unit": "Bravo Leader / HP 4 / actions 1/2 AP",
+  "latest": "Latest event / move resolved.",
+  "details": [
+   "Bravo Leader spends 1 AP; 1 remaining.",
+   "Moved 1.50 inches; cost 1.50."
+  ]
+ },
+ "m2": {
+  "preview": "pressed",
+  "hint": "Legal path / cost 1.50 / ",
+  "commit": "pressed",
+  "unit": "Bravo Trooper / HP 3 / actions 1/2 AP",
+  "latest": "Latest event / move resolved.",
+  "details": [
+   "Bravo Trooper spends 1 AP; 1 remaining.",
+   "Moved 1.50 inches; cost 1.50."
+  ]
+ },
+ "save": "pressed",
+ "log": {
+  "summary": "Full event log / 4",
+  "articles": [
+   "Round 1 / Initiative determined.Seed 7.Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins.",
+   "Round 1 / Turn ended.Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 ended its turn.Team example.bravo.team began its turn.",
+   "Round 1 / move resolved.Bravo Leader spends 1 AP; 1 remaining.Moved 1.50 inches; cost 1.50.",
+   "Round 1 / move resolved.Bravo Trooper spends 1 AP; 1 remaining.Moved 1.50 inches; cost 1.50."
+  ]
+ },
+ "ref": {
+  "load": "pressed",
+  "brand": "LIVE BATTLE",
+  "header": "BATTLE / ROUND 1",
+  "live": [
+   "Cyan",
+   "playing"
+  ],
+  "mode": "MODE: WHOLE TEAM",
+  "msgs": [
+   "STATUS: Battle restored with its original state."
+  ]
+ },
+ "refView": {
+  "brand": "LIVE BATTLE",
+  "sector": "Summed roll-over",
+  "active": {
+   "value": "cyan:unit:1:relay-scout",
+   "label": "Scout #1 / Cyan"
+  },
+  "target": {
+   "value": "amber:unit:1:amber-scout",
+   "label": "Scout #3 / Amber"
+  },
+  "authored": {
+   "value": "suppressive-fire",
+   "label": "Suppressive fire"
+  },
+  "authoredTarget": {
+   "value": "unit:amber:unit:1:amber-scout",
+   "label": "Scout · enemy"
+  },
+  "areaPreview": "CIRCLE 3 INCHES / 2 AFFECTEDOrigin 16.0, 2.0, 0.0 · aim 16.0, 2.0, 0.0Affected: ",
+  "msgs": [
+   "Battle restored with its original state."
+  ]
+ },
+ "load": "pressed",
+ "view": {
+  "brand": "LIVE BATTLE",
+  "sector": "QA M17-03 edited",
+  "active": {
+   "value": "example.bravo.team:unit:1:example.bravo.leader",
+   "label": "Bravo Leader #1 / Team Bravo"
+  },
+  "target": {
+   "value": "",
+   "label": "Choose enemy"
+  },
+  "authored": {
+   "value": "support",
+   "label": "Support"
+  },
+  "authoredTarget": {
+   "value": "unit:example.bravo.team:unit:1:example.bravo.leader",
+   "label": "Bravo Leader · ally"
+  },
+  "areaPreview": null,
+  "msgs": [
+   "Battle restored with its original state."
+  ]
+ },
+ "canvas": {
+  "distinctColours": 183
+ },
+ "log2": {
+  "summary": "Full event log / 4",
+  "articles": [
+   "Round 1 / Initiative determined.Seed 7.Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins.",
+   "Round 1 / Turn ended.Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 ended its turn.Team example.bravo.team began its turn.",
+   "Round 1 / move resolved.Bravo Leader spends 1 AP; 1 remaining.Moved 1.50 inches; cost 1.50.",
+   "Round 1 / move resolved.Bravo Trooper spends 1 AP; 1 remaining.Moved 1.50 inches; cost 1.50."
+  ]
+ },
+ "logIntact": true,
+ "errors": []
+}

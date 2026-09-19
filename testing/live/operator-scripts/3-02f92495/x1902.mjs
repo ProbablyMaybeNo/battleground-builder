@@ -1,0 +1,14 @@
+if (!L.active || L.active.id !== 'M19-02') return { aborted: 'M19-02 not active' };
+const o = {};
+const selectBatch = async (re) => { const s = P.locator('select[aria-label="Saved batch"]'); if ((await s.count()) !== 1 || !(await s.isVisible())) return null; const v = await s.evaluate((e, src) => [...e.options].find(x => new RegExp(src).test(x.textContent))?.value ?? null, re); if (v) { await s.selectOption(v); await P.waitForTimeout(900); } return v; };
+const details = async () => { const sums = P.locator('section[aria-label="Simulation batches"] li.automation-decision > details > summary'); const n = await sums.count(); for (let i = 0; i < n; i++) { const s = sums.nth(i); if (await s.isVisible() && !(await s.evaluate(e => e.parentElement.open))) { await L.click(s); await P.waitForTimeout(200); } } return P.evaluate(() => [...document.querySelectorAll('section[aria-label="Simulation batches"] li.automation-decision > details')].map(d => ({ summary: d.querySelector('summary')?.textContent, message: d.querySelector('p')?.textContent, round: [...d.querySelectorAll('p')].map(p => p.textContent).find(t => /^Round /.test(t)) ?? null }))); };
+const stored = () => P.evaluate(() => new Promise((resolve) => { const req = indexedDB.open('nexus.simulation-runs.v1'); req.onsuccess = () => { const db = req.result; const tx = db.transaction(['batches', 'runs'], 'readonly'); const b = tx.objectStore('batches').getAll(); const r = tx.objectStore('runs').getAll(); tx.oncomplete = () => { const batches = b.result.map(x => x.value); resolve(batches.map(bt => ({ batch: bt.name, runs: r.result.map(x => x.value).filter(x => x.batchId === bt.id).sort((a, c) => a.index - c.index).map(x => ({ seed: x.initial?.seed, status: x.status, message: x.message, initialBoard: x.initial?.setup?.board?.name, initialStructures: x.initial?.setup?.board?.structures?.length, checkpointBoard: x.checkpoint?.setup?.board?.name, steps: x.checkpoint?.automation?.steps })) }))); db.close(); }; }; }));
+const r = await L.step('In Simulation batches, choose QA Batch 2 and open every run\'s details, then QA Batch 1 likewise; read each run\'s message, and read the stored run records (initial and checkpoint board) alongside the editor board', 'Per-run statuses and messages are readable; the frozen run scenarios still use the battle\'s board, not the edited editor board', async () => {
+  o.editor = await P.evaluate(() => { const b = JSON.parse(localStorage.getItem('nexus.board.draft.v1')); return b.name + ' ' + b.width + 'x' + b.depth; });
+  await selectBatch('^QA Batch 2 '); o.batch2 = await details();
+  await selectBatch('^QA Batch 1 '); o.batch1 = await details();
+  o.stored = await stored();
+});
+L.observe(`Editor board "${o.editor}". QA Batch 2 runs ${JSON.stringify(o.batch2)}. QA Batch 1 runs ${JSON.stringify(o.batch1)}. Stored records ${JSON.stringify(o.stored)}.`);
+o.errors = L.active.errors;
+return o;

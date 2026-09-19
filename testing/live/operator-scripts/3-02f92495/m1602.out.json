@@ -1,0 +1,456 @@
+{
+ "S": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "obj0": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "At the source marker. Interaction range: 2″.",
+      "0 AP · payment attempt · scoring round.",
+      "hold: Move within range of the objective."
+     ],
+     "buttons": [
+      "hold objective:disabled [Move within range of the objective.]"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 2",
+   "victory": null
+  },
+  "scores0": "Scores: Cyan: 0 / Amber: 0",
+  "move1": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 3.91 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 13/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 3.91 inches; cost 3.91."
+   ]
+  },
+  "hold": "pressed",
+  "obj1": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "At the source marker. Interaction range: 2″.",
+      "0 AP · payment attempt · scoring round. Controlled by cyan."
+     ],
+     "buttons": [
+      "hold objective:enabled"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 3",
+   "victory": null
+  },
+  "scores1": "Scores: Cyan: 0 / Amber: 0",
+  "latest1": {
+   "summary": "Latest event / Objective interaction resolved.",
+   "details": [
+    "Relay objective: hold by Scout.",
+    "No points awarded.",
+    "Objective payment: 0 AP (attempt policy)."
+   ]
+  },
+  "end1": "pressed",
+  "after1": {
+   "live": [
+    "Amber",
+    "playing"
+   ],
+   "header": "BATTLE / ROUND 1",
+   "scores": "Scores: Cyan: 0 / Amber: 0"
+  },
+  "move2": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 8.90 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 13/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 8.90 inches; cost 8.90."
+   ]
+  },
+  "obj2": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "At the source marker. Interaction range: 2″.",
+      "0 AP · payment attempt · scoring round. Contested.",
+      "hold: Objective is contested."
+     ],
+     "buttons": [
+      "hold objective:disabled [Objective is contested.]"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 3",
+   "victory": null
+  },
+  "end2": "pressed",
+  "after2": {
+   "header": "BATTLE / ROUND 2",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "latest": {
+    "summary": "Latest event / Turn ended.",
+    "details": [
+     "Team amber ended its turn.",
+     "Team cyan began its turn."
+    ]
+   },
+   "obj": {
+    "objectives": [
+     {
+      "label": "Objective Relay objective",
+      "lines": [
+       "Relay objective0 points",
+       "At the source marker. Interaction range: 2″.",
+       "0 AP · payment attempt · scoring round. Contested.",
+       "hold: Select a unit from the active team."
+      ],
+      "buttons": [
+       "hold objective:disabled [Select a unit from the active team.]"
+      ]
+     }
+    ],
+    "log": "Phase 2 event log / 3",
+    "victory": null
+   }
+  },
+  "end3": "pressed",
+  "move3": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 8.90 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 13/14 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 13 remaining.",
+    "Moved 8.90 inches; cost 8.90."
+   ]
+  },
+  "obj3": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "At the source marker. Interaction range: 2″.",
+      "0 AP · payment attempt · scoring round. Controlled by cyan.",
+      "hold: Move within range of the objective."
+     ],
+     "buttons": [
+      "hold objective:disabled [Move within range of the objective.]"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 3",
+   "victory": null
+  },
+  "end4": "pressed",
+  "after4": {
+   "header": "BATTLE / ROUND 3",
+   "live": [
+    "Cyan",
+    "finished"
+   ],
+   "outcome": "Winner: Cyan",
+   "scores": "Scores: Cyan: 1 / Amber: 0",
+   "latest": {
+    "summary": "Latest event / Turn ended.",
+    "details": [
+     "Team amber ended its turn.",
+     "Team cyan began its turn."
+    ]
+   },
+   "msgs": [
+    "STATUS: Winner: Cyan",
+    "STATUS: Turn ended."
+   ],
+   "obj": {
+    "objectives": [
+     {
+      "label": "Objective Relay objective",
+      "lines": [
+       "Relay objective0 points",
+       "At the source marker. Interaction range: 2″.",
+       "0 AP · payment attempt · scoring round. Controlled by cyan.",
+       "hold: Resume a playing battle before interacting."
+      ],
+      "buttons": [
+       "hold objective:disabled [Resume a playing battle before interacting.]"
+      ]
+     }
+    ],
+    "log": "Phase 2 event log / 4",
+    "victory": "Victory conditions reached. cyan wins."
+   }
+  },
+  "log": "Phase 2 event log / 40. scenario · Scenario Standard manual scenario started.Board snapshot Summed roll-over; system starter-system r1. Reset is available.1. scenario · Scenario starting state applied.2. objective · Relay objective updated.Relay objective: hold by Scout. No points awarded.3. objective · Relay objective: cyan scores 1.round scoring."
+ },
+ "O": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Amber",
+    "playing"
+   ],
+   "mode": "MODE: INITIATIVE UNITS",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "obj0": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "At the source marker. Delivery destination: Extraction. Interaction range: 2″.",
+      "1 AP · payment attempt · scoring interaction.",
+      "pickup: Select a unit from the active team.",
+      "drop: Select a unit from the active team.",
+      "deliver: Select a unit from the active team."
+     ],
+     "buttons": [
+      "pickup objective:disabled [Select a unit from the active team.]",
+      "drop objective:disabled [Select a unit from the active team.]",
+      "deliver objective:disabled [Select a unit from the active team.]"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 2",
+   "victory": null
+  },
+  "queue0": [
+   "Scout #4Amber | 6 | Next",
+   "Scout #3Amber | 6 | Waiting",
+   "Scout #1Cyan | 6 | Waiting"
+  ],
+  "trail": [
+   "Scout #4Amber -> pressed/pressed",
+   "end -> pressed",
+   "Scout #3Amber -> pressed/pressed",
+   "end -> pressed",
+   "Scout #1Cyan -> pressed/pressed"
+  ],
+  "queue1": [
+   "Scout #4Amber | 6 | Done",
+   "Scout #3Amber | 6 | Done",
+   "Scout #1Cyan | 6 | Active"
+  ],
+  "unit1": "Scout / HP 3 / actions 12/12 AP",
+  "move1": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 3.91 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 11/12 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 11 remaining.",
+    "Moved 3.91 inches; cost 3.91."
+   ]
+  },
+  "pick1": "pressed",
+  "objP1": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "Carried by Scout. Delivery destination: Extraction. Interaction range: 2″.",
+      "1 AP · payment attempt · scoring interaction.",
+      "pickup: This objective is already carried.",
+      "deliver: Move within range of the delivery destination."
+     ],
+     "buttons": [
+      "pickup objective:disabled [This objective is already carried.]",
+      "drop objective:enabled",
+      "deliver objective:disabled [Move within range of the delivery destination.]"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 3",
+   "victory": null
+  },
+  "drop": "pressed",
+  "objD": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "Dropped at 7.5, 10, height 0. Delivery destination: Extraction. Interaction range: 2″.",
+      "1 AP · payment attempt · scoring interaction.",
+      "drop: Only the current carrier can drop or deliver this objective.",
+      "deliver: Only the current carrier can drop or deliver this objective."
+     ],
+     "buttons": [
+      "pickup objective:enabled",
+      "drop objective:disabled [Only the current carrier can drop or deliver this objective.]",
+      "deliver objective:disabled [Only the current carrier can drop or deliver this objective.]"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 4",
+   "victory": null
+  },
+  "pick2": "pressed",
+  "objP2": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "Carried by Scout. Delivery destination: Extraction. Interaction range: 2″.",
+      "1 AP · payment attempt · scoring interaction.",
+      "pickup: This objective is already carried.",
+      "deliver: Move within range of the delivery destination."
+     ],
+     "buttons": [
+      "pickup objective:disabled [This objective is already carried.]",
+      "drop objective:enabled",
+      "deliver objective:disabled [Move within range of the delivery destination.]"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 5",
+   "victory": null
+  },
+  "move2": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 3.91 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 8/12 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "Scout spends 1 AP; 8 remaining.",
+    "Moved 3.91 inches; cost 3.91."
+   ]
+  },
+  "objM": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "Carried by Scout. Delivery destination: Extraction. Interaction range: 2″.",
+      "1 AP · payment attempt · scoring interaction.",
+      "pickup: This objective is already carried."
+     ],
+     "buttons": [
+      "pickup objective:disabled [This objective is already carried.]",
+      "drop objective:enabled",
+      "deliver objective:enabled"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 5",
+   "victory": null
+  },
+  "deliver": "pressed",
+  "after": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "finished"
+   ],
+   "outcome": "Winner: Cyan",
+   "scores": "Scores: Cyan: 1 / Amber: 0",
+   "latest": {
+    "summary": "Latest event / Objective interaction resolved.",
+    "details": [
+     "Relay objective: deliver by Scout.",
+     "Delivered to Extraction.",
+     "cyan scores 1 point(s).",
+     "Objective payment: 1 AP (attempt policy)."
+    ]
+   },
+   "msgs": [
+    "STATUS: Winner: Cyan",
+    "STATUS: Objective interaction resolved."
+   ],
+   "obj": {
+    "objectives": [
+     {
+      "label": "Objective Relay objective",
+      "lines": [
+       "Relay objective1 points",
+       "Delivered. Delivery destination: Extraction. Interaction range: 2″.",
+       "1 AP · payment attempt · scoring interaction.",
+       "pickup: Resume a playing battle before interacting.",
+       "drop: Resume a playing battle before interacting.",
+       "deliver: Resume a playing battle before interacting."
+      ],
+      "buttons": [
+       "pickup objective:disabled [Resume a playing battle before interacting.]",
+       "drop objective:disabled [Resume a playing battle before interacting.]",
+       "deliver objective:disabled [Resume a playing battle before interacting.]"
+      ]
+     }
+    ],
+    "log": "Phase 2 event log / 6",
+    "victory": "Victory conditions reached. cyan wins."
+   },
+   "unit": "Scout / HP 3 / actions 7/12 AP"
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  },
+  {
+   "n": 6,
+   "error": null
+  },
+  {
+   "n": 7,
+   "error": null
+  }
+ ]
+}

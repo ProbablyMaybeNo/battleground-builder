@@ -1,0 +1,2 @@
+if (L.active) return { aborted: 'active' };
+return { brand: await P.evaluate(() => document.querySelector('header small')?.textContent), panel: await P.evaluate(() => document.querySelector('aside[id^="workspace-panel-"]')?.getAttribute('aria-label') ?? null), exit: await h.probe(P.locator('button', { hasText: /^Back to board editor$/ }).first()), exitCount: await P.locator('button', { hasText: /^Back to board editor$/ }).count() };

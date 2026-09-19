@@ -1,0 +1,155 @@
+{
+ "c1": {
+  "load": "pressed",
+  "save": "pressed",
+  "sel": "67628808-2099-4637-9de8-f4db3df0fb3f",
+  "start": "pressed",
+  "beforeReload": {
+   "msg": "Running 3 unfinished runs with up to 1 workers.",
+   "stored": [
+    {
+     "seed": 21,
+     "status": "stalled",
+     "revision": 47,
+     "steps": 46,
+     "events": 47
+    },
+    {
+     "seed": 22,
+     "status": "running",
+     "revision": 1,
+     "steps": 1,
+     "events": 2
+    },
+    {
+     "seed": 23,
+     "status": "ready",
+     "revision": 0,
+     "steps": 0,
+     "events": 1
+    }
+   ]
+  },
+  "sel2": "67628808-2099-4637-9de8-f4db3df0fb3f",
+  "afterReload": {
+   "msg": "",
+   "list": {
+    "summary": "3 runs · 1 workers · 1 stalled, 1 ready, 1 running",
+    "runs": [
+     "Seed 21 · stalled · 46 actions",
+     "Seed 22 · running · 1 actions",
+     "Seed 23 · ready · 0 actions"
+    ]
+   },
+   "stored": [
+    {
+     "seed": 21,
+     "status": "stalled",
+     "revision": 47,
+     "steps": 46,
+     "events": 47
+    },
+    {
+     "seed": 22,
+     "status": "running",
+     "revision": 1,
+     "steps": 1,
+     "events": 2
+    },
+    {
+     "seed": 23,
+     "status": "ready",
+     "revision": 0,
+     "steps": 0,
+     "events": 1
+    }
+   ],
+   "startEnabled": true
+  }
+ },
+ "c2": {
+  "tab2sel": "67628808-2099-4637-9de8-f4db3df0fb3f",
+  "tab2start": "pressed",
+  "tab2msg": "Running 2 unfinished runs with up to 1 workers.",
+  "tab1start": "pressed",
+  "tab1msg": "A simulation batch is running in another tab."
+ },
+ "c3": {
+  "tab2msg": "Queue finished. Review each outcome below.",
+  "stored": [
+   {
+    "seed": 21,
+    "status": "stalled",
+    "revision": 47,
+    "steps": 46,
+    "events": 47
+   },
+   {
+    "seed": 22,
+    "status": "finished",
+    "revision": 82,
+    "steps": 82,
+    "events": 83
+   },
+   {
+    "seed": 23,
+    "status": "stalled",
+    "revision": 41,
+    "steps": 40,
+    "events": 41
+   }
+  ],
+  "list": {
+   "summary": "3 runs · 1 workers · 1 stalled, 1 ready, 1 running",
+   "runs": [
+    "Seed 21 · stalled · 46 actions",
+    "Seed 22 · running · 11 actions",
+    "Seed 23 · ready · 0 actions"
+   ]
+  },
+  "unchanged": [
+   {
+    "seed": 21,
+    "before": [
+     47,
+     46,
+     47
+    ],
+    "after": [
+     47,
+     46,
+     47
+    ],
+    "same": true
+   }
+  ]
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T00:57:03.875Z",
+   "mission": "M19-03"
+  },
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T00:57:13.856Z",
+   "mission": "M19-03"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

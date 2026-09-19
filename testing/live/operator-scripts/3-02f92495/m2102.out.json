@@ -1,0 +1,269 @@
+{
+ "c1": {
+  "base": {
+   "buttons": 29,
+   "iconOnly": 3,
+   "iconOnlyNames": [
+    "Undo",
+    "Redo",
+    "Close Structure"
+   ],
+   "unnamed": [],
+   "fields": 9,
+   "unlabeled": [],
+   "disabled": 2,
+   "disabledWithReason": 1,
+   "reasonExamples": [
+    "Redo — Redo (Ctrl/⌘ Shift Z)"
+   ],
+   "noReasonExamples": [
+    "Decrease floors"
+   ]
+  },
+  "panels": {
+   "Board panel": {
+    "buttons": 11,
+    "iconOnly": 1,
+    "iconOnlyNames": [
+     "Close Board settings"
+    ],
+    "unnamed": [],
+    "fields": 5,
+    "unlabeled": [],
+    "disabled": 0,
+    "disabledWithReason": 0,
+    "reasonExamples": [],
+    "noReasonExamples": []
+   },
+   "Structures panel": {
+    "buttons": 26,
+    "iconOnly": 1,
+    "iconOnlyNames": [
+     "Close Structures"
+    ],
+    "unnamed": [],
+    "fields": 0,
+    "unlabeled": [],
+    "disabled": 0,
+    "disabledWithReason": 0,
+    "reasonExamples": [],
+    "noReasonExamples": []
+   },
+   "Objects panel": {
+    "buttons": 8,
+    "iconOnly": 1,
+    "iconOnlyNames": [
+     "Close Board objects"
+    ],
+    "unnamed": [],
+    "fields": 0,
+    "unlabeled": [],
+    "disabled": 0,
+    "disabledWithReason": 0,
+    "reasonExamples": [],
+    "noReasonExamples": []
+   },
+   "Camera panel": {
+    "buttons": 9,
+    "iconOnly": 1,
+    "iconOnlyNames": [
+     "Close Camera"
+    ],
+    "unnamed": [],
+    "fields": 1,
+    "unlabeled": [],
+    "disabled": 0,
+    "disabledWithReason": 0,
+    "reasonExamples": [],
+    "noReasonExamples": []
+   },
+   "Mechanics panel": {
+    "buttons": 35,
+    "iconOnly": 1,
+    "iconOnlyNames": [
+     "Close Mechanics lab"
+    ],
+    "unnamed": [],
+    "fields": 0,
+    "unlabeled": [],
+    "disabled": 0,
+    "disabledWithReason": 0,
+    "reasonExamples": [],
+    "noReasonExamples": []
+   },
+   "Library panel": {
+    "buttons": 32,
+    "iconOnly": 16,
+    "iconOnlyNames": [
+     "Close Game library",
+     "New Stat",
+     "Edit Search alpha",
+     "Delete Search alpha",
+     "Edit Vitality",
+     "Delete Vitality",
+     "Edit Range test",
+     "Delete Range test",
+     "Edit Health",
+     "Delete Health",
+     "Edit Armor",
+     "Delete Armor"
+    ],
+    "unnamed": [],
+    "fields": 2,
+    "unlabeled": [],
+    "disabled": 0,
+    "disabledWithReason": 0,
+    "reasonExamples": [],
+    "noReasonExamples": []
+   },
+   "Battle panel": {
+    "buttons": 29,
+    "iconOnly": 1,
+    "iconOnlyNames": [
+     "Close Battle setup"
+    ],
+    "unnamed": [],
+    "fields": 19,
+    "unlabeled": [],
+    "disabled": 2,
+    "disabledWithReason": 0,
+    "reasonExamples": [],
+    "noReasonExamples": [
+     "Restore saved setup",
+     "Export"
+    ]
+   },
+   "Field guide": {
+    "buttons": 1,
+    "iconOnly": 1,
+    "iconOnlyNames": [
+     "Close Field guide"
+    ],
+    "unnamed": [],
+    "fields": 0,
+    "unlabeled": [],
+    "disabled": 0,
+    "disabledWithReason": 0,
+    "reasonExamples": [],
+    "noReasonExamples": []
+   }
+  },
+  "unnamed": [],
+  "unlabeled": []
+ },
+ "c2": {
+  "stats": "pressed",
+  "open": "pressed",
+  "initial": {
+   "inDialog": true,
+   "el": "BUTTON:Close New Stat",
+   "dialog": "New Stat"
+  },
+  "focusables": 6,
+  "tabs": [
+   {
+    "inDialog": true,
+    "el": "TEXTAREA:Stat name",
+    "dialog": "New Stat"
+   },
+   {
+    "inDialog": true,
+    "el": "INPUT:Minimum",
+    "dialog": "New Stat"
+   },
+   {
+    "inDialog": true,
+    "el": "INPUT:Maximum",
+    "dialog": "New Stat"
+   },
+   {
+    "inDialog": true,
+    "el": "BUTTON:Save",
+    "dialog": "New Stat"
+   },
+   {
+    "inDialog": true,
+    "el": "BUTTON:Close",
+    "dialog": "New Stat"
+   },
+   {
+    "inDialog": true,
+    "el": "BUTTON:Close New Stat",
+    "dialog": "New Stat"
+   },
+   {
+    "inDialog": true,
+    "el": "TEXTAREA:Stat name",
+    "dialog": "New Stat"
+   },
+   {
+    "inDialog": true,
+    "el": "INPUT:Minimum",
+    "dialog": "New Stat"
+   },
+   {
+    "inDialog": true,
+    "el": "INPUT:Maximum",
+    "dialog": "New Stat"
+   }
+  ],
+  "allInside": true,
+  "first": "BUTTON:Close New Stat",
+  "shiftTab": {
+   "inDialog": true,
+   "el": "BUTTON:Close",
+   "dialog": "New Stat"
+  },
+  "afterEsc": {
+   "dialogOpen": false,
+   "focus": "BUTTON:New Stat"
+  },
+  "reopen": "pressed",
+  "cleared": true,
+  "save": "pressed",
+  "alert": {
+   "text": "$.stats[7].name: expected a non-empty string",
+   "focused": true,
+   "live": null
+  },
+  "statusRegions": [
+   "Board loaded"
+  ],
+  "close": "pressed"
+ },
+ "c3": {
+  "deselect": "pressed",
+  "mediaBefore": false,
+  "normal": [
+   "799399573:453550",
+   "-1175303947:466678",
+   "-1980369326:470290",
+   "-1552077787:471610"
+  ],
+  "mediaReduce": true,
+  "reduced": [
+   "2043536875:485698",
+   "2043536875:485698",
+   "2043536875:485698",
+   "2043536875:485698"
+  ],
+  "mediaAfter": false,
+  "normalDistinct": 4,
+  "reducedDistinct": 1
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

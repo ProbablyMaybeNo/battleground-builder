@@ -1,0 +1,1 @@
+return await P.evaluate(() => { const r = JSON.parse(localStorage.getItem('nexus.battle.runtime.v1') || 'null'); if (!r) return null; return r.events.filter(e => /jump|Advanced movement|interruptChoice|Original movement/i.test(e.summary + ' ' + e.details.join(' '))).map(e => ({ seq: e.seq, summary: e.summary, details: e.details })); });

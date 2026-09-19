@@ -1,0 +1,91 @@
+{
+ "c1": {
+  "platGhost": "Alpha ScoutCLICK TO DEPLOY",
+  "plat": {
+   "x": 22.5,
+   "y": 15.5,
+   "z": 1
+  },
+  "woods": {
+   "x": 21.5,
+   "y": 6.5,
+   "z": 0
+  },
+  "water": {
+   "x": 15.5,
+   "y": 5.5,
+   "z": 0
+  },
+  "ground": [
+   {
+    "what": "woods",
+    "ghost": "Alpha TrooperCLICK TO DEPLOY",
+    "row": "*Alpha Trooper · Placed · 21.5, 6.5″"
+   },
+   {
+    "what": "water",
+    "ghost": "Alpha TrooperCLICK TO DEPLOY",
+    "row": "*Alpha Trooper · Placed · 15.5, 5.5″"
+   }
+  ],
+  "final": [
+   "Deploy · 8/8",
+   "Deployment readiness · Ready"
+  ]
+ },
+ "c2": {
+  "f0": "0",
+  "f45": "45",
+  "rot": "135",
+  "hp": "2",
+  "saved": {
+   "facing": 135,
+   "health": 2
+  },
+  "libSame": true,
+  "rotStatus": "Live unit facing updated.",
+  "hpStatus": "Live unit stats updated."
+ },
+ "c3": {
+  "after": [
+   "*Alpha Scout · Reserve",
+   "Deploy · 7/8",
+   "Deployment readiness · 1 to check",
+   "Unit removed from the board."
+  ],
+  "click": "Alpha Leader"
+ },
+ "d3": {
+  "token": "Bravo Scout",
+  "empty1": "Alpha Leader",
+  "empty2": "Alpha Leader"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

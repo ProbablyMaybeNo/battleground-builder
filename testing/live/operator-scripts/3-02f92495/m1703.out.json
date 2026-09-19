@@ -1,0 +1,366 @@
+{
+ "leave0": "pressed",
+ "afterLeave": {
+  "draft": {
+   "name": "Untitled sector",
+   "size": "36x36",
+   "s": 23,
+   "e": 11,
+   "m": 8
+  },
+  "backup": null,
+  "brand": "BOARD EDITOR",
+  "sector": "Untitled sector"
+ },
+ "rename": "renamed",
+ "ref": {
+  "draft": {
+   "name": "QA M17-03 reference",
+   "size": "36x36",
+   "s": 23,
+   "e": 11,
+   "m": 8
+  },
+  "backup": null,
+  "brand": "BOARD EDITOR",
+  "sector": "QA M17-03 reference"
+ },
+ "c1": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "inBattle": {
+   "draft": {
+    "name": "Summed roll-over",
+    "size": "18x18",
+    "s": 1,
+    "e": 1,
+    "m": 5
+   },
+   "backup": {
+    "name": "QA M17-03 reference",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "brand": "LIVE BATTLE",
+   "sector": "Summed roll-over"
+  },
+  "leave": "pressed",
+  "after": {
+   "draft": {
+    "name": "QA M17-03 reference",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "backup": null,
+   "brand": "BOARD EDITOR",
+   "sector": "QA M17-03 reference"
+  },
+  "exact": true
+ },
+ "c2": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "inBattle": {
+   "draft": {
+    "name": "Summed roll-over",
+    "size": "18x18",
+    "s": 1,
+    "e": 1,
+    "m": 5
+   },
+   "backup": {
+    "name": "QA M17-03 reference",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "brand": "LIVE BATTLE",
+   "sector": "Summed roll-over"
+  },
+  "afterReload": {
+   "draft": {
+    "name": "Summed roll-over",
+    "size": "18x18",
+    "s": 1,
+    "e": 1,
+    "m": 5
+   },
+   "backup": {
+    "name": "QA M17-03 reference",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "brand": "BOARD EDITOR",
+   "sector": "Summed roll-over"
+  },
+  "reloadMatches": false,
+  "reload2": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "reentered": {
+   "draft": {
+    "name": "Summed roll-over",
+    "size": "18x18",
+    "s": 1,
+    "e": 1,
+    "m": 5
+   },
+   "backup": {
+    "name": "QA M17-03 reference",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "brand": "LIVE BATTLE",
+   "sector": "Summed roll-over"
+  },
+  "leave": "pressed",
+  "after": {
+   "draft": {
+    "name": "QA M17-03 reference",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "backup": null,
+   "brand": "BOARD EDITOR",
+   "sector": "QA M17-03 reference"
+  },
+  "leaveMatches": true
+ },
+ "c3": {
+  "rename": "renamed",
+  "edited": {
+   "draft": {
+    "name": "QA M17-03 edited",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "backup": null,
+   "brand": "BOARD EDITOR",
+   "sector": "QA M17-03 edited"
+  },
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "inBattle": {
+   "draft": {
+    "name": "Summed roll-over",
+    "size": "18x18",
+    "s": 1,
+    "e": 1,
+    "m": 5
+   },
+   "backup": {
+    "name": "QA M17-03 edited",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "brand": "LIVE BATTLE",
+   "sector": "Summed roll-over"
+  },
+  "leave": "pressed",
+  "after": {
+   "draft": {
+    "name": "QA M17-03 edited",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "backup": null,
+   "brand": "BOARD EDITOR",
+   "sector": "QA M17-03 edited"
+  },
+  "survived": true
+ },
+ "c4": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "afterReload": {
+   "draft": {
+    "name": "Summed roll-over",
+    "size": "18x18",
+    "s": 1,
+    "e": 1,
+    "m": 5
+   },
+   "backup": {
+    "name": "QA M17-03 edited",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "brand": "BOARD EDITOR",
+   "sector": "Summed roll-over"
+  },
+  "rename": "renamed",
+  "edited": {
+   "draft": {
+    "name": "QA M17-03 after-reload edit",
+    "size": "18x18",
+    "s": 1,
+    "e": 1,
+    "m": 5
+   },
+   "backup": {
+    "name": "QA M17-03 edited",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "brand": "BOARD EDITOR",
+   "sector": "QA M17-03 after-reload edit"
+  },
+  "load2": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "inBattle": {
+   "draft": {
+    "name": "Summed roll-over",
+    "size": "18x18",
+    "s": 1,
+    "e": 1,
+    "m": 5
+   },
+   "backup": {
+    "name": "QA M17-03 edited",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "brand": "LIVE BATTLE",
+   "sector": "Summed roll-over"
+  },
+  "leave": "pressed",
+  "after": {
+   "draft": {
+    "name": "QA M17-03 edited",
+    "size": "36x36",
+    "s": 23,
+    "e": 11,
+    "m": 8
+   },
+   "backup": null,
+   "brand": "BOARD EDITOR",
+   "sector": "QA M17-03 edited"
+  },
+  "survived": false,
+  "backToC3": true
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T00:25:25.563Z",
+   "mission": "M17-03"
+  },
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T00:26:06.678Z",
+   "mission": "M17-03"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  }
+ ]
+}

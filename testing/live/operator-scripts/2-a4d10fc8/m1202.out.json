@@ -1,0 +1,8 @@
+ERROR
+Error: TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('dialog.authoring-dialog[open]').locator('input[aria-label="hand capacity"]')[22m
+
+    at LiveSession.step (file:///D:/AI-Workstation/Battleground-builder-live-qa/testing/live/session.mjs:115:24)
+    at async eval (eval at <anonymous> (file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/bd5dba6d-d379-4b65-8283-39bd457c75c8/scratchpad/live-driver.mjs:96:20), <anonymous>:85:9)
+    at async file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/bd5dba6d-d379-4b65-8283-39bd457c75c8/scratchpad/live-driver.mjs:97:43

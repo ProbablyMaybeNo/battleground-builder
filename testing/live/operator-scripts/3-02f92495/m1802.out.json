@@ -1,0 +1,144 @@
+{
+ "start": {
+  "status": "paused · 0 steps · Decision owner: cyan. Saved automation restored paused. Resume explicitly.",
+  "controls": {
+   "Ranged attack": "disabled",
+   "Preview move": "enabled",
+   "End turn": "enabled",
+   "Save": "enabled",
+   "Rest / recover": "enabled",
+   "Run automation": "enabled",
+   "Pause automation": "enabled"
+  },
+  "reasons": []
+ },
+ "c1": [
+  {
+   "speed": 1000,
+   "before": "paused · 0 steps · Decision owner: cyan. Saved automation restored paused. Resume explicitly.",
+   "run": "pressed",
+   "samples": [
+    "running · 2 steps · Decision owner: cyan. Attack a legal enemy; target preference: nearest. Authored priority 0.",
+    "running · 2 steps · Decision owner: cyan. Attack a legal enemy; target preference: nearest. Authored priority 0.",
+    "running · 3 steps · Decision owner: cyan. Attack a legal enemy; target preference: nearest. Authored priority 0.",
+    "running · 4 steps · Decision owner: cyan. Attack a legal enemy; target preference: nearest. Authored priority 0."
+   ],
+   "during": {
+    "Ranged attack": "disabled",
+    "Preview move": "enabled",
+    "End turn": "enabled",
+    "Save": "enabled",
+    "Rest / recover": "enabled",
+    "Run automation": "enabled",
+    "Pause automation": "enabled"
+   },
+   "pause": "pressed",
+   "atPause": "paused · 5 steps · Decision owner: cyan. Automation paused.",
+   "later": "paused · 5 steps · Decision owner: cyan. Automation paused.",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ]
+  },
+  {
+   "speed": 500,
+   "before": "paused · 5 steps · Decision owner: cyan. Automation paused.",
+   "run": "pressed",
+   "samples": [
+    "running · 8 steps · Decision owner: cyan. Attack a legal enemy; target preference: nearest. Authored priority 0.",
+    "running · 10 steps · Decision owner: cyan. Attack a legal enemy; target preference: nearest. Authored priority 0.",
+    "running · 11 steps · Decision owner: cyan. Attack a legal enemy; target preference: nearest. Authored priority 0."
+   ],
+   "during": {
+    "Ranged attack": "disabled",
+    "Preview move": "enabled",
+    "End turn": "enabled",
+    "Save": "enabled",
+    "Rest / recover": "enabled",
+    "Run automation": "enabled",
+    "Pause automation": "enabled"
+   },
+   "pause": "pressed",
+   "atPause": "paused · 13 steps · Decision owner: cyan. Automation paused.",
+   "later": "paused · 13 steps · Decision owner: cyan. Automation paused.",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ]
+  },
+  {
+   "speed": 50,
+   "before": "paused · 13 steps · Decision owner: cyan. Automation paused.",
+   "run": "pressed",
+   "samples": [
+    "stalled · 17 steps · Decision owner: amber. No legal candidate is available within this policy and destination search. No victory awarded.",
+    "stalled · 17 steps · Decision owner: amber. No legal candidate is available within this policy and destination search. No victory awarded."
+   ],
+   "during": {
+    "Ranged attack": "disabled",
+    "Preview move": "disabled",
+    "End turn": "enabled",
+    "Save": "enabled",
+    "Rest / recover": "enabled",
+    "Run automation": "enabled",
+    "Pause automation": "enabled"
+   },
+   "pause": "pressed",
+   "atPause": "paused · 17 steps · Decision owner: amber. Automation paused.",
+   "later": "paused · 17 steps · Decision owner: amber. Automation paused.",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ]
+  }
+ ],
+ "c3": {
+  "summary": "Decision explanations (17 recent)",
+  "items": [
+   {
+    "own": "#1 · cyan · reserveDeploy · Policy v1. Bring an eligible unit into play. Authored priority 0. Seed 42, check index 0.",
+    "rejected": [],
+    "rejectedCount": 0
+   },
+   {
+    "own": "#2 · cyan · attack · Policy v1. Attack a legal enemy; target preference: nearest. Authored priority 0. Seed 42, check index 0.",
+    "rejected": [
+     "attack: Attack requires a clear sight line and a valid range band."
+    ],
+    "rejectedCount": 1
+   },
+   {
+    "own": "#3 · cyan · attack · Policy v1. Attack a legal enemy; target preference: nearest. Authored priority 0. Seed 42, check index 1.",
+    "rejected": [
+     "attack: Attack requires a clear sight line and a valid range band."
+    ],
+    "rejectedCount": 1
+   },
+   {
+    "own": "#4 · cyan · attack · Policy v1. Attack a legal enemy; target preference: nearest. Authored priority 0. Seed 42, check index 2.",
+    "rejected": [
+     "attack: Attack requires a clear sight line and a valid range band."
+    ],
+    "rejectedCount": 1
+   }
+  ]
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

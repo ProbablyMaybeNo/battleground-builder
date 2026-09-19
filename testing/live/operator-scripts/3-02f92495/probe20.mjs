@@ -1,0 +1,1 @@
+return { active: ctx.live.active?.id ?? null, pages: ctx.live.context.pages().length, brand: await ctx.live.page.evaluate(() => document.querySelector('header small')?.textContent), vp: await ctx.live.page.evaluate(() => [innerWidth, innerHeight]), next: ctx.live.data.batches.flatMap(b => b.missions).filter(m => m.status === 'NOT RUN').map(m => m.id) };

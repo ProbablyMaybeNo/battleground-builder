@@ -1,0 +1,1 @@
+const m = L.active; return { active: m ? m.id : null, interactions: m ? m.interactions.map(x => ({ n: x.number, label: x.label.slice(0, 60), error: x.error ?? null, observed: !!x.observed })) : null, assessments: m ? Object.entries(m.assessments).map(([k, v]) => (Number(k) + 1) + ':' + v.status) : null };

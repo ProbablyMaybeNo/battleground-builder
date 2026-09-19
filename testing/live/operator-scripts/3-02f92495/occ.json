@@ -1,0 +1,400 @@
+{
+ "w": 36,
+ "d": 36,
+ "snap": true,
+ "bases": [
+  "Alpha Leader: circle 1",
+  "Alpha Trooper: circle 1",
+  "Alpha Scout: circle 1",
+  "Bravo Leader: circle 1",
+  "Bravo Trooper: circle 1",
+  "Bravo Scout: circle 1"
+ ],
+ "teams": [
+  "Team Alpha: Alpha Leader x1, Alpha Trooper x2, Alpha Scout x1",
+  "Team Bravo: Bravo Leader x1, Bravo Trooper x2, Bravo Scout x1"
+ ],
+ "structs": [
+  {
+   "n": "Roads 01",
+   "t": "road",
+   "x": 5,
+   "y": 4,
+   "parts": [
+    [
+     5,
+     4,
+     6,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Rivers / lakes 01",
+   "t": "water",
+   "x": 12,
+   "y": 4,
+   "parts": [
+    [
+     12,
+     4,
+     5,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Woods 01",
+   "t": "woods",
+   "x": 19,
+   "y": 4,
+   "parts": [
+    [
+     19,
+     4,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "n": "Ruins 01",
+   "t": "ruins",
+   "x": 12,
+   "y": 9,
+   "parts": [
+    [
+     12,
+     9,
+     5,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Obstacles 01",
+   "t": "obstacle",
+   "x": 4,
+   "y": 14,
+   "parts": [
+    [
+     4,
+     14,
+     4,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Container 01",
+   "t": "container",
+   "x": 11,
+   "y": 14,
+   "parts": [
+    [
+     11,
+     14,
+     4,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Platform 01",
+   "t": "platform",
+   "x": 18,
+   "y": 14,
+   "parts": [
+    [
+     18,
+     14,
+     5,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Wall 01",
+   "t": "wall",
+   "x": 4,
+   "y": 19,
+   "parts": [
+    [
+     4,
+     19,
+     7,
+     2
+    ]
+   ]
+  },
+  {
+   "n": "Barrier 01",
+   "t": "barrier",
+   "x": 12,
+   "y": 19,
+   "parts": [
+    [
+     12,
+     19,
+     6,
+     2
+    ]
+   ]
+  },
+  {
+   "n": "Roads 02",
+   "t": "road",
+   "x": 5,
+   "y": 9,
+   "parts": [
+    [
+     5,
+     9,
+     6,
+     4
+    ]
+   ]
+  },
+  {
+   "n": "Building 02",
+   "t": "building",
+   "x": 24,
+   "y": 23,
+   "parts": [
+    [
+     24,
+     23,
+     5,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Building 03",
+   "t": "building",
+   "x": 29,
+   "y": 19,
+   "parts": [
+    [
+     29,
+     19,
+     6,
+     4
+    ]
+   ]
+  },
+  {
+   "n": "Building 04",
+   "t": "building",
+   "x": 1,
+   "y": 27,
+   "parts": [
+    [
+     1,
+     27,
+     34,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Building 05",
+   "t": "building",
+   "x": 31.75,
+   "y": 30.5,
+   "parts": [
+    [
+     31.75,
+     30.5,
+     4.25,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Building 06",
+   "t": "building",
+   "x": 0,
+   "y": 0,
+   "parts": [
+    [
+     0,
+     0,
+     5,
+     4
+    ]
+   ]
+  },
+  {
+   "n": "Building 07",
+   "t": "building",
+   "x": 1,
+   "y": 23,
+   "parts": [
+    [
+     1,
+     23,
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Platform 02",
+   "t": "platform",
+   "x": 24,
+   "y": 3,
+   "parts": [
+    [
+     24,
+     3,
+     7,
+     5
+    ]
+   ]
+  },
+  {
+   "n": "Container 02",
+   "t": "container",
+   "x": 25,
+   "y": 4,
+   "parts": [
+    [
+     25,
+     4,
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "n": "Building 08",
+   "t": "building",
+   "x": 24,
+   "y": 9,
+   "parts": [
+    [
+     24,
+     9,
+     4,
+     3
+    ]
+   ]
+  },
+  {
+   "n": "Barrier 02",
+   "t": "barrier",
+   "x": 0,
+   "y": 31,
+   "parts": [
+    [
+     0,
+     31,
+     6,
+     2
+    ]
+   ]
+  },
+  {
+   "n": "Building 10",
+   "t": "building",
+   "x": 23,
+   "y": 18,
+   "parts": [
+    [
+     19,
+     18,
+     4,
+     3
+    ],
+    [
+     23,
+     18,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "n": "Building 01",
+   "t": "building",
+   "x": 4,
+   "y": 8,
+   "parts": [
+    [
+     4,
+     8,
+     6,
+     4
+    ]
+   ]
+  },
+  {
+   "n": "Test Scatter",
+   "t": "scatter",
+   "x": 7,
+   "y": 1,
+   "parts": [
+    [
+     7,
+     1,
+     2,
+     2
+    ]
+   ]
+  }
+ ],
+ "markers": [
+  [
+   "terminal",
+   30,
+   24,
+   null
+  ],
+  [
+   "poi",
+   16,
+   24,
+   null
+  ],
+  [
+   "objective",
+   8,
+   30,
+   null
+  ],
+  [
+   "terminal",
+   13,
+   31,
+   null
+  ],
+  [
+   "poi",
+   15,
+   31,
+   null
+  ],
+  [
+   "deployment",
+   20,
+   30,
+   null
+  ],
+  [
+   "poi",
+   16,
+   34,
+   null
+  ],
+  [
+   "loot",
+   12,
+   35,
+   null
+  ]
+ ],
+ "exitBtns": [
+  "Back to board editor"
+ ]
+}

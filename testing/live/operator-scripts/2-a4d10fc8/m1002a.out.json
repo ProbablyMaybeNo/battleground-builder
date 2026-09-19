@@ -1,0 +1,1066 @@
+{
+ "steps": [
+  {
+   "label": "Rename",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-02A-0001-after.png",
+   "marker": {
+    "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+    "type": "loot",
+    "name": "Loot QA",
+    "x": 35,
+    "y": 0,
+    "w": 1,
+    "d": 1,
+    "color": "#ff3399",
+    "notes": ""
+   }
+  },
+  {
+   "label": "Position",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-02A-0002-after.png",
+   "marker": {
+    "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+    "type": "loot",
+    "name": "Loot QA",
+    "x": 18,
+    "y": 33,
+    "w": 1,
+    "d": 1,
+    "color": "#ff3399",
+    "notes": ""
+   },
+   "ui": {
+    "title": "Board object",
+    "name": "Loot QA",
+    "lines": [
+     "Type: Loot cache"
+    ],
+    "x": "18",
+    "y": "33",
+    "xMax": "35",
+    "yMax": "35",
+    "diameter": null,
+    "diameterMin": null,
+    "diameterMax": null,
+    "zoneW": null,
+    "zoneWMax": null,
+    "zoneD": null,
+    "zoneDMax": null,
+    "color": "#ff3399",
+    "notesLength": 0,
+    "notesMax": "4000"
+   }
+  },
+  {
+   "label": "Position clamp",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-02A-0003-after.png",
+   "marker": {
+    "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+    "type": "loot",
+    "name": "Loot QA",
+    "x": 35,
+    "y": 0,
+    "w": 1,
+    "d": 1,
+    "color": "#ff3399",
+    "notes": ""
+   }
+  },
+  {
+   "label": "Colour",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-02A-0004-after.png",
+   "marker": {
+    "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+    "type": "loot",
+    "name": "Loot QA",
+    "x": 35,
+    "y": 0,
+    "w": 1,
+    "d": 1,
+    "color": "#33ccff",
+    "notes": ""
+   },
+   "dot": "rgb(51, 204, 255)"
+  },
+  {
+   "label": "Objective diameter",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-02A-0005-after.png",
+   "dia": [
+    {
+     "typed": "5",
+     "field": "5",
+     "w": 5,
+     "d": 5
+    },
+    {
+     "typed": "10",
+     "field": "6",
+     "w": 6,
+     "d": 6
+    },
+    {
+     "typed": "0.1",
+     "field": "0.25",
+     "w": 0.25,
+     "d": 0.25
+    },
+    {
+     "typed": "3",
+     "field": "3",
+     "w": 3,
+     "d": 3
+    }
+   ],
+   "limits": {
+    "title": "Board object",
+    "name": "Objective",
+    "lines": [
+     "Type: Objective"
+    ],
+    "x": "8",
+    "y": "30",
+    "xMax": "33",
+    "yMax": "33",
+    "diameter": "3",
+    "diameterMin": "0.25",
+    "diameterMax": "6",
+    "zoneW": null,
+    "zoneWMax": null,
+    "zoneD": null,
+    "zoneDMax": null,
+    "color": "#ff9867",
+    "notesLength": 0,
+    "notesMax": "4000"
+   }
+  },
+  {
+   "label": "Zone size",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-02A-0006-after.png",
+   "zone": [
+    {
+     "label": "Zone width",
+     "typed": "8",
+     "field": "8",
+     "w": 8,
+     "d": 3
+    },
+    {
+     "label": "Zone width",
+     "typed": "40",
+     "field": "16",
+     "w": 16,
+     "d": 3
+    },
+    {
+     "label": "Zone width",
+     "typed": "0",
+     "field": "1",
+     "w": 1,
+     "d": 3
+    },
+    {
+     "label": "Zone depth",
+     "typed": "4",
+     "field": "4",
+     "w": 1,
+     "d": 4
+    },
+    {
+     "label": "Zone depth",
+     "typed": "20",
+     "field": "6",
+     "w": 1,
+     "d": 6
+    },
+    {
+     "label": "Zone width",
+     "typed": "5",
+     "field": "5",
+     "w": 5,
+     "d": 6
+    },
+    {
+     "label": "Zone depth",
+     "typed": "3",
+     "field": "3",
+     "w": 5,
+     "d": 3
+    }
+   ],
+   "limits": {
+    "title": "Board object",
+    "name": "Deployment zone",
+    "lines": [
+     "Type: Deployment zone"
+    ],
+    "x": "20",
+    "y": "30",
+    "xMax": "31",
+    "yMax": "33",
+    "diameter": null,
+    "diameterMin": null,
+    "diameterMax": null,
+    "zoneW": "5",
+    "zoneWMax": "16",
+    "zoneD": "3",
+    "zoneDMax": "6",
+    "color": "#82c9ab",
+    "notesLength": 0,
+    "notesMax": "4000"
+   }
+  },
+  {
+   "label": "Notes cap",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-02A-0007-after.png",
+   "notes": {
+    "afterPaste": 3990,
+    "fieldLength": 4000,
+    "storedLength": 4000,
+    "storedMatches": true,
+    "maxlength": "4000",
+    "tail": "QA note 0285. 0123456789"
+   }
+  },
+  {
+   "label": "Notes after reload",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-02A-0008-after.png",
+   "reload": {
+    "storedLength": 4000,
+    "storedMatches": true,
+    "fieldLength": 4000,
+    "fieldMatches": true,
+    "others": [
+     {
+      "name": "Terminal",
+      "x": 30,
+      "y": 24,
+      "w": 1,
+      "d": 1,
+      "color": "#61ddd9"
+     },
+     {
+      "name": "Point of interest",
+      "x": 16,
+      "y": 24,
+      "w": 1,
+      "d": 1,
+      "color": "#c9b6fa"
+     },
+     {
+      "name": "Objective",
+      "x": 8,
+      "y": 30,
+      "w": 3,
+      "d": 3,
+      "color": "#ff9867"
+     },
+     {
+      "name": "Terminal",
+      "x": 13,
+      "y": 31,
+      "w": 1,
+      "d": 1,
+      "color": "#61ddd9"
+     },
+     {
+      "name": "Point of interest",
+      "x": 15,
+      "y": 31,
+      "w": 1,
+      "d": 1,
+      "color": "#c9b6fa"
+     },
+     {
+      "name": "Loot QA",
+      "x": 35,
+      "y": 0,
+      "w": 1,
+      "d": 1,
+      "color": "#33ccff"
+     },
+     {
+      "name": "Deployment zone",
+      "x": 20,
+      "y": 30,
+      "w": 5,
+      "d": 3,
+      "color": "#82c9ab"
+     }
+    ]
+   }
+  }
+ ],
+ "preflight": {
+  "rows": {
+   "loot": {
+    "index": 5,
+    "text": "QA cache",
+    "ok": true
+   },
+   "objective": {
+    "index": 2,
+    "text": "Objective",
+    "ok": true
+   },
+   "zone": {
+    "index": 6,
+    "text": "Deployment zone",
+    "ok": true
+   },
+   "terminal": {
+    "index": 3,
+    "text": "Terminal",
+    "ok": true
+   }
+  },
+  "notesOpen": false,
+  "probes": {
+   "Position X": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Position Y": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Marker color": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Name": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Notes summary": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Notes details": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Objective diameter": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Zone width": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Zone depth": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  }
+ },
+ "openLoot": {
+  "index": 5,
+  "text": "QA cache",
+  "ok": true
+ },
+ "renamed": {
+  "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+  "type": "loot",
+  "name": "Loot QA",
+  "x": 35,
+  "y": 0,
+  "w": 1,
+  "d": 1,
+  "color": "#ff3399",
+  "notes": ""
+ },
+ "posX": {
+  "typed": "18",
+  "field": "18",
+  "notice": "Board updated",
+  "markers": [
+   {
+    "id": "28752213-cba6-49d3-a287-37221c00bc56",
+    "type": "terminal",
+    "name": "Terminal",
+    "x": 30,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9",
+    "notes": ""
+   },
+   {
+    "id": "c456c042-c672-43ae-b33c-ea0b25f27c99",
+    "type": "poi",
+    "name": "Point of interest",
+    "x": 16,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notes": ""
+   },
+   {
+    "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+    "type": "objective",
+    "name": "Objective",
+    "x": 8,
+    "y": 30,
+    "w": 3,
+    "d": 3,
+    "color": "#ff9867",
+    "notes": ""
+   },
+   {
+    "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+    "type": "terminal",
+    "name": "Terminal",
+    "x": 13,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9",
+    "notes": ""
+   },
+   {
+    "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+    "type": "poi",
+    "name": "Point of interest",
+    "x": 15,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notes": ""
+   },
+   {
+    "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+    "type": "loot",
+    "name": "Loot QA",
+    "x": 18,
+    "y": 0,
+    "w": 1,
+    "d": 1,
+    "color": "#ff3399",
+    "notes": ""
+   },
+   {
+    "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+    "type": "deployment",
+    "name": "Deployment zone",
+    "x": 20,
+    "y": 30,
+    "w": 5,
+    "d": 3,
+    "color": "#82c9ab",
+    "notes": ""
+   }
+  ]
+ },
+ "posY": {
+  "typed": "33",
+  "field": "33",
+  "notice": "Board updated",
+  "markers": [
+   {
+    "id": "28752213-cba6-49d3-a287-37221c00bc56",
+    "type": "terminal",
+    "name": "Terminal",
+    "x": 30,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9",
+    "notes": ""
+   },
+   {
+    "id": "c456c042-c672-43ae-b33c-ea0b25f27c99",
+    "type": "poi",
+    "name": "Point of interest",
+    "x": 16,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notes": ""
+   },
+   {
+    "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+    "type": "objective",
+    "name": "Objective",
+    "x": 8,
+    "y": 30,
+    "w": 3,
+    "d": 3,
+    "color": "#ff9867",
+    "notes": ""
+   },
+   {
+    "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+    "type": "terminal",
+    "name": "Terminal",
+    "x": 13,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9",
+    "notes": ""
+   },
+   {
+    "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+    "type": "poi",
+    "name": "Point of interest",
+    "x": 15,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notes": ""
+   },
+   {
+    "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+    "type": "loot",
+    "name": "Loot QA",
+    "x": 18,
+    "y": 33,
+    "w": 1,
+    "d": 1,
+    "color": "#ff3399",
+    "notes": ""
+   },
+   {
+    "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+    "type": "deployment",
+    "name": "Deployment zone",
+    "x": 20,
+    "y": 30,
+    "w": 5,
+    "d": 3,
+    "color": "#82c9ab",
+    "notes": ""
+   }
+  ]
+ },
+ "moved": {
+  "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+  "type": "loot",
+  "name": "Loot QA",
+  "x": 18,
+  "y": 33,
+  "w": 1,
+  "d": 1,
+  "color": "#ff3399",
+  "notes": ""
+ },
+ "clampX": {
+  "typed": "99",
+  "field": "35",
+  "notice": "Board updated",
+  "markers": [
+   {
+    "id": "28752213-cba6-49d3-a287-37221c00bc56",
+    "type": "terminal",
+    "name": "Terminal",
+    "x": 30,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9",
+    "notes": ""
+   },
+   {
+    "id": "c456c042-c672-43ae-b33c-ea0b25f27c99",
+    "type": "poi",
+    "name": "Point of interest",
+    "x": 16,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notes": ""
+   },
+   {
+    "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+    "type": "objective",
+    "name": "Objective",
+    "x": 8,
+    "y": 30,
+    "w": 3,
+    "d": 3,
+    "color": "#ff9867",
+    "notes": ""
+   },
+   {
+    "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+    "type": "terminal",
+    "name": "Terminal",
+    "x": 13,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9",
+    "notes": ""
+   },
+   {
+    "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+    "type": "poi",
+    "name": "Point of interest",
+    "x": 15,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notes": ""
+   },
+   {
+    "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+    "type": "loot",
+    "name": "Loot QA",
+    "x": 35,
+    "y": 33,
+    "w": 1,
+    "d": 1,
+    "color": "#ff3399",
+    "notes": ""
+   },
+   {
+    "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+    "type": "deployment",
+    "name": "Deployment zone",
+    "x": 20,
+    "y": 30,
+    "w": 5,
+    "d": 3,
+    "color": "#82c9ab",
+    "notes": ""
+   }
+  ]
+ },
+ "clampY": {
+  "typed": "-4",
+  "field": "0",
+  "notice": "Board updated",
+  "markers": [
+   {
+    "id": "28752213-cba6-49d3-a287-37221c00bc56",
+    "type": "terminal",
+    "name": "Terminal",
+    "x": 30,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9",
+    "notes": ""
+   },
+   {
+    "id": "c456c042-c672-43ae-b33c-ea0b25f27c99",
+    "type": "poi",
+    "name": "Point of interest",
+    "x": 16,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notes": ""
+   },
+   {
+    "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+    "type": "objective",
+    "name": "Objective",
+    "x": 8,
+    "y": 30,
+    "w": 3,
+    "d": 3,
+    "color": "#ff9867",
+    "notes": ""
+   },
+   {
+    "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+    "type": "terminal",
+    "name": "Terminal",
+    "x": 13,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9",
+    "notes": ""
+   },
+   {
+    "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+    "type": "poi",
+    "name": "Point of interest",
+    "x": 15,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notes": ""
+   },
+   {
+    "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+    "type": "loot",
+    "name": "Loot QA",
+    "x": 35,
+    "y": 0,
+    "w": 1,
+    "d": 1,
+    "color": "#ff3399",
+    "notes": ""
+   },
+   {
+    "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+    "type": "deployment",
+    "name": "Deployment zone",
+    "x": 20,
+    "y": 30,
+    "w": 5,
+    "d": 3,
+    "color": "#82c9ab",
+    "notes": ""
+   }
+  ]
+ },
+ "clamped": {
+  "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+  "type": "loot",
+  "name": "Loot QA",
+  "x": 35,
+  "y": 0,
+  "w": 1,
+  "d": 1,
+  "color": "#ff3399",
+  "notes": ""
+ },
+ "colorBefore": "#ff3399",
+ "colored": {
+  "id": "a125ab74-606c-425d-b0c0-ad6af5438c63",
+  "type": "loot",
+  "name": "Loot QA",
+  "x": 35,
+  "y": 0,
+  "w": 1,
+  "d": 1,
+  "color": "#33ccff",
+  "notes": ""
+ },
+ "rowDot": "rgb(51, 204, 255)",
+ "check1": {
+  "name": true,
+  "move": true,
+  "clamp": true,
+  "color": true
+ },
+ "openObj": {
+  "index": 2,
+  "text": "Objective",
+  "ok": true
+ },
+ "diaLimits": {
+  "title": "Board object",
+  "name": "Objective",
+  "lines": [
+   "Type: Objective"
+  ],
+  "x": "8",
+  "y": "30",
+  "xMax": "33",
+  "yMax": "33",
+  "diameter": "3",
+  "diameterMin": "0.25",
+  "diameterMax": "6",
+  "zoneW": null,
+  "zoneWMax": null,
+  "zoneD": null,
+  "zoneDMax": null,
+  "color": "#ff9867",
+  "notesLength": 0,
+  "notesMax": "4000"
+ },
+ "dia": [
+  {
+   "typed": "5",
+   "field": "5",
+   "w": 5,
+   "d": 5
+  },
+  {
+   "typed": "10",
+   "field": "6",
+   "w": 6,
+   "d": 6
+  },
+  {
+   "typed": "0.1",
+   "field": "0.25",
+   "w": 0.25,
+   "d": 0.25
+  },
+  {
+   "typed": "3",
+   "field": "3",
+   "w": 3,
+   "d": 3
+  }
+ ],
+ "openZone": {
+  "index": 6,
+  "text": "Deployment zone",
+  "ok": true
+ },
+ "zoneLimits": {
+  "title": "Board object",
+  "name": "Deployment zone",
+  "lines": [
+   "Type: Deployment zone"
+  ],
+  "x": "20",
+  "y": "30",
+  "xMax": "31",
+  "yMax": "33",
+  "diameter": null,
+  "diameterMin": null,
+  "diameterMax": null,
+  "zoneW": "5",
+  "zoneWMax": "16",
+  "zoneD": "3",
+  "zoneDMax": "6",
+  "color": "#82c9ab",
+  "notesLength": 0,
+  "notesMax": "4000"
+ },
+ "zone": [
+  {
+   "label": "Zone width",
+   "typed": "8",
+   "field": "8",
+   "w": 8,
+   "d": 3
+  },
+  {
+   "label": "Zone width",
+   "typed": "40",
+   "field": "16",
+   "w": 16,
+   "d": 3
+  },
+  {
+   "label": "Zone width",
+   "typed": "0",
+   "field": "1",
+   "w": 1,
+   "d": 3
+  },
+  {
+   "label": "Zone depth",
+   "typed": "4",
+   "field": "4",
+   "w": 1,
+   "d": 4
+  },
+  {
+   "label": "Zone depth",
+   "typed": "20",
+   "field": "6",
+   "w": 1,
+   "d": 6
+  },
+  {
+   "label": "Zone width",
+   "typed": "5",
+   "field": "5",
+   "w": 5,
+   "d": 6
+  },
+  {
+   "label": "Zone depth",
+   "typed": "3",
+   "field": "3",
+   "w": 5,
+   "d": 3
+  }
+ ],
+ "check2": {
+  "dia5": true,
+  "diaMax": true,
+  "diaMin": true,
+  "diaRestore": true,
+  "zoneW": true,
+  "zoneD": true,
+  "zoneRestore": true
+ },
+ "openTerm": {
+  "index": 3,
+  "text": "Terminal",
+  "ok": true
+ },
+ "afterPaste": 3990,
+ "fieldValue": "QA note 0001. QA note 0002. QA note 0003. QA note 0004. QA note 0005. QA note 0006. QA note 0007. QA note 0008. QA note 0009. QA note 0010. QA note 0011. QA note 0012. QA note 0013. QA note 0014. QA note 0015. QA note 0016. QA note 0017. QA note 0018. QA note 0019. QA note 0020. QA note 0021. QA note 0022. QA note 0023. QA note 0024. QA note 0025. QA note 0026. QA note 0027. QA note 0028. QA note 0029. QA note 0030. QA note 0031. QA note 0032. QA note 0033. QA note 0034. QA note 0035. QA note 0036. QA note 0037. QA note 0038. QA note 0039. QA note 0040. QA note 0041. QA note 0042. QA note 0043. QA note 0044. QA note 0045. QA note 0046. QA note 0047. QA note 0048. QA note 0049. QA note 0050. QA note 0051. QA note 0052. QA note 0053. QA note 0054. QA note 0055. QA note 0056. QA note 0057. QA note 0058. QA note 0059. QA note 0060. QA note 0061. QA note 0062. QA note 0063. QA note 0064. QA note 0065. QA note 0066. QA note 0067. QA note 0068. QA note 0069. QA note 0070. QA note 0071. QA note 0072. QA note 0073. QA note 0074. QA note 0075. QA note 0076. QA note 0077. QA note 0078. QA note 0079. QA note 0080. QA note 0081. QA note 0082. QA note 0083. QA note 0084. QA note 0085. QA note 0086. QA note 0087. QA note 0088. QA note 0089. QA note 0090. QA note 0091. QA note 0092. QA note 0093. QA note 0094. QA note 0095. QA note 0096. QA note 0097. QA note 0098. QA note 0099. QA note 0100. QA note 0101. QA note 0102. QA note 0103. QA note 0104. QA note 0105. QA note 0106. QA note 0107. QA note 0108. QA note 0109. QA note 0110. QA note 0111. QA note 0112. QA note 0113. QA note 0114. QA note 0115. QA note 0116. QA note 0117. QA note 0118. QA note 0119. QA note 0120. QA note 0121. QA note 0122. QA note 0123. QA note 0124. QA note 0125. QA note 0126. QA note 0127. QA note 0128. QA note 0129. QA note 0130. QA note 0131. QA note 0132. QA note 0133. QA note 0134. QA note 0135. QA note 0136. QA note 0137. QA note 0138. QA note 0139. QA note 0140. QA note 0141. QA note 0142. QA note 0143. QA note 0144. QA note 0145. QA note 0146. QA note 0147. QA note 0148. QA note 0149. QA note 0150. QA note 0151. QA note 0152. QA note 0153. QA note 0154. QA note 0155. QA note 0156. QA note 0157. QA note 0158. QA note 0159. QA note 0160. QA note 0161. QA note 0162. QA note 0163. QA note 0164. QA note 0165. QA note 0166. QA note 0167. QA note 0168. QA note 0169. QA note 0170. QA note 0171. QA note 0172. QA note 0173. QA note 0174. QA note 0175. QA note 0176. QA note 0177. QA note 0178. QA note 0179. QA note 0180. QA note 0181. QA note 0182. QA note 0183. QA note 0184. QA note 0185. QA note 0186. QA note 0187. QA note 0188. QA note 0189. QA note 0190. QA note 0191. QA note 0192. QA note 0193. QA note 0194. QA note 0195. QA note 0196. QA note 0197. QA note 0198. QA note 0199. QA note 0200. QA note 0201. QA note 0202. QA note 0203. QA note 0204. QA note 0205. QA note 0206. QA note 0207. QA note 0208. QA note 0209. QA note 0210. QA note 0211. QA note 0212. QA note 0213. QA note 0214. QA note 0215. QA note 0216. QA note 0217. QA note 0218. QA note 0219. QA note 0220. QA note 0221. QA note 0222. QA note 0223. QA note 0224. QA note 0225. QA note 0226. QA note 0227. QA note 0228. QA note 0229. QA note 0230. QA note 0231. QA note 0232. QA note 0233. QA note 0234. QA note 0235. QA note 0236. QA note 0237. QA note 0238. QA note 0239. QA note 0240. QA note 0241. QA note 0242. QA note 0243. QA note 0244. QA note 0245. QA note 0246. QA note 0247. QA note 0248. QA note 0249. QA note 0250. QA note 0251. QA note 0252. QA note 0253. QA note 0254. QA note 0255. QA note 0256. QA note 0257. QA note 0258. QA note 0259. QA note 0260. QA note 0261. QA note 0262. QA note 0263. QA note 0264. QA note 0265. QA note 0266. QA note 0267. QA note 0268. QA note 0269. QA note 0270. QA note 0271. QA note 0272. QA note 0273. QA note 0274. QA note 0275. QA note 0276. QA note 0277. QA note 0278. QA note 0279. QA note 0280. QA note 0281. QA note 0282. QA note 0283. QA note 0284. QA note 0285. 0123456789",
+ "stored": {
+  "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+  "type": "terminal",
+  "name": "Terminal",
+  "x": 13,
+  "y": 31,
+  "w": 1,
+  "d": 1,
+  "color": "#61ddd9",
+  "notes": "QA note 0001. QA note 0002. QA note 0003. QA note 0004. QA note 0005. QA note 0006. QA note 0007. QA note 0008. QA note 0009. QA note 0010. QA note 0011. QA note 0012. QA note 0013. QA note 0014. QA note 0015. QA note 0016. QA note 0017. QA note 0018. QA note 0019. QA note 0020. QA note 0021. QA note 0022. QA note 0023. QA note 0024. QA note 0025. QA note 0026. QA note 0027. QA note 0028. QA note 0029. QA note 0030. QA note 0031. QA note 0032. QA note 0033. QA note 0034. QA note 0035. QA note 0036. QA note 0037. QA note 0038. QA note 0039. QA note 0040. QA note 0041. QA note 0042. QA note 0043. QA note 0044. QA note 0045. QA note 0046. QA note 0047. QA note 0048. QA note 0049. QA note 0050. QA note 0051. QA note 0052. QA note 0053. QA note 0054. QA note 0055. QA note 0056. QA note 0057. QA note 0058. QA note 0059. QA note 0060. QA note 0061. QA note 0062. QA note 0063. QA note 0064. QA note 0065. QA note 0066. QA note 0067. QA note 0068. QA note 0069. QA note 0070. QA note 0071. QA note 0072. QA note 0073. QA note 0074. QA note 0075. QA note 0076. QA note 0077. QA note 0078. QA note 0079. QA note 0080. QA note 0081. QA note 0082. QA note 0083. QA note 0084. QA note 0085. QA note 0086. QA note 0087. QA note 0088. QA note 0089. QA note 0090. QA note 0091. QA note 0092. QA note 0093. QA note 0094. QA note 0095. QA note 0096. QA note 0097. QA note 0098. QA note 0099. QA note 0100. QA note 0101. QA note 0102. QA note 0103. QA note 0104. QA note 0105. QA note 0106. QA note 0107. QA note 0108. QA note 0109. QA note 0110. QA note 0111. QA note 0112. QA note 0113. QA note 0114. QA note 0115. QA note 0116. QA note 0117. QA note 0118. QA note 0119. QA note 0120. QA note 0121. QA note 0122. QA note 0123. QA note 0124. QA note 0125. QA note 0126. QA note 0127. QA note 0128. QA note 0129. QA note 0130. QA note 0131. QA note 0132. QA note 0133. QA note 0134. QA note 0135. QA note 0136. QA note 0137. QA note 0138. QA note 0139. QA note 0140. QA note 0141. QA note 0142. QA note 0143. QA note 0144. QA note 0145. QA note 0146. QA note 0147. QA note 0148. QA note 0149. QA note 0150. QA note 0151. QA note 0152. QA note 0153. QA note 0154. QA note 0155. QA note 0156. QA note 0157. QA note 0158. QA note 0159. QA note 0160. QA note 0161. QA note 0162. QA note 0163. QA note 0164. QA note 0165. QA note 0166. QA note 0167. QA note 0168. QA note 0169. QA note 0170. QA note 0171. QA note 0172. QA note 0173. QA note 0174. QA note 0175. QA note 0176. QA note 0177. QA note 0178. QA note 0179. QA note 0180. QA note 0181. QA note 0182. QA note 0183. QA note 0184. QA note 0185. QA note 0186. QA note 0187. QA note 0188. QA note 0189. QA note 0190. QA note 0191. QA note 0192. QA note 0193. QA note 0194. QA note 0195. QA note 0196. QA note 0197. QA note 0198. QA note 0199. QA note 0200. QA note 0201. QA note 0202. QA note 0203. QA note 0204. QA note 0205. QA note 0206. QA note 0207. QA note 0208. QA note 0209. QA note 0210. QA note 0211. QA note 0212. QA note 0213. QA note 0214. QA note 0215. QA note 0216. QA note 0217. QA note 0218. QA note 0219. QA note 0220. QA note 0221. QA note 0222. QA note 0223. QA note 0224. QA note 0225. QA note 0226. QA note 0227. QA note 0228. QA note 0229. QA note 0230. QA note 0231. QA note 0232. QA note 0233. QA note 0234. QA note 0235. QA note 0236. QA note 0237. QA note 0238. QA note 0239. QA note 0240. QA note 0241. QA note 0242. QA note 0243. QA note 0244. QA note 0245. QA note 0246. QA note 0247. QA note 0248. QA note 0249. QA note 0250. QA note 0251. QA note 0252. QA note 0253. QA note 0254. QA note 0255. QA note 0256. QA note 0257. QA note 0258. QA note 0259. QA note 0260. QA note 0261. QA note 0262. QA note 0263. QA note 0264. QA note 0265. QA note 0266. QA note 0267. QA note 0268. QA note 0269. QA note 0270. QA note 0271. QA note 0272. QA note 0273. QA note 0274. QA note 0275. QA note 0276. QA note 0277. QA note 0278. QA note 0279. QA note 0280. QA note 0281. QA note 0282. QA note 0283. QA note 0284. QA note 0285. 0123456789"
+ },
+ "notes": {
+  "afterPaste": 3990,
+  "fieldLength": 4000,
+  "storedLength": 4000,
+  "storedMatches": true,
+  "maxlength": "4000",
+  "tail": "QA note 0285. 0123456789"
+ },
+ "afterReloadStored": {
+  "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+  "type": "terminal",
+  "name": "Terminal",
+  "x": 13,
+  "y": 31,
+  "w": 1,
+  "d": 1,
+  "color": "#61ddd9",
+  "notes": "QA note 0001. QA note 0002. QA note 0003. QA note 0004. QA note 0005. QA note 0006. QA note 0007. QA note 0008. QA note 0009. QA note 0010. QA note 0011. QA note 0012. QA note 0013. QA note 0014. QA note 0015. QA note 0016. QA note 0017. QA note 0018. QA note 0019. QA note 0020. QA note 0021. QA note 0022. QA note 0023. QA note 0024. QA note 0025. QA note 0026. QA note 0027. QA note 0028. QA note 0029. QA note 0030. QA note 0031. QA note 0032. QA note 0033. QA note 0034. QA note 0035. QA note 0036. QA note 0037. QA note 0038. QA note 0039. QA note 0040. QA note 0041. QA note 0042. QA note 0043. QA note 0044. QA note 0045. QA note 0046. QA note 0047. QA note 0048. QA note 0049. QA note 0050. QA note 0051. QA note 0052. QA note 0053. QA note 0054. QA note 0055. QA note 0056. QA note 0057. QA note 0058. QA note 0059. QA note 0060. QA note 0061. QA note 0062. QA note 0063. QA note 0064. QA note 0065. QA note 0066. QA note 0067. QA note 0068. QA note 0069. QA note 0070. QA note 0071. QA note 0072. QA note 0073. QA note 0074. QA note 0075. QA note 0076. QA note 0077. QA note 0078. QA note 0079. QA note 0080. QA note 0081. QA note 0082. QA note 0083. QA note 0084. QA note 0085. QA note 0086. QA note 0087. QA note 0088. QA note 0089. QA note 0090. QA note 0091. QA note 0092. QA note 0093. QA note 0094. QA note 0095. QA note 0096. QA note 0097. QA note 0098. QA note 0099. QA note 0100. QA note 0101. QA note 0102. QA note 0103. QA note 0104. QA note 0105. QA note 0106. QA note 0107. QA note 0108. QA note 0109. QA note 0110. QA note 0111. QA note 0112. QA note 0113. QA note 0114. QA note 0115. QA note 0116. QA note 0117. QA note 0118. QA note 0119. QA note 0120. QA note 0121. QA note 0122. QA note 0123. QA note 0124. QA note 0125. QA note 0126. QA note 0127. QA note 0128. QA note 0129. QA note 0130. QA note 0131. QA note 0132. QA note 0133. QA note 0134. QA note 0135. QA note 0136. QA note 0137. QA note 0138. QA note 0139. QA note 0140. QA note 0141. QA note 0142. QA note 0143. QA note 0144. QA note 0145. QA note 0146. QA note 0147. QA note 0148. QA note 0149. QA note 0150. QA note 0151. QA note 0152. QA note 0153. QA note 0154. QA note 0155. QA note 0156. QA note 0157. QA note 0158. QA note 0159. QA note 0160. QA note 0161. QA note 0162. QA note 0163. QA note 0164. QA note 0165. QA note 0166. QA note 0167. QA note 0168. QA note 0169. QA note 0170. QA note 0171. QA note 0172. QA note 0173. QA note 0174. QA note 0175. QA note 0176. QA note 0177. QA note 0178. QA note 0179. QA note 0180. QA note 0181. QA note 0182. QA note 0183. QA note 0184. QA note 0185. QA note 0186. QA note 0187. QA note 0188. QA note 0189. QA note 0190. QA note 0191. QA note 0192. QA note 0193. QA note 0194. QA note 0195. QA note 0196. QA note 0197. QA note 0198. QA note 0199. QA note 0200. QA note 0201. QA note 0202. QA note 0203. QA note 0204. QA note 0205. QA note 0206. QA note 0207. QA note 0208. QA note 0209. QA note 0210. QA note 0211. QA note 0212. QA note 0213. QA note 0214. QA note 0215. QA note 0216. QA note 0217. QA note 0218. QA note 0219. QA note 0220. QA note 0221. QA note 0222. QA note 0223. QA note 0224. QA note 0225. QA note 0226. QA note 0227. QA note 0228. QA note 0229. QA note 0230. QA note 0231. QA note 0232. QA note 0233. QA note 0234. QA note 0235. QA note 0236. QA note 0237. QA note 0238. QA note 0239. QA note 0240. QA note 0241. QA note 0242. QA note 0243. QA note 0244. QA note 0245. QA note 0246. QA note 0247. QA note 0248. QA note 0249. QA note 0250. QA note 0251. QA note 0252. QA note 0253. QA note 0254. QA note 0255. QA note 0256. QA note 0257. QA note 0258. QA note 0259. QA note 0260. QA note 0261. QA note 0262. QA note 0263. QA note 0264. QA note 0265. QA note 0266. QA note 0267. QA note 0268. QA note 0269. QA note 0270. QA note 0271. QA note 0272. QA note 0273. QA note 0274. QA note 0275. QA note 0276. QA note 0277. QA note 0278. QA note 0279. QA note 0280. QA note 0281. QA note 0282. QA note 0283. QA note 0284. QA note 0285. 0123456789"
+ },
+ "reopen": {
+  "index": 3,
+  "text": "Terminal",
+  "ok": true
+ },
+ "afterReloadField": "QA note 0001. QA note 0002. QA note 0003. QA note 0004. QA note 0005. QA note 0006. QA note 0007. QA note 0008. QA note 0009. QA note 0010. QA note 0011. QA note 0012. QA note 0013. QA note 0014. QA note 0015. QA note 0016. QA note 0017. QA note 0018. QA note 0019. QA note 0020. QA note 0021. QA note 0022. QA note 0023. QA note 0024. QA note 0025. QA note 0026. QA note 0027. QA note 0028. QA note 0029. QA note 0030. QA note 0031. QA note 0032. QA note 0033. QA note 0034. QA note 0035. QA note 0036. QA note 0037. QA note 0038. QA note 0039. QA note 0040. QA note 0041. QA note 0042. QA note 0043. QA note 0044. QA note 0045. QA note 0046. QA note 0047. QA note 0048. QA note 0049. QA note 0050. QA note 0051. QA note 0052. QA note 0053. QA note 0054. QA note 0055. QA note 0056. QA note 0057. QA note 0058. QA note 0059. QA note 0060. QA note 0061. QA note 0062. QA note 0063. QA note 0064. QA note 0065. QA note 0066. QA note 0067. QA note 0068. QA note 0069. QA note 0070. QA note 0071. QA note 0072. QA note 0073. QA note 0074. QA note 0075. QA note 0076. QA note 0077. QA note 0078. QA note 0079. QA note 0080. QA note 0081. QA note 0082. QA note 0083. QA note 0084. QA note 0085. QA note 0086. QA note 0087. QA note 0088. QA note 0089. QA note 0090. QA note 0091. QA note 0092. QA note 0093. QA note 0094. QA note 0095. QA note 0096. QA note 0097. QA note 0098. QA note 0099. QA note 0100. QA note 0101. QA note 0102. QA note 0103. QA note 0104. QA note 0105. QA note 0106. QA note 0107. QA note 0108. QA note 0109. QA note 0110. QA note 0111. QA note 0112. QA note 0113. QA note 0114. QA note 0115. QA note 0116. QA note 0117. QA note 0118. QA note 0119. QA note 0120. QA note 0121. QA note 0122. QA note 0123. QA note 0124. QA note 0125. QA note 0126. QA note 0127. QA note 0128. QA note 0129. QA note 0130. QA note 0131. QA note 0132. QA note 0133. QA note 0134. QA note 0135. QA note 0136. QA note 0137. QA note 0138. QA note 0139. QA note 0140. QA note 0141. QA note 0142. QA note 0143. QA note 0144. QA note 0145. QA note 0146. QA note 0147. QA note 0148. QA note 0149. QA note 0150. QA note 0151. QA note 0152. QA note 0153. QA note 0154. QA note 0155. QA note 0156. QA note 0157. QA note 0158. QA note 0159. QA note 0160. QA note 0161. QA note 0162. QA note 0163. QA note 0164. QA note 0165. QA note 0166. QA note 0167. QA note 0168. QA note 0169. QA note 0170. QA note 0171. QA note 0172. QA note 0173. QA note 0174. QA note 0175. QA note 0176. QA note 0177. QA note 0178. QA note 0179. QA note 0180. QA note 0181. QA note 0182. QA note 0183. QA note 0184. QA note 0185. QA note 0186. QA note 0187. QA note 0188. QA note 0189. QA note 0190. QA note 0191. QA note 0192. QA note 0193. QA note 0194. QA note 0195. QA note 0196. QA note 0197. QA note 0198. QA note 0199. QA note 0200. QA note 0201. QA note 0202. QA note 0203. QA note 0204. QA note 0205. QA note 0206. QA note 0207. QA note 0208. QA note 0209. QA note 0210. QA note 0211. QA note 0212. QA note 0213. QA note 0214. QA note 0215. QA note 0216. QA note 0217. QA note 0218. QA note 0219. QA note 0220. QA note 0221. QA note 0222. QA note 0223. QA note 0224. QA note 0225. QA note 0226. QA note 0227. QA note 0228. QA note 0229. QA note 0230. QA note 0231. QA note 0232. QA note 0233. QA note 0234. QA note 0235. QA note 0236. QA note 0237. QA note 0238. QA note 0239. QA note 0240. QA note 0241. QA note 0242. QA note 0243. QA note 0244. QA note 0245. QA note 0246. QA note 0247. QA note 0248. QA note 0249. QA note 0250. QA note 0251. QA note 0252. QA note 0253. QA note 0254. QA note 0255. QA note 0256. QA note 0257. QA note 0258. QA note 0259. QA note 0260. QA note 0261. QA note 0262. QA note 0263. QA note 0264. QA note 0265. QA note 0266. QA note 0267. QA note 0268. QA note 0269. QA note 0270. QA note 0271. QA note 0272. QA note 0273. QA note 0274. QA note 0275. QA note 0276. QA note 0277. QA note 0278. QA note 0279. QA note 0280. QA note 0281. QA note 0282. QA note 0283. QA note 0284. QA note 0285. 0123456789",
+ "reload": {
+  "storedLength": 4000,
+  "storedMatches": true,
+  "fieldLength": 4000,
+  "fieldMatches": true,
+  "others": [
+   {
+    "name": "Terminal",
+    "x": 30,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9"
+   },
+   {
+    "name": "Point of interest",
+    "x": 16,
+    "y": 24,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa"
+   },
+   {
+    "name": "Objective",
+    "x": 8,
+    "y": 30,
+    "w": 3,
+    "d": 3,
+    "color": "#ff9867"
+   },
+   {
+    "name": "Terminal",
+    "x": 13,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#61ddd9"
+   },
+   {
+    "name": "Point of interest",
+    "x": 15,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa"
+   },
+   {
+    "name": "Loot QA",
+    "x": 35,
+    "y": 0,
+    "w": 1,
+    "d": 1,
+    "color": "#33ccff"
+   },
+   {
+    "name": "Deployment zone",
+    "x": 20,
+    "y": 30,
+    "w": 5,
+    "d": 3,
+    "color": "#82c9ab"
+   }
+  ]
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-17T17:41:50.085Z",
+   "mission": "M10-02A"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "Open the Loot cache from On board and rename it \"Loot QA\"",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Set Position X to 18 and Position Y to 33",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Type 99 into Position X and -4 into Position Y",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Set Marker color to #33ccff",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "Open the Objective and set Objective diameter to 5, 10, 0.1, then back to 3",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Open the Deployment zone and set Zone width to 8, 40, 0 and Zone depth to 4, 20, then restore 5 x 3",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Open the Terminal at 13,31, expand Notes, paste 3,990 characters, then type 20 more",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 8,
+   "label": "Reload the page, then reopen the Terminal and its Notes",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

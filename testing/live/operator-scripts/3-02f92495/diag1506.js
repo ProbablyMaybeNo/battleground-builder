@@ -1,0 +1,3 @@
+const dest = await cc().evaluate(c => ['Destination X','Destination Y','Destination Z'].map(l => c.querySelector(`input[aria-label="${l}"]`)?.value));
+const rt = await P.evaluate(() => { const r = JSON.parse(localStorage.getItem('nexus.battle.runtime.v1') || 'null'); if (!r) return null; const s = r.state ?? r; const units = (s.units || s.battle?.units || []).map(u => ({ id: u.id, name: u.name, pos: u.position, base: u.base ?? u.baseSize ?? u.footprint, hp: u.hp ?? u.health })); const scen = s.scenario ?? s.battle?.scenario ?? r.scenario; return { keys: Object.keys(s), units, terrain: (scen?.terrain || s.terrain || []).map(t => ({ id: t.id, name: t.name, kind: t.kind, pos: t.position, size: t.size, props: t.properties ?? t.traits })) }; });
+return { dest, rt };

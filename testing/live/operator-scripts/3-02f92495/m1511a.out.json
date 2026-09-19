@@ -1,0 +1,201 @@
+{
+ "A": {
+  "resumed": true,
+  "roster": [
+   "Team BravoBravo Leader · Placed · 10.5, 25.5″",
+   "Team BravoBravo Trooper · Placed · 12.5, 25.5″",
+   "Team BravoBravo Trooper · Placed · 14.5, 25.5″",
+   "Team BravoBravo Scout · Placed · 16.5, 25.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 14.5, 33.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 12.5, 33.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 9.5, 34.5″",
+   "QA Squad TeamQA Ranger Copy · Placed · 10.5, 22.5″"
+  ],
+  "misplaced": [],
+  "start": {
+   "rules": {
+    "Turn structure": "Whole team",
+    "Damage": "1",
+    "Round limit": "2",
+    "Objective": "No objective selected",
+    "Points to win": "1",
+    "Seed": "7"
+   },
+   "start": "LIVE BATTLE / BATTLE / ROUND 1 / QA Squad Team / playing",
+   "startMsgs": [],
+   "bravoFirst": false
+  },
+  "trail": [
+   "BATTLE / ROUND 1 / Team Bravo / playing",
+   "BATTLE / ROUND 2 / QA Squad Team / playing",
+   "BATTLE / ROUND 2 / Team Bravo / playing",
+   "BATTLE / ROUND 3 / QA Squad Team / playing",
+   "BATTLE / ROUND 3 / Team Bravo / playing",
+   "BATTLE / ROUND 4 / QA Squad Team / playing",
+   "BATTLE / ROUND 4 / Team Bravo / playing",
+   "BATTLE / ROUND 5 / QA Squad Team / playing",
+   "BATTLE / ROUND 5 / Team Bravo / playing",
+   "BATTLE / ROUND 6 / QA Squad Team / playing",
+   "BATTLE / ROUND 6 / Team Bravo / playing",
+   "BATTLE / ROUND 7 / QA Squad Team / playing",
+   "BATTLE / ROUND 7 / Team Bravo / playing",
+   "BATTLE / ROUND 8 / QA Squad Team / playing"
+  ],
+  "final": {
+   "header": "BATTLE / ROUND 8",
+   "live": [
+    "QA Squad Team",
+    "playing"
+   ],
+   "outcome": null,
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0",
+   "latest": "Latest event / Turn ended.",
+   "details": [
+    "Team example.bravo.team ended its turn.",
+    "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 began its turn."
+   ],
+   "msgs": [
+    "STATUS: Turn ended."
+   ]
+  },
+  "scenario": "SCENARIO / TERRAIN / OBJECTIVES Phase 2 scenario package · Standard manual scenario · terrain links 1 · hazards 0 TERRAIN / ENVIRONMENT Terrain links / 1 Objective 0 Points At the source marker. Interaction range: 2″. 0 AP · payment attempt · scoring interaction. capture objective capture: Select a unit from the active team. No units waiting in reserve. Reset scenario snapshot End battle with current scores Phase 2 event log / 2"
+ },
+ "B": {
+  "resumed": true,
+  "roster": [
+   "Team BravoBravo Leader · Placed · 10.5, 25.5″",
+   "Team BravoBravo Trooper · Placed · 12.5, 25.5″",
+   "Team BravoBravo Trooper · Placed · 14.5, 25.5″",
+   "Team BravoBravo Scout · Placed · 16.5, 25.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 14.5, 33.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 12.5, 33.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 9.5, 34.5″",
+   "QA Squad TeamQA Ranger Copy · Placed · 10.5, 22.5″"
+  ],
+  "start": {
+   "rules": {
+    "Turn structure": "Whole team",
+    "Damage": "1",
+    "Round limit": "2",
+    "Objective": "Objective",
+    "Points to win": "1",
+    "Seed": "7"
+   },
+   "start": "LIVE BATTLE / BATTLE / ROUND 1 / QA Squad Team / playing",
+   "startMsgs": [],
+   "bravoFirst": false
+  },
+  "capState": "enabled",
+  "before": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "QA Squad Team",
+    "playing"
+   ],
+   "outcome": null,
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0",
+   "latest": "Latest event / Initiative determined.",
+   "details": [
+    "Seed 7.",
+    "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins."
+   ],
+   "msgs": [
+    "STATUS: Battle started. Select a unit from the active team."
+   ]
+  },
+  "after": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "QA Squad Team",
+    "finished"
+   ],
+   "outcome": "Winner: QA Squad Team",
+   "scores": "Scores: QA Squad Team: 1 / Team Bravo: 0",
+   "latest": "Latest event / Objective interaction resolved.",
+   "details": [
+    "Objective: capture by QA Ranger.",
+    "team-85a48ea0-6817-43e0-a380-03c07afc81d5 scores 1 point(s).",
+    "Objective payment: 0 AP (attempt policy)."
+   ],
+   "msgs": [
+    "STATUS: Winner: QA Squad Team",
+    "STATUS: Objective interaction resolved."
+   ]
+  },
+  "scenario": "SCENARIO / TERRAIN / OBJECTIVES Phase 2 scenario package · Standard manual scenario · terrain links 1 · hazards 0 TERRAIN / ENVIRONMENT Terrain links / 1 Victory conditions reached. team-85a48ea0-6817-43e0-a380-03c07afc81d5 wins. Objective 1 Points At the source marker. Interaction range: 2″. 0 AP · payment attempt · scoring interaction. Controlled by team-85a48ea0-6817-43e0-a380-03c07afc81d5. capture objective capture: Resume a playing battle before interacting. No units waiting in reserve. Reset scenario snapshot End battle with current scores Phase 2 event log / 3"
+ },
+ "C": {
+  "resumed": true,
+  "start": {
+   "rules": {
+    "Turn structure": "Whole team",
+    "Damage": "1",
+    "Round limit": "2",
+    "Objective": "No objective selected",
+    "Points to win": "1",
+    "Seed": "7"
+   },
+   "start": "LIVE BATTLE / BATTLE / ROUND 1 / QA Squad Team / playing",
+   "startMsgs": [],
+   "bravoFirst": false
+  },
+  "capState": "enabled",
+  "afterCapture": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "QA Squad Team",
+    "playing"
+   ],
+   "outcome": null,
+   "scores": "Scores: QA Squad Team: 0 / Team Bravo: 0",
+   "latest": "Latest event / Initiative determined.",
+   "details": [
+    "Seed 7.",
+    "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins."
+   ],
+   "msgs": [
+    "STATUS: Select an objective from the scenario controls."
+   ]
+  },
+  "scenButton": "enabled",
+  "after": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "QA Squad Team",
+    "finished"
+   ],
+   "outcome": "Winner: QA Squad Team",
+   "scores": "Scores: QA Squad Team: 1 / Team Bravo: 0",
+   "latest": "Latest event / Objective interaction resolved.",
+   "details": [
+    "Objective: capture by QA Ranger.",
+    "team-85a48ea0-6817-43e0-a380-03c07afc81d5 scores 1 point(s).",
+    "Objective payment: 0 AP (attempt policy)."
+   ],
+   "msgs": [
+    "STATUS: Winner: QA Squad Team",
+    "STATUS: Objective interaction resolved."
+   ]
+  },
+  "scenario": "SCENARIO / TERRAIN / OBJECTIVES Phase 2 scenario package · Standard manual scenario · terrain links 1 · hazards 0 TERRAIN / ENVIRONMENT Terrain links / 1 Victory conditions reached. team-85a48ea0-6817-43e0-a380-03c07afc81d5 wins. Objective 1 Points At the source marker. Interaction range: 2″. 0 AP · payment attempt · scoring interaction. Controlled by team-85a48ea0-6817-43e0-a380-03c07afc81d5. capture objective capture: Resume a playing battle before interacting. No units waiting in reserve. Reset scenario snapshot End battle with current scores Phase 2 event log / 3"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  }
+ ]
+}

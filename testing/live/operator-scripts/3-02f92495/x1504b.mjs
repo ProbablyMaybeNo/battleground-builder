@@ -1,0 +1,20 @@
+if (!L.active || L.active.id !== 'M15-04') return { aborted: 'M15-04 not active' };
+const o = {};
+const queue = () => bp().evaluate(a => { const q = a.querySelector('section[aria-label="Initiative queue"]'); return q ? { label: q.querySelector('.section-label')?.textContent, rows: [...q.querySelectorAll('tbody tr')].map(tr => { const tds = tr.querySelectorAll('td'); return (tds[0].querySelector('button')?.textContent.replace(tds[0].querySelector('small')?.textContent ?? '', '').trim()) + ' (' + tds[0].querySelector('small')?.textContent + ') ' + tds[1].textContent + ' ' + tds[2].textContent; }) } : null; });
+const r = await L.step('Round 2: press the queue button of the last Waiting unit and read every hint in the combat panel; open the Target list for the Next unit', 'The short hint explains who may activate; the eliminated Bravo Leader is gone from the round 2 queue and the Target list', async () => {
+  o.queue = await queue();
+  const rows = bp().locator('section[aria-label="Initiative queue"] tbody tr');
+  const n = await rows.count();
+  await L.click(rows.nth(n - 1).locator('button')); await P.waitForTimeout(400);
+  o.hints = await cc().evaluate(c => [...c.querySelectorAll('p.hint')].filter(p => p.checkVisibility()).map(p => p.textContent.trim()).filter(t => /Select the next|initiative/i.test(t)));
+  o.activate = await cc().evaluate(c => [...c.querySelectorAll('button')].filter(b => b.textContent.trim() === 'Activate unit').map(b => b.disabled ? 'disabled' : 'enabled')[0]);
+  o.selected = (await bstate()).active?.label;
+  await L.click(rows.nth(0).locator('button')); await P.waitForTimeout(400);
+  o.nextSelected = (await bstate()).active?.label;
+  o.targets = (await bstate()).target?.options;
+  o.activeOptions = (await bstate()).active?.options;
+});
+L.observe(`Round 2 queue ${JSON.stringify(o.queue)}. Last Waiting row selected "${o.selected}", Activate unit ${o.activate}, visible hints ${JSON.stringify(o.hints)}. Next row selected "${o.nextSelected}", Target options ${JSON.stringify(o.targets)}.`);
+L.assess(2, (o.activate === 'disabled' && o.hints.includes('Select the next unit from the initiative queue below.')) ? 'PASSED' : 'FAILED', 'RE-ASSESSED. The first assessment (FAILED) came from my hint lookup, which took the first paragraph starting "Select the next unit": that is the Activation rules text, not the short hint. Interaction 2 showed the behaviour. Pressing the last queue row (QA Ranger Copy, Waiting) set Active unit to "QA Ranger Copy #8 / QA Squad Team" with Activate unit disabled. Pressing the Next row (Bravo Scout) set "Bravo Scout #4 / Team Bravo", enabled Activate unit, and activating made it Active ("Bravo Scout / HP 3 / actions 2/2 AP"). Interaction 4 re-read the hints in round 2: with the last Waiting unit selected ("' + o.selected + '"), Activate unit was ' + o.activate + ' and the visible hints were ' + JSON.stringify(o.hints) + '. Only the Next unit, or the already Active one, can activate.');
+L.assess(3, (o.queue?.label === 'ROUND 2 / INITIATIVE' && !(o.queue?.rows || []).some(x => /^Bravo Leader/.test(x)) && !(o.targets || []).some(t => /^Bravo Leader/.test(t))) ? 'PASSED' : 'FAILED', 'RE-ASSESSED. The first assessment (FAILED) came from my predicate, which demanded "Eliminated" rows in the round 2 queue; the new round\'s snapshot omits dead units. A new round recomputes the order, and ties are re-broken by the seed. Round 1 ran Bravo Scout 8, Bravo Trooper 6, Bravo Trooper 6, Bravo Leader 6, QA Ranger 5 x3, QA Ranger Copy 5. Round 2 ran ' + JSON.stringify(o.queue?.rows) + ': among the tied 5-point QA units, QA Ranger Copy moved from last to second. Eliminated units show "Eliminated": in round 1, after a QA Ranger\'s 5-damage hit ("Hit for 5 damage (armor 0, penetration 0).", "example.bravo.team:unit:1:example.bravo.leader was eliminated."), the queue showed "Bravo Leader:Eliminated" with its button disabled for the rest of the round (interaction 3). From round 2 the eliminated unit leaves the queue and the Target list (' + JSON.stringify(o.targets) + '). Observation: the elimination line names the unit by raw id.');
+return o;

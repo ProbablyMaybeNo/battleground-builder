@@ -1,0 +1,134 @@
+{
+ "c": {
+  "partial": "Deploy · 7/8",
+  "afterSave": [
+   "1 units in reserve",
+   "Battle setup saved with its board and live unit state."
+  ],
+  "saved": [
+   {
+    "id": "92fd5e33",
+    "name": "QA Battle One",
+    "savedAt": "2026-09-18T21:56:17.387Z",
+    "placed": 7,
+    "units": [
+     "Alpha Leader@10.5,22.5",
+     "Alpha Trooper@15.5,5.5",
+     "Alpha Trooper@21.5,6.5",
+     "Alpha Scout@22.5,15.5",
+     "Bravo Leader@reserve",
+     "Bravo Trooper@13.5,5.5",
+     "Bravo Trooper@20.5,5.5",
+     "Bravo Scout@20.5,15.5"
+    ]
+   }
+  ],
+  "files": [
+   "1789768579172-qa-battle-one.json"
+  ],
+  "exportSummary": {
+   "keys": [
+    "schema",
+    "version",
+    "id",
+    "board",
+    "content",
+    "teamIds",
+    "units"
+   ],
+   "placed": 7,
+   "units": 8,
+   "teams": 2
+  },
+  "unsaved": "Deploy · 6/8",
+  "left": {
+   "brand": "BOARD EDITOR",
+   "panel": null,
+   "status": "Board saved in this browser. Export JSON for a portable copy.",
+   "title": "Board saved in this browser. Export JSON for a portable copy.",
+   "paused": false,
+   "inTitle": false
+  },
+  "inactive": {
+   "resume": true,
+   "status": [
+    "Select teams below to begin."
+   ],
+   "paused": false,
+   "hints": [
+    "Each seed starts a fresh copy of this battle’s frozen scenario and team policies. Runs save after every action and continue while you edit the board. Closing the app stops work; reopen and resume explicitly."
+   ]
+  },
+  "resumed": [
+   "Deploy · 6/8",
+   "Bravo Trooper · Reserve",
+   [
+    "2 units in reserve",
+    "Deployment resumed."
+   ]
+  ],
+  "listed": [
+   "Choose a setup",
+   "QA Battle One"
+  ],
+  "restored": [
+   "Deploy · 7/8",
+   "Bravo Leader · Reserve",
+   "Bravo Trooper · Placed · 13.5, 5.5″",
+   [
+    "1 units in reserve",
+    "Saved setup restored."
+   ]
+  ],
+  "imported": [
+   "Deploy · 7/8",
+   [
+    "1 units in reserve",
+    "Saved setup restored."
+   ]
+  ],
+  "savedAfterImport": [
+   "Imported battle:7"
+  ],
+  "bad1": [
+   "That saved battle setup is not valid JSON."
+  ],
+  "bad2": [
+   "Invalid battle setup: $.schema: expected \"nexus.battle_setup\""
+  ],
+  "final": "Deploy · 7/8"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:FAILED"
+ ]
+}

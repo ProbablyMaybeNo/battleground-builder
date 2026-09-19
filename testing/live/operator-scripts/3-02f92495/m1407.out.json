@@ -1,0 +1,312 @@
+{
+ "c1": {
+  "before": {
+   "mode": "Measured inches",
+   "distance": "Straight-line distance",
+   "budget": "6",
+   "grid": "1"
+  },
+  "after": {
+   "mode": "Measured inches",
+   "distance": "Equal diagonal steps",
+   "budget": "8",
+   "grid": "1"
+  },
+  "stored": {
+   "mode": "measured",
+   "distance": "chebyshev",
+   "budget": 8,
+   "gridSize": 1
+  },
+  "armed": {
+   "move": "Alpha Leader: 10.5, 22.5, height 0″",
+   "preview": [],
+   "confirmDisabled": null,
+   "sight": [],
+   "message": "Choose a destination, inspect the path, then confirm movement.",
+   "settings": {
+    "mode": "Measured inches",
+    "distance": "Equal diagonal steps",
+    "budget": "8",
+    "grid": "1"
+   },
+   "terrainLine": "Intact / closed",
+   "behavior": {
+    "traversable": true,
+    "dangerous": false,
+    "blocksSight": false,
+    "movementCost": "1",
+    "cover": "0",
+    "density": "0",
+    "priority": "2",
+    "durability": "0",
+    "stacking": "Highest cost once"
+   },
+   "links": [],
+   "heights": "Available heights: 0, 1, 3, 6″",
+   "badge": "MOVE PREVIEW",
+   "modeHint": "Choose destination · Confirm in Battle · Esc cancels",
+   "roster": [
+    "Alpha Leader · Placed · 10.5, 22.5″",
+    "Alpha Trooper · Placed · 12.5, 22.5″",
+    "Alpha Trooper · Placed · 21.5, 6.5″",
+    "Alpha Scout · Placed · 22.5, 15.5″",
+    "Bravo Leader · Placed · 10.5, 5.5″",
+    "Bravo Trooper · Placed · 12.5, 25.5″",
+    "Bravo Trooper · Placed · 20.5, 5.5″",
+    "Bravo Scout · Placed · 20.5, 15.5″"
+   ]
+  },
+  "blocked": {
+   "move": "Alpha Leader: 10.5, 22.5, height 0″",
+   "preview": [
+    "Blocked path · distance 2.25″ · cost 0.00",
+    "Destination is blocked or outside the board."
+   ],
+   "confirmDisabled": true,
+   "sight": [],
+   "message": "Destination is blocked or outside the board.",
+   "settings": {
+    "mode": "Measured inches",
+    "distance": "Equal diagonal steps",
+    "budget": "8",
+    "grid": "1"
+   },
+   "terrainLine": "Intact / closed",
+   "behavior": {
+    "traversable": true,
+    "dangerous": false,
+    "blocksSight": false,
+    "movementCost": "1",
+    "cover": "0",
+    "density": "0",
+    "priority": "2",
+    "durability": "0",
+    "stacking": "Highest cost once"
+   },
+   "links": [],
+   "heights": "Available heights: 0, 1, 3, 6″",
+   "badge": "MOVE PREVIEW",
+   "modeHint": "Choose destination · Confirm in Battle · Esc cancels",
+   "roster": [
+    "Alpha Leader · Placed · 10.5, 22.5″",
+    "Alpha Trooper · Placed · 12.5, 22.5″",
+    "Alpha Trooper · Placed · 21.5, 6.5″",
+    "Alpha Scout · Placed · 22.5, 15.5″",
+    "Bravo Leader · Placed · 10.5, 5.5″",
+    "Bravo Trooper · Placed · 12.5, 25.5″",
+    "Bravo Trooper · Placed · 20.5, 5.5″",
+    "Bravo Scout · Placed · 20.5, 15.5″"
+   ]
+  },
+  "legal": {
+   "move": "Alpha Leader: 10.5, 22.5, height 0″",
+   "preview": [
+    "Legal path · distance 2.25″ · cost 2.25"
+   ],
+   "confirmDisabled": false,
+   "sight": [],
+   "message": "Path ready. Confirm to move.",
+   "settings": {
+    "mode": "Measured inches",
+    "distance": "Equal diagonal steps",
+    "budget": "8",
+    "grid": "1"
+   },
+   "terrainLine": "Intact / closed",
+   "behavior": {
+    "traversable": true,
+    "dangerous": false,
+    "blocksSight": false,
+    "movementCost": "1",
+    "cover": "0",
+    "density": "0",
+    "priority": "2",
+    "durability": "0",
+    "stacking": "Highest cost once"
+   },
+   "links": [],
+   "heights": "Available heights: 0, 1, 3, 6″",
+   "badge": "MOVE PREVIEW",
+   "modeHint": "Choose destination · Confirm in Battle · Esc cancels",
+   "roster": [
+    "Alpha Leader · Placed · 10.5, 22.5″",
+    "Alpha Trooper · Placed · 12.5, 22.5″",
+    "Alpha Trooper · Placed · 21.5, 6.5″",
+    "Alpha Scout · Placed · 22.5, 15.5″",
+    "Bravo Leader · Placed · 10.5, 5.5″",
+    "Bravo Trooper · Placed · 12.5, 25.5″",
+    "Bravo Trooper · Placed · 20.5, 5.5″",
+    "Bravo Scout · Placed · 20.5, 15.5″"
+   ]
+  },
+  "moved": {
+   "move": "Alpha Leader: 10.25, 24.75, height 0″",
+   "preview": [],
+   "confirmDisabled": null,
+   "sight": [],
+   "message": "Movement committed. Set a new allowance when ready for the next movement test.",
+   "settings": {
+    "mode": "Measured inches",
+    "distance": "Equal diagonal steps",
+    "budget": "8",
+    "grid": "1"
+   },
+   "terrainLine": "Intact / closed",
+   "behavior": {
+    "traversable": true,
+    "dangerous": false,
+    "blocksSight": false,
+    "movementCost": "1",
+    "cover": "0",
+    "density": "0",
+    "priority": "2",
+    "durability": "0",
+    "stacking": "Highest cost once"
+   },
+   "links": [],
+   "heights": "Available heights: 0, 1, 3, 6″",
+   "badge": "BATTLE SETUP",
+   "modeHint": "Select a unit · Right-drag to orbit",
+   "roster": [
+    "Alpha Leader · Placed · 10.25, 24.75″",
+    "Alpha Trooper · Placed · 12.5, 22.5″",
+    "Alpha Trooper · Placed · 21.5, 6.5″",
+    "Alpha Scout · Placed · 22.5, 15.5″",
+    "Bravo Leader · Placed · 10.5, 5.5″",
+    "Bravo Trooper · Placed · 12.5, 25.5″",
+    "Bravo Trooper · Placed · 20.5, 5.5″",
+    "Bravo Scout · Placed · 20.5, 15.5″"
+   ]
+  }
+ },
+ "c2": {
+  "options": [
+   "Choose a placed unit",
+   "Alpha Trooper / example.alpha.team",
+   "Alpha Trooper / example.alpha.team",
+   "Alpha Scout / example.alpha.team",
+   "Bravo Leader / example.bravo.team",
+   "Bravo Trooper / example.bravo.team",
+   "Bravo Trooper / example.bravo.team",
+   "Bravo Scout / example.bravo.team"
+  ],
+  "h0": -344883256,
+  "visible": [
+   "Visible · In range · 1.90″ · cover 0%",
+   "Distance 1.90 inches (chebyshev measurement).",
+   "Target is within range.",
+   "At least one measured sight line is clear."
+  ],
+  "h1": 531286243,
+  "h1b": -344883256,
+  "obstructed": [
+   "Obstructed · In range · 18.75″ · cover 100%",
+   "Distance 18.75 inches (chebyshev measurement).",
+   "Target is within range.",
+   "Blocked by Wall 01 exterior wall (floor 1).",
+   "Partial cover is 100%.",
+   "No measured sight line is clear."
+  ],
+  "h2": -91798595
+ },
+ "c3": {
+  "door": [
+   "Open: \"Open\" / \"Doorway: open. Paths and sight lines will be recalculated.\"",
+   "Close: \"Intact / closed\" / \"Doorway: close. Paths and sight lines will be recalculated.\"",
+   "Lock: \"Locked\" / \"Doorway: lock. Paths and sight lines will be recalculated.\"",
+   "Open: \"Locked\" / \"This door is locked. Unlock it before opening.\"",
+   "Unlock: \"Intact / closed\" / \"Doorway: unlock. Paths and sight lines will be recalculated.\""
+  ],
+  "hint": "Test spatial rules on this board. Turn order, automatic damage and combat are the next batch.",
+  "doorStart": "Intact / closed",
+  "termStart": "Intact / closed",
+  "term": "\"Intact / closed · Used\" / \"Terminal: use. Paths and sight lines will be recalculated.\"",
+  "barStart": "Intact / closed",
+  "damaged": "\"Destroyed · durability 0\" / \"Barrier 02: destroyed. Paths and sight lines will be recalculated.\"",
+  "restored": "\"Intact / closed\"",
+  "behBefore": {
+   "traversable": false,
+   "dangerous": true,
+   "blocksSight": false,
+   "movementCost": "2",
+   "cover": "0",
+   "density": "0",
+   "priority": "2",
+   "durability": "0",
+   "stacking": "Highest cost once"
+  },
+  "behAfter": {
+   "traversable": true,
+   "dangerous": true,
+   "blocksSight": false,
+   "movementCost": "3",
+   "cover": "0.5",
+   "density": "0",
+   "priority": "2",
+   "durability": "0",
+   "stacking": "Add costs"
+  },
+  "profile": {
+   "traversable": true,
+   "movementCost": 3,
+   "cover": 0.5,
+   "stacking": "add"
+  },
+  "behFinal": {
+   "traversable": false,
+   "dangerous": true,
+   "blocksSight": false,
+   "movementCost": "3",
+   "cover": "0.5",
+   "density": "0",
+   "priority": "2",
+   "durability": "0",
+   "stacking": "Add costs"
+  },
+  "heights": "Available heights: 0, 1, 3, 6″",
+  "linked": [
+   "QA ramp: 0″ → 1″ · cost 1.5"
+  ],
+  "linkMsg": "Spatial settings updated.",
+  "unlinked": []
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:FAILED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

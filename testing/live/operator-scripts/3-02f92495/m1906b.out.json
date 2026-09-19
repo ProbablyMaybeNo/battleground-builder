@@ -1,0 +1,2259 @@
+{
+ "c1": {
+  "load": "pressed",
+  "battle": {
+   "brand": "LIVE BATTLE",
+   "sector": "Summed roll-over"
+  },
+  "defaults": {
+   "name": "QA Exp unit move A",
+   "seeds": "1, 2, 3",
+   "change": {
+    "value": "unit",
+    "label": "Unit profile stat",
+    "options": [
+     "Battle rule=rule",
+     "Unit profile stat=unit",
+     "Weapon=weapon"
+    ]
+   },
+   "field": null,
+   "profile": {
+    "value": "relay-scout",
+    "label": "Scout",
+    "options": [
+     "Choose profile=",
+     "Scout=relay-scout",
+     "Scout=amber-scout"
+    ]
+   },
+   "stat": {
+    "value": "move",
+    "label": "Move (0–20)",
+    "options": [
+     "Choose stat=",
+     "Health (0–20)=health",
+     "Armor (0–10)=armor",
+     "Move (0–20)=move"
+    ]
+   },
+   "weapon": null,
+   "value": "2",
+   "saved": {
+    "value": "5f0bba4d-efc8-480b-8a28-c146d2b94a7e",
+    "label": "QA Exp damage A",
+    "options": [
+     "Choose experiment=",
+     "QA Exp weapon=0c095c51-6d7c-4a80-b3f7-0e658abf8cf4",
+     "QA Exp unit move=462a6ee0-57f2-4464-888f-94fe2bb3b678",
+     "QA Exp damage A=5f0bba4d-efc8-480b-8a28-c146d2b94a7e",
+     "QA Exp damage=7ab13c2c-dfb9-4a1b-afb0-6d9d601465a4",
+     "QA Exp non-finite=e1f52364-9b9e-44be-b48f-0005f211e41b"
+    ]
+   },
+   "summary": "rule change: 1 → 2 · 3 matched seeds",
+   "status": "Both frozen versions saved. Run each version, then compare. A simulation batch is running in another tab."
+  },
+  "storeBefore": {
+   "batches": 14,
+   "runs": 41,
+   "experiments": [
+    {
+     "name": "QA Exp weapon",
+     "variation": {
+      "kind": "weapon",
+      "equipmentId": "equipment-d040737f-a1eb-4a12-be36-cedf43058bee",
+      "field": "damage",
+      "value": 4
+     },
+     "before": 3,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp weapon · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       3,
+       3,
+       3
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp weapon · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       4,
+       4,
+       4
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp unit move",
+     "variation": {
+      "kind": "unit",
+      "profileId": "relay-scout",
+      "statId": "move",
+      "value": 8
+     },
+     "before": 6,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp unit move · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp unit move · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage A",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage A · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage A · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp non-finite",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 999
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp non-finite · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp non-finite · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       999,
+       999,
+       999
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    }
+   ]
+  },
+  "name": "set",
+  "seeds": "set",
+  "change": "chosen \"rule\"",
+  "field": "chosen \"damage\"",
+  "value": "set",
+  "save": "pressed",
+  "after": {
+   "name": "QA Exp damage B",
+   "seeds": "1, 2, 3",
+   "change": {
+    "value": "rule",
+    "label": "Battle rule",
+    "options": [
+     "Battle rule=rule",
+     "Unit profile stat=unit",
+     "Weapon=weapon"
+    ]
+   },
+   "field": {
+    "value": "damage",
+    "label": "damage",
+    "options": [
+     "damage",
+     "penetration",
+     "actionsPerUnit",
+     "moveAllowance",
+     "rangedRange"
+    ]
+   },
+   "profile": null,
+   "stat": null,
+   "weapon": null,
+   "value": "2",
+   "saved": {
+    "value": "fae165ed-507f-43f0-933d-33d1602b5dab",
+    "label": "QA Exp damage B",
+    "options": [
+     "Choose experiment=",
+     "QA Exp weapon=0c095c51-6d7c-4a80-b3f7-0e658abf8cf4",
+     "QA Exp unit move=462a6ee0-57f2-4464-888f-94fe2bb3b678",
+     "QA Exp damage A=5f0bba4d-efc8-480b-8a28-c146d2b94a7e",
+     "QA Exp damage=7ab13c2c-dfb9-4a1b-afb0-6d9d601465a4",
+     "QA Exp non-finite=e1f52364-9b9e-44be-b48f-0005f211e41b",
+     "QA Exp damage B=fae165ed-507f-43f0-933d-33d1602b5dab"
+    ]
+   },
+   "summary": "rule change: 1 → 2 · 3 matched seeds",
+   "status": "Both frozen versions saved. Run each version, then compare. A simulation batch is running in another tab."
+  },
+  "store": {
+   "batches": 16,
+   "runs": 47,
+   "experiments": [
+    {
+     "name": "QA Exp weapon",
+     "variation": {
+      "kind": "weapon",
+      "equipmentId": "equipment-d040737f-a1eb-4a12-be36-cedf43058bee",
+      "field": "damage",
+      "value": 4
+     },
+     "before": 3,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp weapon · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       3,
+       3,
+       3
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp weapon · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       4,
+       4,
+       4
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp unit move",
+     "variation": {
+      "kind": "unit",
+      "profileId": "relay-scout",
+      "statId": "move",
+      "value": 8
+     },
+     "before": 6,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp unit move · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp unit move · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage A",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage A · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage A · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp non-finite",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 999
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp non-finite · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp non-finite · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       999,
+       999,
+       999
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage B",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage B · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage B · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    }
+   ]
+  }
+ },
+ "c2": {
+  "unitKind": "chosen \"unit\"",
+  "unitForm": {
+   "name": "QA Exp damage B",
+   "seeds": "1, 2, 3",
+   "change": {
+    "value": "unit",
+    "label": "Unit profile stat",
+    "options": [
+     "Battle rule=rule",
+     "Unit profile stat=unit",
+     "Weapon=weapon"
+    ]
+   },
+   "field": null,
+   "profile": {
+    "value": "relay-scout",
+    "label": "Scout",
+    "options": [
+     "Choose profile=",
+     "Scout=relay-scout",
+     "Scout=amber-scout"
+    ]
+   },
+   "stat": {
+    "value": "move",
+    "label": "Move (0–20)",
+    "options": [
+     "Choose stat=",
+     "Health (0–20)=health",
+     "Armor (0–10)=armor",
+     "Move (0–20)=move"
+    ]
+   },
+   "weapon": null,
+   "value": "2",
+   "saved": {
+    "value": "fae165ed-507f-43f0-933d-33d1602b5dab",
+    "label": "QA Exp damage B",
+    "options": [
+     "Choose experiment=",
+     "QA Exp weapon=0c095c51-6d7c-4a80-b3f7-0e658abf8cf4",
+     "QA Exp unit move=462a6ee0-57f2-4464-888f-94fe2bb3b678",
+     "QA Exp damage A=5f0bba4d-efc8-480b-8a28-c146d2b94a7e",
+     "QA Exp damage=7ab13c2c-dfb9-4a1b-afb0-6d9d601465a4",
+     "QA Exp non-finite=e1f52364-9b9e-44be-b48f-0005f211e41b",
+     "QA Exp damage B=fae165ed-507f-43f0-933d-33d1602b5dab"
+    ]
+   },
+   "summary": "rule change: 1 → 2 · 3 matched seeds",
+   "status": "Both frozen versions saved. Run each version, then compare. A simulation batch is running in another tab."
+  },
+  "unitInputs": [
+   "set",
+   "chosen \"relay-scout\"",
+   "chosen \"move\"",
+   "set"
+  ],
+  "unitSave": "pressed",
+  "unitAfter": {
+   "name": "QA Exp unit move B",
+   "seeds": "1, 2, 3",
+   "change": {
+    "value": "unit",
+    "label": "Unit profile stat",
+    "options": [
+     "Battle rule=rule",
+     "Unit profile stat=unit",
+     "Weapon=weapon"
+    ]
+   },
+   "field": null,
+   "profile": {
+    "value": "relay-scout",
+    "label": "Scout",
+    "options": [
+     "Choose profile=",
+     "Scout=relay-scout",
+     "Scout=amber-scout"
+    ]
+   },
+   "stat": {
+    "value": "move",
+    "label": "Move (0–20)",
+    "options": [
+     "Choose stat=",
+     "Health (0–20)=health",
+     "Armor (0–10)=armor",
+     "Move (0–20)=move"
+    ]
+   },
+   "weapon": null,
+   "value": "8",
+   "saved": {
+    "value": "c0ac9ea1-4c9c-4476-9949-cb17d591ec11",
+    "label": "QA Exp unit move B",
+    "options": [
+     "Choose experiment=",
+     "QA Exp weapon=0c095c51-6d7c-4a80-b3f7-0e658abf8cf4",
+     "QA Exp unit move=462a6ee0-57f2-4464-888f-94fe2bb3b678",
+     "QA Exp damage A=5f0bba4d-efc8-480b-8a28-c146d2b94a7e",
+     "QA Exp damage=7ab13c2c-dfb9-4a1b-afb0-6d9d601465a4",
+     "QA Exp unit move B=c0ac9ea1-4c9c-4476-9949-cb17d591ec11",
+     "QA Exp non-finite=e1f52364-9b9e-44be-b48f-0005f211e41b",
+     "QA Exp damage B=fae165ed-507f-43f0-933d-33d1602b5dab"
+    ]
+   },
+   "summary": "unit change: 6 → 8 · 3 matched seeds",
+   "status": "Both frozen versions saved. Run each version, then compare. A simulation batch is running in another tab."
+  },
+  "weaponKind": "chosen \"weapon\"",
+  "weaponFormRef": {
+   "name": "QA Exp unit move B",
+   "seeds": "1, 2, 3",
+   "change": {
+    "value": "weapon",
+    "label": "Weapon",
+    "options": [
+     "Battle rule=rule",
+     "Unit profile stat=unit",
+     "Weapon=weapon"
+    ]
+   },
+   "field": {
+    "value": "damage",
+    "label": "damage",
+    "options": [
+     "damage",
+     "penetration"
+    ]
+   },
+   "profile": null,
+   "stat": null,
+   "weapon": {
+    "value": "",
+    "label": "Choose weapon",
+    "options": [
+     "Choose weapon="
+    ]
+   },
+   "value": "8",
+   "saved": {
+    "value": "c0ac9ea1-4c9c-4476-9949-cb17d591ec11",
+    "label": "QA Exp unit move B",
+    "options": [
+     "Choose experiment=",
+     "QA Exp weapon=0c095c51-6d7c-4a80-b3f7-0e658abf8cf4",
+     "QA Exp unit move=462a6ee0-57f2-4464-888f-94fe2bb3b678",
+     "QA Exp damage A=5f0bba4d-efc8-480b-8a28-c146d2b94a7e",
+     "QA Exp damage=7ab13c2c-dfb9-4a1b-afb0-6d9d601465a4",
+     "QA Exp unit move B=c0ac9ea1-4c9c-4476-9949-cb17d591ec11",
+     "QA Exp non-finite=e1f52364-9b9e-44be-b48f-0005f211e41b",
+     "QA Exp damage B=fae165ed-507f-43f0-933d-33d1602b5dab"
+    ]
+   },
+   "summary": "unit change: 6 → 8 · 3 matched seeds",
+   "status": "Both frozen versions saved. Run each version, then compare. A simulation batch is running in another tab."
+  },
+  "portable": "pressed",
+  "battle": {
+   "brand": "LIVE BATTLE",
+   "sector": "QA M17-03 edited",
+   "msgs": [
+    "Battle restored with its original state."
+   ]
+  },
+  "teams": [
+   {
+    "id": "team-85a48ea0-6817-43e0-a380-03c07afc81d5",
+    "control": "automated",
+    "morale": "Attack check",
+    "rally": "Attack check",
+    "retreat": "2"
+   },
+   {
+    "id": "example.bravo.team",
+    "control": "automated",
+    "morale": "Attack check",
+    "rally": "Attack check",
+    "retreat": "2"
+   }
+  ],
+  "apStatus": [
+   "paused · 0 steps · Decision owner: example.bravo.team. Choose which teams to automate."
+  ],
+  "weaponForm": {
+   "name": "QA Exp unit move B",
+   "seeds": "1, 2, 3",
+   "change": {
+    "value": "weapon",
+    "label": "Weapon",
+    "options": [
+     "Battle rule=rule",
+     "Unit profile stat=unit",
+     "Weapon=weapon"
+    ]
+   },
+   "field": {
+    "value": "damage",
+    "label": "damage",
+    "options": [
+     "damage",
+     "penetration"
+    ]
+   },
+   "profile": null,
+   "stat": null,
+   "weapon": {
+    "value": "equipment-d040737f-a1eb-4a12-be36-cedf43058bee",
+    "label": "QA Blaster",
+    "options": [
+     "Choose weapon=",
+     "QA Blaster=equipment-d040737f-a1eb-4a12-be36-cedf43058bee"
+    ]
+   },
+   "value": "8",
+   "saved": {
+    "value": "c0ac9ea1-4c9c-4476-9949-cb17d591ec11",
+    "label": "QA Exp unit move B",
+    "options": [
+     "Choose experiment=",
+     "QA Exp weapon=0c095c51-6d7c-4a80-b3f7-0e658abf8cf4",
+     "QA Exp unit move=462a6ee0-57f2-4464-888f-94fe2bb3b678",
+     "QA Exp damage A=5f0bba4d-efc8-480b-8a28-c146d2b94a7e",
+     "QA Exp damage=7ab13c2c-dfb9-4a1b-afb0-6d9d601465a4",
+     "QA Exp unit move B=c0ac9ea1-4c9c-4476-9949-cb17d591ec11",
+     "QA Exp non-finite=e1f52364-9b9e-44be-b48f-0005f211e41b",
+     "QA Exp damage B=fae165ed-507f-43f0-933d-33d1602b5dab"
+    ]
+   },
+   "summary": "unit change: 6 → 8 · 3 matched seeds",
+   "status": "Both frozen versions saved. Run each version, then compare. A simulation batch is running in another tab."
+  },
+  "weaponInputs": [
+   "set",
+   "chosen \"weapon\"",
+   "chosen \"damage\"",
+   "chosen \"equipment-d040737f-a1eb-4a12-be36-cedf43058bee\"",
+   "set"
+  ],
+  "weaponSave": "pressed",
+  "weaponAfter": {
+   "name": "QA Exp weapon B",
+   "seeds": "1, 2, 3",
+   "change": {
+    "value": "weapon",
+    "label": "Weapon",
+    "options": [
+     "Battle rule=rule",
+     "Unit profile stat=unit",
+     "Weapon=weapon"
+    ]
+   },
+   "field": {
+    "value": "damage",
+    "label": "damage",
+    "options": [
+     "damage",
+     "penetration"
+    ]
+   },
+   "profile": null,
+   "stat": null,
+   "weapon": {
+    "value": "equipment-d040737f-a1eb-4a12-be36-cedf43058bee",
+    "label": "QA Blaster",
+    "options": [
+     "Choose weapon=",
+     "QA Blaster=equipment-d040737f-a1eb-4a12-be36-cedf43058bee"
+    ]
+   },
+   "value": "4",
+   "saved": {
+    "value": "bf824dd1-a325-4f4a-a342-04f7f07d2780",
+    "label": "QA Exp weapon B",
+    "options": [
+     "Choose experiment=",
+     "QA Exp weapon=0c095c51-6d7c-4a80-b3f7-0e658abf8cf4",
+     "QA Exp unit move=462a6ee0-57f2-4464-888f-94fe2bb3b678",
+     "QA Exp damage A=5f0bba4d-efc8-480b-8a28-c146d2b94a7e",
+     "QA Exp damage=7ab13c2c-dfb9-4a1b-afb0-6d9d601465a4",
+     "QA Exp weapon B=bf824dd1-a325-4f4a-a342-04f7f07d2780",
+     "QA Exp unit move B=c0ac9ea1-4c9c-4476-9949-cb17d591ec11",
+     "QA Exp non-finite=e1f52364-9b9e-44be-b48f-0005f211e41b",
+     "QA Exp damage B=fae165ed-507f-43f0-933d-33d1602b5dab"
+    ]
+   },
+   "summary": "weapon change: 3 → 4 · 3 matched seeds",
+   "status": "Both frozen versions saved. Run each version, then compare. A simulation batch is running in another tab."
+  },
+  "store": {
+   "batches": 20,
+   "runs": 59,
+   "experiments": [
+    {
+     "name": "QA Exp weapon",
+     "variation": {
+      "kind": "weapon",
+      "equipmentId": "equipment-d040737f-a1eb-4a12-be36-cedf43058bee",
+      "field": "damage",
+      "value": 4
+     },
+     "before": 3,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp weapon · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       3,
+       3,
+       3
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp weapon · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       4,
+       4,
+       4
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp unit move",
+     "variation": {
+      "kind": "unit",
+      "profileId": "relay-scout",
+      "statId": "move",
+      "value": 8
+     },
+     "before": 6,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp unit move · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp unit move · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage A",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage A · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage A · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp weapon B",
+     "variation": {
+      "kind": "weapon",
+      "equipmentId": "equipment-d040737f-a1eb-4a12-be36-cedf43058bee",
+      "field": "damage",
+      "value": 4
+     },
+     "before": 3,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp weapon B · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       3,
+       3,
+       3
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp weapon B · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       4,
+       4,
+       4
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp unit move B",
+     "variation": {
+      "kind": "unit",
+      "profileId": "relay-scout",
+      "statId": "move",
+      "value": 8
+     },
+     "before": 6,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp unit move B · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp unit move B · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp non-finite",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 999
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp non-finite · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp non-finite · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       999,
+       999,
+       999
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage B",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage B · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage B · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    }
+   ]
+  }
+ },
+ "c3": {
+  "tries": [
+   {
+    "label": "no change: Weapon QA Blaster damage 3",
+    "setup": [
+     "set",
+     "chosen \"weapon\"",
+     "chosen \"damage\"",
+     "chosen \"equipment-d040737f-a1eb-4a12-be36-cedf43058bee\"",
+     "set"
+    ],
+    "save": "pressed",
+    "status": "The variant must change the selected value. A simulation batch is running in another tab.",
+    "saved": "QA Exp weapon B",
+    "summary": "weapon change: 3 → 4 · 3 matched seeds",
+    "value": "3",
+    "stored": 0
+   },
+   {
+    "label": "non-finite: Battle rule damage \"1e999\"",
+    "setup": [
+     "set",
+     "chosen \"rule\"",
+     "chosen \"damage\"",
+     "typed 1e999 one key at a time: 1→\"1\" e→\"0\" 9→\"09\" 9→\"099\" 9→\"0999\"",
+     {
+      "value": "0999",
+      "badInput": false,
+      "valid": true
+     }
+    ],
+    "save": "pressed",
+    "status": "Both frozen versions saved. Run each version, then compare. A simulation batch is running in another tab.",
+    "saved": "QA Exp non-finite B",
+    "summary": "rule change: 1 → 999 · 3 matched seeds",
+    "value": "0999",
+    "stored": 1
+   },
+   {
+    "label": "missing profile: Unit profile stat, \"Choose profile\", Move, 2",
+    "setup": [
+     "set",
+     "chosen \"unit\"",
+     "chosen \"\"",
+     "chosen \"example.stat.move\"",
+     "set"
+    ],
+    "save": "pressed",
+    "status": "Choose a deployed profile and a value within the stat limits. A simulation batch is running in another tab.",
+    "saved": "QA Exp non-finite B",
+    "summary": "rule change: 1 → 999 · 3 matched seeds",
+    "value": "2",
+    "stored": 0
+   },
+   {
+    "label": "missing weapon: Weapon, \"Choose weapon\", damage 5",
+    "setup": [
+     "set",
+     "chosen \"weapon\"",
+     "chosen \"damage\"",
+     "chosen \"\"",
+     "set"
+    ],
+    "save": "pressed",
+    "status": "Choose an existing weapon and supported field. A simulation batch is running in another tab.",
+    "saved": "QA Exp non-finite B",
+    "summary": "rule change: 1 → 999 · 3 matched seeds",
+    "value": "5",
+    "stored": 0
+   }
+  ],
+  "before": 8,
+  "after": 9,
+  "store": {
+   "batches": 22,
+   "runs": 65,
+   "experiments": [
+    {
+     "name": "QA Exp weapon",
+     "variation": {
+      "kind": "weapon",
+      "equipmentId": "equipment-d040737f-a1eb-4a12-be36-cedf43058bee",
+      "field": "damage",
+      "value": 4
+     },
+     "before": 3,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp weapon · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       3,
+       3,
+       3
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp weapon · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       4,
+       4,
+       4
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp unit move",
+     "variation": {
+      "kind": "unit",
+      "profileId": "relay-scout",
+      "statId": "move",
+      "value": 8
+     },
+     "before": 6,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp unit move · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp unit move · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage A",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage A · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage A · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp weapon B",
+     "variation": {
+      "kind": "weapon",
+      "equipmentId": "equipment-d040737f-a1eb-4a12-be36-cedf43058bee",
+      "field": "damage",
+      "value": 4
+     },
+     "before": 3,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp weapon B · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       3,
+       3,
+       3
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp weapon B · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       4,
+       4,
+       4
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp unit move B",
+     "variation": {
+      "kind": "unit",
+      "profileId": "relay-scout",
+      "statId": "move",
+      "value": 8
+     },
+     "before": 6,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp unit move B · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6",
+       "units 6/6,6/6 profile 6"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp unit move B · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8",
+       "units 8/8,8/8 profile 8"
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp non-finite",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 999
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp non-finite · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp non-finite · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       999,
+       999,
+       999
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp non-finite B",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 999
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp non-finite B · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp non-finite B · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       999,
+       999,
+       999
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    },
+    {
+     "name": "QA Exp damage B",
+     "variation": {
+      "kind": "rule",
+      "field": "damage",
+      "value": 2
+     },
+     "before": 1,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "baseline": {
+      "name": "QA Exp damage B · baseline",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       1,
+       1,
+       1
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     },
+     "variant": {
+      "name": "QA Exp damage B · variant",
+      "seeds": [
+       1,
+       2,
+       3
+      ],
+      "statuses": [
+       "ready",
+       "ready",
+       "ready"
+      ],
+      "values": [
+       2,
+       2,
+       2
+      ],
+      "seedsRun": [
+       1,
+       2,
+       3
+      ],
+      "automated": true
+     }
+    }
+   ]
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

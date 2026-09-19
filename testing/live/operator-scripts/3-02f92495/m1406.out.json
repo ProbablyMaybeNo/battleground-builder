@@ -1,0 +1,198 @@
+{
+ "left": {
+  "brand": "BOARD EDITOR",
+  "status": "Board saved in this browser. Export JSON for a portable copy."
+ },
+ "resumed": {
+  "brand": "BATTLE SETUP",
+  "config": "BATTLE CONFIGURATION"
+ },
+ "c1": {
+  "before": {
+   "lines": [
+    "Initiative stat: Choose a stat"
+   ],
+   "hints": [
+    "Highest first. All teams share one unit sequence.",
+    "Choose the ordering stat before starting this battle."
+   ]
+  },
+  "startBefore": true,
+  "empty": {
+   "title": "Initiative ordering",
+   "fields": [
+    "Initiative stat=Choose a stat",
+    "Initiative direction=Highest first"
+   ],
+   "switches": [],
+   "saveDisabled": [
+    true
+   ],
+   "table": []
+  },
+  "filled": {
+   "title": "Initiative ordering",
+   "fields": [
+    "Initiative stat=Move",
+    "Initiative direction=Lowest first"
+   ],
+   "switches": [],
+   "saveDisabled": [
+    false
+   ],
+   "table": []
+  },
+  "after": {
+   "lines": [
+    "Initiative stat: Move"
+   ],
+   "hints": [
+    "Lowest first. All teams share one unit sequence."
+   ]
+  },
+  "startAfter": false
+ },
+ "c2": {
+  "reactions": {
+   "low": "1",
+   "high": "10",
+   "saved": {
+    "lines": [
+     "Reactions: 2 per unit / round"
+    ],
+    "hints": []
+   },
+   "cancelled": [
+    "Reactions: 2 per unit / round"
+   ],
+   "escaped": [
+    "Reactions: 2 per unit / round"
+   ]
+  },
+  "recovery": {
+   "saved": {
+    "lines": [
+     "Round recovery: Configured"
+    ],
+    "hints": [
+     "Vitality: +2, cap 20"
+    ]
+   },
+   "cancelled": {
+    "lines": [
+     "Round recovery: Configured"
+    ],
+    "hints": [
+     "Vitality: +2, cap 20"
+    ]
+   },
+   "escaped": {
+    "lines": [
+     "Round recovery: Configured"
+    ],
+    "hints": [
+     "Vitality: +2, cap 20"
+    ]
+   }
+  },
+  "costs": {
+   "before": {
+    "lines": [
+     "Resource costs: None"
+    ],
+    "hints": []
+   },
+   "saved": {
+    "lines": [
+     "Resource costs: Configured"
+    ],
+    "hints": []
+   },
+   "final": [
+    "Movement: None",
+    "Ranged attack: 1 Vitality",
+    "Melee attack: None",
+    "Hacking: None",
+    "Terrain interaction: None",
+    "Objective capture: None",
+    "Damage terrain: None",
+    "Reaction attack: None"
+   ]
+  }
+ },
+ "c3": {
+  "before": {
+   "lines": [
+    "Action allowance: 2 AP per unit"
+   ],
+   "hints": [
+    "All actions cost 1 AP."
+   ]
+  },
+  "saved": {
+   "lines": [
+    "Action allowance: 3 AP per unit"
+   ],
+   "hints": [
+    "Ranged attack: 2 AP · Melee attack: 2 AP · Hacking: 3 AP · Objective capture: 2 AP · Damage terrain: 3 AP. Other actions: 1 AP."
+   ]
+  },
+  "savedStat": {
+   "lines": [
+    "Action allowance: Move"
+   ],
+   "hints": [
+    "Ranged attack: 2 AP · Melee attack: 2 AP · Hacking: 3 AP · Objective capture: 2 AP · Damage terrain: 3 AP. Other actions: 1 AP."
+   ]
+  },
+  "reopened": [
+   "Action allowance source=Fixed allowance",
+   "Actions per activation=3",
+   "Movement AP cost=1",
+   "Ranged attack AP cost=2",
+   "Melee attack AP cost=2",
+   "Hacking AP cost=3",
+   "Terrain interaction AP cost=1",
+   "Objective capture AP cost=2",
+   "Damage terrain AP cost=3"
+  ]
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

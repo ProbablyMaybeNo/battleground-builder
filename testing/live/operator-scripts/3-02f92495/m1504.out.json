@@ -1,0 +1,515 @@
+{
+ "log": [
+  {
+   "unit": "Bravo Scout",
+   "team": "Team Bravo",
+   "attacks": [],
+   "queueAfter": [
+    "Bravo Scout:Done",
+    "Bravo Trooper:Next",
+    "Bravo Trooper:Waiting",
+    "Bravo Leader:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger Copy:Waiting"
+   ]
+  },
+  {
+   "unit": "Bravo Trooper",
+   "team": "Team Bravo",
+   "attacks": [],
+   "queueAfter": [
+    "Bravo Scout:Done",
+    "Bravo Trooper:Done",
+    "Bravo Trooper:Next",
+    "Bravo Leader:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger Copy:Waiting"
+   ]
+  },
+  {
+   "unit": "Bravo Trooper",
+   "team": "Team Bravo",
+   "attacks": [],
+   "queueAfter": [
+    "Bravo Scout:Done",
+    "Bravo Trooper:Done",
+    "Bravo Trooper:Done",
+    "Bravo Leader:Next",
+    "QA Ranger:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger Copy:Waiting"
+   ]
+  },
+  {
+   "unit": "Bravo Leader",
+   "team": "Team Bravo",
+   "attacks": [],
+   "queueAfter": [
+    "Bravo Scout:Done",
+    "Bravo Trooper:Done",
+    "Bravo Trooper:Done",
+    "Bravo Leader:Done",
+    "QA Ranger:Next",
+    "QA Ranger:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger Copy:Waiting"
+   ]
+  },
+  {
+   "unit": "QA Ranger",
+   "team": "QA Squad Team",
+   "attacks": [
+    [
+     "The attack check failed.",
+     "Seeded dice: 3, 2; score 5; failure."
+    ],
+    [
+     "The attack check failed.",
+     "Seeded dice: 2, 3; score 5; failure."
+    ]
+   ],
+   "queueAfter": [
+    "Bravo Scout:Done",
+    "Bravo Trooper:Done",
+    "Bravo Trooper:Done",
+    "Bravo Leader:Done",
+    "QA Ranger:Done",
+    "QA Ranger:Next",
+    "QA Ranger:Waiting",
+    "QA Ranger Copy:Waiting"
+   ]
+  },
+  {
+   "unit": "QA Ranger",
+   "team": "QA Squad Team",
+   "attacks": [
+    [
+     "Hit for 5 damage (armor 0, penetration 0).",
+     "example.bravo.team:unit:1:example.bravo.leader was eliminated.",
+     "Seeded dice: 4, 5; score 9; success."
+    ]
+   ],
+   "queueAfter": [
+    "Bravo Scout:Done",
+    "Bravo Trooper:Done",
+    "Bravo Trooper:Done",
+    "Bravo Leader:Eliminated",
+    "QA Ranger:Done",
+    "QA Ranger:Done",
+    "QA Ranger:Next",
+    "QA Ranger Copy:Waiting"
+   ]
+  },
+  {
+   "unit": "QA Ranger",
+   "team": "QA Squad Team",
+   "attacks": [],
+   "queueAfter": [
+    "Bravo Scout:Done",
+    "Bravo Trooper:Done",
+    "Bravo Trooper:Done",
+    "Bravo Leader:Eliminated",
+    "QA Ranger:Done",
+    "QA Ranger:Done",
+    "QA Ranger:Done",
+    "QA Ranger Copy:Next"
+   ]
+  },
+  {
+   "unit": "QA Ranger Copy",
+   "team": "QA Squad Team",
+   "attacks": [],
+   "queueAfter": [
+    "Bravo Scout:Next",
+    "Bravo Trooper:Waiting",
+    "Bravo Trooper:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger Copy:Waiting",
+    "QA Ranger:Waiting",
+    "QA Ranger:Waiting"
+   ]
+  }
+ ],
+ "armor": "No armor stat",
+ "start": {
+  "s": {
+   "brand": "LIVE BATTLE",
+   "badge": "LIVE BATTLE",
+   "panel": "Battle controls",
+   "header": "BATTLE / ROUND 1",
+   "liveStatus": [
+    "Team Bravo",
+    "playing"
+   ],
+   "outcome": null,
+   "unitHint": "Bravo Leader / HP 4 / actions 0/2 AP",
+   "active": {
+    "value": "example.bravo.team:unit:1:example.bravo.leader",
+    "label": "Bravo Leader #1 / Team Bravo",
+    "options": [
+     "Bravo Leader #1 / Team Bravo",
+     "Bravo Trooper #2 / Team Bravo",
+     "Bravo Trooper #3 / Team Bravo",
+     "Bravo Scout #4 / Team Bravo",
+     "QA Ranger #5 / QA Squad Team",
+     "QA Ranger #6 / QA Squad Team",
+     "QA Ranger #7 / QA Squad Team",
+     "QA Ranger Copy #8 / QA Squad Team"
+    ]
+   },
+   "target": {
+    "value": "",
+    "label": "Choose enemy",
+    "options": [
+     "Choose enemy",
+     "QA Ranger #5 / QA Squad Team",
+     "QA Ranger #6 / QA Squad Team",
+     "QA Ranger #7 / QA Squad Team",
+     "QA Ranger Copy #8 / QA Squad Team"
+    ]
+   },
+   "weapon": {
+    "value": "",
+    "label": "Default weapon",
+    "options": [
+     "Default weapon"
+    ]
+   },
+   "latest": {
+    "summary": "Latest event / Initiative determined.",
+    "details": [
+     "Seed 7; round 1 tie order.",
+     "Direction: highest.",
+     "Order: example.bravo.team:unit:4:example.bravo.scout (8), example.bravo.team:unit:3:example.bravo.trooper (6), example.bravo.team:unit:2:example.bravo.trooper (6), example.bravo.team:unit:1:example.bravo.leader (6), team-85a48ea0-6817-43e0-a380-03c07afc81d5:unit:3:unit-6f1ee34c-a692-4253-ab0e-990715cb065d (5), team-85a48ea0-6817-43e0-a380-03c07afc81d5:unit:1:unit-6f1ee34c-a692-4253-ab0e-990715cb065d (5), team-85a48ea0-6817-43e0-a380-03c07afc81d5:unit:2:unit-6f1ee34c-a692-4253-ab0e-990715cb065d (5), team-85a48ea0-6817-43e0-a380-03c07afc81d5:unit:4:unit-f96ba5ee-3a2e-4868-80cb-9509dbd4215c (5)."
+    ]
+   },
+   "messages": [
+    "Battle started. Select a unit from the active team."
+   ],
+   "scores": [
+    "Scores: QA Squad Team: 0 / Team Bravo: 0",
+    "MODE: INITIATIVE UNITS",
+    "ACTIVE GROUP: None"
+   ],
+   "buttons": {
+    "Activate unit": "disabled",
+    "Bravo Scout #4Team Bravo": "enabled",
+    "Bravo Trooper #3Team Bravo": "enabled",
+    "Bravo Trooper #2Team Bravo": "enabled",
+    "Bravo Leader #1Team Bravo": "enabled",
+    "QA Ranger #7QA Squad Team": "enabled",
+    "QA Ranger #5QA Squad Team": "enabled",
+    "QA Ranger #6QA Squad Team": "enabled",
+    "QA Ranger Copy #8QA Squad Team": "enabled",
+    "Ranged attack": "disabled",
+    "Melee attack": "disabled",
+    "Pick on board": "disabled",
+    "Preview move": "disabled",
+    "Commit move": "disabled",
+    "Hack": "disabled",
+    "Interact": "disabled",
+    "Capture": "disabled",
+    "Damage terrain": "disabled",
+    "Grant": "enabled",
+    "Drain": "enabled",
+    "Transfer": "enabled",
+    "Rest / recover": "enabled",
+    "Execute Support": "disabled",
+    "Show path on board": "enabled",
+    "Commit Climb": "enabled",
+    "Apply Push": "disabled",
+    "Use item": "enabled",
+    "Reload": "enabled",
+    "Select": "enabled",
+    "Start sequence against selected target": "enabled",
+    "Trigger morale": "enabled",
+    "Fail morale": "enabled",
+    "Rally": "enabled",
+    "Complete retreat": "enabled",
+    "Run automation": "disabled",
+    "Pause automation": "disabled",
+    "capture objective": "disabled",
+    "Reset scenario snapshot": "enabled",
+    "End battle with current scores": "enabled",
+    "End activation": "disabled",
+    "Pause": "enabled",
+    "Save": "enabled",
+    "Export": "enabled",
+    "Save portable battle": "enabled",
+    "Load portable battle": "enabled",
+    "Recover previous portable save": "enabled",
+    "Recover previous quick save": "enabled",
+    "Export portable battle": "enabled",
+    "Export scenario template": "enabled",
+    "Load Summed roll-over": "enabled",
+    "Load Success pool": "enabled",
+    "Load Opposed roll-under": "enabled",
+    "Load saved battle": "enabled",
+    "Run demo battle": "enabled",
+    "Import battle": "enabled"
+   },
+   "resumeSection": null,
+   "status": "Initiative determined.",
+   "floating": false
+  },
+  "q": {
+   "label": "ROUND 1 / INITIATIVE",
+   "hint": "Move · Highest first · scores fixed this round",
+   "rows": [
+    {
+     "unit": "Bravo Scout",
+     "team": "Team Bravo",
+     "score": "8",
+     "state": "Next",
+     "disabled": false
+    },
+    {
+     "unit": "Bravo Trooper",
+     "team": "Team Bravo",
+     "score": "6",
+     "state": "Waiting",
+     "disabled": false
+    },
+    {
+     "unit": "Bravo Trooper",
+     "team": "Team Bravo",
+     "score": "6",
+     "state": "Waiting",
+     "disabled": false
+    },
+    {
+     "unit": "Bravo Leader",
+     "team": "Team Bravo",
+     "score": "6",
+     "state": "Waiting",
+     "disabled": false
+    },
+    {
+     "unit": "QA Ranger",
+     "team": "QA Squad Team",
+     "score": "5",
+     "state": "Waiting",
+     "disabled": false
+    },
+    {
+     "unit": "QA Ranger",
+     "team": "QA Squad Team",
+     "score": "5",
+     "state": "Waiting",
+     "disabled": false
+    },
+    {
+     "unit": "QA Ranger",
+     "team": "QA Squad Team",
+     "score": "5",
+     "state": "Waiting",
+     "disabled": false
+    },
+    {
+     "unit": "QA Ranger Copy",
+     "team": "QA Squad Team",
+     "score": "5",
+     "state": "Waiting",
+     "disabled": false
+    }
+   ]
+  },
+  "a": {
+   "activate": "disabled",
+   "hint": "Select the next unit in the initiative queue, then activate it. Scores are fixed for this round and recalculated next round. End activation forfeits unused actions. Exhausted teams are skipped. A new round starts after every surviving model has finished.",
+   "activeUnit": "Bravo Leader #1 / Team Bravo"
+  }
+ },
+ "c2": {
+  "lastRow": {
+   "unit": "QA Ranger Copy",
+   "team": "QA Squad Team",
+   "score": "5",
+   "state": "Waiting",
+   "disabled": false
+  },
+  "nextRow": {
+   "unit": "Bravo Scout",
+   "team": "Team Bravo",
+   "score": "8",
+   "state": "Next",
+   "disabled": false
+  },
+  "waiting": {
+   "activate": "disabled",
+   "hint": "Select the next unit in the initiative queue, then activate it. Scores are fixed for this round and recalculated next round. End activation forfeits unused actions. Exhausted teams are skipped. A new round starts after every surviving model has finished.",
+   "activeUnit": "QA Ranger Copy #8 / QA Squad Team"
+  },
+  "next": {
+   "activate": "enabled",
+   "hint": "Select the next unit in the initiative queue, then activate it. Scores are fixed for this round and recalculated next round. End activation forfeits unused actions. Exhausted teams are skipped. A new round starts after every surviving model has finished.",
+   "activeUnit": "Bravo Scout #4 / Team Bravo"
+  },
+  "after": {
+   "q": {
+    "label": "ROUND 1 / INITIATIVE",
+    "hint": "Move · Highest first · scores fixed this round",
+    "rows": [
+     {
+      "unit": "Bravo Scout",
+      "team": "Team Bravo",
+      "score": "8",
+      "state": "Active",
+      "disabled": false
+     },
+     {
+      "unit": "Bravo Trooper",
+      "team": "Team Bravo",
+      "score": "6",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "Bravo Trooper",
+      "team": "Team Bravo",
+      "score": "6",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "Bravo Leader",
+      "team": "Team Bravo",
+      "score": "6",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "QA Ranger",
+      "team": "QA Squad Team",
+      "score": "5",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "QA Ranger",
+      "team": "QA Squad Team",
+      "score": "5",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "QA Ranger",
+      "team": "QA Squad Team",
+      "score": "5",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "QA Ranger Copy",
+      "team": "QA Squad Team",
+      "score": "5",
+      "state": "Waiting",
+      "disabled": false
+     }
+    ]
+   },
+   "a": {
+    "activate": "absent",
+    "hint": "Select the next unit in the initiative queue, then activate it. Scores are fixed for this round and recalculated next round. End activation forfeits unused actions. Exhausted teams are skipped. A new round starts after every surviving model has finished.",
+    "activeUnit": "Bravo Scout #4 / Team Bravo"
+   },
+   "unit": "Bravo Scout / HP 3 / actions 2/2 AP"
+  }
+ },
+ "c3": {
+  "kills": [
+   {
+    "by": "QA Ranger",
+    "line": "example.bravo.team:unit:1:example.bravo.leader was eliminated.",
+    "target": "Target: Bravo Leader / Team Bravo."
+   }
+  ],
+  "round2": [
+   "BATTLE / ROUND 2",
+   null,
+   {
+    "label": "ROUND 2 / INITIATIVE",
+    "hint": "Move · Highest first · scores fixed this round",
+    "rows": [
+     {
+      "unit": "Bravo Scout",
+      "team": "Team Bravo",
+      "score": "8",
+      "state": "Next",
+      "disabled": false
+     },
+     {
+      "unit": "Bravo Trooper",
+      "team": "Team Bravo",
+      "score": "6",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "Bravo Trooper",
+      "team": "Team Bravo",
+      "score": "6",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "QA Ranger",
+      "team": "QA Squad Team",
+      "score": "5",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "QA Ranger Copy",
+      "team": "QA Squad Team",
+      "score": "5",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "QA Ranger",
+      "team": "QA Squad Team",
+      "score": "5",
+      "state": "Waiting",
+      "disabled": false
+     },
+     {
+      "unit": "QA Ranger",
+      "team": "QA Squad Team",
+      "score": "5",
+      "state": "Waiting",
+      "disabled": false
+     }
+    ]
+   }
+  ]
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:FAILED",
+  "3:FAILED"
+ ]
+}

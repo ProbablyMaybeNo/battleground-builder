@@ -1,0 +1,3 @@
+const keys = await P.evaluate(() => Object.keys(localStorage));
+const s = await P.evaluate(() => { const raw = JSON.parse(localStorage.getItem('nexus.battle.setup.v1') || 'null'); const st = raw?.setup ?? raw; if (!st) return null; return { units: (st.units||[]).map(u => ({ name: u.profileSnapshot?.name, team: u.teamId, pos: u.position, base: [u.baseDiameter, u.baseDepth], hp: u.currentHealth ?? u.health })), terrain: (st.board?.structures||[]).filter(t => /interest|poi|objective/i.test((t.name||'')+(t.type||''))).map(t => ({ name: t.name, type: t.type, x: t.x, y: t.y, w: t.w ?? t.width, d: t.d ?? t.depth, rot: t.rotation })), spatialProfiles: st.spatial?.profiles ?? st.spatial?.terrain ?? null }; });
+return { keys, s };

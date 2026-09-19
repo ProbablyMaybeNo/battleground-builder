@@ -1,0 +1,66 @@
+{
+ "stop": "no live battle",
+ "c5": {
+  "left": "BOARD EDITOR",
+  "teamsBefore": [
+   "Faction team0 units · 0 points [on]",
+   "Team Alpha4 units · 90 points / 100 [on]",
+   "Team Bravo4 units · 90 points / 100",
+   "QA Squad Team4 units · 154 points",
+   "QA Squad Team Copy6 units · 184 points / 100",
+   "Designer Red1 units · 0 points",
+   "Designer Blue1 units · 0 points"
+  ],
+  "teamsAfter": [
+   "Designer Red1 units · 0 points",
+   "Designer Blue1 units · 0 points"
+  ],
+  "name": "set",
+  "begin": "pressed",
+  "brand": "BATTLE SETUP",
+  "rosterBefore": [
+   "Designer RedDesigner Striker · Reserve",
+   "Designer BlueDesigner Warden · Reserve"
+  ],
+  "deploy": [
+   "Designer Striker: arm pressed, click [825,375]",
+   "Designer Warden: arm pressed, click [1015,244]"
+  ],
+  "rosterAfter": [
+   "Designer RedDesigner Striker · Placed · 14.5, 8.5″",
+   "Designer BlueDesigner Warden · Placed · 21.5, 3.5″"
+  ],
+  "rulesView": "pressed",
+  "checksOpen": true,
+  "rules": {
+   "turn": "chosen Whole team",
+   "attack": "chosen Designer check",
+   "health": "chosen Designer Vigour",
+   "objective": "chosen Objective",
+   "points": "set",
+   "seed": "set"
+  },
+  "rulesRead": {
+   "Turn structure": "Whole team",
+   "Attack mechanic": "Designer check",
+   "Hacking mechanic": "Use default hack",
+   "Health stat": "Designer Vigour",
+   "Armor stat": "No armor stat",
+   "Movement stat": "No movement stat",
+   "Objective": "Objective",
+   "Points to win": "1",
+   "Round limit": "6",
+   "Damage": "1",
+   "Seed": "7"
+  },
+  "start": "pressed",
+  "startMsgs": [
+   "Invalid battle runtime: Health must support zero and positive values."
+  ],
+  "live": {
+   "brand": "BATTLE SETUP",
+   "header": null,
+   "live": null
+  }
+ }
+}

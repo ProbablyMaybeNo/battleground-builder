@@ -1,0 +1,223 @@
+{
+ "c1": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "active": "Scout #1 / Cyan",
+   "units": [
+    "Scout #1 / Cyan",
+    "Scout #2 / Cyan",
+    "Scout #3 / Amber",
+    "Scout #4 / Amber"
+   ],
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ],
+   "sector": "Summed roll-over"
+  },
+  "sections": {
+   "Scores & turn mode": "Scores & turn modeScoresCyan: 0 / Amber: 0MODEWHOLE TEAM",
+   "Action costs · 14 AP available": "Action costs · 14 AP availableActionAPResourcesBudgetMovement1NoneAffordableRanged attack1NoneAffordableMelee attack1NoneAffordableHacking1NoneAffordableTerrain interaction1NoneAffordableObjective capture1NoneAffordableDamage terrain1NoneAffordableCosts are per attempt. Range, target and turn rules also apply. End the turn or activation if no affordable action remains.",
+   "Authored game system · Summed roll-over r1": "Authored game system · Summed roll-over r1The battle uses a frozen version. Legal actions, pending choices, balances, previews and equipment state are saved with the battle.SHARED RESOURCESCyan command1 / 5Amber command1 / 5Resource operations and recoveryResource poolCyan commandAmber commandTransfer destinationAmber commandResource amountGrantDrainTransferRest / recoverFull resource ledger / 11. pools_initialized · 2 shared pools initialized.LEGAL ACTIONSAuthored actionSupportOverrideSuppressive fireField dressCleanseAuthored action targetUse selected unit / selfScout · allyScout · allyScout · enemyScout · enemydemo-objective · objectivedemo-terminal · terrainentry · terrainextraction · te",
+   "Terrain and objective": "Terrain and objectiveTerrainChoose terrainRelay shelter / buildingShelter door / doorwayRelay objective / objectiveRelay terminal / terminalReinforcement entry / deploymentExtraction / deploymentHazard strip / poiHack 1 APInteract 1 APCapture 1 APDamage terrain 1 AP",
+   "Hazard zones / 1": "Hazard zones / 1Hazard strip: enabled · enter · damage 1 · movement +1/inch · highest priority 1",
+   "Terrain links / 1": "Terrain links / 1Terminal unlocks door: hack · 0 AP · uses 0/unlimited"
+  },
+  "objective": "Relay objective0 pointsAt the source marker. Interaction range: 2″.0 AP · payment attempt · scoring round. hold objectivehold: Move within range of the objective."
+ },
+ "c2": {
+  "manual": {
+   "actor": "chosen Scout #1 / Cyan",
+   "target": "chosen Scout #4 / Amber",
+   "enabled": "enabled",
+   "hint": "Scout / HP 3 / actions 14/14 AP",
+   "press": "pressed",
+   "after": {
+    "summary": "Latest event / attack resolved.",
+    "details": [
+     "Scout spends 1 AP; 13 remaining.",
+     "Range 10.40 inches; cover 0%.",
+     "Distance 10.40 inches (euclidean measurement).",
+     "Target is within range.",
+     "At least one measured sight line is clear.",
+     "Range modifier 0.",
+     "Target: Scout / Amber.",
+     "The attack check failed.",
+     "original rolls: [6, 1]",
+     "rerolls: [[6], [1]]",
+     "explosions: []",
+     "selection kept: [6, 1]",
+     "pool cancellation: 0",
+     "comparison: score 7, margin -1, success False",
+     "critical: False",
+     "rules: 0 applied",
+     "Seeded dice: 6, 1; score 7; failure."
+    ],
+    "unit": "Scout / HP 3 / actions 13/14 AP",
+    "msgs": [
+     "attack resolved."
+    ]
+   },
+   "ap": "paused · 0 steps · Decision owner: cyan. Automation paused."
+  },
+  "auto": [
+   "set",
+   "set",
+   "chosen Fast"
+  ],
+  "run": {
+   "run": "pressed",
+   "trail": [
+    "running · 122 steps · Decision owner: cyan. Prioritise objective interaction and scoring. Authored priority 0.",
+    "running · 124 steps · Decision owner: cyan. Prioritise objective interaction and scoring. Authored priority 0.",
+    "running · 127 steps · Decision owner: cyan. Use configured recovery. Authored priority 0.",
+    "finished · 128 steps · Decision owner: cyan. No higher-priority useful legal action remains; end the activation. Authored priority 0."
+   ],
+   "final": "finished · 128 steps · Decision owner: cyan. No higher-priority useful legal action remains; end the activation. Authored priority 0."
+  },
+  "afterRun": {
+   "header": "BATTLE / ROUND 3",
+   "live": [
+    "Cyan",
+    "finished"
+   ],
+   "outcome": "Winner: Cyan",
+   "scores": "Scores: Cyan: 1 / Amber: 0",
+   "latest": "Latest event / Turn ended.",
+   "victory": "Victory conditions reached. cyan wins."
+  }
+ },
+ "c3": {
+  "save": {
+   "save": "pressed",
+   "saveMsgs": [
+    "STATUS: Winner: Cyan",
+    "STATUS: Battle saved with turns, dice log and live state."
+   ],
+   "stored": {
+    "board": "Summed roll-over",
+    "status": "finished",
+    "round": 3,
+    "winner": "cyan",
+    "scores": {
+     "cyan": 1,
+     "amber": 0
+    },
+    "events": 130
+   },
+   "afterReload": "BOARD EDITOR",
+   "load": "pressed",
+   "loaded": {
+    "brand": "LIVE BATTLE",
+    "header": "BATTLE / ROUND 3",
+    "live": [
+     "Cyan",
+     "finished"
+    ],
+    "outcome": "Winner: Cyan",
+    "scores": "Scores: Cyan: 1 / Amber: 0",
+    "latest": "Latest event / Turn ended.",
+    "victory": "Victory conditions reached. cyan wins.",
+    "msgs": [
+     "STATUS: Winner: Cyan",
+     "STATUS: Battle restored with its original state."
+    ]
+   },
+   "loadedRuntime": {
+    "status": "finished",
+    "round": 3,
+    "winner": "cyan",
+    "events": 130
+   }
+  },
+  "batch": {
+   "fields": [
+    "set",
+    "set",
+    "set",
+    "set",
+    "set"
+   ],
+   "save": "pressed",
+   "choose": "chosen QA Journey Summed · 2 runs",
+   "start": "pressed",
+   "ms": 32333,
+   "runs": [
+    {
+     "seed": 5,
+     "status": "stalled",
+     "steps": 40,
+     "board": "Summed roll-over",
+     "winner": null
+    },
+    {
+     "seed": 6,
+     "status": "finished",
+     "steps": 84,
+     "board": "Summed roll-over",
+     "winner": "cyan"
+    }
+   ],
+   "msg": "Queue finished. Review each outcome below.",
+   "summary": "2 runs · 1 workers · 1 finished, 1 stalled"
+  },
+  "replay": {
+   "row": "Seed 5 · stalled · 40 actions",
+   "open": "pressed",
+   "initial": {
+    "action": "Action 0 / 40",
+    "status": "Round 1 · playing · Scores Amber: 0, Cyan: 0",
+    "alert": null,
+    "h3": null,
+    "reason": null,
+    "board": true
+   },
+   "next": "pressed",
+   "afterNext": {
+    "action": "Action 1 / 40",
+    "status": "Round 1 · playing · Scores Amber: 0, Cyan: 0",
+    "alert": null,
+    "h3": "move · Amber",
+    "reason": "Movement improves objective distance by 8.49 inches; 1 enemies within nominal ranged reach (a risk heuristic, not a visibility prediction). Authored priority 0.",
+    "board": true
+   },
+   "close": "pressed",
+   "closed": true
+  }
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T01:34:13.164Z",
+   "mission": "M20-01"
+  },
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T01:35:12.557Z",
+   "mission": "M20-01"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

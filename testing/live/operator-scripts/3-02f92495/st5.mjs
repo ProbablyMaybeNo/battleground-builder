@@ -1,0 +1,1 @@
+const m = L.active; return { obs: m.interactions.map(x => x.observed), badge: await P.evaluate(() => (document.querySelector('.mode-badge')?.textContent ?? '').trim()), pickBtn: await P.evaluate(() => [...document.querySelectorAll('section[aria-label="Combat controls"] button')].map(b => b.textContent.trim()).find(t => /Pick on board|Cancel board pick/.test(t))) };

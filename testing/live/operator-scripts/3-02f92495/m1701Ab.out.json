@@ -1,0 +1,22 @@
+{
+ "stop": "no live battle",
+ "out": {
+  "begin": "pressed",
+  "roster": [
+   "Team BravoBravo Leader · Placed · 10.5, 25.5″",
+   "Team BravoBravo Trooper · Placed · 12.5, 25.5″",
+   "Team BravoBravo Trooper · Placed · 14.5, 25.5″",
+   "Team BravoBravo Scout · Placed · 16.5, 25.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 10.5, 22.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 12.5, 22.5″",
+   "QA Squad TeamQA Ranger / Fire team · Placed · 14.5, 22.5″",
+   "QA Squad TeamQA Ranger Copy · Placed · 16.5, 22.5″"
+  ],
+  "misplaced": [],
+  "start": "pressed",
+  "startMsgs": [
+   "Invalid battle setup: $.units[0].stats.armor: references a missing stat"
+  ],
+  "live": false
+ }
+}

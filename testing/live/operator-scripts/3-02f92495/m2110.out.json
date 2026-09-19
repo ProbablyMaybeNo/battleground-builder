@@ -1,0 +1,155 @@
+{
+ "c1": {
+  "open": "pressed",
+  "title": "Game system and advanced rules",
+  "actions": "pressed",
+  "definition": {
+   "value": "support",
+   "label": "Support",
+   "count": 10
+  },
+  "kinds0": [
+   "self*",
+   "ally*",
+   "enemy",
+   "terrain",
+   "objective"
+  ],
+  "toggle": "pressed",
+  "kinds1": [
+   "self*",
+   "ally*",
+   "enemy",
+   "terrain",
+   "objective*"
+  ],
+  "restr": "Actor & target restrictions",
+  "restrFields": [
+   "Actor tags (comma separated)=",
+   "Actor status IDs (comma separated)=",
+   "Target tags (comma separated)=",
+   "Target status IDs (comma separated)="
+  ],
+  "tags": "set",
+  "tech": "Technical details",
+  "id": "support",
+  "copy": "pressed",
+  "copyMsg": [
+   "Definition ID copied."
+  ],
+  "clipboard": "unreadable: NotAllowedError: Failed to execute 'readText' on 'Clipboard'",
+  "resources": "pressed",
+  "rv0": {
+   "nav": [
+    "Pools*",
+    "Recovery"
+   ],
+   "labels": [
+    "SHARED POOLS",
+    "RECOVERY RULES"
+   ]
+  },
+  "toRecovery": "pressed",
+  "rv1": {
+   "nav": [
+    "Pools",
+    "Recovery*"
+   ],
+   "labels": [
+    "SHARED POOLS",
+    "RECOVERY RULES"
+   ]
+  },
+  "toPools": "pressed",
+  "rv2": {
+   "nav": [
+    "Pools*",
+    "Recovery"
+   ],
+   "labels": [
+    "SHARED POOLS",
+    "RECOVERY RULES"
+   ]
+  },
+  "system": "pressed",
+  "export": "pressed",
+  "file": "1789807968606-manual-mechanics-package.json",
+  "exported": {
+   "name": "Support",
+   "targets": [
+    "self",
+    "ally",
+    "objective"
+   ],
+   "actorTags": [
+    "qa-tag"
+   ]
+  },
+  "cancel": "pressed",
+  "closed": true,
+  "sysAfter": null
+ },
+ "c2": {
+  "edit": "pressed",
+  "adv": "pressed",
+  "enabled": true,
+  "rulesOpen": "Outcome rules1 configured",
+  "before": {
+   "summaries": [
+    "Outcome rules1 configured",
+    "QA woundsuccess · priority 0"
+   ],
+   "removeButtons": 1,
+   "names": [
+    "QA wound"
+   ]
+  },
+  "remove": "pressed",
+  "after": {
+   "summaries": [
+    "Outcome rules0 configured"
+   ],
+   "removeButtons": 0,
+   "names": []
+  },
+  "sandbox": "Sandbox stateIndependent actor / target values",
+  "ticks": "set",
+  "ticksValue": "7",
+  "test": "pressed",
+  "seed": "set",
+  "run": "pressed",
+  "msg": [
+   "Test saved with a snapshot of this board."
+  ],
+  "result": {
+   "head": "FAILURE · 6",
+   "audit": ""
+  },
+  "stored": {
+   "count": 25,
+   "last": {
+    "createdAt": "2026-09-19T08:53:11.510Z",
+    "mechanic": "QA binding check",
+    "rules": [],
+    "elapsedTicks": 7,
+    "commandTicks": 7
+   }
+  },
+  "runsBefore": 24,
+  "library": [
+   "QA wound"
+  ],
+  "close": "pressed"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  }
+ ]
+}

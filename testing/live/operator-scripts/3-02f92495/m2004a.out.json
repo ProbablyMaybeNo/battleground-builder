@@ -1,0 +1,326 @@
+{
+ "stop": "calibration failed",
+ "out": {
+  "cal": {
+   "ok": false,
+   "worst": 10,
+   "samples": 72,
+   "reason": null
+  }
+ },
+ "c1": {
+  "left": {
+   "brand": "BOARD EDITOR",
+   "badge": "SELECT",
+   "notice": "Board loaded",
+   "readouts": "BOARD 36 × 36 INSTRUCTURES 23GRID 1 INSNAP ONCAMERA ISO"
+  },
+  "boardBefore": {
+   "name": "QA M19-02 edit during batch",
+   "width": 36,
+   "depth": 36,
+   "structures": [
+    {
+     "id": "ac6003c5",
+     "name": "Roads 01",
+     "type": "road",
+     "x": 5,
+     "y": 4,
+     "parts": "0,0 6x3",
+     "floors": 1
+    },
+    {
+     "id": "a85694c0",
+     "name": "Rivers / lakes 01",
+     "type": "water",
+     "x": 12,
+     "y": 4,
+     "parts": "0,0 5x3",
+     "floors": 1
+    },
+    {
+     "id": "ad210888",
+     "name": "Woods 01",
+     "type": "woods",
+     "x": 19,
+     "y": 4,
+     "parts": "0,0 4x4",
+     "floors": 1
+    },
+    {
+     "id": "629abf76",
+     "name": "Ruins 01",
+     "type": "ruins",
+     "x": 12,
+     "y": 9,
+     "parts": "0,0 5x3",
+     "floors": 1
+    },
+    {
+     "id": "2673205e",
+     "name": "Obstacles 01",
+     "type": "obstacle",
+     "x": 4,
+     "y": 14,
+     "parts": "0,0 4x3",
+     "floors": 1
+    },
+    {
+     "id": "f9c892dd",
+     "name": "Container 01",
+     "type": "container",
+     "x": 11,
+     "y": 14,
+     "parts": "0,0 4x3",
+     "floors": 1
+    },
+    {
+     "id": "eff7c0c6",
+     "name": "Platform 01",
+     "type": "platform",
+     "x": 18,
+     "y": 14,
+     "parts": "0,0 5x3",
+     "floors": 1
+    },
+    {
+     "id": "d07750a4",
+     "name": "Wall 01",
+     "type": "wall",
+     "x": 4,
+     "y": 19,
+     "parts": "0,0 7x2",
+     "floors": 1
+    },
+    {
+     "id": "90f96073",
+     "name": "Barrier 01",
+     "type": "barrier",
+     "x": 12,
+     "y": 19,
+     "parts": "0,0 6x2",
+     "floors": 1
+    },
+    {
+     "id": "7861ced3",
+     "name": "Roads 02",
+     "type": "road",
+     "x": 5,
+     "y": 9,
+     "parts": "0,0 6x4",
+     "floors": 1
+    },
+    {
+     "id": "20d5b646",
+     "name": "Building 02",
+     "type": "building",
+     "x": 24,
+     "y": 23,
+     "parts": "0,0 5x3",
+     "floors": 1
+    },
+    {
+     "id": "f6360e01",
+     "name": "Building 03",
+     "type": "building",
+     "x": 29,
+     "y": 19,
+     "parts": "0,0 6x4",
+     "floors": 1
+    },
+    {
+     "id": "9a9a7049",
+     "name": "Building 04",
+     "type": "building",
+     "x": 1,
+     "y": 27,
+     "parts": "0,0 34x3",
+     "floors": 1
+    },
+    {
+     "id": "82a95afc",
+     "name": "Building 05",
+     "type": "building",
+     "x": 31.75,
+     "y": 30.5,
+     "parts": "0,0 4.25x3",
+     "floors": 1
+    },
+    {
+     "id": "40eeb6ff",
+     "name": "Building 06",
+     "type": "building",
+     "x": 0,
+     "y": 0,
+     "parts": "0,0 5x4",
+     "floors": 1
+    },
+    {
+     "id": "96f4d00b",
+     "name": "Building 07",
+     "type": "building",
+     "x": 1,
+     "y": 23,
+     "parts": "0,0 3x3",
+     "floors": 1
+    },
+    {
+     "id": "115f0dc1",
+     "name": "Platform 02",
+     "type": "platform",
+     "x": 24,
+     "y": 3,
+     "parts": "0,0 7x5",
+     "floors": 1
+    },
+    {
+     "id": "959c2d64",
+     "name": "Container 02",
+     "type": "container",
+     "x": 25,
+     "y": 4,
+     "parts": "0,0 3x2",
+     "floors": 1
+    },
+    {
+     "id": "620c013a",
+     "name": "Building 08",
+     "type": "building",
+     "x": 24,
+     "y": 9,
+     "parts": "0,0 4x3",
+     "floors": 1
+    },
+    {
+     "id": "e2cfbbfe",
+     "name": "Barrier 02",
+     "type": "barrier",
+     "x": 0,
+     "y": 31,
+     "parts": "0,0 6x2",
+     "floors": 1
+    },
+    {
+     "id": "02bfe495",
+     "name": "Building 10",
+     "type": "building",
+     "x": 23,
+     "y": 18,
+     "parts": "-4,0 4x3 0,0 4x4",
+     "floors": 1
+    },
+    {
+     "id": "cc9aba0e",
+     "name": "Building 01",
+     "type": "building",
+     "x": 4,
+     "y": 8,
+     "parts": "0,0 6x4",
+     "floors": 2
+    },
+    {
+     "id": "example.",
+     "name": "Test Scatter",
+     "type": "scatter",
+     "x": 7,
+     "y": 1,
+     "parts": "0,0 2x2",
+     "floors": 1
+    }
+   ],
+   "markers": [
+    {
+     "id": "28752213",
+     "name": "Terminal",
+     "type": "terminal",
+     "x": 30,
+     "y": 24,
+     "w": 1,
+     "d": 1
+    },
+    {
+     "id": "c456c042",
+     "name": "Point of interest",
+     "type": "poi",
+     "x": 16,
+     "y": 24,
+     "w": 1,
+     "d": 1
+    },
+    {
+     "id": "a943e2a9",
+     "name": "Objective",
+     "type": "objective",
+     "x": 8,
+     "y": 30,
+     "w": 3,
+     "d": 3
+    },
+    {
+     "id": "f16ef653",
+     "name": "Terminal",
+     "type": "terminal",
+     "x": 13,
+     "y": 31,
+     "w": 1,
+     "d": 1
+    },
+    {
+     "id": "bf9910e4",
+     "name": "Point of interest",
+     "type": "poi",
+     "x": 15,
+     "y": 31,
+     "w": 1,
+     "d": 1
+    },
+    {
+     "id": "3f5112d4",
+     "name": "Deployment zone",
+     "type": "deployment",
+     "x": 20,
+     "y": 30,
+     "w": 5,
+     "d": 3
+    },
+    {
+     "id": "684ebbf0",
+     "name": "POI copy edited",
+     "type": "poi",
+     "x": 16,
+     "y": 34,
+     "w": 1,
+     "d": 1
+    },
+    {
+     "id": "example.",
+     "name": "Test Loot cache",
+     "type": "loot",
+     "x": 12,
+     "y": 35,
+     "w": 1,
+     "d": 1
+    }
+   ]
+  },
+  "open": true,
+  "width": "set",
+  "depth": "set",
+  "create": "pressed",
+  "after": {
+   "brand": "BOARD EDITOR",
+   "badge": "SELECT",
+   "notice": "New board created. Undo restores the previous board.",
+   "readouts": "BOARD 24 × 24 INSTRUCTURES 00GRID 1 INSNAP ONCAMERA ISO"
+  },
+  "board": {
+   "name": "Untitled sector",
+   "width": 24,
+   "depth": 24,
+   "structures": [],
+   "markers": []
+  },
+  "top": "pressed",
+  "readouts": "BOARD 24 × 24 INSTRUCTURES 00GRID 1 INSNAP ONCAMERA TOP"
+ }
+}

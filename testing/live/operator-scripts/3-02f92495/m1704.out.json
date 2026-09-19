@@ -1,0 +1,319 @@
+{
+ "begin": "pressed",
+ "roster": [
+  "Team BravoBravo Leader · Placed · 10.5, 25.5″",
+  "Team BravoBravo Trooper · Placed · 12.5, 25.5″",
+  "Team BravoBravo Trooper · Placed · 14.5, 25.5″",
+  "Team BravoBravo Scout · Placed · 16.5, 25.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 10.5, 22.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 12.5, 22.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 14.5, 22.5″",
+  "QA Squad TeamQA Ranger Copy · Placed · 16.5, 22.5″"
+ ],
+ "misplaced": [],
+ "start": "pressed",
+ "startMsgs": [],
+ "m5": {
+  "preview": "pressed",
+  "hint": "Blocked path / cost 0.00 / Destination is blocked or outside the board.",
+  "commit": "disabled",
+  "unit": "QA Ranger / HP 7 / actions 2/2 AP",
+  "latest": "Latest event / Initiative determined.",
+  "details": [
+   "Seed 7.",
+   "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins."
+  ]
+ },
+ "m6": {
+  "preview": "pressed",
+  "hint": "Blocked path / cost 0.00 / Destination is blocked or outside the board.",
+  "commit": "disabled",
+  "unit": "QA Ranger / HP 7 / actions 2/2 AP",
+  "latest": "Latest event / Initiative determined.",
+  "details": [
+   "Seed 7.",
+   "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins."
+  ]
+ },
+ "end": "pressed",
+ "save": "pressed",
+ "log": {
+  "summary": "Full event log / 2",
+  "articles": [
+   "Round 1 / Initiative determined.Seed 7.Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins.",
+   "Round 1 / Turn ended.Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 ended its turn.Team example.bravo.team began its turn."
+  ]
+ },
+ "view": {
+  "brand": "LIVE BATTLE",
+  "sector": "QA M17-03 edited",
+  "active": {
+   "value": "team-85a48ea0-6817-43e0-a380-03c07afc81d5:unit:2:unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+   "label": "QA Ranger #6 / QA Squad Team",
+   "options": [
+    "Bravo Leader #1 / Team Bravo",
+    "Bravo Trooper #2 / Team Bravo",
+    "Bravo Trooper #3 / Team Bravo",
+    "Bravo Scout #4 / Team Bravo",
+    "QA Ranger #5 / QA Squad Team",
+    "QA Ranger #6 / QA Squad Team",
+    "QA Ranger #7 / QA Squad Team",
+    "QA Ranger Copy #8 / QA Squad Team"
+   ]
+  },
+  "target": {
+   "value": "",
+   "label": "Choose enemy",
+   "options": [
+    "Choose enemy",
+    "Bravo Leader #1 / Team Bravo",
+    "Bravo Trooper #2 / Team Bravo",
+    "Bravo Trooper #3 / Team Bravo",
+    "Bravo Scout #4 / Team Bravo"
+   ]
+  },
+  "authored": {
+   "value": "support",
+   "label": "Support",
+   "options": [
+    "Support",
+    "Override",
+    "Suppressive fire",
+    "Field dress",
+    "Cleanse"
+   ]
+  },
+  "authoredTarget": {
+   "value": "unit:team-85a48ea0-6817-43e0-a380-03c07afc81d5:unit:2:unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+   "label": "QA Ranger · ally",
+   "options": [
+    "Use selected unit / self",
+    "Bravo Leader · enemy",
+    "Bravo Trooper · enemy",
+    "Bravo Trooper · enemy",
+    "Bravo Scout · enemy",
+    "QA Ranger · ally",
+    "QA Ranger · ally",
+    "QA Ranger · ally",
+    "QA Ranger Copy · ally",
+    "28752213-cba6-49d3-a287-37221c00bc56 · terrain",
+    "c456c042-c672-43ae-b33c-ea0b25f27c99 · terrain",
+    "a943e2a9-1bf1-4dad-9aaa-e42094539dc7 · objective",
+    "f16ef653-973d-4cf1-a5ab-29737a4f3a18 · terrain",
+    "bf9910e4-d483-4a46-9b86-70f3248a2d70 · terrain",
+    "3f5112d4-02ca-40ec-8a17-02d71196cd70 · terrain",
+    "684ebbf0-ef2a-45f9-9da9-c68155deac06 · terrain",
+    "example.marker.loot · terrain",
+    "e28c2517-4a86-4f9a-afb3-fbdf36758447 · terrain",
+    "a99c125d-7f2a-440a-ad2a-0dae110b6559 · terrain",
+    "c4c07240-1e1e-4d8b-9d3d-a35a5b43ab6c · terrain",
+    "10ee5b70-a439-4f0c-87f1-58780462d79e · terrain",
+    "7aa20046-2cf9-4fa6-895a-89e43d4d4d75 · terrain",
+    "c8cb7338-e799-4a3c-8efc-74e43bd1a64d · terrain",
+    "c25fbca1-b6a4-4837-8a7d-161c00d8aafb · terrain",
+    "3c7b22ce-78e7-4514-853e-5201fe2a8792 · terrain",
+    "b66fb4f9-57e0-46b3-8ae6-b69262e8e89e · terrain",
+    "86a04b25-1f75-427c-8cb6-23ec1e27e0ff · terrain",
+    "5586db15-dfaa-4d2f-afa3-422b511b996d · terrain"
+   ]
+  },
+  "legalHints": [
+   "No-roll support action that grants a temporary shield. · 1 base AP · no roll",
+   "Morale: steady"
+  ],
+  "areaPreview": null,
+  "msgs": [
+   "Portable battle saved in the local database with its previous copy."
+  ]
+ },
+ "c0": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: WHOLE TEAM",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "view": {
+   "brand": "LIVE BATTLE",
+   "sector": "Summed roll-over",
+   "active": {
+    "value": "cyan:unit:1:relay-scout",
+    "label": "Scout #1 / Cyan",
+    "options": [
+     "Scout #1 / Cyan",
+     "Scout #2 / Cyan",
+     "Scout #3 / Amber",
+     "Scout #4 / Amber"
+    ]
+   },
+   "target": {
+    "value": "amber:unit:1:amber-scout",
+    "label": "Scout #3 / Amber",
+    "options": [
+     "Choose enemy",
+     "Scout #3 / Amber",
+     "Scout #4 / Amber"
+    ]
+   },
+   "authored": {
+    "value": "suppressive-fire",
+    "label": "Suppressive fire",
+    "options": [
+     "Support",
+     "Override",
+     "Suppressive fire",
+     "Field dress",
+     "Cleanse"
+    ]
+   },
+   "authoredTarget": {
+    "value": "unit:amber:unit:1:amber-scout",
+    "label": "Scout · enemy",
+    "options": [
+     "Use selected unit / self",
+     "Scout · ally",
+     "Scout · ally",
+     "Scout · enemy",
+     "Scout · enemy",
+     "demo-objective · objective",
+     "demo-terminal · terrain",
+     "entry · terrain",
+     "extraction · terrain",
+     "hazard · terrain",
+     "demo-door · terrain"
+    ]
+   },
+   "legalHints": [
+    "Checked attack that applies suppression in an authored area. · 2 base AP + 1 team pool · one saved check",
+    "Morale: steady"
+   ],
+   "areaPreview": "CIRCLE 3 INCHES / 2 AFFECTEDOrigin 16.0, 2.0, 0.0 · aim 16.0, 2.0, 0.0Affected: Scout, Scout",
+   "msgs": [
+    "Battle restored with its original state."
+   ]
+  },
+  "canvas": {
+   "distinctColours": 143,
+   "meanLum": 10
+  }
+ },
+ "c1": {
+  "load": "pressed",
+  "view": {
+   "brand": "LIVE BATTLE",
+   "sector": "QA M17-03 edited",
+   "active": {
+    "value": "example.bravo.team:unit:1:example.bravo.leader",
+    "label": "Bravo Leader #1 / Team Bravo",
+    "options": [
+     "Bravo Leader #1 / Team Bravo",
+     "Bravo Trooper #2 / Team Bravo",
+     "Bravo Trooper #3 / Team Bravo",
+     "Bravo Scout #4 / Team Bravo",
+     "QA Ranger #5 / QA Squad Team",
+     "QA Ranger #6 / QA Squad Team",
+     "QA Ranger #7 / QA Squad Team",
+     "QA Ranger Copy #8 / QA Squad Team"
+    ]
+   },
+   "target": {
+    "value": "",
+    "label": "Choose enemy",
+    "options": [
+     "Choose enemy",
+     "QA Ranger #5 / QA Squad Team",
+     "QA Ranger #6 / QA Squad Team",
+     "QA Ranger #7 / QA Squad Team",
+     "QA Ranger Copy #8 / QA Squad Team"
+    ]
+   },
+   "authored": {
+    "value": "support",
+    "label": "Support",
+    "options": [
+     "Support",
+     "Override",
+     "Suppressive fire",
+     "Field dress",
+     "Cleanse"
+    ]
+   },
+   "authoredTarget": {
+    "value": "unit:example.bravo.team:unit:1:example.bravo.leader",
+    "label": "Bravo Leader · ally",
+    "options": [
+     "Use selected unit / self",
+     "Bravo Leader · ally",
+     "Bravo Trooper · ally",
+     "Bravo Trooper · ally",
+     "Bravo Scout · ally",
+     "QA Ranger · enemy",
+     "QA Ranger · enemy",
+     "QA Ranger · enemy",
+     "QA Ranger Copy · enemy",
+     "28752213-cba6-49d3-a287-37221c00bc56 · terrain",
+     "c456c042-c672-43ae-b33c-ea0b25f27c99 · terrain",
+     "a943e2a9-1bf1-4dad-9aaa-e42094539dc7 · objective",
+     "f16ef653-973d-4cf1-a5ab-29737a4f3a18 · terrain",
+     "bf9910e4-d483-4a46-9b86-70f3248a2d70 · terrain",
+     "3f5112d4-02ca-40ec-8a17-02d71196cd70 · terrain",
+     "684ebbf0-ef2a-45f9-9da9-c68155deac06 · terrain",
+     "example.marker.loot · terrain",
+     "e28c2517-4a86-4f9a-afb3-fbdf36758447 · terrain",
+     "a99c125d-7f2a-440a-ad2a-0dae110b6559 · terrain",
+     "c4c07240-1e1e-4d8b-9d3d-a35a5b43ab6c · terrain",
+     "10ee5b70-a439-4f0c-87f1-58780462d79e · terrain",
+     "7aa20046-2cf9-4fa6-895a-89e43d4d4d75 · terrain",
+     "c8cb7338-e799-4a3c-8efc-74e43bd1a64d · terrain",
+     "c25fbca1-b6a4-4837-8a7d-161c00d8aafb · terrain",
+     "3c7b22ce-78e7-4514-853e-5201fe2a8792 · terrain",
+     "b66fb4f9-57e0-46b3-8ae6-b69262e8e89e · terrain",
+     "86a04b25-1f75-427c-8cb6-23ec1e27e0ff · terrain",
+     "5586db15-dfaa-4d2f-afa3-422b511b996d · terrain"
+    ]
+   },
+   "legalHints": [
+    "No-roll support action that grants a temporary shield. · 1 base AP · no roll",
+    "Morale: steady"
+   ],
+   "areaPreview": null,
+   "msgs": [
+    "Battle restored with its original state."
+   ]
+  },
+  "canvas": {
+   "distinctColours": 184,
+   "meanLum": 10
+  },
+  "log": {
+   "summary": "Full event log / 2",
+   "articles": [
+    "Round 1 / Initiative determined.Seed 7.Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins.",
+    "Round 1 / Turn ended.Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 ended its turn.Team example.bravo.team began its turn."
+   ]
+  },
+  "logIntact": true
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

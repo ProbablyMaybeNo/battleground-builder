@@ -1,0 +1,60 @@
+{
+ "stop": "board authoring incomplete",
+ "c2": {
+  "typeText": null,
+  "type": "no Building type in [\"Structure types\",\"On board 0\",\"Roads0.25″ default height00\",\"Rivers / lakes0.25″ default height00\",\"Woods0.5″ default height00\",\"Building3″ per floor00\",\"Ruins2″ default height00\",\"Scatter0.75″ default height00\",\"Obstacles1.5″ default height00\",\"Container2″ default height00\",\"Platform1″ default height00\",\"Wall3″ default height00\",\"Barrier1″ default height00\"]",
+  "mode": "SELECT",
+  "verify": [
+   {
+    "want": [
+     3,
+     3
+    ],
+    "got": null,
+    "ok": false
+   },
+   {
+    "want": [
+     7,
+     6
+    ],
+    "got": null,
+    "ok": false
+   },
+   {
+    "want": [
+     15,
+     15
+    ],
+    "got": [
+     16,
+     15
+    ],
+    "ok": false
+   },
+   {
+    "want": [
+     19,
+     18
+    ],
+    "got": [
+     20,
+     18
+    ],
+    "ok": false
+   },
+   {
+    "want": [
+     10,
+     10
+    ],
+    "got": [
+     10,
+     10
+    ],
+    "ok": true
+   }
+  ],
+  "skipped": "mapping or mode not verified"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "stop": "board authoring incomplete",
+ "c2": {
+  "typeText": "Building3″ per floor00",
+  "type": "pressed",
+  "mode": "BUILD/ building",
+  "verify": [
+   {
+    "want": [
+     3,
+     3
+    ],
+    "got": [
+     3,
+     3
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     7,
+     6
+    ],
+    "got": [
+     7,
+     6
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     15,
+     15
+    ],
+    "got": [
+     15,
+     15
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     19,
+     18
+    ],
+    "got": [
+     19,
+     18
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     10,
+     10
+    ],
+    "got": [
+     10,
+     10
+    ],
+    "ok": true
+   }
+  ],
+  "label1": null,
+  "after1": 0,
+  "label2": null,
+  "after2": 0,
+  "objPick": "pressed",
+  "objMode": "PLACE OBJECT/ objective",
+  "objLabel": "3 × 3″RELEASE TO PLACE",
+  "select": "pressed",
+  "board": {
+   "name": "Untitled sector",
+   "width": 24,
+   "depth": 24,
+   "structures": [],
+   "markers": [
+    {
+     "id": "cca40edb",
+     "name": "Objective",
+     "type": "objective",
+     "x": 13,
+     "y": 10,
+     "w": 3,
+     "d": 3
+    }
+   ]
+  },
+  "ui": {
+   "brand": "BOARD EDITOR",
+   "badge": "SELECT",
+   "notice": "Objective placed",
+   "readouts": "BOARD 24 × 24 INSTRUCTURES 00GRID 1 INSNAP ONCAMERA TOP"
+  }
+ }
+}

@@ -1,0 +1,394 @@
+{
+ "modes": {
+  "sum": {
+   "fields": [
+    "Die sides=6",
+    "Dice count=3",
+    "Combine dice=Add results",
+    "Modifier=1",
+    "Goal=At least (≥)",
+    "Target number=10",
+    "Acting unit for check=Template · Stat user",
+    "Target unit for check=Template · Alpha Leader"
+   ],
+   "goalDisabled": false,
+   "saved": {
+    "mode": "sum",
+    "count": 3,
+    "sides": 6,
+    "modifier": 1,
+    "goal": ">=",
+    "target": 10,
+    "poolThreshold": 4
+   },
+   "lib": {
+    "summary": "3d6 + 1 · Target 10",
+    "detail": [
+     "Dice: 3d6",
+     "Resolution: Add results · +1 modifier",
+     "Goal: >= 10",
+     "Bindings: None",
+     "Advanced rules: None"
+    ]
+   },
+   "head": "FAILURE · 9",
+   "lines": [
+    "Rolled: 6, 1, 1",
+    "Kept: 6, 1, 1",
+    "Modifier: 1",
+    "Goal: >= 10"
+   ],
+   "stored": {
+    "rolls": [
+     6,
+     1,
+     1
+    ],
+    "kept": [
+     6,
+     1,
+     1
+    ],
+    "score": 9,
+    "success": false
+   },
+   "check": {
+    "inRange": true,
+    "scoreOk": true,
+    "successOk": true,
+    "expScore": 9,
+    "expSuccess": false,
+    "kept": [
+     6,
+     1,
+     1
+    ]
+   },
+   "runMechanic": "sum"
+  },
+  "keep_highest": {
+   "fields": [
+    "Die sides=6",
+    "Dice count=3",
+    "Combine dice=Highest die",
+    "Modifier=0",
+    "Goal=At least (≥)",
+    "Target number=5",
+    "Acting unit for check=Template · Stat user",
+    "Target unit for check=Template · Alpha Leader"
+   ],
+   "goalDisabled": false,
+   "saved": {
+    "mode": "keep_highest",
+    "count": 3,
+    "sides": 6,
+    "modifier": 0,
+    "goal": ">=",
+    "target": 5,
+    "poolThreshold": 4
+   },
+   "lib": {
+    "summary": "3d6 + 0 · Target 5",
+    "detail": [
+     "Dice: 3d6",
+     "Resolution: Keep highest",
+     "Goal: >= 5",
+     "Bindings: None",
+     "Advanced rules: None"
+    ]
+   },
+   "head": "SUCCESS · 6",
+   "lines": [
+    "Rolled: 6, 1, 1",
+    "Kept: 6",
+    "Modifier: 0",
+    "Goal: >= 5"
+   ],
+   "stored": {
+    "rolls": [
+     6,
+     1,
+     1
+    ],
+    "kept": [
+     6
+    ],
+    "score": 6,
+    "success": true
+   },
+   "check": {
+    "inRange": true,
+    "scoreOk": true,
+    "successOk": true,
+    "expScore": 6,
+    "expSuccess": true,
+    "kept": [
+     6
+    ]
+   },
+   "runMechanic": "keep_highest"
+  },
+  "keep_lowest": {
+   "fields": [
+    "Die sides=6",
+    "Dice count=3",
+    "Combine dice=Lowest die",
+    "Modifier=0",
+    "Goal=At least (≥)",
+    "Target number=3",
+    "Acting unit for check=Template · Stat user",
+    "Target unit for check=Template · Alpha Leader"
+   ],
+   "goalDisabled": false,
+   "saved": {
+    "mode": "keep_lowest",
+    "count": 3,
+    "sides": 6,
+    "modifier": 0,
+    "goal": ">=",
+    "target": 3,
+    "poolThreshold": 4
+   },
+   "lib": {
+    "summary": "3d6 + 0 · Target 3",
+    "detail": [
+     "Dice: 3d6",
+     "Resolution: Keep lowest",
+     "Goal: >= 3",
+     "Bindings: None",
+     "Advanced rules: None"
+    ]
+   },
+   "head": "FAILURE · 1",
+   "lines": [
+    "Rolled: 6, 1, 1",
+    "Kept: 1",
+    "Modifier: 0",
+    "Goal: >= 3"
+   ],
+   "stored": {
+    "rolls": [
+     6,
+     1,
+     1
+    ],
+    "kept": [
+     1
+    ],
+    "score": 1,
+    "success": false
+   },
+   "check": {
+    "inRange": true,
+    "scoreOk": true,
+    "successOk": true,
+    "expScore": 1,
+    "expSuccess": false,
+    "kept": [
+     1
+    ]
+   },
+   "runMechanic": "keep_lowest"
+  },
+  "count_successes": {
+   "fields": [
+    "Die sides=6",
+    "Dice count=5",
+    "Combine dice=Count successes",
+    "Each die succeeds at=4",
+    "Goal=At least (≥) [disabled]",
+    "Required successes=2",
+    "Acting unit for check=Template · Stat user",
+    "Target unit for check=Template · Alpha Leader"
+   ],
+   "goalDisabled": true,
+   "saved": {
+    "mode": "count_successes",
+    "count": 5,
+    "sides": 6,
+    "modifier": 0,
+    "goal": ">=",
+    "target": 2,
+    "poolThreshold": 4
+   },
+   "lib": {
+    "summary": "5d6 + 0 · 2 successes",
+    "detail": [
+     "Dice: 5d6",
+     "Resolution: Count successes at 4, need 2",
+     "Goal: >= 2",
+     "Bindings: None",
+     "Advanced rules: None"
+    ]
+   },
+   "head": "SUCCESS · 2",
+   "lines": [
+    "Rolled: 6, 1, 1, 6, 3",
+    "Kept: 6, 6",
+    "Modifier: 0",
+    "Goal: ≥ 2"
+   ],
+   "stored": {
+    "rolls": [
+     6,
+     1,
+     1,
+     6,
+     3
+    ],
+    "kept": [
+     6,
+     6
+    ],
+    "score": 2,
+    "success": true
+   },
+   "check": {
+    "inRange": true,
+    "scoreOk": true,
+    "successOk": true,
+    "expScore": 2,
+    "expSuccess": true,
+    "kept": [
+     6,
+     6
+    ]
+   },
+   "runMechanic": "count_successes"
+  }
+ },
+ "final": {
+  "mode": "sum",
+  "count": 3,
+  "sides": 6,
+  "modifier": 1,
+  "goal": ">=",
+  "target": 10
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ],
+ "hh": {
+  "visible": {
+   "heading": "OPPOSING CHECK / SUM",
+   "target": false,
+   "fields": [
+    "Opponent die sides=6",
+    "Opponent dice count=1",
+    "Opponent modifier=0"
+   ]
+  },
+  "lines": [
+   "Rolled: 6, 1",
+   "Kept: 6, 1",
+   "Modifier: 0",
+   "Opponent dice: 1",
+   "Opponent score: 2"
+  ],
+  "def": {
+   "after_face_rerolls": [
+    1
+   ],
+   "effective_armour": 0,
+   "effects": {},
+   "explosion_bonus": [
+    0
+   ],
+   "kept": [
+    1
+   ],
+   "mode": "sum",
+   "natural": null,
+   "original": [
+    1
+   ],
+   "rolls": [
+    1
+   ],
+   "score": 2,
+   "seed": null,
+   "target": {
+    "op": ">=",
+    "value": 0
+   }
+  }
+ },
+ "v": {
+  "sidesLow": "2",
+  "sidesHigh": "1000000",
+  "countLow": "1",
+  "countHigh": "20",
+  "attrs": {
+   "sides": [
+    "2",
+    "1000000"
+   ],
+   "count": [
+    "1",
+    "20"
+   ]
+  },
+  "bigTest": {
+   "head": "SUCCESS · 7705469",
+   "label": "QA basic check",
+   "lines": [
+    "Rolled: 670488, 116740, 26226, 777573, 288390, 256788, 234054, 146317, 772247, 107474, 709571, 776647, 935519, 571859, 91162, 619177, 442418, 33327, 31245, 98247",
+    "Kept: 670488, 116740, 26226, 777573, 288390, 256788, 234054, 146317, 772247, 107474, 709571, 776647, 935519, 571859, 91162, 619177, 442418, 33327, 31245, 98247",
+    "Modifier: 0",
+    "Goal: >= 4"
+   ],
+   "hints": [
+    "Seed 42 · Board: Untitled sector"
+   ]
+  },
+  "bigRun": {
+   "n": 20,
+   "max": 935519
+  },
+  "refused": {
+   "alert": "Enter a mechanic name before saving.",
+   "focused": true
+  },
+  "storedDuring": null
+ }
+}

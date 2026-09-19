@@ -1,0 +1,1358 @@
+{
+ "c1": {
+  "sizes": [
+   {
+    "size": "1440×900",
+    "panels": [
+     {
+      "panel": "Board panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       854
+      ],
+      "content": {
+       "ch": 575,
+       "sh": 575,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 19
+     },
+     {
+      "panel": "Structures panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       854
+      ],
+      "content": {
+       "ch": 719,
+       "sh": 1268,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 26
+     },
+     {
+      "panel": "Objects panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       854
+      ],
+      "content": {
+       "ch": 312,
+       "sh": 312,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 8
+     },
+     {
+      "panel": "Camera panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       854
+      ],
+      "content": {
+       "ch": 676,
+       "sh": 676,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 13
+     },
+     {
+      "panel": "Mechanics panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       854
+      ],
+      "content": {
+       "ch": 719,
+       "sh": 1378,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 36
+     },
+     {
+      "panel": "Library panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       854
+      ],
+      "content": {
+       "ch": 588,
+       "sh": 588,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 36
+     },
+     {
+      "panel": "Battle panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       572,
+       854
+      ],
+      "content": {
+       "ch": 620,
+       "sh": 1185,
+       "cw": 469,
+       "sw": 469,
+       "oy": "auto"
+      },
+      "controls": 56
+     },
+     {
+      "panel": "Field guide",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       854
+      ],
+      "content": {
+       "ch": 624,
+       "sh": 624,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 6
+     }
+    ],
+    "layout": {
+     "vp": [
+      1440,
+      900
+     ],
+     "handoff": null,
+     "inspector": true,
+     "boardInfo": false,
+     "readouts": [
+      "BOARD 36 × 36 IN",
+      "STRUCTURES 23",
+      "GRID 1 IN",
+      "SNAP ON",
+      "CAMERA ISO"
+     ],
+     "readoutsBox": true,
+     "tools": [
+      "Select V",
+      "Build B",
+      "Place P"
+     ],
+     "kbd": "block,block,block",
+     "docScroll": [
+      1440,
+      1440
+     ]
+    }
+   },
+   {
+    "size": "1200×800",
+    "panels": [
+     {
+      "panel": "Board panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       754
+      ],
+      "content": {
+       "ch": 575,
+       "sh": 575,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 19
+     },
+     {
+      "panel": "Structures panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       754
+      ],
+      "content": {
+       "ch": 619,
+       "sh": 1268,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 26
+     },
+     {
+      "panel": "Objects panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       754
+      ],
+      "content": {
+       "ch": 312,
+       "sh": 312,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 8
+     },
+     {
+      "panel": "Camera panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       754
+      ],
+      "content": {
+       "ch": 619,
+       "sh": 676,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 13
+     },
+     {
+      "panel": "Mechanics panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       754
+      ],
+      "content": {
+       "ch": 619,
+       "sh": 1378,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 36
+     },
+     {
+      "panel": "Library panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       754
+      ],
+      "content": {
+       "ch": 588,
+       "sh": 588,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 36
+     },
+     {
+      "panel": "Battle panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       572,
+       754
+      ],
+      "content": {
+       "ch": 520,
+       "sh": 1185,
+       "cw": 469,
+       "sw": 469,
+       "oy": "auto"
+      },
+      "controls": 56
+     },
+     {
+      "panel": "Field guide",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       754
+      ],
+      "content": {
+       "ch": 619,
+       "sh": 624,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 6
+     }
+    ],
+    "layout": {
+     "vp": [
+      1200,
+      800
+     ],
+     "handoff": null,
+     "inspector": true,
+     "boardInfo": false,
+     "readouts": [
+      "BOARD 36 × 36 IN",
+      "STRUCTURES 23",
+      "GRID 1 IN",
+      "SNAP ON",
+      "CAMERA ISO"
+     ],
+     "readoutsBox": true,
+     "tools": [
+      "Select",
+      "Build",
+      "Place"
+     ],
+     "kbd": "none,none,none",
+     "docScroll": [
+      1200,
+      1200
+     ]
+    }
+   },
+   {
+    "size": "1024×720",
+    "panels": [
+     {
+      "panel": "Board panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       674
+      ],
+      "content": {
+       "ch": 487,
+       "sh": 575,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 20
+     },
+     {
+      "panel": "Structures panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       674
+      ],
+      "content": {
+       "ch": 487,
+       "sh": 1268,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 27
+     },
+     {
+      "panel": "Objects panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       674
+      ],
+      "content": {
+       "ch": 312,
+       "sh": 312,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 9
+     },
+     {
+      "panel": "Camera panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       674
+      ],
+      "content": {
+       "ch": 487,
+       "sh": 676,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 14
+     },
+     {
+      "panel": "Mechanics panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       674
+      ],
+      "content": {
+       "ch": 487,
+       "sh": 1378,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 37
+     },
+     {
+      "panel": "Library panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       674
+      ],
+      "content": {
+       "ch": 487,
+       "sh": 588,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 37
+     },
+     {
+      "panel": "Battle panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       572,
+       674
+      ],
+      "content": {
+       "ch": 388,
+       "sh": 1185,
+       "cw": 469,
+       "sw": 469,
+       "oy": "auto"
+      },
+      "controls": 57
+     },
+     {
+      "panel": "Field guide",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       674
+      ],
+      "content": {
+       "ch": 487,
+       "sh": 624,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 7
+     }
+    ],
+    "layout": {
+     "vp": [
+      1024,
+      720
+     ],
+     "handoff": null,
+     "inspector": true,
+     "boardInfo": false,
+     "readouts": [
+      "BOARD 36 × 36 IN",
+      "STRUCTURES 23",
+      "GRID 1 IN",
+      "SNAP ON",
+      "CAMERA ISO"
+     ],
+     "readoutsBox": true,
+     "tools": [
+      "Select",
+      "Build",
+      "Place"
+     ],
+     "kbd": "none,none,none",
+     "docScroll": [
+      1024,
+      1024
+     ]
+    }
+   },
+   {
+    "size": "900×700",
+    "panels": [
+     {
+      "panel": "Board panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       654
+      ],
+      "content": {
+       "ch": 467,
+       "sh": 575,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 20
+     },
+     {
+      "panel": "Structures panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       654
+      ],
+      "content": {
+       "ch": 467,
+       "sh": 1268,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 27
+     },
+     {
+      "panel": "Objects panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       654
+      ],
+      "content": {
+       "ch": 312,
+       "sh": 312,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 9
+     },
+     {
+      "panel": "Camera panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       654
+      ],
+      "content": {
+       "ch": 467,
+       "sh": 676,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 14
+     },
+     {
+      "panel": "Mechanics panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       654
+      ],
+      "content": {
+       "ch": 467,
+       "sh": 1378,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 37
+     },
+     {
+      "panel": "Library panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       654
+      ],
+      "content": {
+       "ch": 467,
+       "sh": 588,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 37
+     },
+     {
+      "panel": "Battle panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       572,
+       654
+      ],
+      "content": {
+       "ch": 368,
+       "sh": 1185,
+       "cw": 469,
+       "sw": 469,
+       "oy": "auto"
+      },
+      "controls": 57
+     },
+     {
+      "panel": "Field guide",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       654
+      ],
+      "content": {
+       "ch": 467,
+       "sh": 624,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 7
+     }
+    ],
+    "layout": {
+     "vp": [
+      900,
+      700
+     ],
+     "handoff": null,
+     "inspector": true,
+     "boardInfo": true,
+     "readouts": [
+      "BOARD 36 × 36 IN",
+      "-",
+      "-",
+      "-",
+      "-"
+     ],
+     "readoutsBox": true,
+     "tools": [
+      "Select",
+      "Build",
+      "Place"
+     ],
+     "kbd": "none,none,none",
+     "docScroll": [
+      900,
+      900
+     ]
+    }
+   },
+   {
+    "size": "768×600",
+    "panels": [
+     {
+      "panel": "Board panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       554
+      ],
+      "content": {
+       "ch": 367,
+       "sh": 575,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 20
+     },
+     {
+      "panel": "Structures panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       554
+      ],
+      "content": {
+       "ch": 367,
+       "sh": 1268,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 27
+     },
+     {
+      "panel": "Objects panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       554
+      ],
+      "content": {
+       "ch": 305,
+       "sh": 305,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 9
+     },
+     {
+      "panel": "Camera panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       554
+      ],
+      "content": {
+       "ch": 367,
+       "sh": 676,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 14
+     },
+     {
+      "panel": "Mechanics panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       554
+      ],
+      "content": {
+       "ch": 367,
+       "sh": 1378,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 37
+     },
+     {
+      "panel": "Library panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       554
+      ],
+      "content": {
+       "ch": 367,
+       "sh": 588,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 37
+     },
+     {
+      "panel": "Battle panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       572,
+       554
+      ],
+      "content": {
+       "ch": 268,
+       "sh": 1185,
+       "cw": 469,
+       "sw": 469,
+       "oy": "auto"
+      },
+      "controls": 57
+     },
+     {
+      "panel": "Field guide",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       554
+      ],
+      "content": {
+       "ch": 367,
+       "sh": 624,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 7
+     }
+    ],
+    "layout": {
+     "vp": [
+      768,
+      600
+     ],
+     "handoff": null,
+     "inspector": true,
+     "boardInfo": true,
+     "readouts": [
+      "BOARD 36 × 36 IN",
+      "-",
+      "-",
+      "-",
+      "-"
+     ],
+     "readoutsBox": false,
+     "tools": [
+      "Select",
+      "Build",
+      "Place"
+     ],
+     "kbd": "none,none,none",
+     "docScroll": [
+      768,
+      768
+     ]
+    }
+   },
+   {
+    "size": "1024×480",
+    "panels": [
+     {
+      "panel": "Board panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       434
+      ],
+      "content": {
+       "ch": 247,
+       "sh": 575,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 20
+     },
+     {
+      "panel": "Structures panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       434
+      ],
+      "content": {
+       "ch": 247,
+       "sh": 1268,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 27
+     },
+     {
+      "panel": "Objects panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       434
+      ],
+      "content": {
+       "ch": 247,
+       "sh": 305,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 9
+     },
+     {
+      "panel": "Camera panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       434
+      ],
+      "content": {
+       "ch": 247,
+       "sh": 676,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 14
+     },
+     {
+      "panel": "Mechanics panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       434
+      ],
+      "content": {
+       "ch": 247,
+       "sh": 1378,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 37
+     },
+     {
+      "panel": "Library panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       552,
+       434
+      ],
+      "content": {
+       "ch": 247,
+       "sh": 588,
+       "cw": 449,
+       "sw": 449,
+       "oy": "auto"
+      },
+      "controls": 37
+     },
+     {
+      "panel": "Battle panel",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       572,
+       434
+      ],
+      "content": {
+       "ch": 148,
+       "sh": 1185,
+       "cw": 469,
+       "sw": 469,
+       "oy": "auto"
+      },
+      "controls": 57
+     },
+     {
+      "panel": "Field guide",
+      "state": "open",
+      "reachable": true,
+      "inViewport": true,
+      "rect": [
+       92,
+       82,
+       392,
+       434
+      ],
+      "content": {
+       "ch": 247,
+       "sh": 624,
+       "cw": 289,
+       "sw": 289,
+       "oy": "auto"
+      },
+      "controls": 7
+     }
+    ],
+    "layout": {
+     "vp": [
+      1024,
+      480
+     ],
+     "handoff": null,
+     "inspector": true,
+     "boardInfo": false,
+     "readouts": [
+      "BOARD 36 × 36 IN",
+      "STRUCTURES 23",
+      "GRID 1 IN",
+      "SNAP ON",
+      "CAMERA ISO"
+     ],
+     "readoutsBox": true,
+     "tools": [
+      "Select",
+      "Build",
+      "Place"
+     ],
+     "kbd": "none,none,none",
+     "docScroll": [
+      1024,
+      1024
+     ]
+    }
+   }
+  ],
+  "files": true,
+  "load": "pressed",
+  "board": "Untitled sector 36x36 s23 m8",
+  "onBoard": "pressed",
+  "select": "pressed",
+  "selected": "Structure",
+  "summary": [
+   "1440×900: 8/8 reachable",
+   "1200×800: 8/8 reachable",
+   "1024×720: 8/8 reachable",
+   "900×700: 8/8 reachable",
+   "768×600: 8/8 reachable",
+   "1024×480: 8/8 reachable"
+  ]
+ },
+ "c2": {
+  "w1101": {
+   "vp": [
+    1101,
+    800
+   ],
+   "handoff": null,
+   "inspector": true,
+   "boardInfo": false,
+   "readouts": [
+    "BOARD 36 × 36 IN",
+    "STRUCTURES 23",
+    "GRID 1 IN",
+    "SNAP ON",
+    "CAMERA ISO"
+   ],
+   "readoutsBox": false,
+   "tools": [
+    "Select",
+    "Build",
+    "Place"
+   ],
+   "kbd": "none,none,none",
+   "docScroll": [
+    1101,
+    1101
+   ]
+  },
+  "w1100": {
+   "vp": [
+    1100,
+    800
+   ],
+   "handoff": "Edit selection · 1 selected",
+   "inspector": false,
+   "boardInfo": false,
+   "readouts": [
+    "BOARD 36 × 36 IN",
+    "STRUCTURES 23",
+    "GRID 1 IN",
+    "SNAP ON",
+    "CAMERA ISO"
+   ],
+   "readoutsBox": true,
+   "tools": [
+    "Select",
+    "Build",
+    "Place"
+   ],
+   "kbd": "none,none,none",
+   "docScroll": [
+    1100,
+    1100
+   ]
+  },
+  "handoff": "pressed",
+  "afterHandoff": {
+   "panel": null,
+   "focus": "BUTTON:Close Structure",
+   "inspector": true
+  },
+  "w901": {
+   "vp": [
+    901,
+    700
+   ],
+   "handoff": null,
+   "inspector": true,
+   "boardInfo": false,
+   "readouts": [
+    "BOARD 36 × 36 IN",
+    "STRUCTURES 23",
+    "GRID 1 IN",
+    "SNAP ON",
+    "CAMERA ISO"
+   ],
+   "readoutsBox": true,
+   "tools": [
+    "Select",
+    "Build",
+    "Place"
+   ],
+   "kbd": "none,none,none",
+   "docScroll": [
+    901,
+    901
+   ]
+  },
+  "w900": {
+   "vp": [
+    900,
+    700
+   ],
+   "handoff": null,
+   "inspector": true,
+   "boardInfo": true,
+   "readouts": [
+    "BOARD 36 × 36 IN",
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "readoutsBox": true,
+   "tools": [
+    "Select",
+    "Build",
+    "Place"
+   ],
+   "kbd": "none,none,none",
+   "docScroll": [
+    900,
+    900
+   ]
+  },
+  "infoOpen": true,
+  "info": {
+   "open": true,
+   "rows": [
+    "Name Untitled sector",
+    "Board 36 × 36 inches",
+    "Structures 23",
+    "Objects 8",
+    "Grid 1 inch · visible",
+    "Snap On",
+    "Camera Isometric"
+   ]
+  }
+ },
+ "c3": {
+  "tools": {
+   "900": {
+    "tools": [
+     "Select",
+     "Build",
+     "Place"
+    ],
+    "kbd": "none,none,none"
+   },
+   "1200": {
+    "tools": [
+     "Select",
+     "Build",
+     "Place"
+    ],
+    "kbd": "none,none,none"
+   },
+   "1201": {
+    "tools": [
+     "Select V",
+     "Build B",
+     "Place P"
+    ],
+    "kbd": "block,block,block"
+   },
+   "1440": {
+    "tools": [
+     "Select V",
+     "Build B",
+     "Place P"
+    ],
+    "kbd": "block,block,block"
+   }
+  },
+  "camera": "ISO",
+  "a0": "18,18 / 27,14",
+  "a0b": "18,18 / 27,14",
+  "a1": "18,18 / 25,14",
+  "a2": "18,18 / 27,14",
+  "verdict": "zoom reset by resize"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

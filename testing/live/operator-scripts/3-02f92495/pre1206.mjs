@@ -1,0 +1,13 @@
+if (L.active) return { aborted: 'mission active: ' + L.active.id };
+const d0 = await lib();
+await h.ensurePanel('Library panel'); await P.waitForTimeout(600);
+await L.click(cat('Equipment')); await P.waitForTimeout(400);
+const probes = { editKit: await h.probe(P.locator('button[aria-label="Edit QA Kit"]')), newEq: await h.probe(P.locator('button[aria-label="New equipment"]')), libToggle: await h.probe(P.getByRole('button', { name: 'Toggle Library panel', exact: true })) };
+await L.click(P.locator('button[aria-label="New equipment"]')); await P.waitForTimeout(900);
+probes.headerX = await h.probe(dlg().locator('button[aria-label="Close New Equipment"]'));
+const focusOnOpen = await P.evaluate(() => { const a = document.activeElement; return a ? (a.getAttribute('aria-label') || a.tagName) : null; });
+await close();
+const focusAfterClose = await P.evaluate(() => { const a = document.activeElement; return a ? (a.getAttribute('aria-label') || a.tagName + '.' + a.className) : null; });
+await h.ensurePanelClosed('Library panel'); await P.waitForTimeout(600);
+const kit = d0.equipment.find(e => e.name === 'QA Kit');
+return { probes, focusOnOpen, focusAfterClose, kit: { cost: kit.cost, notes: kit.notes, kind: kit.kind }, unchanged: JSON.stringify(await lib()) === JSON.stringify(d0), board: await P.evaluate(() => { const b = JSON.parse(localStorage.getItem('nexus.board.draft.v1')); return { s: b.structures.length, e: b.elements.length, m: b.markers.length, len: localStorage.getItem('nexus.board.draft.v1').length }; }) };

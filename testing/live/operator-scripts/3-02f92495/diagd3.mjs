@@ -1,0 +1,18 @@
+if (L.active) return { aborted: 'active' };
+const coords = await import('file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/coords2.mjs?v=1402');
+const cal = ctx.vars.cal14; const scr = (x, y) => coords.screenFor(cal, x, y);
+const label = () => P.evaluate(() => document.querySelector('[data-testid="selected-unit-label"]')?.textContent ?? null);
+const click = async (x, y) => { const s = scr(x, y); await P.mouse.move(s.sx, s.sy, { steps: 10 }); await P.waitForTimeout(250); await P.mouse.down(); await P.waitForTimeout(60); await P.mouse.up(); await P.waitForTimeout(600); };
+const out = {};
+await h.ensurePanel('Battle panel'); await P.waitForTimeout(500);
+await L.click(P.locator('aside[id^="workspace-panel-"] .deployment-roster button').nth(7)); await P.waitForTimeout(300);
+out.panelOpenSelected = await label();
+await h.ensurePanelClosed('Battle panel'); await P.waitForTimeout(600);
+out.panelClosed = { brand: await P.evaluate(() => document.querySelector('header small')?.textContent), label: await label() };
+await click(30, 12);
+out.afterEmptyClickPanelClosed = await label();
+await P.waitForTimeout(800);
+out.stillAfter800ms = await label();
+await h.ensurePanel('Battle panel'); await P.waitForTimeout(900);
+out.afterReopen = { label: await label(), unit: await P.evaluate(() => document.querySelector('section[aria-label="Selected unit"] h3')?.textContent ?? null) };
+return out;

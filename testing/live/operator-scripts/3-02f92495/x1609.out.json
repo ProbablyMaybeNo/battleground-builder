@@ -1,0 +1,239 @@
+{
+ "pass": [
+  {
+   "interrupt": "INTERRUPT / movement-pathOriginal movement paused for Scout. 6 AP are reserved until revalidation.Resolve reactionPass",
+   "done": "^Scout #3 Pass:pressed",
+   "ev": [
+    "Movement remains paused for amber:unit:2:amber-scout."
+   ]
+  },
+  {
+   "interrupt": "INTERRUPT / movement-pathOriginal movement paused for Scout. 6 AP are reserved until revalidation.Resolve reactionPass",
+   "done": "^Scout #4 Pass:pressed",
+   "ev": [
+    "Original movement revalidated and resumed from the saved path point; its saved manual dice were used once."
+   ]
+  }
+ ],
+ "after": {
+  "latest": "Latest event / interruptChoice processed.",
+  "details": [
+   "Original movement revalidated and resumed from the saved path point; its saved manual dice were used once."
+  ],
+  "msgs": [
+   "STATUS: interruptChoice processed."
+  ],
+  "unit": "Scout / HP 3 / actions 6/14 AP"
+ },
+ "where": [
+  "cyan1@5,7,0",
+  "cyan2@none",
+  "amber1@16,2,0",
+  "amber2@16,4,0"
+ ],
+ "moraleBefore": "Morale: routing",
+ "rally": "pressed",
+ "moraleAfter": "Morale: steady",
+ "rallyEv": [
+  "Rally resolved: steady."
+ ],
+ "rifleBefore": [
+  "Charges / uses— · 1 used",
+  "Ammunition3 / 5",
+  "Cooldown0"
+ ],
+ "select": "pressed",
+ "rifleAfter": [
+  "Charges / uses— · 1 used",
+  "Ammunition3 / 5",
+  "Cooldown0"
+ ],
+ "selectEv": {
+  "latest": "Latest event / equipmentSwitch processed.",
+  "details": [
+   "Service rifle selected."
+  ],
+  "msgs": [
+   "STATUS: equipmentSwitch processed."
+  ],
+  "unit": "Scout / HP 3 / actions 5/14 AP"
+ },
+ "moves": [
+  {
+   "mode": "flight",
+   "dest": [
+    12,
+    4
+   ],
+   "preview": "FLIGHT PATH PREVIEW(5.0, 7.0, 0.0) → (12.0, 4.0, 0.0) · 7.62″ · 8 AP · landing valid",
+   "commit": "pressed",
+   "ev": [
+    "Service rifle selected."
+   ],
+   "passes": [],
+   "after": {
+    "latest": "Latest event / equipmentSwitch processed.",
+    "details": [
+     "Service rifle selected."
+    ],
+    "msgs": [
+     "STATUS: Flight needs 8 AP; 5 available."
+    ],
+    "unit": "Scout / HP 3 / actions 5/14 AP"
+   }
+  },
+  {
+   "mode": "climb",
+   "dest": [
+    13.5,
+    4
+   ],
+   "preview": "CLIMB PATH PREVIEWDistance 9.01 exceeds 6. Climb destination must remain against the traversed surface. Movement cost 9.90 exceeds Climb's budget. Movement enters contact with amber:unit:2:amber-scout.",
+   "commit": "disabled",
+   "ev": [
+    "Service rifle selected."
+   ],
+   "passes": [],
+   "after": {
+    "latest": "Latest event / equipmentSwitch processed.",
+    "details": [
+     "Service rifle selected."
+    ],
+    "msgs": [
+     "STATUS: Flight needs 8 AP; 5 available."
+    ],
+    "unit": "Scout / HP 3 / actions 5/14 AP"
+   }
+  },
+  {
+   "mode": "disengage",
+   "dest": [
+    12,
+    4
+   ],
+   "preview": "DISENGAGE PATH PREVIEW(15.0, 4.0, 0.0) → (12.0, 4.0, 0.0) · 3.00″ · 3 AP · landing valid",
+   "commit": "pressed",
+   "ev": [
+    "Overwatch opened at movement-path; 2 responder(s).",
+    "Original movement is paused at path point 1 of 1; 3 AP and any submitted manual dice are reserved and refunded if interruption invalidates it. 1 reaction resource is reserved for the current responder."
+   ],
+   "passes": [
+    {
+     "interrupt": "INTERRUPT / movement-pathOriginal movement paused for Scout. 3 AP are reserved until revalidation.Resolve reactionPass",
+     "done": "^Scout #3 Pass:pressed",
+     "ev": [
+      "Movement remains paused for amber:unit:2:amber-scout."
+     ]
+    },
+    {
+     "interrupt": "INTERRUPT / movement-pathOriginal movement paused for Scout. 3 AP are reserved until revalidation.Resolve reactionPass",
+     "done": "^Scout #4 Pass:pressed",
+     "ev": [
+      "Original movement revalidated and resumed from the saved path point; its saved manual dice were used once."
+     ]
+    }
+   ],
+   "after": {
+    "latest": "Latest event / interruptChoice processed.",
+    "details": [
+     "Original movement revalidated and resumed from the saved path point; its saved manual dice were used once."
+    ],
+    "msgs": [
+     "STATUS: interruptChoice processed."
+    ],
+    "unit": "Scout / HP 2 / actions 1/14 AP"
+   }
+  }
+ ],
+ "start": [
+  "cyan1@5,7,0",
+  "cyan2@none",
+  "amber1@16,2,0",
+  "amber2@16,4,0"
+ ],
+ "contact": {
+  "preview": "pressed",
+  "hint": "Legal path / cost 11.48 / ",
+  "commit": "pressed",
+  "unit": "Scout / HP 2 / actions 4/14 AP",
+  "latest": "Latest event / move resolved.",
+  "details": [
+   "Scout spends 1 AP; 4 remaining.",
+   "Moved 10.44 inches; cost 11.48.",
+   "enter hazards resolved.",
+   "Hazard strip: 1 damage to cyan:unit:1:relay-scout."
+  ]
+ },
+ "contactPasses": [],
+ "whereAfter": [
+  "cyan1@12,4,0",
+  "cyan2@none",
+  "amber1@16,2,0",
+  "amber2@16,4,0"
+ ],
+ "forced": [
+  {
+   "f": "pull",
+   "preview": "Disengage requires an enemy in contact at the start.",
+   "button": [
+    "Apply Pull:enabled"
+   ],
+   "apply": "pressed",
+   "ev": [
+    "Pull moved amber:unit:2:amber-scout 2 inches."
+   ],
+   "msgs": [
+    "STATUS: forcedMove processed."
+   ],
+   "passes": []
+  },
+  {
+   "f": "push",
+   "preview": "Push destination 16.0, 4.0, 0.0",
+   "button": [
+    "Apply Push:enabled"
+   ],
+   "apply": "pressed",
+   "ev": [
+    "Pull moved amber:unit:2:amber-scout 2 inches."
+   ],
+   "msgs": [
+    "STATUS: Forced movement needs 1 AP."
+   ],
+   "passes": []
+  },
+  {
+   "f": "retreat",
+   "preview": "Retreat destination 17.0, 4.0, 0.0",
+   "button": [
+    "Apply Retreat:enabled"
+   ],
+   "apply": "pressed",
+   "ev": [
+    "Pull moved amber:unit:2:amber-scout 2 inches."
+   ],
+   "msgs": [
+    "STATUS: Forced movement needs 1 AP."
+   ],
+   "passes": []
+  }
+ ],
+ "whereFinal": [
+  "cyan1@12,4,0",
+  "cyan2@none",
+  "amber1@16,2,0",
+  "amber2@14,4,0"
+ ],
+ "errors": [],
+ "interactions": [
+  "1:ok",
+  "2:ok",
+  "3:ok",
+  "4:ok",
+  "5:ok",
+  "6:ok",
+  "7:ok",
+  "8:ok",
+  "9:ok"
+ ]
+}

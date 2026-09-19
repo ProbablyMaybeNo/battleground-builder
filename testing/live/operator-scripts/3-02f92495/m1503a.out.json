@@ -1,0 +1,765 @@
+{
+ "A": {
+  "start": {
+   "s": {
+    "brand": "LIVE BATTLE",
+    "badge": "LIVE BATTLE",
+    "panel": "Battle controls",
+    "header": "BATTLE / ROUND 1",
+    "liveStatus": [
+     "Team Bravo",
+     "playing"
+    ],
+    "outcome": null,
+    "unitHint": "Alpha Leader / HP 2 / actions 0/2 AP",
+    "active": {
+     "value": "example.alpha.team:unit:1:example.alpha.leader",
+     "label": "Alpha Leader #1 / Team Alpha",
+     "options": [
+      "Alpha Leader #1 / Team Alpha",
+      "Alpha Trooper #2 / Team Alpha",
+      "Alpha Trooper #3 / Team Alpha",
+      "Alpha Scout #4 / Team Alpha",
+      "Bravo Leader #5 / Team Bravo",
+      "Bravo Trooper #6 / Team Bravo",
+      "Bravo Trooper #7 / Team Bravo",
+      "Bravo Scout #8 / Team Bravo"
+     ]
+    },
+    "target": {
+     "value": "",
+     "label": "Choose enemy",
+     "options": [
+      "Choose enemy",
+      "Bravo Leader #5 / Team Bravo",
+      "Bravo Trooper #6 / Team Bravo",
+      "Bravo Trooper #7 / Team Bravo",
+      "Bravo Scout #8 / Team Bravo"
+     ]
+    },
+    "weapon": {
+     "value": "",
+     "label": "Default weapon",
+     "options": [
+      "Default weapon"
+     ]
+    },
+    "latest": {
+     "summary": "Latest event / Initiative determined.",
+     "details": [
+      "Seed 7.",
+      "Team example.bravo.team begins."
+     ]
+    },
+    "messages": [
+     "Battle started. Select a unit from the active team."
+    ],
+    "scores": [
+     "Scores: Team Bravo: 0 / Team Alpha: 0",
+     "MODE: ALTERNATING UNITS",
+     "ACTIVE GROUP: None"
+    ],
+    "buttons": {
+     "Activate unit": "disabled",
+     "Ranged attack": "disabled",
+     "Melee attack": "disabled",
+     "Pick on board": "disabled",
+     "Preview move": "disabled",
+     "Commit move": "disabled",
+     "Hack": "disabled",
+     "Interact": "disabled",
+     "Capture": "disabled",
+     "Damage terrain": "disabled",
+     "Grant": "enabled",
+     "Drain": "enabled",
+     "Transfer": "enabled",
+     "Rest / recover": "enabled",
+     "Execute Support": "disabled",
+     "Show path on board": "disabled",
+     "Commit Climb": "disabled",
+     "Apply Push": "disabled",
+     "Use item": "enabled",
+     "Reload": "enabled",
+     "Select": "enabled",
+     "Start sequence against selected target": "enabled",
+     "Trigger morale": "enabled",
+     "Fail morale": "enabled",
+     "Rally": "enabled",
+     "Complete retreat": "enabled",
+     "Run automation": "disabled",
+     "Pause automation": "disabled",
+     "capture objective": "disabled",
+     "Reset scenario snapshot": "enabled",
+     "End battle with current scores": "enabled",
+     "End activation": "disabled",
+     "Pause": "enabled",
+     "Save": "enabled",
+     "Export": "enabled",
+     "Save portable battle": "enabled",
+     "Load portable battle": "enabled",
+     "Recover previous portable save": "enabled",
+     "Recover previous quick save": "enabled",
+     "Export portable battle": "enabled",
+     "Export scenario template": "enabled",
+     "Load Summed roll-over": "enabled",
+     "Load Success pool": "enabled",
+     "Load Opposed roll-under": "enabled",
+     "Load saved battle": "enabled",
+     "Run demo battle": "enabled",
+     "Import battle": "enabled"
+    },
+    "resumeSection": null,
+    "status": "Initiative determined.",
+    "floating": false
+   },
+   "a": {
+    "counts": "Completed 0 / Waiting 8",
+    "activateBtn": [
+     "Activate unit [disabled]"
+    ],
+    "eligibleHint": "Select an eligible unit from the current team.",
+    "mode": [
+     "MODE: ALTERNATING UNITS",
+     "ACTIVE GROUP: None"
+    ],
+    "endBtn": [
+     "End activation [disabled]"
+    ]
+   }
+  },
+  "ineligible": {
+   "counts": "Completed 0 / Waiting 8",
+   "activateBtn": [
+    "Activate unit [disabled]"
+   ],
+   "eligibleHint": "Select an eligible unit from the current team.",
+   "mode": [
+    "MODE: ALTERNATING UNITS",
+    "ACTIVE GROUP: None"
+   ],
+   "endBtn": [
+    "End activation [disabled]"
+   ]
+  },
+  "inelUnit": "Alpha Leader / HP 2 / actions 0/2 AP",
+  "eligible": {
+   "counts": "Completed 0 / Waiting 8",
+   "activateBtn": [
+    "Activate unit [enabled]"
+   ],
+   "eligibleHint": null,
+   "mode": [
+    "MODE: ALTERNATING UNITS",
+    "ACTIVE GROUP: None"
+   ],
+   "endBtn": [
+    "End activation [disabled]"
+   ]
+  },
+  "activated": {
+   "s": {
+    "brand": "LIVE BATTLE",
+    "badge": "LIVE BATTLE",
+    "panel": "Battle controls",
+    "header": "BATTLE / ROUND 1",
+    "liveStatus": [
+     "Team Bravo",
+     "playing"
+    ],
+    "outcome": null,
+    "unitHint": "Bravo Leader / HP 4 / actions 2/2 AP",
+    "active": {
+     "value": "example.bravo.team:unit:1:example.bravo.leader",
+     "label": "Bravo Leader #5 / Team Bravo",
+     "options": [
+      "Alpha Leader #1 / Team Alpha",
+      "Alpha Trooper #2 / Team Alpha",
+      "Alpha Trooper #3 / Team Alpha",
+      "Alpha Scout #4 / Team Alpha",
+      "Bravo Leader #5 / Team Bravo",
+      "Bravo Trooper #6 / Team Bravo",
+      "Bravo Trooper #7 / Team Bravo",
+      "Bravo Scout #8 / Team Bravo"
+     ]
+    },
+    "target": {
+     "value": "",
+     "label": "Choose enemy",
+     "options": [
+      "Choose enemy",
+      "Alpha Leader #1 / Team Alpha",
+      "Alpha Trooper #2 / Team Alpha",
+      "Alpha Trooper #3 / Team Alpha",
+      "Alpha Scout #4 / Team Alpha"
+     ]
+    },
+    "weapon": {
+     "value": "",
+     "label": "Default weapon",
+     "options": [
+      "Default weapon"
+     ]
+    },
+    "latest": {
+     "summary": "Latest event / Activation started.",
+     "details": [
+      "Unit: Bravo Leader #5.",
+      "Bravo Leader: 2 AP granted."
+     ]
+    },
+    "messages": [
+     "Activation started."
+    ],
+    "scores": [
+     "Scores: Team Bravo: 0 / Team Alpha: 0",
+     "MODE: ALTERNATING UNITS",
+     "ACTIVE GROUP: Bravo Leader #5 / Team Bravo"
+    ],
+    "buttons": {
+     "Ranged attack": "disabled",
+     "Melee attack": "disabled",
+     "Pick on board": "enabled",
+     "Preview move": "enabled",
+     "Commit move": "disabled",
+     "Hack": "disabled",
+     "Interact": "disabled",
+     "Capture": "enabled",
+     "Damage terrain": "disabled",
+     "Grant": "enabled",
+     "Drain": "enabled",
+     "Transfer": "enabled",
+     "Rest / recover": "enabled",
+     "Execute Support": "enabled",
+     "Show path on board": "enabled",
+     "Commit Climb": "enabled",
+     "Apply Push": "disabled",
+     "Use item": "enabled",
+     "Reload": "enabled",
+     "Select": "enabled",
+     "Start sequence against selected target": "enabled",
+     "Trigger morale": "enabled",
+     "Fail morale": "enabled",
+     "Rally": "enabled",
+     "Complete retreat": "enabled",
+     "Run automation": "disabled",
+     "Pause automation": "disabled",
+     "capture objective": "disabled",
+     "Reset scenario snapshot": "enabled",
+     "End battle with current scores": "enabled",
+     "End activation": "enabled",
+     "Pause": "enabled",
+     "Save": "enabled",
+     "Export": "enabled",
+     "Save portable battle": "enabled",
+     "Load portable battle": "enabled",
+     "Recover previous portable save": "enabled",
+     "Recover previous quick save": "enabled",
+     "Export portable battle": "enabled",
+     "Export scenario template": "enabled",
+     "Load Summed roll-over": "enabled",
+     "Load Success pool": "enabled",
+     "Load Opposed roll-under": "enabled",
+     "Load saved battle": "enabled",
+     "Run demo battle": "enabled",
+     "Import battle": "enabled"
+    },
+    "resumeSection": null,
+    "status": "Activation started.",
+    "floating": false
+   },
+   "a": {
+    "counts": "Completed 0 / Waiting 1",
+    "activateBtn": [],
+    "eligibleHint": null,
+    "mode": [
+     "MODE: ALTERNATING UNITS",
+     "ACTIVE GROUP: Bravo Leader #5 / Team Bravo"
+    ],
+    "endBtn": [
+     "End activation [enabled]"
+    ]
+   }
+  },
+  "other": {
+   "unit": "Bravo Trooper / HP 3 / actions 0/2 AP",
+   "enabled": [
+    "Reset scenario snapshot"
+   ],
+   "buttons": {
+    "Ranged attack": "disabled",
+    "Melee attack": "disabled",
+    "Pick on board": "disabled",
+    "Preview move": "disabled",
+    "Commit move": "disabled",
+    "Hack": "disabled",
+    "Interact": "disabled",
+    "Capture": "disabled",
+    "Damage terrain": "disabled",
+    "Grant": "enabled",
+    "Drain": "enabled",
+    "Transfer": "enabled",
+    "Rest / recover": "enabled",
+    "Execute Support": "disabled",
+    "Show path on board": "disabled",
+    "Commit Climb": "disabled",
+    "Apply Push": "disabled",
+    "Use item": "enabled",
+    "Reload": "enabled",
+    "Select": "enabled",
+    "Start sequence against selected target": "enabled",
+    "Trigger morale": "enabled",
+    "Fail morale": "enabled",
+    "Rally": "enabled",
+    "Complete retreat": "enabled",
+    "Run automation": "disabled",
+    "Pause automation": "disabled",
+    "capture objective": "disabled",
+    "Reset scenario snapshot": "enabled",
+    "End battle with current scores": "enabled",
+    "End activation": "enabled",
+    "Pause": "enabled",
+    "Save": "enabled",
+    "Export": "enabled",
+    "Save portable battle": "enabled",
+    "Load portable battle": "enabled",
+    "Recover previous portable save": "enabled",
+    "Recover previous quick save": "enabled",
+    "Export portable battle": "enabled",
+    "Export scenario template": "enabled",
+    "Load Summed roll-over": "enabled",
+    "Load Success pool": "enabled",
+    "Load Opposed roll-under": "enabled",
+    "Load saved battle": "enabled",
+    "Run demo battle": "enabled",
+    "Import battle": "enabled"
+   }
+  },
+  "beforeEnd": {
+   "s": {
+    "brand": "LIVE BATTLE",
+    "badge": "LIVE BATTLE",
+    "panel": "Battle controls",
+    "header": "BATTLE / ROUND 1",
+    "liveStatus": [
+     "Team Bravo",
+     "playing"
+    ],
+    "outcome": null,
+    "unitHint": "Bravo Leader / HP 4 / actions 2/2 AP",
+    "active": {
+     "value": "example.bravo.team:unit:1:example.bravo.leader",
+     "label": "Bravo Leader #5 / Team Bravo",
+     "options": [
+      "Alpha Leader #1 / Team Alpha",
+      "Alpha Trooper #2 / Team Alpha",
+      "Alpha Trooper #3 / Team Alpha",
+      "Alpha Scout #4 / Team Alpha",
+      "Bravo Leader #5 / Team Bravo",
+      "Bravo Trooper #6 / Team Bravo",
+      "Bravo Trooper #7 / Team Bravo",
+      "Bravo Scout #8 / Team Bravo"
+     ]
+    },
+    "target": {
+     "value": "example.alpha.team:unit:2:example.alpha.trooper",
+     "label": "Alpha Trooper #2 / Team Alpha",
+     "options": [
+      "Choose enemy",
+      "Alpha Leader #1 / Team Alpha",
+      "Alpha Trooper #2 / Team Alpha",
+      "Alpha Trooper #3 / Team Alpha",
+      "Alpha Scout #4 / Team Alpha"
+     ]
+    },
+    "weapon": {
+     "value": "",
+     "label": "Default weapon",
+     "options": [
+      "Default weapon"
+     ]
+    },
+    "latest": {
+     "summary": "Latest event / Activation started.",
+     "details": [
+      "Unit: Bravo Leader #5.",
+      "Bravo Leader: 2 AP granted."
+     ]
+    },
+    "messages": [
+     "Attack requires a clear sight line and a valid range band."
+    ],
+    "scores": [
+     "Scores: Team Bravo: 0 / Team Alpha: 0",
+     "MODE: ALTERNATING UNITS",
+     "ACTIVE GROUP: Bravo Leader #5 / Team Bravo"
+    ],
+    "buttons": {
+     "Ranged attack": "enabled",
+     "Melee attack": "enabled",
+     "Pick on board": "enabled",
+     "Preview move": "enabled",
+     "Commit move": "disabled",
+     "Hack": "disabled",
+     "Interact": "disabled",
+     "Capture": "enabled",
+     "Damage terrain": "disabled",
+     "Grant": "enabled",
+     "Drain": "enabled",
+     "Transfer": "enabled",
+     "Rest / recover": "enabled",
+     "Execute Support": "enabled",
+     "Show path on board": "enabled",
+     "Commit Climb": "enabled",
+     "Apply Push": "enabled",
+     "Use item": "enabled",
+     "Reload": "enabled",
+     "Select": "enabled",
+     "Start sequence against selected target": "enabled",
+     "Trigger morale": "enabled",
+     "Fail morale": "enabled",
+     "Rally": "enabled",
+     "Complete retreat": "enabled",
+     "Run automation": "disabled",
+     "Pause automation": "disabled",
+     "capture objective": "disabled",
+     "Reset scenario snapshot": "enabled",
+     "End battle with current scores": "enabled",
+     "End activation": "enabled",
+     "Pause": "enabled",
+     "Save": "enabled",
+     "Export": "enabled",
+     "Save portable battle": "enabled",
+     "Load portable battle": "enabled",
+     "Recover previous portable save": "enabled",
+     "Recover previous quick save": "enabled",
+     "Export portable battle": "enabled",
+     "Export scenario template": "enabled",
+     "Load Summed roll-over": "enabled",
+     "Load Success pool": "enabled",
+     "Load Opposed roll-under": "enabled",
+     "Load saved battle": "enabled",
+     "Run demo battle": "enabled",
+     "Import battle": "enabled"
+    },
+    "resumeSection": null,
+    "status": "Activation started.",
+    "floating": false
+   },
+   "a": {
+    "counts": "Completed 0 / Waiting 1",
+    "activateBtn": [],
+    "eligibleHint": null,
+    "mode": [
+     "MODE: ALTERNATING UNITS",
+     "ACTIVE GROUP: Bravo Leader #5 / Team Bravo"
+    ],
+    "endBtn": [
+     "End activation [enabled]"
+    ]
+   }
+  },
+  "afterEnd": {
+   "s": {
+    "brand": "LIVE BATTLE",
+    "badge": "LIVE BATTLE",
+    "panel": "Battle controls",
+    "header": "BATTLE / ROUND 1",
+    "liveStatus": [
+     "Team Alpha",
+     "playing"
+    ],
+    "outcome": null,
+    "unitHint": "Bravo Leader / HP 4 / actions 0/2 AP",
+    "active": {
+     "value": "example.bravo.team:unit:1:example.bravo.leader",
+     "label": "Bravo Leader #5 / Team Bravo",
+     "options": [
+      "Alpha Leader #1 / Team Alpha",
+      "Alpha Trooper #2 / Team Alpha",
+      "Alpha Trooper #3 / Team Alpha",
+      "Alpha Scout #4 / Team Alpha",
+      "Bravo Leader #5 / Team Bravo",
+      "Bravo Trooper #6 / Team Bravo",
+      "Bravo Trooper #7 / Team Bravo",
+      "Bravo Scout #8 / Team Bravo"
+     ]
+    },
+    "target": {
+     "value": "example.alpha.team:unit:2:example.alpha.trooper",
+     "label": "Alpha Trooper #2 / Team Alpha",
+     "options": [
+      "Choose enemy",
+      "Alpha Leader #1 / Team Alpha",
+      "Alpha Trooper #2 / Team Alpha",
+      "Alpha Trooper #3 / Team Alpha",
+      "Alpha Scout #4 / Team Alpha"
+     ]
+    },
+    "weapon": {
+     "value": "",
+     "label": "Default weapon",
+     "options": [
+      "Default weapon"
+     ]
+    },
+    "latest": {
+     "summary": "Latest event / Activation ended.",
+     "details": [
+      "Team example.bravo.team ended its activation."
+     ]
+    },
+    "messages": [
+     "Activation ended."
+    ],
+    "scores": [
+     "Scores: Team Bravo: 0 / Team Alpha: 0",
+     "MODE: ALTERNATING UNITS",
+     "ACTIVE GROUP: None"
+    ],
+    "buttons": {
+     "Activate unit": "disabled",
+     "Ranged attack": "disabled",
+     "Melee attack": "disabled",
+     "Pick on board": "disabled",
+     "Preview move": "disabled",
+     "Commit move": "disabled",
+     "Hack": "disabled",
+     "Interact": "disabled",
+     "Capture": "disabled",
+     "Damage terrain": "disabled",
+     "Grant": "enabled",
+     "Drain": "enabled",
+     "Transfer": "enabled",
+     "Rest / recover": "enabled",
+     "Execute Support": "disabled",
+     "Show path on board": "enabled",
+     "Commit Climb": "enabled",
+     "Apply Push": "enabled",
+     "Use item": "enabled",
+     "Reload": "enabled",
+     "Select": "enabled",
+     "Start sequence against selected target": "enabled",
+     "Trigger morale": "enabled",
+     "Fail morale": "enabled",
+     "Rally": "enabled",
+     "Complete retreat": "enabled",
+     "Run automation": "disabled",
+     "Pause automation": "disabled",
+     "capture objective": "disabled",
+     "Reset scenario snapshot": "enabled",
+     "End battle with current scores": "enabled",
+     "End activation": "disabled",
+     "Pause": "enabled",
+     "Save": "enabled",
+     "Export": "enabled",
+     "Save portable battle": "enabled",
+     "Load portable battle": "enabled",
+     "Recover previous portable save": "enabled",
+     "Recover previous quick save": "enabled",
+     "Export portable battle": "enabled",
+     "Export scenario template": "enabled",
+     "Load Summed roll-over": "enabled",
+     "Load Success pool": "enabled",
+     "Load Opposed roll-under": "enabled",
+     "Load saved battle": "enabled",
+     "Run demo battle": "enabled",
+     "Import battle": "enabled"
+    },
+    "resumeSection": null,
+    "status": "Activation ended.",
+    "floating": false
+   },
+   "a": {
+    "counts": "Completed 1 / Waiting 7",
+    "activateBtn": [
+     "Activate unit [disabled]"
+    ],
+    "eligibleHint": "Select an eligible unit from the current team.",
+    "mode": [
+     "MODE: ALTERNATING UNITS",
+     "ACTIVE GROUP: None"
+    ],
+    "endBtn": [
+     "End activation [disabled]"
+    ]
+   }
+  },
+  "leaderAfter": "Bravo Leader / HP 4 / actions 0/2 AP",
+  "nextTeam": {
+   "counts": "Completed 1 / Waiting 7",
+   "activateBtn": [
+    "Activate unit [enabled]"
+   ],
+   "eligibleHint": null,
+   "mode": [
+    "MODE: ALTERNATING UNITS",
+    "ACTIVE GROUP: None"
+   ],
+   "endBtn": [
+    "End activation [disabled]"
+   ]
+  }
+ },
+ "B": {
+  "team": {
+   "squads": [
+    {
+     "id": "squad-14de998c-8c40-40ea-890a-cb893cd05a26",
+     "name": "Fire team",
+     "coherency": 2.5
+    }
+   ]
+  },
+  "issues": [],
+  "deployed": {
+   "nav": "Deploy · 8/8",
+   "readiness": "Deployment readiness · Ready",
+   "roster": [
+    "Team Bravo / Bravo Leader · Placed · 10.5, 25.5″",
+    "Team Bravo / Bravo Trooper · Placed · 12.5, 25.5″",
+    "Team Bravo / Bravo Trooper · Placed · 14.5, 25.5″",
+    "Team Bravo / Bravo Scout · Placed · 16.5, 25.5″",
+    "QA Squad Team / QA Ranger / Fire team · Placed · 10.5, 22.5″",
+    "QA Squad Team / QA Ranger / Fire team · Placed · 12.5, 22.5″",
+    "QA Squad Team / QA Ranger / Fire team · Placed · 14.5, 22.5″",
+    "QA Squad Team / QA Ranger Copy · Placed · 16.5, 22.5″"
+   ]
+  },
+  "start": {
+   "counts": "Completed 0 / Waiting 8",
+   "activateBtn": [
+    "Activate squad [disabled]"
+   ],
+   "eligibleHint": "Select an eligible unit from the current team.",
+   "mode": [
+    "MODE: ALTERNATING SQUADS",
+    "ACTIVE GROUP: None"
+   ],
+   "endBtn": [
+    "End activation [disabled]"
+   ]
+  },
+  "log": [
+   {
+    "bravo": "Bravo Leader #1 / Team Bravo",
+    "group": [
+     "MODE: ALTERNATING SQUADS",
+     "ACTIVE GROUP: Bravo Leader #1 / Team Bravo"
+    ]
+   }
+  ],
+  "rangerBtn": [
+   "Activate squad [enabled]"
+  ],
+  "squadActive": {
+   "counts": "Completed 0 / Waiting 3",
+   "activateBtn": [],
+   "eligibleHint": null,
+   "mode": [
+    "MODE: ALTERNATING SQUADS",
+    "ACTIVE GROUP: QA Ranger #5 / QA Squad Team, QA Ranger #6 / QA Squad Team, QA Ranger #7 / QA Squad Team"
+   ],
+   "endBtn": [
+    "End activation [enabled]"
+   ]
+  },
+  "fireAp": [
+   "QA Ranger / HP 7 / actions 2/2 AP",
+   "QA Ranger / HP 7 / actions 2/2 AP",
+   "QA Ranger / HP 7 / actions 2/2 AP"
+  ],
+  "copyDuring": {
+   "unit": "QA Ranger Copy / HP 3 / actions 0/2 AP",
+   "a": {
+    "counts": "Completed 0 / Waiting 3",
+    "activateBtn": [],
+    "eligibleHint": null,
+    "mode": [
+     "MODE: ALTERNATING SQUADS",
+     "ACTIVE GROUP: QA Ranger #5 / QA Squad Team, QA Ranger #6 / QA Squad Team, QA Ranger #7 / QA Squad Team"
+    ],
+    "endBtn": [
+     "End activation [enabled]"
+    ]
+   }
+  },
+  "afterSquadEnd": [
+   [
+    "Team Bravo",
+    "playing"
+   ],
+   {
+    "counts": "Completed 3 / Waiting 5",
+    "activateBtn": [
+     "Activate squad [disabled]"
+    ],
+    "eligibleHint": "Select an eligible unit from the current team.",
+    "mode": [
+     "MODE: ALTERNATING SQUADS",
+     "ACTIVE GROUP: None"
+    ],
+    "endBtn": [
+     "End activation [disabled]"
+    ]
+   }
+  ],
+  "copyActive": [
+   {
+    "counts": "Completed 4 / Waiting 1",
+    "activateBtn": [],
+    "eligibleHint": null,
+    "mode": [
+     "MODE: ALTERNATING SQUADS",
+     "ACTIVE GROUP: QA Ranger Copy #8 / QA Squad Team"
+    ],
+    "endBtn": [
+     "End activation [enabled]"
+    ]
+   },
+   "QA Ranger Copy / HP 3 / actions 2/2 AP"
+  ]
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

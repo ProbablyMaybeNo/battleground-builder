@@ -1,0 +1,1 @@
+return await P.evaluate(() => { const r = JSON.parse(localStorage.getItem('nexus.board.draft.v1')); return r.structures.filter(s => ['Building 10','Building 03','Building 02','Platform 01','Barrier 01'].includes(s.name)).map(s => ({ name: s.name, parts: s.parts.map(p => [s.x + p.x, s.y + p.y, p.w, p.d]) })); });

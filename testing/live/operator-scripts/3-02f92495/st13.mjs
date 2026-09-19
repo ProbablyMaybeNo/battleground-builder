@@ -1,0 +1,2 @@
+const s = await bstate();
+return { obj: await objSnap(), active: s.active?.options, unit: s.unitHint, live: s.liveStatus, movementSummary: await cc().evaluate(c => [...c.querySelectorAll('summary')].map(x => x.textContent).filter(t => /Movement|Terrain and objective|Manual dice/.test(t))), destVisible: await cc().locator('input[aria-label="Destination X"]').isVisible(), buttons: Object.fromEntries(Object.entries(s.buttons || {}).filter(([k]) => /Activate|End|Preview|Commit/.test(k))) };

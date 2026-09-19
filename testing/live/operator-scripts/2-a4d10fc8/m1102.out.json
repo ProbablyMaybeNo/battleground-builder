@@ -1,0 +1,419 @@
+{
+ "steps": [
+  {
+   "label": "Create Health",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-02-0001-after.png",
+   "created": {
+    "id": "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e",
+    "name": "Health",
+    "min": 0,
+    "max": 20
+   },
+   "rows": [
+    "Search alpha 0–5",
+    "Search beta 0–5",
+    "Health 0–20"
+   ]
+  },
+  {
+   "label": "Edit Health",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-02-0002-after.png",
+   "edited": {
+    "id": "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e",
+    "name": "Vitality",
+    "min": 1,
+    "max": 25
+   },
+   "rows": [
+    "Search alpha 0–5",
+    "Search beta 0–5",
+    "Vitality 1–25"
+   ]
+  },
+  {
+   "label": "Empty name refused",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-02-0003-after.png",
+   "dialog": {
+    "title": "New Stat",
+    "name": "",
+    "min": "0",
+    "max": "10",
+    "alert": "$.stats[3].name: expected a non-empty string",
+    "alertFocused": true
+   },
+   "unchanged": true
+  },
+  {
+   "label": "Min greater than max refused",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-02-0004-after.png",
+   "dialog": {
+    "title": "New Stat",
+    "name": "Range test",
+    "min": "10",
+    "max": "5",
+    "alert": "$.stats[3]: min must be less than or equal to max",
+    "alertFocused": true
+   },
+   "unchanged": true
+  },
+  {
+   "label": "Values past one million",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-02-0005-after.png",
+   "minField": "-1000000",
+   "maxField": "1000000",
+   "alertBeforeSave": "$.stats[3]: min must be less than or equal to max",
+   "dialogAfter": null,
+   "stored": {
+    "id": "stat-00bdd796-0c45-453f-8756-497854f9a820",
+    "name": "Range test",
+    "min": -1000000,
+    "max": 1000000
+   },
+   "unchanged": false,
+   "status": [
+    "Content library saved."
+   ]
+  },
+  {
+   "label": "Delete unused stat",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-02-0006-after.png",
+   "rows": [
+    "Search alpha 0–5",
+    "Vitality 1–25",
+    "Range test -1000000–1000000"
+   ],
+   "stored": [
+    "Search alpha",
+    "Vitality",
+    "Range test"
+   ],
+   "nativeDialogs": [],
+   "modal": null,
+   "status": [
+    "Template removed."
+   ],
+   "alerts": []
+  },
+  {
+   "label": "Setup profile",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-02-0007-after.png",
+   "rows": [
+    "Stat user 0 pts"
+   ],
+   "profiles": [
+    {
+     "name": "Stat user",
+     "stats": [
+      "stat-1365bfca-64d3-491f-875e-5a4f9a172d69",
+      "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e",
+      "stat-00bdd796-0c45-453f-8756-497854f9a820"
+     ]
+    }
+   ],
+   "statIds": [
+    "stat-1365bfca-64d3-491f-875e-5a4f9a172d69",
+    "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e",
+    "stat-00bdd796-0c45-453f-8756-497854f9a820"
+   ],
+   "dialog": null
+  },
+  {
+   "label": "Delete used stat refused",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M11-02-0008-after.png",
+   "rows": [
+    "Search alpha 0–5",
+    "Vitality 1–25",
+    "Range test -1000000–1000000"
+   ],
+   "stored": [
+    "Search alpha",
+    "Vitality",
+    "Range test"
+   ],
+   "alerts": [
+    "This stat is used by a profile, equipment item, or weapon check. Remove those references first."
+   ]
+  }
+ ],
+ "preflight": {
+  "probes": {
+   "statsCat": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "unitsCat": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "newStat": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "deleteBeta": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "deleteAlpha": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "newUnit": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Stat name": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Minimum": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "Maximum": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "statSave": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "statClose": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  },
+  "after": {
+   "view": {
+    "rows": [
+     "Search alpha 0–5",
+     "Search beta 0–5"
+    ],
+    "dialog": null,
+    "panelAlert": [],
+    "status": []
+   },
+   "library": {
+    "stats": [
+     {
+      "id": "stat-1365bfca-64d3-491f-875e-5a4f9a172d69",
+      "name": "Search alpha",
+      "min": 0,
+      "max": 5
+     },
+     {
+      "id": "stat-44a34f00-b708-4fef-aa36-0a260a9d0fc0",
+      "name": "Search beta",
+      "min": 0,
+      "max": 5
+     }
+    ],
+    "profiles": []
+   }
+  }
+ },
+ "start": {
+  "stats": [
+   {
+    "id": "stat-1365bfca-64d3-491f-875e-5a4f9a172d69",
+    "name": "Search alpha",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "id": "stat-44a34f00-b708-4fef-aa36-0a260a9d0fc0",
+    "name": "Search beta",
+    "min": 0,
+    "max": 5
+   }
+  ],
+  "profiles": []
+ },
+ "newTitle": "New Stat",
+ "created": {
+  "id": "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e",
+  "name": "Health",
+  "min": 0,
+  "max": 20
+ },
+ "editOpened": {
+  "title": "Edit Stat",
+  "name": "Health",
+  "min": "0",
+  "max": "20",
+  "alert": null,
+  "alertFocused": false
+ },
+ "edited": {
+  "id": "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e",
+  "name": "Vitality",
+  "min": 1,
+  "max": 25
+ },
+ "emptyName": {
+  "dialog": {
+   "title": "New Stat",
+   "name": "",
+   "min": "0",
+   "max": "10",
+   "alert": "$.stats[3].name: expected a non-empty string",
+   "alertFocused": true
+  },
+  "unchanged": true
+ },
+ "minMax": {
+  "dialog": {
+   "title": "New Stat",
+   "name": "Range test",
+   "min": "10",
+   "max": "5",
+   "alert": "$.stats[3]: min must be less than or equal to max",
+   "alertFocused": true
+  },
+  "unchanged": true
+ },
+ "minField": "-1000000",
+ "maxField": "1000000",
+ "alertBeforeSave": "$.stats[3]: min must be less than or equal to max",
+ "bounds": {
+  "minField": "-1000000",
+  "maxField": "1000000",
+  "alertBeforeSave": "$.stats[3]: min must be less than or equal to max",
+  "dialogAfter": null,
+  "stored": {
+   "id": "stat-00bdd796-0c45-453f-8756-497854f9a820",
+   "name": "Range test",
+   "min": -1000000,
+   "max": 1000000
+  },
+  "unchanged": false,
+  "status": [
+   "Content library saved."
+  ]
+ },
+ "check2": {
+  "emptyName": true,
+  "minMax": true,
+  "beyondMillion": false
+ },
+ "unused": {
+  "rows": [
+   "Search alpha 0–5",
+   "Vitality 1–25",
+   "Range test -1000000–1000000"
+  ],
+  "stored": [
+   "Search alpha",
+   "Vitality",
+   "Range test"
+  ],
+  "nativeDialogs": [],
+  "modal": null,
+  "status": [
+   "Template removed."
+  ],
+  "alerts": []
+ },
+ "profile": {
+  "rows": [
+   "Stat user 0 pts"
+  ],
+  "profiles": [
+   {
+    "name": "Stat user",
+    "stats": [
+     "stat-1365bfca-64d3-491f-875e-5a4f9a172d69",
+     "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e",
+     "stat-00bdd796-0c45-453f-8756-497854f9a820"
+    ]
+   }
+  ],
+  "statIds": [
+   "stat-1365bfca-64d3-491f-875e-5a4f9a172d69",
+   "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e",
+   "stat-00bdd796-0c45-453f-8756-497854f9a820"
+  ],
+  "dialog": null
+ },
+ "used": {
+  "rows": [
+   "Search alpha 0–5",
+   "Vitality 1–25",
+   "Range test -1000000–1000000"
+  ],
+  "stored": [
+   "Search alpha",
+   "Vitality",
+   "Range test"
+  ],
+  "alerts": [
+   "This stat is used by a profile, equipment item, or weapon check. Remove those references first."
+  ]
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "In Stats press New Stat, enter \"Health\" with Minimum 0 and Maximum 20, and Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Edit Health: rename it \"Vitality\" and set Minimum 1 and Maximum 25, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Press New Stat, clear the name, and Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "In the same dialog enter \"Range test\" with Minimum 10 and Maximum 5, and Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "In the same dialog type -5000000 into Minimum and 5000000 into Maximum, then Save",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Delete the unused stat \"Search beta\" with its trash button",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Setup: in Units create a profile \"Stat user\", which stores a value for every stat",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 8,
+   "label": "Back in Stats, try to delete \"Search alpha\", which the profile now uses",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:FAILED",
+  "3:PASSED"
+ ]
+}

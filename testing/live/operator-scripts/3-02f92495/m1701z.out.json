@@ -1,0 +1,172 @@
+{
+ "begin": "pressed",
+ "roster": [
+  "Team BravoBravo Leader · Placed · 10.5, 25.5″",
+  "Team BravoBravo Trooper · Placed · 12.5, 25.5″",
+  "Team BravoBravo Trooper · Placed · 14.5, 25.5″",
+  "Team BravoBravo Scout · Placed · 16.5, 25.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 10.5, 22.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 12.5, 22.5″",
+  "QA Squad TeamQA Ranger / Fire team · Placed · 14.5, 22.5″",
+  "QA Squad TeamQA Ranger Copy · Placed · 16.5, 22.5″"
+ ],
+ "misplaced": [],
+ "system": [
+  "SystemManual mechanics package",
+  "Definitions10 actions / 4 statuses"
+ ],
+ "start": "pressed",
+ "startMsgs": [],
+ "live": true,
+ "end": "pressed",
+ "state": {
+  "header": "BATTLE / ROUND 1",
+  "log": "Full event log / 2",
+  "msgs": [
+   "Turn ended."
+  ]
+ },
+ "phase2": "SCENARIO / TERRAIN / OBJECTIVESPhase 2 scenario package · Standard manual scenario · terrain links 1 · hazards",
+ "c1": {
+  "x1": {
+   "files": [
+    "1789777235593-nexus-battle.json"
+   ],
+   "events": 2
+  },
+  "save": "pressed",
+  "saveMsgs": [
+   "Portable battle saved in the local database with its previous copy."
+  ],
+  "end": "pressed",
+  "changed": {
+   "header": "BATTLE / ROUND 2",
+   "log": "Full event log / 3",
+   "msgs": [
+    "Turn ended."
+   ]
+  },
+  "load": "pressed",
+  "loaded": {
+   "header": "BATTLE / ROUND 1",
+   "log": "Full event log / 2",
+   "msgs": [
+    "Battle restored with its original state."
+   ]
+  },
+  "x2": {
+   "files": [
+    "1789777252074-nexus-battle.json"
+   ],
+   "events": 2
+  },
+  "exact": true
+ },
+ "c2": {
+  "saveA": "pressed",
+  "end": "pressed",
+  "changed": {
+   "header": "BATTLE / ROUND 2",
+   "log": "Full event log / 3",
+   "msgs": [
+    "Turn ended."
+   ]
+  },
+  "saveB": "pressed",
+  "saveBMsgs": [
+   "Portable battle saved in the local database with its previous copy."
+  ],
+  "recover": "pressed",
+  "recovered": {
+   "header": "BATTLE / ROUND 1",
+   "log": "Full event log / 2",
+   "msgs": [
+    "Previous portable save recovered. Save explicitly to make it current."
+   ]
+  },
+  "x3": {
+   "files": [
+    "1789777270223-nexus-battle.json"
+   ],
+   "events": 2
+  },
+  "exact": true
+ },
+ "c3": {
+  "portable": "pressed",
+  "template": "pressed",
+  "f1": {
+   "file": "1789777275674-phase-2-scenario-package.nexus.phase2.json",
+   "schema": "nexus.phase2_bundle",
+   "version": 1,
+   "keys": [
+    "schema",
+    "version",
+    "exportedAt",
+    "package",
+    "scenario",
+    "setup",
+    "rules",
+    "system",
+    "runtime",
+    "manifest"
+   ],
+   "runtime": true,
+   "manifestFiles": [
+    "board",
+    "content",
+    "phase2-package",
+    "scenario",
+    "rules",
+    "system",
+    "battle-runtime"
+   ],
+   "events": 2
+  },
+  "f2": {
+   "file": "1789777280681-phase-2-scenario-package.nexus.phase2.json",
+   "schema": "nexus.phase2_bundle",
+   "version": 1,
+   "keys": [
+    "schema",
+    "version",
+    "exportedAt",
+    "package",
+    "scenario",
+    "setup",
+    "rules",
+    "system",
+    "manifest"
+   ],
+   "runtime": false,
+   "manifestFiles": [
+    "board",
+    "content",
+    "phase2-package",
+    "scenario",
+    "rules",
+    "system"
+   ],
+   "events": null
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  }
+ ]
+}

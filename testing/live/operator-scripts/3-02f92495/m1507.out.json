@@ -1,0 +1,436 @@
+{
+ "deployed": "Deployment readiness · Ready",
+ "reactionsBefore": "ReactionsOff",
+ "dialog": {
+  "switches": [
+   "After being attacked=true",
+   "After enemy movement=true"
+  ],
+  "perRound": "1"
+ },
+ "reactionsAfter": "Reactions1 per unit / round",
+ "rulesRead": {
+  "Damage": "1",
+  "Armor stat": "",
+  "Health stat": "example.stat.health",
+  "Ranged range": "12",
+  "Actions per unit": null
+ },
+ "start": {
+  "brand": "LIVE BATTLE",
+  "badge": "LIVE BATTLE",
+  "panel": "Battle controls",
+  "header": "BATTLE / ROUND 1",
+  "liveStatus": [
+   "QA Squad Team",
+   "playing"
+  ],
+  "outcome": null,
+  "unitHint": "Bravo Scout / HP 3 / actions 0/2 AP",
+  "active": {
+   "value": "example.bravo.team:unit:4:example.bravo.scout",
+   "label": "Bravo Scout #4 / Team Bravo",
+   "options": [
+    "Bravo Leader #1 / Team Bravo",
+    "Bravo Trooper #2 / Team Bravo",
+    "Bravo Trooper #3 / Team Bravo",
+    "Bravo Scout #4 / Team Bravo",
+    "QA Ranger #5 / QA Squad Team",
+    "QA Ranger #6 / QA Squad Team",
+    "QA Ranger #7 / QA Squad Team",
+    "QA Ranger Copy #8 / QA Squad Team"
+   ]
+  },
+  "target": {
+   "value": "",
+   "label": "Choose enemy",
+   "options": [
+    "Choose enemy",
+    "QA Ranger #5 / QA Squad Team",
+    "QA Ranger #6 / QA Squad Team",
+    "QA Ranger #7 / QA Squad Team",
+    "QA Ranger Copy #8 / QA Squad Team"
+   ]
+  },
+  "weapon": {
+   "value": "",
+   "label": "Default weapon",
+   "options": [
+    "Default weapon"
+   ]
+  },
+  "latest": {
+   "summary": "Latest event / Initiative determined.",
+   "details": [
+    "Seed 7.",
+    "Team team-85a48ea0-6817-43e0-a380-03c07afc81d5 begins."
+   ]
+  },
+  "messages": [
+   "Battle started. Select a unit from the active team."
+  ],
+  "scores": [
+   "Scores: QA Squad Team: 0 / Team Bravo: 0",
+   "MODE: WHOLE TEAM"
+  ],
+  "buttons": {
+   "Ranged attack": "disabled",
+   "Melee attack": "disabled",
+   "Pick on board": "disabled",
+   "Preview move": "disabled",
+   "Commit move": "disabled",
+   "Hack": "disabled",
+   "Interact": "disabled",
+   "Capture": "disabled",
+   "Damage terrain": "disabled",
+   "Grant": "enabled",
+   "Drain": "enabled",
+   "Transfer": "enabled",
+   "Rest / recover": "enabled",
+   "Execute Support": "disabled",
+   "Show path on board": "enabled",
+   "Commit Climb": "enabled",
+   "Apply Push": "disabled",
+   "Use item": "enabled",
+   "Reload": "enabled",
+   "Select": "enabled",
+   "Start sequence against selected target": "enabled",
+   "Trigger morale": "enabled",
+   "Fail morale": "enabled",
+   "Rally": "enabled",
+   "Complete retreat": "enabled",
+   "Run automation": "disabled",
+   "Pause automation": "disabled",
+   "capture objective": "disabled",
+   "Reset scenario snapshot": "enabled",
+   "End battle with current scores": "enabled",
+   "End turn": "enabled",
+   "Pause": "enabled",
+   "Save": "enabled",
+   "Export": "enabled",
+   "Save portable battle": "enabled",
+   "Load portable battle": "enabled",
+   "Recover previous portable save": "enabled",
+   "Recover previous quick save": "enabled",
+   "Export portable battle": "enabled",
+   "Export scenario template": "enabled",
+   "Load Summed roll-over": "enabled",
+   "Load Success pool": "enabled",
+   "Load Opposed roll-under": "enabled",
+   "Load saved battle": "enabled",
+   "Run demo battle": "enabled",
+   "Import battle": "enabled"
+  },
+  "resumeSection": null,
+  "status": "Initiative determined.",
+  "floating": false
+ },
+ "startMsgs": [],
+ "U": {
+  "re": "^QA Ranger Copy #",
+  "name": "QA Ranger Copy",
+  "to": [
+   18.25,
+   22.75
+  ]
+ },
+ "c1": {
+  "unitBefore": "QA Ranger Copy / HP 3 / actions 2/2 AP",
+  "preview": "Legal path / cost 1.77 / ",
+  "committed": true,
+  "after": {
+   "unit": "QA Ranger Copy / HP 3 / actions 1/2 AP",
+   "latest": "Latest event / move resolved.",
+   "details": [
+    "QA Ranger Copy spends 1 AP; 1 remaining.",
+    "Moved 1.77 inches; cost 1.77."
+   ]
+  },
+  "window": {
+   "label": "REACTION / 1 OF 4",
+   "hint": "Team Bravo chooses: Bravo Leader may return fire at QA Ranger Copy after movement. Other actions are waiting.",
+   "lines": [
+    "Remaining this round1"
+   ],
+   "weapon": {
+    "value": "",
+    "label": "Default ranged attack",
+    "options": [
+     "Default ranged attack"
+    ]
+   },
+   "buttons": [
+    "Return fire:enabled",
+    "Pass reaction:enabled"
+   ],
+   "alert": null
+  }
+ },
+ "n": 4,
+ "c2": {
+  "buttons": [
+   "Ranged attack 1 AP:disabled",
+   "Melee attack 1 AP:disabled",
+   "Pick on board:disabled",
+   "Preview move:disabled",
+   "Commit move 1 AP:disabled",
+   "Hack 1 AP:disabled",
+   "Interact 1 AP:disabled",
+   "Capture 1 AP:disabled",
+   "Damage terrain 1 AP:disabled",
+   "Grant:enabled",
+   "Drain:enabled",
+   "Transfer:enabled",
+   "Rest / recover:enabled",
+   "Execute Support:enabled",
+   "Show path on board:enabled",
+   "Commit Climb:enabled",
+   "Apply Push:disabled",
+   "Use item:enabled",
+   "Reload:enabled",
+   "Select:enabled",
+   "Start sequence against selected target:enabled",
+   "Trigger morale:enabled",
+   "Fail morale:enabled",
+   "Rally:enabled",
+   "Complete retreat:enabled",
+   "Run automation:disabled",
+   "Pause automation:disabled",
+   "capture objective:disabled",
+   "Reset scenario snapshot:enabled",
+   "End battle with current scores:enabled",
+   "End turn:disabled",
+   "Pause:enabled",
+   "Save:enabled",
+   "Export:enabled",
+   "Save portable battle:enabled",
+   "Load portable battle:enabled",
+   "Recover previous portable save:enabled",
+   "Recover previous quick save:enabled",
+   "Export portable battle:enabled",
+   "Export scenario template:enabled",
+   "Load Summed roll-over:enabled",
+   "Load Success pool:enabled",
+   "Load Opposed roll-under:enabled",
+   "Load saved battle:enabled",
+   "Run demo battle:enabled",
+   "Import battle:enabled"
+  ],
+  "b": {
+   "Return fire": "enabled",
+   "Pass reaction": "enabled",
+   "Ranged attack": "disabled",
+   "Melee attack": "disabled",
+   "Pick on board": "disabled",
+   "Preview move": "disabled",
+   "Commit move": "disabled",
+   "Hack": "disabled",
+   "Interact": "disabled",
+   "Capture": "disabled",
+   "Damage terrain": "disabled",
+   "Grant": "enabled",
+   "Drain": "enabled",
+   "Transfer": "enabled",
+   "Rest / recover": "enabled",
+   "Execute Support": "enabled",
+   "Show path on board": "enabled",
+   "Commit Climb": "enabled",
+   "Apply Push": "disabled",
+   "Use item": "enabled",
+   "Reload": "enabled",
+   "Select": "enabled",
+   "Start sequence against selected target": "enabled",
+   "Trigger morale": "enabled",
+   "Fail morale": "enabled",
+   "Rally": "enabled",
+   "Complete retreat": "enabled",
+   "Run automation": "disabled",
+   "Pause automation": "disabled",
+   "capture objective": "disabled",
+   "Reset scenario snapshot": "enabled",
+   "End battle with current scores": "enabled",
+   "End turn": "disabled",
+   "Pause": "enabled",
+   "Save": "enabled",
+   "Export": "enabled",
+   "Save portable battle": "enabled",
+   "Load portable battle": "enabled",
+   "Recover previous portable save": "enabled",
+   "Recover previous quick save": "enabled",
+   "Export portable battle": "enabled",
+   "Export scenario template": "enabled",
+   "Load Summed roll-over": "enabled",
+   "Load Success pool": "enabled",
+   "Load Opposed roll-under": "enabled",
+   "Load saved battle": "enabled",
+   "Run demo battle": "enabled",
+   "Import battle": "enabled"
+  },
+  "before": {
+   "unit": "QA Ranger Copy / HP 3 / actions 1/2 AP",
+   "latest": "Latest event / move resolved.",
+   "window": "REACTION / 1 OF 4"
+  },
+  "previewEnabled": false,
+  "previewClicked": false,
+  "previewHint": "",
+  "restState": "hidden",
+  "restClicked": false,
+  "msgs": [
+   "STATUS: move resolved."
+  ],
+  "after": {
+   "unit": "QA Ranger Copy / HP 3 / actions 1/2 AP",
+   "latest": "Latest event / move resolved.",
+   "window": "REACTION / 1 OF 4"
+  }
+ },
+ "c2p": {
+  "before": {
+   "label": "REACTION / 1 OF 4",
+   "hint": "Team Bravo chooses: Bravo Leader may return fire at QA Ranger Copy after movement. Other actions are waiting.",
+   "lines": [
+    "Remaining this round1"
+   ],
+   "weapon": {
+    "value": "",
+    "label": "Default ranged attack",
+    "options": [
+     "Default ranged attack"
+    ]
+   },
+   "buttons": [
+    "Return fire:enabled",
+    "Pass reaction:enabled"
+   ],
+   "alert": null
+  },
+  "clicked": true,
+  "latest": {
+   "summary": "Latest event / Reaction passed.",
+   "details": [
+    "Bravo Leader declined to react."
+   ]
+  },
+  "after": {
+   "label": "REACTION / 2 OF 4",
+   "hint": "Team Bravo chooses: Bravo Trooper may return fire at QA Ranger Copy after movement. Other actions are waiting.",
+   "lines": [
+    "Remaining this round1"
+   ],
+   "weapon": {
+    "value": "",
+    "label": "Default ranged attack",
+    "options": [
+     "Default ranged attack"
+    ]
+   },
+   "buttons": [
+    "Return fire:enabled",
+    "Pass reaction:enabled"
+   ],
+   "alert": null
+  }
+ },
+ "c3": {
+  "before": {
+   "label": "REACTION / 2 OF 4",
+   "hint": "Team Bravo chooses: Bravo Trooper may return fire at QA Ranger Copy after movement. Other actions are waiting.",
+   "lines": [
+    "Remaining this round1"
+   ],
+   "weapon": {
+    "value": "",
+    "label": "Default ranged attack",
+    "options": [
+     "Default ranged attack"
+    ]
+   },
+   "buttons": [
+    "Return fire:enabled",
+    "Pass reaction:enabled"
+   ],
+   "alert": null
+  },
+  "beforeUnit": "QA Ranger Copy / HP 3 / actions 1/2 AP",
+  "saveClicked": true,
+  "saveMsgs": [
+   "STATUS: Battle saved with turns, dice log and live state."
+  ],
+  "stored": {
+   "reaction": {
+    "triggerActorId": "team-85a48ea0-6817-43e0-a380-03c07afc81d5:unit:4:unit-f96ba5ee-3a2e-4868-80cb-9509dbd4215c",
+    "trigger": "move",
+    "eligible": [
+     "example.bravo.team:unit:1:example.bravo.leader",
+     "example.bravo.team:unit:2:example.bravo.trooper",
+     "example.bravo.team:unit:3:example.bravo.trooper",
+     "example.bravo.team:unit:4:example.bravo.scout"
+    ],
+    "index": 1
+   },
+   "status": "playing",
+   "round": 1
+  },
+  "afterReload": {
+   "brand": "BOARD EDITOR",
+   "window": null
+  },
+  "loadFound": false,
+  "after": null,
+  "afterState": {
+   "brand": "BOARD EDITOR",
+   "header": null,
+   "live": null,
+   "unit": null,
+   "messages": null
+  }
+ },
+ "c2r": {
+  "before": null,
+  "clicked": false,
+  "latest": {},
+  "window": null,
+  "msgs": null
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-18T22:49:59.675Z",
+   "mission": "M15-07"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  }
+ ]
+}

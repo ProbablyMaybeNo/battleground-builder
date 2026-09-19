@@ -1,0 +1,571 @@
+{
+ "steps": [
+  {
+   "label": "List selects each marker",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-03-0001-after.png",
+   "selections": [
+    {
+     "i": 0,
+     "expected": "Terminal@30,24",
+     "inspector": "Terminal@30,24",
+     "title": "Board object",
+     "pressed": [
+      "true",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "badge": "SELECT",
+     "ok": true
+    },
+    {
+     "i": 1,
+     "expected": "Point of interest@16,24",
+     "inspector": "Point of interest@16,24",
+     "title": "Board object",
+     "pressed": [
+      "false",
+      "true",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "badge": "SELECT",
+     "ok": true
+    },
+    {
+     "i": 2,
+     "expected": "Objective@8,30",
+     "inspector": "Objective@8,30",
+     "title": "Board object",
+     "pressed": [
+      "false",
+      "false",
+      "true",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "badge": "SELECT",
+     "ok": true
+    },
+    {
+     "i": 3,
+     "expected": "Terminal@13,31",
+     "inspector": "Terminal@13,31",
+     "title": "Board object",
+     "pressed": [
+      "false",
+      "false",
+      "false",
+      "true",
+      "false",
+      "false",
+      "false"
+     ],
+     "badge": "SELECT",
+     "ok": true
+    },
+    {
+     "i": 4,
+     "expected": "Point of interest@15,31",
+     "inspector": "Point of interest@15,31",
+     "title": "Board object",
+     "pressed": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "true",
+      "false",
+      "false"
+     ],
+     "badge": "SELECT",
+     "ok": true
+    },
+    {
+     "i": 5,
+     "expected": "Loot QA@35,0",
+     "inspector": "Loot QA@35,0",
+     "title": "Board object",
+     "pressed": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "true",
+      "false"
+     ],
+     "badge": "SELECT",
+     "ok": true
+    },
+    {
+     "i": 6,
+     "expected": "Deployment zone@20,30",
+     "inspector": "Deployment zone@20,30",
+     "title": "Board object",
+     "pressed": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "true"
+     ],
+     "badge": "SELECT",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "label": "Reopen resets to Add",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-03-0002-after.png",
+   "before": [
+    "Add=false",
+    "On board 7=true"
+   ],
+   "after": [
+    "Add=true",
+    "On board 7=false"
+   ]
+  },
+  {
+   "label": "Duplicate",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-03-0003-after.png",
+   "copy": {
+    "id": "684ebbf0-ef2a-45f9-9da9-c68155deac06",
+    "type": "poi",
+    "name": "Point of interest copy",
+    "x": 16,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notesLength": 0,
+    "notesHash": 7
+   },
+   "ui": {
+    "notice": "Selection duplicated into free space",
+    "badge": "SELECT",
+    "panelOpen": true,
+    "tabs": [
+     "Add=false",
+     "On board 8=true"
+    ],
+    "rowsPressed": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "true"
+    ],
+    "inspector": {
+     "title": "Board object",
+     "name": "Point of interest copy",
+     "x": "16",
+     "y": "31"
+    },
+    "undoEnabled": true
+   }
+  },
+  {
+   "label": "Edit copy",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-03-0004-after.png",
+   "copy": {
+    "id": "684ebbf0-ef2a-45f9-9da9-c68155deac06",
+    "type": "poi",
+    "name": "POI copy edited",
+    "x": 16,
+    "y": 34,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notesLength": 0,
+    "notesHash": 7
+   },
+   "original": {
+    "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+    "type": "poi",
+    "name": "Point of interest",
+    "x": 15,
+    "y": 31,
+    "w": 1,
+    "d": 1,
+    "color": "#c9b6fa",
+    "notesLength": 0,
+    "notesHash": 7
+   }
+  },
+  {
+   "label": "Delete",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-03-0005-after.png",
+   "del": {
+    "clicked": true,
+    "removed": [
+     "Terminal@13,31"
+    ],
+    "added": 0,
+    "count": "8 -> 7",
+    "notice": "1 selected object deleted",
+    "inspectorOpen": false,
+    "othersSame": true
+   }
+  },
+  {
+   "label": "Undo",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-03-0006-after.png",
+   "undo": {
+    "count": "7 -> 8",
+    "termCount": 1,
+    "termSame": true,
+    "sameAsBeforeDelete": true,
+    "notice": "Undone"
+   }
+  },
+  {
+   "label": "Reload",
+   "shot": "D:\\AI-Workstation\\Battleground-builder-live-qa\\test-results\\live\\2026-09-16T18-01-59-539Z\\M10-03-0007-after.png",
+   "reload": {
+    "count": 8,
+    "uniqueIds": 8,
+    "termCount": 1,
+    "termSame": true,
+    "terminalsAt1331": 1,
+    "list": [
+     "Terminal@30,24",
+     "Point of interest@16,24",
+     "Objective@8,30",
+     "Terminal@13,31",
+     "Point of interest@15,31",
+     "Loot QA@35,0",
+     "Deployment zone@20,30",
+     "POI copy edited@16,34"
+    ]
+   }
+  }
+ ],
+ "preflight": {
+  "poiInspector": {
+   "title": "Board object",
+   "name": "Point of interest",
+   "x": "15",
+   "y": "31"
+  },
+  "probes": {
+   "rows": {
+    "count": 7
+   },
+   "duplicate": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "delete": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   },
+   "undo": {
+    "count": 1,
+    "visible": true,
+    "enabled": false
+   },
+   "objectsToggle": {
+    "count": 1,
+    "visible": true,
+    "enabled": true
+   }
+  }
+ },
+ "start": [
+  "Terminal@30,24",
+  "Point of interest@16,24",
+  "Objective@8,30",
+  "Terminal@13,31",
+  "Point of interest@15,31",
+  "Loot QA@35,0",
+  "Deployment zone@20,30"
+ ],
+ "selections": [
+  {
+   "i": 0,
+   "expected": "Terminal@30,24",
+   "inspector": "Terminal@30,24",
+   "title": "Board object",
+   "pressed": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "badge": "SELECT",
+   "ok": true
+  },
+  {
+   "i": 1,
+   "expected": "Point of interest@16,24",
+   "inspector": "Point of interest@16,24",
+   "title": "Board object",
+   "pressed": [
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "badge": "SELECT",
+   "ok": true
+  },
+  {
+   "i": 2,
+   "expected": "Objective@8,30",
+   "inspector": "Objective@8,30",
+   "title": "Board object",
+   "pressed": [
+    "false",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "badge": "SELECT",
+   "ok": true
+  },
+  {
+   "i": 3,
+   "expected": "Terminal@13,31",
+   "inspector": "Terminal@13,31",
+   "title": "Board object",
+   "pressed": [
+    "false",
+    "false",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "badge": "SELECT",
+   "ok": true
+  },
+  {
+   "i": 4,
+   "expected": "Point of interest@15,31",
+   "inspector": "Point of interest@15,31",
+   "title": "Board object",
+   "pressed": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "badge": "SELECT",
+   "ok": true
+  },
+  {
+   "i": 5,
+   "expected": "Loot QA@35,0",
+   "inspector": "Loot QA@35,0",
+   "title": "Board object",
+   "pressed": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "badge": "SELECT",
+   "ok": true
+  },
+  {
+   "i": 6,
+   "expected": "Deployment zone@20,30",
+   "inspector": "Deployment zone@20,30",
+   "title": "Board object",
+   "pressed": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "badge": "SELECT",
+   "ok": true
+  }
+ ],
+ "tabsBeforeClose": [
+  "Add=false",
+  "On board 7=true"
+ ],
+ "closed": false,
+ "tabsReopened": [
+  "Add=true",
+  "On board 7=false"
+ ],
+ "copy": {
+  "id": "684ebbf0-ef2a-45f9-9da9-c68155deac06",
+  "type": "poi",
+  "name": "Point of interest copy",
+  "x": 16,
+  "y": 31,
+  "w": 1,
+  "d": 1,
+  "color": "#c9b6fa",
+  "notesLength": 0,
+  "notesHash": 7
+ },
+ "dupNotice": "Selection duplicated into free space",
+ "copyEdited": {
+  "id": "684ebbf0-ef2a-45f9-9da9-c68155deac06",
+  "type": "poi",
+  "name": "POI copy edited",
+  "x": 16,
+  "y": 34,
+  "w": 1,
+  "d": 1,
+  "color": "#c9b6fa",
+  "notesLength": 0,
+  "notesHash": 7
+ },
+ "poiAfterEdit": {
+  "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+  "type": "poi",
+  "name": "Point of interest",
+  "x": 15,
+  "y": 31,
+  "w": 1,
+  "d": 1,
+  "color": "#c9b6fa",
+  "notesLength": 0,
+  "notesHash": 7
+ },
+ "deleteTarget": {
+  "title": "Board object",
+  "name": "Terminal",
+  "x": "13",
+  "y": "31"
+ },
+ "deleteClicked": true,
+ "del": {
+  "clicked": true,
+  "removed": [
+   "Terminal@13,31"
+  ],
+  "added": 0,
+  "count": "8 -> 7",
+  "notice": "1 selected object deleted",
+  "inspectorOpen": false,
+  "othersSame": true
+ },
+ "check2": {
+  "copy": true,
+  "independent": true,
+  "deleteOne": true
+ },
+ "undo": {
+  "count": "7 -> 8",
+  "termCount": 1,
+  "termSame": true,
+  "sameAsBeforeDelete": true,
+  "notice": "Undone"
+ },
+ "reload": {
+  "count": 8,
+  "uniqueIds": 8,
+  "termCount": 1,
+  "termSame": true,
+  "terminalsAt1331": 1,
+  "list": [
+   "Terminal@30,24",
+   "Point of interest@16,24",
+   "Objective@8,30",
+   "Terminal@13,31",
+   "Point of interest@15,31",
+   "Loot QA@35,0",
+   "Deployment zone@20,30",
+   "POI copy edited@16,34"
+  ]
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-17T17:44:54.022Z",
+   "mission": "M10-03"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "label": "Open Objects > On board and select each of the seven markers in turn",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "label": "Close the Objects panel from the rail and open it again",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "label": "Select the Point of interest at 15,31 and press Duplicate",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "label": "Rename the copy \"POI copy edited\" and set its Position Y to 34",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "label": "Select the Terminal at 13,31, which carries a 4,000-character note, and press Delete",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "label": "Press Undo once",
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "label": "Reload the page and recount the markers",
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

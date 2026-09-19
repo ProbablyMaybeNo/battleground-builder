@@ -1,0 +1,138 @@
+{
+ "c4": {
+  "readouts": "BOARD 36 × 36 INSTRUCTURES 23GRID 1 INSNAP ONCAMERA TOP",
+  "verify": [
+   {
+    "want": [
+     6,
+     4
+    ],
+    "got": [
+     6,
+     4
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     8,
+     6
+    ],
+    "got": [
+     8,
+     6
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     2,
+     5
+    ],
+    "got": [
+     2,
+     5
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     10,
+     5
+    ],
+    "got": [
+     10,
+     5
+    ],
+    "ok": true
+   }
+  ],
+  "before": {
+   "n": 23,
+   "woods": [
+    "Woods 01@19,4 4x4"
+   ],
+   "notice": "Board loaded",
+   "badge": "SELECT"
+  },
+  "type": "pressed",
+  "mode": "BUILD/ woods",
+  "label": "3 × 3″RELEASE TO PLACE",
+  "select": "pressed",
+  "after": {
+   "n": 24,
+   "woods": [
+    "Woods 01@19,4 4x4",
+    "Woods 02@6,4 3x3"
+   ],
+   "notice": "Woods 02 placed · 3 × 3″",
+   "badge": "SELECT"
+  }
+ },
+ "c5": {
+  "teams": [
+   "Designer Red1 units · 0 points",
+   "Designer Blue1 units · 0 points"
+  ],
+  "name": "set",
+  "begin": "pressed",
+  "roster": [
+   "Designer RedDesigner Striker · Reserve",
+   "Designer BlueDesigner Warden · Reserve"
+  ],
+  "budget": "set",
+  "road": [
+   "chosen Roads 01 / road",
+   "Terrain priority set",
+   "Terrain movementCost set",
+   "Terrain stacking chosen Add costs"
+  ],
+  "woods": [
+   "chosen Woods 02 / woods",
+   "Terrain priority set",
+   "Terrain movementCost set",
+   "Terrain stacking chosen Add costs"
+  ],
+  "unit": "Connect two walkable points for stairs, ladders or ramps. A height change requires an explicit link. Existing building geometry stays unchanged.",
+  "dest": [
+   "unavailable",
+   "unavailable",
+   "unavailable"
+  ],
+  "p1": "unavailable (count 0)",
+  "add": [],
+  "roadMax": [
+   "chosen Roads 01 / road",
+   "Terrain stacking chosen Highest cost once"
+  ],
+  "woodsMax": [
+   "chosen Woods 02 / woods",
+   "Terrain stacking chosen Highest cost once"
+  ],
+  "p2": "unavailable (count 0)",
+  "max": []
+ },
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  }
+ ],
+ "diagnostics": []
+}

@@ -1,0 +1,2555 @@
+{
+ "input": {
+  "schema": "nexus.simulation_input",
+  "version": 1,
+  "board": {
+   "version": 1,
+   "name": "Untitled sector",
+   "width": 36,
+   "depth": 36,
+   "grid": {
+    "visible": true,
+    "snap": true
+   },
+   "appearance": "teal",
+   "types": {
+    "ruins": {
+     "name": "Ruins",
+     "color": "#b69c89",
+     "height": 2
+    },
+    "scatter": {
+     "name": "Scatter",
+     "color": "#c4b785",
+     "height": 0.75
+    },
+    "obstacle": {
+     "name": "Obstacles",
+     "color": "#de9875",
+     "height": 1.5
+    },
+    "road": {
+     "name": "Roads",
+     "color": "#a3acb9",
+     "height": 0.25
+    },
+    "water": {
+     "name": "Rivers / lakes",
+     "color": "#49bde9",
+     "height": 0.25
+    },
+    "woods": {
+     "name": "Woods",
+     "color": "#72b77a",
+     "height": 0.5
+    },
+    "building": {
+     "name": "Building",
+     "color": "#65cbd1",
+     "height": 3
+    },
+    "wall": {
+     "name": "Wall",
+     "color": "#b4c791",
+     "height": 3
+    },
+    "barrier": {
+     "name": "Barrier",
+     "color": "#d5c080",
+     "height": 1
+    },
+    "platform": {
+     "name": "Platform",
+     "color": "#93a8c7",
+     "height": 1
+    },
+    "container": {
+     "name": "Container",
+     "color": "#d89371",
+     "height": 2
+    }
+   },
+   "structures": [
+    {
+     "id": "ac6003c5-961a-4023-987b-90ba9b4cf014",
+     "name": "Roads 01",
+     "type": "road",
+     "x": 5,
+     "y": 4,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 6,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 0.25,
+     "opacity": 1
+    },
+    {
+     "id": "a85694c0-5875-406c-b896-468c3b17b759",
+     "name": "Rivers / lakes 01",
+     "type": "water",
+     "x": 12,
+     "y": 4,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 5,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 0.25,
+     "opacity": 1
+    },
+    {
+     "id": "ad210888-7654-4b2b-bcc2-b2357fd00bc8",
+     "name": "Woods 01",
+     "type": "woods",
+     "x": 19,
+     "y": 4,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "d": 4
+      }
+     ],
+     "floors": 1,
+     "height": 0.5,
+     "opacity": 1
+    },
+    {
+     "id": "629abf76-80c5-4530-a2ec-ccd9b1192d5c",
+     "name": "Ruins 01",
+     "type": "ruins",
+     "x": 12,
+     "y": 9,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 5,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 2,
+     "opacity": 1
+    },
+    {
+     "id": "2673205e-5e42-40a1-992d-73ddb14806fe",
+     "name": "Obstacles 01",
+     "type": "obstacle",
+     "x": 4,
+     "y": 14,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 1.5,
+     "opacity": 1
+    },
+    {
+     "id": "f9c892dd-47c7-4f7e-884a-5d066c56dadc",
+     "name": "Container 01",
+     "type": "container",
+     "x": 11,
+     "y": 14,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 2,
+     "opacity": 1
+    },
+    {
+     "id": "eff7c0c6-caa0-49b8-a2c6-78e1b28d3baf",
+     "name": "Platform 01",
+     "type": "platform",
+     "x": 18,
+     "y": 14,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 5,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 1,
+     "opacity": 1
+    },
+    {
+     "id": "d07750a4-9b62-4e3d-9b12-fe18bd775da3",
+     "name": "Wall 01",
+     "type": "wall",
+     "x": 4,
+     "y": 19,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 7,
+       "d": 2
+      }
+     ],
+     "floors": 1,
+     "height": 3,
+     "opacity": 1
+    },
+    {
+     "id": "90f96073-b250-4481-8d00-4c36be5a4e36",
+     "name": "Barrier 01",
+     "type": "barrier",
+     "x": 12,
+     "y": 19,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 6,
+       "d": 2
+      }
+     ],
+     "floors": 1,
+     "height": 1,
+     "opacity": 1,
+     "color": "#ff33aa"
+    },
+    {
+     "id": "7861ced3-f0e8-4b8d-8bd9-bf1354b587dd",
+     "name": "Roads 02",
+     "type": "road",
+     "x": 5,
+     "y": 9,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 6,
+       "d": 4
+      }
+     ],
+     "floors": 1,
+     "height": 0.25,
+     "opacity": 1
+    },
+    {
+     "id": "20d5b646-dd39-4a43-a176-45af8b880e1a",
+     "name": "Building 02",
+     "type": "building",
+     "x": 24,
+     "y": 23,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 5,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 3,
+     "opacity": 1
+    },
+    {
+     "id": "f6360e01-0e1c-41aa-8e47-af88f58ea0a8",
+     "name": "Building 03",
+     "type": "building",
+     "x": 29,
+     "y": 19,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 6,
+       "d": 4
+      }
+     ],
+     "floors": 1,
+     "height": 3,
+     "opacity": 1
+    },
+    {
+     "id": "9a9a7049-6302-4d86-b0f7-cad80ab98f72",
+     "name": "Building 04",
+     "type": "building",
+     "x": 1,
+     "y": 27,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 34,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 3,
+     "opacity": 1
+    },
+    {
+     "id": "82a95afc-ddd0-4e95-bf3d-7931a9f00e85",
+     "name": "Building 05",
+     "type": "building",
+     "x": 31.75,
+     "y": 30.5,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 4.25,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 3,
+     "opacity": 1
+    },
+    {
+     "id": "40eeb6ff-25be-47fb-84a0-5a3fa0300661",
+     "name": "Building 06",
+     "type": "building",
+     "x": 0,
+     "y": 0,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 5,
+       "d": 4
+      }
+     ],
+     "floors": 1,
+     "height": 3,
+     "opacity": 1
+    },
+    {
+     "id": "96f4d00b-14ac-4561-a7bf-612dbb12f3be",
+     "name": "Building 07",
+     "type": "building",
+     "x": 1,
+     "y": 23,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 3,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 3,
+     "opacity": 1
+    },
+    {
+     "id": "115f0dc1-7ff3-4618-9acf-f6b09c64dad6",
+     "name": "Platform 02",
+     "type": "platform",
+     "x": 24,
+     "y": 3,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 7,
+       "d": 5
+      }
+     ],
+     "floors": 1,
+     "height": 1,
+     "opacity": 1
+    },
+    {
+     "id": "959c2d64-8210-4433-a546-34cbaea37e8f",
+     "name": "Container 02",
+     "type": "container",
+     "x": 25,
+     "y": 4,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 3,
+       "d": 2
+      }
+     ],
+     "floors": 1,
+     "height": 2,
+     "opacity": 1
+    },
+    {
+     "id": "620c013a-d170-4c02-984c-426ef5481df9",
+     "name": "Building 08",
+     "type": "building",
+     "x": 24,
+     "y": 9,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "d": 3
+      }
+     ],
+     "floors": 1,
+     "height": 3,
+     "opacity": 1
+    },
+    {
+     "id": "e2cfbbfe-e15b-4dfc-9abe-9c3a8520cc7c",
+     "name": "Barrier 02",
+     "type": "barrier",
+     "x": 0,
+     "y": 31,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 6,
+       "d": 2
+      }
+     ],
+     "floors": 1,
+     "height": 1,
+     "opacity": 1
+    },
+    {
+     "id": "02bfe495-5607-4016-ad12-ec29a24d9d85",
+     "name": "Building 10",
+     "type": "building",
+     "x": 23,
+     "y": 18,
+     "parts": [
+      {
+       "x": -4,
+       "y": 0,
+       "w": 4,
+       "d": 3
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "d": 4
+      }
+     ],
+     "floors": 1,
+     "height": 3,
+     "opacity": 1
+    },
+    {
+     "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "name": "Building 01",
+     "type": "building",
+     "x": 4,
+     "y": 8,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 6,
+       "d": 4
+      }
+     ],
+     "floors": 2,
+     "height": 6,
+     "opacity": 1,
+     "color": "#65cbd1"
+    },
+    {
+     "id": "example.structure.scatter",
+     "name": "Test Scatter",
+     "type": "scatter",
+     "x": 7,
+     "y": 1,
+     "parts": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 2,
+       "d": 2
+      }
+     ],
+     "floors": 1,
+     "height": 0.75,
+     "opacity": 1
+    }
+   ],
+   "elements": [
+    {
+     "id": "e28c2517-4a86-4f9a-afb3-fbdf36758447",
+     "name": "Doorway",
+     "type": "doorway",
+     "parentId": "02bfe495-5607-4016-ad12-ec29a24d9d85",
+     "x": -4,
+     "y": 1.5,
+     "side": "west",
+     "floor": 1,
+     "width": 1
+    },
+    {
+     "id": "a99c125d-7f2a-440a-ad2a-0dae110b6559",
+     "name": "Doorway",
+     "type": "doorway",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 3.5,
+     "y": 4,
+     "side": "south",
+     "floor": 2,
+     "width": 1
+    },
+    {
+     "id": "c4c07240-1e1e-4d8b-9d3d-a35a5b43ab6c",
+     "name": "Window",
+     "type": "window",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 6,
+     "y": 1.5,
+     "side": "east",
+     "floor": 2,
+     "width": 1
+    },
+    {
+     "id": "10ee5b70-a439-4f0c-87f1-58780462d79e",
+     "name": "Wall",
+     "type": "wall",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 3,
+     "y": 2,
+     "side": "north",
+     "floor": 1,
+     "width": 3,
+     "placement": "interior"
+    },
+    {
+     "id": "7aa20046-2cf9-4fa6-895a-89e43d4d4d75",
+     "name": "Doorway",
+     "type": "doorway",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 3,
+     "y": 2,
+     "side": "north",
+     "floor": 1,
+     "width": 1,
+     "placement": "interior",
+     "wallId": "10ee5b70-a439-4f0c-87f1-58780462d79e"
+    },
+    {
+     "id": "c8cb7338-e799-4a3c-8efc-74e43bd1a64d",
+     "name": "Access point",
+     "type": "access",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 2.5,
+     "y": 0,
+     "side": "north",
+     "floor": 1,
+     "width": 1
+    },
+    {
+     "id": "c25fbca1-b6a4-4837-8a7d-161c00d8aafb",
+     "name": "Doorway",
+     "type": "doorway",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 6,
+     "y": 2.5,
+     "side": "east",
+     "floor": 1,
+     "width": 1
+    },
+    {
+     "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+     "name": "QA window",
+     "type": "window",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 1.5,
+     "y": 0,
+     "side": "north",
+     "floor": 2,
+     "width": 1
+    },
+    {
+     "id": "b66fb4f9-57e0-46b3-8ae6-b69262e8e89e",
+     "name": "Wall",
+     "type": "wall",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 0,
+     "y": 2.5,
+     "side": "west",
+     "floor": 1,
+     "width": 1
+    },
+    {
+     "id": "86a04b25-1f75-427c-8cb6-23ec1e27e0ff",
+     "name": "Window",
+     "type": "window",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 4,
+     "y": 2,
+     "side": "north",
+     "floor": 1,
+     "width": 1,
+     "placement": "interior",
+     "wallId": "10ee5b70-a439-4f0c-87f1-58780462d79e"
+    },
+    {
+     "id": "5586db15-dfaa-4d2f-afa3-422b511b996d",
+     "name": "Doorway",
+     "type": "doorway",
+     "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "x": 2,
+     "y": 2,
+     "side": "north",
+     "floor": 1,
+     "width": 1,
+     "placement": "interior",
+     "wallId": "10ee5b70-a439-4f0c-87f1-58780462d79e"
+    }
+   ],
+   "markers": [
+    {
+     "x": 30,
+     "y": 24,
+     "w": 1,
+     "d": 1,
+     "id": "28752213-cba6-49d3-a287-37221c00bc56",
+     "type": "terminal",
+     "name": "Terminal",
+     "color": "#61ddd9",
+     "notes": ""
+    },
+    {
+     "x": 16,
+     "y": 24,
+     "w": 1,
+     "d": 1,
+     "id": "c456c042-c672-43ae-b33c-ea0b25f27c99",
+     "type": "poi",
+     "name": "Point of interest",
+     "color": "#c9b6fa",
+     "notes": ""
+    },
+    {
+     "x": 8,
+     "y": 30,
+     "w": 3,
+     "d": 3,
+     "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+     "type": "objective",
+     "name": "Objective",
+     "color": "#ff9867",
+     "notes": ""
+    },
+    {
+     "x": 13,
+     "y": 31,
+     "w": 1,
+     "d": 1,
+     "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+     "type": "terminal",
+     "name": "Terminal",
+     "color": "#61ddd9",
+     "notes": "QA note 0001. QA note 0002. QA note 0003. QA note 0004. QA note 0005. QA note 0006. QA note 0007. QA note 0008. QA note 0009. QA note 0010. QA note 0011. QA note 0012. QA note 0013. QA note 0014. QA note 0015. QA note 0016. QA note 0017. QA note 0018. QA note 0019. QA note 0020. QA note 0021. QA note 0022. QA note 0023. QA note 0024. QA note 0025. QA note 0026. QA note 0027. QA note 0028. QA note 0029. QA note 0030. QA note 0031. QA note 0032. QA note 0033. QA note 0034. QA note 0035. QA note 0036. QA note 0037. QA note 0038. QA note 0039. QA note 0040. QA note 0041. QA note 0042. QA note 0043. QA note 0044. QA note 0045. QA note 0046. QA note 0047. QA note 0048. QA note 0049. QA note 0050. QA note 0051. QA note 0052. QA note 0053. QA note 0054. QA note 0055. QA note 0056. QA note 0057. QA note 0058. QA note 0059. QA note 0060. QA note 0061. QA note 0062. QA note 0063. QA note 0064. QA note 0065. QA note 0066. QA note 0067. QA note 0068. QA note 0069. QA note 0070. QA note 0071. QA note 0072. QA note 0073. QA note 0074. QA note 0075. QA note 0076. QA note 0077. QA note 0078. QA note 0079. QA note 0080. QA note 0081. QA note 0082. QA note 0083. QA note 0084. QA note 0085. QA note 0086. QA note 0087. QA note 0088. QA note 0089. QA note 0090. QA note 0091. QA note 0092. QA note 0093. QA note 0094. QA note 0095. QA note 0096. QA note 0097. QA note 0098. QA note 0099. QA note 0100. QA note 0101. QA note 0102. QA note 0103. QA note 0104. QA note 0105. QA note 0106. QA note 0107. QA note 0108. QA note 0109. QA note 0110. QA note 0111. QA note 0112. QA note 0113. QA note 0114. QA note 0115. QA note 0116. QA note 0117. QA note 0118. QA note 0119. QA note 0120. QA note 0121. QA note 0122. QA note 0123. QA note 0124. QA note 0125. QA note 0126. QA note 0127. QA note 0128. QA note 0129. QA note 0130. QA note 0131. QA note 0132. QA note 0133. QA note 0134. QA note 0135. QA note 0136. QA note 0137. QA note 0138. QA note 0139. QA note 0140. QA note 0141. QA note 0142. QA note 0143. QA note 0144. QA note 0145. QA note 0146. QA note 0147. QA note 0148. QA note 0149. QA note 0150. QA note 0151. QA note 0152. QA note 0153. QA note 0154. QA note 0155. QA note 0156. QA note 0157. QA note 0158. QA note 0159. QA note 0160. QA note 0161. QA note 0162. QA note 0163. QA note 0164. QA note 0165. QA note 0166. QA note 0167. QA note 0168. QA note 0169. QA note 0170. QA note 0171. QA note 0172. QA note 0173. QA note 0174. QA note 0175. QA note 0176. QA note 0177. QA note 0178. QA note 0179. QA note 0180. QA note 0181. QA note 0182. QA note 0183. QA note 0184. QA note 0185. QA note 0186. QA note 0187. QA note 0188. QA note 0189. QA note 0190. QA note 0191. QA note 0192. QA note 0193. QA note 0194. QA note 0195. QA note 0196. QA note 0197. QA note 0198. QA note 0199. QA note 0200. QA note 0201. QA note 0202. QA note 0203. QA note 0204. QA note 0205. QA note 0206. QA note 0207. QA note 0208. QA note 0209. QA note 0210. QA note 0211. QA note 0212. QA note 0213. QA note 0214. QA note 0215. QA note 0216. QA note 0217. QA note 0218. QA note 0219. QA note 0220. QA note 0221. QA note 0222. QA note 0223. QA note 0224. QA note 0225. QA note 0226. QA note 0227. QA note 0228. QA note 0229. QA note 0230. QA note 0231. QA note 0232. QA note 0233. QA note 0234. QA note 0235. QA note 0236. QA note 0237. QA note 0238. QA note 0239. QA note 0240. QA note 0241. QA note 0242. QA note 0243. QA note 0244. QA note 0245. QA note 0246. QA note 0247. QA note 0248. QA note 0249. QA note 0250. QA note 0251. QA note 0252. QA note 0253. QA note 0254. QA note 0255. QA note 0256. QA note 0257. QA note 0258. QA note 0259. QA note 0260. QA note 0261. QA note 0262. QA note 0263. QA note 0264. QA note 0265. QA note 0266. QA note 0267. QA note 0268. QA note 0269. QA note 0270. QA note 0271. QA note 0272. QA note 0273. QA note 0274. QA note 0275. QA note 0276. QA note 0277. QA note 0278. QA note 0279. QA note 0280. QA note 0281. QA note 0282. QA note 0283. QA note 0284. QA note 0285. 0123456789"
+    },
+    {
+     "x": 15,
+     "y": 31,
+     "w": 1,
+     "d": 1,
+     "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+     "type": "poi",
+     "name": "Point of interest",
+     "color": "#c9b6fa",
+     "notes": ""
+    },
+    {
+     "x": 20,
+     "y": 30,
+     "w": 5,
+     "d": 3,
+     "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+     "type": "deployment",
+     "name": "Deployment zone",
+     "color": "#82c9ab",
+     "notes": ""
+    },
+    {
+     "x": 16,
+     "y": 34,
+     "w": 1,
+     "d": 1,
+     "id": "684ebbf0-ef2a-45f9-9da9-c68155deac06",
+     "type": "poi",
+     "name": "POI copy edited",
+     "color": "#c9b6fa",
+     "notes": ""
+    },
+    {
+     "id": "example.marker.loot",
+     "name": "Test Loot cache",
+     "type": "loot",
+     "x": 12,
+     "y": 35,
+     "w": 1,
+     "d": 1,
+     "color": "#d4dc83",
+     "notes": "UI test example"
+    }
+   ]
+  },
+  "scene": {
+   "schema": "wargame.scene",
+   "version": 1,
+   "unit_system": "inches",
+   "handedness": "right",
+   "up_axis": "z",
+   "dimensions": {
+    "width": 36,
+    "depth": 36,
+    "height": 18
+   },
+   "terrain": [
+    {
+     "id": "ac6003c5-961a-4023-987b-90ba9b4cf014",
+     "position": {
+      "x": 8,
+      "y": 5.5,
+      "z": 0.125
+     },
+     "extents": {
+      "x": 6,
+      "y": 3,
+      "z": 0.25
+     },
+     "tags": [
+      "structure",
+      "road"
+     ],
+     "metadata": {
+      "source": {
+       "id": "ac6003c5-961a-4023-987b-90ba9b4cf014",
+       "name": "Roads 01",
+       "type": "road",
+       "x": 5,
+       "y": 4,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 6,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 0.25,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "a85694c0-5875-406c-b896-468c3b17b759",
+     "position": {
+      "x": 14.5,
+      "y": 5.5,
+      "z": 0.125
+     },
+     "extents": {
+      "x": 5,
+      "y": 3,
+      "z": 0.25
+     },
+     "tags": [
+      "structure",
+      "water"
+     ],
+     "metadata": {
+      "source": {
+       "id": "a85694c0-5875-406c-b896-468c3b17b759",
+       "name": "Rivers / lakes 01",
+       "type": "water",
+       "x": 12,
+       "y": 4,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 5,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 0.25,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "ad210888-7654-4b2b-bcc2-b2357fd00bc8",
+     "position": {
+      "x": 21,
+      "y": 6,
+      "z": 0.25
+     },
+     "extents": {
+      "x": 4,
+      "y": 4,
+      "z": 0.5
+     },
+     "tags": [
+      "structure",
+      "woods"
+     ],
+     "metadata": {
+      "source": {
+       "id": "ad210888-7654-4b2b-bcc2-b2357fd00bc8",
+       "name": "Woods 01",
+       "type": "woods",
+       "x": 19,
+       "y": 4,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 4,
+         "d": 4
+        }
+       ],
+       "floors": 1,
+       "height": 0.5,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "circle",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "d": 4
+       }
+      ]
+     }
+    },
+    {
+     "id": "629abf76-80c5-4530-a2ec-ccd9b1192d5c",
+     "position": {
+      "x": 14.5,
+      "y": 10.5,
+      "z": 1
+     },
+     "extents": {
+      "x": 5,
+      "y": 3,
+      "z": 2
+     },
+     "tags": [
+      "structure",
+      "ruins"
+     ],
+     "metadata": {
+      "source": {
+       "id": "629abf76-80c5-4530-a2ec-ccd9b1192d5c",
+       "name": "Ruins 01",
+       "type": "ruins",
+       "x": 12,
+       "y": 9,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 5,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 2,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "2673205e-5e42-40a1-992d-73ddb14806fe",
+     "position": {
+      "x": 6,
+      "y": 15.5,
+      "z": 0.75
+     },
+     "extents": {
+      "x": 4,
+      "y": 3,
+      "z": 1.5
+     },
+     "tags": [
+      "structure",
+      "obstacle"
+     ],
+     "metadata": {
+      "source": {
+       "id": "2673205e-5e42-40a1-992d-73ddb14806fe",
+       "name": "Obstacles 01",
+       "type": "obstacle",
+       "x": 4,
+       "y": 14,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 4,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 1.5,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "f9c892dd-47c7-4f7e-884a-5d066c56dadc",
+     "position": {
+      "x": 13,
+      "y": 15.5,
+      "z": 1
+     },
+     "extents": {
+      "x": 4,
+      "y": 3,
+      "z": 2
+     },
+     "tags": [
+      "structure",
+      "container"
+     ],
+     "metadata": {
+      "source": {
+       "id": "f9c892dd-47c7-4f7e-884a-5d066c56dadc",
+       "name": "Container 01",
+       "type": "container",
+       "x": 11,
+       "y": 14,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 4,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 2,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "eff7c0c6-caa0-49b8-a2c6-78e1b28d3baf",
+     "position": {
+      "x": 20.5,
+      "y": 15.5,
+      "z": 0.5
+     },
+     "extents": {
+      "x": 5,
+      "y": 3,
+      "z": 1
+     },
+     "tags": [
+      "structure",
+      "platform"
+     ],
+     "metadata": {
+      "source": {
+       "id": "eff7c0c6-caa0-49b8-a2c6-78e1b28d3baf",
+       "name": "Platform 01",
+       "type": "platform",
+       "x": 18,
+       "y": 14,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 5,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 1,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "d07750a4-9b62-4e3d-9b12-fe18bd775da3",
+     "position": {
+      "x": 7.5,
+      "y": 20,
+      "z": 1.5
+     },
+     "extents": {
+      "x": 7,
+      "y": 2,
+      "z": 3
+     },
+     "tags": [
+      "structure",
+      "wall"
+     ],
+     "metadata": {
+      "source": {
+       "id": "d07750a4-9b62-4e3d-9b12-fe18bd775da3",
+       "name": "Wall 01",
+       "type": "wall",
+       "x": 4,
+       "y": 19,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 7,
+         "d": 2
+        }
+       ],
+       "floors": 1,
+       "height": 3,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 7,
+        "d": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "90f96073-b250-4481-8d00-4c36be5a4e36",
+     "position": {
+      "x": 15,
+      "y": 20,
+      "z": 0.5
+     },
+     "extents": {
+      "x": 6,
+      "y": 2,
+      "z": 1
+     },
+     "tags": [
+      "structure",
+      "barrier"
+     ],
+     "metadata": {
+      "source": {
+       "id": "90f96073-b250-4481-8d00-4c36be5a4e36",
+       "name": "Barrier 01",
+       "type": "barrier",
+       "x": 12,
+       "y": 19,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 6,
+         "d": 2
+        }
+       ],
+       "floors": 1,
+       "height": 1,
+       "opacity": 1,
+       "color": "#ff33aa"
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "d": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "7861ced3-f0e8-4b8d-8bd9-bf1354b587dd",
+     "position": {
+      "x": 8,
+      "y": 11,
+      "z": 0.125
+     },
+     "extents": {
+      "x": 6,
+      "y": 4,
+      "z": 0.25
+     },
+     "tags": [
+      "structure",
+      "road"
+     ],
+     "metadata": {
+      "source": {
+       "id": "7861ced3-f0e8-4b8d-8bd9-bf1354b587dd",
+       "name": "Roads 02",
+       "type": "road",
+       "x": 5,
+       "y": 9,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 6,
+         "d": 4
+        }
+       ],
+       "floors": 1,
+       "height": 0.25,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "d": 4
+       }
+      ]
+     }
+    },
+    {
+     "id": "20d5b646-dd39-4a43-a176-45af8b880e1a",
+     "position": {
+      "x": 26.5,
+      "y": 24.5,
+      "z": 1.5
+     },
+     "extents": {
+      "x": 5,
+      "y": 3,
+      "z": 3
+     },
+     "tags": [
+      "structure",
+      "building"
+     ],
+     "metadata": {
+      "source": {
+       "id": "20d5b646-dd39-4a43-a176-45af8b880e1a",
+       "name": "Building 02",
+       "type": "building",
+       "x": 24,
+       "y": 23,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 5,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 3,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "f6360e01-0e1c-41aa-8e47-af88f58ea0a8",
+     "position": {
+      "x": 32,
+      "y": 21,
+      "z": 1.5
+     },
+     "extents": {
+      "x": 6,
+      "y": 4,
+      "z": 3
+     },
+     "tags": [
+      "structure",
+      "building"
+     ],
+     "metadata": {
+      "source": {
+       "id": "f6360e01-0e1c-41aa-8e47-af88f58ea0a8",
+       "name": "Building 03",
+       "type": "building",
+       "x": 29,
+       "y": 19,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 6,
+         "d": 4
+        }
+       ],
+       "floors": 1,
+       "height": 3,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "d": 4
+       }
+      ]
+     }
+    },
+    {
+     "id": "9a9a7049-6302-4d86-b0f7-cad80ab98f72",
+     "position": {
+      "x": 18,
+      "y": 28.5,
+      "z": 1.5
+     },
+     "extents": {
+      "x": 34,
+      "y": 3,
+      "z": 3
+     },
+     "tags": [
+      "structure",
+      "building"
+     ],
+     "metadata": {
+      "source": {
+       "id": "9a9a7049-6302-4d86-b0f7-cad80ab98f72",
+       "name": "Building 04",
+       "type": "building",
+       "x": 1,
+       "y": 27,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 34,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 3,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "82a95afc-ddd0-4e95-bf3d-7931a9f00e85",
+     "position": {
+      "x": 33.875,
+      "y": 32,
+      "z": 1.5
+     },
+     "extents": {
+      "x": 4.25,
+      "y": 3,
+      "z": 3
+     },
+     "tags": [
+      "structure",
+      "building"
+     ],
+     "metadata": {
+      "source": {
+       "id": "82a95afc-ddd0-4e95-bf3d-7931a9f00e85",
+       "name": "Building 05",
+       "type": "building",
+       "x": 31.75,
+       "y": 30.5,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 4.25,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 3,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 4.25,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "40eeb6ff-25be-47fb-84a0-5a3fa0300661",
+     "position": {
+      "x": 2.5,
+      "y": 2,
+      "z": 1.5
+     },
+     "extents": {
+      "x": 5,
+      "y": 4,
+      "z": 3
+     },
+     "tags": [
+      "structure",
+      "building"
+     ],
+     "metadata": {
+      "source": {
+       "id": "40eeb6ff-25be-47fb-84a0-5a3fa0300661",
+       "name": "Building 06",
+       "type": "building",
+       "x": 0,
+       "y": 0,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 5,
+         "d": 4
+        }
+       ],
+       "floors": 1,
+       "height": 3,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "d": 4
+       }
+      ]
+     }
+    },
+    {
+     "id": "96f4d00b-14ac-4561-a7bf-612dbb12f3be",
+     "position": {
+      "x": 2.5,
+      "y": 24.5,
+      "z": 1.5
+     },
+     "extents": {
+      "x": 3,
+      "y": 3,
+      "z": 3
+     },
+     "tags": [
+      "structure",
+      "building"
+     ],
+     "metadata": {
+      "source": {
+       "id": "96f4d00b-14ac-4561-a7bf-612dbb12f3be",
+       "name": "Building 07",
+       "type": "building",
+       "x": 1,
+       "y": 23,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 3,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 3,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "115f0dc1-7ff3-4618-9acf-f6b09c64dad6",
+     "position": {
+      "x": 27.5,
+      "y": 5.5,
+      "z": 0.5
+     },
+     "extents": {
+      "x": 7,
+      "y": 5,
+      "z": 1
+     },
+     "tags": [
+      "structure",
+      "platform"
+     ],
+     "metadata": {
+      "source": {
+       "id": "115f0dc1-7ff3-4618-9acf-f6b09c64dad6",
+       "name": "Platform 02",
+       "type": "platform",
+       "x": 24,
+       "y": 3,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 7,
+         "d": 5
+        }
+       ],
+       "floors": 1,
+       "height": 1,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 7,
+        "d": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "959c2d64-8210-4433-a546-34cbaea37e8f",
+     "position": {
+      "x": 26.5,
+      "y": 5,
+      "z": 2
+     },
+     "extents": {
+      "x": 3,
+      "y": 2,
+      "z": 2
+     },
+     "tags": [
+      "structure",
+      "container"
+     ],
+     "metadata": {
+      "source": {
+       "id": "959c2d64-8210-4433-a546-34cbaea37e8f",
+       "name": "Container 02",
+       "type": "container",
+       "x": 25,
+       "y": 4,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 3,
+         "d": 2
+        }
+       ],
+       "floors": 1,
+       "height": 2,
+       "opacity": 1
+      },
+      "baseElevation": 1,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "d": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "620c013a-d170-4c02-984c-426ef5481df9",
+     "position": {
+      "x": 26,
+      "y": 10.5,
+      "z": 1.5
+     },
+     "extents": {
+      "x": 4,
+      "y": 3,
+      "z": 3
+     },
+     "tags": [
+      "structure",
+      "building"
+     ],
+     "metadata": {
+      "source": {
+       "id": "620c013a-d170-4c02-984c-426ef5481df9",
+       "name": "Building 08",
+       "type": "building",
+       "x": 24,
+       "y": 9,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 4,
+         "d": 3
+        }
+       ],
+       "floors": 1,
+       "height": 3,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "d": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "e2cfbbfe-e15b-4dfc-9abe-9c3a8520cc7c",
+     "position": {
+      "x": 3,
+      "y": 32,
+      "z": 0.5
+     },
+     "extents": {
+      "x": 6,
+      "y": 2,
+      "z": 1
+     },
+     "tags": [
+      "structure",
+      "barrier"
+     ],
+     "metadata": {
+      "source": {
+       "id": "e2cfbbfe-e15b-4dfc-9abe-9c3a8520cc7c",
+       "name": "Barrier 02",
+       "type": "barrier",
+       "x": 0,
+       "y": 31,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 6,
+         "d": 2
+        }
+       ],
+       "floors": 1,
+       "height": 1,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "d": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "02bfe495-5607-4016-ad12-ec29a24d9d85",
+     "position": {
+      "x": 23,
+      "y": 20,
+      "z": 1.5
+     },
+     "extents": {
+      "x": 8,
+      "y": 4,
+      "z": 3
+     },
+     "tags": [
+      "structure",
+      "building"
+     ],
+     "metadata": {
+      "source": {
+       "id": "02bfe495-5607-4016-ad12-ec29a24d9d85",
+       "name": "Building 10",
+       "type": "building",
+       "x": 23,
+       "y": 18,
+       "parts": [
+        {
+         "x": -4,
+         "y": 0,
+         "w": 4,
+         "d": 3
+        },
+        {
+         "x": 0,
+         "y": 0,
+         "w": 4,
+         "d": 4
+        }
+       ],
+       "floors": 1,
+       "height": 3,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": -4,
+        "y": 0,
+        "w": 4,
+        "d": 3
+       },
+       {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "d": 4
+       }
+      ]
+     }
+    },
+    {
+     "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+     "position": {
+      "x": 7,
+      "y": 10,
+      "z": 3
+     },
+     "extents": {
+      "x": 6,
+      "y": 4,
+      "z": 6
+     },
+     "tags": [
+      "structure",
+      "building"
+     ],
+     "metadata": {
+      "source": {
+       "id": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "name": "Building 01",
+       "type": "building",
+       "x": 4,
+       "y": 8,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 6,
+         "d": 4
+        }
+       ],
+       "floors": 2,
+       "height": 6,
+       "opacity": 1,
+       "color": "#65cbd1"
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "d": 4
+       }
+      ]
+     }
+    },
+    {
+     "id": "example.structure.scatter",
+     "position": {
+      "x": 8,
+      "y": 2,
+      "z": 0.375
+     },
+     "extents": {
+      "x": 2,
+      "y": 2,
+      "z": 0.75
+     },
+     "tags": [
+      "structure",
+      "scatter"
+     ],
+     "metadata": {
+      "source": {
+       "id": "example.structure.scatter",
+       "name": "Test Scatter",
+       "type": "scatter",
+       "x": 7,
+       "y": 1,
+       "parts": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 2,
+         "d": 2
+        }
+       ],
+       "floors": 1,
+       "height": 0.75,
+       "opacity": 1
+      },
+      "baseElevation": 0,
+      "shape": "rect_union",
+      "parts": [
+       {
+        "x": 0,
+        "y": 0,
+        "w": 2,
+        "d": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "e28c2517-4a86-4f9a-afb3-fbdf36758447",
+     "position": {
+      "x": 19,
+      "y": 19.5,
+      "z": 0.8
+     },
+     "extents": {
+      "x": 0.14,
+      "y": 1,
+      "z": 1.6
+     },
+     "tags": [
+      "element",
+      "doorway"
+     ],
+     "metadata": {
+      "source": {
+       "id": "e28c2517-4a86-4f9a-afb3-fbdf36758447",
+       "name": "Doorway",
+       "type": "doorway",
+       "parentId": "02bfe495-5607-4016-ad12-ec29a24d9d85",
+       "x": -4,
+       "y": 1.5,
+       "side": "west",
+       "floor": 1,
+       "width": 1
+      },
+      "anchor": {
+       "x": 19,
+       "y": 19.5
+      },
+      "parentId": "02bfe495-5607-4016-ad12-ec29a24d9d85",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "a99c125d-7f2a-440a-ad2a-0dae110b6559",
+     "position": {
+      "x": 7.5,
+      "y": 12,
+      "z": 3.8
+     },
+     "extents": {
+      "x": 1,
+      "y": 0.14,
+      "z": 1.6
+     },
+     "tags": [
+      "element",
+      "doorway"
+     ],
+     "metadata": {
+      "source": {
+       "id": "a99c125d-7f2a-440a-ad2a-0dae110b6559",
+       "name": "Doorway",
+       "type": "doorway",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 3.5,
+       "y": 4,
+       "side": "south",
+       "floor": 2,
+       "width": 1
+      },
+      "anchor": {
+       "x": 7.5,
+       "y": 12
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "c4c07240-1e1e-4d8b-9d3d-a35a5b43ab6c",
+     "position": {
+      "x": 10,
+      "y": 9.5,
+      "z": 4.65
+     },
+     "extents": {
+      "x": 0.14,
+      "y": 1,
+      "z": 0.65
+     },
+     "tags": [
+      "element",
+      "window"
+     ],
+     "metadata": {
+      "source": {
+       "id": "c4c07240-1e1e-4d8b-9d3d-a35a5b43ab6c",
+       "name": "Window",
+       "type": "window",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 6,
+       "y": 1.5,
+       "side": "east",
+       "floor": 2,
+       "width": 1
+      },
+      "anchor": {
+       "x": 10,
+       "y": 9.5
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "10ee5b70-a439-4f0c-87f1-58780462d79e",
+     "position": {
+      "x": 7,
+      "y": 10,
+      "z": 1.35
+     },
+     "extents": {
+      "x": 3,
+      "y": 0.22,
+      "z": 2.7
+     },
+     "tags": [
+      "element",
+      "wall"
+     ],
+     "metadata": {
+      "source": {
+       "id": "10ee5b70-a439-4f0c-87f1-58780462d79e",
+       "name": "Wall",
+       "type": "wall",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 3,
+       "y": 2,
+       "side": "north",
+       "floor": 1,
+       "width": 3,
+       "placement": "interior"
+      },
+      "anchor": {
+       "x": 7,
+       "y": 10
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "7aa20046-2cf9-4fa6-895a-89e43d4d4d75",
+     "position": {
+      "x": 7,
+      "y": 10,
+      "z": 0.8
+     },
+     "extents": {
+      "x": 1,
+      "y": 0.14,
+      "z": 1.6
+     },
+     "tags": [
+      "element",
+      "doorway"
+     ],
+     "metadata": {
+      "source": {
+       "id": "7aa20046-2cf9-4fa6-895a-89e43d4d4d75",
+       "name": "Doorway",
+       "type": "doorway",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 3,
+       "y": 2,
+       "side": "north",
+       "floor": 1,
+       "width": 1,
+       "placement": "interior",
+       "wallId": "10ee5b70-a439-4f0c-87f1-58780462d79e"
+      },
+      "anchor": {
+       "x": 7,
+       "y": 10
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "c8cb7338-e799-4a3c-8efc-74e43bd1a64d",
+     "position": {
+      "x": 6.5,
+      "y": 8,
+      "z": 0.8
+     },
+     "extents": {
+      "x": 1,
+      "y": 0.14,
+      "z": 1.6
+     },
+     "tags": [
+      "element",
+      "access"
+     ],
+     "metadata": {
+      "source": {
+       "id": "c8cb7338-e799-4a3c-8efc-74e43bd1a64d",
+       "name": "Access point",
+       "type": "access",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 2.5,
+       "y": 0,
+       "side": "north",
+       "floor": 1,
+       "width": 1
+      },
+      "anchor": {
+       "x": 6.5,
+       "y": 8
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "c25fbca1-b6a4-4837-8a7d-161c00d8aafb",
+     "position": {
+      "x": 10,
+      "y": 10.5,
+      "z": 0.8
+     },
+     "extents": {
+      "x": 0.14,
+      "y": 1,
+      "z": 1.6
+     },
+     "tags": [
+      "element",
+      "doorway"
+     ],
+     "metadata": {
+      "source": {
+       "id": "c25fbca1-b6a4-4837-8a7d-161c00d8aafb",
+       "name": "Doorway",
+       "type": "doorway",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 6,
+       "y": 2.5,
+       "side": "east",
+       "floor": 1,
+       "width": 1
+      },
+      "anchor": {
+       "x": 10,
+       "y": 10.5
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+     "position": {
+      "x": 5.5,
+      "y": 8,
+      "z": 4.65
+     },
+     "extents": {
+      "x": 1,
+      "y": 0.14,
+      "z": 0.65
+     },
+     "tags": [
+      "element",
+      "window"
+     ],
+     "metadata": {
+      "source": {
+       "id": "3c7b22ce-78e7-4514-853e-5201fe2a8792",
+       "name": "QA window",
+       "type": "window",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 1.5,
+       "y": 0,
+       "side": "north",
+       "floor": 2,
+       "width": 1
+      },
+      "anchor": {
+       "x": 5.5,
+       "y": 8
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "b66fb4f9-57e0-46b3-8ae6-b69262e8e89e",
+     "position": {
+      "x": 4,
+      "y": 10.5,
+      "z": 1.35
+     },
+     "extents": {
+      "x": 0.22,
+      "y": 1,
+      "z": 2.7
+     },
+     "tags": [
+      "element",
+      "wall"
+     ],
+     "metadata": {
+      "source": {
+       "id": "b66fb4f9-57e0-46b3-8ae6-b69262e8e89e",
+       "name": "Wall",
+       "type": "wall",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 0,
+       "y": 2.5,
+       "side": "west",
+       "floor": 1,
+       "width": 1
+      },
+      "anchor": {
+       "x": 4,
+       "y": 10.5
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "86a04b25-1f75-427c-8cb6-23ec1e27e0ff",
+     "position": {
+      "x": 8,
+      "y": 10,
+      "z": 1.6500000000000001
+     },
+     "extents": {
+      "x": 1,
+      "y": 0.14,
+      "z": 0.65
+     },
+     "tags": [
+      "element",
+      "window"
+     ],
+     "metadata": {
+      "source": {
+       "id": "86a04b25-1f75-427c-8cb6-23ec1e27e0ff",
+       "name": "Window",
+       "type": "window",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 4,
+       "y": 2,
+       "side": "north",
+       "floor": 1,
+       "width": 1,
+       "placement": "interior",
+       "wallId": "10ee5b70-a439-4f0c-87f1-58780462d79e"
+      },
+      "anchor": {
+       "x": 8,
+       "y": 10
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    },
+    {
+     "id": "5586db15-dfaa-4d2f-afa3-422b511b996d",
+     "position": {
+      "x": 6,
+      "y": 10,
+      "z": 0.8
+     },
+     "extents": {
+      "x": 1,
+      "y": 0.14,
+      "z": 1.6
+     },
+     "tags": [
+      "element",
+      "doorway"
+     ],
+     "metadata": {
+      "source": {
+       "id": "5586db15-dfaa-4d2f-afa3-422b511b996d",
+       "name": "Doorway",
+       "type": "doorway",
+       "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+       "x": 2,
+       "y": 2,
+       "side": "north",
+       "floor": 1,
+       "width": 1,
+       "placement": "interior",
+       "wallId": "10ee5b70-a439-4f0c-87f1-58780462d79e"
+      },
+      "anchor": {
+       "x": 6,
+       "y": 10
+      },
+      "parentId": "cc9aba0e-25c7-4bcf-a7bb-16cc03668861",
+      "shape": "attached_element"
+     }
+    }
+   ],
+   "units": [],
+   "spawn_zones": [
+    {
+     "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+     "position": {
+      "x": 22.5,
+      "y": 31.5,
+      "z": 0.05
+     },
+     "extents": {
+      "x": 5,
+      "y": 3,
+      "z": 0.1
+     },
+     "tags": [
+      "marker",
+      "deployment"
+     ],
+     "metadata": {
+      "source": {
+       "x": 20,
+       "y": 30,
+       "w": 5,
+       "d": 3,
+       "id": "3f5112d4-02ca-40ec-8a17-02d71196cd70",
+       "type": "deployment",
+       "name": "Deployment zone",
+       "color": "#82c9ab",
+       "notes": ""
+      },
+      "shape": "rectangle"
+     }
+    }
+   ],
+   "objectives": [
+    {
+     "id": "28752213-cba6-49d3-a287-37221c00bc56",
+     "position": {
+      "x": 30.5,
+      "y": 24.5,
+      "z": 0.05
+     },
+     "extents": {
+      "x": 1,
+      "y": 1,
+      "z": 0.1
+     },
+     "tags": [
+      "marker",
+      "terminal"
+     ],
+     "metadata": {
+      "source": {
+       "x": 30,
+       "y": 24,
+       "w": 1,
+       "d": 1,
+       "id": "28752213-cba6-49d3-a287-37221c00bc56",
+       "type": "terminal",
+       "name": "Terminal",
+       "color": "#61ddd9",
+       "notes": ""
+      },
+      "shape": "rectangle"
+     }
+    },
+    {
+     "id": "c456c042-c672-43ae-b33c-ea0b25f27c99",
+     "position": {
+      "x": 16.5,
+      "y": 24.5,
+      "z": 0.05
+     },
+     "extents": {
+      "x": 1,
+      "y": 1,
+      "z": 0.1
+     },
+     "tags": [
+      "marker",
+      "poi"
+     ],
+     "metadata": {
+      "source": {
+       "x": 16,
+       "y": 24,
+       "w": 1,
+       "d": 1,
+       "id": "c456c042-c672-43ae-b33c-ea0b25f27c99",
+       "type": "poi",
+       "name": "Point of interest",
+       "color": "#c9b6fa",
+       "notes": ""
+      },
+      "shape": "rectangle"
+     }
+    },
+    {
+     "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+     "position": {
+      "x": 9.5,
+      "y": 31.5,
+      "z": 0.05
+     },
+     "extents": {
+      "x": 3,
+      "y": 3,
+      "z": 0.1
+     },
+     "tags": [
+      "marker",
+      "objective"
+     ],
+     "metadata": {
+      "source": {
+       "x": 8,
+       "y": 30,
+       "w": 3,
+       "d": 3,
+       "id": "a943e2a9-1bf1-4dad-9aaa-e42094539dc7",
+       "type": "objective",
+       "name": "Objective",
+       "color": "#ff9867",
+       "notes": ""
+      },
+      "shape": "circle"
+     }
+    },
+    {
+     "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+     "position": {
+      "x": 13.5,
+      "y": 31.5,
+      "z": 0.05
+     },
+     "extents": {
+      "x": 1,
+      "y": 1,
+      "z": 0.1
+     },
+     "tags": [
+      "marker",
+      "terminal"
+     ],
+     "metadata": {
+      "source": {
+       "x": 13,
+       "y": 31,
+       "w": 1,
+       "d": 1,
+       "id": "f16ef653-973d-4cf1-a5ab-29737a4f3a18",
+       "type": "terminal",
+       "name": "Terminal",
+       "color": "#61ddd9",
+       "notes": "QA note 0001. QA note 0002. QA note 0003. QA note 0004. QA note 0005. QA note 0006. QA note 0007. QA note 0008. QA note 0009. QA note 0010. QA note 0011. QA note 0012. QA note 0013. QA note 0014. QA note 0015. QA note 0016. QA note 0017. QA note 0018. QA note 0019. QA note 0020. QA note 0021. QA note 0022. QA note 0023. QA note 0024. QA note 0025. QA note 0026. QA note 0027. QA note 0028. QA note 0029. QA note 0030. QA note 0031. QA note 0032. QA note 0033. QA note 0034. QA note 0035. QA note 0036. QA note 0037. QA note 0038. QA note 0039. QA note 0040. QA note 0041. QA note 0042. QA note 0043. QA note 0044. QA note 0045. QA note 0046. QA note 0047. QA note 0048. QA note 0049. QA note 0050. QA note 0051. QA note 0052. QA note 0053. QA note 0054. QA note 0055. QA note 0056. QA note 0057. QA note 0058. QA note 0059. QA note 0060. QA note 0061. QA note 0062. QA note 0063. QA note 0064. QA note 0065. QA note 0066. QA note 0067. QA note 0068. QA note 0069. QA note 0070. QA note 0071. QA note 0072. QA note 0073. QA note 0074. QA note 0075. QA note 0076. QA note 0077. QA note 0078. QA note 0079. QA note 0080. QA note 0081. QA note 0082. QA note 0083. QA note 0084. QA note 0085. QA note 0086. QA note 0087. QA note 0088. QA note 0089. QA note 0090. QA note 0091. QA note 0092. QA note 0093. QA note 0094. QA note 0095. QA note 0096. QA note 0097. QA note 0098. QA note 0099. QA note 0100. QA note 0101. QA note 0102. QA note 0103. QA note 0104. QA note 0105. QA note 0106. QA note 0107. QA note 0108. QA note 0109. QA note 0110. QA note 0111. QA note 0112. QA note 0113. QA note 0114. QA note 0115. QA note 0116. QA note 0117. QA note 0118. QA note 0119. QA note 0120. QA note 0121. QA note 0122. QA note 0123. QA note 0124. QA note 0125. QA note 0126. QA note 0127. QA note 0128. QA note 0129. QA note 0130. QA note 0131. QA note 0132. QA note 0133. QA note 0134. QA note 0135. QA note 0136. QA note 0137. QA note 0138. QA note 0139. QA note 0140. QA note 0141. QA note 0142. QA note 0143. QA note 0144. QA note 0145. QA note 0146. QA note 0147. QA note 0148. QA note 0149. QA note 0150. QA note 0151. QA note 0152. QA note 0153. QA note 0154. QA note 0155. QA note 0156. QA note 0157. QA note 0158. QA note 0159. QA note 0160. QA note 0161. QA note 0162. QA note 0163. QA note 0164. QA note 0165. QA note 0166. QA note 0167. QA note 0168. QA note 0169. QA note 0170. QA note 0171. QA note 0172. QA note 0173. QA note 0174. QA note 0175. QA note 0176. QA note 0177. QA note 0178. QA note 0179. QA note 0180. QA note 0181. QA note 0182. QA note 0183. QA note 0184. QA note 0185. QA note 0186. QA note 0187. QA note 0188. QA note 0189. QA note 0190. QA note 0191. QA note 0192. QA note 0193. QA note 0194. QA note 0195. QA note 0196. QA note 0197. QA note 0198. QA note 0199. QA note 0200. QA note 0201. QA note 0202. QA note 0203. QA note 0204. QA note 0205. QA note 0206. QA note 0207. QA note 0208. QA note 0209. QA note 0210. QA note 0211. QA note 0212. QA note 0213. QA note 0214. QA note 0215. QA note 0216. QA note 0217. QA note 0218. QA note 0219. QA note 0220. QA note 0221. QA note 0222. QA note 0223. QA note 0224. QA note 0225. QA note 0226. QA note 0227. QA note 0228. QA note 0229. QA note 0230. QA note 0231. QA note 0232. QA note 0233. QA note 0234. QA note 0235. QA note 0236. QA note 0237. QA note 0238. QA note 0239. QA note 0240. QA note 0241. QA note 0242. QA note 0243. QA note 0244. QA note 0245. QA note 0246. QA note 0247. QA note 0248. QA note 0249. QA note 0250. QA note 0251. QA note 0252. QA note 0253. QA note 0254. QA note 0255. QA note 0256. QA note 0257. QA note 0258. QA note 0259. QA note 0260. QA note 0261. QA note 0262. QA note 0263. QA note 0264. QA note 0265. QA note 0266. QA note 0267. QA note 0268. QA note 0269. QA note 0270. QA note 0271. QA note 0272. QA note 0273. QA note 0274. QA note 0275. QA note 0276. QA note 0277. QA note 0278. QA note 0279. QA note 0280. QA note 0281. QA note 0282. QA note 0283. QA note 0284. QA note 0285. 0123456789"
+      },
+      "shape": "rectangle"
+     }
+    },
+    {
+     "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+     "position": {
+      "x": 15.5,
+      "y": 31.5,
+      "z": 0.05
+     },
+     "extents": {
+      "x": 1,
+      "y": 1,
+      "z": 0.1
+     },
+     "tags": [
+      "marker",
+      "poi"
+     ],
+     "metadata": {
+      "source": {
+       "x": 15,
+       "y": 31,
+       "w": 1,
+       "d": 1,
+       "id": "bf9910e4-d483-4a46-9b86-70f3248a2d70",
+       "type": "poi",
+       "name": "Point of interest",
+       "color": "#c9b6fa",
+       "notes": ""
+      },
+      "shape": "rectangle"
+     }
+    },
+    {
+     "id": "684ebbf0-ef2a-45f9-9da9-c68155deac06",
+     "position": {
+      "x": 16.5,
+      "y": 34.5,
+      "z": 0.05
+     },
+     "extents": {
+      "x": 1,
+      "y": 1,
+      "z": 0.1
+     },
+     "tags": [
+      "marker",
+      "poi"
+     ],
+     "metadata": {
+      "source": {
+       "x": 16,
+       "y": 34,
+       "w": 1,
+       "d": 1,
+       "id": "684ebbf0-ef2a-45f9-9da9-c68155deac06",
+       "type": "poi",
+       "name": "POI copy edited",
+       "color": "#c9b6fa",
+       "notes": ""
+      },
+      "shape": "rectangle"
+     }
+    },
+    {
+     "id": "example.marker.loot",
+     "position": {
+      "x": 12.5,
+      "y": 35.5,
+      "z": 0.05
+     },
+     "extents": {
+      "x": 1,
+      "y": 1,
+      "z": 0.1
+     },
+     "tags": [
+      "marker",
+      "loot"
+     ],
+     "metadata": {
+      "source": {
+       "id": "example.marker.loot",
+       "name": "Test Loot cache",
+       "type": "loot",
+       "x": 12,
+       "y": 35,
+       "w": 1,
+       "d": 1,
+       "color": "#d4dc83",
+       "notes": "UI test example"
+      },
+      "shape": "rectangle"
+     }
+    }
+   ]
+  }
+ },
+ "spec": {
+  "dice": {
+   "count": 3,
+   "mode": "sum",
+   "sides": 6
+  },
+  "effects": {
+   "explode_max": false,
+   "reroll_ones": false
+  },
+  "modifier": 1,
+  "target": {
+   "op": ">=",
+   "value": 10
+  }
+ },
+ "seed": 42,
+ "result": {
+  "audit": {
+   "after_face_rerolls": [
+    6,
+    1,
+    1
+   ],
+   "effective_armour": 0,
+   "effects": {
+    "explode_max": false,
+    "reroll_ones": false
+   },
+   "explosion_bonus": [
+    0,
+    0,
+    0
+   ],
+   "kept": [
+    6,
+    1,
+    1
+   ],
+   "mode": "sum",
+   "natural": null,
+   "original": [
+    6,
+    1,
+    1
+   ],
+   "rolls": [
+    6,
+    1,
+    1
+   ],
+   "score": 9,
+   "seed": null,
+   "target": {
+    "op": ">=",
+    "value": 10
+   }
+  },
+  "kept": [
+   6,
+   1,
+   1
+  ],
+  "margin": -1,
+  "rolls": [
+   6,
+   1,
+   1
+  ],
+  "score": 9,
+  "success": false
+ }
+}

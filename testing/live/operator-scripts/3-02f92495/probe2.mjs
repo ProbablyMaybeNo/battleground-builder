@@ -1,0 +1,1 @@
+return await P.evaluate(() => { const r = {}; for (const v of ['1e999', '-1e999', 'Infinity', 'NaN', '1e308']) { const i = document.createElement('input'); i.type = 'number'; i.value = v; r[v] = JSON.stringify(i.value) + ' -> Number ' + String(Number(i.value)); } return r; });

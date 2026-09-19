@@ -1,0 +1,8 @@
+ERROR
+Error: TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('dialog.authoring-dialog[open]').locator('label').filter({ hasText: /^Package name/ }).locator('input').first()[22m
+
+    at LiveSession.step (file:///D:/AI-Workstation/Battleground-builder-live-qa/testing/live/session.mjs:115:24)
+    at async eval (eval at <anonymous> (file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/live-driver.mjs:96:20), <anonymous>:180:5)
+    at async file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/live-driver.mjs:97:43

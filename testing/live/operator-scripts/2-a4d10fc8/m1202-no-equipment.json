@@ -1,0 +1,348 @@
+{
+  "schema": "nexus.game_library",
+  "version": 1,
+  "id": "library.default",
+  "name": "New game library",
+  "stats": [
+    {
+      "id": "stat-1365bfca-64d3-491f-875e-5a4f9a172d69",
+      "name": "Search alpha",
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e",
+      "name": "Vitality",
+      "min": 1,
+      "max": 25
+    },
+    {
+      "id": "stat-00bdd796-0c45-453f-8756-497854f9a820",
+      "name": "Range test",
+      "min": -1000000,
+      "max": 1000000
+    },
+    {
+      "id": "example.stat.health",
+      "name": "Health",
+      "min": 0,
+      "max": 20
+    },
+    {
+      "id": "example.stat.armor",
+      "name": "Armor",
+      "min": 0,
+      "max": 20
+    },
+    {
+      "id": "example.stat.move",
+      "name": "Move",
+      "min": 0,
+      "max": 20
+    }
+  ],
+  "profiles": [
+    {
+      "id": "unit-b0680880-011a-41db-bad3-47ab29f4327d",
+      "name": "Stat user",
+      "stats": {
+        "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+        "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+        "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+        "example.stat.health": 0,
+        "example.stat.armor": 0,
+        "example.stat.move": 0
+      },
+      "baseDiameter": 1,
+      "silhouette": 1,
+      "color": "#68e8ee",
+      "factionId": "faction-95f25ceb-0af6-4741-ad91-df495e3f9f2f",
+      "baseShape": "circle",
+      "facing": 0,
+      "tags": [],
+      "slots": {},
+      "loadout": [],
+      "baseCost": 0
+    },
+    {
+      "id": "example.alpha.leader",
+      "name": "Alpha Leader",
+      "stats": {
+        "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+        "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+        "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+        "example.stat.health": 4,
+        "example.stat.armor": 0,
+        "example.stat.move": 6
+      },
+      "baseDiameter": 1,
+      "silhouette": 1.5,
+      "color": "#82baff",
+      "factionId": "example.alpha",
+      "tags": [
+        "infantry"
+      ],
+      "slots": {
+        "hand": 2,
+        "body": 1,
+        "utility": 1
+      },
+      "loadout": [],
+      "baseCost": 20
+    },
+    {
+      "id": "example.alpha.trooper",
+      "name": "Alpha Trooper",
+      "stats": {
+        "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+        "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+        "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+        "example.stat.health": 3,
+        "example.stat.armor": 0,
+        "example.stat.move": 6
+      },
+      "baseDiameter": 1,
+      "silhouette": 1.5,
+      "color": "#82baff",
+      "factionId": "example.alpha",
+      "tags": [
+        "infantry"
+      ],
+      "slots": {
+        "hand": 2,
+        "body": 1,
+        "utility": 1
+      },
+      "loadout": [],
+      "baseCost": 10
+    },
+    {
+      "id": "example.alpha.scout",
+      "name": "Alpha Scout",
+      "stats": {
+        "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+        "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+        "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+        "example.stat.health": 3,
+        "example.stat.armor": 0,
+        "example.stat.move": 8
+      },
+      "baseDiameter": 1,
+      "silhouette": 1.5,
+      "color": "#82baff",
+      "factionId": "example.alpha",
+      "tags": [
+        "infantry"
+      ],
+      "slots": {
+        "hand": 2,
+        "body": 1,
+        "utility": 1
+      },
+      "loadout": [],
+      "baseCost": 10
+    },
+    {
+      "id": "example.bravo.leader",
+      "name": "Bravo Leader",
+      "stats": {
+        "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+        "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+        "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+        "example.stat.health": 4,
+        "example.stat.armor": 0,
+        "example.stat.move": 6
+      },
+      "baseDiameter": 1,
+      "silhouette": 1.5,
+      "color": "#ff9867",
+      "factionId": "example.bravo",
+      "tags": [
+        "infantry"
+      ],
+      "slots": {
+        "hand": 2,
+        "body": 1,
+        "utility": 1
+      },
+      "loadout": [],
+      "baseCost": 20
+    },
+    {
+      "id": "example.bravo.trooper",
+      "name": "Bravo Trooper",
+      "stats": {
+        "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+        "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+        "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+        "example.stat.health": 3,
+        "example.stat.armor": 0,
+        "example.stat.move": 6
+      },
+      "baseDiameter": 1,
+      "silhouette": 1.5,
+      "color": "#ff9867",
+      "factionId": "example.bravo",
+      "tags": [
+        "infantry"
+      ],
+      "slots": {
+        "hand": 2,
+        "body": 1,
+        "utility": 1
+      },
+      "loadout": [],
+      "baseCost": 10
+    },
+    {
+      "id": "example.bravo.scout",
+      "name": "Bravo Scout",
+      "stats": {
+        "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+        "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+        "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+        "example.stat.health": 3,
+        "example.stat.armor": 0,
+        "example.stat.move": 8
+      },
+      "baseDiameter": 1,
+      "silhouette": 1.5,
+      "color": "#ff9867",
+      "factionId": "example.bravo",
+      "tags": [
+        "infantry"
+      ],
+      "slots": {
+        "hand": 2,
+        "body": 1,
+        "utility": 1
+      },
+      "loadout": [],
+      "baseCost": 10
+    },
+    {
+      "id": "unit-6f1ee34c-a692-4253-ab0e-990715cb065d",
+      "name": "QA Ranger",
+      "stats": {
+        "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+        "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+        "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+        "example.stat.health": 7,
+        "example.stat.armor": 2,
+        "example.stat.move": 5
+      },
+      "baseDiameter": 1.4000000000000001,
+      "silhouette": 2.5,
+      "color": "#ff8800",
+      "factionId": "example.alpha",
+      "baseShape": "circle",
+      "facing": 90,
+      "tags": [
+        "scout",
+        "infantry"
+      ],
+      "slots": {},
+      "loadout": [],
+      "baseCost": 15
+    },
+    {
+      "id": "unit-f96ba5ee-3a2e-4868-80cb-9509dbd4215c",
+      "name": "QA Ranger Copy",
+      "stats": {
+        "stat-1365bfca-64d3-491f-875e-5a4f9a172d69": 0,
+        "stat-492dec60-9d8c-4af7-8cc0-d26405ff906e": 1,
+        "stat-00bdd796-0c45-453f-8756-497854f9a820": -1000000,
+        "example.stat.health": 3,
+        "example.stat.armor": 2,
+        "example.stat.move": 5
+      },
+      "baseDiameter": 1.3,
+      "silhouette": 2.5,
+      "color": "#ff8800",
+      "factionId": "example.alpha",
+      "baseShape": "circle",
+      "facing": 90,
+      "tags": [
+        "veteran"
+      ],
+      "slots": {
+        "body": 2,
+        "hand": 3
+      },
+      "loadout": [],
+      "baseCost": 99
+    }
+  ],
+  "teams": [
+    {
+      "id": "team-ac2f7755-9dd4-4b47-8cd4-15364a30539c",
+      "name": "Faction team",
+      "units": [],
+      "factionId": "faction-61a8565f-337a-4cc5-be89-12a0b11aa01e",
+      "squads": []
+    },
+    {
+      "id": "example.alpha.team",
+      "name": "Team Alpha",
+      "units": [
+        {
+          "profileId": "example.alpha.leader",
+          "quantity": 1
+        },
+        {
+          "profileId": "example.alpha.trooper",
+          "quantity": 2
+        },
+        {
+          "profileId": "example.alpha.scout",
+          "quantity": 1
+        }
+      ],
+      "factionId": "example.alpha",
+      "pointLimit": 100
+    },
+    {
+      "id": "example.bravo.team",
+      "name": "Team Bravo",
+      "units": [
+        {
+          "profileId": "example.bravo.leader",
+          "quantity": 1
+        },
+        {
+          "profileId": "example.bravo.trooper",
+          "quantity": 2
+        },
+        {
+          "profileId": "example.bravo.scout",
+          "quantity": 1
+        }
+      ],
+      "factionId": "example.bravo",
+      "pointLimit": 100
+    }
+  ],
+  "equipment": [],
+  "factions": [
+    {
+      "id": "faction-95f25ceb-0af6-4741-ad91-df495e3f9f2f",
+      "name": "Crimson Legion",
+      "color": "#aa1144"
+    },
+    {
+      "id": "faction-61a8565f-337a-4cc5-be89-12a0b11aa01e",
+      "name": "Blue Order",
+      "color": "#2255cc"
+    },
+    {
+      "id": "example.alpha",
+      "name": "Alpha",
+      "color": "#82baff"
+    },
+    {
+      "id": "example.bravo",
+      "name": "Bravo",
+      "color": "#ff9867"
+    }
+  ]
+}

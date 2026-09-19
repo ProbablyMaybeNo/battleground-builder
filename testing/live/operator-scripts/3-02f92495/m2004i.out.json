@@ -1,0 +1,207 @@
+{
+ "c9": {
+  "load": "pressed",
+  "loaded": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Designer Red",
+    "playing"
+   ],
+   "scores": "Scores: Designer Blue: 0 / Designer Red: 0",
+   "unit": "Designer Striker / HP 4 / actions 1/2 AP",
+   "msgs": [
+    "Battle restored with its original state."
+   ]
+  },
+  "actor": "chosen Designer Striker #1 / Designer Red",
+  "section": true,
+  "captureState": "enabled",
+  "capture": "pressed",
+  "after": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Designer Red",
+    "finished"
+   ],
+   "outcome": "Winner: Designer Red",
+   "scores": "Scores: Designer Blue: 0 / Designer Red: 1",
+   "latest": "Latest event / Objective interaction resolved.",
+   "victory": "Victory conditions reached. team-e40af878-ba93-4e2c-b47f-980de76ce15a wins."
+  },
+  "latest": {
+   "summary": "Latest event / Objective interaction resolved.",
+   "details": [
+    "Objective: capture by Designer Striker.",
+    "team-e40af878-ba93-4e2c-b47f-980de76ce15a scores 1 point(s).",
+    "Objective payment: 0 AP (attempt policy)."
+   ],
+   "unit": "Designer Striker / HP 4 / actions 1/2 AP",
+   "msgs": [
+    "Winner: Designer Red",
+    "Objective interaction resolved."
+   ]
+  }
+ },
+ "c10": {
+  "r": {
+   "save": "pressed",
+   "saveMsgs": [
+    "STATUS: Winner: Designer Red",
+    "STATUS: Battle saved with turns, dice log and live state."
+   ],
+   "stored": {
+    "board": "Untitled sector",
+    "status": "finished",
+    "round": 1,
+    "winner": "team-e40af878-ba93-4e2c-b47f-980de76ce15a",
+    "scores": {
+     "team-3d4b31e0-2dcc-46e5-8f63-854028952c9f": 0,
+     "team-e40af878-ba93-4e2c-b47f-980de76ce15a": 1
+    },
+    "events": 4
+   },
+   "afterReload": "BOARD EDITOR",
+   "load": "pressed",
+   "loaded": {
+    "brand": "LIVE BATTLE",
+    "header": "BATTLE / ROUND 1",
+    "live": [
+     "Designer Red",
+     "finished"
+    ],
+    "outcome": "Winner: Designer Red",
+    "scores": "Scores: Designer Blue: 0 / Designer Red: 1",
+    "latest": "Latest event / Objective interaction resolved.",
+    "victory": "Victory conditions reached. team-e40af878-ba93-4e2c-b47f-980de76ce15a wins.",
+    "msgs": [
+     "STATUS: Winner: Designer Red",
+     "STATUS: Battle restored with its original state."
+    ]
+   },
+   "loadedRuntime": {
+    "status": "finished",
+    "round": 1,
+    "winner": "team-e40af878-ba93-4e2c-b47f-980de76ce15a",
+    "events": 4
+   }
+  }
+ },
+ "c11": {
+  "brand": "BOARD EDITOR",
+  "board": {
+   "name": "Untitled sector",
+   "width": 24,
+   "depth": 24,
+   "structures": [
+    "deb85020 Building 01 3,3 5x4",
+    "68abdfc3 Building 02 17,17 4x4"
+   ],
+   "markers": [
+    "cca40edb Objective objective 13,10 3x3"
+   ]
+  },
+  "readouts": "BOARD 24 × 24 INSTRUCTURES 02GRID 1 INSNAP ONCAMERA ISO",
+  "backup": false,
+  "structuresPanel": [
+   "On board 2"
+  ],
+  "library": {
+   "stat": "Designer Vigour 0–10",
+   "profiles": [
+    "Designer Striker vigour 4",
+    "Designer Warden vigour 5"
+   ],
+   "teams": [
+    "Designer Red: Designer Striker x1",
+    "Designer Blue: Designer Warden x1"
+   ]
+  },
+  "mechanic": "Designer check 2d6 sum >= 7",
+  "intact": true
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T02:05:29.727Z",
+   "mission": "M20-04"
+  },
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T02:06:49.165Z",
+   "mission": "M20-04"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  },
+  {
+   "n": 6,
+   "error": null
+  },
+  {
+   "n": 7,
+   "error": null
+  },
+  {
+   "n": 8,
+   "error": null
+  },
+  {
+   "n": 9,
+   "error": null
+  },
+  {
+   "n": 10,
+   "error": null
+  },
+  {
+   "n": 11,
+   "error": null
+  },
+  {
+   "n": 12,
+   "error": null
+  },
+  {
+   "n": 13,
+   "error": null
+  },
+  {
+   "n": 14,
+   "error": null
+  },
+  {
+   "n": 15,
+   "error": null
+  },
+  {
+   "n": 16,
+   "error": null
+  },
+  {
+   "n": 17,
+   "error": null
+  }
+ ]
+}

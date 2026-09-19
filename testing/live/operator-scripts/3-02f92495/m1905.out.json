@@ -1,0 +1,525 @@
+{
+ "c1": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Amber",
+    "playing"
+   ],
+   "mode": "MODE: INITIATIVE UNITS",
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ]
+  },
+  "sel": "526edede-4847-4a17-9040-743b45d28afe",
+  "before": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": "Amber / playing",
+   "runtime": "-1076067777:132634",
+   "draft": "663710280:1720",
+   "backup": "-1423750390:12039",
+   "setup": "-1618223485:32632",
+   "dialog": null,
+   "focus": "SUMMARY:Seed 2 · finished · 84 actions"
+  },
+  "runBefore": {
+   "id": "526edede-4847-4a17-9040-743b45d28afe:1",
+   "status": "finished",
+   "revision": 84,
+   "steps": 84,
+   "frames": 574
+  },
+  "open": "pressed",
+  "initial": {
+   "title": "Battle replay",
+   "intro": "Playback uses saved states and rolls. Your live battle and editor are separate.",
+   "alert": null,
+   "action": "Action 0 / 84",
+   "status": [
+    "Round 1 · playing · Scores Cyan: 0, Amber: 0"
+   ],
+   "round": "1",
+   "speed": "Normal",
+   "buttons": {
+    "prev": "disabled",
+    "play": "enabled",
+    "pause": "absent",
+    "next": "enabled"
+   },
+   "h3": null,
+   "slider": "0",
+   "roundOptions": [
+    "1",
+    "2"
+   ],
+   "board": true,
+   "floor": "1",
+   "floorMax": "1",
+   "boardHint": "Saved board · yellow: movement · orange: target · red: casualties. Drag to orbit; scroll to zoom."
+  },
+  "seq": [
+   {
+    "label": "Next",
+    "action": "Action 1 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "enabled",
+     "pause": "absent",
+     "next": "enabled"
+    },
+    "h3": "reserveDeploy · Cyan"
+   },
+   {
+    "label": "Next",
+    "action": "Action 2 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "enabled",
+     "pause": "absent",
+     "next": "enabled"
+    },
+    "h3": "move · Cyan"
+   },
+   {
+    "label": "Previous",
+    "action": "Action 1 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "enabled",
+     "pause": "absent",
+     "next": "enabled"
+    },
+    "h3": "reserveDeploy · Cyan"
+   },
+   {
+    "label": "Play at Fast, after 1 s",
+    "action": "Action 20 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "absent",
+     "pause": "enabled",
+     "next": "enabled"
+    },
+    "h3": "objectiveInteract · Cyan"
+   },
+   {
+    "label": "Pause",
+    "action": "Action 28 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "enabled",
+     "pause": "absent",
+     "next": "enabled"
+    },
+    "h3": "objectiveInteract · Cyan"
+   },
+   {
+    "label": "0.9 s after Pause",
+    "action": "Action 28 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "enabled",
+     "pause": "absent",
+     "next": "enabled"
+    },
+    "h3": "objectiveInteract · Cyan"
+   },
+   {
+    "label": "Play at Slow, after 2.6 s",
+    "action": "Action 31 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "absent",
+     "pause": "enabled",
+     "next": "enabled"
+    },
+    "h3": "objectiveInteract · Cyan"
+   },
+   {
+    "label": "Pause",
+    "action": "Action 32 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "enabled",
+     "pause": "absent",
+     "next": "enabled"
+    },
+    "h3": "objectiveInteract · Cyan"
+   },
+   {
+    "label": "Round 2",
+    "action": "Action 84 / 84",
+    "round": "2",
+    "status": "Round 2 · finished · Scores Cyan: 1, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "disabled",
+     "pause": "absent",
+     "next": "disabled"
+    },
+    "h3": "endTurn · Cyan"
+   },
+   {
+    "label": "Round 1",
+    "action": "Action 0 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "disabled",
+     "play": "enabled",
+     "pause": "absent",
+     "next": "enabled"
+    },
+    "h3": null
+   },
+   {
+    "label": "Slider 33",
+    "action": "Action 33 / 84",
+    "round": "1",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "buttons": {
+     "prev": "enabled",
+     "play": "enabled",
+     "pause": "absent",
+     "next": "enabled"
+    },
+    "h3": "attack · Cyan"
+   }
+  ],
+  "next1": "pressed",
+  "next2": "pressed",
+  "prev": "pressed",
+  "fast": "chosen Fast",
+  "play": "pressed",
+  "pause": "pressed",
+  "slow": "chosen Slow",
+  "play2": "pressed",
+  "pause2": "pressed",
+  "round2": "chosen 2",
+  "round1": "chosen 1",
+  "slide": "set 33"
+ },
+ "c2": {
+  "frames": [
+   {
+    "n": 2,
+    "slide": "set 2",
+    "action": "Action 2 / 84",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "h3": "move · Cyan",
+    "reason": "Movement improves objective distance by 8.49 inches; 2 enemies within nominal ranged reach (a risk heuristic, not a visibility prediction). Authored priority 0.",
+    "events": [
+     {
+      "summary": "move resolved.",
+      "details": [
+       "Scout spends 1 AP; 13 remaining.",
+       "Moved 8.49 inches; cost 9.90.",
+       "enter hazards resolved.",
+       "Hazard strip: 1 damage to cyan:unit:2:relay-scout."
+      ]
+     }
+    ],
+    "checks": [
+     "Policy and alternatives"
+    ],
+    "labels": [
+     "Relay objective: Cyan"
+    ],
+    "policyHead": "{\n  \"step\": 1,\n  \"teamId\": \"cyan\",\n  \"policy\": {\n    \"version\": 1,\n    \"objectives\": 10,\n    \"aggression\": 5,\n    \"caution\": 2,\n    \"target\": \"weakest\",\n    \"movement\": \"advance\",\n    \"reactions\": \"take\",\n    \"checks\": {\n      \"morale\": \"hacking\",\n      \"rally\": \"hacking\",\n      \"retreatDistance\": 2\n    }\n  },\n  \"action\": {\n    \"type\": \"move\",\n    \"actorId\": \"cyan:unit:2:relay-scout\",\n    \"destina",
+    "shot": "M19-05-frame-002-move.png",
+    "cmp": {
+     "step": 2,
+     "recordedType": "move",
+     "recordedTeam": "cyan",
+     "recordedActor": "cyan:unit:2:relay-scout",
+     "recordedTarget": null,
+     "policyMatches": true,
+     "reasonMatches": true,
+     "checksMatch": true,
+     "recordedChecks": []
+    }
+   },
+   {
+    "n": 6,
+    "slide": "set 6",
+    "action": "Action 6 / 84",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "h3": "attack · Cyan",
+    "reason": "Attack a legal enemy; target preference: weakest. Authored priority 0.",
+    "events": [
+     {
+      "summary": "attack resolved.",
+      "details": [
+       "Scout spends 1 AP; 12 remaining.",
+       "Range 10.31 inches; cover 0%.",
+       "Distance 10.31 inches (euclidean measurement).",
+       "Target is within range.",
+       "At least one measured sight line is clear.",
+       "Range modifier 0.",
+       "Target: Scout / Amber.",
+       "The attack check failed.",
+       "original rolls: [1, 1]",
+       "rerolls: [[1], [1]]",
+       "explosions: []",
+       "selection kept: [1, 1]",
+       "pool cancellation: 0",
+       "comparison: score 2, margin -6, success False",
+       "critical: False",
+       "rules: 0 applied",
+       "Seeded dice: 1, 1; score 2; failure."
+      ]
+     }
+    ],
+    "checks": [
+     "Check 1: failure · rolls 1, 1 · score 2",
+     "Policy and alternatives"
+    ],
+    "labels": [
+     "Relay objective: Cyan"
+    ],
+    "policyHead": "{\n  \"step\": 5,\n  \"teamId\": \"cyan\",\n  \"policy\": {\n    \"version\": 1,\n    \"objectives\": 10,\n    \"aggression\": 5,\n    \"caution\": 2,\n    \"target\": \"weakest\",\n    \"movement\": \"advance\",\n    \"reactions\": \"take\",\n    \"checks\": {\n      \"morale\": \"hacking\",\n      \"rally\": \"hacking\",\n      \"retreatDistance\": 2\n    }\n  },\n  \"action\": {\n    \"type\": \"attack\",\n    \"actorId\": \"cyan:unit:1:relay-scout\",\n    \"targe",
+    "shot": "M19-05-frame-006-attack.png",
+    "cmp": {
+     "step": 6,
+     "recordedType": "attack",
+     "recordedTeam": "cyan",
+     "recordedActor": "cyan:unit:1:relay-scout",
+     "recordedTarget": "amber:unit:1:amber-scout",
+     "policyMatches": true,
+     "reasonMatches": true,
+     "checksMatch": true,
+     "recordedChecks": [
+      {
+       "success": false,
+       "rolls": [
+        1,
+        1
+       ],
+       "score": 2
+      }
+     ]
+    }
+   },
+   {
+    "n": 33,
+    "slide": "set 33",
+    "action": "Action 33 / 84",
+    "status": "Round 1 · playing · Scores Cyan: 0, Amber: 0",
+    "h3": "attack · Cyan",
+    "reason": "Attack a legal enemy; target preference: weakest. Authored priority 0.",
+    "events": [
+     {
+      "summary": "attack resolved.",
+      "details": [
+       "Scout spends 1 AP; 3 remaining.",
+       "Range 10.31 inches; cover 0%.",
+       "Distance 10.31 inches (euclidean measurement).",
+       "Target is within range.",
+       "At least one measured sight line is clear.",
+       "Range modifier 0.",
+       "Target: Scout / Amber.",
+       "Hit for 1 damage (armor 0, penetration 0).",
+       "amber:unit:1:amber-scout was eliminated.",
+       "original rolls: [4, 5]",
+       "rerolls: [[4], [5]]",
+       "explosions: []",
+       "selection kept: [4, 5]",
+       "pool cancellation: 0",
+       "comparison: score 9, margin 1, success True",
+       "critical: False",
+       "rules: 0 applied",
+       "Seeded dice: 4, 5; score 9; success."
+      ]
+     }
+    ],
+    "checks": [
+     "Check 1: success · rolls 4, 5 · score 9",
+     "Policy and alternatives"
+    ],
+    "labels": [
+     "Relay objective: Cyan"
+    ],
+    "policyHead": "{\n  \"step\": 32,\n  \"teamId\": \"cyan\",\n  \"policy\": {\n    \"version\": 1,\n    \"objectives\": 10,\n    \"aggression\": 5,\n    \"caution\": 2,\n    \"target\": \"weakest\",\n    \"movement\": \"advance\",\n    \"reactions\": \"take\",\n    \"checks\": {\n      \"morale\": \"hacking\",\n      \"rally\": \"hacking\",\n      \"retreatDistance\": 2\n    }\n  },\n  \"action\": {\n    \"type\": \"attack\",\n    \"actorId\": \"cyan:unit:1:relay-scout\",\n    \"targ",
+    "shot": "M19-05-frame-033-casualty.png",
+    "cmp": {
+     "step": 33,
+     "recordedType": "attack",
+     "recordedTeam": "cyan",
+     "recordedActor": "cyan:unit:1:relay-scout",
+     "recordedTarget": "amber:unit:1:amber-scout",
+     "policyMatches": true,
+     "reasonMatches": true,
+     "checksMatch": true,
+     "recordedChecks": [
+      {
+       "success": true,
+       "rolls": [
+        4,
+        5
+       ],
+       "score": 9
+      }
+     ]
+    }
+   },
+   {
+    "n": 84,
+    "slide": "set 84",
+    "action": "Action 84 / 84",
+    "status": "Round 2 · finished · Scores Cyan: 1, Amber: 0",
+    "h3": "endTurn · Cyan",
+    "reason": "No higher-priority useful legal action remains; end the activation. Authored priority 0.",
+    "events": [
+     {
+      "summary": "Turn ended.",
+      "details": [
+       "Team cyan ended its turn.",
+       "Team cyan began its turn."
+      ]
+     }
+    ],
+    "checks": [
+     "Policy and alternatives"
+    ],
+    "labels": [
+     "Relay objective: Cyan"
+    ],
+    "policyHead": "{\n  \"step\": 83,\n  \"teamId\": \"cyan\",\n  \"policy\": {\n    \"version\": 1,\n    \"objectives\": 10,\n    \"aggression\": 5,\n    \"caution\": 2,\n    \"target\": \"weakest\",\n    \"movement\": \"advance\",\n    \"reactions\": \"take\",\n    \"checks\": {\n      \"morale\": \"hacking\",\n      \"rally\": \"hacking\",\n      \"retreatDistance\": 2\n    }\n  },\n  \"action\": {\n    \"type\": \"endTurn\"\n  },\n  \"reason\": \"No higher-priority useful legal a",
+    "shot": "M19-05-frame-084-round2.png",
+    "cmp": {
+     "step": 84,
+     "recordedType": "endTurn",
+     "recordedTeam": "cyan",
+     "recordedActor": null,
+     "recordedTarget": null,
+     "policyMatches": true,
+     "reasonMatches": true,
+     "checksMatch": true,
+     "recordedChecks": []
+    }
+   }
+  ]
+ },
+ "c3": {
+  "openBeforeEsc": true,
+  "afterEsc": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": "Amber / playing",
+   "runtime": "-1076067777:132634",
+   "draft": "663710280:1720",
+   "backup": "-1423750390:12039",
+   "setup": "-1618223485:32632",
+   "dialog": null,
+   "focus": "BUTTON:Replay recorded battle"
+  },
+  "runAfterEsc": {
+   "id": "526edede-4847-4a17-9040-743b45d28afe:1",
+   "status": "finished",
+   "revision": 84,
+   "steps": 84,
+   "frames": 574
+  },
+  "seedDetailsOpen": true,
+  "reopen": "pressed",
+  "reopenState": {
+   "action": "Action 0 / 84",
+   "status": [
+    "Round 1 · playing · Scores Cyan: 0, Amber: 0"
+   ],
+   "round": "1",
+   "speed": "Normal",
+   "buttons": {
+    "prev": "disabled",
+    "play": "enabled",
+    "pause": "absent",
+    "next": "enabled"
+   },
+   "h3": null
+  },
+  "slide": "set 10",
+  "at10": {
+   "action": "Action 10 / 84",
+   "status": [
+    "Round 1 · playing · Scores Cyan: 0, Amber: 0"
+   ],
+   "round": "1",
+   "speed": "Normal",
+   "buttons": {
+    "prev": "enabled",
+    "play": "enabled",
+    "pause": "absent",
+    "next": "enabled"
+   },
+   "h3": "objectiveInteract · Cyan"
+  },
+  "closeBtn": "pressed",
+  "afterClose": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": "Amber / playing",
+   "runtime": "-1076067777:132634",
+   "draft": "663710280:1720",
+   "backup": "-1423750390:12039",
+   "setup": "-1618223485:32632",
+   "dialog": null,
+   "focus": "BUTTON:Replay recorded battle"
+  },
+  "runAfterClose": {
+   "id": "526edede-4847-4a17-9040-743b45d28afe:1",
+   "status": "finished",
+   "revision": 84,
+   "steps": 84,
+   "frames": 574
+  },
+  "escUnchanged": true,
+  "closeUnchanged": true
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T01:04:51.346Z",
+   "mission": "M19-05"
+  },
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T01:05:32.203Z",
+   "mission": "M19-05"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

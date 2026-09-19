@@ -1,0 +1,1 @@
+return await P.evaluate(() => { const e = document.querySelector('.empty-board-prompt'); if (!e) return null; const r = e.getBoundingClientRect(); return { rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], text: e.textContent.replace(/\s+/g, ' ').trim().slice(0, 300), pointer: getComputedStyle(e).pointerEvents }; });

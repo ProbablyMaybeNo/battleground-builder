@@ -1,0 +1,14 @@
+if (L.active) return { aborted: 'active' };
+const bp = () => P.locator('aside[id^="workspace-panel-"]');
+const unitSec = () => bp().locator('section[aria-label="Selected unit"]');
+await L.click(bp().locator('.deployment-roster button').nth(0)); await P.waitForTimeout(300);
+const sum = unitSec().locator('summary', { hasText: /^Facing, stats/ });
+const out = { summaryCount: await sum.count() };
+await L.click(sum); await P.waitForTimeout(300);
+out.fields = await unitSec().evaluate(s => [...s.querySelectorAll('input[type=number]')].map(i => i.getAttribute('aria-label') + '=' + i.value));
+out.rotate = await h.probe(unitSec().locator('button', { hasText: /Rotate unit 90/ }));
+out.health = await h.probe(unitSec().locator('input[aria-label="Health"]'));
+out.facing = await h.probe(unitSec().locator('input[aria-label="Live facing"]'));
+await L.click(sum); await P.waitForTimeout(300);
+out.closed = await unitSec().evaluate(s => s.querySelector('details')?.open);
+return out;

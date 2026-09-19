@@ -1,0 +1,285 @@
+{
+ "c1": {
+  "summary": [
+   "Outcome rules1 configured",
+   "QA woundsuccess · priority 0"
+  ],
+  "stored": {
+   "name": "QA wound",
+   "trigger": "success",
+   "priority": 0,
+   "stacking": "stack",
+   "conditions": [
+    {
+     "source": "score",
+     "key": "score",
+     "op": ">=",
+     "value": 12
+    }
+   ],
+   "costs": [
+    {
+     "target": "actor",
+     "key": "Move",
+     "amount": 1
+    }
+   ],
+   "effects": [
+    {
+     "target": "target",
+     "operation": "add",
+     "key": "Health",
+     "value": -2,
+     "duration": null
+    }
+   ]
+  },
+  "s42": {
+   "head": "SUCCESS · 13",
+   "lines": [
+    "Rolled: 6",
+    "Kept: 6",
+    "Modifier: 7",
+    "Goal: >= 10"
+   ],
+   "audit": [
+    "[ADVANCED OUTCOME AUDIT]",
+    "  Critical = false",
+    "  Tie = false",
+    "[EXPLAINED STEPS]",
+    "original rolls: [6]",
+    "rerolls: [[6]]",
+    "explosions: []",
+    "selection kept: [6]",
+    "pool cancellation: 0",
+    "comparison: score 13, margin 3, success True",
+    "critical: False",
+    "rules: 1 applied",
+    "[RULE STATUS]",
+    "QA wound · Applied · applied",
+    "[STATE BEFORE]",
+    "Actor",
+    "  example.stat.armor = 2",
+    "  example.stat.health = 7",
+    "  example.stat.move = 5",
+    "  stat-00bdd796-0c45-453f-8756-497854f9a820 = -1000000",
+    "  stat-1365bfca-64d3-491f-875e-5a4f9a172d69 = 0",
+    "  stat-492dec60-9d8c-4af7-8cc0-d26405ff906e = 1",
+    "Target",
+    "  example.stat.armor = 2",
+    "  example.stat.health = 3",
+    "  example.stat.move = 5",
+    "  stat-00bdd796-0c45-453f-8756-497854f9a820 = -1000000",
+    "  stat-1365bfca-64d3-491f-875e-5a4f9a172d69 = 0",
+    "  stat-492dec60-9d8c-4af7-8cc0-d26405ff906e = 1",
+    "[OUTCOME VALUES]",
+    "Actor",
+    "  example.stat.armor = 2",
+    "  example.stat.health = 7",
+    "  example.stat.move = 4",
+    "  stat-00bdd796-0c45-453f-8756-497854f9a820 = -1000000",
+    "  stat-1365bfca-64d3-491f-875e-5a4f9a172d69 = 0",
+    "  stat-492dec60-9d8c-4af7-8cc0-d26405ff906e = 1",
+    "Target",
+    "  example.stat.armor = 2",
+    "  example.stat.health = 1",
+    "  example.stat.move = 5",
+    "  stat-00bdd796-0c45-453f-8756-497854f9a820 = -1000000",
+    "  stat-1365bfca-64d3-491f-875e-5a4f9a172d69 = 0",
+    "  stat-492dec60-9d8c-4af7-8cc0-d26405ff906e = 1",
+    "[STATUSES]"
+   ],
+   "alert": null
+  },
+  "s7": {
+   "head": "SUCCESS · 10",
+   "lines": [
+    "Rolled: 3",
+    "Kept: 3",
+    "Modifier: 7",
+    "Goal: >= 10"
+   ],
+   "audit": [
+    "[ADVANCED OUTCOME AUDIT]",
+    "  Critical = false",
+    "  Tie = false",
+    "[EXPLAINED STEPS]",
+    "original rolls: [3]",
+    "rerolls: [[3]]",
+    "explosions: []",
+    "selection kept: [3]",
+    "pool cancellation: 0",
+    "comparison: score 10, margin 0, success True",
+    "critical: False",
+    "rules: 0 applied",
+    "[RULE STATUS]",
+    "QA wound · Skipped · condition score failed",
+    "[STATE BEFORE]",
+    "Actor",
+    "  example.stat.armor = 2",
+    "  example.stat.health = 7",
+    "  example.stat.move = 5",
+    "  stat-00bdd796-0c45-453f-8756-497854f9a820 = -1000000",
+    "  stat-1365bfca-64d3-491f-875e-5a4f9a172d69 = 0",
+    "  stat-492dec60-9d8c-4af7-8cc0-d26405ff906e = 1",
+    "Target",
+    "  example.stat.armor = 2",
+    "  example.stat.health = 3",
+    "  example.stat.move = 5",
+    "  stat-00bdd796-0c45-453f-8756-497854f9a820 = -1000000",
+    "  stat-1365bfca-64d3-491f-875e-5a4f9a172d69 = 0",
+    "  stat-492dec60-9d8c-4af7-8cc0-d26405ff906e = 1",
+    "[OUTCOME VALUES]",
+    "Actor",
+    "  example.stat.armor = 2",
+    "  example.stat.health = 7",
+    "  example.stat.move = 5",
+    "  stat-00bdd796-0c45-453f-8756-497854f9a820 = -1000000",
+    "  stat-1365bfca-64d3-491f-875e-5a4f9a172d69 = 0",
+    "  stat-492dec60-9d8c-4af7-8cc0-d26405ff906e = 1",
+    "Target",
+    "  example.stat.armor = 2",
+    "  example.stat.health = 3",
+    "  example.stat.move = 5",
+    "  stat-00bdd796-0c45-453f-8756-497854f9a820 = -1000000",
+    "  stat-1365bfca-64d3-491f-875e-5a4f9a172d69 = 0",
+    "  stat-492dec60-9d8c-4af7-8cc0-d26405ff906e = 1",
+    "[STATUSES]"
+   ],
+   "alert": null
+  },
+  "values": {
+   "beforeMove": "5",
+   "afterMove": "4",
+   "beforeHealth": "3",
+   "afterHealth": "1",
+   "s7afterMove": "5"
+  }
+ },
+ "c2": {
+  "buttons": [
+   "Load Summed roll-over",
+   "Load Success-counting pool",
+   "Load Opposed check",
+   "Load Roll-under check"
+  ],
+  "loaded": {
+   "name": "Summed roll-over copy",
+   "sides": "6",
+   "count": "2",
+   "target": "8"
+  },
+  "copy": {
+   "id": "a7fe59e1-7e2a-4e86-ad59-181cf4464ac8",
+   "sides": 6,
+   "count": 2,
+   "target": 8,
+   "advanced": {
+    "faces": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "dup": {
+   "id": "d89f025a-6119-45e4-be93-500dd1d3db7c",
+   "target": 12,
+   "rules": 1,
+   "bindings": 1
+  },
+  "origSame": true,
+  "dupName": "QA binding check copy"
+ },
+ "c3": {
+  "lib": {
+   "dialog": null,
+   "library": {
+    "entries": [
+     "QA renamed check | 2d6 + 0 · Target 9",
+     "QA binding check | 1d6 + 0 · Target 10",
+     "QA pool check | 5d6 + 0 · 2 successes",
+     "QA binding check copy | 1d6 + 0 · Target 12",
+     "QA basic check | 3d6 + 1 · Target 10",
+     "Opposed check | 1d6 + 0 · Head to head",
+     "Roll-under check | 1d6 + 0 · Target 4",
+     "Success-counting pool | 5d6 + 0 · 3 successes",
+     "Summed roll-over | 2d6 + 0 · Target 8"
+    ],
+    "resume": false,
+    "status": [],
+    "alert": [],
+    "empty": null
+   },
+   "panelResult": {
+    "head": "SUCCESS · 10",
+    "label": "LATEST TEST · QA binding check",
+    "lines": [],
+    "hints": [
+     "Template · QA Ranger / Health: (7 base + 0 equipment) × 1 = 7",
+     "Seed 7 · Board: Untitled sector"
+    ]
+   }
+  },
+  "deleteLike": [],
+  "rowButtons": [
+   "QA renamed check2d6 + 0 · Targ",
+   "Edit",
+   "Test"
+  ],
+  "reopened": {
+   "name": "QA renamed check",
+   "target": "9",
+   "count": "2"
+  },
+  "stored": {
+   "id": "a7fe59e1-7e2a-4e86-ad59-181cf4464ac8",
+   "target": 9,
+   "sameId": true
+  },
+  "oldName": 0
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-18T21:34:52.724Z",
+   "mission": "M13-06"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:FAILED"
+ ]
+}

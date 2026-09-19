@@ -1,0 +1,681 @@
+{
+ "unconfigured": {
+  "configureButton": true
+ },
+ "configured": {
+  "check": "No saved check",
+  "captured": [],
+  "bands": [
+   "Effective 0-12 mod 0"
+  ],
+  "removeButtons": [
+   "Remove range band Effective [disabled]"
+  ],
+  "damage": "1",
+  "penetration": "0",
+  "ammunition": "0",
+  "unlimited": true,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "withCheck": {
+  "check": "Summed roll-over",
+  "captured": [
+   "Captured check: Summed roll-over · 2d6 >= 8"
+  ],
+  "bands": [
+   "Effective 0-12 mod 0"
+  ],
+  "removeButtons": [
+   "Remove range band Effective [disabled]"
+  ],
+  "damage": "1",
+  "penetration": "0",
+  "ammunition": "0",
+  "unlimited": true,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "s1": {
+  "stored": {
+   "kind": "weapon",
+   "weapon": {
+    "check": {
+     "schema": "nexus.mechanic",
+     "version": 1,
+     "id": "reference.sum-rollover",
+     "name": "Summed roll-over",
+     "sides": 6,
+     "count": 2,
+     "mode": "sum",
+     "modifier": 0,
+     "goal": ">=",
+     "target": 8,
+     "poolThreshold": 4,
+     "defenderSides": 6,
+     "defenderCount": 1,
+     "defenderModifier": 0,
+     "ties": "defender",
+     "rerollOnes": false,
+     "explodeMax": false,
+     "advanced": {
+      "faces": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    "rangeBands": [
+     {
+      "name": "Effective",
+      "min": 0,
+      "max": 12,
+      "modifier": 0
+     }
+    ],
+    "damage": 1,
+    "penetration": 0,
+    "ammunition": null,
+    "targetShape": "single",
+    "areaSize": 3,
+    "coneAngle": 60,
+    "lineWidth": 1
+   }
+  },
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": []
+  }
+ },
+ "reopened": {
+  "check": "Summed roll-over",
+  "captured": [
+   "Captured check: Summed roll-over · 2d6 >= 8"
+  ],
+  "bands": [
+   "Effective 0-12 mod 0"
+  ],
+  "removeButtons": [
+   "Remove range band Effective [disabled]"
+  ],
+  "damage": "1",
+  "penetration": "0",
+  "ammunition": "0",
+  "unlimited": true,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "added": {
+  "check": "Summed roll-over",
+  "captured": [
+   "Captured check: Summed roll-over · 2d6 >= 8"
+  ],
+  "bands": [
+   "Effective 0-12 mod 0",
+   "Band 2 0-0 mod 0"
+  ],
+  "removeButtons": [
+   "Remove range band Effective [enabled]",
+   "Remove range band Band 2 [enabled]"
+  ],
+  "damage": "1",
+  "penetration": "0",
+  "ammunition": "0",
+  "unlimited": true,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "edited": {
+  "check": "Summed roll-over",
+  "captured": [
+   "Captured check: Summed roll-over · 2d6 >= 8"
+  ],
+  "bands": [
+   "Close 0-12 mod 1",
+   "Long 12-24 mod -1"
+  ],
+  "removeButtons": [
+   "Remove range band Close [enabled]",
+   "Remove range band Long [enabled]"
+  ],
+  "damage": "1",
+  "penetration": "0",
+  "ammunition": "0",
+  "unlimited": true,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "s2": {
+  "stored": {
+   "kind": "weapon",
+   "weapon": {
+    "check": {
+     "schema": "nexus.mechanic",
+     "version": 1,
+     "id": "reference.sum-rollover",
+     "name": "Summed roll-over",
+     "sides": 6,
+     "count": 2,
+     "mode": "sum",
+     "modifier": 0,
+     "goal": ">=",
+     "target": 8,
+     "poolThreshold": 4,
+     "defenderSides": 6,
+     "defenderCount": 1,
+     "defenderModifier": 0,
+     "ties": "defender",
+     "rerollOnes": false,
+     "explodeMax": false,
+     "advanced": {
+      "faces": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    "rangeBands": [
+     {
+      "name": "Close",
+      "min": 0,
+      "max": 12,
+      "modifier": 1
+     },
+     {
+      "name": "Long",
+      "min": 12,
+      "max": 24,
+      "modifier": -1
+     }
+    ],
+    "damage": 1,
+    "penetration": 0,
+    "ammunition": null,
+    "targetShape": "single",
+    "areaSize": 3,
+    "coneAngle": 60,
+    "lineWidth": 1
+   }
+  },
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": []
+  }
+ },
+ "removed": {
+  "check": "Summed roll-over",
+  "captured": [
+   "Captured check: Summed roll-over · 2d6 >= 8"
+  ],
+  "bands": [
+   "Close 0-12 mod 1"
+  ],
+  "removeButtons": [
+   "Remove range band Close [disabled]"
+  ],
+  "damage": "1",
+  "penetration": "0",
+  "ammunition": "0",
+  "unlimited": true,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "lastDisabled": true,
+ "s3": {
+  "stored": {
+   "kind": "weapon",
+   "weapon": {
+    "check": {
+     "schema": "nexus.mechanic",
+     "version": 1,
+     "id": "reference.sum-rollover",
+     "name": "Summed roll-over",
+     "sides": 6,
+     "count": 2,
+     "mode": "sum",
+     "modifier": 0,
+     "goal": ">=",
+     "target": 8,
+     "poolThreshold": 4,
+     "defenderSides": 6,
+     "defenderCount": 1,
+     "defenderModifier": 0,
+     "ties": "defender",
+     "rerollOnes": false,
+     "explodeMax": false,
+     "advanced": {
+      "faces": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    "rangeBands": [
+     {
+      "name": "Close",
+      "min": 0,
+      "max": 12,
+      "modifier": 1
+     }
+    ],
+    "damage": 1,
+    "penetration": 0,
+    "ammunition": null,
+    "targetShape": "single",
+    "areaSize": 3,
+    "coneAngle": 60,
+    "lineWidth": 1
+   }
+  },
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": []
+  }
+ },
+ "ammoBefore": {
+  "check": "Summed roll-over",
+  "captured": [
+   "Captured check: Summed roll-over · 2d6 >= 8"
+  ],
+  "bands": [
+   "Close 0-12 mod 1"
+  ],
+  "removeButtons": [
+   "Remove range band Close [disabled]"
+  ],
+  "damage": "1",
+  "penetration": "0",
+  "ammunition": "0",
+  "unlimited": true,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "ammoTyped": {
+  "check": "Summed roll-over",
+  "captured": [
+   "Captured check: Summed roll-over · 2d6 >= 8"
+  ],
+  "bands": [
+   "Close 0-12 mod 1"
+  ],
+  "removeButtons": [
+   "Remove range band Close [disabled]"
+  ],
+  "damage": "3",
+  "penetration": "2",
+  "ammunition": "6",
+  "unlimited": false,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "s4": {
+  "stored": {
+   "kind": "weapon",
+   "weapon": {
+    "check": {
+     "schema": "nexus.mechanic",
+     "version": 1,
+     "id": "reference.sum-rollover",
+     "name": "Summed roll-over",
+     "sides": 6,
+     "count": 2,
+     "mode": "sum",
+     "modifier": 0,
+     "goal": ">=",
+     "target": 8,
+     "poolThreshold": 4,
+     "defenderSides": 6,
+     "defenderCount": 1,
+     "defenderModifier": 0,
+     "ties": "defender",
+     "rerollOnes": false,
+     "explodeMax": false,
+     "advanced": {
+      "faces": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    "rangeBands": [
+     {
+      "name": "Close",
+      "min": 0,
+      "max": 12,
+      "modifier": 1
+     }
+    ],
+    "damage": 3,
+    "penetration": 2,
+    "ammunition": 6,
+    "targetShape": "single",
+    "areaSize": 3,
+    "coneAngle": 60,
+    "lineWidth": 1
+   }
+  },
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": []
+  }
+ },
+ "unlBefore": {
+  "check": "Summed roll-over",
+  "captured": [
+   "Captured check: Summed roll-over · 2d6 >= 8"
+  ],
+  "bands": [
+   "Close 0-12 mod 1"
+  ],
+  "removeButtons": [
+   "Remove range band Close [disabled]"
+  ],
+  "damage": "3",
+  "penetration": "2",
+  "ammunition": "6",
+  "unlimited": false,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "unlTicked": {
+  "check": "Summed roll-over",
+  "captured": [
+   "Captured check: Summed roll-over · 2d6 >= 8"
+  ],
+  "bands": [
+   "Close 0-12 mod 1"
+  ],
+  "removeButtons": [
+   "Remove range band Close [disabled]"
+  ],
+  "damage": "3",
+  "penetration": "2",
+  "ammunition": "0",
+  "unlimited": true,
+  "shape": "single",
+  "sizeFields": []
+ },
+ "s5": {
+  "stored": {
+   "kind": "weapon",
+   "weapon": {
+    "check": {
+     "schema": "nexus.mechanic",
+     "version": 1,
+     "id": "reference.sum-rollover",
+     "name": "Summed roll-over",
+     "sides": 6,
+     "count": 2,
+     "mode": "sum",
+     "modifier": 0,
+     "goal": ">=",
+     "target": 8,
+     "poolThreshold": 4,
+     "defenderSides": 6,
+     "defenderCount": 1,
+     "defenderModifier": 0,
+     "ties": "defender",
+     "rerollOnes": false,
+     "explodeMax": false,
+     "advanced": {
+      "faces": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    "rangeBands": [
+     {
+      "name": "Close",
+      "min": 0,
+      "max": 12,
+      "modifier": 1
+     }
+    ],
+    "damage": 3,
+    "penetration": 2,
+    "ammunition": null,
+    "targetShape": "single",
+    "areaSize": 3,
+    "coneAngle": 60,
+    "lineWidth": 1
+   }
+  },
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": []
+  }
+ },
+ "shapes": {
+  "single": {
+   "fields": [],
+   "stored": {
+    "targetShape": "single",
+    "areaSize": 3,
+    "coneAngle": 60,
+    "lineWidth": 1
+   },
+   "after": {
+    "dialog": null,
+    "status": [
+     "Content library saved."
+    ],
+    "alerts": []
+   }
+  },
+  "circle": {
+   "fields": [
+    "Circle diameter=3"
+   ],
+   "stored": {
+    "targetShape": "circle",
+    "areaSize": 4,
+    "coneAngle": 60,
+    "lineWidth": 1
+   },
+   "after": {
+    "dialog": null,
+    "status": [
+     "Content library saved."
+    ],
+    "alerts": []
+   }
+  },
+  "cone": {
+   "fields": [
+    "Cone length=4",
+    "Cone angle=60"
+   ],
+   "stored": {
+    "targetShape": "cone",
+    "areaSize": 6,
+    "coneAngle": 45,
+    "lineWidth": 1
+   },
+   "after": {
+    "dialog": null,
+    "status": [
+     "Content library saved."
+    ],
+    "alerts": []
+   }
+  },
+  "line": {
+   "fields": [
+    "Line length=6",
+    "Line width=1"
+   ],
+   "stored": {
+    "targetShape": "line",
+    "areaSize": 8,
+    "coneAngle": 45,
+    "lineWidth": 1.5
+   },
+   "after": {
+    "dialog": null,
+    "status": [
+     "Content library saved."
+    ],
+    "alerts": []
+   }
+  },
+  "single2": {
+   "fields": [],
+   "stored": {
+    "targetShape": "single",
+    "areaSize": 8,
+    "coneAngle": 45,
+    "lineWidth": 1.5
+   },
+   "after": {
+    "dialog": null,
+    "status": [
+     "Content library saved."
+    ],
+    "alerts": []
+   }
+  }
+ },
+ "final": {
+  "kind": "weapon",
+  "weapon": {
+   "check": {
+    "schema": "nexus.mechanic",
+    "version": 1,
+    "id": "reference.sum-rollover",
+    "name": "Summed roll-over",
+    "sides": 6,
+    "count": 2,
+    "mode": "sum",
+    "modifier": 0,
+    "goal": ">=",
+    "target": 8,
+    "poolThreshold": 4,
+    "defenderSides": 6,
+    "defenderCount": 1,
+    "defenderModifier": 0,
+    "ties": "defender",
+    "rerollOnes": false,
+    "explodeMax": false,
+    "advanced": {
+     "faces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "rangeBands": [
+    {
+     "name": "Close",
+     "min": 0,
+     "max": 12,
+     "modifier": 1
+    }
+   ],
+   "damage": 3,
+   "penetration": 2,
+   "ammunition": null,
+   "targetShape": "single",
+   "areaSize": 8,
+   "coneAngle": 45,
+   "lineWidth": 1.5
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 8,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 9,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 10,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

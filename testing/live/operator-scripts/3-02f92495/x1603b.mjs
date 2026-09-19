@@ -1,0 +1,20 @@
+if (!L.active || L.active.id !== 'M16-03') return { aborted: 'M16-03 not active' };
+const o = {};
+const pendingGroup = () => P.locator('[role="group"][aria-label="Pending objective check"]');
+const lastCheck = () => P.evaluate(() => { const r = JSON.parse(localStorage.getItem('nexus.battle.runtime.v1') || 'null'); const e = r?.events?.at(-1); const a = e?.check?.result?.audit ?? {}; return e ? { summary: e.summary, manualKey: 'manualRolls' in a, rolls: a.rolls ?? null, score: a.score ?? null, success: e.check?.result?.success ?? null, checkSeed: e.check?.seed ?? e.check?.request?.seed ?? null, checkKeys: Object.keys(e.check ?? {}) } : null; });
+const r = await L.step('From the pending portable save again: "Load portable battle", leave the combat Rolls field empty, enter 1 (a failing roll for the 4+ check) in Objective manual dice, "Resolve objective check", then Save and read the recorded dice', 'If the entered 1 were used the check would fail; record the dice actually used', async () => {
+  await openSummaryIn(cc(), 'Battle files and examples'); await openSummaryIn(cc(), 'Portable saves and recovery');
+  o.load = await press(cc().locator('button', { hasText: /^Load portable battle$/ })); await P.waitForTimeout(1500);
+  await selectActive('^Scout #1 ');
+  await openSummaryIn(cc(), 'Manual dice entry');
+  o.rolls = await cc().locator('input[aria-label="Rolls"]').inputValue().catch(() => null);
+  const dice = pendingGroup().locator('input[aria-label="Objective manual dice"]');
+  if ((await dice.count()) === 1 && await dice.isVisible()) await setValue(dice, '1');
+  o.entered = await dice.inputValue().catch(() => null);
+  o.resolve = await press(pendingGroup().locator('button', { hasText: /^Resolve objective check$/ }));
+  const s = await bstate(); o.latest = s.latest?.summary; o.details = s.latest?.details; o.outcome = s.outcome;
+  o.save = await press(cc().locator('button', { hasText: /^Save$/ })); o.check = await lastCheck();
+});
+L.observe(`Load ${o.load}; combat Rolls "${o.rolls}"; Objective manual dice "${o.entered}". Resolve ${o.resolve}: latest "${o.latest}" ${JSON.stringify(o.details)}, outcome ${o.outcome}. Saved check: ${JSON.stringify(o.check)}.`);
+o.errors = L.active.errors.map(e => e.kind + ': ' + e.detail.slice(0, 160));
+return o;

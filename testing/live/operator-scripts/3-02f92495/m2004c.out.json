@@ -1,0 +1,66 @@
+{
+ "stop": "board authoring incomplete",
+ "c2": {
+  "typeText": "Building3″ per floor00",
+  "type": "pressed",
+  "mode": "BUILD/ building",
+  "verify": [
+   {
+    "want": [
+     3,
+     3
+    ],
+    "got": [
+     3,
+     3
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     7,
+     6
+    ],
+    "got": [
+     7,
+     6
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     15,
+     15
+    ],
+    "got": [
+     15,
+     15
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     19,
+     18
+    ],
+    "got": [
+     19,
+     18
+    ],
+    "ok": true
+   },
+   {
+    "want": [
+     10,
+     10
+    ],
+    "got": [
+     10,
+     10
+    ],
+    "ok": true
+   }
+  ],
+  "skipped": "mapping or mode not verified"
+ }
+}

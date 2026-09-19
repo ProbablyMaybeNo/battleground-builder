@@ -1,0 +1,88 @@
+{
+ "load": "pressed",
+ "run": "pressed",
+ "running": "running · 2 steps · Decision owner: cyan. Movement improves objective distance by 8.49 inches; 2 enemies within nominal ranged reach (a risk heuristic, not a visibility prediction). Authored priority 0.",
+ "battle": "BATTLE / ROUND 1 / Cyan / playing",
+ "c1": {
+  "before": {
+   "status": "running · 4 steps · Decision owner: cyan. Movement improves objective distance by 3.06 inches; 2 enemies within nominal ranged reach (a risk heuristic, not a visibility prediction). Authored priority 0.",
+   "battle": "BATTLE / ROUND 1 / Cyan / playing"
+  },
+  "end": "pressed",
+  "after": {
+   "status": "paused · 4 steps · Decision owner: amber. Movement improves objective distance by 3.06 inches; 2 enemies within nominal ranged reach (a risk heuristic, not a visibility prediction). Authored priority 0.",
+   "battle": "BATTLE / ROUND 1 / Amber / playing",
+   "latest": "Latest event / Turn ended.",
+   "details": [
+    "Team cyan ended its turn.",
+    "Team amber began its turn."
+   ]
+  },
+  "afterWait": "paused · 4 steps · Decision owner: amber. Movement improves objective distance by 3.06 inches; 2 enemies within nominal ranged reach (a risk heuristic, not a visibility prediction). Authored priority 0.",
+  "run": "pressed",
+  "trail": [
+   "running · 6 steps · Decision owner: amber. Movement improves objective distance by 7.60 inches; 2 enemies within nominal ranged reach (a risk heuristic, not a visibility prediction). Authored priority 0.",
+   "running · 6 steps · Decision owner: amber. Movement improves objective distance by 7.60 inches; 2 enemies within nominal ranged reach (a risk heuristic, not a visibility prediction). Authored priority 0.",
+   "running · 7 steps · Decision owner: amber. Attack a legal enemy; target preference: weakest. Authored priority 0.",
+   "running · 8 steps · Decision owner: amber. Attack a legal enemy; target preference: weakest. Authored priority 0.",
+   "running · 9 steps · Decision owner: amber. Attack a legal enemy; target preference: weakest. Authored priority 0.",
+   "running · 10 steps · Decision owner: amber. Attack a legal enemy; target preference: weakest. Authored priority 0."
+  ],
+  "battleAfter": "BATTLE / ROUND 1 / Amber / playing",
+  "pause": "pressed"
+ },
+ "c2": {
+  "save": "pressed",
+  "saveMsgs": [
+   "STATUS: Battle saved with turns, dice log and live state."
+  ],
+  "load": "pressed",
+  "status": "paused · 11 steps · Decision owner: amber. Saved automation restored paused. Resume explicitly.",
+  "controls": [
+   "cyan control=Human",
+   "amber control=Automated"
+  ],
+  "battle": "BATTLE / ROUND 1 / Amber / playing"
+ },
+ "c3": {
+  "load": "pressed",
+  "reasons": [],
+  "run1": "pressed",
+  "running1": "running · 1 steps · Decision owner: cyan. Bring an eligible unit into play. Authored priority 0.",
+  "afterClose": "paused · 2 steps · Decision owner: cyan. Automation paused.",
+  "closedMs": 6561,
+  "afterClose2": "paused · 2 steps · Decision owner: cyan. Automation paused.",
+  "run2": "pressed",
+  "running2": "running · 3 steps · Decision owner: cyan. Prioritise objective interaction and scoring. Authored priority 0.",
+  "cameraOpen": "Camera",
+  "afterSwitch": "paused · 4 steps · Decision owner: cyan. Automation paused.",
+  "afterSwitch2": "paused · 4 steps · Decision owner: cyan. Automation paused.",
+  "pause": "pressed"
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T00:43:31.964Z",
+   "mission": "M18-04A"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  }
+ ]
+}

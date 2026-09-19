@@ -1,0 +1,2 @@
+const m = L.active; const s = await bstate();
+return { id: m.id, inter: m.interactions.map(x => ({ n: x.number, err: x.error ? x.error.slice(0, 300) : null, obs: typeof x.observed === 'string' ? x.observed : JSON.stringify(x.observed)?.slice(0, 1500) })), brand: s.brand, startMsgs: await P.evaluate(() => [...document.querySelectorAll('section[aria-label="Battle start"] [role="alert"], section[aria-label="Battle start"] [role="status"]')].map(p => p.textContent)), status: await P.evaluate(() => document.querySelector('.status-notice')?.textContent ?? null) };

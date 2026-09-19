@@ -1,0 +1,95 @@
+{
+ "c1": {
+  "load": {
+   "load": "pressed",
+   "status": "paused · 0 steps · Decision owner: cyan. Automation paused.",
+   "controls": [
+    "cyan control=Automated",
+    "amber control=Automated"
+   ],
+   "reasons": []
+  },
+  "run": {
+   "run": "pressed",
+   "trail": [
+    "capped · 3 steps · Decision owner: cyan. Automation limit reached; this is not a victory."
+   ],
+   "final": "capped · 3 steps · Decision owner: cyan. Automation limit reached; this is not a victory."
+  },
+  "battle": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "outcome": null
+  }
+ },
+ "c2": {
+  "run": {
+   "run": "pressed",
+   "trail": [
+    "running · 87 steps · Decision owner: cyan. Use support equipment on this side. Authored priority 0.",
+    "running · 88 steps · Decision owner: cyan. Use configured recovery. Authored priority 0.",
+    "running · 89 steps · Decision owner: cyan. Use configured recovery. Authored priority 0.",
+    "waiting · 90 steps · Decision owner: amber. Waiting for human team amber."
+   ],
+   "final": "waiting · 90 steps · Decision owner: amber. Waiting for human team amber."
+  },
+  "battle": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Amber",
+    "playing"
+   ]
+  },
+  "pause": "pressed"
+ },
+ "c3": {
+  "load": {
+   "load": "pressed",
+   "status": "paused · 0 steps · Decision owner: cyan. Automation paused.",
+   "controls": [
+    "cyan control=Automated",
+    "amber control=Automated"
+   ],
+   "reasons": []
+  },
+  "run": {
+   "run": "pressed",
+   "trail": [
+    "running · 125 steps · Decision owner: cyan. Prioritise objective interaction and scoring. Authored priority 0.",
+    "running · 127 steps · Decision owner: cyan. Prioritise objective interaction and scoring. Authored priority 0.",
+    "running · 130 steps · Decision owner: cyan. Use configured recovery. Authored priority 0.",
+    "finished · 131 steps · Decision owner: cyan. No higher-priority useful legal action remains; end the activation. Authored priority 0."
+   ],
+   "final": "finished · 131 steps · Decision owner: cyan. No higher-priority useful legal action remains; end the activation. Authored priority 0."
+  },
+  "battle": {
+   "header": "BATTLE / ROUND 3",
+   "live": [
+    "Cyan",
+    "finished"
+   ],
+   "outcome": "Winner: Cyan",
+   "scores": "Scores: Cyan: 1 / Amber: 0",
+   "latest": "Latest event / Turn ended."
+  },
+  "scenario": "Victory conditions reached. cyan wins."
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+return await P.evaluate(() => { const d = document.querySelector('dialog.authoring-dialog[open]'); if (!d) return 'no dialog'; const f = [...d.querySelectorAll('input, textarea')].slice(0, 4).map(e => ({ tag: e.tagName, aria: e.getAttribute('aria-label'), value: e.value.slice(0, 40), parent: e.parentElement.outerHTML.slice(0, 200) })); return f; });

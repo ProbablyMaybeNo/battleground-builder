@@ -1,0 +1,314 @@
+{
+ "defaults": {
+  "cyan": {
+   "control": "Automated",
+   "objectives": "10",
+   "aggression": "5",
+   "caution": "2",
+   "target": "Weakest",
+   "movement": "Advance",
+   "reactions": "React",
+   "morale": "Choose a saved check",
+   "rally": "Choose a saved check",
+   "retreat": ""
+  },
+  "amber": {
+   "control": "Automated",
+   "objectives": "10",
+   "aggression": "5",
+   "caution": "2",
+   "target": "Weakest",
+   "movement": "Advance",
+   "reactions": "React",
+   "morale": "Choose a saved check",
+   "rally": "Choose a saved check",
+   "retreat": ""
+  },
+  "reasons": [
+   "cyan: select a saved morale check before automation. cyan: select a saved rally check before automation. cyan: configure retreat distance before automation. amber: select a saved morale check before automation. amber: select a saved rally check before automation. amber: configure retreat distance before automation."
+  ],
+  "status": null,
+  "buttons": [
+   "Run automation:enabled",
+   "Pause automation:enabled"
+  ],
+  "limits": {
+   "speed": "0.5 seconds",
+   "step": "500",
+   "round": "50"
+  }
+ },
+ "set": {
+  "cyan": {
+   "control": "Automated",
+   "objectives": "5",
+   "aggression": "20",
+   "caution": "0",
+   "target": "Nearest",
+   "movement": "Hold position",
+   "reactions": "Pass",
+   "morale": "Choose a saved check",
+   "rally": "Choose a saved check",
+   "retreat": ""
+  },
+  "amber": {
+   "control": "Automated",
+   "objectives": "10",
+   "aggression": "3",
+   "caution": "7",
+   "target": "Weakest",
+   "movement": "Advance",
+   "reactions": "React",
+   "morale": "Choose a saved check",
+   "rally": "Choose a saved check",
+   "retreat": ""
+  },
+  "reasons": [
+   "cyan: select a saved morale check before automation. cyan: select a saved rally check before automation. cyan: configure retreat distance before automation. amber: select a saved morale check before automation. amber: select a saved rally check before automation. amber: configure retreat distance before automation."
+  ],
+  "status": null,
+  "buttons": [
+   "Run automation:enabled",
+   "Pause automation:enabled"
+  ],
+  "limits": {
+   "speed": "0.5 seconds",
+   "step": "500",
+   "round": "50"
+  }
+ },
+ "over": {
+  "state": "20",
+  "msgs": [
+   "STATUS: Invalid automated player policy."
+  ]
+ },
+ "restored": "20",
+ "unbound": {
+  "cyan": {
+   "control": "Automated",
+   "objectives": "5",
+   "aggression": "20",
+   "caution": "0",
+   "target": "Nearest",
+   "movement": "Hold position",
+   "reactions": "Pass",
+   "morale": "Choose a saved check",
+   "rally": "Choose a saved check",
+   "retreat": ""
+  },
+  "amber": {
+   "control": "Automated",
+   "objectives": "10",
+   "aggression": "3",
+   "caution": "7",
+   "target": "Weakest",
+   "movement": "Advance",
+   "reactions": "React",
+   "morale": "Choose a saved check",
+   "rally": "Choose a saved check",
+   "retreat": ""
+  },
+  "reasons": [
+   "cyan: select a saved morale check before automation. cyan: select a saved rally check before automation. cyan: configure retreat distance before automation. amber: select a saved morale check before automation. amber: select a saved rally check before automation. amber: configure retreat distance before automation."
+  ],
+  "status": null,
+  "buttons": [
+   "Run automation:enabled",
+   "Pause automation:enabled"
+  ],
+  "limits": {
+   "speed": "0.5 seconds",
+   "step": "500",
+   "round": "50"
+  }
+ },
+ "first": "attack",
+ "cyanBound": {
+  "cyan": {
+   "control": "Automated",
+   "objectives": "5",
+   "aggression": "20",
+   "caution": "0",
+   "target": "Nearest",
+   "movement": "Hold position",
+   "reactions": "Pass",
+   "morale": "Attack check",
+   "rally": "Attack check",
+   "retreat": "2"
+  },
+  "amber": {
+   "control": "Automated",
+   "objectives": "10",
+   "aggression": "3",
+   "caution": "7",
+   "target": "Weakest",
+   "movement": "Advance",
+   "reactions": "React",
+   "morale": "Choose a saved check",
+   "rally": "Choose a saved check",
+   "retreat": ""
+  },
+  "reasons": [
+   "amber: select a saved morale check before automation. amber: select a saved rally check before automation. amber: configure retreat distance before automation."
+  ],
+  "status": null,
+  "buttons": [
+   "Run automation:enabled",
+   "Pause automation:enabled"
+  ],
+  "limits": {
+   "speed": "0.5 seconds",
+   "step": "500",
+   "round": "50"
+  }
+ },
+ "allBound": {
+  "cyan": {
+   "control": "Automated",
+   "objectives": "5",
+   "aggression": "20",
+   "caution": "0",
+   "target": "Nearest",
+   "movement": "Hold position",
+   "reactions": "Pass",
+   "morale": "Attack check",
+   "rally": "Attack check",
+   "retreat": "2"
+  },
+  "amber": {
+   "control": "Automated",
+   "objectives": "10",
+   "aggression": "3",
+   "caution": "7",
+   "target": "Weakest",
+   "movement": "Advance",
+   "reactions": "React",
+   "morale": "Attack check",
+   "rally": "Attack check",
+   "retreat": "2"
+  },
+  "reasons": [],
+  "status": null,
+  "buttons": [
+   "Run automation:enabled",
+   "Pause automation:enabled"
+  ],
+  "limits": {
+   "speed": "0.5 seconds",
+   "step": "500",
+   "round": "50"
+  }
+ },
+ "step0": {
+  "value": {
+   "speed": "0.5 seconds",
+   "step": "500",
+   "round": "50"
+  },
+  "msgs": [
+   "STATUS: Invalid automation limits or state."
+  ]
+ },
+ "round0": {
+  "value": {
+   "speed": "0.5 seconds",
+   "step": "40",
+   "round": "50"
+  },
+  "msgs": [
+   "STATUS: Invalid automation limits or state."
+  ]
+ },
+ "beforeSave": {
+  "cyan": {
+   "control": "Automated",
+   "objectives": "5",
+   "aggression": "20",
+   "caution": "0",
+   "target": "Nearest",
+   "movement": "Hold position",
+   "reactions": "Pass",
+   "morale": "Attack check",
+   "rally": "Attack check",
+   "retreat": "2"
+  },
+  "amber": {
+   "control": "Automated",
+   "objectives": "10",
+   "aggression": "3",
+   "caution": "7",
+   "target": "Weakest",
+   "movement": "Advance",
+   "reactions": "React",
+   "morale": "Attack check",
+   "rally": "Attack check",
+   "retreat": "2"
+  },
+  "reasons": [],
+  "status": null,
+  "buttons": [
+   "Run automation:enabled",
+   "Pause automation:enabled"
+  ],
+  "limits": {
+   "speed": "0.5 seconds",
+   "step": "40",
+   "round": "5"
+  }
+ },
+ "save": "pressed",
+ "saveMsgs": [
+  "STATUS: Battle saved with turns, dice log and live state."
+ ],
+ "load": "pressed",
+ "afterLoad": {
+  "cyan": {
+   "control": "Automated",
+   "objectives": "5",
+   "aggression": "20",
+   "caution": "0",
+   "target": "Nearest",
+   "movement": "Hold position",
+   "reactions": "Pass",
+   "morale": "Attack check",
+   "rally": "Attack check",
+   "retreat": "2"
+  },
+  "amber": {
+   "control": "Automated",
+   "objectives": "10",
+   "aggression": "3",
+   "caution": "7",
+   "target": "Weakest",
+   "movement": "Advance",
+   "reactions": "React",
+   "morale": "Attack check",
+   "rally": "Attack check",
+   "retreat": "2"
+  },
+  "reasons": [],
+  "status": null,
+  "buttons": [
+   "Run automation:enabled",
+   "Pause automation:enabled"
+  ],
+  "limits": {
+   "speed": "0.5 seconds",
+   "step": "40",
+   "round": "5"
+  }
+ },
+ "loadMsgs": [
+  "STATUS: Battle restored with its original state."
+ ],
+ "errors": [
+  "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+ ],
+ "interactions": [
+  "1:ok",
+  "2:ok",
+  "3:ok",
+  "4:ok"
+ ]
+}

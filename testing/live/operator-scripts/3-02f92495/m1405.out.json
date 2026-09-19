@@ -1,0 +1,218 @@
+{
+ "c1": {
+  "before": {
+   "selects": {
+    "Health stat": "Health | options: Choose health stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+    "Armor stat": "No armor stat | options: No armor stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+    "Movement stat": "No movement stat | options: No movement stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+    "Turn structure": "Whole team | options: Whole team / Alternating units / Alternating squads / Initiative units",
+    "Attack mechanic": "Use default attack | options: Use default attack / QA renamed check / QA binding check / QA pool check / QA binding check copy / QA basic check / Opposed check / Roll-under check / Success-counting pool / Summed roll-over",
+    "Hacking mechanic": "Use default hack | options: Use default hack / QA renamed check / QA binding check / QA pool check / QA binding check copy / QA basic check / Opposed check / Roll-under check / Success-counting pool / Summed roll-over",
+    "Objective": "No objective selected | options: No objective selected / Objective",
+    "Demo turn structure": "Whole team | options: Whole team / Alternating units / Alternating squads"
+   },
+   "numbers": {
+    "Move allowance": "6 [0..1000]",
+    "Ranged range": "12 [0..1000]",
+    "Melee range": "1.5 [0..100]",
+    "Interaction range": "2 [0..1000]",
+    "Damage": "1 [0..1000]",
+    "Dangerous terrain damage": "1 [0..1000]",
+    "Penetration": "0 [0..1000]",
+    "Round limit": "6 [1..1000]",
+    "Points to win": "1 [1..1000]",
+    "Seed": "1 [0..2147483647]"
+   },
+   "startDisabled": false,
+   "initiativeEditor": false
+  },
+  "turn": [
+   {
+    "v": "alternating-unit",
+    "shown": "Alternating units",
+    "initiativeEditor": false,
+    "startDisabled": false
+   },
+   {
+    "v": "alternating-squad",
+    "shown": "Alternating squads",
+    "initiativeEditor": false,
+    "startDisabled": false
+   },
+   {
+    "v": "initiative-unit",
+    "shown": "Initiative units",
+    "initiativeEditor": true,
+    "startDisabled": true
+   },
+   {
+    "v": "team",
+    "shown": "Whole team",
+    "initiativeEditor": false,
+    "startDisabled": false
+   }
+  ],
+  "nums": {
+   "Move allowance": "6",
+   "Ranged range": "24",
+   "Melee range": "100",
+   "Interaction range": "1",
+   "Damage": "1",
+   "Dangerous terrain damage": "1",
+   "Penetration": "0",
+   "Round limit": "8",
+   "Melee range (second)": "1.5"
+  },
+  "meleeClamp": "100",
+  "after": {
+   "selects": {
+    "Health stat": "Health | options: Choose health stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+    "Armor stat": "Armor | options: No armor stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+    "Movement stat": "Move | options: No movement stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+    "Turn structure": "Whole team | options: Whole team / Alternating units / Alternating squads / Initiative units",
+    "Attack mechanic": "Use default attack | options: Use default attack / QA renamed check / QA binding check / QA pool check / QA binding check copy / QA basic check / Opposed check / Roll-under check / Success-counting pool / Summed roll-over",
+    "Hacking mechanic": "Use default hack | options: Use default hack / QA renamed check / QA binding check / QA pool check / QA binding check copy / QA basic check / Opposed check / Roll-under check / Success-counting pool / Summed roll-over",
+    "Objective": "No objective selected | options: No objective selected / Objective",
+    "Demo turn structure": "Whole team | options: Whole team / Alternating units / Alternating squads"
+   },
+   "numbers": {
+    "Move allowance": "6 [0..1000]",
+    "Ranged range": "24 [0..1000]",
+    "Melee range": "1.5 [0..100]",
+    "Interaction range": "1 [0..1000]",
+    "Damage": "1 [0..1000]",
+    "Dangerous terrain damage": "1 [0..1000]",
+    "Penetration": "0 [0..1000]",
+    "Round limit": "8 [1..1000]",
+    "Points to win": "1 [1..1000]",
+    "Seed": "1 [0..2147483647]"
+   },
+   "startDisabled": false,
+   "initiativeEditor": false
+  }
+ },
+ "c2": {
+  "after": {
+   "Health stat": "Health | options: Choose health stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+   "Armor stat": "Armor | options: No armor stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+   "Movement stat": "Move | options: No movement stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+   "Turn structure": "Whole team | options: Whole team / Alternating units / Alternating squads / Initiative units",
+   "Attack mechanic": "Summed roll-over | options: Use default attack / QA renamed check / QA binding check / QA pool check / QA binding check copy / QA basic check / Opposed check / Roll-under check / Success-counting pool / Summed roll-over",
+   "Hacking mechanic": "Roll-under check | options: Use default hack / QA renamed check / QA binding check / QA pool check / QA binding check copy / QA basic check / Opposed check / Roll-under check / Success-counting pool / Summed roll-over",
+   "Objective": "Objective | options: No objective selected / Objective",
+   "Demo turn structure": "Whole team | options: Whole team / Alternating units / Alternating squads"
+  },
+  "points": "3",
+  "seed": "7"
+ },
+ "c3": {
+  "undeployed": [
+   "Place every model before starting the battle."
+  ],
+  "oneTeamSel": [
+   "Team Alpha"
+  ],
+  "oneDeployed": [
+   "Deploy · 4/4",
+   "Deployment readiness · Ready"
+  ],
+  "oneTeam": [
+   "Invalid battle rules or battle readiness."
+  ],
+  "full": [
+   "Deploy · 8/8",
+   "Deployment readiness · Ready"
+  ],
+  "live": {
+   "brand": "BATTLE SETUP",
+   "badge": "BATTLE SETUP",
+   "nav": "Deploy · 8/8",
+   "readiness": "Deployment readiness · Ready",
+   "roster": [
+    "Alpha Leader · Placed · 10.5, 22.5″",
+    "Alpha Trooper · Placed · 15.5, 5.5″",
+    "Alpha Trooper · Placed · 21.5, 6.5″",
+    "Alpha Scout · Placed · 22.5, 15.5″",
+    "Bravo Leader · Placed · 10.5, 5.5″",
+    "Bravo Trooper · Placed · 13.5, 5.5″",
+    "Bravo Trooper · Placed · 20.5, 5.5″",
+    "Bravo Scout · Placed · 20.5, 15.5″"
+   ],
+   "startMsg": [
+    "Invalid battle setup: $.units[1].position: The model base overlaps blocked geometry."
+   ],
+   "combat": null,
+   "combatMsg": [],
+   "panelStatus": [
+    "All units placed · review readiness before starting",
+    "Invalid battle setup: $.units[1].position: The model base overlaps blocked geometry.",
+    "Placement armed. Click the board to place this unit."
+   ],
+   "status": "Unit placed."
+  },
+  "defaults": {
+   "selects": {
+    "Health stat": "Health | options: Choose health stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+    "Armor stat": "No armor stat | options: No armor stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+    "Movement stat": "No movement stat | options: No movement stat / Search alpha / Vitality / Range test / Health / Armor / Move",
+    "Turn structure": "Whole team | options: Whole team / Alternating units / Alternating squads / Initiative units",
+    "Attack mechanic": "Use default attack | options: Use default attack / QA renamed check / QA binding check / QA pool check / QA binding check copy / QA basic check / Opposed check / Roll-under check / Success-counting pool / Summed roll-over",
+    "Hacking mechanic": "Use default hack | options: Use default hack / QA renamed check / QA binding check / QA pool check / QA binding check copy / QA basic check / Opposed check / Roll-under check / Success-counting pool / Summed roll-over",
+    "Objective": "No objective selected | options: No objective selected / Objective",
+    "Demo turn structure": "Whole team | options: Whole team / Alternating units / Alternating squads"
+   },
+   "numbers": {
+    "Move allowance": "6 [0..1000]",
+    "Ranged range": "12 [0..1000]",
+    "Melee range": "1.5 [0..100]",
+    "Interaction range": "2 [0..1000]",
+    "Damage": "1 [0..1000]",
+    "Dangerous terrain damage": "1 [0..1000]",
+    "Penetration": "0 [0..1000]",
+    "Round limit": "6 [1..1000]",
+    "Points to win": "1 [1..1000]",
+    "Seed": "1 [0..2147483647]"
+   },
+   "startDisabled": false,
+   "initiativeEditor": false
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:FAILED"
+ ]
+}

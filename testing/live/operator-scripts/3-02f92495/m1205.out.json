@@ -1,0 +1,511 @@
+{
+ "limitShown": {
+  "title": "New Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": true,
+  "limit": "0",
+  "squadsSummary": "Squads & coherency (0)",
+  "rows": [],
+  "squads": [],
+  "summary": [
+   "Models: 0",
+   "Points: 0",
+   "Budget: 0"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "oneRow": {
+  "title": "New Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": true,
+  "limit": "200",
+  "squadsSummary": "Squads & coherency (0)",
+  "rows": [
+   "Stat user | Quantity=1"
+  ],
+  "squads": [],
+  "summary": [
+   "Models: 1",
+   "Points: 0",
+   "Budget: 200"
+  ],
+  "errors": [
+   "Profile \"Stat user\" does not match roster faction \"Alpha\"."
+  ],
+  "alert": null
+ },
+ "created": {
+  "title": "New Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": true,
+  "limit": "200",
+  "squadsSummary": "Squads & coherency (0)",
+  "rows": [
+   "QA Ranger | Quantity 1=3",
+   "QA Ranger Copy | Quantity 2=1"
+  ],
+  "squads": [],
+  "summary": [
+   "Models: 4",
+   "Points: 154",
+   "Budget: 200"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "s1": {
+  "stored": {
+   "id": "team-85a48ea0-6817-43e0-a380-03c07afc81d5",
+   "faction": "Alpha",
+   "pointLimit": 200,
+   "hasPointLimitKey": true,
+   "units": [
+    "QA Ranger x3",
+    "QA Ranger Copy x1"
+   ],
+   "squads": []
+  },
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": [],
+   "rows": [
+    "Faction team | 0 models",
+    "Team Alpha | 4 models",
+    "Team Bravo | 4 models",
+    "QA Squad Team | 4 models"
+   ]
+  }
+ },
+ "reopen1": {
+  "title": "Edit Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": true,
+  "limit": "200",
+  "squadsSummary": "Squads & coherency (0)",
+  "rows": [
+   "QA Ranger | Quantity 1=3",
+   "QA Ranger Copy | Quantity 2=1"
+  ],
+  "squads": [],
+  "summary": [
+   "Models: 4",
+   "Points: 154",
+   "Budget: 200"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "limitOff": {
+  "title": "Edit Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": false,
+  "limit": null,
+  "squadsSummary": "Squads & coherency (0)",
+  "rows": [
+   "QA Ranger | Quantity 1=3",
+   "QA Ranger Copy | Quantity 2=1"
+  ],
+  "squads": [],
+  "summary": [
+   "Models: 4",
+   "Points: 154"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "s2": {
+  "stored": {
+   "id": "team-85a48ea0-6817-43e0-a380-03c07afc81d5",
+   "faction": "Alpha",
+   "pointLimit": "(absent)",
+   "hasPointLimitKey": false,
+   "units": [
+    "QA Ranger x3",
+    "QA Ranger Copy x1"
+   ],
+   "squads": []
+  },
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": [],
+   "rows": [
+    "Faction team | 0 models",
+    "Team Alpha | 4 models",
+    "Team Bravo | 4 models",
+    "QA Squad Team | 4 models"
+   ]
+  }
+ },
+ "squadsAdded": {
+  "title": "Edit Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": false,
+  "limit": null,
+  "squadsSummary": "Squads & coherency (2)",
+  "rows": [
+   "QA Ranger | Quantity 1=3 | squad Unassigned",
+   "QA Ranger Copy | Quantity 2=1 | squad Unassigned"
+  ],
+  "squads": [
+   "Squad 1 | coherency 0 | Remove Squad 1 [enabled]",
+   "Squad 2 | coherency 0 | Remove Squad 2 [enabled]"
+  ],
+  "summary": [
+   "Models: 4",
+   "Points: 154"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "assigned": {
+  "title": "Edit Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": false,
+  "limit": null,
+  "squadsSummary": "Squads & coherency (2)",
+  "rows": [
+   "QA Ranger | Quantity 1=3 | squad Fire team",
+   "QA Ranger Copy | Quantity 2=1 | squad Unassigned"
+  ],
+  "squads": [
+   "Fire team | coherency 2.5 | Remove Fire team [disabled: Unassign roster rows before removing this squad]",
+   "Squad 2 | coherency 3 | Remove Squad 2 [enabled]"
+  ],
+  "summary": [
+   "Models: 4",
+   "Points: 154"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "fireDisabled": true,
+ "fireTitle": "Unassign roster rows before removing this squad",
+ "squad2Enabled": true,
+ "afterFireClick": {
+  "title": "Edit Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": false,
+  "limit": null,
+  "squadsSummary": "Squads & coherency (2)",
+  "rows": [
+   "QA Ranger | Quantity 1=3 | squad Fire team",
+   "QA Ranger Copy | Quantity 2=1 | squad Unassigned"
+  ],
+  "squads": [
+   "Fire team | coherency 2.5 | Remove Fire team [disabled: Unassign roster rows before removing this squad]",
+   "Squad 2 | coherency 3 | Remove Squad 2 [enabled]"
+  ],
+  "summary": [
+   "Models: 4",
+   "Points: 154"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "afterSquad2": {
+  "title": "Edit Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": false,
+  "limit": null,
+  "squadsSummary": "Squads & coherency (1)",
+  "rows": [
+   "QA Ranger | Quantity 1=3 | squad Fire team",
+   "QA Ranger Copy | Quantity 2=1 | squad Unassigned"
+  ],
+  "squads": [
+   "Fire team | coherency 2.5 | Remove Fire team [disabled: Unassign roster rows before removing this squad]"
+  ],
+  "summary": [
+   "Models: 4",
+   "Points: 154"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "s3": {
+  "stored": {
+   "id": "team-85a48ea0-6817-43e0-a380-03c07afc81d5",
+   "faction": "Alpha",
+   "pointLimit": "(absent)",
+   "hasPointLimitKey": false,
+   "units": [
+    "QA Ranger x3 @Fire team",
+    "QA Ranger Copy x1"
+   ],
+   "squads": [
+    {
+     "id": "squad-14de998c-8c40-40ea-890a-cb893cd05a26",
+     "name": "Fire team",
+     "coherency": 2.5
+    }
+   ]
+  },
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": [],
+   "rows": [
+    "Faction team | 0 models",
+    "Team Alpha | 4 models",
+    "Team Bravo | 4 models",
+    "QA Squad Team | 4 models"
+   ]
+  }
+ },
+ "sumNoLimit": {
+  "title": "Edit Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": false,
+  "limit": null,
+  "squadsSummary": "Squads & coherency (1)",
+  "rows": [
+   "QA Ranger | Quantity 1=3 | squad Fire team",
+   "QA Ranger Copy | Quantity 2=1 | squad Unassigned"
+  ],
+  "squads": [
+   "Fire team | coherency 2.5 | Remove Fire team [disabled: Unassign roster rows before removing this squad]"
+  ],
+  "summary": [
+   "Models: 4",
+   "Points: 154"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "sumOver": {
+  "title": "Edit Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": true,
+  "limit": "100",
+  "squadsSummary": "Squads & coherency (1)",
+  "rows": [
+   "QA Ranger | Quantity 1=3 | squad Fire team",
+   "QA Ranger Copy | Quantity 2=1 | squad Unassigned"
+  ],
+  "squads": [
+   "Fire team | coherency 2.5 | Remove Fire team [disabled: Unassign roster rows before removing this squad]"
+  ],
+  "summary": [
+   "Models: 4",
+   "Points: 154",
+   "Budget: 100"
+  ],
+  "errors": [
+   "Roster exceeds point limit (154 > 100)."
+  ],
+  "alert": null
+ },
+ "sumExact": {
+  "title": "Edit Team",
+  "name": "QA Squad Team",
+  "faction": "Alpha",
+  "limitOn": true,
+  "limit": "154",
+  "squadsSummary": "Squads & coherency (1)",
+  "rows": [
+   "QA Ranger | Quantity 1=3 | squad Fire team",
+   "QA Ranger Copy | Quantity 2=1 | squad Unassigned"
+  ],
+  "squads": [
+   "Fire team | coherency 2.5 | Remove Fire team [disabled: Unassign roster rows before removing this squad]"
+  ],
+  "summary": [
+   "Models: 4",
+   "Points: 154",
+   "Budget: 154"
+  ],
+  "errors": [],
+  "alert": null
+ },
+ "s4": {
+  "stored": {
+   "id": "team-85a48ea0-6817-43e0-a380-03c07afc81d5",
+   "faction": "Alpha",
+   "pointLimit": 100,
+   "hasPointLimitKey": true,
+   "units": [
+    "QA Ranger x3 @Fire team",
+    "QA Ranger Copy x1"
+   ],
+   "squads": [
+    {
+     "id": "squad-14de998c-8c40-40ea-890a-cb893cd05a26",
+     "name": "Fire team",
+     "coherency": 2.5
+    }
+   ]
+  },
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": [],
+   "rows": [
+    "Faction team | 0 models",
+    "Team Alpha | 4 models",
+    "Team Bravo | 4 models",
+    "QA Squad Team | 4 models"
+   ]
+  }
+ },
+ "dupOpened": {
+  "title": "Edit Team",
+  "name": "QA Squad Team Copy",
+  "faction": "Alpha",
+  "limitOn": true,
+  "limit": "100",
+  "squadsSummary": "Squads & coherency (1)",
+  "rows": [
+   "QA Ranger | Quantity 1=3 | squad Fire team",
+   "QA Ranger Copy | Quantity 2=1 | squad Unassigned"
+  ],
+  "squads": [
+   "Fire team | coherency 2.5 | Remove Fire team [disabled: Unassign roster rows before removing this squad]"
+  ],
+  "summary": [
+   "Models: 4",
+   "Points: 154",
+   "Budget: 100"
+  ],
+  "errors": [
+   "Roster exceeds point limit (154 > 100)."
+  ],
+  "alert": null
+ },
+ "dupEdited": {
+  "title": "Edit Team",
+  "name": "QA Squad Team Copy",
+  "faction": "Alpha",
+  "limitOn": true,
+  "limit": "100",
+  "squadsSummary": "Squads & coherency (1)",
+  "rows": [
+   "QA Ranger | Quantity 1=5 | squad Copy squad",
+   "QA Ranger Copy | Quantity 2=1 | squad Unassigned"
+  ],
+  "squads": [
+   "Copy squad | coherency 2.5 | Remove Copy squad [disabled: Unassign roster rows before removing this squad]"
+  ],
+  "summary": [
+   "Models: 6",
+   "Points: 184",
+   "Budget: 100"
+  ],
+  "errors": [
+   "Roster exceeds point limit (184 > 100)."
+  ],
+  "alert": null
+ },
+ "dup": {
+  "names": [
+   "Faction team",
+   "Team Alpha",
+   "Team Bravo",
+   "QA Squad Team",
+   "QA Squad Team Copy"
+  ],
+  "copy": {
+   "id": "team-c671a920-a813-4bcd-9613-dc795992bf59",
+   "faction": "Alpha",
+   "pointLimit": 100,
+   "hasPointLimitKey": true,
+   "units": [
+    "QA Ranger x5 @Copy squad",
+    "QA Ranger Copy x1"
+   ],
+   "squads": [
+    {
+     "id": "squad-540a0a0e-ef53-4f81-899e-607d0ae126ca",
+     "name": "Copy squad",
+     "coherency": 2.5
+    }
+   ]
+  },
+  "original": {
+   "id": "team-85a48ea0-6817-43e0-a380-03c07afc81d5",
+   "faction": "Alpha",
+   "pointLimit": 100,
+   "hasPointLimitKey": true,
+   "units": [
+    "QA Ranger x3 @Fire team",
+    "QA Ranger Copy x1"
+   ],
+   "squads": [
+    {
+     "id": "squad-14de998c-8c40-40ea-890a-cb893cd05a26",
+     "name": "Fire team",
+     "coherency": 2.5
+    }
+   ]
+  },
+  "originalUnchanged": true,
+  "after": {
+   "dialog": null,
+   "status": [
+    "Content library saved."
+   ],
+   "alerts": [],
+   "rows": [
+    "Faction team | 0 models",
+    "Team Alpha | 4 models",
+    "Team Bravo | 4 models",
+    "QA Squad Team | 4 models",
+    "QA Squad Team Copy | 6 models"
+   ]
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

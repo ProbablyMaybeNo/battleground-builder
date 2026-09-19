@@ -1,0 +1,1 @@
+return await P.evaluate(() => Object.keys(localStorage).filter(k => /^nexus/.test(k)).map(k => { const v = localStorage.getItem(k); let info = ''; try { const j = JSON.parse(v); info = [j.setup?.board?.name, j.board?.name, j.name, j.status, j.round, j.savedAt, j.updatedAt].filter(x => x !== undefined).join(' | '); } catch { } return k + ' [' + v.length + '] ' + info; }));

@@ -1,0 +1,220 @@
+{
+ "c1": {
+  "load": {
+   "load": "pressed",
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "mode": "MODE: ALTERNATING UNITS",
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "active": "Scout #1 / Cyan",
+   "units": [
+    "Scout #1 / Cyan",
+    "Scout #2 / Cyan",
+    "Scout #3 / Amber",
+    "Scout #4 / Amber"
+   ],
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ],
+   "sector": "Success pool"
+  },
+  "sections": {
+   "Scores & turn mode": "Scores & turn modeScoresCyan: 0 / Amber: 0MODEALTERNATING UNITSACTIVE GROUPNone",
+   "Authored game system · Success pool r1": "Authored game system · Success pool r1The battle uses a frozen version. Legal actions, pending choices, balances, previews and equipment state are saved with the battle.SHARED RESOURCESCyan command2 / 5Amber command2 / 5Resource operations and recoveryResource poolCyan commandAmber commandTransfer destinationAmber commandResource amountGrantDrainTransferRest / recoverFull resource ledger / 11. poo"
+  },
+  "activate": [
+   "chosen Scout #1 / Cyan",
+   "pressed"
+  ],
+  "unit": "Scout / HP 3 / actions 13/13 AP",
+  "attack": {
+   "actor": "chosen Scout #1 / Cyan",
+   "target": "chosen Scout #4 / Amber",
+   "enabled": "enabled",
+   "hint": "Scout / HP 3 / actions 13/13 AP",
+   "press": "pressed",
+   "after": {
+    "summary": "Latest event / attack resolved.",
+    "details": [
+     "Scout spends 1 AP; 12 remaining.",
+     "Range 10.40 inches; cover 0%.",
+     "Distance 10.40 inches (euclidean measurement).",
+     "Target is within range.",
+     "At least one measured sight line is clear.",
+     "Range modifier 0.",
+     "Target: Scout / Amber.",
+     "The attack check failed.",
+     "original rolls: [6, 1, 1, 6, 3]",
+     "rerolls: [[6], [1], [1], [6], [3]]",
+     "explosions: []",
+     "selection kept: [6, 1, 1, 6, 3]",
+     "pool cancellation: 0",
+     "comparison: score 2, margin -1, success False",
+     "critical: False",
+     "rules: 0 applied",
+     "Seeded dice: 6, 1, 1, 6, 3; score 2; failure."
+    ],
+    "unit": "Scout / HP 3 / actions 12/13 AP",
+    "msgs": [
+     "attack resolved."
+    ]
+   },
+   "ap": "paused · 0 steps · Decision owner: cyan. Automation paused."
+  }
+ },
+ "c2": {
+  "auto": [
+   "set",
+   "set",
+   "chosen Fast"
+  ],
+  "run": {
+   "run": "pressed",
+   "trail": [
+    "finished · 14 steps · Decision owner: cyan. Prioritise objective interaction and scoring. Authored priority 0."
+   ],
+   "final": "finished · 14 steps · Decision owner: cyan. Prioritise objective interaction and scoring. Authored priority 0."
+  },
+  "afterRun": {
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "finished"
+   ],
+   "outcome": "Winner: Cyan",
+   "scores": "Scores: Cyan: 1 / Amber: 0",
+   "latest": "Latest event / Objective interaction resolved.",
+   "victory": "Victory conditions reached. cyan wins."
+  }
+ },
+ "c3": {
+  "save": {
+   "save": "pressed",
+   "saveMsgs": [
+    "STATUS: Winner: Cyan",
+    "STATUS: Battle saved with turns, dice log and live state."
+   ],
+   "stored": {
+    "board": "Success pool",
+    "status": "finished",
+    "round": 1,
+    "winner": "cyan",
+    "scores": {
+     "cyan": 1,
+     "amber": 0
+    },
+    "events": 17
+   },
+   "afterReload": "BOARD EDITOR",
+   "load": "pressed",
+   "loaded": {
+    "brand": "LIVE BATTLE",
+    "header": "BATTLE / ROUND 1",
+    "live": [
+     "Cyan",
+     "finished"
+    ],
+    "outcome": "Winner: Cyan",
+    "scores": "Scores: Cyan: 1 / Amber: 0",
+    "latest": "Latest event / Objective interaction resolved.",
+    "victory": "Victory conditions reached. cyan wins.",
+    "msgs": [
+     "STATUS: Winner: Cyan",
+     "STATUS: Battle restored with its original state."
+    ]
+   },
+   "loadedRuntime": {
+    "status": "finished",
+    "round": 1,
+    "winner": "cyan",
+    "events": 17
+   }
+  },
+  "batch": {
+   "fields": [
+    "set",
+    "set",
+    "set",
+    "set",
+    "set"
+   ],
+   "save": "pressed",
+   "choose": "chosen QA Journey Pool · 2 runs",
+   "start": "pressed",
+   "ms": 5840,
+   "runs": [
+    {
+     "seed": 5,
+     "status": "finished",
+     "steps": 19,
+     "board": "Success pool",
+     "winner": "amber"
+    },
+    {
+     "seed": 6,
+     "status": "finished",
+     "steps": 21,
+     "board": "Success pool",
+     "winner": "cyan"
+    }
+   ],
+   "msg": "Queue finished. Review each outcome below.",
+   "summary": "2 runs · 1 workers · 2 finished"
+  },
+  "replay": {
+   "row": "Seed 5 · finished · 19 actions",
+   "open": "pressed",
+   "initial": {
+    "action": "Action 0 / 19",
+    "status": "Round 1 · playing · Scores Amber: 0, Cyan: 0",
+    "alert": null,
+    "h3": null,
+    "reason": null,
+    "board": true
+   },
+   "next": "pressed",
+   "afterNext": {
+    "action": "Action 1 / 19",
+    "status": "Round 1 · playing · Scores Amber: 0, Cyan: 0",
+    "alert": null,
+    "h3": "activate · Amber",
+    "reason": "Bring an eligible unit into play. Authored priority 0.",
+    "board": true
+   },
+   "close": "pressed",
+   "closed": true
+  }
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T01:37:07.513Z",
+   "mission": "M20-02"
+  },
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-19T01:37:39.106Z",
+   "mission": "M20-02"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  }
+ ]
+}

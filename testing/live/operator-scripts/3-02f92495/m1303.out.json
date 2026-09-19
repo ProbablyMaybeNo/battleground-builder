@@ -1,0 +1,238 @@
+{
+ "c1": {
+  "base": {
+   "head": "FAILURE · 9",
+   "lines": [
+    "Rolled: 6, 1, 1",
+    "Kept: 6, 1, 1",
+    "Modifier: 1",
+    "Goal: >= 10"
+   ],
+   "audit": null,
+   "alert": null
+  },
+  "reroll": {
+   "head": "SUCCESS · 16",
+   "lines": [
+    "Rolled: 6, 1, 1",
+    "After rerolls: 6, 6, 3",
+    "Kept: 6, 6, 3",
+    "Modifier: 1",
+    "Goal: >= 10"
+   ],
+   "audit": null,
+   "alert": null
+  },
+  "explode": {
+   "head": "SUCCESS · 15",
+   "lines": [
+    "Rolled: 6, 1, 1",
+    "Extra dice: 6",
+    "Kept: 12, 1, 1",
+    "Modifier: 1",
+    "Goal: >= 10"
+   ],
+   "audit": null,
+   "alert": null
+  },
+  "togglesAfter": [
+   "Reroll ones: switch aria-checked=false disabled=false",
+   "Explode maximum: switch aria-checked=false disabled=false"
+  ],
+  "facesDefault": "1, 2, 3, 4, 5, 6",
+  "disabled": [
+   "Reroll ones: checkbox disabled=true note=\"Disabled while custom numeric faces are active; configure Advanced reroll instead.\"",
+   "Explode maximum: checkbox disabled=true note=\"Disabled while custom numeric faces are active; configure Advanced explode instead.\""
+  ]
+ },
+ "c2": {
+  "bad": {
+   "error": [
+    "Enter at least two finite numeric faces separated by commas."
+   ],
+   "saveDisabled": true
+  },
+  "badTest": true,
+  "single": {
+   "error": [
+    "Enter at least two finite numeric faces separated by commas."
+   ],
+   "saveDisabled": true
+  },
+  "good": {
+   "error": [],
+   "saveDisabled": false
+  },
+  "test": "FAILURE · 4",
+  "stored": {
+   "faces": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "c3": {
+  "critDefaults": {
+   "basis": "natural",
+   "op": ">=",
+   "value": "6"
+  },
+  "stored": {
+   "reroll": {
+    "op": "<=",
+    "value": 2,
+    "limit": 3
+   },
+   "explode": {
+    "op": ">=",
+    "value": 6,
+    "limit": 3
+   },
+   "selection": {
+    "mode": "drop_lowest",
+    "count": 1
+   },
+   "critical": {
+    "basis": "natural",
+    "op": ">=",
+    "value": 6
+   }
+  },
+  "s7": {
+   "head": "SUCCESS · 16",
+   "lines": [
+    "Rolled: 3, 2, 6",
+    "Kept: 4, 6, 5",
+    "Modifier: 1",
+    "Goal: >= 10"
+   ],
+   "audit": {
+    "lines": [
+     "Critical: true",
+     "Tie: false"
+    ],
+    "steps": [
+     "original rolls: [3, 2, 6]",
+     "rerolls: [[3], [2, 4], [6], [1, 1, 5]]",
+     "explosions: [[5]]",
+     "selection kept: [4, 6, 5]",
+     "pool cancellation: 0",
+     "comparison: score 16, margin 6, success True",
+     "critical: True",
+     "rules: 0 applied",
+     "Actor",
+     "Target",
+     "Actor",
+     "Target"
+    ]
+   },
+   "alert": null
+  },
+  "s8": "advanced reroll limit reached while condition still matched",
+  "cancelDefaults": {
+   "face": "1",
+   "count": "1"
+  },
+  "pool": {
+   "cancellation": {
+    "face": 1,
+    "count": 1
+   },
+   "critical": {
+    "basis": "total",
+    "op": ">=",
+    "value": 1
+   }
+  },
+  "p7": {
+   "head": "FAILURE · 1",
+   "lines": [
+    "Rolled: 3, 2, 4, 6, 1",
+    "Kept: 3, 2, 4, 6, 1",
+    "Modifier: 0",
+    "Goal: ≥ 2"
+   ],
+   "audit": {
+    "lines": [
+     "Critical: true",
+     "Tie: false"
+    ],
+    "steps": [
+     "original rolls: [3, 2, 4, 6, 1]",
+     "rerolls: [[3], [2], [4], [6], [1]]",
+     "explosions: []",
+     "selection kept: [3, 2, 4, 6, 1]",
+     "pool cancellation: 1",
+     "comparison: score 1, margin -1, success False",
+     "critical: True",
+     "rules: 0 applied",
+     "Actor",
+     "Target",
+     "Actor",
+     "Target"
+    ]
+   },
+   "alert": null
+  }
+ },
+ "diagnostics": [
+  {
+   "kind": "http",
+   "detail": "400 http://127.0.0.1:5231/api/simulation/check",
+   "at": "2026-09-18T21:20:31.561Z",
+   "mission": "M13-03"
+  },
+  {
+   "kind": "error",
+   "detail": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+   "at": "2026-09-18T21:20:31.566Z",
+   "mission": "M13-03"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 6,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 7,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

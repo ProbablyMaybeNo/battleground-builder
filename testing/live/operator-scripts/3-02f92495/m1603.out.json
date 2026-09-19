@@ -1,0 +1,371 @@
+{
+ "importBtn": true,
+ "loaded": {
+  "brand": "LIVE BATTLE",
+  "header": "BATTLE / ROUND 1",
+  "live": [
+   "Cyan",
+   "playing"
+  ],
+  "outcome": null,
+  "unit": "Scout / HP 3 / actions 2/2 AP",
+  "scores": "Scores: Cyan: 0 / Amber: 0",
+  "latest": "Latest event / Initiative determined.",
+  "details": [
+   "Seed 42.",
+   "Team cyan begins."
+  ],
+  "msgs": [
+   "STATUS: Battle restored with its original state."
+  ],
+  "pending": false,
+  "log": "Full event log / 1",
+  "obj": {
+   "objectives": [
+    {
+     "label": "Objective Relay objective",
+     "lines": [
+      "Relay objective0 points",
+      "At the source marker. Interaction range: 2″.",
+      "1 AP · payment attempt · scoring interaction · check hacking."
+     ],
+     "buttons": [
+      "capture objective:enabled"
+     ]
+    }
+   ],
+   "log": "Phase 2 event log / 2",
+   "victory": null
+  }
+ },
+ "active": [
+  "Scout #1 / Cyan",
+  "Scout #2 / Cyan",
+  "Scout #3 / Amber",
+  "Scout #4 / Amber"
+ ],
+ "c1": {
+  "before": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "outcome": null,
+   "unit": "Scout / HP 3 / actions 2/2 AP",
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "latest": "Latest event / Initiative determined.",
+   "details": [
+    "Seed 42.",
+    "Team cyan begins."
+   ],
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ],
+   "pending": false,
+   "log": "Full event log / 1",
+   "obj": {
+    "objectives": [
+     {
+      "label": "Objective Relay objective",
+      "lines": [
+       "Relay objective0 points",
+       "At the source marker. Interaction range: 2″.",
+       "1 AP · payment attempt · scoring interaction · check hacking."
+      ],
+      "buttons": [
+       "capture objective:enabled"
+      ]
+     }
+    ],
+    "log": "Phase 2 event log / 2",
+    "victory": null
+   }
+  },
+  "capture": "pressed",
+  "pending": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "outcome": null,
+   "unit": "Scout / HP 3 / actions 2/2 AP",
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "latest": "Latest event / Objective check awaits dice.",
+   "details": [
+    "Enter manual dice or resolve with seeded dice."
+   ],
+   "msgs": [
+    "STATUS: Objective check awaits dice."
+   ],
+   "pending": true,
+   "log": "Full event log / 2",
+   "obj": {
+    "objectives": [
+     {
+      "label": "Objective Relay objective",
+      "lines": [
+       "Relay objective0 points",
+       "At the source marker. Interaction range: 2″.",
+       "1 AP · payment attempt · scoring interaction · check hacking.",
+       "Blank uses seeded dice. Save retains this pending decision."
+      ],
+      "buttons": [
+       "Resolve objective check:enabled"
+      ]
+     }
+    ],
+    "log": "Phase 2 event log / 2",
+    "victory": null
+   }
+  },
+  "endTurn": "pressed",
+  "afterEnd": {
+   "msgs": [
+    "STATUS: Resolve the pending objective check first."
+   ],
+   "live": [
+    "Cyan",
+    "playing"
+   ]
+  },
+  "move": {
+   "preview": "pressed",
+   "hint": "Legal path / cost 2.00 / ",
+   "commit": "pressed",
+   "unit": "Scout / HP 3 / actions 2/2 AP",
+   "latest": "Latest event / Objective check awaits dice.",
+   "details": [
+    "Enter manual dice or resolve with seeded dice."
+   ]
+  },
+  "afterMove": {
+   "msgs": [
+    "STATUS: Resolve the pending objective check first."
+   ],
+   "unit": "Scout / HP 3 / actions 2/2 AP"
+  },
+  "rest": "pressed",
+  "afterRest": {
+   "msgs": [
+    "STATUS: Resolve the pending objective check first."
+   ],
+   "latest": "Latest event / Objective check awaits dice."
+  },
+  "after": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "outcome": null,
+   "unit": "Scout / HP 3 / actions 2/2 AP",
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "latest": "Latest event / Objective check awaits dice.",
+   "details": [
+    "Enter manual dice or resolve with seeded dice."
+   ],
+   "msgs": [
+    "STATUS: Resolve the pending objective check first."
+   ],
+   "pending": true,
+   "log": "Full event log / 2",
+   "obj": {
+    "objectives": [
+     {
+      "label": "Objective Relay objective",
+      "lines": [
+       "Relay objective0 points",
+       "At the source marker. Interaction range: 2″.",
+       "1 AP · payment attempt · scoring interaction · check hacking.",
+       "Blank uses seeded dice. Save retains this pending decision."
+      ],
+      "buttons": [
+       "Resolve objective check:enabled"
+      ]
+     }
+    ],
+    "log": "Phase 2 event log / 2",
+    "victory": null
+   }
+  }
+ },
+ "c3": {
+  "save": "pressed",
+  "saveMsgs": [
+   "STATUS: Battle saved with turns, dice log and live state."
+  ],
+  "portable": "pressed",
+  "portableMsgs": [
+   "STATUS: Portable battle saved in the local database with its previous copy."
+  ],
+  "afterReload": "BOARD EDITOR",
+  "load": "pressed",
+  "loaded": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "outcome": null,
+   "unit": "Scout / HP 3 / actions 2/2 AP",
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "latest": "Latest event / Objective check awaits dice.",
+   "details": [
+    "Enter manual dice or resolve with seeded dice."
+   ],
+   "msgs": [
+    "STATUS: Battle restored with its original state."
+   ],
+   "pending": true,
+   "log": "Full event log / 2",
+   "obj": {
+    "objectives": [
+     {
+      "label": "Objective Relay objective",
+      "lines": [
+       "Relay objective0 points",
+       "At the source marker. Interaction range: 2″.",
+       "1 AP · payment attempt · scoring interaction · check hacking.",
+       "Blank uses seeded dice. Save retains this pending decision."
+      ],
+      "buttons": [
+       "Resolve objective check:enabled"
+      ]
+     }
+    ],
+    "log": "Phase 2 event log / 2",
+    "victory": null
+   }
+  }
+ },
+ "c2": {
+  "rolls": "",
+  "resolve": "pressed",
+  "after": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "finished"
+   ],
+   "outcome": "Winner: Cyan",
+   "unit": "Scout / HP 3 / actions 1/2 AP",
+   "scores": "Scores: Cyan: 1 / Amber: 0",
+   "latest": "Latest event / Objective interaction resolved.",
+   "details": [
+    "Relay objective: capture by Scout.",
+    "cyan scores 1 point(s).",
+    "Objective payment: 1 AP (attempt policy)."
+   ],
+   "msgs": [
+    "STATUS: Winner: Cyan",
+    "STATUS: Objective interaction resolved."
+   ],
+   "pending": false,
+   "log": "Full event log / 3",
+   "obj": {
+    "objectives": [
+     {
+      "label": "Objective Relay objective",
+      "lines": [
+       "Relay objective1 points",
+       "At the source marker. Interaction range: 2″.",
+       "1 AP · payment attempt · scoring interaction · check hacking. Controlled by cyan.",
+       "capture: Resume a playing battle before interacting."
+      ],
+      "buttons": [
+       "capture objective:disabled [Resume a playing battle before interacting.]"
+      ]
+     }
+    ],
+    "log": "Phase 2 event log / 3",
+    "victory": "Victory conditions reached. cyan wins."
+   }
+  },
+  "p2log": "Phase 2 event log / 30. scenario · Scenario Standard manual scenario started.Board snapshot Relay skirmish; system starter-system r1. Reset is available.1. scenario · Scenario starting state applied.2. objective · Relay objective updated.Relay objective: capture by Scout. cyan scores 1 point(s)."
+ },
+ "s1": {
+  "load": "pressed",
+  "loaded": {
+   "pending": true,
+   "unit": "Scout / HP 3 / actions 2/2 AP"
+  },
+  "rolls": "1",
+  "resolve": "pressed",
+  "after": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Cyan",
+    "playing"
+   ],
+   "outcome": null,
+   "unit": "Scout / HP 3 / actions 1/2 AP",
+   "scores": "Scores: Cyan: 0 / Amber: 0",
+   "latest": "Latest event / Objective check failed.",
+   "details": [
+    "Objective check failed; objective state unchanged.",
+    "Objective payment: 1 AP (attempt policy)."
+   ],
+   "msgs": [
+    "STATUS: Objective check failed."
+   ],
+   "pending": false,
+   "log": "Full event log / 3",
+   "obj": {
+    "objectives": [
+     {
+      "label": "Objective Relay objective",
+      "lines": [
+       "Relay objective0 points",
+       "At the source marker. Interaction range: 2″.",
+       "1 AP · payment attempt · scoring interaction · check hacking."
+      ],
+      "buttons": [
+       "capture objective:enabled"
+      ]
+     }
+    ],
+    "log": "Phase 2 event log / 2",
+    "victory": null
+   }
+  },
+  "cleared": ""
+ },
+ "diagnostics": [
+  {
+   "kind": "warning",
+   "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "at": "2026-09-18T23:39:19.535Z",
+   "mission": "M16-03"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  },
+  {
+   "n": 5,
+   "error": null
+  }
+ ]
+}

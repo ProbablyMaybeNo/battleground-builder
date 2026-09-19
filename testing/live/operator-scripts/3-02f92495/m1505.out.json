@@ -1,0 +1,280 @@
+{
+ "ready": {
+  "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+  "latest": "Latest event / Activation started.",
+  "dice": null,
+  "messages": [
+   "STATUS: Activation started."
+  ]
+ },
+ "buttons": {
+  "Bravo Scout #4Team Bravo": "enabled",
+  "Bravo Trooper #2Team Bravo": "enabled",
+  "Bravo Trooper #3Team Bravo": "enabled",
+  "QA Ranger #6QA Squad Team": "enabled",
+  "QA Ranger Copy #8QA Squad Team": "enabled",
+  "QA Ranger #7QA Squad Team": "enabled",
+  "QA Ranger #5QA Squad Team": "enabled",
+  "Ranged attack": "enabled",
+  "Melee attack": "enabled",
+  "Pick on board": "enabled",
+  "Preview move": "enabled",
+  "Commit move": "disabled",
+  "Hack": "disabled",
+  "Interact": "disabled",
+  "Capture": "enabled",
+  "Damage terrain": "disabled",
+  "Grant": "enabled",
+  "Drain": "enabled",
+  "Transfer": "enabled",
+  "Rest / recover": "enabled",
+  "Execute Support": "enabled",
+  "Show path on board": "enabled",
+  "Commit Climb": "enabled",
+  "Apply Push": "disabled",
+  "Use item": "enabled",
+  "Reload": "enabled",
+  "Select": "enabled",
+  "Start sequence against selected target": "enabled",
+  "Trigger morale": "enabled",
+  "Fail morale": "enabled",
+  "Rally": "enabled",
+  "Complete retreat": "enabled",
+  "Run automation": "disabled",
+  "Pause automation": "disabled",
+  "capture objective": "disabled",
+  "Reset scenario snapshot": "enabled",
+  "End battle with current scores": "enabled",
+  "End activation": "enabled",
+  "Pause": "enabled",
+  "Save": "enabled",
+  "Export": "enabled",
+  "Save portable battle": "enabled",
+  "Load portable battle": "enabled",
+  "Recover previous portable save": "enabled",
+  "Recover previous quick save": "enabled",
+  "Export portable battle": "enabled",
+  "Export scenario template": "enabled",
+  "Load Summed roll-over": "enabled",
+  "Load Success pool": "enabled",
+  "Load Opposed roll-under": "enabled",
+  "Load saved battle": "enabled",
+  "Run demo battle": "enabled",
+  "Import battle": "enabled"
+ },
+ "c1": {
+  "before": {
+   "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+   "latest": "Latest event / Activation started.",
+   "dice": null,
+   "messages": [
+    "ALERT: Manual rolls must be finite numbers separated by commas."
+   ]
+  },
+  "after": {
+   "unit": "Bravo Scout / HP 3 / actions 1/2 AP",
+   "latest": "Latest event / attack resolved.",
+   "dice": "Manual dice: 6, 6; score 12; success.",
+   "messages": [
+    "STATUS: attack resolved."
+   ]
+  },
+  "details": [
+   "Bravo Scout spends 1 AP; 1 remaining.",
+   "Range 5.51 inches; cover 0%.",
+   "Distance 5.51 inches (euclidean measurement).",
+   "Target is within range.",
+   "At least one measured sight line is clear.",
+   "Range modifier 0.",
+   "Target: QA Ranger / QA Squad Team.",
+   "Hit for 5 damage (armor 0, penetration 0).",
+   "original rolls: [6, 6]",
+   "rerolls: [[6], [6]]",
+   "explosions: []",
+   "selection kept: [6, 6]",
+   "pool cancellation: 0",
+   "comparison: score 12, margin 4, success True",
+   "critical: False",
+   "rules: 0 applied",
+   "Manual dice: 6, 6; score 12; success."
+  ],
+  "field": "6, 6"
+ },
+ "c2": [
+  {
+   "rolls": "6",
+   "before": {
+    "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+    "latest": "Latest event / Activation started.",
+    "dice": null,
+    "messages": [
+     "STATUS: Activation started."
+    ]
+   },
+   "after": {
+    "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+    "latest": "Latest event / Activation started.",
+    "dice": null,
+    "messages": [
+     "STATUS: manualRolls has too few rolls (1 consumed)"
+    ]
+   }
+  },
+  {
+   "rolls": "6, 6, 6",
+   "before": {
+    "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+    "latest": "Latest event / Activation started.",
+    "dice": null,
+    "messages": [
+     "STATUS: manualRolls has too few rolls (1 consumed)"
+    ]
+   },
+   "after": {
+    "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+    "latest": "Latest event / Activation started.",
+    "dice": null,
+    "messages": [
+     "STATUS: manualRolls has extra rolls (1 unused)"
+    ]
+   }
+  },
+  {
+   "rolls": "7, 6",
+   "before": {
+    "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+    "latest": "Latest event / Activation started.",
+    "dice": null,
+    "messages": [
+     "STATUS: manualRolls has extra rolls (1 unused)"
+    ]
+   },
+   "after": {
+    "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+    "latest": "Latest event / Activation started.",
+    "dice": null,
+    "messages": [
+     "STATUS: manualRolls[0] is outside the requested die faces"
+    ]
+   }
+  },
+  {
+   "rolls": "six, 6",
+   "before": {
+    "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+    "latest": "Latest event / Activation started.",
+    "dice": null,
+    "messages": [
+     "STATUS: manualRolls[0] is outside the requested die faces"
+    ]
+   },
+   "after": {
+    "unit": "Bravo Scout / HP 3 / actions 2/2 AP",
+    "latest": "Latest event / Activation started.",
+    "dice": null,
+    "messages": [
+     "ALERT: Manual rolls must be finite numbers separated by commas."
+    ]
+   }
+  }
+ ],
+ "c3": {
+  "fieldBefore": "6, 6",
+  "target": "QA Ranger #5 / QA Squad Team",
+  "after": {
+   "unit": "Bravo Scout / HP 3 / actions 0/2 AP",
+   "latest": "Latest event / attack resolved.",
+   "dice": "Manual dice: 6, 6; score 12; success.",
+   "messages": [
+    "STATUS: attack resolved."
+   ]
+  },
+  "details": [
+   "Bravo Scout spends 1 AP; 0 remaining.",
+   "Range 5.51 inches; cover 0%.",
+   "Distance 5.51 inches (euclidean measurement).",
+   "Target is within range.",
+   "At least one measured sight line is clear.",
+   "Range modifier 0.",
+   "Target: QA Ranger / QA Squad Team.",
+   "Hit for 5 damage (armor 0, penetration 0).",
+   "team-85a48ea0-6817-43e0-a380-03c07afc81d5:unit:1:unit-6f1ee34c-a692-4253-ab0e-990715cb065d was eliminated.",
+   "original rolls: [6, 6]",
+   "rerolls: [[6], [6]]",
+   "explosions: []",
+   "selection kept: [6, 6]",
+   "pool cancellation: 0",
+   "comparison: score 12, margin 4, success True",
+   "critical: False",
+   "rules: 0 applied",
+   "Manual dice: 6, 6; score 12; success."
+  ],
+  "fieldAfter": "6, 6",
+  "cleared": ""
+ },
+ "diagnostics": [
+  {
+   "kind": "http",
+   "detail": "400 http://127.0.0.1:5231/api/simulation/check",
+   "at": "2026-09-18T22:32:23.275Z",
+   "mission": "M15-05"
+  },
+  {
+   "kind": "error",
+   "detail": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+   "at": "2026-09-18T22:32:23.286Z",
+   "mission": "M15-05"
+  },
+  {
+   "kind": "http",
+   "detail": "400 http://127.0.0.1:5231/api/simulation/check",
+   "at": "2026-09-18T22:32:27.305Z",
+   "mission": "M15-05"
+  },
+  {
+   "kind": "error",
+   "detail": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+   "at": "2026-09-18T22:32:27.314Z",
+   "mission": "M15-05"
+  },
+  {
+   "kind": "http",
+   "detail": "400 http://127.0.0.1:5231/api/simulation/check",
+   "at": "2026-09-18T22:32:31.316Z",
+   "mission": "M15-05"
+  },
+  {
+   "kind": "error",
+   "detail": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+   "at": "2026-09-18T22:32:31.325Z",
+   "mission": "M15-05"
+  }
+ ],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

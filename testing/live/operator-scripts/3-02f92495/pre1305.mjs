@@ -1,0 +1,18 @@
+if (L.active) return { aborted: 'active' };
+const m0 = (await mechanics()).length;
+const d = await lib();
+const prof = (n) => { const p = d.profiles.find(x => x.name === n); return Object.fromEntries(d.stats.map(s => [s.name, p.stats[s.id]])); };
+await h.ensurePanel('Mechanics panel'); await P.waitForTimeout(700);
+await L.click(mechPanel().locator('button', { hasText: /New mechanic/ })); await P.waitForTimeout(900);
+await openDetails(/^Unit stat bindings/);
+const q = (s) => h.probe(mdlg().locator(s));
+const probes = { actor: await q('select[aria-label="Acting unit for check"]'), target: await q('select[aria-label="Target unit for check"]'), add: await h.probe(mbtn('Add stat binding')) };
+const options = await mdlg().locator('select[aria-label="Acting unit for check"] option').evaluateAll(o => o.map(x => x.textContent));
+const defaults = await mdlg().evaluate(d => ({ actor: d.querySelector('select[aria-label="Acting unit for check"]').selectedOptions[0]?.textContent, target: d.querySelector('select[aria-label="Target unit for check"]').selectedOptions[0]?.textContent }));
+await L.click(mview('Advanced')); await P.waitForTimeout(300);
+await L.click(mdlg().locator('input[aria-label="Advanced mechanics enabled"]')); await P.waitForTimeout(300);
+await openDetails(/^Sandbox state/);
+const sandbox = await mdlg().evaluate(d => [...d.querySelectorAll('input')].filter(i => /^(Actor|Target) /.test(i.getAttribute('aria-label') || '')).map(i => i.getAttribute('aria-label') + '=' + i.value));
+await L.click(mdlg().locator('header button.icon-button')); await P.waitForTimeout(500);
+await h.ensurePanelClosed('Mechanics panel'); await P.waitForTimeout(500);
+return { probes, options, defaults, sandbox, qaRanger: prof('QA Ranger'), qaCopy: prof('QA Ranger Copy'), unchanged: (await mechanics()).length === m0 };

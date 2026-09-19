@@ -1,0 +1,135 @@
+{
+ "c1": {
+  "eq": "pressed",
+  "new": "pressed",
+  "name": "set",
+  "kind": "chosen weapon",
+  "configure": "pressed",
+  "shape": "chosen Circle",
+  "size": "3",
+  "saveEq": "pressed",
+  "units": "pressed",
+  "edit": "pressed",
+  "loadoutOpen": "Loadout (0)",
+  "add": "pressed",
+  "rows": [
+   "Loadout item 1"
+  ],
+  "item": "chosen QA Area Launcher · weapon",
+  "saveUnit": "pressed",
+  "stored": {
+   "weapon": {
+    "id": "equipment-f9dd56c7-2d95-43d0-8074-1374214d0181",
+    "kind": "weapon",
+    "shape": "circle",
+    "size": 3,
+    "bands": [
+     "0-12"
+    ],
+    "damage": 1
+   },
+   "loadout": [
+    "QA Area Launcher x1"
+   ]
+  }
+ },
+ "c2": {
+  "top": "pressed",
+  "cal": {
+   "ok": true,
+   "worst": 0
+  },
+  "teams": [
+   "Designer Red1 units · 0 points",
+   "Designer Blue1 units · 0 points"
+  ],
+  "name": "set",
+  "begin": "pressed",
+  "deploy": [
+   "Designer Striker: arm pressed",
+   "Designer Warden: arm pressed"
+  ],
+  "roster": [
+   "Designer RedDesigner Striker · Placed · 31.5, 11.5″",
+   "Designer BlueDesigner Warden · Placed · 31.5, 16.5″"
+  ],
+  "rulesView": "pressed",
+  "rules": [
+   "chosen Whole team",
+   "chosen Designer check",
+   "chosen Designer Vigour",
+   "set"
+  ],
+  "saveSetup": "pressed",
+  "saveMsg": "All units placed · review readiness before starting | Battle paused. Original editor board restored. | Battle setup saved with its board and live unit state. |   |  ",
+  "savedSetups": [
+   "Designer Area Battle (2/2 placed)",
+   "Imported battle (8/8 placed)"
+  ],
+  "start": "pressed",
+  "startMsgs": [],
+  "live": {
+   "brand": "LIVE BATTLE",
+   "header": "BATTLE / ROUND 1",
+   "live": [
+    "Designer Blue",
+    "playing"
+   ]
+  },
+  "endTurn": "pressed",
+  "live2": [
+   "Designer Red",
+   "playing"
+  ]
+ },
+ "c3": {
+  "actor": "chosen Designer Striker #1 / Designer Red",
+  "weaponOptions": [
+   "Default weapon",
+   "QA Area Launcher x 1"
+  ],
+  "weapon": "chosen QA Area Launcher x 1",
+  "target": "chosen Designer Warden #2 / Designer Blue",
+  "preview": {
+   "cls": "preview-note",
+   "heading": "CIRCLE WEAPON TEMPLATE",
+   "text": "Affected: Designer Warden",
+   "button": [
+    "Show weapon template on board:enabled"
+   ]
+  },
+  "attackBtn": "enabled",
+  "singleCheck": "chosen Default weapon",
+  "previewSingle": false,
+  "back": "chosen QA Area Launcher x 1"
+ },
+ "c4": {
+  "a": 11089,
+  "press": "pressed",
+  "b": 11089,
+  "diff": {
+   "changed": 219,
+   "sampled": 11089
+  },
+  "shot": "M21-07-weapon-template.png"
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null
+  },
+  {
+   "n": 2,
+   "error": null
+  },
+  {
+   "n": 3,
+   "error": null
+  },
+  {
+   "n": 4,
+   "error": null
+  }
+ ]
+}

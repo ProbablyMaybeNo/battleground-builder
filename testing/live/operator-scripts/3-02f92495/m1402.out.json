@@ -1,0 +1,286 @@
+{
+ "begun": {
+  "nav": [
+   "Deploy · 0/8",
+   "Rules & play"
+  ],
+  "readiness": "Deployment readiness · 1 to check",
+  "readinessItems": [
+   "Place every model before starting the battle."
+  ],
+  "roster": [
+   "Team Alpha / Alpha Leader · Reserve",
+   "Team Alpha / Alpha Trooper · Reserve",
+   "Team Alpha / Alpha Trooper · Reserve",
+   "Team Alpha / Alpha Scout · Reserve",
+   "Team Bravo / Bravo Leader · Reserve",
+   "Team Bravo / Bravo Trooper · Reserve",
+   "Team Bravo / Bravo Trooper · Reserve",
+   "Team Bravo / Bravo Scout · Reserve"
+  ],
+  "selectedUnit": null,
+  "ghost": null,
+  "badge": "BATTLE SETUP",
+  "hint": "Select a unit · Right-drag to orbit",
+  "status": "Deployment ready. Select a unit to place.",
+  "camera": "TOP",
+  "panelRight": 572
+ },
+ "c1": {
+  "armed": {
+   "nav": [
+    "Deploy · 0/8",
+    "Rules & play"
+   ],
+   "readiness": "Deployment readiness · 1 to check",
+   "readinessItems": [
+    "Place every model before starting the battle."
+   ],
+   "roster": [
+    "*Team Alpha / Alpha Leader · Reserve",
+    "Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Scout · Reserve",
+    "Team Bravo / Bravo Leader · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Scout · Reserve"
+   ],
+   "selectedUnit": "Alpha Leader",
+   "ghost": null,
+   "badge": "BATTLE SETUP",
+   "hint": "Preview then click to deploy · Esc cancels",
+   "status": "Placement armed. Choose a clear point on the board.",
+   "camera": "TOP",
+   "panelRight": 572
+  },
+  "hovering": {
+   "nav": [
+    "Deploy · 0/8",
+    "Rules & play"
+   ],
+   "readiness": "Deployment readiness · 1 to check",
+   "readinessItems": [
+    "Place every model before starting the battle."
+   ],
+   "roster": [
+    "*Team Alpha / Alpha Leader · Reserve",
+    "Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Scout · Reserve",
+    "Team Bravo / Bravo Leader · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Scout · Reserve"
+   ],
+   "selectedUnit": "Alpha Leader",
+   "ghost": "Alpha LeaderCLICK TO DEPLOY",
+   "badge": "BATTLE SETUP",
+   "hint": "Preview then click to deploy · Esc cancels",
+   "status": "Placement armed. Choose a clear point on the board.",
+   "camera": "TOP",
+   "panelRight": 572
+  },
+  "placed": {
+   "nav": [
+    "Deploy · 1/8",
+    "Rules & play"
+   ],
+   "readiness": "Deployment readiness · 1 to check",
+   "readinessItems": [
+    "Place every model before starting the battle."
+   ],
+   "roster": [
+    "*Team Alpha / Alpha Leader · Placed · 10.5, 22.5″",
+    "Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Scout · Reserve",
+    "Team Bravo / Bravo Leader · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Scout · Reserve"
+   ],
+   "selectedUnit": "Alpha Leader",
+   "ghost": null,
+   "badge": "BATTLE SETUP",
+   "hint": "Select a unit · Right-drag to orbit",
+   "status": "Unit placed.",
+   "camera": "TOP",
+   "panelRight": 572
+  }
+ },
+ "c2": {
+  "off": {
+   "ghost": "Alpha TrooperKeep the entire model base inside the board.",
+   "status": "Keep the entire model base inside the board.",
+   "roster1": "*Team Alpha / Alpha Trooper · Reserve",
+   "nav": "Deploy · 1/8",
+   "hint": "Preview then click to deploy · Esc cancels"
+  },
+  "building": {
+   "ghost": "Alpha TrooperModels cannot be placed on solid structures.",
+   "status": "Models cannot be placed on solid structures.",
+   "roster1": "*Team Alpha / Alpha Trooper · Reserve",
+   "nav": "Deploy · 1/8",
+   "hint": "Preview then click to deploy · Esc cancels"
+  },
+  "overlap": {
+   "ghost": "Alpha TrooperModel bases cannot overlap at the same elevation.",
+   "status": "Model bases cannot overlap at the same elevation.",
+   "roster1": "*Team Alpha / Alpha Trooper · Reserve",
+   "nav": "Deploy · 1/8",
+   "hint": "Preview then click to deploy · Esc cancels"
+  },
+  "esc": {
+   "nav": [
+    "Deploy · 1/8",
+    "Rules & play"
+   ],
+   "readiness": "Deployment readiness · 1 to check",
+   "readinessItems": [
+    "Place every model before starting the battle."
+   ],
+   "roster": [
+    "Team Alpha / Alpha Leader · Placed · 10.5, 22.5″",
+    "*Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Scout · Reserve",
+    "Team Bravo / Bravo Leader · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Scout · Reserve"
+   ],
+   "selectedUnit": "Alpha Trooper",
+   "ghost": null,
+   "badge": "BATTLE SETUP",
+   "hint": "Select a unit · Right-drag to orbit",
+   "status": "Model bases cannot overlap at the same elevation.",
+   "camera": "TOP",
+   "panelRight": 572
+  }
+ },
+ "c3": {
+  "steps": [
+   {
+    "unit": "*Team Alpha / Alpha Trooper · Placed · 12.5, 22.5″",
+    "nav": "Deploy · 2/8",
+    "readiness": "Deployment readiness · 1 to check"
+   },
+   {
+    "unit": "*Team Alpha / Alpha Trooper · Placed · 14.5, 22.5″",
+    "nav": "Deploy · 3/8",
+    "readiness": "Deployment readiness · 1 to check"
+   },
+   {
+    "unit": "*Team Alpha / Alpha Scout · Placed · 16.5, 22.5″",
+    "nav": "Deploy · 4/8",
+    "readiness": "Deployment readiness · 1 to check"
+   },
+   {
+    "unit": "*Team Bravo / Bravo Leader · Placed · 10.5, 25.5″",
+    "nav": "Deploy · 5/8",
+    "readiness": "Deployment readiness · 1 to check"
+   },
+   {
+    "unit": "*Team Bravo / Bravo Trooper · Placed · 12.5, 25.5″",
+    "nav": "Deploy · 6/8",
+    "readiness": "Deployment readiness · 1 to check"
+   },
+   {
+    "unit": "*Team Bravo / Bravo Trooper · Placed · 14.5, 25.5″",
+    "nav": "Deploy · 7/8",
+    "readiness": "Deployment readiness · 1 to check"
+   },
+   {
+    "unit": "*Team Bravo / Bravo Scout · Placed · 16.5, 25.5″",
+    "nav": "Deploy · 8/8",
+    "readiness": "Deployment readiness · Ready"
+   }
+  ],
+  "select": {
+   "nav": [
+    "Deploy · 1/8",
+    "Rules & play"
+   ],
+   "readiness": "Deployment readiness · 1 to check",
+   "readinessItems": [
+    "Place every model before starting the battle."
+   ],
+   "roster": [
+    "*Team Alpha / Alpha Leader · Placed · 10.5, 22.5″",
+    "Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Trooper · Reserve",
+    "Team Alpha / Alpha Scout · Reserve",
+    "Team Bravo / Bravo Leader · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Trooper · Reserve",
+    "Team Bravo / Bravo Scout · Reserve"
+   ],
+   "selectedUnit": "Alpha Leader",
+   "ghost": null,
+   "badge": "BATTLE SETUP",
+   "hint": "Select a unit · Right-drag to orbit",
+   "status": "Model bases cannot overlap at the same elevation.",
+   "camera": "TOP",
+   "panelRight": 572
+  },
+  "final": {
+   "nav": [
+    "Deploy · 8/8",
+    "Rules & play"
+   ],
+   "readiness": "Deployment readiness · Ready",
+   "readinessItems": [],
+   "roster": [
+    "Team Alpha / Alpha Leader · Placed · 10.5, 22.5″",
+    "Team Alpha / Alpha Trooper · Placed · 12.5, 22.5″",
+    "Team Alpha / Alpha Trooper · Placed · 14.5, 22.5″",
+    "Team Alpha / Alpha Scout · Placed · 16.5, 22.5″",
+    "Team Bravo / Bravo Leader · Placed · 10.5, 25.5″",
+    "Team Bravo / Bravo Trooper · Placed · 12.5, 25.5″",
+    "Team Bravo / Bravo Trooper · Placed · 14.5, 25.5″",
+    "*Team Bravo / Bravo Scout · Placed · 16.5, 25.5″"
+   ],
+   "selectedUnit": "Bravo Scout",
+   "ghost": null,
+   "badge": "BATTLE SETUP",
+   "hint": "Select a unit · Right-drag to orbit",
+   "status": "Unit placed.",
+   "camera": "TOP",
+   "panelRight": 572
+  }
+ },
+ "diagnostics": [],
+ "interactions": [
+  {
+   "n": 1,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 2,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 3,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 4,
+   "error": null,
+   "observed": true
+  },
+  {
+   "n": 5,
+   "error": null,
+   "observed": true
+  }
+ ],
+ "assessments": [
+  "1:PASSED",
+  "2:PASSED",
+  "3:PASSED"
+ ]
+}

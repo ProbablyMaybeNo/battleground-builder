@@ -1,0 +1,34 @@
+{
+ "stop": "no battle",
+ "out": {
+  "idx": 5,
+  "ghost": [],
+  "at1110": {
+   "row": "QA Squad TeamQA Ranger / Fire team · Reserve",
+   "msgs": [
+    "STATUS: 1 units in reserve",
+    "STATUS: Placement armed. Click the board to place this unit.",
+    "STATUS: ",
+    "STATUS: "
+   ],
+   "status": "Models cannot be placed on solid structures."
+  },
+  "row": "QA Squad TeamQA Ranger / Fire team · Placed · 12.5, 33.5″",
+  "readiness": "Deployment readiness · Ready",
+  "objectiveOptions": [
+   "=No objective selected",
+   "a943e2a9=Objective"
+  ],
+  "rulesRead": {
+   "objective": "No objective selected",
+   "damage": "1",
+   "interaction": "2",
+   "reactions": "ReactionsOff"
+  },
+  "start": "BATTLE SETUP / ",
+  "startMsgs": [
+   "Invalid battle setup: $.units[7].position: The model base overlaps blocked geometry."
+  ],
+  "terrainOptions": []
+ }
+}
