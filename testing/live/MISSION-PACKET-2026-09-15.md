@@ -2261,8 +2261,21 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Starting a live battle and leaving restores the editor board exactly
   2. Reload during a live battle, then leave; record whether the editor board matches the pre-battle reference
   3. After returning, edit the board, start and leave another battle; record whether those edits survive
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — 🔴 **CONFIRMED defect D10** (high severity: data safety); S7 confirmed
+- **Result:** **D10: a reload during a live battle hides the user's board, and edits made afterwards are silently lost.**
+  - **After the reload:** the app opens in the board editor with the **battle's board as the editor board** ("Summed roll-over", 18×18). The user's board survives only in `nexus.battle.editor-backup.v1`, and nothing on screen says so.
+  - **Edits are lost:** after a mid-battle reload I renamed the board shown in the editor ("QA M17-03 after-reload edit"). The next battle round trip **silently replaced it** with the stale backup ("QA M17-03 edited", 36×36).
+  - **Cause (source):** `open()` loads the battle board into the autosaved editor draft and keeps the real board only in the backup key, written once. A reload never restores it, and the next `leave()` restores whatever backup is lingering.
+  - **Campaign impact:** this explains this campaign's own B16 board incident, where the draft was left holding the reference board.
+  - **Suggested fix:** on load, if a backup exists and no battle is live, restore it (or prompt). Never let `leave()` apply a backup older than the current draft.
+
+  **The checks:**
+  - **Recorded setup:** I renamed the campaign board "QA M17-03 reference" as the distinctive reference (36×36, 23/11/8).
+  - **Check 1 (PASSED):** loading a reference battle (a different 18×18 board) and leaving restored the reference **key-for-key**, and the backup was removed.
+  - **Check 2 (FAILED, D10):** right after a mid-battle reload, the editor board does **not** match the reference; it's the battle board. Re-entering a battle and leaving does restore the reference.
+  - **Check 3 (PASSED):** after a normal return, the rename "QA M17-03 edited" survived a battle round trip. The loss happens only on the reload path.
+
+  Diagnostics: three.js deprecation warnings at the reloads, reviewed. **Carried forward:** the campaign board, renamed "QA M17-03 edited" (content unchanged), with no backup pending. Evidence: `2026-09-16T18-01-59-539Z/M17-03-*`.
 
 ### M17-04 — Switching between battles
 - **Tests:** Loading a different battle clears stale selections.
