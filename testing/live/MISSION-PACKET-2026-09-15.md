@@ -2775,8 +2775,20 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. At 1440 × 900, 1200 × 800, 1024 × 720, 900 × 700, 768 × 600 and 1024 × 480, every panel's controls stay reachable without clipping
   2. "Edit selection" shows at 1100 px or less, and "Board info" at 900 px or less; readouts collapse as designed
   3. Record that the mode button names change at 1200 px or less, and that a viewport resize resets camera zoom and pan (observations)
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED — S10 confirmed as an observation
+- **Result:** Recorded setup: "Load browser save" restored the campaign board (36 × 36, 23 structures, 8 objects), with Building 02 selected.
+  - **Check 1:** at all six sizes, **8/8 panels** (Board, Structures, Objects, Camera, Mechanics, Library, Battle, Field guide) sat inside the viewport, scrolled where tall, and had no horizontal overflow or clipped controls.
+  - **Check 2:**
+    - "Edit selection · 1 selected" replaces the inspector at **1100 px** (not at 1101). It closes the panel and focuses the inspector's close button.
+    - "Board info" appears at **900 px** (not at 901), and the readouts collapse to "BOARD 36 × 36 IN".
+  - **Check 3 (observations):**
+    - The mode buttons lose their key hints at **≤1200 px** ("Select V" → "Select").
+    - **S10:** a resize cycle reset the wheel zoom. The cells under fixed pixels went 27,14 → 25,14 (zoomed) → 27,14.
+    - Pan is disabled by design (`enablePan={false}`).
+
+  **Recorded:** the readout strip is hidden at 768 px, and between 1101 and 1200 px while a panel and the inspector are open.
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M21-01-*`.
 
 ### M21-02 — Accessibility and visual states
 - **Tests:** Names, focus, announcements and motion.
