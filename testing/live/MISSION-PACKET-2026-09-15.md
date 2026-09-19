@@ -2931,8 +2931,20 @@ These come from reading the code. None is a finding until it is reproduced in th
 - **Checks:**
   1. "Import battle setup" restores an exported setup and refuses a malformed file
   2. "Review rules" and the "Battle setup sequence" navigation move between the setup steps
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** I exported "Designer Area Battle" (2 units, positions kept).
+    - A **truncated file** was refused with role=alert **"That saved battle setup is not valid JSON."**, and the saved setups were unchanged.
+    - **Importing the export** went straight into setup: "Saved setup restored.", "Deployment complete. Review rules to start.", both units back at 31.5,11.5 and 31.5,16.5.
+  - **Check 2:** **"Review rules"** switched to Rules & play (Battle start visible), and "Deploy · 2/2" switched back.
+    - On the empty-library origin (`localhost:5231`), the **"Battle setup sequence"** guide read "Create a unit profile and team in your library to begin.". Its **"Open game library"** opened the Game library.
+    - The guide points to the library step; it isn't step-to-step navigation.
+
+  **Coverage note:** M14-04 had already exercised the valid import; my reconciliation missed it because that result doesn't use the control's label. The malformed-file refusal is new coverage.
+
+  **Observation:** imports are renamed "Imported battle" and replace same-id records, so two setups are now both called "Imported battle".
+
+  Diagnostics: one three.js warning, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M21-09-*`.
 
 ### M21-10 — Package authoring detail views and rule removal (uncovered controls)
 - **Tests:** MilestoneAuthoring detail views, RuleEditor "Remove rule", and AdvancedMechanicsEditor "Elapsed ticks".
