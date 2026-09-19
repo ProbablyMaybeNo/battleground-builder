@@ -2525,8 +2525,28 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Replay recorded battle" opens "Battle replay"; Previous, Next, Play and Pause, speed, round select and the action slider step through the frames
   2. Each frame shows the actor, team, reason, events and check details, and the recorded board shows movement, targets and casualties
   3. Replay does not change the live battle or editor, and close or Esc returns to the previous state
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Used QA Batch 1 Seed 2 (84 actions), with the Opposed roll-under reference battle live.
+  - **Check 1:** every control stepped through the frames.
+    - Next and Previous moved one action at a time.
+    - Play at Fast ran about 10 actions a second and Slow about 1. Pause held the position.
+    - Round 2 jumped to "Action 84 / 84" (finished, Cyan 1–0), with Play and Next disabled. Round 1 returned to action 0.
+    - The slider set action 33.
+  - **Check 2:** I checked actions 2 (move), 6 (attack), 33 (casualty) and 84 (end turn).
+    - At each, the heading, reason, events, check JSON and "Policy and alternatives" JSON **match the recorded frame exactly**.
+    - The board showed the orange target line at 6 and the red casualty mark at 33.
+    - The yellow move line at 2 was confirmed by a zoomed pixel diff against action 1.
+    - Objective labels change from neutral to Cyan.
+  - **Check 3:** Esc and "Close Battle replay" each left the following identical, and returned focus to "Replay recorded battle":
+    - the runtime, draft, backup and setup storage;
+    - the live header;
+    - the stored run (revision 84, 574 frames).
+
+  **Observations:**
+  - The actor shows only as its profile name ("Scout spends 1 AP"), which is ambiguous when units share a profile. The unique actor appears only as raw ids (in the policy JSON and in lines such as "amber:unit:1:amber-scout was eliminated.").
+  - The recorded board renders small, and marker labels hide most of a short movement line.
+
+  Diagnostics: three three.js warnings, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M19-05-*`, including frame and zoom screenshots.
 
 ### M19-06 — Creating a controlled experiment
 - **Tests:** Experiment form and validation.
