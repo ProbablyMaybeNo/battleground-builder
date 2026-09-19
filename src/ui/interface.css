@@ -70,6 +70,7 @@
 .app.app :is(.action,.side-panel .action,.tool-group > button,.save-button,.segmented button,.side-panel .segmented button) { font-size:13px; line-height:1.45; min-height:36px; height:auto; white-space:normal; overflow-wrap:anywhere; padding:8px 10px; }
 .app.app :is(.button-pair,.field-grid) { gap:10px; }
 .app.app :is(.button-pair,.field-grid,.segmented) > * { min-width:0; }
+.app.app .authoring-form .button-pair > [role="alert"] { flex:1 0 100%; min-width:0; white-space:normal; overflow-wrap:anywhere; }
 .app.app :is(.field input,.field select,.field textarea,.number-wrap input) { font-size:14px; }
 .app.app .panel-header { padding:12px; flex-shrink:0; }
 .app.app :is(.panel-header h2,.side-panel .panel-header h2,.authoring-header h2) { font-size:18px; line-height:1.4; overflow-wrap:anywhere; }

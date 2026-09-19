@@ -2,8 +2,8 @@ import { Children, isValidElement, useEffect, useLayoutEffect, useRef, useState,
 import { X } from 'lucide-react';
 export function NumberField({ label, value, onChange, min = 0, max = 120, step = 1, suffix, live = false }: { label: string; value: number; onChange: (v:number)=>void; min?:number; max?:number; step?:number; suffix?:string; live?:boolean }) {
   const [draft,setDraft] = useState(String(value)); useEffect(()=>setDraft(String(value)),[value]);
-  const commit = () => { const n = Number(draft); if (!draft || !Number.isFinite(n)) { setDraft(String(value)); return; } const v = Math.max(min,Math.min(max,Math.round(n/step)*step)); if (v !== value) onChange(v); setDraft(String(value)); };
-  return <label className="field"><span>{label}</span><div className="number-wrap"><input aria-label={label} type="number" min={min} max={max} step={step} value={draft} onChange={e=>{const raw=e.target.value;setDraft(raw);const n=Number(raw);if(live&&raw!==''&&Number.isFinite(n)&&n>=min&&n<=max)onChange(Math.round(n/step)*step);}} onBlur={commit} onKeyDown={e=>{ if(e.key==='Enter') e.currentTarget.blur(); }} />{suffix && <small>{suffix}</small>}</div></label>;
+  const commit = () => { const n = Number(draft); if (!draft || !Number.isFinite(n)) { setDraft(String(value)); return; } const snapped = Math.max(min,Math.min(max,Math.round(n/step)*step)); const v = Number(snapped.toPrecision(12)); if (v !== value) onChange(v); setDraft(String(v)); };
+  return <label className="field"><span>{label}</span><div className="number-wrap"><input aria-label={label} type="number" min={min} max={max} step={step} value={draft} onChange={e=>{const raw=e.target.value;setDraft(raw);const n=Number(raw);if(live&&raw!==''&&Number.isFinite(n)&&n>=min&&n<=max)onChange(Number((Math.round(n/step)*step).toPrecision(12)));}} onBlur={commit} onKeyDown={e=>{ if(e.key==='Enter') e.currentTarget.blur(); }} />{suffix && <small>{suffix}</small>}</div></label>;
 }
 export function TextField({label,value,onChange}:{label:string;value:string;onChange:(v:string)=>void}) {
   const [v,setV]=useState(value);const area=useRef<HTMLTextAreaElement>(null);

@@ -1,4 +1,4 @@
-import {validateSpatialConfig,type SpatialConfig} from './spatialGeometry';
+import {validateSpatialConfig,defaultSpatialConfig,type SpatialConfig} from './spatialGeometry';
 import {positionErrors} from './movement';
 import { elevation, type Board, type Structure } from '../domain/model';
 import { parseBoard } from '../domain/persistence';
@@ -301,7 +301,11 @@ export function placeUnit(setup: BattleSetup, unitId: string, x: number, y: numb
   if (!unit) throw new Error(`Unit "${unitId}" was not found.`);
   const preview = previewPlacementChecked(checked, unit, x, y);
   if (preview.error || !preview.position) throw new Error(preview.error ?? 'Unable to place model.');
-  return validateBattleSetup({ ...checked, units: checked.units.map(unit => unit.id === unitId ? { ...unit, position: preview.position } : unit) });
+  const next={ ...checked, units: checked.units.map(unit => unit.id === unitId ? { ...unit, position: preview.position } : unit) };
+  const errors=positionErrors(next,next.spatial??defaultSpatialConfig(next.board),unitId,preview.position);
+  const placementErrors=errors.filter(error=>/inside|surface/.test(error));
+  if(placementErrors.length) throw new Error(placementErrors.join(' '));
+  return validateBattleSetup(next);
 }
 
 export const place = placeUnit;
@@ -347,6 +351,8 @@ export function deploymentReadiness(setup: BattleSetup, reserveIds: Set<string> 
   if (checked.units.length === 0) return ['No models are selected for deployment.'];
   const issues: string[] = [];
   if (checked.units.some(unit => !unit.position && !reserveIds.has(unit.id))) issues.push('Place every model before starting the battle.');
+  const spatial=checked.spatial??defaultSpatialConfig(checked.board);
+  for (const unit of checked.units) if (unit.position && !reserveIds.has(unit.id)) for (const error of positionErrors(checked,spatial,unit.id,unit.position)) issues.push(`${unit.profileSnapshot.name}: ${error}`);
   for (const teamId of checked.teamIds) {
     const team = checked.content.teams.find(candidate => candidate.id === teamId);
     if (!team) continue;

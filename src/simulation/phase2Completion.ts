@@ -251,11 +251,11 @@ export function validatePhase2Configuration(value: unknown, setup?: Pick<BattleS
   return c;
 }
 
-export function defaultPhase2Configuration(setup: BattleSetup, systemId = 'starter-system', systemVersion = 1): Phase2Configuration {
+export function defaultPhase2Configuration(setup: BattleSetup, systemId = 'starter-system', systemVersion = 1, roundLimit = 0): Phase2Configuration {
   const terminal = setup.board.markers.find(marker => marker.type === 'terminal');
   const door = setup.board.elements.find(element => element.type === 'doorway');
   const objective = setup.board.markers.find(marker => marker.type === 'objective');
-  const scenario: ScenarioDefinition = { id: 'standard-scenario', version: 1, name: 'Standard manual scenario', boardId: setup.id, systemId, systemVersion, deployment: setup.teamIds.map((teamId, order) => ({zoneId: 'board:ground', teamId, order, minUnits: 0, maxUnits: 500, allowReserves: true})), startingResources: {}, startingStatuses: [], reserves: [], roundLimit: 0, resettable: true };
+  const scenario: ScenarioDefinition = { id: 'standard-scenario', version: 1, name: 'Standard manual scenario', boardId: setup.id, systemId, systemVersion, deployment: setup.teamIds.map((teamId, order) => ({zoneId: 'board:ground', teamId, order, minUnits: 0, maxUnits: 500, allowReserves: true})), startingResources: {}, startingStatuses: [], reserves: [], roundLimit, resettable: true };
   return validatePhase2Configuration({schema: PHASE2_SCHEMA, version: 1, id: crypto.randomUUID(), revision: 1, name: 'Phase 2 scenario package', systemId, systemVersion, terrainLinks: terminal && door ? [{id: 'terminal-door-link', name: 'Terminal unlocks door', sourceId: terminal.id, trigger: 'hack', targetId: door.id, requiresSuccess: true, uses: null, cost: 0, effects: [{type: 'state', targetId: door.id, patch: {locked: false, open: true}}]}] : [], hazards: [], environment: [], scenarios: [scenario], activeScenarioId: scenario.id, objectives: objective ? [{id: objective.id, name: objective.name, markerId: objective.id, kind: 'capture', points: 1, interactionRange: 2, scoreBoundary: 'interaction', contestedBlocksScore: true}] : [], victory: {mode: 'any', threshold: 1, elimination: true, survival: true, extraction: false, drawOnSimultaneous: true, noProgressRounds: null} }, setup);
 }
 

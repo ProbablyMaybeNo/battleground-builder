@@ -300,7 +300,7 @@ export function startBattle(setup: BattleSetup, rules: BattleRules, seed: number
     actions, actionLimits, scores, eliminated: [], ammunition: {}, objectiveOwner: null, capturedThisTurn: false, status: 'playing', winner: null, events: [], ...(alternating ? { activation: { unitIds: [], completed: [] } } : {}), ...(initiative ? {initiative} : {}) };
   if (rules.reactions) result.reactionsUsed = Object.fromEntries(checked.units.map(u => [u.id,0]));
   if(rules.milestone)result.milestone=createMilestoneBattleState(result,rules.milestone);
-  const phase2Configuration = rules.phase2 ?? rules.milestone?.phase2 ?? (rules.milestone ? defaultPhase2Configuration(checked,rules.milestone.system.id,rules.milestone.system.revision) : undefined);
+  const phase2Configuration = rules.phase2 ?? rules.milestone?.phase2 ?? (rules.milestone ? defaultPhase2Configuration(checked,rules.milestone.system.id,rules.milestone.system.revision,rules.roundLimit) : undefined);
   if (phase2Configuration && !rules.phase2 && !rules.milestone?.phase2 && rules.objectiveId) {
     // Basic battle controls remain authoritative when no scenario package was authored.
     const marker=checked.board.markers.find(item=>item.id===rules.objectiveId);
@@ -398,6 +398,7 @@ async function executeBattleActionCore(input: BattleRuntime, action: BattleActio
   if(action.type==='decisionCheck'||action.type==='retreatMove'){validateDecision(runtime,action);const result=await executeDecision(runtime,action,resolver);pushEvent(result.runtime,action,result.summary,result.details,result.check);return result.runtime;}
   if (action.type === 'scenarioReset') return scenarioReset(runtime, startBattle);
   if (runtime.status !== 'playing') throw new Error('Battle is not playing.');
+  if (runtime.reaction && action.type !== 'react' && action.type !== 'passReaction') throw new Error('Resolve the pending reaction window first.');
   if(action.type==='endBattle'){if(!runtime.phase2||pendingScenarioChoice(runtime))throw Error('Resolve pending choices before ending a scenario.');const next=clone(runtime);reconcileObjectives(runtime,next);finishPhase2(next,true);pushEvent(next,action,'Battle ended.',[next.phase2!.outcome!.reason]);return next;}
   if(action.type==='capture'&&runtime.phase2&&!runtime.phase2.configuration.objectives.some(o=>o.id===runtime.rules.objectiveId))throw Error('Select an objective from the scenario controls.');
   if(action.type==='capture'&&runtime.phase2?.configuration.objectives.some(o=>o.id===runtime.rules.objectiveId))return executeBattleActionCore(runtime,{type:'objectiveInteract',actorId:action.actorId,objectiveId:runtime.rules.objectiveId!,operation:'capture'},resolver);

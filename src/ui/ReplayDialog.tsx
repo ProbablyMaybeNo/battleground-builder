@@ -31,9 +31,9 @@ export function RecordedBoard({state,previous,action}:{state:BattleRuntime;previ
     </Canvas></div><p className="hint">Saved board · yellow: movement · orange: target · red: casualties. Drag to orbit; scroll to zoom.</p>
   </section>;
 }
-export default function ReplayDialog({runId,onClose}:{runId:string;onClose:()=>void}){
+export default function ReplayDialog({runId,initialStep=0,onClose}:{runId:string;initialStep?:number;onClose:()=>void}){
   const [session,setSession]=useState<ReplaySession>(),[error,setError]=useState(''),[step,setStep]=useState(0),[playing,setPlaying]=useState(false),[delay,setDelay]=useState(500);
-  useEffect(()=>{let live=true;void loadReplay(runId).then(r=>{if(live)setSession(r);}).catch(e=>{if(live)setError(e.message);});return()=>{live=false;};},[runId]);
+  useEffect(()=>{let live=true;setStep(0);void loadReplay(runId).then(r=>{if(live){setSession(r);setStep(Math.min(Math.max(initialStep,0),r.steps));}}).catch(e=>{if(live)setError(e.message);});return()=>{live=false;};},[runId,initialStep]);
   useEffect(()=>{if(!playing||!session||step>=session.steps){setPlaying(false);return;}const timer=setTimeout(()=>setStep(s=>s+1),delay);return()=>clearTimeout(timer);},[playing,session,step,delay]);
   const state=useMemo(()=>session?.seek(step),[session,step]),previous=useMemo(()=>session&&step>0?session.seek(step-1):undefined,[session,step]);
   const frame=session?.frames[step-1];

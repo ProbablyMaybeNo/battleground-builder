@@ -114,13 +114,13 @@ export default function CombatPanel() {
 
       setRules(defaults);
 
-      try{const saved=localStorage.getItem('nexus.manual-mechanics.v1');setMilestoneConfig(saved?parseMilestoneConfiguration(saved):defaultMilestoneConfiguration(setup,defaults.attack,defaults.hacking));}catch{setMilestoneConfig(defaultMilestoneConfiguration(setup,defaults.attack,defaults.hacking));}
+      try{const saved=localStorage.getItem('nexus.manual-mechanics.v1'),savedFor=localStorage.getItem('nexus.manual-mechanics.setup');setMilestoneConfig(saved&&savedFor===setup.id?parseMilestoneConfiguration(saved):defaultMilestoneConfiguration(setup,defaults.attack,defaults.hacking));}catch{setMilestoneConfig(defaultMilestoneConfiguration(setup,defaults.attack,defaults.hacking));}
       setSetupId(setup.id);
       setAttackId("");
       setHackId("");
     }
     const first = setup.units.find((u) => u.position);
-    if (first && !selectedId) select(first.id);
+    if (battleActive && first && !selectedId) select(first.id);
   }, [setup, setupId, selectedId, select]);
   useEffect(() => {
     let live = true;
@@ -210,7 +210,7 @@ export default function CombatPanel() {
     try {
       setError("");
       const manualRolls =
-        "manualRolls" in action ? parseRolls(manual) : undefined;
+        "manualRolls" in action && action.type !== 'objectiveInteract' ? parseRolls(manual) : undefined;
       void combat.dispatch({
         ...action,
         ...("manualRolls" in action ? { manualRolls } : {}),
@@ -426,7 +426,7 @@ export default function CombatPanel() {
 
           <Action className="full" disabled={!milestoneConfig} onClick={()=>setMilestoneEditor(true)}>Author actions, effects and advanced rules</Action>
 
-          {milestoneEditor&&milestoneConfig&&<MilestoneAuthoring value={milestoneConfig} onChange={next=>{setMilestoneConfig(next);localStorage.setItem('nexus.manual-mechanics.v1',JSON.stringify(next));setRules(current=>current?{...current,milestone:next,phase2:next.phase2}:current);}} onClose={()=>setMilestoneEditor(false)}/>}
+          {milestoneEditor&&milestoneConfig&&<MilestoneAuthoring value={milestoneConfig} onChange={next=>{setMilestoneConfig(next);localStorage.setItem('nexus.manual-mechanics.v1',JSON.stringify(next));localStorage.setItem('nexus.manual-mechanics.setup',setup?.id??'');setRules(current=>current?{...current,milestone:next,phase2:next.phase2}:current);}} onClose={()=>setMilestoneEditor(false)}/>}
           <NumberField
             label="Move allowance"
             value={configured.moveAllowance}

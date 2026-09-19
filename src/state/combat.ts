@@ -17,7 +17,7 @@ import {defaultReservePosition, reservePlacementError} from '../simulation/scena
 
 const KEY='nexus.battle.runtime.v1',BACKUP='nexus.battle.editor-backup.v1';
 interface CombatState {
- runtime:BattleRuntime|null;busy:boolean;message:string;
+ runtime:BattleRuntime|null;busy:boolean;message:string;restoreEditorBackup:()=>boolean;
  configureAutomation:(patch:Partial<AutomationState>)=>void;stepAutomation:()=>Promise<void>;stopAutomation:()=>void;
  savePortable:()=>Promise<void>;loadPortable:(previous?:boolean)=>Promise<void>;recoverSaved:()=>boolean;
  reservePlacement: {unitId:string;zoneId:string;position:UnitPosition;error:string|null;armed:boolean}|null;
@@ -37,8 +37,9 @@ function open(runtime:BattleRuntime){
  backupEditor();useEditor.getState().load(structuredClone(runtime.setup.board));
  useEditor.setState({panel:'battle',mode:'select',selected:[],elementParent:null});display(runtime);
 }
+function restoreEditorBackup(){try{if(useBattle.getState().active)return false;const raw=localStorage.getItem(BACKUP);if(!raw)return false;useEditor.getState().load(parseBoard(raw));localStorage.removeItem(BACKUP);return true;}catch{return false;}}
 export const useCombat=create<CombatState>((set,get)=>({
- runtime:null,busy:false,message:'',
+ runtime:null,busy:false,message:'',restoreEditorBackup,
  configureAutomation:patch=>{const {runtime,busy}=get();if(!runtime||busy)return;try{const next={...runtime,automation:{...(runtime.automation??createAutomation(runtime)),...patch}};validateAutomation(next);set({runtime:next});}catch(e){set({message:(e as Error).message});}},
  stopAutomation:()=>{const runtime=get().runtime;if(runtime?.automation)set({runtime:{...runtime,automation:{...runtime.automation,status:'paused',message:'Automation paused.'}}});},
  stepAutomation:async()=>{const {runtime,busy}=get();if(!runtime||busy||!useBattle.getState().active)return;set({busy:true});try{const next=await stepAutomatedPlayer(runtime,resolveBattleCheck);if(get().runtime?.automation?.status==='paused'&&runtime.automation?.status!=='paused'&&next.automation)next.automation.status='paused';display(next);set({runtime:next,message:next.automation?.message??''});}catch(e){get().stopAutomation();set({message:(e as Error).message});}finally{set({busy:false});}},
@@ -89,3 +90,4 @@ export const useCombat=create<CombatState>((set,get)=>({
   const runtime=startBattle(setup,rules,42);open(runtime);set({runtime,reservePlacement:null,message:'Relay skirmish ready. Both sides are controlled manually.'});
  }catch(e){set({message:(e as Error).message});}},
 }));
+if(typeof window!=='undefined') queueMicrotask(restoreEditorBackup);
