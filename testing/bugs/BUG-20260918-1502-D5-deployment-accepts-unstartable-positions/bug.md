@@ -5,7 +5,7 @@
 | **Defect** | **D5** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M14-05 (Rules and play configuration), check 3; widened in M15-08A** |
 | **Severity** | medium |
-| **Status** | 🔴 **OPEN** — confirmed by QA, awaiting a fix |
+| **Status** | 🟠 **PARTIAL** — `6c5c475` resolves the Ready/Start contradiction, but the retest criterion is not met (QA retest M22-05A, 2026-09-19) |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 15:02 PDT (2026-09-18 22:02 UTC) |
@@ -78,3 +78,25 @@ every other screenshot stay local, in the frozen worktree's
 Deploy one unit in water and one within base radius + 0.06 in of a wall corner. Each must
 either be refused at placement with a unit-named reason, or the battle must start. No setup
 reported Ready may be refused at Start.
+
+---
+
+## Retest — 2026-09-19, against `6c5c475`
+
+Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the frozen worktree `Battleground-builder-retest-6c5c475`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Retest packet: `testing/live/RETEST-PACKET-2026-09-19-6c5c475.md`. Evidence: `retest-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest/report.json`.
+
+**Mission M22-05A — checks 1 and 2 FAILED, check 3 PASSED. D5 is partially fixed.**
+
+- **Still accepted at placement:** a unit hovered over water (31.5, 23.5) shows "CLICK TO DEPLOY" and the click places it
+  ("Unit placed."); the same holds for a 1.3 in base at 28.5, 17.5 — 0.707 in from the Operations corner, inside the
+  base + 0.06 in clearance. So neither position is refused at placement, and neither battle starts with the unit there.
+- **What did improve:** Deployment readiness now reports **"2 to check"** and names the units —
+  "Alpha Leader: The model base overlaps blocked geometry.", "Alpha Scout: …" — and Start battle refuses with the same
+  unit-named text instead of `$.units[1].position` (screenshot `retest-2026-09-19/screenshots/M22-05A-0014-after.png`).
+  Control: moving both units to open ground turns readiness to **Ready** and Start opens LIVE BATTLE. **No setup reported
+  as Ready is refused at Start any more**, which was the core contradiction.
+- **Source:** `placeUnit` (`deployment.ts:306`) only refuses `positionErrors` matching `/inside|surface/`, so
+  "overlaps blocked geometry" passes placement; `deploymentReadiness` adds the per-unit issue instead.
+- **Decision needed from Ross:** if readiness-time flagging is accepted instead of placement-time refusal, D5 can be
+  closed as a product decision. As written, the retest criterion ("refused at placement with a unit-named reason, or the
+  battle starts") is not met.

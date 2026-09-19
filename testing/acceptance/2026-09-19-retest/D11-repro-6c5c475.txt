@@ -1,0 +1,6 @@
+$ npx tsx testing/bugs/BUG-20260918-1753-D11-flight-preview-accepts-occupied-destination/repro.ts testing/bugs/BUG-20260918-1753-D11-flight-preview-accepts-occupied-destination/D11-seed13-run.json
+# run 2026-09-19T21:17:33Z at 6c5c475, node v24.6.0
+flight to {"x":9,"y":9,"z":0} -> legal false errors ["Destination overlaps another model (amber:unit:1:amber-scout)."] | positionErrors at dest ["The model base overlaps blocked geometry."]
+flight to {"x":7.75,"y":9,"z":0} -> legal false errors ["Destination overlaps another model (amber:unit:2:amber-scout)."] | positionErrors at dest ["The model base overlaps blocked geometry."]
+flight to {"x":5,"y":5,"z":0} -> legal true errors [] | positionErrors at dest []
+exit 0

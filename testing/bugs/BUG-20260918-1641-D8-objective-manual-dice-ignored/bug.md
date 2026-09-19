@@ -5,7 +5,7 @@
 | **Defect** | **D8** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M16-03 (Objective checks and objective manual dice), check 2; S1 confirmed** |
 | **Severity** | medium |
-| **Status** | 🔴 **OPEN** — confirmed by QA, awaiting a fix |
+| **Status** | 🔴 **OPEN** — NOT fixed by `6c5c475`; QA retest M22-08 found the dice are now ignored in every case |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 16:41 PDT (2026-09-18 23:41 UTC) |
@@ -76,3 +76,25 @@ From the pending first-battle check:
 - **Combat Rolls empty, objective dice 1:** the check must fail using [1].
 - **Combat Rolls "1", objective dice 6:** the check must succeed using [6].
 - **The quickstart flow:** it must still end "Winner: Cyan".
+
+---
+
+## Retest — 2026-09-19, against `6c5c475`
+
+Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the frozen worktree `Battleground-builder-retest-6c5c475`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Retest packet: `testing/live/RETEST-PACKET-2026-09-19-6c5c475.md`. Evidence: `retest-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest/report.json`.
+
+**Mission M22-08 — checks 1 and 2 FAILED, check 3 PASSED. D8 still fails, by a new route.**
+
+- From the pending first-battle check, with the combat **Rolls** field empty and **Objective manual dice "1"**, the check
+  **succeeded** and the saved resolving event records seeded rolls `[6]` (seed 42) with **no `manualRolls`**. The entered 1
+  was ignored; at `7abdfb7` this case was also wrong, but for the opposite reason.
+- With combat Rolls "1" and objective dice 6 the check succeeded with `[6]` and no `manualRolls` — so the combat field no
+  longer overrides the objective check (a real improvement), but the **entered dice are still discarded**.
+- The PHASE2-QUICKSTART flow still ends "Winner: Cyan" — only because seed 42's first die is a 6.
+- **Why:** the wrapper at `CombatPanel.tsx:209-216` computes
+  `manualRolls = ("manualRolls" in action && action.type !== 'objectiveInteract') ? parseRolls(manual) : undefined`
+  and then spreads `{ manualRolls }` into **every** action carrying the key, so an `objectiveInteract` action's own dice
+  from `Phase2BattleControls.tsx:22` are overwritten with `undefined` (seeded). The runtime would honour them
+  (`battleRuntime.ts:422`).
+- **Suggested direction (updated):** only spread `manualRolls` when the wrapper actually computed one, e.g. omit the key
+  for `objectiveInteract` and let the action's own value through, or pass `Phase2BattleControls` the raw `combat.dispatch`.

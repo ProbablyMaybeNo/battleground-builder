@@ -1,0 +1,2 @@
+const P = ctx.live.page;
+return await P.evaluate(() => { const a = document.querySelector('aside[id^="workspace-panel-"]'); return [...a.querySelectorAll('button')].slice(0, 40).map(b => b.textContent.trim().replace(/\s+/g, ' ').slice(0, 50) + (b.getAttribute('aria-pressed') ? ' [pressed=' + b.getAttribute('aria-pressed') + ']' : '') + (b.getAttribute('aria-selected') ? ' [sel=' + b.getAttribute('aria-selected') + ']' : '')); });

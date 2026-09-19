@@ -1,0 +1,20 @@
+if (!L.active || L.active.id !== 'M22-06') return { aborted: 'M22-06 not active' };
+const out = {};
+const pend = () => P.evaluate(() => { const s = document.querySelector('section[aria-label="Pending interrupt"]'); return s ? { text: s.textContent.replace(/\s+/g, ' ').slice(0, 400), buttons: [...s.querySelectorAll('button')].map(b => b.textContent.trim() + ':' + (b.disabled ? 'disabled' : 'enabled')) } : null; });
+const ev = async () => { const s = await bstate(); return { latest: s.latest?.summary, details: s.latest?.details, msgs: s.messages, unit: s.unitHint }; };
+await L.step('Load the Summed roll-over reference battle (automation box unticked) from Battle files and examples > Portable saves and recovery > Reference battles', 'The reference battle is live with Cyan to act', async () => { out.load = await loadRef('Summed roll-over'); });
+L.observe(`Load: ${JSON.stringify(out.load)}.`);
+if (out.load.brand !== 'LIVE BATTLE') return { stop: 'reference not loaded', out };
+await L.step('Scout #1 / Cyan: Movement destination 10 / 4 / 0, Advanced movement mode "Jump", press "Commit Jump"', 'The Jump triggers the authored Overwatch interrupt ("Pending interrupt")', async () => {
+  out.actor = await pickText(cc(), 'Active unit', 'Scout #1 / Cyan');
+  await openSummaryIn(cc(), 'Movement');
+  for (const [l, v] of [['Destination X', 10], ['Destination Y', 4], ['Destination Z', 0]]) await setValue(cc().locator(`input[aria-label="${l}"]`), v);
+  await openSummaryIn(cc(), 'Advanced and forced movement');
+  out.mode = await pickText(cc(), 'Movement mode', 'Jump');
+  out.preview = await P.evaluate(() => document.querySelector('section[aria-label="Combat controls"] [aria-label="Movement preview"]')?.textContent ?? null);
+  out.commit = await press(cc().locator('button', { hasText: /^Commit Jump$/ }));
+  out.ev = await ev(); out.pending = await pend();
+});
+L.observe(`Actor ${out.actor}; mode ${out.mode}; preview ${JSON.stringify(out.preview)}; Commit Jump ${out.commit}; latest ${JSON.stringify(out.ev)}; Pending interrupt ${JSON.stringify(out.pending)}.`);
+out.errors = L.active.errors;
+return out;

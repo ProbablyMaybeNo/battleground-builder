@@ -1,0 +1,21 @@
+if (L.active) return { aborted: 'mission active: ' + L.active.id };
+const out = {};
+const NAME = 'QA Retest D13';
+const EP = () => P.locator('details.simulation-runs').filter({ has: P.locator('summary', { hasText: /^Controlled experiments$/ }) });
+const epState2 = () => P.evaluate(() => { const d = [...document.querySelectorAll('details.simulation-runs')].find(x => x.querySelector('summary')?.textContent === 'Controlled experiments'); if (!d) return null; return { saved: d.querySelector('select[aria-label="Saved experiment"]')?.selectedOptions[0]?.textContent ?? null, summary: [...d.querySelectorAll('section.milestone-play > p')].map(p => p.textContent).find(t => / change: /.test(t)) ?? null, buttons: Object.fromEntries([...d.querySelectorAll('section.milestone-play > div.automation-fields button')].map(b => [b.textContent.trim(), b.disabled ? 'disabled' : 'enabled'])), status: d.querySelector('section.milestone-play > p[role="status"]')?.textContent?.trim() ?? null }; });
+const expRuns = () => P.evaluate((nm) => new Promise((resolve) => { const req = indexedDB.open('nexus.simulation-runs.v1'); req.onsuccess = () => { const db = req.result; const tx = db.transaction(['experiments', 'runs'], 'readonly'); const e = tx.objectStore('experiments').getAll(); const r = tx.objectStore('runs').getAll(); tx.oncomplete = () => { const ex = e.result.map(x => x.value ?? x).find(x => x.name === nm); if (!ex) { db.close(); return resolve(null); } const runs = r.result.map(x => x.value ?? x); const side = id => runs.filter(q => q.batchId === id).sort((a, c) => (a.index ?? 0) - (c.index ?? 0)).map(q => ({ seed: q.initial?.seed ?? q.seed, status: q.status })); db.close(); resolve({ id: ex.id, baseline: side(ex.baseline), variant: side(ex.variant) }); }; }; }), NAME);
+const terminal = (runs) => Array.isArray(runs) && runs.length > 0 && runs.every(q => !['ready', 'running'].includes(q.status));
+const waitSide = async (side, maxMs) => { const t0 = Date.now(); let s = null; while (Date.now() - t0 < maxMs) { await P.waitForTimeout(3000); s = await expRuns(); if (terminal(s?.[side])) { const st = await epState2(); if (st?.buttons?.['Run baseline'] === 'enabled') break; } } return { ms: Date.now() - t0, runs: s?.[side]?.map(q => q.seed + ':' + q.status).join(' ') ?? null }; };
+const pre = await P.evaluate(() => document.querySelector('header small')?.textContent);
+if (pre !== 'LIVE BATTLE') return { aborted: 'precondition', pre };
+L.startMission('M22-13A');
+await L.step('Recorded setup: wait for the baseline runs started in the blocked attempt to reach a terminal state (up to 7 minutes)', 'All 12 baseline runs finish or stall', async () => { out.baseline = await waitSide('baseline', 420000); out.state = await epState2(); });
+L.observe(`Baseline after ${Math.round(out.baseline.ms / 1000)} s: ${out.baseline.runs}; experiment state ${JSON.stringify(out.state)}.`);
+await L.step('Press "Run variant" and wait for all 12 variant runs to reach a terminal state (up to 7 minutes)', 'The variant side completes', async () => {
+  out.runV = await press(EP().locator('button', { hasText: /^Run variant$/ }));
+  out.variant = await waitSide('variant', 420000);
+  out.afterV = await epState2();
+});
+L.observe(`Run variant ${out.runV}; finished in ${Math.round(out.variant.ms / 1000)} s; runs ${out.variant.runs}; state ${JSON.stringify(out.afterV)}.`);
+out.errors = L.active.errors;
+return out;

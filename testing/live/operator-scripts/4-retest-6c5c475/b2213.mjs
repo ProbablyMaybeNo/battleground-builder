@@ -1,0 +1,8 @@
+const L = ctx.live;
+if (!L.active || L.active.id !== 'M22-13') return { aborted: 'M22-13 not active' };
+L.observe('Harness error, not an application fault: the operator\'s IndexedDB polling helper called page.evaluate with two arguments ("Too many arguments. If you need to pass more than 1 argument to the function wrap them in an object."), so interaction 2 errored after "Run baseline" had already been pressed. The baseline runs continue in the background; the experiment "QA Retest D13" (damage 1 → 2, seeds 1–12) is saved.');
+L.reviewErrors('No browser diagnostics were recorded; the only error is the operator\'s own script bug.');
+L.finishMission('BLOCKED', 'Operator harness error at interaction 2 (page.evaluate called with two arguments in the run-polling helper), which makes the mission unpassable. Interaction 1 (recorded setup) saved the experiment "QA Retest D13" — Battle rule damage 1 → 2, seeds 1–12, "3 matched seeds"-style summary recorded. Re-run as M22-13A, continuing from the baseline run that is already in flight.');
+const m = L.data.batches[0].missions.find(x => x.id === 'M22-13');
+L.addMission('B22', { id: 'M22-13A', name: 'D13 retest: heatmap trace seeking (re-run of M22-13)', tests: m.tests, precondition: 'M22-13 blocked by an operator script bug. The experiment "QA Retest D13" (Battle rule damage 1 → 2, seeds 1–12) is already saved on the automated Summed roll-over reference battle and its baseline run was started; this mission waits for the baseline, runs the variant, compares and traces.', checks: [...m.checks] });
+return L.data.batches[0].missions.map(x => x.id + ' ' + x.status).join(', ');

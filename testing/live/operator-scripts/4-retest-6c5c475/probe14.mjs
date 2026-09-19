@@ -1,0 +1,3 @@
+const L = ctx.live, P = ctx.live.page;
+const m = L.data.batches[0].missions.find(x => x.id === 'M22-13');
+return { status: m.status, interactions: m.interactions.map(i => ({ n: i.number, label: i.label.slice(0, 60), error: i.error ? i.error.slice(0, 120) : null, observed: !!i.observed })), exp: await P.evaluate(() => new Promise((resolve) => { const req = indexedDB.open('nexus.simulation-runs.v1'); req.onsuccess = () => { const db = req.result; const g = db.transaction('experiments').objectStore('experiments').getAll(); g.onsuccess = () => { db.close(); resolve(g.result.map(x => (x.value ?? x).name)); }; }; })) };

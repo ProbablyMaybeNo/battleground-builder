@@ -5,7 +5,7 @@
 | **Defect** | **D14** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M19-07 (Experiment runs and results), check 3. D14 is scored separately from D13** |
 | **Severity** | medium |
-| **Status** | 🔴 **OPEN** — confirmed by QA, awaiting a fix |
+| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`, verified by QA retest M22-14 on 2026-09-19 |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 18:29 PDT (2026-09-19 01:29 UTC) |
@@ -66,3 +66,24 @@ every other screenshot stay local, in the frozen worktree's
   reference battle and export it. The file must be at most 50 MB.
 - **Import:** importing it on a second local origin must succeed.
 - **Batch:** a large batch export must round-trip as well.
+
+---
+
+## Retest — 2026-09-19, against `6c5c475`
+
+Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the frozen worktree `Battleground-builder-retest-6c5c475`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Retest packet: `testing/live/RETEST-PACKET-2026-09-19-6c5c475.md`. Evidence: `retest-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest/report.json`.
+
+**Mission M22-14 — PASSED. D14 is fixed.**
+
+- "Export reproducible experiment" for the 12-seed experiment downloaded **26.29 MB** (26,288,752 bytes), under the
+  50 MB import limit; at `7abdfb7` the equivalent export was 68.2 MB because it was pretty-printed while the limit was
+  checked on compact JSON.
+- Importing it on the second local origin `http://localhost:5231` reported **"Archive imported. Choose the saved batch or
+  reopen experiments."** and stored the experiment plus both batches (the origin started empty).
+- "Export batch records" (5.59 MB) also imports there — the batch and its 4 runs are stored and listed.
+- Fix: `runStorage.ts` returns compact JSON from both `exportExperiment` and `exportBatch`.
+- **Observations for Ross (not D14 criteria):** re-importing an already-stored archive reports "Simulation storage failed;
+  last committed checkpoint retained." rather than a duplicate-identity refusal; and after importing an experiment the
+  "Saved experiment" select stays empty until the page is reloaded.
+
+**Closed by QA.**

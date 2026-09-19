@@ -7,6 +7,23 @@ one has its own folder in this directory: `bug.md`, `steps.md`, screenshots, the
 interactions and the diagnostics. This page is the index, and it sets out how the fixes come
 back to QA.
 
+## Retest outcome — 2026-09-19, fix commit `6c5c475`
+
+The development agent's fix was retested the same day (packet `testing/live/RETEST-PACKET-2026-09-19-6c5c475.md`,
+summary `testing/reports/QA-RETEST-2026-09-19-6c5c475.md`):
+
+- ✅ **Fixed (12):** D1, D2, D4, D6, D7, D9, D10, D11, D12, D13, D14, D15.
+- 🔴 **Still failing (2):** **D3** (the new guard uses `useBattle().active`, already true during setup) and
+  **D8** (objective dice are now discarded in every case).
+- 🟠 **Partial (1):** **D5** — the Ready/Start contradiction is resolved and messages name units, but water and
+  wall-clearance positions are still accepted at placement. Needs a product decision.
+- 🔴 **New regression from the fix:** **R1** — every editor notice is masked by the battle message in the status bar
+  (`BUG-20260919-1515-R1-…`). It also fails four previously passing automated missions (`testing/reports/RUN-0011.md`).
+- 🔴 **New pre-existing defect found while retesting:** **D16** — resuming a reference battle's setup replaces the
+  editor board with no backup (`BUG-20260919-1525-D16-…`); reproduced on `7abdfb7` too.
+
+Each defect folder below now ends with a "Retest — 2026-09-19" section and an updated **Status** line.
+
 ## What was tested
 
 - **Build:** `7abdfb7e24c3fb8f2255ff5f916020e0fbc2a31b`, run from the frozen worktree

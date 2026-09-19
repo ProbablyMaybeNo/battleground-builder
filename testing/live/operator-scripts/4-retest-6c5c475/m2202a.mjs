@@ -1,0 +1,17 @@
+const L = ctx.live, P = ctx.live.page, h = ctx.h;
+if (L.active) return { aborted: 'mission active: ' + L.active.id };
+const out = {};
+const cat = P.locator('nav[aria-label="Library categories"] button').filter({ hasText: /^Equipment/ });
+if ((await h.probe(cat)).visible !== true) return { aborted: 'equipment category not visible' };
+L.startMission('M22-02');
+await L.step('Select the Equipment library category', 'The Equipment list shows the three example items', async () => { await L.click(cat); await P.waitForTimeout(700); });
+out.rows = await P.locator('section.library-section:not([hidden]) .compact-library-name').allInnerTexts();
+L.observe(`Equipment selected; rows ${JSON.stringify(out.rows)}.`);
+const edit = P.locator('button[aria-label="Edit Field kit"]');
+if (!(await h.probe(edit)).visible) return { stop: 'edit not visible', out };
+await L.step('Press "Edit Field kit"', 'The Edit Equipment dialog opens', async () => { await L.click(edit); await P.waitForTimeout(900); });
+const dlg = P.locator('dialog.authoring-dialog[open]');
+out.dialog = await dlg.getAttribute('aria-label');
+out.inputs = await dlg.locator('input, textarea, select').evaluateAll(els => els.map(e => ({ tag: e.tagName, label: e.getAttribute('aria-label') ?? e.closest('label')?.querySelector('span')?.textContent ?? null, value: e.value?.slice(0, 40) })).filter(x => x.label));
+L.observe(`Dialog "${out.dialog}" opened with fields ${JSON.stringify(out.inputs.map(i => i.label))}.`);
+return out;

@@ -5,7 +5,7 @@
 | **Defect** | **D13** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M19-07 (Experiment runs and results), check 3; S6 confirmed** |
 | **Severity** | low |
-| **Status** | 🔴 **OPEN** — confirmed by QA, awaiting a fix |
+| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`, verified by QA retest M22-13A on 2026-09-19 |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 18:27 PDT (2026-09-19 01:27 UTC) |
@@ -50,3 +50,19 @@ every other screenshot stay local, in the frozen worktree's
 ## Retest (QA, on the fixing commit)
 
 A trace button labelled "action N" must open the replay at "Action N / total".
+
+---
+
+## Retest — 2026-09-19, against `6c5c475`
+
+Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the frozen worktree `Battleground-builder-retest-6c5c475`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Retest packet: `testing/live/RETEST-PACKET-2026-09-19-6c5c475.md`. Evidence: `retest-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest/report.json`.
+
+**Mission M22-13A — PASSED. D13 is fixed.**
+
+- On experiment "QA Retest D13" (damage 1 → 2, seeds 1–12, both sides run, 3 completed pairs), the heatmap trace button
+  **"Run 98338e9d-…:1 · action 75 · height 0"** opened the replay at **"Action 75 / 84"** — slider value 75, max 84
+  (screenshot `retest-2026-09-19/screenshots/M22-13A-0006-after.png`). At `7abdfb7` it opened at "Action 0 / 84".
+- Fix: the heatmap passes the step through `onReplay(runId, step)` and `ReplayDialog` accepts `initialStep`.
+- **Unchanged, product decision:** trace buttons label runs by raw id.
+
+**Closed by QA.**

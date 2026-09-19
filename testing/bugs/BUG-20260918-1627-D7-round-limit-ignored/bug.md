@@ -5,7 +5,7 @@
 | **Defect** | **D7** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M15-11A (Round limit and points to win), check 1; S2 confirmed** |
 | **Severity** | medium |
-| **Status** | 🔴 **OPEN** — confirmed by QA, awaiting a fix |
+| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`, verified by QA retest M22-07 on 2026-09-19 |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 16:27 PDT (2026-09-18 23:27 UTC) |
@@ -62,3 +62,20 @@ every other screenshot stay local, in the frozen worktree's
 - **Round limit:** with Round limit 2 in a whole-team battle, End turn through round 2. The
   battle must finish at the limit with an outcome.
 - **Points to win:** it must still end the battle.
+
+---
+
+## Retest — 2026-09-19, against `6c5c475`
+
+Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the frozen worktree `Battleground-builder-retest-6c5c475`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Retest packet: `testing/live/RETEST-PACKET-2026-09-19-6c5c475.md`. Evidence: `retest-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest/report.json`.
+
+**Mission M22-07 — PASSED. D7 is fixed.**
+
+- Round limit 2, whole team, seed 7: End turn went R1 Bravo → R1 Alpha → R2 Bravo → R2 Alpha, and completing round 2
+  **finished the battle** — "Battle finished in a draw.", End turn disabled
+  (screenshot `retest-2026-09-19/screenshots/M22-07-0007-after.png`). At `7abdfb7` the same setting ran on to round 8.
+- Points to win still ends a battle: Alpha Leader's Capture scored 1 and ended it with "Winner: Team Alpha".
+- Fix: `startBattle` passes `rules.roundLimit` into `defaultPhase2Configuration` (`phase2Completion.ts:254-258`).
+- **Cosmetic:** the header counter reads ROUND 3 at the finish, i.e. it advances before the limit check ends the battle.
+
+**Closed by QA.**

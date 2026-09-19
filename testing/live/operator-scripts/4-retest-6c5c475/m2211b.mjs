@@ -1,0 +1,12 @@
+if (!L.active || L.active.id !== 'M22-11') return { aborted: 'M22-11 not active' };
+const out = {};
+const prev = () => P.evaluate(() => { const sel = document.querySelector('section[aria-label="Combat controls"] select[aria-label="Movement mode"]'); const box = sel?.closest('details'); return { mode: sel?.selectedOptions[0]?.textContent ?? null, preview: box?.querySelector('[aria-label="Movement preview"]')?.textContent ?? null, commit: box ? [...box.querySelectorAll('button')].filter(b => /^Commit /.test(b.textContent.trim())).map(b => b.textContent.trim() + ':' + (b.disabled ? 'disabled' : 'enabled')) : null }; });
+const setDest = async (x, y) => { await openSummaryIn(cc(), 'Movement'); for (const [l, v] of [['Destination X', x], ['Destination Y', y], ['Destination Z', 0]]) await setValue(cc().locator(`input[aria-label="${l}"]`), v); await openSummaryIn(cc(), 'Advanced and forced movement'); await P.waitForTimeout(400); };
+await L.step('Disclosed: at 14,4 Scout #1 is engaged, which confounds the Flight preview. Standard move Scout #1 back to 11 / 4 / 0 (5 inches from the Amber scouts)', 'Scout #1 is no longer engaged', async () => { out.mode0 = await pickText(cc(), 'Movement mode', 'Climb'); out.move = await moveTo(11, 4); });
+L.observe(`Move to 11,4: ${JSON.stringify(out.move)}.`);
+await L.step('Scout #1 at 11,4: Movement destination 16 / 4 / 0 (Amber Scout #4\'s base), mode "Flight"; read the preview and Commit Flight', 'The Flight preview refuses the occupied destination with a reason', async () => { await setDest(16, 4); out.mode = await pickText(cc(), 'Movement mode', 'Flight'); await P.waitForTimeout(400); out.occ = await prev(); });
+L.observe(`Mode ${out.mode}; preview to 16,4: ${JSON.stringify(out.occ)}.`);
+await L.step('Control: destination 13 / 6 / 0 (free ground), mode "Flight"; read the preview', 'The Flight preview to free ground is legal (landing valid)', async () => { await setDest(13, 6); out.free = await prev(); });
+L.observe(`Preview to 13,6: ${JSON.stringify(out.free)}.`);
+out.errors = L.active.errors;
+return out;

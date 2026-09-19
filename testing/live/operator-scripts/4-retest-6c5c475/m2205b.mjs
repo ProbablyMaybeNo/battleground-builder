@@ -1,0 +1,13 @@
+if (!L.active || L.active.id !== 'M22-05') return { aborted: 'M22-05 not active' };
+const out = {};
+const ob = bp().locator('button', { hasText: /^On board/ });
+await L.step('Recorded setup: switch the Structures panel to "On board"', 'The list of the 14 structures on the board is shown', async () => { await L.click(ob); await P.waitForTimeout(600); });
+out.rows = await bp().evaluate(a => [...a.querySelectorAll('button')].map(b => b.textContent.trim().replace(/\s+/g, ' ')).filter(t => /Test |Relay|Operations/.test(t)).slice(0, 20));
+L.observe(`On board rows: ${JSON.stringify(out.rows)}.`);
+const row = bp().locator('button', { hasText: /^Test Rivers \/ lakes/ });
+out.rowCount = await row.count();
+if (out.rowCount !== 1) return { stop: 'row', out };
+await L.step('Recorded setup: select "Test Rivers / lakes" in the On board list', 'The water feature is selected and the inspector shows its position', async () => { await L.click(row); await P.waitForTimeout(700); });
+out.inspector = await P.evaluate(() => [...document.querySelectorAll('input')].filter(i => /Position|Width|Depth|X|Y/.test(i.getAttribute('aria-label') || '')).map(i => i.getAttribute('aria-label') + '=' + i.value));
+L.observe(`Inspector fields: ${JSON.stringify(out.inspector)}.`);
+return out;

@@ -1,0 +1,3 @@
+const P = ctx.live.page, h = ctx.h;
+const u = P.locator('nav[aria-label="Library categories"] button').filter({ hasText: /^Units/ });
+return { units: await h.probe(u), pressed: await u.getAttribute('aria-pressed'), current: await u.getAttribute('aria-current'), edit: await P.evaluate(() => { const b = document.querySelector('button[aria-label="Edit Alpha Scout"]'); if (!b) return null; const r = b.getBoundingClientRect(); const sec = b.closest('section'); return { rect: [r.x, r.y, r.width, r.height], sectionHidden: sec?.hidden, sectionLabel: sec?.getAttribute('aria-label') ?? sec?.className, display: getComputedStyle(b).display }; }) };

@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "name": "Persistence subject",
+  "width": 36,
+  "depth": 36,
+  "grid": {
+    "visible": true,
+    "snap": true
+  },
+  "appearance": "teal",
+  "types": {
+    "ruins": {
+      "name": "Ruins",
+      "color": "#b69c89",
+      "height": 2
+    },
+    "scatter": {
+      "name": "Scatter",
+      "color": "#c4b785",
+      "height": 0.75
+    },
+    "obstacle": {
+      "name": "Obstacles",
+      "color": "#de9875",
+      "height": 1.5
+    },
+    "road": {
+      "name": "Roads",
+      "color": "#a3acb9",
+      "height": 0.25
+    },
+    "water": {
+      "name": "Rivers / lakes",
+      "color": "#49bde9",
+      "height": 0.25
+    },
+    "woods": {
+      "name": "Woods",
+      "color": "#72b77a",
+      "height": 0.5
+    },
+    "building": {
+      "name": "Building",
+      "color": "#65cbd1",
+      "height": 3
+    },
+    "wall": {
+      "name": "Wall",
+      "color": "#b4c791",
+      "height": 3
+    },
+    "barrier": {
+      "name": "Barrier",
+      "color": "#d5c080",
+      "height": 1
+    },
+    "platform": {
+      "name": "Platform",
+      "color": "#93a8c7",
+      "height": 1
+    },
+    "container": {
+      "name": "Container",
+      "color": "#d89371",
+      "height": 2
+    }
+  },
+  "structures": [
+    {
+      "id": "768ff5b7-2ee5-4d93-8bab-d083778bd1c8",
+      "name": "Relay station",
+      "type": "building",
+      "x": 5,
+      "y": 5,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "d": 6
+        }
+      ],
+      "floors": 2,
+      "height": 6,
+      "opacity": 0.6,
+      "color": "#b088cc"
+    },
+    {
+      "id": "6dec8660-2efd-413c-8bed-f9e2393a9190",
+      "name": "Barrier 01",
+      "type": "barrier",
+      "x": 20,
+      "y": 5,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "d": 1
+        }
+      ],
+      "floors": 1,
+      "height": 1,
+      "opacity": 1
+    },
+    {
+      "id": "7e26b230-344b-41a2-b357-2a8b1ca618e3",
+      "name": "Woods 01",
+      "type": "woods",
+      "x": 20,
+      "y": 20,
+      "parts": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "d": 4
+        }
+      ],
+      "floors": 1,
+      "height": 0.5,
+      "opacity": 1
+    }
+  ],
+  "elements": [
+    {
+      "id": "fc2e11e1-13b4-4c13-a6f5-b0181d288387",
+      "name": "Doorway",
+      "type": "doorway",
+      "parentId": "768ff5b7-2ee5-4d93-8bab-d083778bd1c8",
+      "x": 3.5,
+      "y": 6,
+      "side": "south",
+      "floor": 1,
+      "width": 1
+    },
+    {
+      "id": "1c08c4da-6428-4774-a74f-de9f2e2f8572",
+      "name": "Window",
+      "type": "window",
+      "parentId": "768ff5b7-2ee5-4d93-8bab-d083778bd1c8",
+      "x": 6,
+      "y": 3.5,
+      "side": "east",
+      "floor": 2,
+      "width": 1
+    }
+  ],
+  "markers": [
+    {
+      "id": "c3a95918-e866-4b0b-ae57-16b00aa99770",
+      "name": "Uplink",
+      "type": "objective",
+      "x": 14,
+      "y": 14,
+      "w": 3,
+      "d": 3,
+      "color": "#ff9867",
+      "notes": "Primary"
+    },
+    {
+      "id": "8f7315ef-4a3e-41a3-a615-bfddb4e10f4e",
+      "name": "Landing",
+      "type": "deployment",
+      "x": 26,
+      "y": 26,
+      "w": 6,
+      "d": 4,
+      "color": "#82c9ab",
+      "notes": ""
+    }
+  ]
+}

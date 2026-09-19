@@ -3086,6 +3086,12 @@ These come from reading the code. None is a finding until it is reproduced in th
   - S11: raw "Failed to fetch" when the bridge is unreachable (M21-05).
   - S12: mode shortcuts close panels and clear the selection (M02-02).
 
+**Retest outcome (2026-09-19, fix commit `6c5c475`):** D1–D15 were retested in a separate live run — see
+`testing/live/RETEST-PACKET-2026-09-19-6c5c475.md` and the summary `testing/reports/QA-RETEST-2026-09-19-6c5c475.md`.
+**12 fixed, 2 still failing (D3, D8), 1 partial (D5).** The fix also introduced one regression (**R1**: editor notices
+masked in the status bar), and the retest documented one pre-existing defect outside D1–D15 (**D16**: resuming a
+reference battle's setup replaces the editor board). Each defect's `bug.md` carries its own retest section and status.
+
 **Retest queue:**
 1. D1–D15 above, retested on the fixing commit. They were handed to the development agent on 2026-09-19. The handoff is `testing/bugs/HANDOFF-2026-09-19-live-acceptance.md`, with one evidence folder per defect under `testing/bugs/`. The run ledger was copied to `testing/acceptance/2026-09-16-live/report.json`.
 2. Product decisions (observations, not defects):

@@ -1,0 +1,43 @@
+const L = ctx.live, P = ctx.live.page, h = ctx.h;
+if (!L.active || L.active.id !== 'M22-02') return { aborted: 'M22-02 not active' };
+const out = {};
+const dlg = () => P.locator('dialog.authoring-dialog[open]');
+const btn = (t) => dlg().locator('.button-pair button', { hasText: new RegExp('^' + t + '$') });
+const cat = P.locator('nav[aria-label="Library categories"] button').filter({ hasText: /^Units/ });
+const measure = () => P.evaluate(() => {
+  const d = document.querySelector('dialog.authoring-dialog[open]'); if (!d) return { dialog: false };
+  const a = d.querySelector('[role="alert"]'); const dr = d.getBoundingClientRect();
+  const scrollers = [...d.querySelectorAll('*')].filter(e => { const cs = getComputedStyle(e); return /(auto|scroll)/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1; }).map(e => ({ cls: e.className, sw: e.scrollWidth, cw: e.clientWidth }));
+  if (!a) return { dialog: true, alert: null, scrollers };
+  const r = a.getBoundingClientRect(); const cs = getComputedStyle(a);
+  return { dialog: true, alert: { text: a.textContent, clientWidth: a.clientWidth, scrollWidth: a.scrollWidth, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], whiteSpace: cs.whiteSpace, focused: document.activeElement === a, insideDialog: r.left >= dr.left && r.right <= dr.right }, dialogRect: [Math.round(dr.left), Math.round(dr.right)], scrollers };
+});
+const stored = () => P.evaluate(async () => new Promise((resolve) => { const req = indexedDB.open('nexus.content.v1'); req.onsuccess = () => { const db = req.result; const g = db.transaction('content').objectStore('content').get('library'); g.onsuccess = () => { db.close(); const p = g.result.document.profiles.find(x => x.id.includes('scout') && x.name.startsWith('Alpha')) ?? g.result.document.profiles.find(x => x.name === 'Alpha Scout'); resolve(p ? { id: p.id, name: p.name, baseCost: p.baseCost } : null); }; }; }));
+await L.step('Select the Units library category', 'The Units list shows six profiles', async () => { await L.click(cat); await P.waitForTimeout(700); });
+L.observe(`Units rows ${JSON.stringify(await P.locator('section.library-section:not([hidden]) .compact-library-name').allInnerTexts())}.`);
+const edit = P.locator('button[aria-label="Edit Alpha Scout"]');
+if (!(await h.probe(edit)).visible) return { stop: 'edit not visible' };
+await L.step('Press "Edit Alpha Scout"', 'The Edit Unit dialog opens', async () => { await L.click(edit); await P.waitForTimeout(900); });
+const name = dlg().getByRole('textbox', { name: 'Profile name', exact: true });
+const cost = dlg().locator('input[aria-label="Base point cost"]');
+out.pre = { name: await name.count(), cost: await cost.count() };
+L.observe(`Edit Unit open; Profile name field ${out.pre.name}, Base point cost field ${out.pre.cost}.`);
+if (out.pre.name !== 1 || out.pre.cost !== 1) return { stop: 'unit locators', out };
+out.before = await stored();
+await L.step('Change Base point cost from 10 to 12, clear Profile name, then press Save', 'A focused alert shows the whole validation message; no horizontal scroll; the draft is kept', async () => {
+  await L.click(cost); await P.keyboard.press('Control+A'); await P.keyboard.type('12'); await P.keyboard.press('Tab');
+  await L.click(name); await P.keyboard.press('Control+A'); await P.keyboard.press('Delete'); await P.waitForTimeout(200);
+  await L.click(btn('Save')); await P.waitForTimeout(1000);
+});
+out.unit = await measure();
+out.draft = { name: await name.inputValue(), cost: await cost.inputValue() };
+out.storedAfter = await stored();
+L.observe(`Unit alert: ${JSON.stringify(out.unit.alert)}; dialog ${JSON.stringify(out.unit.dialogRect)}; horizontally scrolling elements ${JSON.stringify(out.unit.scrollers)}. Draft kept: name ${JSON.stringify(out.draft.name)}, cost ${JSON.stringify(out.draft.cost)}. Stored profile ${JSON.stringify(out.storedAfter)} (before ${JSON.stringify(out.before)}).`);
+await L.step('Type "Alpha Scout" back into Profile name, then press Close', 'The dialog closes without saving', async () => {
+  await L.click(name); await P.keyboard.type('Alpha Scout', { delay: 30 }); await P.waitForTimeout(200);
+  await L.click(btn('Close')); await P.waitForTimeout(700);
+});
+out.afterClose = { open: await dlg().count(), stored: await stored() };
+L.observe(`Closed: open dialogs ${out.afterClose.open}; stored profile ${JSON.stringify(out.afterClose.stored)}.`);
+out.errors = L.active.errors;
+return out;

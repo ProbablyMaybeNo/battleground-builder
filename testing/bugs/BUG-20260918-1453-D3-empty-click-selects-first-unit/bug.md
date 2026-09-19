@@ -5,7 +5,7 @@
 | **Defect** | **D3** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M14-03A (Elevated deployment and live unit edits). The mission PASSED; D3 is logged separately** |
 | **Severity** | medium-low |
-| **Status** | 🔴 **OPEN** — confirmed by QA, awaiting a fix |
+| **Status** | 🔴 **OPEN** — NOT fixed by `6c5c475`; QA retest M22-03 reproduced it on 2026-09-19 |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 14:53 PDT (2026-09-18 21:53 UTC) |
@@ -71,3 +71,25 @@ every other screenshot stay local, in the frozen worktree's
   selection must clear each time.
 - **Token clicks:** still select that token's unit.
 - **Live battle:** active-unit selection is unchanged.
+
+---
+
+## Retest — 2026-09-19, against `6c5c475`
+
+Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the frozen worktree `Battleground-builder-retest-6c5c475`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Retest packet: `testing/live/RETEST-PACKET-2026-09-19-6c5c475.md`. Evidence: `retest-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest/report.json`.
+
+**Mission M22-03 — FAILED. D3 still reproduces.**
+
+- During setup (8/8 deployed, Battle panel open) an empty-ground click still selects the **first placed unit**
+  (Alpha Leader) instead of clearing the selection. Reproduced at three separate empty cells — 32,8; 31,26; 30,14 —
+  and it persisted 800 ms later each time. Screenshot `retest-2026-09-19/screenshots/M22-03-0004-after.png` shows the
+  cursor on empty ground with Alpha Leader selected.
+- ⚠️ HOLD → 🔴 CONFIRMED: all three cells were bare canvas (`elementFromPoint` = CANVAS) far from any token, and the
+  original control still holds — with the Battle panel closed (CombatPanel unmounted) the click clears the selection
+  and it stays clear; reopening the panel immediately selects Alpha Leader again.
+- **Why the fix misses:** `CombatPanel.tsx:123` now reads `if (battleActive && first && !selectedId) select(first.id)`,
+  but `battleActive` is `useBattle(s => s.active)` (`CombatPanel.tsx:71`), which is **already true during setup**
+  (`battle.ts` `begin()` sets `active: true`). The guard therefore does not exclude the setup phase.
+- **Suggested direction (updated):** gate on the live battle runtime rather than `battle.active` — for example
+  `combat.runtime`/`active.status === 'playing'` — or only auto-select on first mount when nothing has been selected yet.
+- Unaffected and still correct: token clicks select their own unit, and live-battle selection is unchanged.

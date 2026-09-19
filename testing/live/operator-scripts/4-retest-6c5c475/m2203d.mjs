@@ -1,0 +1,10 @@
+const L = ctx.live, P = ctx.live.page;
+if (!L.active || L.active.id !== 'M22-03') return { aborted: 'M22-03 not active' };
+const coords = await import('file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/retest/coords2.mjs?v=r1');
+const s = coords.screenFor(ctx.vars.cal, 28, 19);
+const state = () => P.evaluate(() => { const c = document.querySelector('section[aria-label="Combat controls"]'); const act = c?.querySelector('select[aria-label="Active unit"]'); const a = document.querySelector('aside[id^="workspace-panel-"]'); return { activeUnit: act?.selectedOptions[0]?.textContent ?? null, selectedSection: a?.querySelector('section[aria-label="Selected unit"] h3')?.textContent ?? null, panel: a?.getAttribute('aria-label') ?? null }; });
+const out = { before: await state() };
+await L.step('In the live battle, click Alpha Scout\'s token (drawn centre of cell 28,19)', 'Alpha Scout becomes the selected unit', async () => { await P.mouse.move(s.sx + 6, s.sy - 4, { steps: 12 }); await P.waitForTimeout(350); await P.mouse.down(); await P.waitForTimeout(60); await P.mouse.up(); await P.waitForTimeout(1000); out.after = await state(); });
+L.observe(`Before: ${JSON.stringify(out.before)}. After clicking Alpha Scout's token: ${JSON.stringify(out.after)}.`);
+out.errors = L.active.errors;
+return out;

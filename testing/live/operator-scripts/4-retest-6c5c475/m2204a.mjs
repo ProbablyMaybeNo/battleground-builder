@@ -1,0 +1,30 @@
+const L = ctx.live, P = ctx.live.page, h = ctx.h;
+if (L.active) return { aborted: 'mission active: ' + L.active.id };
+const coords = await import('file:///C:/Users/Admin/AppData/Local/Temp/claude/D--AI-Workstation-Battleground-builder/02f92495-899e-49be-a155-e4fc77b77c8d/scratchpad/retest/coords2.mjs?v=r1');
+const out = {};
+const statusBar = () => P.evaluate(() => { const n = document.querySelector('.status-notice'); return n ? { text: n.textContent, title: n.getAttribute('title') } : null; });
+const saveBoard = P.locator('header button', { hasText: /Save board/ });
+const top = P.getByRole('button', { name: 'Top down', exact: true });
+out.pre = { save: await h.probe(saveBoard), status: await statusBar(), brand: await P.evaluate(() => document.querySelector('header small')?.textContent) };
+if (!out.pre.save.visible || !out.pre.save.enabled) return { aborted: 'save board', out };
+await h.ensurePanelClosed('Library panel');
+L.startMission('M22-04');
+await L.step('Baseline before any battle: press "Save board" in the toolbar and read the status bar', 'The status bar shows the editor notice for the save ("Board saved in this browser…")', async () => {
+  out.statusBefore = await statusBar();
+  await L.click(saveBoard); await P.waitForTimeout(900);
+  out.statusAfter = await statusBar();
+});
+out.named = await P.evaluate(() => { const b = JSON.parse(localStorage.getItem('nexus.board.saved.v1') || 'null'); return b ? b.name + ' s' + b.structures.length : null; });
+L.observe(`Status bar before Save board: ${JSON.stringify(out.statusBefore)}; after: ${JSON.stringify(out.statusAfter)}. The named save now holds ${JSON.stringify(out.named)}, so the save itself happened.`);
+await L.step('Open the Camera panel and choose "Top down", then close the panel', 'The CAMERA readout reads TOP', async () => {
+  await h.ensurePanel('Camera panel'); await P.waitForTimeout(400);
+  await L.click(top); await P.waitForTimeout(1200);
+  await h.ensurePanelClosed('Camera panel'); await P.waitForTimeout(400);
+  out.readouts = await P.evaluate(() => document.querySelector('[aria-label="Board readouts"]')?.textContent);
+});
+L.observe(`Readouts after Top down: "${out.readouts}".`);
+if (!/CAMERA\s*TOP/.test(out.readouts || '')) return { stop: 'camera not top', out };
+const res = await coords.calibrateVerified(P, [[8, 8], [18, 18], [26, 26]], 1);
+out.cal = { ok: res.check?.ok, worst: res.check?.worstError };
+if (res.cal) ctx.vars.cal = res.cal;
+return out;

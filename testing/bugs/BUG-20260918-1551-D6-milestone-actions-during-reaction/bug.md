@@ -5,7 +5,7 @@
 | **Defect** | **D6** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M15-07 (Reactions), check 2** |
 | **Severity** | medium |
-| **Status** | 🔴 **OPEN** — confirmed by QA, awaiting a fix |
+| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`, verified by QA retest M22-06 on 2026-09-19 |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 15:51 PDT (2026-09-18 22:51 UTC) |
@@ -73,3 +73,24 @@ every other screenshot stay local, in the frozen worktree's
   pending reaction window first.". Rest / recover must change nothing.
 - **Still working:** Pass reaction and Return fire must still resolve the window, and the
   reference Overwatch interrupt must still resolve.
+
+---
+
+## Retest — 2026-09-19, against `6c5c475`
+
+Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the frozen worktree `Battleground-builder-retest-6c5c475`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Retest packet: `testing/live/RETEST-PACKET-2026-09-19-6c5c475.md`. Evidence: `retest-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest/report.json`.
+
+**Mission M22-06 — PASSED. D6 is fixed.**
+
+- With "REACTION / 1 OF 4" pending, **all 13** milestone actions that remain enabled were pressed one at a time —
+  Rest / recover, Grant, Drain, Transfer, Execute Support, Use item, Reload, Select, Start sequence, Trigger morale,
+  Fail morale, Rally, Complete retreat — and **every one was refused** with "Resolve the pending reaction window first."
+  The event log stayed at 2 entries, Latest event stayed "move resolved.", and the window stayed at 1 OF 4.
+  At `7abdfb7`, Rest / recover was accepted and logged "recover processed."
+- Pass reaction and Return fire still resolve the window (4 responders, then End turn re-enabled).
+- The reference battle's **authored Overwatch interrupt** still opens and resolves (Resolve reaction, then Pass, then the
+  Jump revalidates and resumes), so the new guard does not block `interruptChoice`.
+- **Residual UX (criterion allows "disabled or refused"):** those controls stay enabled and are refused only at runtime,
+  as a status line rather than an alert.
+
+**Closed by QA.**

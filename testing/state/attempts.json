@@ -56,6 +56,13 @@
         "commit": "682f927",
         "timestamp": "2026-09-09T11:52:40.657Z",
         "outcome": "BLOCKED"
+      },
+      {
+        "runId": "RUN-0011",
+        "commit": "6c5c475",
+        "timestamp": "2026-09-19T22:30:18.080Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
       }
     ]
   },
@@ -68,6 +75,13 @@
         "commit": "682f927",
         "timestamp": "2026-09-09T11:52:40.657Z",
         "outcome": "BLOCKED"
+      },
+      {
+        "runId": "RUN-0011",
+        "commit": "6c5c475",
+        "timestamp": "2026-09-19T22:30:18.080Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
       }
     ]
   },
@@ -79,7 +93,15 @@
   "BLD-002": {
     "consecutiveFailures": 0,
     "humanReviewRequired": false,
-    "history": []
+    "history": [
+      {
+        "runId": "RUN-0011",
+        "commit": "6c5c475",
+        "timestamp": "2026-09-19T22:30:18.080Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: a readable refusal is surfaced"
+      }
+    ]
   },
   "STR-002": {
     "consecutiveFailures": 0,
@@ -175,7 +197,15 @@
   "PER-003": {
     "consecutiveFailures": 0,
     "humanReviewRequired": false,
-    "history": []
+    "history": [
+      {
+        "runId": "RUN-0011",
+        "commit": "6c5c475",
+        "timestamp": "2026-09-19T22:30:18.080Z",
+        "outcome": "FAILED_FIRST_DISCOVERY",
+        "headline": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+      }
+    ]
   },
   "CAM-001": {
     "consecutiveFailures": 0,

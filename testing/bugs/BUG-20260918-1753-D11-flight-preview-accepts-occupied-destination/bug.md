@@ -5,7 +5,7 @@
 | **Defect** | **D11** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M19-02 (Running and cancelling a batch). The mission PASSED; D11 is scored separately** |
 | **Severity** | medium |
-| **Status** | 🔴 **OPEN** — confirmed by QA, awaiting a fix |
+| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`, verified by QA retest M22-11 on 2026-09-19 |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 17:53 PDT (2026-09-19 00:53 UTC) |
@@ -78,3 +78,23 @@ every other screenshot stay local, in the frozen worktree's
   stay legal.
 - **Batch:** re-run an automated batch on the Summed roll-over reference battle. No run may
   fail with this overlap error.
+
+---
+
+## Retest — 2026-09-19, against `6c5c475`
+
+Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the frozen worktree `Battleground-builder-retest-6c5c475`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Retest packet: `testing/live/RETEST-PACKET-2026-09-19-6c5c475.md`. Evidence: `retest-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest/report.json`.
+
+**Mission M22-11 — PASSED. D11 is fixed.**
+
+- **Scripted repro** (run exactly as documented): flight to 9,9 and to 7.75,9 are now **illegal** —
+  "Destination overlaps another model (amber:unit:1:amber-scout)." / "(amber:unit:2:amber-scout)." — while 5,5 stays legal.
+- **In the UI:** Flight to 16,4 (Amber Scout #4's base) previews "Destination overlaps another model…" with
+  **Commit Flight disabled**; Flight to free ground at 13,6 previews "landing valid" with Commit enabled.
+- **In automation:** batch "QA Retest D11" (seeds 11–14) finished the queue with **seed 13 finished (146 actions)** and no
+  run failing with the overlap error. At `7abdfb7` seed 13 ended "failed" with
+  "Invalid battle setup: $.units[1].position: The model base overlaps blocked geometry."
+- Fix: `clearanceErrors` now runs `footprintOverlaps` against other models at the same elevation (`advancedMovement.ts:19`).
+- **Unchanged, product decision:** the reason names raw unit ids.
+
+**Closed by QA.**

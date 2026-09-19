@@ -1,0 +1,10 @@
+const L = ctx.live, P = ctx.live.page;
+if (!L.active || L.active.id !== 'M22-01A') return { aborted: 'M22-01A not active' };
+const dlg = () => P.locator('dialog.authoring-dialog[open]');
+await L.step('Close the Edit Unit dialog without changes', 'The dialog closes and nothing is saved', async () => { await L.click(dlg().locator('.button-pair button', { hasText: /^Close$/ })); await P.waitForTimeout(600); });
+L.observe(`Closed without saving: open dialogs ${await dlg().count()}. Alpha Scout keeps base diameter 1.3 (carried forward).`);
+L.assess(1, 'PASSED', 'Each on-step value was typed key by key into the step-0.1 Base diameter field of Edit Unit (Alpha Scout), committed with Tab and saved; the dialog was then reopened. 1.4 → field "1.4", stored 1.4, reopened "1.4" (screenshot M22-01A-0006-after.png shows "1.4 in"); 0.3 → "0.3", stored 0.3, reopened "0.3"; 0.7 → "0.7", 0.7, "0.7"; 2.3 → "2.3", 2.3, "2.3". No floating-point noise in the field, in storage (IndexedDB nexus.content.v1 profile baseDiameter) or on reopen. At 7abdfb7 the same 1.4 gave 1.4000000000000001.');
+L.assess(2, 'PASSED', 'Typing the off-step 1.25 committed as "1.3" on Tab, stored 1.3 and reopened as "1.3", so step rounding still applies (interactions 13–14).');
+L.reviewErrors('No console, page or network diagnostics were recorded.');
+L.finishMission('PASSED', 'D1 FIXED. Step-0.1 Base diameter stores and shows 1.4, 0.3, 0.7 and 2.3 exactly (all four produced IEEE noise at 7abdfb7), and off-step 1.25 still rounds to 1.3. Fixture: "Add test content" (6 profiles, 2 teams, 3 equipment). Carried forward: Alpha Scout base diameter 1.3.');
+return L.data.batches[0].missions.find(x => x.id === 'M22-01A').status;

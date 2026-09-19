@@ -1,0 +1,3 @@
+const P = ctx.live.page;
+const doc = await P.evaluate(async () => new Promise((resolve) => { const req = indexedDB.open('nexus.content.v1'); req.onsuccess = () => { const db = req.result; const g = db.transaction('content').objectStore('content').get('library'); g.onsuccess = () => { db.close(); resolve(g.result.document); }; }; }));
+return { equipment: doc.equipment.map(e => ({ id: e.id, name: e.name, kind: e.kind ?? e.type, notes: e.notes })), cats: await P.locator('nav[aria-label="Library categories"] button').allInnerTexts(), editBtns: await P.locator('button[aria-label^="Edit "]').evaluateAll(bs => bs.map(b => b.getAttribute('aria-label'))) };

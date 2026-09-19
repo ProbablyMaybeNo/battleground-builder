@@ -1,0 +1,2 @@
+# D15 retest diagnostics (missions M22-15, commit 6c5c475)
+No failed requests and no HTTP responses >= 400 were recorded.

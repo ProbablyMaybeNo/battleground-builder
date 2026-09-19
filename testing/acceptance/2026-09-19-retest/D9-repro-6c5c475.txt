@@ -1,0 +1,6 @@
+$ npx tsx testing/bugs/BUG-20260918-1716-D9-saved-system-breaks-other-setups/repro.ts testing/bugs/BUG-20260918-1716-D9-saved-system-breaks-other-setups/D9-saved-system-and-setup.json
+# run 2026-09-19T21:17:31Z at 6c5c475, node v24.6.0
+setup Untitled sector units 8 placed 8 teams [ 'example.alpha.team', 'example.bravo.team' ]
+saved system (M16-07A) -> refused: Invalid battle setup: $.units[0].stats.armor: references a missing stat
+default system for this setup -> started playing round 1
+exit 0
