@@ -2447,8 +2447,26 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Start / resume batch" runs each seed with runner progress messages and per-run statuses
   2. "Cancel batch" stops with "Cancelled at the last committed action.", and Start / resume continues the unfinished runs
   3. Editing the board during execution does not change the frozen run scenarios
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED + 🔴 **CONFIRMED defect D11** (medium severity), scored separately
+- **Result:**
+  - **Check 1:** QA Batch 1 (3 ready) gave "Running 3 unfinished runs with up to 1 workers." → "Queue finished. Review each outcome below.".
+    - Per-run statuses: "Seed 1 · stalled · 53 actions", "Seed 2 · **finished** · 84 actions", "Seed 3 · stalled · 48 actions". Each run carries its message.
+    - The wins line read "cyan: 1".
+  - **Check 2:**
+    - **Cancel batch** mid-run gave **"Stopped. Completed results and checkpoints are saved."**, with "Seed 11 · cancelled · 24 actions".
+    - A cancelled run's own message reads **"Cancelled at the last committed action."** (QA Batch 2b).
+    - **Start / resume** continued the unfinished runs from their checkpoints (seed 11: 24 → 51 actions).
+  - **Check 3:** during the resumed run I left the battle and renamed the editor board "QA M19-02 edit during batch". Every stored run (IndexedDB, read-only) still uses the frozen **"Summed roll-over"** board, with 1 structure.
+
+  **D11: the Flight preview accepts a destination occupied by another model.**
+  - **What happened:** QA Batch 2, seed 13 ended **failed** with "Action could not resolve: Invalid battle setup: $.units[1].position: The model base overlaps blocked geometry.. Battle state retained; retry explicitly."
+  - **The run's decision log:** the automated player chose **Flight** for Cyan Scout #2 to **9, 9**, exactly where Amber Scout #3 stood. Overwatch interrupted it, and the resumed move failed validation.
+  - **Proof:** on that run's checkpoint, the app's own `previewAdvancedMovement` reports Flight to 9,9 or 7.75,9 as **legal** (no errors). `positionErrors` at the same points says "The model base overlaps blocked geometry."
+  - **Impact:** any user can be offered "landing valid" onto another model and then hit an internal-path error on commit. Automation trusts the preview, so batch runs fail.
+  - **Evidence:** `D11-*` in the run folder.
+  - **Suggested fix:** run the model-overlap check in the Flight/Jump previews (`clearanceErrors` covers geometry only).
+
+  No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M19-02-*`.
 
 ### M19-03 — Batch persistence and recovery
 - **Tests:** Batches across reloads and tabs.
