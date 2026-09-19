@@ -2905,8 +2905,16 @@ These come from reading the code. None is a finding until it is reproduced in th
 - **Checks:**
   1. "Legacy area weapon preview" lists area weapons and previews the affected units
   2. "Show weapon template on board" draws the weapon template on the board
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Recorded setup:
+  - New weapon **"QA Area Launcher"**: Target shape Circle, diameter 3, band 0–12. Given to Designer Striker (x1).
+  - A Designer battle on the campaign board: Striker at 31.5, 11.5 and Warden at 31.5, 16.5, recalibrated with worst error 0. Saved as setup **"Designer Area Battle"** for M21-08…10.
+
+  Results:
+  - **Check 1:** the Weapon select offered "Default weapon" and "QA Area Launcher x 1". With the launcher and Target Warden, the section read **"CIRCLE WEAPON TEMPLATE — Affected: Designer Warden"**. It disappeared with the default weapon and came back with the launcher.
+  - **Check 2:** **"Show weapon template on board"** changed 219 of 11,089 sampled canvas pixels. The zoomed screenshot shows a **gold 3″ circle centred on Warden**.
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M21-07-*`.
 
 ### M21-08 — Spatial panel sub-options (uncovered controls)
 - **Tests:** SpatialPanel options left at their defaults in M14-07.
