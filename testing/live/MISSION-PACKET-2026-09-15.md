@@ -2236,8 +2236,22 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Import battle accepts a runtime JSON and a Phase 2 bundle; a template-only bundle starts with seed 42
   2. A malformed file, a wrong schema and a mismatched bundle are refused with readable messages
   3. The current battle is unchanged after every rejected import
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Used the M17-01B exports with Battle files and examples > "Import battle".
+  - **Check 1:**
+    - The **runtime JSON** and the **portable bundle** (with runtime) each gave "Battle restored with its original state." (round 1, 2 events).
+    - The **template-only bundle** started a fresh battle with **"Seed 42."** (1 event).
+  - **Check 2:** each of these was refused with the alert **"That battle file could not be loaded."**:
+    - truncated JSON;
+    - valid JSON with schema "nexus.not-a-battle";
+    - the portable bundle with its runtime board renamed, so the runtime no longer matches the bundle's setup.
+  - **Check 3:** the current battle (the template battle) read identically before and after every refusal.
+
+  **Observations:**
+  - The refusal text is the same for every cause. The store's specific reason (not JSON, wrong schema, runtime mismatch) is hidden behind the panel's generic error.
+  - The template's fresh start is announced as "Battle restored…".
+
+  No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M17-02-*`.
 
 ### M17-03 — Editor board safety around battles
 - **Tests:** Editor work survives entering, reloading and leaving battles.
