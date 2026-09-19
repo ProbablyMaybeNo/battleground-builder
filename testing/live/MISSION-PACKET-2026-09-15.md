@@ -2964,8 +2964,21 @@ These come from reading the code. None is a finding until it is reproduced in th
 - **Checks:**
   1. "Resource views", "Target kinds", "Actor & target restrictions" and "Technical details" show and save their settings
   2. "Remove rule" removes an outcome rule, and "Elapsed ticks" is accepted and saved in advanced mechanics
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** in "Game system and advanced rules" (opened from setup Rules & play), on the actions tab (Support):
+    - **Target kinds:** toggling "objective" added it (self, ally, objective).
+    - **Actor & target restrictions:** it shows Actor and Target tags and status IDs. I set Actor tags to "qa-tag".
+    - **Technical details:** it shows id `support`, and "Copy definition ID" gives "Definition ID copied.".
+    - **Resource views:** it switches between Pools and Recovery.
+    - **Save system was deliberately not used (D9).** The system tab's **Export writes the draft**, and it contained targets [self, ally, objective] and actorTags [qa-tag]. Cancel left no saved system.
+  - **Check 2:** on QA binding check, **Remove rule** took the outcome rules from 1 to "0 configured".
+    - **Elapsed ticks 7** plus Test mechanic gave "Test saved with a snapshot of this board.". The stored run has rules [] and **elapsedTicks 7**.
+    - The mechanic wasn't saved, so the library copy keeps "QA wound".
+
+  **Harness note (mine):** a `navigator.clipboard.readText()` check raised Chrome's "Share clipboard?" prompt and stalled the step until I pressed Block. The app's own copy message is the evidence. Note that "Copy definition ID" put `support` on the system clipboard.
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M21-10-*`.
 
 ### M21-11 — Reaction dice and equipment instances (uncovered controls)
 - **Tests:** ReactionWindow manual dice and MilestonePlay "Equipment instance".
