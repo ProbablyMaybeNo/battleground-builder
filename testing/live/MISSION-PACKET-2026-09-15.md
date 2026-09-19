@@ -2885,5 +2885,136 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Compare each panel and dialog's inventory against the completed missions, and append a mission for every uncovered control found
   2. Every FAILED item has reproduction steps and evidence; every BLOCKED item names its blocker
   3. The final summary lists PASSED, FAILED, BLOCKED and NOT RUN counts, the tested commit, the browser, and the retest queue
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** I compared the live panel inventories (Board 19, Structures 26, Objects 16, Camera 13, Mechanics 36, Library 127, Battle 56 and Field guide 6 controls, collapsed sections included) and **609 static control names** from `src/ui` against the missions.
+    - **Name-matching** left 89 unmatched.
+    - **Hand reconciliation** showed most were covered under other wording: M13-02/03/04, M13-06, M14-06, M14-07, M11/M12, M18-02, M19-05 and M19-06B/07. Others are landmarks rather than controls.
+    - **The rest were appended** as **M21-07 … M21-12** (NOT RUN).
+  - **Check 2:** all **13 FAILED** results give steps and evidence, and all **24 BLOCKED** results name their blocker. The packet and the run ledger agree.
+    - Every BLOCKED mission has an executed re-run. All passed except M15-11A (D7) and M19-06B (D12).
+  - **Check 3:** see **Final report** below.
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M21-06-*`.
+
+### M21-07 — Legacy area weapon template (uncovered controls)
+- **Tests:** CombatPanel "Legacy area weapon preview" and "Show weapon template on board".
+- **Precondition:** Live battle whose content has an area weapon.
+- **Checks:**
+  1. "Legacy area weapon preview" lists area weapons and previews the affected units
+  2. "Show weapon template on board" draws the weapon template on the board
 - **Status:** NOT RUN
 - **Result:** —
+
+### M21-08 — Spatial panel sub-options (uncovered controls)
+- **Tests:** SpatialPanel options left at their defaults in M14-07.
+- **Precondition:** Battle setup with the spatial panel (as M14-07).
+- **Checks:**
+  1. "Destination surface" and "Range origin" options change the movement preview and the visibility origin
+  2. "Sight sampling" and "Terrain stacking" options change the visibility and terrain results
+- **Status:** NOT RUN
+- **Result:** —
+
+### M21-09 — Battle setup import and rules review (uncovered controls)
+- **Tests:** BattlePanel "Import battle setup", "Review rules" and the "Battle setup sequence" navigation.
+- **Precondition:** An exported battle setup file.
+- **Checks:**
+  1. "Import battle setup" restores an exported setup and refuses a malformed file
+  2. "Review rules" and the "Battle setup sequence" navigation move between the setup steps
+- **Status:** NOT RUN
+- **Result:** —
+
+### M21-10 — Package authoring detail views and rule removal (uncovered controls)
+- **Tests:** MilestoneAuthoring detail views, RuleEditor "Remove rule", and AdvancedMechanicsEditor "Elapsed ticks".
+- **Precondition:** Game system package open for authoring; a mechanic with an outcome rule.
+- **Checks:**
+  1. "Resource views", "Target kinds", "Actor & target restrictions" and "Technical details" show and save their settings
+  2. "Remove rule" removes an outcome rule, and "Elapsed ticks" is accepted and saved in advanced mechanics
+- **Status:** NOT RUN
+- **Result:** —
+
+### M21-11 — Reaction dice and equipment instances (uncovered controls)
+- **Tests:** ReactionWindow manual dice and MilestonePlay "Equipment instance".
+- **Precondition:** A pending reaction window; a unit carrying two instances of an item.
+- **Checks:**
+  1. "Reaction rolls" / "Reaction manual dice" resolve a reaction with entered dice
+  2. "Equipment instance" selects which carried item an equipment action uses
+- **Status:** NOT RUN
+- **Result:** —
+
+### M21-12 — Top bar home link (uncovered control)
+- **Tests:** App "Nexus home".
+- **Precondition:** Any board open.
+- **Checks:**
+  1. "Nexus home" returns to the editor home without losing work
+- **Status:** NOT RUN
+- **Result:** —
+
+**B21 complete:**
+- **M21-01** P (S10 confirmed as an observation).
+- **M21-02** P.
+- **M21-03** P.
+- **M21-04** F, 🔴 **D15** (no WebGL fallback).
+- **M21-05** P (S11 confirmed as an observation).
+- **M21-06** P.
+- **M21-07 … M21-12** appended and NOT RUN (the retest queue).
+
+## Final report
+
+**Run:**
+- `test-results/live/2026-09-16T18-01-59-539Z`, from 2026-09-16 to 2026-09-19 (UTC).
+- Tested commit **`7abdfb7e24c3fb8f2255ff5f916020e0fbc2a31b`**, in the frozen worktree `Battleground-builder-live-qa`.
+- Browser **Google Chrome 153.0.8010.48** on Windows (Playwright persistent profile, headed), at 1440×900.
+- Preview on `127.0.0.1:5231`, with a second origin on `localhost:5231`.
+
+**Mission counts (149 missions, ledger = packet):**
+
+| PASSED | FAILED | BLOCKED | NOT RUN |
+| --- | --- | --- | --- |
+| **106** | **13** | **24** | **6** |
+
+- **FAILED:** 10 carry confirmed app defects. The other 3 (M11-02, M13-05, M14-02) were ✅ CLEARED as plan mismatches.
+- **BLOCKED:** every one was a harness or environment blocker, not the app, and every one has an executed re-run.
+- **NOT RUN:** the six uncovered-control missions appended by M21-06.
+
+**Confirmed application defects (retest queue):**
+
+| # | Severity | Mission | Defect |
+| --- | --- | --- | --- |
+| D1 | low | M12-01 | Step-0.1 number fields store float noise (1.4 → 1.4000000000000001). |
+| D2 | low (layout) | M12-06 | Library dialog validation alert clipped by `white-space: nowrap` in the Save/Close row. |
+| D3 | medium-low | M14-03A | During setup, an empty-ground click selects the first placed unit. |
+| D4 | low | M14-04 | "Battle paused. Resume to continue deployment." is set but never rendered. |
+| D5 | medium | M14-05 | Deployment accepts positions (water, wall clearance) that Start battle then rejects. |
+| D6 | medium | M15-07 | Milestone actions run while a reaction window is pending. |
+| D7 | medium | M15-11A | Round limit never ends a UI-started battle (S2). |
+| D8 | medium | M16-03 | Objective manual dice are ignored, because the combat Rolls field overrides them (S1). |
+| D9 | medium | M17-01A | A saved game system breaks Start battle for every other setup, with no reset control. |
+| D10 | **high** (data safety) | M17-03 | A mid-battle reload leaves the battle board in the editor, and later edits are lost at exit (S7). |
+| D11 | medium | M19-02 | The Flight preview accepts an occupied destination, so batch runs fail. |
+| D12 | medium | M19-06B | The experiment "Variant value" rewrites partial or invalid numbers ("1e999" saves 999, "-1" gives 1). |
+| D13 | low | M19-07 | Heatmap trace opens the replay at action 0 instead of the listed action (S6). |
+| D14 | medium | M19-07 | The reproducible experiment export is pretty-printed past the 50 MB import limit (68.2 MB, against 23.9 MB compact). |
+| D15 | medium | M21-04 | Without WebGL the workspace goes blank. The error boundary never shows. |
+
+**Suspicions S1–S12:**
+- **Became defects:** S1 → D8, S2 → D7, S6 → D13, S7 → D10.
+- **Confirmed as behaviour or observations:**
+  - S3: Capture gives an actionable reason (M15-08A).
+  - S4: closing the Battle panel pauses automation (M18-04A).
+  - S5: raw team ids in victory text (M15-09).
+  - S8: Save board during setup overwrites the named save (M14-01).
+  - S9: Save element writes the named save (M09-04).
+  - S10: a resize resets camera zoom (M21-01).
+  - S11: raw "Failed to fetch" when the bridge is unreachable (M21-05).
+  - S12: mode shortcuts close panels and clear the selection (M02-02).
+
+**Retest queue:**
+1. D1–D15 above, retested on the fixing commit.
+2. M21-07 … M21-12, the uncovered controls.
+3. Product decisions (observations, not defects):
+   - raw ids in battle and replay text;
+   - technical or raw validation messages;
+   - developer advice in the bridge-unavailable message;
+   - stale cross-tab runner text;
+   - disabled controls without reasons.
