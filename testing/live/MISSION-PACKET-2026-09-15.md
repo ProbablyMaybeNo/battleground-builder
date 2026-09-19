@@ -2663,8 +2663,19 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The reference loads, and its authored rules are inspectable
   2. Play mixes manual and automated actions to a declared terminal state
   3. Save and reload, run a small batch from it, and replay one run
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:** a fresh automated load gave "BATTLE / ROUND 1", Cyan, whole team.
+    - Readable sections: Action costs (7 actions at 1 AP), the frozen "Authored game system · Summed roll-over r1" (command pools, ledger, authored actions), Terrain and objective, Hazard zones ("damage 1 · movement +1/inch"), Terrain links ("Terminal unlocks door: hack · 0 AP"), and the hold objective.
+  - **Check 2:** a manual **Ranged attack** Scout #1 → Scout #4 ("Seeded dice: 6, 1; score 7; failure.") left automation paused. **Run automation** (Fast) then continued to **"finished · 128 steps"** and **"Winner: Cyan"** in round 3 ("Victory conditions reached. cyan wins.").
+  - **Check 3:**
+    - **Save**, a reload, and **Load saved battle** restored round 3, the winner, the scores and all 130 events.
+    - Batch "QA Journey Summed" (seeds 5, 6) ran in 32 s: 1 finished, 1 stalled.
+    - The seed 5 replay opened at "Action 0 / 40", and Next showed "move · Amber".
+
+  **Observation:** the authored target list shows raw marker ids ("demo-objective · objective").
+
+  Diagnostics: three.js warnings, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M20-01-*`.
 
 ### M20-02 — Success-pool journey
 - **Tests:** A full reference game from load to replay.
