@@ -279,6 +279,8 @@ function previewPlacementChecked(checked: BattleSetup, unit: DeployedUnit, x: nu
     if (other.id === unit.id || !other.position || Math.abs(other.position.z - position.z) > EPSILON) continue;
     if (footprintOverlaps(unitSpec(unit), x, y, unitSpec(other), other.position.x, other.position.y)) return { position, error: 'Model bases cannot overlap at the same elevation.' };
   }
+  const spatialErrors=positionErrors({...checked,units:checked.units.map(candidate=>candidate.id===unit.id?{...candidate,position}:candidate)},checked.spatial??defaultSpatialConfig(checked.board),unit.id,position);
+  if(spatialErrors.length) return { position, error: spatialErrors.join(' ') };
   return { position, error: null };
 }
 

@@ -91,7 +91,7 @@ describe('deployment foundation', () => {
     const setup = makeSetup();
     const unitId = setup.units[0].id;
     const ground = previewPlacement(setup, unitId, 6, 3);
-    expect(ground.error).toBeNull();
+    expect(ground.error).toMatch(/blocked geometry/);
     expect(ground.position?.z).toBe(0);
     const platform = previewPlacement(setup, unitId, 24, 24);
     expect(platform.error).toBeNull();
@@ -178,8 +178,7 @@ describe('deployment foundation', () => {
     library.teams = [{ id: 'red', name: 'Red', units: [{ profileId: 'vehicle', quantity: 1 }] }];
     let setup = setupFromTeams(board, library, ['red']);
     const id = setup.units[0].id;
-    setup = placeUnit(setup, id, 10, 8.5);
-    expect(() => updateUnitFacing(setup, id, 90)).toThrow(/solid structures/);
+    expect(() => placeUnit(setup, id, 10, 8.5)).toThrow(/blocked geometry/);
   });
 
   it('reports squad reserves and disconnected coherency by squad name', () => {

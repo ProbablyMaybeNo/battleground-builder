@@ -120,8 +120,8 @@ export default function CombatPanel() {
       setHackId("");
     }
     const first = setup.units.find((u) => u.position);
-    if (battleActive && first && !selectedId) select(first.id);
-  }, [setup, setupId, selectedId, select]);
+    if (runtime && battleActive && first && !selectedId) select(first.id);
+  }, [setup, setupId, selectedId, select, runtime, battleActive]);
   useEffect(() => {
     let live = true;
     readRecords<Mechanic>("mechanics")
@@ -213,7 +213,7 @@ export default function CombatPanel() {
         "manualRolls" in action && action.type !== 'objectiveInteract' ? parseRolls(manual) : undefined;
       void combat.dispatch({
         ...action,
-        ...("manualRolls" in action ? { manualRolls } : {}),
+        ...("manualRolls" in action && action.type !== 'objectiveInteract' ? { manualRolls } : {}),
       });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Invalid action input.");
