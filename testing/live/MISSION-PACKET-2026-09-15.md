@@ -2500,8 +2500,22 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. The wins summary and per-run details (seed, status, actions, rounds, checks) are consistent
   2. "Open run on board" loads that checkpoint as a live battle, and returning is safe
   3. "Export batch records" downloads the batch; Import simulation archive accepts it and refuses malformed or duplicate archives without data loss
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Used QA Batch 1 (3 runs).
+  - **Check 1:** the UI read "1 finished, 2 stalled", with wins "cyan: 1". Seeds 1/2/3 showed stalled 53, finished 84 and stalled 48 actions (Round 1/2/1, Checks 14/23/12). These match the stored runs field for field.
+  - **Check 2:** "Open run on board" on Seed 2 gave "Battle restored with its original state.", Round 2, Cyan finished, **"Winner: Cyan"**, scores 1/0. "Back to board editor" restored the user's board (36×36, 23 structures) with no backup pending.
+  - **Check 3:**
+    - The export is a v2 `nexus.simulation_archive` with 3 runs.
+    - A fresh origin (`localhost:5231`) imported it: "Archive imported. Choose the saved batch or reopen experiments.", with records identical to the originals.
+    - In the original origin, a duplicate import ("Simulation storage failed; last committed checkpoint retained.") and a malformed one ("Unexpected end of JSON input") were both refused. The store stayed at 4 batches / 11 runs.
+
+  **Observations:**
+  - The duplicate refusal reads as a storage failure rather than "already imported".
+  - The malformed refusal shows raw parser text.
+  - A stale "A simulation batch is running in another tab." message stays appended to later messages.
+  - Before the open, the editor draft held the 18×18 reference board (the D10 effect of M19-03's reload). This leave restored it.
+
+  Diagnostics: one three.js warning, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M19-04-*`, including the exported archive.
 
 ### M19-05 — Replay dialog
 - **Tests:** Replaying a recorded battle.
