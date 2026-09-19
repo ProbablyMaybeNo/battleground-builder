@@ -2615,8 +2615,43 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Run baseline and Run variant complete (Stop runs halts one), and "Compare saved results" shows completed and excluded pairs and a metrics table
   2. The wins/CI, distributions, exclusions and per-seed replay buttons open; heatmap version, activity and elevation selects change the SVG
   3. A heatmap trace button opens replay at the listed action per PHASE3-QUICKSTART (record the actual position); Export analysis JSON and CSV and Export reproducible experiment download
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — 🔴 **CONFIRMED defect D13** (S6 confirmed, low severity); 🔴 **CONFIRMED defect D14** (medium severity), scored separately
+- **Result:** Recorded setup: "QA Exp M19-07" (damage 1 → 2, 12 matched seeds) on the automated Summed roll-over reference battle. 12 seeds were used because pairs count only when both runs finish.
+  - **Check 1 (PASSED):**
+    - **Run baseline** took 129 s, ending "Queue finished. Review each outcome below.": 4 finished, 6 stalled, and seeds 7 and 9 failed.
+    - **Run variant** was followed by **Stop runs** while seeds 1–2 ran. That gave "Stopped. Completed results and checkpoints are saved.", with both runs "cancelled" at 20 actions.
+    - **Run variant again** resumed and completed them in 92 s: 3 finished, 9 stalled.
+    - **Compare** showed **"3 completed pairs · 9 excluded pairs"**, the notes, and a 12-metric table (for example "Checks | 23.00 | 21.67 | -1.33").
+  - **Check 2 (PASSED):**
+    - Wins/CI showed cyan 3/3, Wilson [0.438, 1]. Distributions, the 9 exclusion lines and "Replay baseline, seed 2" ("Action 0 / 84") all open.
+    - Heatmap: Variant showed 11 events against Baseline's 9, with an extra cell. Casualties showed 6 events at the Amber start cells, and contested objectives showed 0.
+    - Elevation offers only height 0, where every event sits.
+  - **Check 3 (FAILED, D13):** the trace button "Run 30ee1e4b-…:1 · **action 2** · height 0" opened the replay at **"Action 0 / 84"**.
+    - ⚠️ HOLD → 🔴 CONFIRMED in source: the button calls `onReplay(p.runId)` without the step.
+    - The downloads work: comparison.json (3 pairs, 9 excluded), comparison.csv (25 rows) and experiment-archive.json (`nexus.experiment_archive`, 2 × 12 runs).
+
+  **D13: heatmap trace buttons open the replay at action 0.**
+  - PHASE3-QUICKSTART line 37 says the trace should "seek to the listed action". The user must scrub to the listed action by hand.
+  - **Suggested fix:** pass the step into `ReplayDialog` as its initial action.
+
+  **D14: an exported reproducible experiment can't be re-imported.**
+  - `exportExperiment` checks the 50 MB limit on compact JSON (23.9 MB here), then writes the file **pretty-printed (68.2 MB)**.
+  - `importSimulationArchive` measures the raw text, so importing on a second local origin, as PHASE3-QUICKSTART line 39 describes, was refused with **"Archive exceeds 50 MB."** and nothing was stored.
+  - A 12-seed reference experiment is enough to hit it.
+  - **Suggested fix:** export compact JSON, or apply the same measure on both sides.
+
+  **Observation:** trace buttons show raw run ids.
+
+  Diagnostics: two three.js warnings, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M19-07-*` and the three downloads.
+
+**B19 complete:**
+- **M19-01** P.
+- **M19-02** P + 🔴 **D11** (the Flight preview accepts an occupied destination).
+- **M19-03** P.
+- **M19-04** P.
+- **M19-05** P.
+- **M19-06** B and **M19-06A** B (both my harness errors); **M19-06B** F, 🔴 **D12** (Variant value rewrites partial or invalid numbers, so "1e999" saves 999).
+- **M19-07** F, 🔴 **D13** (trace doesn't seek, S6) + 🔴 **D14** (reproducible experiment export exceeds the import limit).
 
 ## B20 — End-to-end journeys
 
