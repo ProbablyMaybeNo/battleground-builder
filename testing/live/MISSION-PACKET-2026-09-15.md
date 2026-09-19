@@ -2922,8 +2922,20 @@ These come from reading the code. None is a finding until it is reproduced in th
 - **Checks:**
   1. "Destination surface" and "Range origin" options change the movement preview and the visibility origin
   2. "Sight sampling" and "Terrain stacking" options change the visibility and terrain results
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Check 1:**
+    - **Destination surface:** it lists ground plus every floor, roof and platform surface. Choosing "Platform 01 · surface · 1″" set Destination Z to 1. The preview changed from "Blocked · 11.41″ · cost 11.41 (exceeds the budget)" to "Blocked · 11.09″ · cost 0.00 — No legal path reaches the destination." (the platform top needs an access link).
+    - **Range origin:** for units 5″ apart, **Center** measured **4.50″** (centre to the nearest silhouette sample) and **Base edge** measured **4.00″** (footprint to footprint).
+  - **Check 2:**
+    - **Sight sampling:** from just past Building 08's corner, **Silhouette** gave "Visible · 8.56″ · cover 69%". **Center** gave "Obstructed · 9.06″ · cover 100%".
+    - **Terrain stacking:** it only combines overlapping terrain of the same priority (`movement.ts:205-215`), so I built a woods layer (Woods 02) over Roads 01 and set both to priority 3 and cost 2. The **same 5.00″ path cost 14.00 with "Add costs" and 10.00 with "Highest cost once"**.
+
+  **Harness note (mine):** one deployment aimed under the Battle panel (x = 2), so the units stayed in Reserve; I redeployed at x = 10.
+
+  **Board change:** Woods 02 remains on the editor draft for now. The named save is untouched.
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M21-08-*`.
 
 ### M21-09 — Battle setup import and rules review (uncovered controls)
 - **Tests:** BattlePanel "Import battle setup", "Review rules" and the "Battle setup sequence" navigation.
