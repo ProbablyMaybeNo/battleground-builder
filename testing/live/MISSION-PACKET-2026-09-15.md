@@ -2476,8 +2476,21 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. After a reload the batch and completed runs remain, and unfinished runs resume explicitly
   2. Starting a batch while another tab runs one shows "A simulation batch is running in another tab."
   3. Completed runs are never re-run or lost during recovery
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:** Used QA Batch 3 (seeds 21–23, 250 ms delay).
+  - **Check 1:** I reloaded mid-batch, after seed 21 had completed.
+    - The batch listed "1 stalled, 1 ready, 1 running", and the stored records were identical to before.
+    - Nothing resumed by itself, and **Start / resume** stayed available.
+  - **Check 2:** a second tab started the batch ("Running 2 unfinished runs…", only seeds 22 and 23). The first tab's Start then gave **"A simulation batch is running in another tab."**
+  - **Check 3:**
+    - Seed 22 resumed from its checkpoint to finished (82), and seed 23 ended stalled.
+    - Seed 21 was **unchanged** (revision 47, 46 steps, 47 events before and after), so it was never re-run and nothing was lost.
+
+  **Observations:**
+  - An interrupted run keeps the label "running" after a reload.
+  - One tab's run list does not refresh when another tab updates the runs.
+
+  Diagnostics: three.js warnings at page loads, reviewed. Evidence: `2026-09-16T18-01-59-539Z/M19-03-*`.
 
 ### M19-04 — Batch results, drill-down and archives
 - **Tests:** Run details, opening runs and batch files.
