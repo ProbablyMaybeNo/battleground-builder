@@ -2845,8 +2845,19 @@ These come from reading the code. None is a finding until it is reproduced in th
 - **Checks:**
   1. With WebGL unavailable the app shows "The 3D workspace could not start" instead of a blank page
   2. "Reload workspace" is present and the rest of the UI stays usable
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** FAILED — 🔴 **CONFIRMED defect D15** (medium severity)
+- **Result:** I launched a separate visible Chrome with `--disable-webgl --disable-webgl2 --disable-3d-apis`. `getContext('webgl')` and `getContext('webgl2')` both returned null.
+  - **Check 1 (FAILED, D15):** the header, toolbar, rail and readouts rendered, but the **3D area was blank black**. The status bar even read "Workspace ready. Open Board to start a blank sector." **No "The 3D workspace could not start"** appeared.
+    - The console showed "A WebGL context could not be created… disabled by enterprise policy or commandline switch" and an uncaught page error, "**Error: THREE.WebGLRenderer: Error creating WebGL context.**".
+    - ⚠️ HOLD → 🔴 CONFIRMED.
+  - **Check 2 (FAILED, D15):** **no "Reload workspace"** control exists. The rest of the UI stayed usable: the Board and Library panels opened, and the library categories responded.
+
+  **D15: without WebGL the workspace goes blank instead of showing its fallback.**
+  - **Cause:** the renderer failure surfaces as an uncaught page error, so the error boundary in `App.tsx:17` (message plus "Reload workspace") never engages.
+  - **Impact:** a user whose browser or policy blocks WebGL gets an empty board with a misleading "Workspace ready", and no guidance.
+  - **Suggested fix:** detect WebGL before mounting the Canvas, or catch the Canvas creation error (for example through R3F's `onCreated` or `fallback`, or a `window` error listener) and render the boundary state.
+
+  Evidence: `M21-04-webgl-off.png` and `M21-04-webgl-off-panels.png` in the run folder.
 
 ### M21-05 — Simulation bridge unavailable (fault injection)
 - **Tests:** Behaviour when dice checks cannot reach Python.
