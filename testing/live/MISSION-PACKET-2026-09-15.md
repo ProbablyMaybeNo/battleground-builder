@@ -2558,8 +2558,54 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. "Save controlled experiment" saves a Battle rule change (for example damage 1 → 2) with matched seeds
   2. Unit profile stat and Weapon changes show their field selects and save valid values
   3. No change, a non-finite value, or a missing profile or weapon is refused with its message
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. In interaction 3 I called `selectOption("move")` on "Experiment stat" on the portable campaign battle, whose stat ids differ (`example.stat.move` and similar). The call timed out.
+  - **Evidence already captured:** interactions 1 and 2 saved the rule, unit and weapon experiments exactly as in M19-06B.
+  - The leftover state showed the non-finite attempt had **saved** "QA Exp non-finite" as damage **999**. That went to HOLD and was verified in M19-06B.
+  - Re-run as **M19-06A**.
+
+### M19-06A — Creating a controlled experiment (re-run of M19-06)
+- **Tests:** Experiment form and validation.
+- **Precondition:** Live battle with automated teams.
+- **Related:** M19-06, L15-03
+- **Checks:** as M19-06.
+- **Status:** BLOCKED
+- **Result:** Operator harness error, not an application fault. My stat pattern lost a backslash when I generated the script, reached the page as `/^Move (/`, and threw.
+  - **Evidence already captured:** interaction 1 again saved "QA Exp damage A".
+  - Re-run as **M19-06B**, with patterns that need no escapes and every pattern compiled before the run.
+
+### M19-06B — Creating a controlled experiment (second re-run of M19-06)
+- **Tests:** Experiment form and validation.
+- **Precondition:** Live battle with automated teams.
+- **Related:** M19-06, M19-06A, L15-03
+- **Checks:** as M19-06.
+- **Status:** FAILED — 🔴 **CONFIRMED defect D12** (medium severity)
+- **Result:**
+  - **Check 1 (PASSED):** on the automated Summed roll-over reference battle, "QA Exp damage B" (damage, 2, seeds "1, 2, 3") gave "Both frozen versions saved. Run each version, then compare." and **"rule change: 1 → 2 · 3 matched seeds"**.
+    - Stored: baseline and variant batches with seeds [1,2,3], all runs ready and automated, `rules.damage` 1/1/1 against 2/2/2.
+  - **Check 2 (PASSED):**
+    - Unit profile stat replaces Field with Profile and Stat. "QA Exp unit move B" (Scout, Move, 8) saved **"unit change: 6 → 8"**. The variant runs hold 8 for the units, their snapshots and the profile.
+    - Weapon shows Field (damage, penetration) and Weapon. The reference battle has no weapons, so its list is only "Choose weapon".
+    - After **Load portable battle** and setting both teams Automated with morale and rally checks bound, "QA Exp weapon B" (QA Blaster, damage, 4) saved **"weapon change: 3 → 4"**, frozen as 3 in the baseline and 4 in the variant.
+  - **Check 3 (FAILED, D12):**
+    - Refused correctly, with nothing stored:
+      - no change: "The variant must change the selected value.";
+      - missing profile: "Choose a deployed profile and a value within the stat limits.";
+      - missing weapon: "Choose an existing weapon and supported field.".
+    - A **non-finite entry is never refused.** Typing "1e999" read 1→"1", e→**"0"**, then "09", "099", "0999". Save stored **"rule change: 1 → 999"**.
+    - ⚠️ HOLD → 🔴 CONFIRMED by a no-save input check (interaction 4): pasting "1e999" leaves "0"; typing "-1" gives "-"→"0"→"01" (saved as 1); clearing leaves "0"; decimals work.
+
+  **D12: the experiment "Variant value" field silently rewrites partial or invalid numbers.**
+  - **What happens:** any transiently invalid entry ("1e", "-", empty) becomes "0" in the field, and typing continues after it. The saved variant can differ from what was typed (999, 0, or 1 instead of −1) with no warning; only the summary after saving shows it.
+  - **Cause:** `ExperimentPanel.tsx` stores `Number(e.target.value)` on a controlled number input. An invalid entry reads as `""`, which is 0, and React writes 0 back. So `createExperiment`'s "Use an experiment name and a finite variation value." can never be reached.
+  - **Scope:** the same `Number(e.target.value)` pattern is used by number fields in the automation, batch, inspector, display and replay controls. Those were not tested here.
+  - **Suggested fix:** keep the raw text in state, validate on save, and show the refusal.
+
+  **Observations:**
+  - The two profiles are both listed as "Scout".
+  - The status line keeps a stale "A simulation batch is running in another tab." suffix, carried since M19-03.
+
+  No diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M19-06*`.
 
 ### M19-07 — Experiment runs and results
 - **Tests:** Running the pair, comparing and exporting.
