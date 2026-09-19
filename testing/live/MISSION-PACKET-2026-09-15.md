@@ -2285,8 +2285,24 @@ These come from reading the code. None is a finding until it is reproduced in th
   1. Loading the saved custom battle with an enemy target selected shows the custom board and units with no blank screen
   2. Target and cover inspection reset for the new battle, with no console errors
   3. The original move log of the custom battle is intact
-- **Status:** NOT RUN
-- **Result:** —
+- **Status:** PASSED
+- **Result:**
+  - **Setup:** a custom "QA Switch Battle" on the campaign board was saved as a portable battle with a 4-event log, including two "Moved 1.50 inches" moves.
+  - **The switch:** the Summed roll-over reference battle was loaded with Target "Scout #3 / Amber" and Suppressive fire aimed at it (area/cover preview shown). Then **Load portable battle** was pressed.
+  - **Check 1:** the custom board ("QA M17-03 edited") and its units returned ("Battle restored with its original state."). The canvas was rendered: 183 distinct colour bins, not blank.
+  - **Check 2:** Target reset to **"Choose enemy"**, the authored action reset to Support with its own target, and the area/cover preview cleared. No console errors.
+  - **Check 3:** the event log was **identical article for article**, both moves included.
+  - **Harness note:** my first custom battle's two moves aimed into Wall 01, were correctly refused, and left a log without moves, so I repeated the round trip with legal moves.
+
+  **Observation:** the authored target list shows raw marker ids for terrain ("28752213-… · terrain"). No console diagnostics. Evidence: `2026-09-16T18-01-59-539Z/M17-04-*`.
+
+**B17 complete:**
+- **M17-01** B (mine).
+- **M17-01A** B (blocked by 🔴 **D9**: a saved game system breaks other setups' Start).
+- **M17-01B** P.
+- **M17-02** P.
+- **M17-03** F, 🔴 **D10**: a mid-battle reload hides the editor board, and later edits are lost (S7).
+- **M17-04** P.
 
 ## B18 — Automated players
 
