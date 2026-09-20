@@ -9,6 +9,7 @@ export function returnToBoardEditor(){
  if(useBattle.getState().interactionLocked)useCombat.getState().leave();
  else if(useBattle.getState().active){
   useBattle.getState().stop();
+  useCombat.getState().clearEditorBackup();
   useEditor.getState().notify('Battle paused. Resume to continue deployment.');
  }
  useSpatial.getState().clear();useEditor.setState({panel:null});

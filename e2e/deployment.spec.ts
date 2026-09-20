@@ -54,5 +54,6 @@ test('teams deploy on the existing board and save independent live values',async
  await p.getByRole('button',{name:'Back to board editor',exact:true}).click();
  await expect(p.getByRole('button',{name:'Build B',exact:true})).toBeEnabled();
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
+ expect(await p.evaluate(()=>localStorage.getItem('nexus.battle.editor-backup.v1'))).toBeNull();
  expect(errors).toEqual([]);
 });
