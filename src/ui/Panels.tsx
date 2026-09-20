@@ -8,9 +8,9 @@ import BattlePanel from './BattlePanel';
 import ContentPanel from './ContentPanel';
 import MechanicsPanel from './MechanicsPanel';
 import DisplayControls from './DisplayControls';
-import { useEffect, useRef, useState } from 'react';
-import { Trees, Waves, Route, Shapes, Mountain, Castle, Box, BrickWall, Columns3, Layers3, Package, Crosshair, Monitor, MapPin, Gem, Scan, Plus, ArrowUpRight, Download, Upload, FolderOpen, RotateCcw, Trash2 } from 'lucide-react';
-import { useEditor } from '../state/editor';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Trees, Waves, Route, Shapes, Mountain, Castle, Box, BrickWall, Columns3, Layers3, Package, Crosshair, Monitor, MapPin, Gem, Scan, Plus, ArrowUpRight, Download, Upload, FolderOpen, RotateCcw, Trash2, BookOpen, Compass, Hammer, Pencil, Save as SaveIcon, Users, Swords, Keyboard, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { useEditor, type Panel } from '../state/editor';
 import { kinds, markerNames, type MarkerKind, type StructureKind } from '../domain/model';
 import { parseBoard, exportBoard, SAVE_KEY } from '../domain/persistence';
 import { Action, NumberField, TextField, Toggle } from './Controls';
@@ -39,30 +39,54 @@ function StructuresPanel() {
 }
 function ObjectsPanel(){const [tab,setTab]=useState<'add'|'placed'>('add');const selected=useEditor(s=>s.selected);const diameter=useEditor(s=>s.objectiveDiameter);const b=useEditor(s=>s.board),type=useEditor(s=>s.markerType),mode=useEditor(s=>s.mode);return <><nav className="view-navigation" aria-label="Object views"><button aria-pressed={tab==='add'} onClick={()=>setTab('add')}>Add</button><button aria-pressed={tab==='placed'} onClick={()=>setTab('placed')}>On board {b.markers.length}</button></nav><div hidden={tab!=='add'}><p className="hint">Choose an object, then click to place. Drag for deployment zones.</p>{mode==='place'&&type==='objective'&&<NumberField label="Objective diameter" value={diameter} min={.25} max={Math.min(b.width,b.depth)} step={.25} suffix="IN" onChange={objectiveDiameter=>useEditor.setState({objectiveDiameter})}/>}<div className="catalog">{(Object.keys(markerNames) as MarkerKind[]).map(k=>{const Icon=objectIcons[k];return <button key={k} aria-pressed={mode==='place'&&type===k} className={`catalog-pick object-row ${mode==='place'&&type===k?'active':''}`} onClick={()=>{useEditor.getState().setMode('place');useEditor.setState({markerType:k});}}><Icon size={21}/><div>{markerNames[k]}<small>{k==='deployment'?'Drag an area':k==='objective'?`${diameter} inch circle`:'Single grid cell'}</small></div><span className="count">{b.markers.filter(m=>m.type===k).length.toString().padStart(2,'0')}</span></button>;})}</div></div><div hidden={tab!=='placed'}><div className="section-label">ON BOARD</div>{b.markers.length>0?<div className="entity-list">{b.markers.map(m=><button key={m.id} aria-pressed={selected.includes(m.id)} className={selected.includes(m.id)?'selected':''} onClick={()=>{useEditor.setState({mode:'select'});useEditor.getState().select([m.id]);}}><span className="color-dot" style={{background:m.color}}/><span>{m.name}</span><ArrowUpRight size={13}/></button>)}</div>:<p className="hint">No board objects yet. Choose Add to place the first one.</p>}</div></>;}
 function CameraPanel(){const view=useEditor(s=>s.cameraView);return <><div className="camera-presets">{(['iso','top','low'] as const).map((v,i)=><button key={v} aria-pressed={view===v} className={view===v?'active':''} onClick={()=>useEditor.setState(s=>({cameraView:v,cameraReset:s.cameraReset+1}))}><span className={`view-icon view-${v}`}><i/></span>{['Isometric','Top down','Low angle'][i]}</button>)}</div><Action className="full" onClick={()=>useEditor.setState(s=>({cameraView:'iso',cameraReset:s.cameraReset+1}))}><RotateCcw size={15}/>Reset camera</Action><details><summary>Camera controls</summary><dl className="key-list"><div><dt>Orbit</dt><dd>Right drag</dd></div><div><dt>Pan</dt><dd>Middle drag</dd></div><div><dt>Zoom</dt><dd>Scroll wheel</dd></div><div><dt>In Build mode</dt><dd>Left drag to orbit</dd></div></dl><p className="hint">Build mode: right-drag draws; left-drag orbits.</p></details><DisplayControls/></>;}
-function HelpPanel(){return <>
-  <details open><summary>From board to battle</summary><ol className="workflow-guide">
-    <li>Board → New board: choose dimensions. Structures: draw terrain. Objects: place markers.</li>
-    <li>Library: choose a category. Use + to add; the pencil edits.</li>
-    <li>Mechanics: create and test dice checks.</li>
-    <li>Battle: choose teams, deploy units, review rules, then start.</li>
-  </ol><p className="hint">Expand a section for options. Hover an icon for its label. Board dimensions use inches.</p></details>
-  <details><summary>Keyboard &amp; camera</summary><dl className="key-list">
-    <div><dt>Select / Build / Place</dt><dd>V / B / P</dd></div>
-    <div><dt>Orbit / Pan / Zoom</dt><dd>Right drag / Middle drag / Scroll</dd></div>
-    <div><dt>In Build mode</dt><dd>Right drag draws; left drag orbits</dd></div>
-    <div><dt>Multiple selection</dt><dd>Shift + click</dd></div>
-    <div><dt>Box selection</dt><dd>Drag empty space; Shift adds</dd></div>
-    <div><dt>Move / Nudge selection</dt><dd>Left drag / Arrow keys</dd></div>
-    <div><dt>Select all</dt><dd>Ctrl / ⌘ A</dd></div>
-    <div><dt>Cut / Copy / Paste</dt><dd>Ctrl / ⌘ X / C / V</dd></div>
-    <div><dt>Duplicate</dt><dd>Ctrl / ⌘ D</dd></div>
-    <div><dt>Undo / Redo</dt><dd>Ctrl / ⌘ Z / Shift Z</dd></div>
-    <div><dt>Save</dt><dd>Ctrl / ⌘ S</dd></div>
-    <div><dt>Delete</dt><dd>Delete / Backspace</dd></div>
-    <div><dt>Cancel / Deselect</dt><dd>Esc</dd></div>
-  </dl></details>
-  <details><summary>Structures &amp; attachments</summary><h3>Joining buildings</h3><p className="hint">Select buildings sharing an edge and floor count, then Join. The largest keeps its name and color; attached elements are retained.</p><h3>Attached elements</h3><p className="hint">Select a structure, floor and element. Click near an edge to attach it. For interior placement, R rotates the preview.</p></details>
-  <details><summary>Saving &amp; returning</summary><p className="hint">Board edits autosave locally. Save board creates a restore point; export makes a portable backup.</p><p className="hint">Save battle progress before leaving. Back to board editor pauses a live battle. Restore it from Battle → Demos and saved battles.</p></details>
-  <details><summary>Terms &amp; display</summary><dl className="key-list"><div><dt>AP</dt><dd>Action points</dd></div><div><dt>LOS</dt><dd>Line of sight</dd></div><div><dt>ISO</dt><dd>Isometric camera</dd></div></dl><p className="hint">X-ray reveals geometry for editing, without changing battle visibility. Camera contains display, motion and selection-guide settings.</p></details>
-</>;}
+type GuideSection = 'start'|'build'|'edit'|'save'|'library'|'battle'|'reference';
+const guideSections = [
+  {id:'start' as const,label:'Start here',icon:Compass},
+  {id:'build' as const,label:'Build',icon:Hammer},
+  {id:'edit' as const,label:'Edit',icon:Pencil},
+  {id:'save' as const,label:'Save',icon:SaveIcon},
+  {id:'library' as const,label:'Library',icon:Users},
+  {id:'battle' as const,label:'Battle',icon:Swords},
+  {id:'reference' as const,label:'Reference',icon:Keyboard},
+];
+function HelpPanel(){
+  const [section,setSection]=useState<GuideSection>('start');
+  const index=guideSections.findIndex(item=>item.id===section), current=guideSections[index], Icon=current.icon;
+  const go=(panel:Panel,mode?:'select'|'build'|'place'|'element')=>{useEditor.setState({panel,...(mode?{mode}:{})});};
+  const card=(title:string,body:string,tone:'positive'|'info'|'caution'|'system'='info',action?:ReactNode)=><article className={`guide-card guide-${tone}`}><div><h3>{title}</h3><p>{body}</p></div>{action}</article>;
+  const content=section==='start'?<>
+    <p className="guide-lead"><b>Build a board, prepare a battle, and test your ideas.</b> NEXUS has three layers: the board editor, the game library, and Battle. You can stop after any layer.</p>
+    <div className="guide-grid">{card('1 · Make the table','Create the physical layout: buildings, terrain, objectives, and deployment zones.', 'positive', <Action onClick={()=>go('board')}>Open Board <ArrowRight size={14}/></Action>)}{card('2 · Define the game','Stats, units, equipment, factions, and teams are optional until you want a custom battle.','info',<Action onClick={()=>go('content')}>Open Library <ArrowRight size={14}/></Action>)}{card('3 · Test the idea','Deploy teams, bind rules, and run a live or automated battle on the board.','system',<Action onClick={()=>go('battle')}>Open Battle <ArrowRight size={14}/></Action>)}</div>
+    <section className="guide-exercise"><div className="section-label">FIRST FIVE MINUTES</div><ol><li><b>Open Board</b> and choose dimensions.</li><li>Choose <b>Build</b>, select a structure, and right-drag.</li><li>Choose <b>Place</b>, select an object, and click.</li><li>Use <b>Select</b> to inspect or move something.</li><li>Click <b>Save board</b> to create a restore point.</li></ol><p className="hint">Try one building, one terrain feature, one objective, and one deployment zone before adding rules.</p></section>
+  </>:section==='build'?<>
+    <p className="guide-lead">Build mode draws physical footprints. Place object adds gameplay markers. The mode strip at the bottom of the workspace always describes the active gesture.</p>
+    <div className="guide-grid">{card('Board settings','Choose dimensions, name the board, set the surface, and control the one-inch grid.', 'info',<Action onClick={()=>go('board')}>Open Board</Action>)}{card('Structures','Buildings, walls, platforms, roads, woods, water, ruins, obstacles, scatter, and containers become terrain.', 'positive',<Action onClick={()=>go('structures','build')}>Open Structures</Action>)}{card('Objects','Objectives are circles; terminals, points of interest, and loot use a grid cell; deployment zones are dragged areas.', 'positive',<Action onClick={()=>go('objects','place')}>Open Objects</Action>)}{card('Camera','Orbit with right-drag, pan with middle-drag, zoom with the wheel. In Build mode, left-drag orbits while right-drag draws.', 'info',<Action onClick={()=>go('camera')}>Open Camera</Action>)}</div>
+    <p className="guide-tip"><b>Snap</b> aligns work to whole-inch cells. Turn it off in Board when quarter-inch placement is needed.</p>
+  </>:section==='edit'?<>
+    <p className="guide-lead">Select an object to open its inspector. The inspector is where names, dimensions, floors, height, facing, color, and supported attachments are edited.</p>
+    <div className="guide-grid">{card('Select and move','Click one item, Shift-click to add, or drag empty space to box-select. Drag a selected structure to move it; arrow keys nudge it.', 'positive')}{card('Correct mistakes','Undo and redo are safe recovery for placement, movement, clearing, and new boards. Delete removes the current selection.', 'caution')}{card('Join and attach','Compatible buildings sharing an edge can be joined. Doors, windows, walls, and access points follow their parent structure.', 'system')}{card('Preview before commit','For attached elements, choose the parent, floor, and side, preview the placement, rotate interior previews with R, and press Esc to cancel.', 'info')}</div>
+  </>:section==='save'?<>
+    <p className="guide-lead">Your current board is kept in this browser as you work. Use deliberate saves and exports when you reach a milestone or before a risky change.</p>
+    <div className="guide-grid">{card('Save board','Creates a restore point in the browser. Use it after finishing a layout, before battle setup, or before changing environments.', 'positive',<Action onClick={()=>useEditor.getState().save()}>Save board</Action>)}{card('Export JSON','Creates a portable copy you can move to another browser or keep with your project.', 'info',<Action onClick={()=>go('board')}>Open Board files</Action>)}{card('Recover','Board → Board files → Load browser save restores the saved browser copy. Undo is the fastest recovery for an accidental edit.', 'caution')}{card('Storage warning','If the local workspace indicator warns, export JSON before continuing. Treat the exported file as the source of truth.', 'caution')}</div>
+  </>:section==='library'?<>
+    <p className="guide-lead">The Library is optional for board editing and required for a meaningful custom battle. Start small: one stat, one unit, and one team.</p>
+    <div className="guide-order"><span>1 Stats</span><ArrowRight size={14}/><span>2 Factions</span><ArrowRight size={14}/><span>3 Equipment</span><ArrowRight size={14}/><span>4 Units</span><ArrowRight size={14}/><span>5 Teams</span></div>
+    <div className="guide-grid">{card('Stats','Define values such as health, movement, armor, or action points. Mechanics can bind to these later.', 'system')}{card('Units and equipment','Create reusable profiles, appearance, loadouts, and effects. Duplicate related records to move faster.', 'info')}{card('Teams','Assemble unit profiles into a playable roster. Battle uses teams, not loose unit profiles.', 'positive',<Action onClick={()=>go('content')}>Open Library</Action>)}{card('Library files','Use the library file controls to export a portable content JSON or import one from a project.', 'info')}</div>
+  </>:section==='battle'?<>
+    <p className="guide-lead">Battle turns a board and saved teams into a testable scenario. Deployment, terrain, occupancy, coherency, objectives, actions, reactions, and automation can all be configured before you start.</p>
+    <ol className="guide-steps"><li><b>Choose teams</b> and name the setup.</li><li><b>Deploy from reserve</b>: select a unit, choose Arm placement, then click a legal position.</li><li><b>Review readiness</b>: resolve placement, roster, coherency, and rule warnings.</li><li><b>Configure rules</b> for objectives, actions, resources, movement, terrain, and reactions.</li><li><b>Start battle</b>, save progress, and use the battle controls to resolve actions.</li></ol>
+    <div className="guide-grid">{card('Cannot deploy here?','Check deployment zones, terrain, occupancy, coherency, and whether the unit is still in reserve. Read the placement message.', 'caution')}{card('Live battle lock','Board editing is locked during a live battle. Save progress before returning to the editor, then restore it from Battle → Demos and saved battles.', 'system',<Action onClick={()=>go('battle')}>Open Battle</Action>)}{card('Mechanics lab','Create and test dice checks separately before binding advanced rules to a battle.', 'info',<Action onClick={()=>go('mechanics')}>Open Mechanics</Action>)}</div>
+  </>:<>
+    <p className="guide-lead">Keep this page open when you need a quick answer. Keyboard shortcuts accelerate the common editing loop; the mode strip and status bar explain the current state.</p>
+    <div className="guide-reference"><dl className="key-list"><div><dt>Select / Build / Place</dt><dd><kbd>V</kbd> / <kbd>B</kbd> / <kbd>P</kbd></dd></div><div><dt>Rotate preview</dt><dd><kbd>R</kbd></dd></div><div><dt>Undo / Redo</dt><dd><kbd>Ctrl/⌘ Z</kbd> / <kbd>Ctrl/⌘ Shift Z</kbd></dd></div><div><dt>Copy / Paste / Duplicate</dt><dd><kbd>Ctrl/⌘ C</kbd> / <kbd>V</kbd> / <kbd>D</kbd></dd></div><div><dt>Select all / Delete</dt><dd><kbd>Ctrl/⌘ A</kbd> / <kbd>Delete</kbd></dd></div><div><dt>Cancel or deselect</dt><dd><kbd>Esc</kbd></dd></div></dl></div>
+    <div className="guide-grid">{card('The board looks empty','Check the active camera, use Camera → Reset camera, and confirm the correct board and panel are open.', 'info')}{card('Wrong thing selected','Press Esc, read the mode strip, then choose Select, Build, or Place object explicitly.', 'caution')}{card('Terms','AP means action points. LOS means line of sight. ISO means isometric. Reserve means units not yet placed.', 'system')}{card('X-ray','X-ray reveals geometry for editing; it does not change battle visibility.', 'info')}</div>
+  </>;
+  return <div className="field-guide" data-section={section}>
+    <header className="field-guide-hero"><div className="field-guide-mark"><BookOpen size={25}/></div><div><span className="eyebrow">FIELD GUIDE</span><h3>Build your first board</h3><p>Task-focused help for the editor, library, and battle workspace.</p></div></header>
+    <nav className="field-guide-nav" aria-label="Field Guide sections" role="tablist">{guideSections.map(item=>{const SectionIcon=item.icon;return <button key={item.id} role="tab" aria-selected={section===item.id} className={section===item.id?'active':''} onClick={()=>setSection(item.id)}><SectionIcon size={15}/><span>{item.label}</span></button>;})}</nav>
+    <div className="field-guide-location" aria-live="polite"><span>FIELD GUIDE</span><ChevronRight size={14}/><b>{current.label}</b></div>
+    <section className="field-guide-section" role="tabpanel" aria-label={current.label}><div className="field-guide-title"><Icon size={19}/><div><span className="eyebrow">SECTION {index+1} OF {guideSections.length}</span><h2>{current.label}</h2></div></div>{content}</section>
+    <footer className="field-guide-footer"><button className="action" disabled={index===0} onClick={()=>setSection(guideSections[index-1].id)}><ChevronLeft size={14}/>Previous</button><button className="action primary" disabled={index===guideSections.length-1} onClick={()=>setSection(guideSections[index+1].id)}>Next<ChevronRight size={14}/></button><button className="action" onClick={()=>useEditor.setState({panel:null})}>Back to workspace</button></footer>
+  </div>;
+}
 export default function Panels(){const panel=useEditor(s=>s.panel);const liveBattle=useBattle(s=>s.interactionLocked);if(!panel)return null;const names={board:'Board settings',structures:'Structures',objects:'Board objects',camera:'Camera',mechanics:'Mechanics lab',content:'Game library',battle:liveBattle?'Battle controls':'Battle setup',help:'Field guide'};return <WorkspacePanelFrame key={panel} panel={panel} title={names[panel]} header={panel==='battle'?<><BattleExit/><BattleProgress/></>:undefined}>{panel==='board'?<BoardPanel/>:panel==='structures'?<StructuresPanel/>:panel==='objects'?<ObjectsPanel/>:panel==='camera'?<CameraPanel/>:panel==='mechanics'?<MechanicsPanel/>:panel==='content'?<ContentPanel/>:panel==='battle'?<><BattlePanel/><Suspense fallback={<p>Opening saved simulations…</p>}><SimulationRunsPanel/></Suspense></>:<HelpPanel/>}</WorkspacePanelFrame>;}
