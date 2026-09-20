@@ -5,7 +5,7 @@
 | **Defect** | **D4** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M14-04 (Setup files and leaving setup), check 3** |
 | **Severity** | low |
-| **Status** | ✅ **RESOLVED** — fixed in `6c5c475` (QA retest M22-04 checks 1–2), but the fix introduced regression **R1** |
+| **Status** | 🔴 **REOPENED** — the D4 fix was reverted by `2a7714a` while fixing R1; QA retest M23-04 check 2 (2026-09-19) found no pause cue |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 14:56 PDT (2026-09-18 21:56 UTC) |
@@ -88,3 +88,26 @@ Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the fro
   and `battle.message` is never empty (`battle.ts:50` starts it as "No active battle."), so the status bar always shows a
   battle line in the editor and **every editor notice is masked**. See
   `testing/bugs/BUG-20260919-1515-R1-editor-notices-masked-by-battle-message/`.
+
+---
+
+## Retest round 2 — 2026-09-19, against `2a7714a`
+
+Retested on `2a7714a` ("fix: close D3 D5 D8 and status regression") in the frozen worktree `Battleground-builder-retest-2a7714a`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-2a7714a.md`. Evidence: `retest2-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest2/report.json`.
+
+**Mission M23-04 check 2 — FAILED. D4 has regressed.**
+
+- With a setup deployed 8/8, pressing **Back to board editor** left the status bar showing the stale editor notice
+  "Test board examples added. Undo available.", and the string "Battle paused" appeared **nowhere** in the page
+  (`retest2-2026-09-19/screenshots/M23-04-0009-after.png`). This is the original D4 symptom.
+- "Resume current setup" still restores the setup exactly (8/8, roster identical), so D4's check 2 still holds.
+- **Cause:** `App.tsx:23` is back to `battle.active ? battle.message : notice` — correct for R1 — so
+  `battle.message` ("Battle paused. Resume to continue deployment.", set by `battle.ts` `stop()`) is unreachable while
+  inactive. `2a7714a` added an editor notice for the **battle**-leave path (`combat.ts:85`,
+  "Battle paused. Original editor board restored.") but not for the **setup**-leave path.
+- **Suggested direction:** have the setup-leave path set an editor `notice` the same way `combat.leave()` does, rather
+  than relying on `battle.message`. That keeps R1 fixed and restores the cue.
+
+**Retest (QA, on the fixing commit):** deploy a setup, press Back to board editor, and confirm a visible pause cue; then
+confirm R1 stays fixed (Save board and a refused overlapping build still show their own notices) and the core tier stays
+at 22/22.

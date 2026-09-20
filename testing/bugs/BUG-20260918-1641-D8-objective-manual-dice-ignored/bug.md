@@ -5,7 +5,7 @@
 | **Defect** | **D8** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M16-03 (Objective checks and objective manual dice), check 2; S1 confirmed** |
 | **Severity** | medium |
-| **Status** | 🔴 **OPEN** — NOT fixed by `6c5c475`; QA retest M22-08 found the dice are now ignored in every case |
+| **Status** | ✅ **RESOLVED** — fixed in `2a7714a`, verified by QA retest M23-03 on 2026-09-19 |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 16:41 PDT (2026-09-18 23:41 UTC) |
@@ -98,3 +98,22 @@ Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the fro
   (`battleRuntime.ts:422`).
 - **Suggested direction (updated):** only spread `manualRolls` when the wrapper actually computed one, e.g. omit the key
   for `objectiveInteract` and let the action's own value through, or pass `Phase2BattleControls` the raw `combat.dispatch`.
+
+---
+
+## Retest round 2 — 2026-09-19, against `2a7714a`
+
+Retested on `2a7714a` ("fix: close D3 D5 D8 and status regression") in the frozen worktree `Battleground-builder-retest-2a7714a`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-2a7714a.md`. Evidence: `retest2-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest2/report.json`.
+
+**Mission M23-03 — PASSED. D8 is fixed.**
+
+- **Combat Rolls empty, objective dice 1:** the check now **fails** — "Objective check failed; objective state
+  unchanged." — and the resolving event records `manualRolls [1]`, `rolls [1]`, `success false`. On `6c5c475` this
+  succeeded with seeded `[6]`.
+- **Combat Rolls "1", objective dice 6:** the check succeeds using the entered dice — `manualRolls [6]`, "cyan scores
+  1 point(s).", "Winner: Cyan" — so the combat field no longer leaks in and the objective dice are no longer discarded.
+- **PHASE2-QUICKSTART:** entering 6 and resolving still ends "Winner: Cyan", now genuinely because the entered die was
+  used (`manualRolls [6]`), not because seed 42 rolls a 6.
+- Fix: `CombatPanel.tsx:216` applies the `objectiveInteract` exemption to the spread as well as to the computation.
+
+**Closed by QA.**

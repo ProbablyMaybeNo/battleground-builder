@@ -24,6 +24,21 @@ summary `testing/reports/QA-RETEST-2026-09-19-6c5c475.md`):
 
 Each defect folder below now ends with a "Retest — 2026-09-19" section and an updated **Status** line.
 
+## Round-2 retest outcome — 2026-09-19, fix commit `2a7714a`
+
+`2a7714a` ("fix: close D3 D5 D8 and status regression") was retested the same day (packet
+`testing/live/RETEST-PACKET-2026-09-19-2a7714a.md`, summary `testing/reports/QA-RETEST2-2026-09-19-2a7714a.md`):
+
+- ✅ **D5, D8 and R1 are fixed and closed.** The QA core tier is back to 22/22 (`RUN-0012`).
+- 🟠 **D3 is partly fixed and still open:** the new `runtime &&` guard works in a clean page session, but
+  `combat.leave()` never clears `combat.runtime`, so after any battle has been started and left the empty-ground click
+  selects the first placed unit again.
+- 🔴 **D4 is reopened:** the R1 fix restored `battle.active ? battle.message : notice`, so leaving a battle **setup**
+  now shows no pause cue. The battle-leave path got an editor notice (`combat.ts:85`); the setup-leave path needs one too.
+- 🔴 **D16 remains open** (pre-existing, untouched by this commit).
+
+**14 of the 15 campaign defects are now verified fixed.** The open items are D3, D4 and D16.
+
 ## What was tested
 
 - **Build:** `7abdfb7e24c3fb8f2255ff5f916020e0fbc2a31b`, run from the frozen worktree

@@ -5,7 +5,7 @@
 | **Defect** | **R1** — a **new regression** introduced by `6c5c475` while fixing D4 |
 | **Found by** | Missions **M22-04** (check 3) and **M22-16** (regression probe) of the D1–D15 retest, plus the automated core tier **RUN-0011** |
 | **Severity** | **medium** (feedback loss: refused editor actions now give the user no reason at all) |
-| **Status** | 🔴 **OPEN** — confirmed by QA on 2026-09-19, awaiting a fix |
+| **Status** | ✅ **RESOLVED** — fixed in `2a7714a`, verified by QA retest M23-04 on 2026-09-19. **Its fix reopened D4** (see that report). |
 | **Commit** | `6c5c475` ("fix: resolve live acceptance defects D1-D15"). Not present at `7abdfb7`. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome, 1440×900, production preview `http://127.0.0.1:5231` (frozen worktree `Battleground-builder-retest-6c5c475`) |
 | **Found** | 2026-09-19 15:15 PDT (22:15 UTC) |
@@ -91,3 +91,25 @@ and `battle.message` is never empty: `src/state/battle.ts:50` initialises it to 
 - After leaving a setup, the pause cue is still visible (D4's M22-04 checks 1–2 must keep passing).
 - After a battle has run and been left, an editor action's notice is shown, not the last battle line.
 - The core tier returns BLD-002 and PER-001…003 to PASS.
+
+---
+
+## Retest round 2 — 2026-09-19, against `2a7714a`
+
+Retested on `2a7714a` ("fix: close D3 D5 D8 and status regression") in the frozen worktree `Battleground-builder-retest-2a7714a`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-2a7714a.md`. Evidence: `retest2-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest2/report.json`.
+
+**Mission M23-04 — checks 1, 3 and 4 PASSED; check 2 FAILED because the fix reopened D4.**
+
+- **Fresh profile:** the status bar reads "Workspace ready. Open Board to start a blank sector." — not "No active
+  battle." Save board shows "Board saved in this browser. Export JSON for a portable copy.", a refused overlapping build
+  shows **"Structures cannot overlap. Place them edge to edge to join."**, and a legal build shows "Building 04 placed ·
+  3 × 3″" (`retest2-2026-09-19/screenshots/`).
+- **After a battle has run and been left:** the status bar shows the new editor notice "Battle paused. Original editor
+  board restored.", and a subsequent Save board shows its own notice.
+- **Automated:** the QA core tier is back to **22/22** (`testing/reports/RUN-0012.md`); BLD-002, PER-001, PER-002 and
+  PER-003 all PASS again.
+- Fix: `App.tsx:23` is back to `battle.active ? battle.message : notice`, and `combat.leave()` sets an editor notice.
+- 🔴 **Consequence:** the same change removed the cue D4 needed. Leaving a battle **setup** now shows no pause message at
+  all — see `testing/bugs/BUG-20260918-1456-D4-pause-message-never-shown/`.
+
+**Closed by QA**, with D4 reopened.

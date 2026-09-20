@@ -5,7 +5,7 @@
 | **Defect** | **D5** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M14-05 (Rules and play configuration), check 3; widened in M15-08A** |
 | **Severity** | medium |
-| **Status** | 🟠 **PARTIAL** — `6c5c475` resolves the Ready/Start contradiction, but the retest criterion is not met (QA retest M22-05A, 2026-09-19) |
+| **Status** | ✅ **RESOLVED** — fixed in `2a7714a`, verified by QA retest M23-02 on 2026-09-19 |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 15:02 PDT (2026-09-18 22:02 UTC) |
@@ -100,3 +100,25 @@ Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the fro
 - **Decision needed from Ross:** if readiness-time flagging is accepted instead of placement-time refusal, D5 can be
   closed as a product decision. As written, the retest criterion ("refused at placement with a unit-named reason, or the
   battle starts") is not met.
+
+---
+
+## Retest round 2 — 2026-09-19, against `2a7714a`
+
+Retested on `2a7714a` ("fix: close D3 D5 D8 and status regression") in the frozen worktree `Battleground-builder-retest-2a7714a`, production preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-2a7714a.md`. Evidence: `retest2-2026-09-19/` in this folder and the sealed ledger `testing/acceptance/2026-09-19-retest2/report.json`.
+
+**Mission M23-02 — PASSED. D5 is fixed.**
+
+- **Water is refused at placement.** Hovering Alpha Leader over the 2 × 2 water feature at 31.5, 23.5 showed the ghost
+  **"Alpha Leader · The model base overlaps blocked geometry."** instead of "CLICK TO DEPLOY"; the click placed nothing
+  (roster stayed "Alpha Leader · Reserve", Deploy · 0/8) and the status bar carried the same reason
+  (`retest2-2026-09-19/screenshots/M23-02-0005-after.png`).
+- **Wall clearance behaves the same.** Alpha Scout with a 1.4 in base (radius 0.7 + 0.06 > the 0.707 in corner distance —
+  the original D5 geometry) was refused at 28.5, 17.5 beside the Operations corner, again with the unit named on the ghost.
+- **A legal setup still starts:** all 8 units on open ground gave "Deployment readiness · Ready" with no items, and Start
+  battle opened LIVE BATTLE with no refusal.
+- Fix: `previewPlacementChecked` now runs `positionErrors` and returns the error (`deployment.ts:282`).
+- **Campaign record:** M14-03/M14-03A expected water deployment to succeed. That expectation is superseded by this fix,
+  not a regression; QA will update those checks if they are re-run.
+
+**Closed by QA.**
