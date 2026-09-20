@@ -5,7 +5,7 @@
 | **Defect** | **D10** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M17-03 (Editor board safety around battles), check 2; S7 confirmed** |
 | **Severity** | **HIGH** (data safety) |
-| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`; re-verified as a guard on `5500cd2` (QA retest M25-03, 2026-09-20) |
+| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`; re-verified as a guard on `d1e4646` (QA retest M26-03, 2026-09-20) |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 17:25 PDT (2026-09-19 00:25 UTC) |
@@ -126,3 +126,16 @@ backup cleared, status "Board loaded"), an edit made after the reload still surv
 enter/leave path is still exact. The new `clearEditorBackup()` sits on the setup branch and does not touch the battle
 path. Disclosed: the mission first restored a 36 × 36 board with "Load browser save", because the D16 regression had
 left the 18 × 18 reference board in the editor.
+
+---
+
+## Retest round 5 — 2026-09-20, against `d1e4646`
+
+Retested on `d1e4646` ("fix: restore protected board when leaving setup") in the frozen worktree `Battleground-builder-retest-d1e4646`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-20-d1e4646.md`. Evidence: `retest5-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest5/report.json`.
+
+**Mission M26-03 — PASSED.** All three board-preservation paths are exact on this commit: the mid-battle reload restores
+the pre-battle board byte-identically ("QA D10 g5 edited", backup cleared, status "Board loaded"), an edit made after
+that reload survives a full round trip, and the normal enter/leave path restores the board exactly. Every battle load
+wrote the current board to the backup key and every exit restored it and cleared the key — the same lifecycle the D16
+fix now applies to setup exits. No recovery step was needed this round, because the editor board was no longer being
+displaced.

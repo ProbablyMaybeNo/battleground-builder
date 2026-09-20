@@ -1,0 +1,21 @@
+
+[TEST_RUNNING] RUN-0013
+TEST_RUNNING
+Run: RUN-0013
+Commit: d1e4646
+Tier: core
+Missions: 22
+
+[TEST_RUN_COMPLETE] RUN-0013
+TEST_RUN_COMPLETE
+Run: RUN-0013
+Commit: d1e4646 (working tree dirty)
+
+TOTAL: 22
+PASS: 22
+FAIL: 0
+BLOCKED: 0
+SKIPPED: 0
+
+Full report:
+testing/reports/RUN-0013.md

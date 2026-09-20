@@ -1,0 +1,7 @@
+const L = ctx.live;
+if (!L.active || L.active.id !== 'M26-02') return { aborted: 'M26-02 not active' };
+L.assess(2, 'PASSED', 'Every setup exit in the mission left the backup key absent. After "Resume current setup" the key held "QA R2b B1 36x36" (interaction 4); after "Back to board editor" it was null and the editor held B1 again (interaction 5). The board was then renamed to B2 and a second battle round trip restored B2, not B1 (interaction 7) — the direct proof that no stale snapshot survived the setup exit. The control cycle ended the same way, backup null (interaction 8).');
+L.assess(3, 'PASSED', 'Control: a setup begun from the editor board ("QA R2b control") left the draft at "QA R2b B2 36x36 s14" through Begin setup, leaving, Resume current setup and leaving again; the resume wrote the backup and the exit restored and cleared it, ending with no pending key (interaction 8).');
+L.reviewErrors('No console errors in this mission.');
+L.finishMission('PASSED', 'R2 REMAINS FIXED on d1e4646, and the restore-then-clear order closes D16 without reopening it. The six-step reproduction preserves newer editor work end to end, and every setup and battle exit in the mission left the backup key absent with the correct board in the editor. Carried forward: editor board "QA R2b B2" (36 × 36, 14 structures), setup "QA R2b control" paused, no backup pending.');
+return L.data.batches[0].missions.find(x => x.id === 'M26-02').status;

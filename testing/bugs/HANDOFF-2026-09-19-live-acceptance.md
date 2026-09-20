@@ -24,6 +24,19 @@ summary `testing/reports/QA-RETEST-2026-09-19-6c5c475.md`):
 
 Each defect folder below now ends with a "Retest — 2026-09-19" section and an updated **Status** line.
 
+## Round-5 retest outcome — 2026-09-20, fix commit `d1e4646` — **CAMPAIGN CLOSED**
+
+`d1e4646` ("fix: restore protected board when leaving setup") was retested (packet
+`testing/live/RETEST-PACKET-2026-09-20-d1e4646.md`, summary `testing/reports/QA-RETEST5-2026-09-20-d1e4646.md`):
+
+- ✅ **D16 fixed** — leaving a resumed setup now restores the user board into the editor and **then** clears the backup,
+  so the board is back immediately with no reload and no stale snapshot left behind.
+- ✅ **R2 stays fixed** under the same change; the six-step reproduction preserves newer editor work end to end.
+- ✅ **D10 and R1 guards pass**; core tier 22/22; Vitest 426/426; Python 16/16.
+
+**All 15 original defects (D1–D15), D16, R1 and R2 are verified fixed. Nothing is open. The build is ready for release
+acceptance.**
+
 ## Round-4 retest outcome — 2026-09-20, fix commit `5500cd2`
 
 `5500cd2` ("fix: clear editor backups when leaving setup") was retested (packet

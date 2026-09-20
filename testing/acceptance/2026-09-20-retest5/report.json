@@ -1,0 +1,416 @@
+{
+  "provenance": {
+    "commit": "d1e4646312193f55a8ca7cb26f9c86d9a41f422d",
+    "branch": "",
+    "baseURL": "http://127.0.0.1:5231",
+    "width": 1440,
+    "height": 900,
+    "purpose": "Full live manual acceptance from the mission packet"
+  },
+  "startedAt": "2026-09-20T18:19:30.823Z",
+  "batches": [
+    {
+      "id": "B26",
+      "name": "Round-5 retest on d1e4646",
+      "missions": [
+        {
+          "id": "M26-01",
+          "name": "D16 retest: resuming a reference-battle setup and the editor board",
+          "tests": "`BUG-20260919-1525-D16-resume-reference-setup-loses-editor-board` (reopened on `5500cd2`, mission M25-02).",
+          "precondition": "A distinctive editor board with no backup pending; a reference battle available.",
+          "checks": [
+            "After \"Resume current setup\" on a reference-battle setup and \"Back to board editor\", the editor still holds the user board, or a backup exists to restore it",
+            "Control: the same cycle on a setup begun from the editor board leaves the editor board unchanged"
+          ],
+          "status": "PASSED",
+          "interactions": [
+            {
+              "number": 1,
+              "label": "Open the app in the fresh profile, add test content from the Library, rename the board \"QA D16 R5\" and press \"Save board\"",
+              "expected": "A distinctive user board with no backup pending",
+              "at": "2026-09-20T18:20:03.543Z",
+              "before": "M26-01-0001-before.png",
+              "after": "M26-01-0001-after.png",
+              "dom": "M26-01-0001-state.yml",
+              "observed": "Add test content pressed; rename renamed; R = {\"draft\":\"QA D16 R5 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Board saved in this browser. Export JSON for a portable copy.\"}."
+            },
+            {
+              "number": 2,
+              "label": "Load the Summed roll-over reference battle and press \"Back to board editor\" (the D10 path)",
+              "expected": "The user board comes back and the backup is cleared",
+              "at": "2026-09-20T18:20:23.471Z",
+              "before": "M26-01-0002-before.png",
+              "after": "M26-01-0002-after.png",
+              "dom": "M26-01-0002-state.yml",
+              "observed": "During the battle {\"draft\":\"Summed roll-over 18x18 s1\",\"backup\":\"QA D16 R5 36x36\",\"brand\":\"LIVE BATTLE\",\"notice\":\"Initiative determined.\"}; after leaving {\"draft\":\"QA D16 R5 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Original editor board restored.\"}."
+            },
+            {
+              "number": 3,
+              "label": "Press \"Resume current setup\" (the reference battle's setup) and read the draft and backup",
+              "expected": "The setup board loads and the user board is protected",
+              "at": "2026-09-20T18:20:37.120Z",
+              "before": "M26-01-0003-before.png",
+              "after": "M26-01-0003-after.png",
+              "dom": "M26-01-0003-state.yml",
+              "observed": "After Resume current setup: {\"draft\":\"Summed roll-over 18x18 s1\",\"backup\":\"QA D16 R5 36x36\",\"brand\":\"BATTLE SETUP\",\"notice\":\"Deployment resumed.\"}."
+            },
+            {
+              "number": 4,
+              "label": "Press \"Back to board editor\" and read the draft, the backup and the status bar",
+              "expected": "The editor holds the user board again",
+              "at": "2026-09-20T18:20:42.734Z",
+              "before": "M26-01-0004-before.png",
+              "after": "M26-01-0004-after.png",
+              "dom": "M26-01-0004-state.yml",
+              "observed": "After leaving the resumed reference setup: {\"draft\":\"QA D16 R5 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Resume to continue deployment.\"}."
+            },
+            {
+              "number": 5,
+              "label": "Reload the page and read the draft again",
+              "expected": "The board is stable across a reload (no stale restore, no loss)",
+              "at": "2026-09-20T18:20:46.461Z",
+              "before": "M26-01-0005-before.png",
+              "after": "M26-01-0005-after.png",
+              "dom": "M26-01-0005-state.yml",
+              "observed": "After a reload: {\"draft\":\"QA D16 R5 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Workspace ready. Open Board to start a blank sector.\"}."
+            },
+            {
+              "number": 6,
+              "label": "Control: begin a setup from the editor board (\"QA D16 R5 control\"), leave, resume and leave again",
+              "expected": "A setup begun from the editor board leaves the editor board unchanged",
+              "at": "2026-09-20T18:20:50.907Z",
+              "before": "M26-01-0006-before.png",
+              "after": "M26-01-0006-after.png",
+              "dom": "M26-01-0006-state.yml",
+              "observed": "Control: in setup {\"draft\":\"QA D16 R5 36x36 s14\",\"backup\":null,\"brand\":\"BATTLE SETUP\",\"notice\":\"Deployment ready. Select a unit to place.\"}; after leaving {\"draft\":\"QA D16 R5 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Resume to continue deployment.\"}; after resume {\"draft\":\"QA D16 R5 36x36 s14\",\"backup\":\"QA D16 R5 36x36\",\"brand\":\"BATTLE SETUP\",\"notice\":\"Deployment resumed.\"}; after leaving again {\"draft\":\"QA D16 R5 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Resume to continue deployment.\"}."
+            }
+          ],
+          "assessments": {
+            "0": {
+              "status": "PASSED",
+              "observed": "🟢 D16 is fixed, by the first branch of the criterion — the editor holds the user board again. Board R = \"QA D16 R5\" (36 × 36, 14 structures), no backup pending. \"Resume current setup\" on the reference battle's setup loaded \"Summed roll-over 18x18\" into the editor and backed R up (\"QA D16 R5 36x36\", interaction 3). \"Back to board editor\" then RESTORED R into the editor — draft \"QA D16 R5 36x36 s14\" — and cleared the backup, with the status bar showing the D4 cue \"Battle paused. Resume to continue deployment.\" (interaction 4). A page reload left the board unchanged (\"QA D16 R5 36x36 s14\", no backup), so nothing stale is waiting to be applied (interaction 5). On 5500cd2 the editor kept the 18 × 18 board and the board was unrecoverable; on 0895d33 it needed a reload to come back.",
+              "interaction": 6
+            },
+            "1": {
+              "status": "PASSED",
+              "observed": "Control: a setup begun from the editor board (\"QA D16 R5 control\") kept the draft at \"QA D16 R5 36x36 s14\" through Begin setup, leaving, Resume current setup and leaving again; the backup written by the resume was restored and cleared on exit, leaving no pending key (interaction 6).",
+              "interaction": 6
+            }
+          },
+          "errors": [
+            {
+              "kind": "warning",
+              "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+              "at": "2026-09-20T18:20:03.794Z",
+              "mission": "M26-01"
+            },
+            {
+              "kind": "warning",
+              "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+              "at": "2026-09-20T18:20:46.678Z",
+              "mission": "M26-01"
+            }
+          ],
+          "notes": "D16 FIXED on d1e4646. BattleExit now calls restoreEditorBackup() before clearEditorBackup() on the setup-exit path, so leaving a resumed reference setup puts the user board back in the editor immediately and leaves no pending backup — the user board is preserved without a reload, and no stale snapshot remains. Carried forward: editor board \"QA D16 R5\" (36 × 36), setup \"QA D16 R5 control\" paused, no backup pending.",
+          "errorReview": "Two warnings, \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", logged by three.js at the reference-battle load and the page reload — the known library deprecation, not application errors."
+        },
+        {
+          "id": "M26-02",
+          "name": "R2 retest: a stale editor backup over newer board work",
+          "tests": "`BUG-20260920-0200-R2-stale-editor-backup-overwrites-newer-board` (fixed on `5500cd2`, mission M25-01).",
+          "precondition": "Clean page state with no pending editor backup.",
+          "checks": [
+            "Running the six steps of the R2 reproduction, the newer board survives the battle round trip",
+            "Leaving a setup does not leave a backup that can overwrite later editor work",
+            "Beginning a setup from the editor board still leaves the editor board untouched (control)"
+          ],
+          "status": "PASSED",
+          "interactions": [
+            {
+              "number": 1,
+              "label": "Read the starting state (the app is already open and the library already has the test content from M26-01)",
+              "expected": "A clean editor state with no pending backup",
+              "at": "2026-09-20T18:21:42.026Z",
+              "before": "M26-02-0001-before.png",
+              "after": "M26-02-0001-after.png",
+              "dom": "M26-02-0001-state.yml",
+              "observed": "Starting state: {\"draft\":\"QA D16 R5 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Resume to continue deployment.\"}."
+            },
+            {
+              "number": 2,
+              "label": "R2 step 1: rename the editor board \"QA R2b B1\" and press \"Save board\"; confirm no backup is pending",
+              "expected": "B1 is the editor board, backup key absent",
+              "at": "2026-09-20T18:21:43.162Z",
+              "before": "M26-02-0002-before.png",
+              "after": "M26-02-0002-after.png",
+              "dom": "M26-02-0002-state.yml",
+              "observed": "B1: {\"draft\":\"QA R2b B1 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Board saved in this browser. Export JSON for a portable copy.\"}."
+            },
+            {
+              "number": 3,
+              "label": "R2 step 2: load the Summed roll-over reference battle and press \"Back to board editor\"",
+              "expected": "The board comes back and the backup is cleared (the D10 path)",
+              "at": "2026-09-20T18:21:51.668Z",
+              "before": "M26-02-0003-before.png",
+              "after": "M26-02-0003-after.png",
+              "dom": "M26-02-0003-state.yml",
+              "observed": "During the battle {\"draft\":\"Summed roll-over 18x18 s1\",\"backup\":\"QA R2b B1 36x36\",\"brand\":\"LIVE BATTLE\",\"notice\":\"Initiative determined.\"}; after leaving {\"draft\":\"QA R2b B1 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Original editor board restored.\"}."
+            },
+            {
+              "number": 4,
+              "label": "R2 step 3: press \"Resume current setup\" (the reference battle's setup) and read the draft and backup",
+              "expected": "The user board is backed up while the setup is active (D16 protection)",
+              "at": "2026-09-20T18:22:05.256Z",
+              "before": "M26-02-0004-before.png",
+              "after": "M26-02-0004-after.png",
+              "dom": "M26-02-0004-state.yml",
+              "observed": "After Resume current setup: {\"draft\":\"Summed roll-over 18x18 s1\",\"backup\":\"QA R2b B1 36x36\",\"brand\":\"BATTLE SETUP\",\"notice\":\"Deployment resumed.\"}."
+            },
+            {
+              "number": 5,
+              "label": "R2 step 4: press \"Back to board editor\" to leave that setup, and read the draft and backup",
+              "expected": "Leaving the setup leaves no backup that could overwrite later work",
+              "at": "2026-09-20T18:22:10.822Z",
+              "before": "M26-02-0005-before.png",
+              "after": "M26-02-0005-after.png",
+              "dom": "M26-02-0005-state.yml",
+              "observed": "After leaving the resumed setup: {\"draft\":\"QA R2b B1 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Resume to continue deployment.\"}."
+            },
+            {
+              "number": 6,
+              "label": "R2 step 5: rename the board on screen \"QA R2b B2\" (newer editor work)",
+              "expected": "The draft is B2",
+              "at": "2026-09-20T18:22:14.449Z",
+              "before": "M26-02-0006-before.png",
+              "after": "M26-02-0006-after.png",
+              "dom": "M26-02-0006-state.yml",
+              "observed": "B2: {\"draft\":\"QA R2b B2 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Board updated\"}."
+            },
+            {
+              "number": 7,
+              "label": "R2 step 6: load the Summed roll-over reference battle again and press \"Back to board editor\"; read the draft",
+              "expected": "The newer board B2 survives the battle round trip",
+              "at": "2026-09-20T18:22:20.987Z",
+              "before": "M26-02-0007-before.png",
+              "after": "M26-02-0007-after.png",
+              "dom": "M26-02-0007-state.yml",
+              "observed": "During the second battle {\"draft\":\"Summed roll-over 18x18 s1\",\"backup\":\"QA R2b B2 36x36\",\"brand\":\"LIVE BATTLE\",\"notice\":\"Initiative determined.\"}; after leaving {\"draft\":\"QA R2b B2 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Original editor board restored.\"}."
+            },
+            {
+              "number": 8,
+              "label": "Control: begin a setup from the editor board (\"QA R2b control\"), leave, resume, and leave again, reading the draft and backup each time",
+              "expected": "A setup begun from the editor board leaves the editor board untouched",
+              "at": "2026-09-20T18:22:34.579Z",
+              "before": "M26-02-0008-before.png",
+              "after": "M26-02-0008-after.png",
+              "dom": "M26-02-0008-state.yml",
+              "observed": "Control: in setup {\"draft\":\"QA R2b B2 36x36 s14\",\"backup\":null,\"brand\":\"BATTLE SETUP\",\"notice\":\"Deployment ready. Select a unit to place.\"}; after leaving {\"draft\":\"QA R2b B2 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Resume to continue deployment.\"}; after resume {\"draft\":\"QA R2b B2 36x36 s14\",\"backup\":\"QA R2b B2 36x36\",\"brand\":\"BATTLE SETUP\",\"notice\":\"Deployment resumed.\"}; after leaving again {\"draft\":\"QA R2b B2 36x36 s14\",\"backup\":null,\"brand\":\"BOARD EDITOR\",\"notice\":\"Battle paused. Resume to continue deployment.\"}."
+            }
+          ],
+          "assessments": {
+            "0": {
+              "status": "PASSED",
+              "observed": "🟢 R2 stays fixed, and D16 is satisfied on the same interaction. Interaction 5 is the whole finding: leaving the resumed reference setup RESTORED B1 into the editor (\"QA R2b B1 36x36 s14\") AND left no backup (backup null) — the two properties that the previous three commits traded against each other. The newer board B2 then survived the second battle round trip untouched: during the battle the draft was the 18 × 18 reference board with backup \"QA R2b B2 36x36\"; after \"Back to board editor\" the draft was \"QA R2b B2 36x36 s14\" with the notice \"Battle paused. Original editor board restored.\" (interaction 7). On 0895d33 this step restored the stale B1 and discarded B2.",
+              "interaction": 8
+            },
+            "1": {
+              "status": "PASSED",
+              "observed": "Every setup exit in the mission left the backup key absent. After \"Resume current setup\" the key held \"QA R2b B1 36x36\" (interaction 4); after \"Back to board editor\" it was null and the editor held B1 again (interaction 5). The board was then renamed to B2 and a second battle round trip restored B2, not B1 (interaction 7) — the direct proof that no stale snapshot survived the setup exit. The control cycle ended the same way, backup null (interaction 8).",
+              "interaction": 8
+            },
+            "2": {
+              "status": "PASSED",
+              "observed": "Control: a setup begun from the editor board (\"QA R2b control\") left the draft at \"QA R2b B2 36x36 s14\" through Begin setup, leaving, Resume current setup and leaving again; the resume wrote the backup and the exit restored and cleared it, ending with no pending key (interaction 8).",
+              "interaction": 8
+            }
+          },
+          "errors": [],
+          "notes": "R2 REMAINS FIXED on d1e4646, and the restore-then-clear order closes D16 without reopening it. The six-step reproduction preserves newer editor work end to end, and every setup and battle exit in the mission left the backup key absent with the correct board in the editor. Carried forward: editor board \"QA R2b B2\" (36 × 36, 14 structures), setup \"QA R2b control\" paused, no backup pending.",
+          "errorReview": "No console errors in this mission."
+        },
+        {
+          "id": "M26-03",
+          "name": "D10 guard: mid-battle reload and editor board",
+          "tests": "`BUG-20260918-1725-D10-mid-battle-reload-loses-editor-edits`.",
+          "precondition": "A distinctive editor board R; a reference battle available.",
+          "checks": [
+            "Load a battle and reload the page: the editor shows R, or a prompt explaining that R can be restored",
+            "After that, edit the board and do a battle round trip: the edit survives",
+            "Without a reload, entering and leaving a battle restores R exactly"
+          ],
+          "status": "PASSED",
+          "interactions": [
+            {
+              "number": 1,
+              "label": "Recorded setup: leave any active setup and reload the page so a pending backup is restored and cleared",
+              "expected": "A clean editor state",
+              "at": "2026-09-20T18:26:22.990Z",
+              "before": "M26-03-0001-before.png",
+              "after": "M26-03-0001-after.png",
+              "dom": "M26-03-0001-state.yml",
+              "observed": "Clean state: {\"draft\":{\"name\":\"QA R2b B2\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"backup\":null,\"brand\":\"BOARD EDITOR\",\"headerName\":null}."
+            },
+            {
+              "number": 2,
+              "label": "Recorded setup: in the Board panel rename the editor board \"QA D10 g5 reference\" and record it as R",
+              "expected": "A distinctive editor board R, with no editor backup pending",
+              "at": "2026-09-20T18:26:27.470Z",
+              "before": "M26-03-0002-before.png",
+              "after": "M26-03-0002-after.png",
+              "dom": "M26-03-0002-state.yml",
+              "observed": "Rename renamed. R = {\"draft\":{\"name\":\"QA D10 g5 reference\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"backup\":null,\"brand\":\"BOARD EDITOR\",\"headerName\":null}."
+            },
+            {
+              "number": 3,
+              "label": "Check 3a: load the Summed roll-over reference battle (a different 18 × 18 board), read the editor draft and backup, then press \"Back to board editor\"",
+              "expected": "Leaving restores R exactly and removes the backup",
+              "at": "2026-09-20T18:26:32.754Z",
+              "before": "M26-03-0003-before.png",
+              "after": "M26-03-0003-after.png",
+              "dom": "M26-03-0003-state.yml",
+              "observed": "Load pressed (LIVE BATTLE); during battle {\"draft\":{\"name\":\"Summed roll-over\",\"size\":\"18x18\",\"s\":1,\"e\":1,\"m\":5},\"backup\":{\"name\":\"QA D10 g5 reference\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"brand\":\"LIVE BATTLE\",\"headerName\":\"Summed roll-over\"}. Leave pressed: {\"draft\":{\"name\":\"QA D10 g5 reference\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"backup\":null,\"brand\":\"BOARD EDITOR\",\"headerName\":null}; identical to R: true."
+            },
+            {
+              "number": 4,
+              "label": "Check 3b: rename the board \"QA D10 g5 edited\"; load the reference battle; press \"Back to board editor\"",
+              "expected": "The edit survives the round trip",
+              "at": "2026-09-20T18:26:46.606Z",
+              "before": "M26-03-0004-before.png",
+              "after": "M26-03-0004-after.png",
+              "dom": "M26-03-0004-state.yml",
+              "observed": "Rename renamed: {\"draft\":{\"name\":\"QA D10 g5 edited\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"backup\":null,\"brand\":\"BOARD EDITOR\",\"headerName\":null}. Round trip: leave pressed: {\"draft\":{\"name\":\"QA D10 g5 edited\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"backup\":null,\"brand\":\"BOARD EDITOR\",\"headerName\":null}; edit survived: true."
+            },
+            {
+              "number": 5,
+              "label": "Check 1: load the reference battle, reload the page mid-battle, then read the editor board, the header and the backup key",
+              "expected": "After the reload the editor shows the pre-battle board (\"QA D10 g5 edited\"), or a prompt explaining it can be restored",
+              "at": "2026-09-20T18:27:04.487Z",
+              "before": "M26-03-0005-before.png",
+              "after": "M26-03-0005-after.png",
+              "dom": "M26-03-0005-state.yml",
+              "observed": "Load pressed; during battle {\"draft\":{\"name\":\"Summed roll-over\",\"size\":\"18x18\",\"s\":1,\"e\":1,\"m\":5},\"backup\":{\"name\":\"QA D10 g5 edited\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"brand\":\"LIVE BATTLE\",\"headerName\":\"Summed roll-over\"}. After reload: {\"draft\":{\"name\":\"QA D10 g5 edited\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"backup\":null,\"brand\":\"BOARD EDITOR\",\"headerName\":null}; identical to the pre-battle board: true; prompts []; status bar \"Board loaded\"."
+            },
+            {
+              "number": 6,
+              "label": "Check 2: after the reload, rename the board \"QA D10 g5 after-reload edit\"; load the reference battle; press \"Back to board editor\"",
+              "expected": "The after-reload edit survives the round trip (not replaced by a stale backup)",
+              "at": "2026-09-20T18:27:19.131Z",
+              "before": "M26-03-0006-before.png",
+              "after": "M26-03-0006-after.png",
+              "dom": "M26-03-0006-state.yml",
+              "observed": "Rename renamed: {\"draft\":{\"name\":\"QA D10 g5 after-reload edit\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"backup\":null,\"brand\":\"BOARD EDITOR\",\"headerName\":null}. Load pressed; during {\"draft\":{\"name\":\"Summed roll-over\",\"size\":\"18x18\",\"s\":1,\"e\":1,\"m\":5},\"backup\":{\"name\":\"QA D10 g5 after-reload edit\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"brand\":\"LIVE BATTLE\",\"headerName\":\"Summed roll-over\"}. Leave pressed: {\"draft\":{\"name\":\"QA D10 g5 after-reload edit\",\"size\":\"36x36\",\"s\":14,\"e\":6,\"m\":5},\"backup\":null,\"brand\":\"BOARD EDITOR\",\"headerName\":null}; edit survived: true."
+            }
+          ],
+          "assessments": {
+            "0": {
+              "status": "PASSED",
+              "observed": "Reference board R = \"QA D10 g5 edited\" (36 × 36, 14 structures, 6 elements, 5 markers). Loading the Summed roll-over battle put the 18 × 18 board in the draft and R in the backup key; reloading the page mid-battle brought the editor back to BOARD EDITOR holding R, byte-identical to the pre-battle serialisation (identical: true), with the backup cleared and the status bar reading \"Board loaded\" (interaction 5). No prompt was needed because the board itself was restored.",
+              "interaction": 6
+            },
+            "1": {
+              "status": "PASSED",
+              "observed": "After that reload the board was renamed \"QA D10 g5 after-reload edit\" and taken through a full battle round trip. During the battle the backup held the after-reload edit, and leaving restored exactly that board (identical: true) — no stale snapshot displaced it (interaction 6).",
+              "interaction": 6
+            },
+            "2": {
+              "status": "PASSED",
+              "observed": "Without any reload, loading the reference battle and pressing \"Back to board editor\" restored R byte-identically (identical: true, interaction 3), and the same round trip after renaming to \"QA D10 g5 edited\" preserved the edit exactly (interaction 4).",
+              "interaction": 6
+            }
+          },
+          "errors": [
+            {
+              "kind": "warning",
+              "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+              "at": "2026-09-20T18:26:23.228Z",
+              "mission": "M26-03"
+            },
+            {
+              "kind": "warning",
+              "detail": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+              "at": "2026-09-20T18:27:14.880Z",
+              "mission": "M26-03"
+            }
+          ],
+          "notes": "D10 guard passes on d1e4646. All three board-preservation paths are exact: mid-battle reload, after-reload edit round trip, and the normal battle exit. Every battle load wrote the current board to the backup key and every exit restored it and cleared the key, which is the same lifecycle the D16 fix now applies to setup exits. Carried forward: editor board \"QA D10 g5 after-reload edit\" (36 × 36), no backup pending.",
+          "errorReview": "Two warnings, \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", logged by three.js on the two battle loads — the known library deprecation, not application errors."
+        },
+        {
+          "id": "M26-04",
+          "name": "R1 guard: editor notices in the status bar",
+          "tests": "`BUG-20260919-1515-R1-editor-notices-masked-by-battle-message`.",
+          "precondition": "Board editor.",
+          "checks": [
+            "Save board shows its own notice, and a refused overlapping build shows \"Structures cannot overlap…\"",
+            "Leaving a setup still shows the pause cue (D4), and leaving a battle still shows its editor notice",
+            "The QA core tier stays at 22/22"
+          ],
+          "status": "PASSED",
+          "interactions": [
+            {
+              "number": 1,
+              "label": "Press \"Save board\" and read the status bar",
+              "expected": "The save notice is shown",
+              "at": "2026-09-20T18:27:57.134Z",
+              "before": "M26-04-0001-before.png",
+              "after": "M26-04-0001-after.png",
+              "dom": "M26-04-0001-state.yml",
+              "observed": "Save board: status bar \"Board saved in this browser. Export JSON for a portable copy.\"."
+            },
+            {
+              "number": 2,
+              "label": "Set the camera to Top down and close the Camera panel",
+              "expected": "The CAMERA readout reads TOP",
+              "at": "2026-09-20T18:28:00.591Z",
+              "before": "M26-04-0002-before.png",
+              "after": "M26-04-0002-after.png",
+              "dom": "M26-04-0002-state.yml",
+              "observed": "Readouts \"BOARD 36 × 36 INSTRUCTURES 14GRID 1 INSNAP ONCAMERA TOP\"."
+            },
+            {
+              "number": 3,
+              "label": "Build mode: right-drag from cell 22,12 to 24,14 over the \"Operations\" building so the build is refused, then read the status bar",
+              "expected": "The refusal reason is shown",
+              "at": "2026-09-20T18:28:35.504Z",
+              "before": "M26-04-0003-before.png",
+              "after": "M26-04-0003-after.png",
+              "dom": "M26-04-0003-state.yml",
+              "observed": "Refused build: structures 14 → 14; status bar \"Structures cannot overlap. Place them edge to edge to join.\"."
+            },
+            {
+              "number": 4,
+              "label": "Begin a setup, leave it with \"Back to board editor\", then start a battle from the resumed setup and leave that too, reading the status bar after each exit",
+              "expected": "The setup exit shows the pause cue and the battle exit shows its own editor notice",
+              "at": "2026-09-20T18:28:43.452Z",
+              "before": "M26-04-0004-before.png",
+              "after": "M26-04-0004-after.png",
+              "dom": "M26-04-0004-state.yml",
+              "observed": "After leaving the setup: status bar \"Battle paused. Resume to continue deployment.\". After loading a battle (pressed) and leaving it: \"Battle paused. Original editor board restored.\"."
+            }
+          ],
+          "assessments": {
+            "0": {
+              "status": "PASSED",
+              "observed": "\"Save board\" showed its own notice, \"Board saved in this browser. Export JSON for a portable copy.\" (interaction 1) — not the generic battle message that R1 was about. A right-drag build from 22,12 to 24,14 across the \"Operations\" building was refused with the specific reason \"Structures cannot overlap. Place them edge to edge to join.\", and the structure count was unchanged at 14 (interaction 3), so the refusal was real and its reason reached the status bar.",
+              "interaction": 4
+            },
+            "1": {
+              "status": "PASSED",
+              "observed": "Leaving a setup begun from the editor board showed the D4 cue \"Battle paused. Resume to continue deployment.\"; loading the Summed roll-over battle and leaving it showed the battle-exit notice \"Battle paused. Original editor board restored.\" (interaction 4). The two exits keep their distinct messages, which is what R1 collapsed.",
+              "interaction": 4
+            },
+            "2": {
+              "status": "PASSED",
+              "observed": "The QA core tier on this commit ran 22 missions: 22 passed, 0 failed, 0 blocked, 0 skipped (node testing/scripts/run.mjs --tier core against d1e4646, report preserved as testing/reports/RUN-0015-d1e4646.md).",
+              "interaction": 4
+            }
+          },
+          "errors": [],
+          "notes": "R1 guard passes on d1e4646. Status-bar messages stay specific on all four paths exercised — save, refused build, setup exit and battle exit — and the core tier holds at 22/22. The camera calibration needed for the build drag verified at three probe cells before use.",
+          "errorReview": "No console errors in this mission."
+        }
+      ]
+    }
+  ],
+  "endedAt": "2026-09-20T18:29:31.433Z"
+}

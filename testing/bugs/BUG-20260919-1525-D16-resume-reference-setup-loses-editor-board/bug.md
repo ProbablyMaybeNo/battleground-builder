@@ -5,7 +5,7 @@
 | **Defect** | **D16** — found during the D1–D15 retest, **outside** that scope |
 | **Found by** | Mission **M22-17** (board-safety probe, with a control), after the same loss occurred three times during **M22-09** |
 | **Severity** | **high** (data safety: the user's unsaved board is silently dropped from the editor draft) |
-| **Status** | 🔴 **REOPENED** — the R2 fix in `5500cd2` clears the backup without restoring the board; QA retest M25-02 (2026-09-20) found the user board unrecoverable |
+| **Status** | ✅ **RESOLVED** — fixed in `d1e4646`, verified by QA retest M26-01 on 2026-09-20 |
 | **Commit** | Observed on `6c5c475`; the same path reproduces on `7abdfb7` (out-of-session probe, preview on port 5232) |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome, 1440×900, preview `http://127.0.0.1:5231`; comparison probe in headless Chrome against `http://127.0.0.1:5232` |
 | **Found** | 2026-09-19 15:25 PDT (22:25 UTC) |
@@ -123,3 +123,25 @@ does exactly this and is currently used only on page load; calling it from `Batt
 
 **Retest (QA, on the fixing commit):** M25-02's two checks, M25-01's three checks (R2 must stay fixed), and the D10 and
 R1 guards.
+
+---
+
+## Retest round 5 — 2026-09-20, against `d1e4646`
+
+Retested on `d1e4646` ("fix: restore protected board when leaving setup") in the frozen worktree `Battleground-builder-retest-d1e4646`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-20-d1e4646.md`. Evidence: `retest5-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest5/report.json`.
+
+**Mission M26-01 — PASSED. D16 is fixed, and fixed without reopening R2.**
+
+- User board R = "QA D16 R5" (36 × 36, 14 structures), no backup pending.
+- **Resume current setup** on the reference battle's setup loaded "Summed roll-over" (18 × 18) into the editor and
+  backed R up (`backup: "QA D16 R5 36x36"`) — the protection is active while the setup runs.
+- **Back to board editor** then **restored R into the editor and cleared the backup** in one step: draft
+  `"QA D16 R5 36x36 s14"`, backup `null`, status bar `"Battle paused. Resume to continue deployment."` (the D4 cue).
+  No reload was needed. On `5500cd2` the editor kept the 18 × 18 board and R was unrecoverable; on `0895d33` R came back
+  only after a reload.
+- A page reload left the board unchanged and the backup absent, so no stale snapshot is waiting to be applied.
+- Control: a setup begun from the editor board leaves the draft untouched through begin → leave → resume → leave.
+- Fix: `BattleExit.returnToBoardEditor()` calls `restoreEditorBackup()` **then** `clearEditorBackup()` — the same
+  restore-then-clear order `combat.leave()` uses for battles, which is what QA recommended in round 4.
+
+**Closed by QA.** R2 was re-run in the same session (M26-02) and stays fixed.

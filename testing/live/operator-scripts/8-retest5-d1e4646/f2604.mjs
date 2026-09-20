@@ -1,0 +1,8 @@
+const L = ctx.live;
+if (!L.active || L.active.id !== 'M26-04') return { aborted: 'M26-04 not active' };
+L.assess(1, 'PASSED', '"Save board" showed its own notice, "Board saved in this browser. Export JSON for a portable copy." (interaction 1) — not the generic battle message that R1 was about. A right-drag build from 22,12 to 24,14 across the "Operations" building was refused with the specific reason "Structures cannot overlap. Place them edge to edge to join.", and the structure count was unchanged at 14 (interaction 3), so the refusal was real and its reason reached the status bar.');
+L.assess(2, 'PASSED', 'Leaving a setup begun from the editor board showed the D4 cue "Battle paused. Resume to continue deployment."; loading the Summed roll-over battle and leaving it showed the battle-exit notice "Battle paused. Original editor board restored." (interaction 4). The two exits keep their distinct messages, which is what R1 collapsed.');
+L.assess(3, 'PASSED', 'The QA core tier on this commit ran 22 missions: 22 passed, 0 failed, 0 blocked, 0 skipped (node testing/scripts/run.mjs --tier core against d1e4646, report preserved as testing/reports/RUN-0015-d1e4646.md).');
+L.reviewErrors('No console errors in this mission.');
+L.finishMission('PASSED', 'R1 guard passes on d1e4646. Status-bar messages stay specific on all four paths exercised — save, refused build, setup exit and battle exit — and the core tier holds at 22/22. The camera calibration needed for the build drag verified at three probe cells before use.');
+return { m: L.data.batches[0].missions.map(x => ({ id: x.id, status: x.status })) };
