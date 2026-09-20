@@ -64,8 +64,8 @@
 .app.app input[type=checkbox]:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
 .app.app .board-information dd { margin-left:0; overflow-wrap:anywhere; }
 .app.app .field textarea.name-field { min-height:34px; resize:none; overflow:hidden; line-height:1.5; padding:6px 8px; }
-.app.app .field-guide :is(.field-guide-hero h3,.field-guide-title h2,.guide-lead b,.guide-exercise .section-label) { color:var(--secondary) !important; }
-.app.app .field-guide .open-board-action { color:var(--positive) !important; border-color:var(--positive) !important; }
+.app.app .field-guide :is(.field-guide-hero h3,.field-guide-title h2,.guide-lead b,.guide-exercise .section-label), .app.app .field-guide-dialog :is(.field-guide-dialog-header h2,.field-guide-details summary,.guide-lead b,.guide-exercise .section-label) { color:var(--secondary) !important; }
+.app.app .field-guide :is(.open-board-action,.guide-open-action), .app.app .field-guide-dialog :is(.open-board-action,.guide-open-action) { color:var(--positive) !important; border-color:var(--positive) !important; }
 .app.app .popup-name { color:#fff; font-size:18px; line-height:1.5; }
 .app.app :is(.popup-summary,.popup-floor-row,.attachment-target) { color:#fff; font-size:13px; }
 .app.app :is(input,select,textarea) { color:#fff; background:#000; border-color:var(--blue); }
@@ -127,3 +127,5 @@
   .app.app .topbar { padding-inline:10px; }
   .app.app .tool-group > button,.app.app .save-button { font-size:12px; }
 }
+
+
