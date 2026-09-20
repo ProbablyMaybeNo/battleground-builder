@@ -3405,3 +3405,19 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 .guide-troubleshooting ol { margin:0; padding-left:22px; color:#e6f0ff; }
 .guide-troubleshooting li { margin:7px 0; font-size:12px; line-height:1.55; }
 @media (max-width:760px) { .guide-term-grid { grid-template-columns:1fr; } }
+
+/* Field Guide readability pass: neutral surfaces, one heading accent, and green actions. */
+.field-guide-dialog { color:#fff; }
+.field-guide-dialog-header,.field-guide-switcher { background:transparent; }
+.field-guide-dialog-header h2,.field-guide-details summary,.guide-card h3,.guide-note h3,.guide-shortcuts h3,.guide-troubleshooting h3,.guide-exercise .section-label { color:#f5eb87 !important; }
+.field-guide-dialog-header p,.field-guide-dialog-body,.field-guide-dialog-body p,.field-guide-dialog-body li,.guide-card p,.guide-note p,.guide-lead,.guide-troubleshooting ol { color:#fff !important; }
+.field-guide-switcher button { color:#fff !important; background:transparent !important; border-color:#fff; }
+.field-guide-switcher button.active,.field-guide-switcher button:hover { color:#fff !important; border-color:#fff; background:transparent !important; }
+.field-guide-details details,.guide-card,.guide-exercise,.guide-tip,.guide-order,.guide-reference,.guide-note,.guide-shortcuts,.guide-troubleshooting { background:transparent !important; border-color:#ffffff66 !important; }
+.field-guide-details details[open] { border-color:#fff !important; }
+.guide-card,.guide-note { border-left-width:1px !important; border-left-color:#ffffff66 !important; }
+.guide-positive,.guide-caution,.guide-system,.guide-info { border-left-color:#ffffff66 !important; background:transparent !important; }
+.guide-positive h3,.guide-caution h3,.guide-system h3,.guide-info h3 { color:#f5eb87 !important; }
+.guide-order span { color:#fff; background:transparent; border-color:#ffffff66; }
+.guide-order svg { color:#fff; }
+.field-guide-dialog .action { color:var(--positive) !important; border-color:var(--positive) !important; background:transparent !important; }
