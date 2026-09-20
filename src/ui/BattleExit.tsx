@@ -7,7 +7,10 @@ import {useSpatial} from '../state/spatial';
 export function returnToBoardEditor(){
  if(useCombat.getState().busy)return;
  if(useBattle.getState().interactionLocked)useCombat.getState().leave();
- else if(useBattle.getState().active)useBattle.getState().stop();
+ else if(useBattle.getState().active){
+  useBattle.getState().stop();
+  useEditor.getState().notify('Battle paused. Resume to continue deployment.');
+ }
  useSpatial.getState().clear();useEditor.setState({panel:null});
 }
 

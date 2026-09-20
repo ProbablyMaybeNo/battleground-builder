@@ -83,7 +83,7 @@ export const useCombat=create<CombatState>((set,get)=>({
   try{const raw=localStorage.getItem(BACKUP);if(raw){const board:Board=parseBoard(raw);useEditor.getState().load(board);localStorage.removeItem(BACKUP);}}
   catch(e){set({message:`Battle paused. Board backup could not be restored: ${(e as Error).message}`});return;}
   useEditor.setState({notice:'Battle paused. Original editor board restored.'});
-  set({message:'Battle paused. Original editor board restored.'});
+  set({runtime:null,reservePlacement:null,message:'Battle paused. Original editor board restored.'});
  },
  demo:(mode='team')=>{if(get().busy)return;try{
   const setup=battleExample(),rules=defaultBattleRules(setup);rules.healthStatId='health';rules.armorStatId='armor';rules.movementStatId='move';rules.objectiveId='demo-objective';rules.turnMode=mode;
