@@ -50,5 +50,9 @@ test('teams deploy on the existing board and save independent live values',async
  await p.getByRole('button',{name:'Reset to isometric view',exact:true}).click();await p.screenshot({path:'verification/deployment-iso.png'});
  await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();
  const select=await boardPoint(p,18.5,18.5);await p.mouse.click(select.x,select.y);await expect(p.getByLabel('Speed',{exact:true})).toHaveValue('9');
- await p.screenshot({path:'verification/deployment-top.png'});expect(errors).toEqual([]);
+ await p.screenshot({path:'verification/deployment-top.png'});
+ await p.getByRole('button',{name:'Back to board editor',exact:true}).click();
+ await expect(p.getByRole('button',{name:'Build B',exact:true})).toBeEnabled();
+ expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
+ expect(errors).toEqual([]);
 });

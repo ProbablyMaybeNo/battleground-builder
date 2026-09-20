@@ -135,6 +135,7 @@ export default function BattlePanel() {
   const restore = (record: SavedSetup) => {
     setBusy(true); setError(''); setMessage('');
     try {
+      useCombat.getState().protectEditorBoard();
       useEditor.getState().load(clone(record.board));
       resetEditorForBattle();
       battle.resume(clone(record));
@@ -157,6 +158,7 @@ export default function BattlePanel() {
 
   const resumeCurrent = () => {
     if (!setup) return;
+    useCombat.getState().protectEditorBoard();
     useEditor.getState().load(clone(setup.board));
     resetEditorForBattle();
     battle.resume(clone(setup));
