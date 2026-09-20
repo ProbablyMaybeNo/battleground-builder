@@ -5,7 +5,7 @@
 | **Defect** | **R1** — a **new regression** introduced by `6c5c475` while fixing D4 |
 | **Found by** | Missions **M22-04** (check 3) and **M22-16** (regression probe) of the D1–D15 retest, plus the automated core tier **RUN-0011** |
 | **Severity** | **medium** (feedback loss: refused editor actions now give the user no reason at all) |
-| **Status** | ✅ **RESOLVED** — fixed in `2a7714a`; re-verified as a guard on `0895d33` (QA retest M24-03, 2026-09-20) |
+| **Status** | ✅ **RESOLVED** — fixed in `2a7714a`; re-verified as a guard on `5500cd2` (QA retest M25-04, 2026-09-20) |
 | **Commit** | `6c5c475` ("fix: resolve live acceptance defects D1-D15"). Not present at `7abdfb7`. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome, 1440×900, production preview `http://127.0.0.1:5231` (frozen worktree `Battleground-builder-retest-6c5c475`) |
 | **Found** | 2026-09-19 15:15 PDT (22:15 UTC) |
@@ -130,3 +130,14 @@ Retested on `0895d33` ("fix: preserve editor board when resuming setup", with `7
 - The QA core tier stayed at **22/22** (`testing/reports/RUN-0013-0895d33.md`), BLD-002 and PER-001…003 passing.
 
 The new editor notification added for D4 did not reintroduce the masking.
+
+---
+
+## Retest round 4 — 2026-09-20, against `5500cd2`
+
+Retested on `5500cd2` ("fix: clear editor backups when leaving setup") in the frozen worktree `Battleground-builder-retest-5500cd2`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-20-5500cd2.md`. Evidence: `retest4-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest4/report.json`.
+
+**Mission M25-04 — PASSED.** "Save board" shows "Board saved in this browser…", a refused overlapping build shows
+"Structures cannot overlap. Place them edge to edge to join." (board unchanged at 14 structures), leaving a setup shows
+the D4 cue "Battle paused. Resume to continue deployment.", and leaving a battle shows "Battle paused. Original editor
+board restored." The QA core tier stayed at **22/22** (`testing/reports/RUN-0014-5500cd2.md`).

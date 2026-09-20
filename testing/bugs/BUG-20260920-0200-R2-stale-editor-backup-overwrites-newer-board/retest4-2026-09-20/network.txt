@@ -1,0 +1,2 @@
+# R2 round-4 diagnostics (missions M25-01, commit 5500cd2)
+No failed requests and no HTTP responses >= 400 were recorded.

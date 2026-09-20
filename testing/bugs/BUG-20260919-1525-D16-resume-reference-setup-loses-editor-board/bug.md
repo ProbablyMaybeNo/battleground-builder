@@ -5,7 +5,7 @@
 | **Defect** | **D16** — found during the D1–D15 retest, **outside** that scope |
 | **Found by** | Mission **M22-17** (board-safety probe, with a control), after the same loss occurred three times during **M22-09** |
 | **Severity** | **high** (data safety: the user's unsaved board is silently dropped from the editor draft) |
-| **Status** | ✅ **RESOLVED for data safety** — fixed in `0895d33` (QA retest M24-04B, 2026-09-20); see **R2** for the regression its backup introduces, and one residual display gap |
+| **Status** | 🔴 **REOPENED** — the R2 fix in `5500cd2` clears the backup without restoring the board; QA retest M25-02 (2026-09-20) found the user board unrecoverable |
 | **Commit** | Observed on `6c5c475`; the same path reproduces on `7abdfb7` (out-of-session probe, preview on port 5232) |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome, 1440×900, preview `http://127.0.0.1:5231`; comparison probe in headless Chrome against `http://127.0.0.1:5232` |
 | **Found** | 2026-09-19 15:25 PDT (22:25 UTC) |
@@ -97,3 +97,29 @@ Retested on `0895d33` ("fix: preserve editor board when resuming setup", with `7
    `testing/bugs/BUG-20260920-0200-R2-stale-editor-backup-overwrites-newer-board/`.
 
 **Closed by QA**, with R2 raised.
+
+---
+
+## Retest round 4 — 2026-09-20, against `5500cd2`
+
+Retested on `5500cd2` ("fix: clear editor backups when leaving setup") in the frozen worktree `Battleground-builder-retest-5500cd2`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-20-5500cd2.md`. Evidence: `retest4-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest4/report.json`.
+
+**Mission M25-02 — check 1 FAILED, check 2 PASSED. D16 has regressed.**
+
+- User board R = "QA D16 R4" (36 × 36), no backup pending. The battle round trip still restores R correctly (D10 path).
+- **Resume current setup** on the reference battle's setup loaded "Summed roll-over" (18 × 18) into the editor and
+  backed R up — the protection is active while the setup runs, as intended.
+- **Back to board editor** then **cleared the backup without restoring the board**: the draft stayed
+  "Summed roll-over 18x18 s1" and the backup key was absent.
+- **A page reload no longer recovers it** — the draft was still the 18 × 18 board, status "Workspace ready…". On
+  `0895d33` the backup survived the exit and the next load restored R exactly. Here R survives only because this mission
+  had saved it by name; an unsaved board would be gone.
+- Control: a setup begun from the editor board is unaffected.
+
+**Suggested fix (satisfies D16 and R2 together):** on the setup-exit path, do what `combat.leave()` does for battles —
+restore the backup into the editor **and then** remove the key. `restoreEditorBackup()` in `src/state/combat.ts` already
+does exactly this and is currently used only on page load; calling it from `BattleExit.returnToBoardEditor()` in place of
+`clearEditorBackup()` should close both.
+
+**Retest (QA, on the fixing commit):** M25-02's two checks, M25-01's three checks (R2 must stay fixed), and the D10 and
+R1 guards.

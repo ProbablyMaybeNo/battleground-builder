@@ -24,6 +24,20 @@ summary `testing/reports/QA-RETEST-2026-09-19-6c5c475.md`):
 
 Each defect folder below now ends with a "Retest — 2026-09-19" section and an updated **Status** line.
 
+## Round-4 retest outcome — 2026-09-20, fix commit `5500cd2`
+
+`5500cd2` ("fix: clear editor backups when leaving setup") was retested (packet
+`testing/live/RETEST-PACKET-2026-09-20-5500cd2.md`, summary `testing/reports/QA-RETEST4-2026-09-20-5500cd2.md`):
+
+- ✅ **R2 fixed** — leaving a setup clears the backup, so no stale snapshot can overwrite newer board work.
+- ✅ **D10 and R1 guards pass**; core tier 22/22.
+- 🔴 **D16 reopened** — the same change clears the backup **without restoring the board**, so leaving a resumed
+  reference setup leaves that battle's board in the editor and the user board is unrecoverable (a reload no longer
+  brings it back). Suggested fix: call `restoreEditorBackup()` (restore then clear) on the setup-exit path instead of
+  `clearEditorBackup()`.
+
+**All 15 original defects, R1 and R2 are verified fixed. D16 is the only open item.**
+
 ## Round-3 retest outcome — 2026-09-20, fix commit `0895d33`
 
 `7440f2f`, `5357c87` and `0895d33` were retested (packet `testing/live/RETEST-PACKET-2026-09-19-0895d33.md`, summary

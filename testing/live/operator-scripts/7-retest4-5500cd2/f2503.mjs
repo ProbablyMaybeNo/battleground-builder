@@ -1,0 +1,8 @@
+const L = ctx.live;
+if (!L.active || L.active.id !== 'M25-03') return { aborted: 'M25-03 not active' };
+L.assess(1, 'PASSED', 'With the Summed roll-over reference battle live (draft = the 18 × 18 board, backup = "QA D10 g4 edited"), a page reload opened the editor showing "QA D10 g4 edited" (36 × 36, 14 structures, 6 elements, 5 markers) — identical to the pre-battle board — backup cleared, status "Board loaded" (interaction 5).');
+L.assess(2, 'PASSED', 'After that reload, renaming the board "QA D10 g4 after-reload edit", loading the reference battle and leaving returned exactly that edit (interaction 6).');
+L.assess(3, 'PASSED', 'Normal path: loading the reference battle and leaving restored R = "QA D10 g4 reference" key-for-key (interaction 3), and the later rename "QA D10 g4 edited" survived a further round trip (interaction 4). Disclosed: interaction 1 first recovered a 36 × 36 board with Board files > "Load browser save", because the D16 regression recorded in M25-02 had left the 18 × 18 reference board in the editor.');
+L.reviewErrors('Warnings from three.js at the page reloads ("THREE.Clock: This module has been deprecated") — the known library deprecation, not application errors.');
+L.finishMission('PASSED', 'D10 guard PASSED on 5500cd2: combat.leave() still restores the pre-battle board and clears the backup, the mid-battle reload path still restores, and after-reload edits still survive. The new clearEditorBackup() call sits on the setup branch of BattleExit and does not affect the battle path.');
+return L.data.batches[0].missions.find(x => x.id === 'M25-03').status;

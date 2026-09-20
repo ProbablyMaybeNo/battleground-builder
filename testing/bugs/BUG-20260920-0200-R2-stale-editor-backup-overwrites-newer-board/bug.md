@@ -5,7 +5,7 @@
 | **Defect** | **R2** — a **new regression** introduced by `0895d33` while fixing D16 |
 | **Found by** | Mission **M24-06** (dedicated probe) of the round-3 retest, after the same loss appeared in **M24-04A** |
 | **Severity** | **high** (data safety: newer editor work is silently replaced by an older snapshot) |
-| **Status** | 🔴 **OPEN** — confirmed by QA on 2026-09-20, awaiting a fix |
+| **Status** | ✅ **RESOLVED** — fixed in `5500cd2`, verified by QA retest M25-01 on 2026-09-20 |
 | **Commit** | `0895d33` ("fix: preserve editor board when resuming setup"). The backup write it adds is what leaves the stale key behind. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome, 1440×900, preview `http://127.0.0.1:5231` (frozen worktree `Battleground-builder-retest-0895d33`) |
 | **Found** | 2026-09-19 19:00 PDT (2026-09-20 02:00 UTC) |
@@ -75,3 +75,20 @@ outlive the setup, go stale as the user keeps editing, and then be applied by th
 - Run the six steps in `steps.md`: the newer board B2 must survive the battle round trip.
 - Resuming a reference setup must still protect the user board (D16's M24-04B checks).
 - D10's M24-05 checks must still pass, and beginning a setup from the editor board must still leave the draft untouched.
+
+---
+
+## Retest round 4 — 2026-09-20, against `5500cd2`
+
+Retested on `5500cd2` ("fix: clear editor backups when leaving setup") in the frozen worktree `Battleground-builder-retest-5500cd2`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-20-5500cd2.md`. Evidence: `retest4-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest4/report.json`.
+
+**Mission M25-01 — PASSED. R2 is fixed.**
+
+- The six-step reproduction no longer loses work. After resuming the reference setup (backup = "QA R2 B1 36x36") and
+  leaving it, the backup was **cleared**; renaming the board on screen to "QA R2 B2" and then loading the reference
+  battle backed up **B2** and leaving restored exactly B2. On `0895d33` this restored the stale B1 and discarded B2.
+- Leaving a setup leaves no backup behind, on the reference path and on the control path.
+- Control: a setup begun from the editor board still leaves the draft untouched.
+- Fix: `BattleExit.returnToBoardEditor()` calls the new `clearEditorBackup()` on the setup branch.
+
+**Closed by QA** — but note that clearing without restoring is what reopened **D16**; see that report.

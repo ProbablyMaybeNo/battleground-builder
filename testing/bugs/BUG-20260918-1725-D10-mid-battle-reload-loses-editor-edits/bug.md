@@ -5,7 +5,7 @@
 | **Defect** | **D10** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M17-03 (Editor board safety around battles), check 2; S7 confirmed** |
 | **Severity** | **HIGH** (data safety) |
-| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`; re-verified as a guard on `0895d33` (QA retest M24-05, 2026-09-20) |
+| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`; re-verified as a guard on `5500cd2` (QA retest M25-03, 2026-09-20) |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 17:25 PDT (2026-09-19 00:25 UTC) |
@@ -114,3 +114,15 @@ Retested on `0895d33` ("fix: preserve editor board when resuming setup", with `7
 - The normal path is still exact: entering and leaving restored R key-for-key, and an edit survived a round trip.
 
 Note: the related stale-backup path is **R2**, which is a different sequence (a setup resume, not a reload).
+
+---
+
+## Retest round 4 — 2026-09-20, against `5500cd2`
+
+Retested on `5500cd2` ("fix: clear editor backups when leaving setup") in the frozen worktree `Battleground-builder-retest-5500cd2`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-20-5500cd2.md`. Evidence: `retest4-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest4/report.json`.
+
+**Mission M25-03 — PASSED.** The mid-battle reload still restores the pre-battle board ("QA D10 g4 edited", identical,
+backup cleared, status "Board loaded"), an edit made after the reload still survives a round trip, and the normal
+enter/leave path is still exact. The new `clearEditorBackup()` sits on the setup branch and does not touch the battle
+path. Disclosed: the mission first restored a 36 × 36 board with "Load browser save", because the D16 regression had
+left the 18 × 18 reference board in the editor.
