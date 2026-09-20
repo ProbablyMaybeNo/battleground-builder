@@ -135,3 +135,5 @@
 .app.app .field-guide-dialog :is(.field-guide-dialog-header p,.field-guide-dialog-body,.field-guide-dialog-body p,.field-guide-dialog-body li,.guide-card p,.guide-note p,.guide-lead,.guide-troubleshooting ol) { color:#fff !important; }
 .app.app .field-guide-dialog .field-guide-details summary { background:transparent !important; }
 .app.app .field-guide-dialog .field-guide-switcher button { color:#fff !important; background:transparent !important; border-color:#fff !important; }
+
+.app.app .field-guide-dialog :is(.field-guide-dialog-header h2,.field-guide-details summary,.guide-card h3,.guide-note h3,.guide-shortcuts h3,.guide-troubleshooting h3,.guide-exercise .section-label,.guide-lead b) { color:var(--positive) !important; }
