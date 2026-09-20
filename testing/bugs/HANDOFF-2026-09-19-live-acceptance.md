@@ -24,6 +24,21 @@ summary `testing/reports/QA-RETEST-2026-09-19-6c5c475.md`):
 
 Each defect folder below now ends with a "Retest — 2026-09-19" section and an updated **Status** line.
 
+## Round-3 retest outcome — 2026-09-20, fix commit `0895d33`
+
+`7440f2f`, `5357c87` and `0895d33` were retested (packet `testing/live/RETEST-PACKET-2026-09-19-0895d33.md`, summary
+`testing/reports/QA-RETEST3-2026-09-20-0895d33.md`):
+
+- ✅ **D3 fixed** — empty-ground clicks clear the selection in both page states (`leave()` now nulls the runtime).
+- ✅ **D4 fixed** — the pause cue is back, and R1 stays fixed (guard mission M24-03; core tier 22/22).
+- ✅ **D16 fixed for data safety** — resuming a reference setup backs the user board up and the next load restores it.
+  Residual: the editor keeps showing the battle board until that reload.
+- ✅ **D10 guard passed** — the mid-battle reload path is unaffected by the `combat.ts` changes.
+- 🔴 **New regression R2** — the backup written by a setup resume is never cleared, so a later battle exit restores that
+  stale snapshot over newer board work (`BUG-20260920-0200-R2-…`). **This is the only open item.**
+
+**All 15 original defects (D1–D15) and R1 are now verified fixed.**
+
 ## Round-2 retest outcome — 2026-09-19, fix commit `2a7714a`
 
 `2a7714a` ("fix: close D3 D5 D8 and status regression") was retested the same day (packet

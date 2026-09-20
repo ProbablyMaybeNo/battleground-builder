@@ -1,0 +1,8 @@
+const L = ctx.live;
+if (!L.active || L.active.id !== 'M24-05') return { aborted: 'M24-05 not active' };
+L.assess(1, 'PASSED', 'With the Summed roll-over reference battle live (draft = the 18 × 18 battle board, backup = "QA D10 guard edited"), a page reload opened the board editor showing "QA D10 guard edited" (36 × 36, 14 structures, 6 elements, 5 markers) — identical to the pre-battle board — with the backup cleared and the status bar reading "Board loaded" (interaction 5). No prompt was needed.');
+L.assess(2, 'PASSED', 'After that reload, renaming the board "QA D10 guard after-reload edit", loading the reference battle and pressing "Back to board editor" returned exactly that edit (identical JSON), backup cleared (interaction 6).');
+L.assess(3, 'PASSED', 'Normal path (no reload): loading the reference battle and leaving restored R = "QA D10 guard reference" key-for-key with the backup removed (interaction 3), and the later rename "QA D10 guard edited" survived a further battle round trip exactly (interaction 4).');
+L.reviewErrors('Two warnings, "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", logged by three.js at the two page reloads — the known library deprecation, not application errors.');
+L.finishMission('PASSED', 'D10 guard PASSED on 0895d33: the mid-battle reload still restores the pre-battle editor board and clears the backup, edits made after a reload still survive, and the normal enter/leave path is still exact. The combat.ts changes for D3 (runtime cleared on leave) and D16 (protectEditorBoard) did not regress D10. Carried forward: editor board "QA D10 guard after-reload edit", no backup pending.');
+return L.data.batches[0].missions.find(x => x.id === 'M24-05').status;

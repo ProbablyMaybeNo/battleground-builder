@@ -5,7 +5,7 @@
 | **Defect** | **D16** — found during the D1–D15 retest, **outside** that scope |
 | **Found by** | Mission **M22-17** (board-safety probe, with a control), after the same loss occurred three times during **M22-09** |
 | **Severity** | **high** (data safety: the user's unsaved board is silently dropped from the editor draft) |
-| **Status** | 🔴 **OPEN** — confirmed by QA on 2026-09-19. **Pre-existing, not a regression:** reproduced on `7abdfb7` as well. |
+| **Status** | ✅ **RESOLVED for data safety** — fixed in `0895d33` (QA retest M24-04B, 2026-09-20); see **R2** for the regression its backup introduces, and one residual display gap |
 | **Commit** | Observed on `6c5c475`; the same path reproduces on `7abdfb7` (out-of-session probe, preview on port 5232) |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome, 1440×900, preview `http://127.0.0.1:5231`; comparison probe in headless Chrome against `http://127.0.0.1:5232` |
 | **Found** | 2026-09-19 15:25 PDT (22:25 UTC) |
@@ -72,3 +72,28 @@ later `leave()` finds no backup to restore.
   must still hold R, or offer a documented way to restore it.
 - The control must keep passing: a setup begun from the editor board leaves the board untouched.
 - D10's M22-10 checks must keep passing.
+
+---
+
+## Retest round 3 — 2026-09-20, against `0895d33`
+
+Retested on `0895d33` ("fix: preserve editor board when resuming setup", with `7440f2f` and `5357c87`) in the frozen worktree `Battleground-builder-retest-0895d33`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-0895d33.md`. Evidence: `retest3-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest3/report.json`.
+
+**Mission M24-04B — PASSED. The board is no longer lost.**
+
+- Board R = "QA D16 clean R" (36 × 36, 14 structures), no backup pending. **Resume current setup** on the reference
+  battle's setup loaded "Summed roll-over" (18 × 18) into the editor **and backed R up**
+  (`nexus.battle.editor-backup.v1` = "QA D16 clean R 36x36"). At `7abdfb7`/`6c5c475` nothing was backed up and R was gone.
+- "Back to board editor" left the 18 × 18 board in the editor with the backup pending, and a **page reload restored R
+  exactly** ("Board loaded"). The criterion's second branch — "or a backup exists to restore it" — is met.
+- Control: a setup begun from the editor board left the draft untouched through begin, leave, resume and leave.
+- Fix: `BattlePanel.restore()` and `resumeCurrent()` call `useCombat.protectEditorBoard()`.
+
+**Two caveats, both recorded rather than treated as this defect's failure:**
+
+1. **Residual display gap:** until the next page load the editor still shows the battle board, with no on-screen cue.
+2. 🔴 **New regression R2:** the backup written here is never cleared when the setup is left, so a later battle exit
+   restores that stale snapshot over newer work — see
+   `testing/bugs/BUG-20260920-0200-R2-stale-editor-backup-overwrites-newer-board/`.
+
+**Closed by QA**, with R2 raised.

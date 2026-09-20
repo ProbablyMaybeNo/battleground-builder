@@ -5,7 +5,7 @@
 | **Defect** | **D3** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M14-03A (Elevated deployment and live unit edits). The mission PASSED; D3 is logged separately** |
 | **Severity** | medium-low |
-| **Status** | 🟠 **PARTLY FIXED — still open** on `2a7714a`; the guard lapses once any battle has been run (QA retest M23-01, 2026-09-19) |
+| **Status** | ✅ **RESOLVED** — fixed in `0895d33`, verified by QA retest M24-01 on 2026-09-20 in both page states |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 14:53 PDT (2026-09-18 21:53 UTC) |
@@ -116,3 +116,24 @@ Retested on `2a7714a` ("fix: close D3 D5 D8 and status regression") in the froze
 - **Suggested direction:** clear `runtime` in `leave()`, or gate on the live battle's status (e.g. `runtime.status ===
   'playing'`) rather than on the presence of a runtime object.
 - Token clicks and live-battle selection remain correct.
+
+---
+
+## Retest round 3 — 2026-09-20, against `0895d33`
+
+Retested on `0895d33` ("fix: preserve editor board when resuming setup", with `7440f2f` and `5357c87`) in the frozen worktree `Battleground-builder-retest-0895d33`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-0895d33.md`. Evidence: `retest3-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest3/report.json`.
+
+**Mission M24-01 — PASSED. D3 is fixed.**
+
+- **State A, clean page session:** with a four-unit setup, clicking Alpha Leader's, Alpha Trooper's and Bravo Leader's
+  tokens selected each, and the following empty-ground clicks at cells 32,8 / 31,26 / 30,14 each **cleared** the
+  selection, still null 800 ms later.
+- **State B, the case that failed on `2a7714a`:** after a battle had been started and left in the same page session, the
+  resumed 8/8 setup opened with **no** unit auto-selected, and the same three empty-ground clicks cleared the selection
+  every time.
+- Token clicks still select their own unit (six in total), and live-battle selection is unchanged: Active unit
+  "Bravo Scout #8" at start, switching to "Alpha Leader #1" on a token click.
+- Fix: `combat.leave()` now sets `runtime: null` (success and error paths), so the `runtime && battleActive` guard no
+  longer lapses for the rest of the page session.
+
+**Closed by QA.**

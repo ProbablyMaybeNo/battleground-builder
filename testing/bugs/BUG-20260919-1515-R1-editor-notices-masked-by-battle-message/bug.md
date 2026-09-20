@@ -5,7 +5,7 @@
 | **Defect** | **R1** — a **new regression** introduced by `6c5c475` while fixing D4 |
 | **Found by** | Missions **M22-04** (check 3) and **M22-16** (regression probe) of the D1–D15 retest, plus the automated core tier **RUN-0011** |
 | **Severity** | **medium** (feedback loss: refused editor actions now give the user no reason at all) |
-| **Status** | ✅ **RESOLVED** — fixed in `2a7714a`, verified by QA retest M23-04 on 2026-09-19. **Its fix reopened D4** (see that report). |
+| **Status** | ✅ **RESOLVED** — fixed in `2a7714a`; re-verified as a guard on `0895d33` (QA retest M24-03, 2026-09-20) |
 | **Commit** | `6c5c475` ("fix: resolve live acceptance defects D1-D15"). Not present at `7abdfb7`. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome, 1440×900, production preview `http://127.0.0.1:5231` (frozen worktree `Battleground-builder-retest-6c5c475`) |
 | **Found** | 2026-09-19 15:15 PDT (22:15 UTC) |
@@ -113,3 +113,20 @@ Retested on `2a7714a` ("fix: close D3 D5 D8 and status regression") in the froze
   all — see `testing/bugs/BUG-20260918-1456-D4-pause-message-never-shown/`.
 
 **Closed by QA**, with D4 reopened.
+
+---
+
+## Retest round 3 — 2026-09-20, against `0895d33`
+
+Retested on `0895d33` ("fix: preserve editor board when resuming setup", with `7440f2f` and `5357c87`) in the frozen worktree `Battleground-builder-retest-0895d33`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-0895d33.md`. Evidence: `retest3-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest3/report.json`.
+
+**Mission M24-03 — PASSED. R1 stays fixed after the D4 change.**
+
+- Fresh profile: status bar "Workspace ready. Open Board to start a blank sector."; **Save board** → "Board saved in
+  this browser. Export JSON for a portable copy."; a refused overlapping build → **"Structures cannot overlap. Place
+  them edge to edge to join."**; a legal build → "Building 04 placed · 3 × 3″".
+- After a battle had run and been left: "Battle paused. Original editor board restored.", then the save notice for a
+  subsequent Save board.
+- The QA core tier stayed at **22/22** (`testing/reports/RUN-0013-0895d33.md`), BLD-002 and PER-001…003 passing.
+
+The new editor notification added for D4 did not reintroduce the masking.

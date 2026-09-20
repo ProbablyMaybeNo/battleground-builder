@@ -1,12 +1,13 @@
 {
   "runId": "RUN-0012",
-  "commit": "2a7714a9c3c5f5032cddd88a79e0bd16023ebcdb",
-  "finishedAt": "2026-09-19T23:26:36.482Z",
+  "commit": "0895d336c60778e5aee8eddf0398b520ddfb360e",
+  "finishedAt": "2026-09-20T01:47:58.168Z",
   "totals": {
     "total": 22,
     "PASS": 22,
     "FAIL": 0,
     "BLOCKED": 0,
     "SKIPPED": 0
-  }
+  },
+  "qaNote": "Core tier on 0895d33; the runner reused id RUN-0012, preserved as testing/reports/RUN-0013-0895d33.*"
 }

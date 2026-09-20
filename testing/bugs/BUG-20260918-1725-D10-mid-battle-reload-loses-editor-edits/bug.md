@@ -5,7 +5,7 @@
 | **Defect** | **D10** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M17-03 (Editor board safety around battles), check 2; S7 confirmed** |
 | **Severity** | **HIGH** (data safety) |
-| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`, verified by QA retest M22-10 on 2026-09-19 |
+| **Status** | ✅ **RESOLVED** — fixed in `6c5c475`; re-verified as a guard on `0895d33` (QA retest M24-05, 2026-09-20) |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 17:25 PDT (2026-09-19 00:25 UTC) |
@@ -99,3 +99,18 @@ Retested on `6c5c475` ("fix: resolve live acceptance defects D1-D15") in the fro
   see `testing/bugs/BUG-20260919-1525-D16-resume-reference-setup-loses-editor-board/` (pre-existing, also at `7abdfb7`).
 
 **Closed by QA.**
+
+---
+
+## Retest round 3 — 2026-09-20, against `0895d33`
+
+Retested on `0895d33` ("fix: preserve editor board when resuming setup", with `7440f2f` and `5357c87`) in the frozen worktree `Battleground-builder-retest-0895d33`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-0895d33.md`. Evidence: `retest3-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest3/report.json`.
+
+**Mission M24-05 — PASSED. D10 still holds after the D3 and D16 changes to `combat.ts`.**
+
+- With the reference battle live, a page reload opened the editor showing the pre-battle board
+  ("QA D10 guard edited", 36 × 36) — identical to before the battle — backup cleared, status "Board loaded".
+- An edit made after that reload survived the next battle round trip exactly.
+- The normal path is still exact: entering and leaving restored R key-for-key, and an edit survived a round trip.
+
+Note: the related stale-backup path is **R2**, which is a different sequence (a setup resume, not a reload).

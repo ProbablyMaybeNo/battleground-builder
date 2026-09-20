@@ -5,7 +5,7 @@
 | **Defect** | **D4** in the live acceptance campaign (retest queue in `testing/live/MISSION-PACKET-2026-09-15.md`, Final report) |
 | **Found by** | Mission **M14-04 (Setup files and leaving setup), check 3** |
 | **Severity** | low |
-| **Status** | 🔴 **REOPENED** — the D4 fix was reverted by `2a7714a` while fixing R1; QA retest M23-04 check 2 (2026-09-19) found no pause cue |
+| **Status** | ✅ **RESOLVED** — fixed in `0895d33`, verified by QA retest M24-02 on 2026-09-20 (and R1 stays fixed) |
 | **Commit** | `7abdfb7` (local `Testing` branch; not on `main`). `src/` is unchanged at `4f560ba`, so every line reference below is current. |
 | **Driver** | Project live harness `testing/live/session.mjs`, headed Google Chrome 153.0.8010.48, 1440×900, production preview `http://127.0.0.1:5231` |
 | **Found** | 2026-09-18 14:56 PDT (2026-09-18 21:56 UTC) |
@@ -111,3 +111,20 @@ Retested on `2a7714a` ("fix: close D3 D5 D8 and status regression") in the froze
 **Retest (QA, on the fixing commit):** deploy a setup, press Back to board editor, and confirm a visible pause cue; then
 confirm R1 stays fixed (Save board and a refused overlapping build still show their own notices) and the core tier stays
 at 22/22.
+
+---
+
+## Retest round 3 — 2026-09-20, against `0895d33`
+
+Retested on `0895d33` ("fix: preserve editor board when resuming setup", with `7440f2f` and `5357c87`) in the frozen worktree `Battleground-builder-retest-0895d33`, preview `127.0.0.1:5231`, visible Chrome at 1440×900, fresh profile. Packet: `testing/live/RETEST-PACKET-2026-09-19-0895d33.md`. Evidence: `retest3-2026-09-20/` in this folder and the ledger `testing/acceptance/2026-09-20-retest3/report.json`.
+
+**Mission M24-02 — PASSED. D4 is fixed, this time without reintroducing R1.**
+
+- With the setup deployed 8/8, "Back to board editor" showed **"Battle paused. Resume to continue deployment."** in the
+  status bar and in its title, and the phrase is present in the page text. Reopening the Battle panel still showed the
+  cue beside "Resume current setup".
+- "Resume current setup" restored the setup exactly: "Deploy · 8/8", status "Deployment resumed.", roster identical.
+- Fix: `BattleExit` calls `useEditor.notify('Battle paused. Resume to continue deployment.')` when leaving an active
+  setup, so the cue travels through the editor-notice channel that R1 restored — verified together in M24-03.
+
+**Closed by QA.**

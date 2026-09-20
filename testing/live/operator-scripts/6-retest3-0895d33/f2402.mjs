@@ -1,0 +1,7 @@
+const L = ctx.live;
+if (!L.active || L.active.id !== 'M24-02') return { aborted: 'M24-02 not active' };
+L.assess(1, 'PASSED', 'With the setup deployed 8/8, pressing "Back to board editor" showed "Battle paused. Resume to continue deployment." in the status bar (and in its title attribute), and the phrase appears in the page text (interaction 1). Reopening the Battle panel still showed that cue alongside the "Resume current setup" button (interaction 2). On 2a7714a this cue was absent — the status bar kept a stale editor notice. Fix: BattleExit now calls useEditor.notify(...) with the pause text when leaving an active setup, so the message travels through the editor notice channel that R1 restored.');
+L.assess(2, 'PASSED', '"Resume current setup" returned "BATTLE SETUP", "Deploy · 8/8", status "Deployment resumed.", and a roster identical entry-for-entry to the one before leaving (all 8 units at 22.5–28.5 × 19.5 / 21.5).');
+L.reviewErrors('No console, page or network diagnostics were recorded.');
+L.finishMission('PASSED', 'D4 FIXED again on 0895d33, this time without reintroducing R1: leaving a battle setup shows "Battle paused. Resume to continue deployment." in the status bar, and Resume current setup restores the setup exactly. M24-03 confirms editor notices still work in the same build. Carried forward: setup "QA D3 A" active at 8/8.');
+return L.data.batches[0].missions.find(x => x.id === 'M24-02').status;

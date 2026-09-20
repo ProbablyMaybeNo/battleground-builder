@@ -1,0 +1,2 @@
+# R2 diagnostics (missions M24-06, M24-04A, commit 0895d33)
+Only the known three.js THREE.Clock deprecation warning was logged.

@@ -1,0 +1,9 @@
+
+ RUN  v5.0.0 D:/AI-Workstation/Battleground-builder-retest-0895d33
+
+
+ Test Files  55 passed (55)
+      Tests  426 passed (426)
+   Start at  18:45:32
+   Duration  43.88s (tests 88%, transform 6%, import 6%)
+

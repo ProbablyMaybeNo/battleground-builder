@@ -1,0 +1,2 @@
+# R1 round-2 retest diagnostics (missions M24-03, commit 0895d33)
+No failed requests and no HTTP responses >= 400 were recorded.
