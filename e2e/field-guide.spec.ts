@@ -10,6 +10,12 @@ test('field guide keeps reference help separate from the start here walkthrough'
  await guide.getByRole('button',{name:'Start here'}).click();
  await expect(guide.getByText('FIRST FIVE MINUTES')).toBeVisible();
  await guide.getByRole('button',{name:'Guide reference'}).click();
+ await expect(guide.getByText('A reliable checkpoint')).toBeVisible();
+ await guide.locator('summary').filter({hasText:'Library and mechanics'}).click();
+ await expect(guide.getByText('A complete library pass')).toBeVisible();
+ await guide.locator('summary').filter({hasText:'Shortcuts, terms, and troubleshooting'}).click();
+ await expect(guide.getByText('AP · Action points')).toBeVisible();
+ await expect(guide.getByText('Troubleshooting checklist')).toBeVisible();
  await guide.locator('summary').filter({hasText:'Build, camera, and snapping'}).click();
  await guide.getByRole('button',{name:'Open Structures'}).click();
  await expect(page.locator('#workspace-panel-structures')).toBeVisible();
