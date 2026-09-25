@@ -18,6 +18,7 @@ describe('Gate', () => {
   it('queues beyond the limit and releases in order', async () => {
     const gate = new Gate({concurrency: 1, queueLimit: 4, queueTimeoutMs: 1000});
     const first = await gate.acquire();
+    /** @type {string[]} */
     const order = [];
     const second = gate.acquire().then(release => {
       order.push('second');
@@ -38,7 +39,7 @@ describe('Gate', () => {
     const gate = new Gate({concurrency: 1, queueLimit: 1, queueTimeoutMs: 1000});
     const held = await gate.acquire();
     const queued = gate.acquire();
-    await assert.rejects(gate.acquire(), error => error.code === 'BUSY');
+    await assert.rejects(gate.acquire(), error => /** @type {any} */ (error).code === 'BUSY');
     held();
     (await queued)();
   });
@@ -46,7 +47,7 @@ describe('Gate', () => {
   it('times out a waiter instead of holding a connection open forever', async () => {
     const gate = new Gate({concurrency: 1, queueLimit: 4, queueTimeoutMs: 30});
     const held = await gate.acquire();
-    await assert.rejects(gate.acquire(), error => error.code === 'BUSY');
+    await assert.rejects(gate.acquire(), error => /** @type {any} */ (error).code === 'BUSY');
     assert.equal(gate.queued, 0, 'timed-out waiter must leave the queue');
     held();
   });
@@ -58,14 +59,14 @@ describe('Gate', () => {
     const pending = gate.acquire(controller.signal);
     assert.equal(gate.queued, 1);
     controller.abort();
-    await assert.rejects(pending, error => error.code === 'ABORTED');
+    await assert.rejects(pending, error => /** @type {any} */ (error).code === 'ABORTED');
     assert.equal(gate.queued, 0);
     held();
   });
 
   it('refuses immediately when the signal is already aborted', async () => {
     const gate = new Gate({concurrency: 4, queueLimit: 4, queueTimeoutMs: 1000});
-    await assert.rejects(gate.acquire(AbortSignal.abort()), error => error.code === 'ABORTED');
+    await assert.rejects(gate.acquire(AbortSignal.abort()), error => /** @type {any} */ (error).code === 'ABORTED');
     assert.equal(gate.active, 0, 'an aborted request must not consume a slot');
   });
 
@@ -95,7 +96,7 @@ describe('Gate', () => {
     const held = await gate.acquire();
     const pending = gate.acquire();
     gate.drain();
-    await assert.rejects(pending, error => error.code === 'BUSY');
+    await assert.rejects(pending, error => /** @type {any} */ (error).code === 'BUSY');
     held();
   });
 });

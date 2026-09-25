@@ -136,7 +136,7 @@ describe('simulation API contract', () => {
 
   it('reports version without exposing configuration', async () => {
     const response = await fetch(`${ctx.base}/api/version`);
-    const body = await response.json();
+    const body = /** @type {any} */ (await response.json());
     assert.equal(response.status, 200);
     assert.equal(body.buildId, 'test');
     assert.equal(body.simulationEnabled, true);
@@ -197,7 +197,7 @@ describe('simulation API admission control', () => {
       const response = await post(ctx.base, 'check', sampleCheck());
       assert.equal(response.status, 503);
       assert.match(response.body.error, /switched off/i);
-      const version = await fetch(`${ctx.base}/api/version`).then(r => r.json());
+      const version = /** @type {any} */ (await fetch(`${ctx.base}/api/version`).then(r => r.json()));
       assert.equal(version.simulationEnabled, false);
     } finally {
       await ctx.close();

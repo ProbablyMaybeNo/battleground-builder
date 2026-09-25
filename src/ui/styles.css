@@ -3421,3 +3421,11 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 .guide-order span { color:#fff; background:transparent; border-color:#ffffff66; }
 .guide-order svg { color:#fff; }
 .field-guide-dialog .action { color:var(--positive) !important; border-color:var(--positive) !important; background:transparent !important; }
+
+/* Data and backups panel */
+.storage-banner { display:flex; gap:10px; align-items:flex-start; padding:11px 12px; margin-bottom:12px; border:1px solid var(--line); border-left:3px solid var(--secondary); background:#ffffff08; }
+.storage-banner svg { flex:none; margin-top:2px; color:var(--secondary); }
+.storage-banner b { display:block; margin-bottom:4px; }
+.storage-banner small { display:block; line-height:1.55; opacity:.85; }
+.confirm-block { padding:11px 12px; border:1px solid var(--negative); border-left:3px solid var(--negative); background:#ffffff08; }
+.confirm-block p { margin:0 0 10px; }

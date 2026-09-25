@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { type Board, type Structure, type Rect, type ElementKind, type StructureKind, type MarkerKind, type Element, type Marker, uid, emptyBoard, sampleBoard, makeStructure, placementError, inside, bounds, joinStructures, joinError, area, markerColors, markerNames, snapElement, interiorElement, elementFits, type Side, reconcileWallAttachments, groundLayer } from '../domain/model';
 import { DRAFT_KEY, SAVE_KEY, parseBoard } from '../domain/persistence';
 export type Mode = 'select' | 'build' | 'place' | 'element';
-export type Panel = 'board' | 'structures' | 'objects' | 'camera' | 'mechanics' | 'content' | 'battle' | 'help' | null;
+export type Panel = 'board' | 'structures' | 'objects' | 'camera' | 'mechanics' | 'content' | 'battle' | 'data' | 'help' | null;
 interface Editor {
   clipboard:BoardClipboard|null; copy:()=>void; cut:()=>void; paste:()=>void;
   board: Board; selected: string[]; mode: Mode; panel: Panel; buildType: StructureKind; markerType: MarkerKind; elementType: ElementKind; elementParent: string | null; elementFloor: number; elementPlacement: 'edge' | 'interior'; elementSide: Side; elementWidth: number; objectiveDiameter:number;
