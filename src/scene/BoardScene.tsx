@@ -235,12 +235,12 @@ function Scene() {
     {!battleActive&&<SelectionGuides/>}
     <DeploymentLayer/>
     <Phosphor/>
-    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={!cleanDisplay && !reducedMotion} dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI-0.001} minPolarAngle={0.001} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
+    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={!cleanDisplay && !reducedMotion} dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI-0.001} minPolarAngle={0.001} onStart={() => useEditor.setState({ cameraOrientation: 'iso' })} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
   </>;
 }
 function ViewCube() {
-  const view = useEditor(s => s.cameraView);
-  const choose = (next: CameraView) => useEditor.setState(s => ({ cameraView: next, cameraReset: s.cameraReset + 1 }));
+  const view = useEditor(s => s.cameraOrientation);
+  const choose = (next: CameraView) => useEditor.getState().setCameraView(next);
   const face = (next: CameraView, label: string) => <button type="button" className={view === next ? 'active' : ''} aria-pressed={view === next} aria-label={`View ${label}`} onClick={() => choose(next)}>{label}</button>;
   return <div className="view-cube" aria-label="Orientation views">
     <div className="view-cube-faces">{face('top','Top')}{face('front','Front')}{face('right','Right')}{face('back','Back')}{face('left','Left')}{face('bottom','Bottom')}</div>

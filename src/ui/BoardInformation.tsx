@@ -2,7 +2,7 @@ import {useEditor} from '../state/editor';
 import {useBattle} from '../state/battle';
 
 export default function BoardInformation() {
-  const board=useEditor(s=>s.board), view=useEditor(s=>s.cameraView), panel=useEditor(s=>s.panel), mode=useEditor(s=>s.mode);
+  const board=useEditor(s=>s.board), view=useEditor(s=>s.cameraOrientation), panel=useEditor(s=>s.panel), mode=useEditor(s=>s.mode);
   const battle=useBattle(s=>s.active);
   const empty=!board.structures.length&&!board.markers.length;
   return <>
