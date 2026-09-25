@@ -1,22 +1,43 @@
-# Render blueprint — staging and production.
+# Render blueprint — protected staging, and a production service that is also
+# protected until the owner deliberately opens it.
 #
-# NOT applied automatically. Creating these services is a billable action and
-# belongs to the account owner; see release/DEPLOYMENT.md before using this.
+# NOT applied automatically. Creating these services is billable and belongs to
+# the account owner; see release/DEPLOYMENT.md before using this.
 #
-# Both services are deliberately password-protected at first. Remove the
-# staging-style gate from production only as a deliberate launch step.
+# Checked against Render's blueprint reference on 2026-09-25:
+#   * `fromService.property` accepts only host | port | hostport | slug, so the
+#     earlier `property: commit` entry was invalid. It is not needed: Render
+#     sets RENDER_GIT_COMMIT itself and turns service environment variables into
+#     Docker build arguments, and the Dockerfile declares that ARG.
+#   * `autoDeploy` is deprecated in favour of `autoDeployTrigger`.
+#   * `plan` takes an instance-type name such as `starter` or `0.5c-512mb`;
+#     `0.5c-512mb` is stated explicitly because that is the tier the capacity
+#     figures in release/CAPACITY.md were measured against.
+#   * `region` accepts oregon | ohio | virginia | frankfurt | singapore.
 
 services:
   - type: web
     name: battleground-builder-staging
     runtime: docker
     dockerfilePath: ./Dockerfile
-    plan: starter
+    plan: 0.5c-512mb
     region: frankfurt
     branch: release/public-beta-prep
-    autoDeploy: false
+    # A push must never reach users without a person deciding.
+    autoDeployTrigger: "off"
+    # Deliberately /healthz, not /readyz: readiness starts a Python process, so
+    # pointing a restart-on-failure probe at it would turn a broken engine into
+    # a restart loop. /readyz is for alerting, and sits behind the access gate.
     healthCheckPath: /healthz
     envVars:
+      # Refuses to start without both credentials below, so a missing secret
+      # takes the service down rather than opening it to the public.
+      - key: ACCESS_MODE
+        value: protected
+      - key: BASIC_AUTH_USER
+        sync: false
+      - key: BASIC_AUTH_PASSWORD
+        sync: false
       - key: SIMULATION_CONCURRENCY
         value: "2"
       - key: SIMULATION_QUEUE_LIMIT
@@ -31,27 +52,30 @@ services:
         value: "true"
       - key: LOG_LEVEL
         value: "info"
-      # Set both in the dashboard, never here. Staging stays gated.
-      - key: BASIC_AUTH_USER
+      # Reaches the Docker build as a build argument and is baked into the
+      # bundle, so it must not be a secret. Leave unset until chosen.
+      - key: SUPPORT_CONTACT
         sync: false
-      - key: BASIC_AUTH_PASSWORD
-        sync: false
-      - key: GIT_COMMIT
-        fromService:
-          type: web
-          name: battleground-builder-staging
-          property: commit
 
   - type: web
     name: battleground-builder
     runtime: docker
     dockerfilePath: ./Dockerfile
-    plan: starter
+    plan: 0.5c-512mb
     region: frankfurt
     branch: main
-    autoDeploy: false
+    autoDeployTrigger: "off"
     healthCheckPath: /healthz
     envVars:
+      # Production stays gated too. Opening the beta is a deliberate change from
+      # protected to public with the credentials removed — never a side effect
+      # of a deploy or a missing secret.
+      - key: ACCESS_MODE
+        value: protected
+      - key: BASIC_AUTH_USER
+        sync: false
+      - key: BASIC_AUTH_PASSWORD
+        sync: false
       - key: SIMULATION_CONCURRENCY
         value: "2"
       - key: SIMULATION_QUEUE_LIMIT
@@ -66,13 +90,5 @@ services:
         value: "true"
       - key: LOG_LEVEL
         value: "info"
-      # Keep the gate on until the owner decides to open the beta.
-      - key: BASIC_AUTH_USER
+      - key: SUPPORT_CONTACT
         sync: false
-      - key: BASIC_AUTH_PASSWORD
-        sync: false
-      - key: GIT_COMMIT
-        fromService:
-          type: web
-          name: battleground-builder
-          property: commit

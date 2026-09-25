@@ -9,8 +9,20 @@
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 
+/**
+ * The commit this artifact was built from.
+ *
+ * `.git` is excluded from the Docker context, so a container build depends
+ * entirely on a build argument. Render turns its service environment variables
+ * into Docker build arguments, and sets RENDER_GIT_COMMIT itself, so declaring
+ * that ARG in the Dockerfile is enough there — no blueprint entry is needed,
+ * and none is possible: `fromService.property` does not support `commit`.
+ */
 function gitCommit() {
-  if (process.env.GIT_COMMIT) return process.env.GIT_COMMIT.slice(0, 40);
+  for (const name of ['GIT_COMMIT', 'RENDER_GIT_COMMIT', 'SOURCE_COMMIT']) {
+    const value = process.env[name];
+    if (value && value !== 'unknown') return value.slice(0, 40);
+  }
   try {
     return execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim();
   } catch {

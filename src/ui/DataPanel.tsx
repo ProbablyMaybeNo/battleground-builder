@@ -51,8 +51,13 @@ export default function DataPanel(){
   setPending(null);
   void run(async()=>{
    const report=await restoreWorkspaceBackup(parseWorkspaceBackup(raw));
-   const failed=report.skipped.length?` ${report.skipped.length} item(s) could not be written: ${report.skipped[0]}`:'';
-   return `Restored ${report.localKeys} settings and ${report.records} records. Reload the page to use them.${failed}`;
+   if(report.outcome==='restored'){
+    const removed=report.removedDatabases.length?` ${report.removedDatabases.length} store(s) not in the backup were removed.`:'';
+    return `Restored ${report.localKeys} settings and ${report.records} records.${removed} Reload the page to use them.`;
+   }
+   // A failed restore is never reported as a success, however partial.
+   if(report.outcome==='rolled-back')throw Error(`Restore failed and nothing was changed — ${report.rollback?.detail??'your previous data was kept.'} Reason: ${report.failures[0]}`);
+   throw Error(`Restore failed and could not be fully undone. ${report.rollback?.detail??''} Reason: ${report.failures[0]}. Do not close this tab: download a backup now if the Data panel still lists your work.`);
   });
  };
 
@@ -86,7 +91,8 @@ export default function DataPanel(){
   {pending===null
    ?<Action className="full" disabled={busy} onClick={()=>file.current?.click()}><Upload size={15}/>Restore from backup file</Action>
    :<div className="confirm-block" role="alertdialog" aria-label="Confirm restore">
-     <p><b>Restoring replaces everything currently in this browser.</b> Download a backup first if the current work matters.</p>
+     <p><b>Restoring replaces everything currently in this browser</b> — including boards and records this backup does not contain. Download a backup first if the current work matters.</p>
+     <p className="hint">If it fails part-way, your current data is put back and nothing is changed.</p>
      <div className="button-pair">
       <Action tone="negative" disabled={busy} onClick={confirmRestore}>Replace my data</Action>
       <Action disabled={busy} onClick={()=>{setPending(null);setNotice('Restore cancelled. Nothing was changed.');}}>Cancel</Action>

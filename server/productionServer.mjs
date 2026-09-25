@@ -14,6 +14,7 @@ import {timingSafeEqual} from 'node:crypto';
 import {loadConfig} from './config.mjs';
 import {createSimulationApi} from './simulationApi.mjs';
 import {killAllBridgeProcesses, runBridge} from './simulationRuntime.mjs';
+import {createReadiness} from './readiness.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(here, '..');
@@ -109,7 +110,7 @@ function sameSecret(a, b) {
 
 /** @param {import('node:http').IncomingMessage} req */
 function authorised(req) {
-  if (!config.basicAuthUser || !config.basicAuthPassword) return true;
+  if (config.accessMode !== 'protected') return true;
   const header = req.headers.authorization ?? '';
   if (!header.startsWith('Basic ')) return false;
   const [user, ...rest] = Buffer.from(header.slice(6), 'base64').toString('utf8').split(':');
@@ -225,6 +226,14 @@ async function serveStatic(req, res) {
 }
 
 /** @param {import('node:http').ServerResponse} res @param {number} status @param {string} message */
+/** @param {import('node:http').ServerResponse} res */
+function unauthorised(res) {
+  if (res.writableEnded) return;
+  res.writeHead(401, {'WWW-Authenticate': 'Basic realm="Battleground Builder", charset="UTF-8"', 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store'});
+  res.end('Authentication required.');
+}
+
+/** @param {import('node:http').ServerResponse} res @param {number} status @param {string} message */
 function plain(res, status, message) {
   if (res.writableEnded) return;
   res.writeHead(status, {'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store'});
@@ -238,17 +247,15 @@ function json(res, status, body, headers) {
   res.end(JSON.stringify(body));
 }
 
-/** Readiness is cached briefly: a probe must not itself become load. */
-let readiness = {at: 0, ok: false, detail: 'not checked'};
-async function checkReady() {
-  if (Date.now() - readiness.at < 10_000) return readiness;
-  const probe = await runBridge({operation: 'validate-board', body: {}, timeoutMs: Math.min(config.timeoutMs, 10_000)});
-  // A 400 proves the interpreter ran and rejected the empty body, which is the
-  // healthy answer here. 503 means the runtime itself is missing.
-  const ok = probe.status === 400 || probe.status === 200;
-  readiness = {at: Date.now(), ok, detail: ok ? 'python runtime responded' : `python runtime status ${probe.status}`};
-  return readiness;
-}
+/**
+ * Readiness shares the simulation gate, so a probe counts against the same
+ * concurrency limit as real work and concurrent probes collapse into one.
+ */
+const readiness = createReadiness({
+  gate: api.gate,
+  probe: () => runBridge({operation: 'validate-board', body: {}, timeoutMs: Math.min(config.timeoutMs, 10_000)}),
+  isEnabled: () => config.simulationEnabled,
+});
 
 let shuttingDown = false;
 
@@ -261,15 +268,20 @@ const server = createServer(async (req, res) => {
       json(res, shuttingDown ? 503 : 200, {status: shuttingDown ? 'shutting-down' : 'ok', uptimeSeconds: Math.round(process.uptime())});
       return;
     }
+    // /readyz starts Python, so it is not a free endpoint and sits behind the
+    // access gate. Platform health checks should point at /healthz.
+    if (path === '/readyz' && !authorised(req)) {
+      unauthorised(res);
+      return;
+    }
     if (path === '/readyz') {
-      const state = await checkReady();
-      json(res, state.ok && !shuttingDown ? 200 : 503, {status: state.ok && !shuttingDown ? 'ready' : 'not-ready', detail: state.detail, ...api.stats()});
+      const state = await readiness.check({shuttingDown});
+      json(res, state.ok ? 200 : 503, {status: state.ok ? 'ready' : 'not-ready', detail: state.detail, probed: state.probed, ...api.stats()});
       return;
     }
 
     if (!authorised(req)) {
-      res.writeHead(401, {'WWW-Authenticate': 'Basic realm="Battleground Builder", charset="UTF-8"', 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store'});
-      res.end('Authentication required.');
+      unauthorised(res);
       return;
     }
 
@@ -293,7 +305,9 @@ server.requestTimeout = Math.max(30_000, config.timeoutMs + 15_000);
 server.keepAliveTimeout = 65_000;
 
 server.listen(config.port, config.host, () => {
-  log({event: 'listening', port: config.port, host: config.host, concurrency: config.concurrency, queueLimit: config.queueLimit, simulationEnabled: config.simulationEnabled, staticRoot: DIST, ...buildInfo});
+  log({event: 'listening', port: config.port, host: config.host, accessMode: config.accessMode, concurrency: config.concurrency, queueLimit: config.queueLimit, simulationEnabled: config.simulationEnabled, staticRoot: DIST, ...buildInfo});
+  if (config.accessWarning) log({event: 'access-warning', message: config.accessWarning});
+  if (buildInfo.commit === 'unknown') log({event: 'build-warning', message: 'This build carries no commit identity. Pass GIT_COMMIT (or build on a platform that sets RENDER_GIT_COMMIT) so support can identify the release.'});
 });
 
 /** Stop taking work, let in-flight requests finish, then exit. */

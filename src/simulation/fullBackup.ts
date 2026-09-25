@@ -188,34 +188,110 @@ async function restoreDatabase(name:string,dump:DatabaseDump):Promise<number>{
  }finally{db.close();}
 }
 
-export interface RestoreReport {localKeys:number;databases:number;records:number;skipped:string[]}
+export type RestoreOutcome='restored'|'rolled-back'|'partial';
+export interface RestoreReport {
+ /** restored: everything applied. rolled-back: nothing changed. partial: the undo also failed. */
+ outcome:RestoreOutcome;
+ localKeys:number;databases:number;records:number;
+ /** Databases held here but absent from the backup, removed so "replace" is true. */
+ removedDatabases:string[];
+ failures:string[];
+ rollback?:{ok:boolean;detail:string};
+}
+
+function deleteDatabase(name:string):Promise<void>{
+ return new Promise(resolve=>{const request=indexedDB.deleteDatabase(name);request.onsuccess=()=>resolve();request.onerror=()=>resolve();request.onblocked=()=>resolve();});
+}
+
+/** Put the named databases back from a snapshot. Used only to undo a failed restore. */
+async function restoreDatabases(snapshot:WorkspaceBackup,names:string[]):Promise<{ok:boolean;detail:string}>{
+ const problems:string[]=[];
+ for(const name of new Set(names)){
+  const dump=snapshot.databases[name];
+  try{
+   if(dump)await restoreDatabase(name,dump);
+   else await deleteDatabase(name);
+  }catch(error){problems.push(`${name}: ${(error as Error).message}`);}
+ }
+ return problems.length
+  ?{ok:false,detail:`Your previous data could not be fully put back: ${problems[0]}`}
+  :{ok:true,detail:'Your previous data was put back unchanged.'};
+}
 
 /**
- * Replaces this browser's data with the backup. Every store is cleared first,
- * so a restore is a restore and not a merge with whatever was already here.
+ * Replaces this browser's data with the backup.
+ *
+ * A restore spans localStorage and several IndexedDB databases, so it cannot be
+ * one atomic transaction and this does not pretend otherwise. Instead it is
+ * ordered so the likely failures are survivable:
+ *
+ *   1. A rollback point is captured before anything is modified.
+ *   2. Databases are written before localStorage is touched at all. Database
+ *      work is where quota, version and "another tab has it open" failures
+ *      happen.
+ *   3. If any of that fails, the databases are put back from the rollback point
+ *      and localStorage is never touched, so the workspace is left as it was.
+ *   4. Only once every database is in place is localStorage replaced.
+ *
+ * `outcome` says which of those happened, so the caller can tell the user what
+ * actually occurred instead of a hopeful summary.
  */
 export async function restoreWorkspaceBackup(backup:WorkspaceBackup):Promise<RestoreReport>{
- const skipped:string[]=[];
+ const failures:string[]=[];
+ const snapshot=await collectWorkspaceBackup();
+
  let records=0,databases=0;
- // Databases first: if storage is full, the failure surfaces before the
- // smaller localStorage values have been replaced.
+ const written:string[]=[];
+ const removedDatabases:string[]=[];
+
+ // "Replace everything" has to mean it: a database this browser holds that the
+ // backup does not contain was created after the backup and must go too.
+ const incoming=new Set(Object.keys(backup.databases));
+ const surplus=Object.keys(snapshot.databases).filter(name=>!incoming.has(name));
+
  for(const [name,dump] of Object.entries(backup.databases)){
-  try{records+=await restoreDatabase(name,dump);databases++;}
-  catch(error){skipped.push(`${name}: ${(error as Error).message}`);}
+  try{records+=await restoreDatabase(name,dump);databases++;written.push(name);}
+  catch(error){failures.push(`${name}: ${(error as Error).message}`);break;}
  }
+ if(!failures.length){
+  for(const name of surplus){
+   try{await deleteDatabase(name);removedDatabases.push(name);}
+   catch(error){failures.push(`${name}: ${(error as Error).message}`);break;}
+  }
+ }
+
+ if(failures.length){
+  const rollback=await restoreDatabases(snapshot,[...written,...removedDatabases]);
+  return {outcome:rollback.ok?'rolled-back':'partial',localKeys:0,databases:0,records:0,removedDatabases:[],failures,rollback};
+ }
+
  let localKeys=0;
  if(typeof localStorage!=='undefined'){
+  const previous:Array<[string,string]>=[];
   for(let i=localStorage.length-1;i>=0;i--){
    const key=localStorage.key(i);
-   if(key?.startsWith(LOCAL_PREFIX))localStorage.removeItem(key);
+   if(!key?.startsWith(LOCAL_PREFIX))continue;
+   const value=localStorage.getItem(key);
+   if(value!==null)previous.push([key,value]);
+   localStorage.removeItem(key);
   }
-  for(const [key,value] of Object.entries(backup.local)){
-   try{localStorage.setItem(key,value);localKeys++;}
-   catch{skipped.push(`${key}: browser storage is full or blocked.`);}
+  try{
+   for(const [key,value] of Object.entries(backup.local)){localStorage.setItem(key,value);localKeys++;}
+  }catch(error){
+   // Storage filled part-way through. Put back what was there and undo the
+   // databases, so the user keeps the workspace they started with.
+   failures.push(`browser storage rejected a saved setting: ${(error as Error).message}`);
+   for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key?.startsWith(LOCAL_PREFIX))localStorage.removeItem(key);}
+   let restoredLocal=true;
+   try{for(const [key,value] of previous)localStorage.setItem(key,value);}catch{restoredLocal=false;}
+   const rollback=await restoreDatabases(snapshot,[...written,...removedDatabases]);
+   const ok=rollback.ok&&restoredLocal;
+   return {outcome:ok?'rolled-back':'partial',localKeys:0,databases:0,records:0,removedDatabases:[],failures,
+    rollback:{ok,detail:restoredLocal?rollback.detail:'Saved settings could not be put back.'}};
   }
  }
- if(skipped.length&&!localKeys&&!records)throw Error(`Nothing could be restored. ${skipped[0]}`);
- return {localKeys,databases,records,skipped};
+
+ return {outcome:'restored',localKeys,databases,records,removedDatabases,failures};
 }
 
 /** What this browser currently holds, for an honest "your data lives here" panel. */

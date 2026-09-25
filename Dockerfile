@@ -17,11 +17,20 @@ RUN npm ci
 
 COPY . .
 
-# Supplied by the deploy so the build carries a real commit without a .git dir.
+# Build-time inputs. `.git` is excluded from the context, so the commit can only
+# arrive as a build argument. Render converts a service's environment variables
+# into Docker build arguments and sets RENDER_GIT_COMMIT itself, so declaring it
+# here is what makes the deployed build identify its own revision.
+#
+# Nothing here may be a secret: build arguments can be read from the image.
 ARG GIT_COMMIT=unknown
-ARG SOURCE_DATE_EPOCH
+ARG RENDER_GIT_COMMIT=
+ARG SOURCE_DATE_EPOCH=
+ARG SUPPORT_CONTACT=
 ENV GIT_COMMIT=$GIT_COMMIT
+ENV RENDER_GIT_COMMIT=$RENDER_GIT_COMMIT
 ENV SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH
+ENV SUPPORT_CONTACT=$SUPPORT_CONTACT
 RUN npm run build
 
 
