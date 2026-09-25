@@ -1,0 +1,41 @@
+{
+  "target": "http://127.0.0.1:8100",
+  "operation": "check",
+  "payloadKb": 0.6,
+  "clients": 60,
+  "elapsedSeconds": 15.02,
+  "requests": 84869,
+  "successPerSecond": 0,
+  "totalPerSecond": 5650.62,
+  "latencyMs": {
+    "p50": 10.1,
+    "p90": 14.8,
+    "p99": 20.5,
+    "max": 80.9
+  },
+  "statuses": {
+    "429": 84869
+  },
+  "serverBefore": {
+    "status": "ready",
+    "detail": "python runtime responded",
+    "active": 0,
+    "queued": 0,
+    "peakActive": 4,
+    "peakQueued": 4,
+    "admitted": 1200,
+    "rejected": 0,
+    "simulationEnabled": true
+  },
+  "serverAfter": {
+    "status": "ready",
+    "detail": "python runtime responded",
+    "active": 0,
+    "queued": 0,
+    "peakActive": 4,
+    "peakQueued": 4,
+    "admitted": 1200,
+    "rejected": 0,
+    "simulationEnabled": true
+  }
+}

@@ -44,9 +44,10 @@ export function loadConfig(env = process.env) {
     // editor offline. The app keeps working for everything that is local.
     simulationEnabled: boolean(env, 'SIMULATION_ENABLED', true),
 
-    // Deliberately above what one browser can drive through the concurrency
-    // gate: the gate is the resource control, this only bounds the cost of a
-    // request flood. Set too low it throttles a legitimate simulation batch.
+    // A fairness share, not just abuse protection. Measured: the service does
+    // ~68 req/s at concurrency 2, so 1200/min gives one client roughly 30% of
+    // capacity. A heavy simulation batch WILL be throttled by this; that is
+    // intended, and the client backs off on 429 rather than failing the run.
     rateLimitMax: integer(env, 'RATE_LIMIT_MAX', 1_200, 0, 1_000_000),
     rateLimitWindowMs: integer(env, 'RATE_LIMIT_WINDOW_MS', 60_000, 1_000, 3_600_000),
     trustProxy: boolean(env, 'TRUST_PROXY', true),

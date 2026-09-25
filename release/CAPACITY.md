@@ -30,10 +30,27 @@ Operation `check`, 0.6 KB payload, all requests successful.
 | --- | --- | --- | --- | --- | --- | --- |
 | Host, Windows, Python 3.13 | 4 | 8 | **37.7 req/s** | 208 ms | 235 ms | 271 ms |
 | Container, `--cpus 0.5`, `--memory 512m` | 2 | 4 | **15.6 req/s** | 224 ms | 306 ms | 313 ms |
-| Container, unrestricted CPU (warm) | 2 | — | ~30 ms per check | — | — | — |
+| Container, unrestricted CPU, rate limit off | 2 | 8 | **68.1 req/s** | 117 ms | — | 132 ms |
 
 Docker Desktop's `--cpus` is not a hard guarantee, so treat the constrained row
 as indicative rather than exact.
+
+### The rate limit binds before the CPU does
+
+Measured on the release image with defaults: a single client is cut off at
+**exactly 1,200 successful requests per minute**, after which every further
+request is a 429. Raw capacity at the same concurrency is ~68 req/s (~4,080/min).
+
+So the default gives one client roughly **30% of the service's capacity**. This
+is a fairness policy, not only abuse protection, and it is worth being precise
+about: an earlier draft of this document claimed the limit sat above anything one
+browser could drive. Measurement disproved that, and the comments in
+`server/config.mjs` and `.env.example` were corrected to match.
+
+A large simulation batch **will** hit this limit. Because the client honours
+`Retry-After`, the batch slows down rather than failing — behaviour that did not
+exist before this release. If you would rather one user could saturate the
+service, raise `RATE_LIMIT_MAX`.
 
 ## Behaviour under overload
 
@@ -79,8 +96,9 @@ Consequences already handled:
 * The **client backs off** on 429/503 and honours `Retry-After`, so a busy
   service slows a batch down instead of failing it. Before this change a single
   429 failed the run outright.
-* The **rate limit default is 1,200/min**, deliberately above what one browser
-  can push through the gate. Set it lower and you throttle legitimate batches.
+* The **rate limit default is 1,200/min**, which one browser running a large
+  batch *will* reach. It caps a single client at roughly 30% of the service's
+  capacity, so one user cannot monopolise it. The batch slows; it does not fail.
 
 ## Recommended starting configuration
 
@@ -92,7 +110,7 @@ For a small free beta on a 0.5–1 CPU / 512 MB instance:
 | `SIMULATION_QUEUE_LIMIT` | `64` | Absorbs a burst; beyond it, fast 503 |
 | `SIMULATION_QUEUE_TIMEOUT_MS` | `10000` | Client retries rather than holding a socket |
 | `SIMULATION_TIMEOUT_MS` | `15000` | Unchanged from the original bridge |
-| `RATE_LIMIT_MAX` | `1200` per 60 s | Bounds flood cost without throttling one real user |
+| `RATE_LIMIT_MAX` | `1200` per 60 s | ~30% of capacity per client — a fairness share; a big batch will be throttled and will back off |
 
 **Concurrent users this supports is not a number I can give you honestly.** It
 depends entirely on how many run simulation batches rather than just editing
