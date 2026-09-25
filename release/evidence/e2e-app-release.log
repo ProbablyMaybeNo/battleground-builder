@@ -32,3 +32,1345 @@ Running 136 tests using 1 worker
   ✓   29 [app] › e2e\batch28-30.spec.ts:9:32 › pending objective, portable save, recovery and victory at 1440 (3.1s)
   ✓   30 [app] › e2e\batch28-30.spec.ts:9:32 › pending objective, portable save, recovery and victory at 1024 (3.3s)
   ✓   31 [app] › e2e\batch28-30.spec.ts:19:1 › database transaction keeps valid recovery after corruption, abort and records above quick-save quota (1.1s)
+  ✓   32 [app] › e2e\batch28-30.spec.ts:32:1 › scenario template export preserves authored base rules and starts a fresh battle (1.5s)
+  ✓   33 [app] › e2e\batch3.spec.ts:8:1 › spatial doorway movement, sight and saved interior position use the existing board (4.2s)
+  ✓   34 [app] › e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1024 (5.4s)
+  ✓   35 [app] › e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1440 (5.1s)
+  ✓   36 [app] › e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1024 (10.8s)
+  ✓   37 [app] › e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1440 (11.0s)
+  ✓   38 [app] › e2e\batch32-33.spec.ts:21:1 › durable transactions reject stale writers and corruption and preserve atomic journals (1.2s)
+  ✓   39 [app] › e2e\batch32-33.spec.ts:36:1 › seeded worker batches agree across concurrency and with interactive engine commands (3.3s)
+  ✓   40 [app] › e2e\batch32-33.spec.ts:49:1 › abrupt page restart resumes the last action once and keeps its full journal (2.2s)
+  ✓   41 [app] › e2e\batch32-33.spec.ts:62:1 › mixed failed, capped and complete runs retain outcomes and retry only unfinished work (31.2s)
+  ✘   42 [app] › e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1024 (2.0m)
+  ✓   43 [app] › e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1440 (8.6s)
+  ✓   44 [app] › e2e\batch34-36.spec.ts:29:1 › archive round trip preserves replay, refuses duplicates and corruption atomically (1.6s)
+  ✓   45 [app] › e2e\batch4.spec.ts:6:1 › authored live effects and status duration survive battle save and turns (2.7s)
+  ✓   46 [app] › e2e\batch4.spec.ts:15:1 › play both teams through hacking, attacks, pause/save/resume and elimination victory (5.5s)
+  ✓   47 [app] › e2e\batch4.spec.ts:32:1 › configured objective victory, legal movement and invalid manual input are usable at compact width (1.8s)
+  ✓   48 [app] › e2e\batch5.spec.ts:5:1 › authored battle uses its selected turn structure (1.4s)
+  ✓   49 [app] › e2e\batch5.spec.ts:14:69 › alternating-unit selection, action lock, round transition and exact resume (3.8s)
+  ✓   50 [app] › e2e\batch5.spec.ts:14:69 › alternating-squad selection, action lock, round transition and exact resume (3.3s)
+  ✓   51 [app] › e2e\batch6.spec.ts:5:56 › action economy authored and resumed in team (3.9s)
+  ✓   52 [app] › e2e\batch6.spec.ts:5:56 › action economy authored and resumed in alternating-unit (3.8s)
+  ✓   53 [app] › e2e\batch7.spec.ts:6:54 › initiative highest authors, orders and resumes on the existing board (4.2s)
+  ✓   54 [app] › e2e\batch7.spec.ts:6:54 › initiative lowest authors, orders and resumes on the existing board (4.2s)
+  ✘   55 [app] › e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload (2.0m)
+  ✘   56 [app] › e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload (2.0m)
+  ✓   57 [app] › e2e\batch8.spec.ts:37:1 › deployment return button exits directly and preserves setup for resume (2.0s)
+  ✓   58 [app] › e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1440 (3.6s)
+  ✘   59 [app] › e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1024 (2.0m)
+  ✓   60 [app] › e2e\clear-board.spec.ts:3:1 › clear board preserves settings and supports undo, redo and reload (2.2s)
+  ✓   61 [app] › e2e\clipboard.spec.ts:3:1 › structure keyboard clipboard includes children, undo, repeated paste and text-field isolation (1.4s)
+  ✓   62 [app] › e2e\content.spec.ts:3:1 › custom stats, units and teams save and reload without changing the board (3.7s)
+  ✓   63 [app] › e2e\content.spec.ts:36:1 › closed draft can be resumed and invalid save/import preserves saved library (2.2s)
+  ✓   64 [app] › e2e\deployment.spec.ts:12:1 › teams deploy on the existing board and save independent live values (3.4s)
+  ✓   65 [app] › e2e\display.spec.ts:2:1 › terminal display settings persist without modifying board data (2.5s)
+  ✓   66 [app] › e2e\duplication.spec.ts:4:1 › duplicates equipped units, teams and equipment without sharing editable data (5.5s)
+  ✓   67 [app] › e2e\element-save.spec.ts:3:1 › element Save finishes editing and Cancel discards only the placement preview (3.4s)
+  ✓   68 [app] › e2e\equipment.spec.ts:3:1 › equipment authoring, unit loadouts and referenced deletion protection persist (3.2s)
+  ✓   69 [app] › e2e\extended.spec.ts:10:1 › floor targeting, type defaults, child resizing, and laptop layout (2.2s)
+Dense board: 100 structures, 20 elements, 20 markers; median frame 16.7ms, p95 16.8ms
+  ✓   70 [app] › e2e\extended.spec.ts:42:1 › dense board remains editable and preserves imported domain data (3.6s)
+  ✓   71 [app] › e2e\field-guide.spec.ts:3:1 › field guide keeps reference help separate from the start here walkthrough (1.3s)
+  ✓   72 [app] › e2e\interior-snapping.spec.ts:3:1 › live wall length, boundary snapping and attached interior openings (2.7s)
+  ✓   73 [app] › e2e\interior.spec.ts:3:1 › interior preview, floor cutaway, rotation, selection and persistence (3.4s)
+  ✓   74 [app] › e2e\marquee.spec.ts:3:1 › live box selection, shift add, cancel and join with children preserved (2.5s)
+  ✓   75 [app] › e2e\mechanics.spec.ts:3:1 › mechanics save, repeat, reload and export on the original board (3.1s)
+  ✓   76 [app] › e2e\mechanics.spec.ts:20:1 › pool and opposed controls remain usable at compact desktop width (1.8s)
+  ✓   77 [app] › e2e\mechanics.spec.ts:32:1 › duplicated mechanic saves independently of its original (2.1s)
+  ✓   78 [app] › e2e\orbit.spec.ts:14:1 › orbit keeps board center fixed before and after panning, presets and Build mode (3.1s)
+  ✘   79 [app] › e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1440 (7.5s)
+  ✘   80 [app] › e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1024 (7.6s)
+  ✘   81 [app] › e2e\phase1.spec.ts:6:1 › complete board workflow, persisted domain data and input separation (9.6s)
+  ✓   82 [app] › e2e\phase2-acceptance.spec.ts:57:1 › authors and plays the three reference systems through the Phase 2 browser matrix (6.1s)
+  ✓   83 [app] › e2e\phase2-acceptance.spec.ts:123:1 › captures fresh 50-unit/25-structure and 100-unit/100-structure browser performance evidence (7.5s)
+  ✘   84 [app] › e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state (8.9s)
+  ✓   85 [app] › e2e\phase2-reference-integration.spec.ts:2:85 › reference summed-roll-over resolves real Python checks and portable manual commands (2.1s)
+  ✓   86 [app] › e2e\phase2-reference-integration.spec.ts:2:85 › reference success-pool resolves real Python checks and portable manual commands (2.0s)
+  ✓   87 [app] › e2e\phase2-reference-integration.spec.ts:2:85 › reference opposed-roll-under resolves real Python checks and portable manual commands (1.9s)
+  ✓   88 [app] › e2e\phase3-examples.spec.ts:2:76 › load and complete the Summed roll-over reference from the interface (50.8s)
+  ✓   89 [app] › e2e\phase3-examples.spec.ts:2:76 › load and complete the Success pool reference from the interface (4.3s)
+  ✓   90 [app] › e2e\phase3-examples.spec.ts:2:76 › load and complete the Opposed roll-under reference from the interface (2.7s)
+  ✓   91 [app] › e2e\phase3-input.spec.ts:5:28 › release editor input response with 8 structures (1.9s)
+  ✓   92 [app] › e2e\phase3-input.spec.ts:5:28 › release editor input response with 100 structures (2.2s)
+  ✓   93 [app] › e2e\phase3-performance.spec.ts:4:1 › large recorded replay and comparison stay within release budgets (6.9s)
+  ✓   94 [app] › e2e\phase3-performance.spec.ts:17:85 › release summed-roll-over real automated commands match manual execution and replay (48.0s)
+  ✓   95 [app] › e2e\phase3-performance.spec.ts:17:85 › release success-pool real automated commands match manual execution and replay (3.2s)
+  ✓   96 [app] › e2e\phase3-performance.spec.ts:17:85 › release opposed-roll-under real automated commands match manual execution and replay (1.3s)
+  ✓   97 [app] › e2e\phase3-restore.spec.ts:6:1 › loading a different portable battle clears targets from the previous game (1.9s)
+  ✓   98 [app] › e2e\phase3-restore.spec.ts:22:1 › eliminating the selected enemy keeps the battle controls usable (1.5s)
+  ✘   99 [app] › e2e\polish.spec.ts:3:32 › final panel review at 1440 (2.0m)
+  ✘  100 [app] › e2e\polish.spec.ts:3:32 › final panel review at 1024 (2.0m)
+  ✘  101 [app] › e2e\polish.spec.ts:23:32 › element and marker panels at 1440 (2.2s)
+  ✘  102 [app] › e2e\polish.spec.ts:23:32 › element and marker panels at 1024 (2.2s)
+  ✘  103 [app] › e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1440 (6.9s)
+  ✘  104 [app] › e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1024 (6.9s)
+  ✓  105 [app] › e2e\selection.spec.ts:2:1 › click a structure directly after building without switching tools (2.5s)
+  ✓  106 [app] › e2e\statBindings.spec.ts:4:1 › stat checks include equipment and repeat original values after library edits (2.2s)
+  ✓  107 [app] › e2e\terrain-rules.spec.ts:3:1 › hover labels, anchored controls, objective diameter and layered terrain (2.4s)
+  ✓  108 [app] › e2e\terrain.spec.ts:2:1 › expanded terrain catalog places, counts, and reloads all requested categories (3.7s)
+  ✓  109 [app] › e2e\ui-audit-closure.spec.ts:5:1 › panel keyboard order, Escape, disclosure and scroll position survive navigation (1.2s)
+  ✓  110 [app] › e2e\ui-audit-closure.spec.ts:22:1 › compact selection handoff preserves selected objects and avoids competing panels (1.2s)
+  ✘  111 [app] › e2e\ui-audit-closure.spec.ts:34:1 › empty board guidance and compact information expose direct next actions (6.2s)
+  ✓  112 [app] › e2e\ui-audit-closure.spec.ts:45:1 › many structures retain readable names, selection and list position (1.8s)
+  ✘  113 [app] › e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in clean display (2.2m)
+  ✘  114 [app] › e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in maximum glow display (2.2m)
+  ✓  115 [app] › e2e\ui-authoring-accessibility.spec.ts:3:1 › all Library editors announce failed saves, keep drafts and recover without changing the board (3.8s)
+  ✓  116 [app] › e2e\ui-authoring-accessibility.spec.ts:28:1 › Library dialogs retain drafts, isolate shortcuts and wrap focus at a narrow viewport (2.4s)
+  ✓  117 [app] › e2e\ui-authoring-accessibility.spec.ts:46:1 › Mechanics failed saves announce the error and retain the editable draft (1.2s)
+  ✓  118 [app] › e2e\ui-declutter.spec.ts:3:1 › interface uses the loaded font, black surfaces and consistent action semantics (1.8s)
+  ✘  119 [app] › e2e\ui-declutter.spec.ts:27:1 › secondary tools stay discoverable while main tasks remain concise (6.5s)
+  ✓  120 [app] › e2e\ui-declutter.spec.ts:41:1 › long names wrap while editing and resize without losing the draft (1.5s)
+  ✓  121 [app] › e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 1440 (2.0s)
+  ✓  122 [app] › e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 1024 (2.1s)
+  ✓  123 [app] › e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 768 (2.0s)
+  ✓  124 [app] › e2e\ui-density.spec.ts:7:1 › compact library preserves CRUD, search, draft focus and responsive readability (3.8s)
+  ✓  125 [app] › e2e\ui-density.spec.ts:31:1 › separate mechanic and battle views keep drafts and distinct rule editor identities (2.2s)
+  ✓  126 [app] › e2e\ui-library-stress.spec.ts:57:1 › large library supports long-name search and stays within 1024px panel width (1.9s)
+  ✓  127 [app] › e2e\ui-library-stress.spec.ts:74:1 › large stat lists remain editable inside the Unit dialog at compact width (2.5s)
+  ✓  128 [app] › e2e\ui-library-stress.spec.ts:89:1 › each content kind opens an authoring dialog and closes with Escape at 1024px (3.0s)
+  ✓  129 [app] › e2e\ui-motion-and-log.spec.ts:18:1 › camera settles immediately with clean display or live OS reduced motion (2.4s)
+  ✓  130 [app] › e2e\ui-motion-and-log.spec.ts:35:1 › large battle log is searchable, retains its position and keeps progress visible (2.4s)
+  ✘  131 [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1440x900 (7.7s)
+  ✘  132 [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x720 (7.8s)
+  ✘  133 [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x600 (7.8s)
+  ✘  134 [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x480 (7.8s)
+  ✘  135 [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x480 (7.7s)
+  ✘  136 [app] › e2e\ui-workspace-chrome.spec.ts:40:1 › sidebar keyboard navigation does not modify selected board objects (6.5s)
+
+
+  1) [app] › e2e\batch11-18-complete.spec.ts:21:1 › authors, duplicates, exports and persists the complete advanced package 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: page.goto: Test timeout of 120000ms exceeded.
+    Call log:
+      - navigating to "http://127.0.0.1:5173/", waiting until "load"
+
+
+       5 |
+       6 | async function importExample(page: Page, name = 'batch-11-18.json') {
+    >  7 |   await page.goto('/');
+         |              ^
+       8 |   await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
+       9 |   await page.getByLabel('Import battle setup', { exact: true }).setInputFiles({
+      10 |     name,
+        at importExample (D:\AI-Workstation\Battleground-builder-release\e2e\batch11-18-complete.spec.ts:7:14)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch11-18-complete.spec.ts:24:9
+
+    Error Context: test-results\batch11-18-complete-author-1c60f-e-complete-advanced-package-app\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch11-18-complete-author-1c60f-e-complete-advanced-package-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch11-18-complete-author-1c60f-e-complete-advanced-package-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [app] › e2e\batch2.spec.ts:7:1 › Batch 2 authored critical rule is repeatable, saved, and isolated from the board 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: page.reload: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for navigation until "load"
+        - navigated to "http://127.0.0.1:5173/"
+
+
+      29 |  const first=await result.innerText();await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Advanced',exact:true}).click();await p.locator('summary').filter({hasText:'Sandbox state'}).click();await fill('Actor Aim','0');await fill('Elapsed ticks','20');await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Repeat saved test',exact:true}).click();await expect(p.locator('p[role=status]')).toContainText('original board and seed');expect(await result.innerText()).toBe(first);await p.getByRole('button',{name:'Close Test mechanic'}).click();
+      30 |  await p.getByRole('button',{name:'Repeat saved test',exact:true}).click();await expect(p.getByText('Saved test repeated with its original board and seed.')).toBeVisible();
+    > 31 |  await p.reload();await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();await p.locator('.mechanic-library-row').filter({hasText:'Critical sandbox'}).getByRole('button',{name:'Edit',exact:true}).click();await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Advanced',exact:true}).click();await expect(p.getByLabel('Custom numeric faces (comma separated)')).toHaveValue('6, 6');
+         |          ^
+      32 |  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);expect(errors).toEqual([]);
+      33 |  await p.setViewportSize({width:1024,height:800});await p.locator('.side-panel .panel-content').scrollIntoViewIfNeeded();expect(await p.locator('.side-panel .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);await p.screenshot({path:'verification/batch2-rules.png'});
+      34 | });
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch2.spec.ts:31:10
+
+    Error Context: test-results\batch2-Batch-2-authored-cr-80121-and-isolated-from-the-board-app\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch2-Batch-2-authored-cr-80121-and-isolated-from-the-board-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch2-Batch-2-authored-cr-80121-and-isolated-from-the-board-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [app] › e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1440 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: page.reload: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for navigation until "load"
+        - navigated to "http://127.0.0.1:5173/"
+
+
+      49 |   expect(deployed.phase2.reserves[setup.units[1].id]).toMatchObject({arrived:true,undeployed:false});
+      50 |   expect(deployed.setup.board).toEqual(setup.board);
+    > 51 |   await page.reload();await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+         |              ^
+      52 |   await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button',{name:'Load saved battle',exact:true}).click();
+      53 |   await expect(reserve.getByLabel('Reserve unit',{exact:true})).toHaveValue(setup.units[2].id);
+      54 |   await page.getByRole('button',{name:'Pause',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch26.spec.ts:51:14
+
+    Error Context: test-results\batch26-reserve-preview-ow-b598b-ry-reload-and-reset-at-1440-app\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch26-reserve-preview-ow-b598b-ry-reload-and-reset-at-1440-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch26-reserve-preview-ow-b598b-ry-reload-and-reset-at-1440-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [app] › e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1024 
+
+    Test timeout of 120000ms exceeded while setting up "context".
+
+    Error: browser.newContext: Test ended.
+    Browser logs:
+
+    <launching> C:\Program Files\Google\Chrome\Application\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\Admin\AppData\Local\Temp\playwright_chromiumdev_profile-hxJiya --remote-debugging-pipe --no-startup-window
+    <launched> pid=46456
+    [pid=46456][err] [46456:59948:0925/001106.649:ERROR:content\browser\gpu\gpu_process_host.cc:1130] GPU process exited unexpectedly: exit_code=34
+    [pid=46456][err] [46456:16200:0925/001126.472:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+    [pid=46456][err] [46456:16200:0925/001153.360:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+    [pid=46456] <gracefully close start>
+    [pid=46456] <kill>
+    [pid=46456] <will force kill>
+    [pid=46456] taskkill stdout: SUCCESS: The process with PID 34080 (child process of PID 46456) has been terminated.
+    SUCCESS: The process with PID 23904 (child process of PID 46456) has been terminated.
+    SUCCESS: The process with PID 54360 (child process of PID 46456) has been terminated.
+    SUCCESS: The process with PID 46456 (child process of PID 70060) has been terminated.
+
+
+    Error Context: test-results\batch34-36-recorded-replay-4b15c-riment-user-journey-at-1024-app\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch34-36-recorded-replay-4b15c-riment-user-journey-at-1024-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch34-36-recorded-replay-4b15c-riment-user-journey-at-1024-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [app] › e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload ─────
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Resume battle', exact: true })
+
+
+      24 |  const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
+      25 |  await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+    > 26 |  await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
+         |                                                                ^
+      27 |  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
+      28 |  await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+      29 |  await p.getByRole('button',{name:'Resume',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch8.spec.ts:26:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [app] › e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload ──
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Resume battle', exact: true })
+
+
+      24 |  const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
+      25 |  await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+    > 26 |  await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
+         |                                                                ^
+      27 |  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
+      28 |  await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+      29 |  await p.getByRole('button',{name:'Resume',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch8.spec.ts:26:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [app] › e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1024 ─────────────
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Toggle Battle panel' })
+
+
+      22 |  const spent=await save();expect(spent.setup.units.find(u=>u.id===actor.id)!.stats.energy).toBe(1);expect(spent.actions[actor.id]).toBe(initial.actions[actor.id]-1);
+      23 |  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
+    > 24 |  await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+         |                                                                            ^
+      25 |  await p.getByRole('button',{name:'Resume',exact:true}).click();await p.getByLabel('Active unit',{exact:true}).selectOption(actor.id);
+      26 |  await p.locator('summary').filter({hasText:'Action costs'}).click();await p.getByRole('region',{name:'Unit resources'}).scrollIntoViewIfNeeded();
+      27 |  await p.screenshot({path:`verification/batch9-live-${width}.png`});expect(errors).toEqual([]);
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch9.spec.ts:24:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch9-resource-authoring-spending-and-reload-at-1024-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch9-resource-authoring-spending-and-reload-at-1024-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch9-resource-authoring-spending-and-reload-at-1024-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch9-resource-authoring-spending-and-reload-at-1024-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [app] › e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1440 ───────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel .panel-content')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel .panel-content') with timeout 5000ms
+      - waiting for locator('.side-panel .panel-content')
+
+
+      4 |  for(const name of ['Board','Structures','Objects','Camera','Mechanics','Library','Battle','Field guide']){
+      5 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();
+    > 6 |   const panel=p.locator('.side-panel .panel-content');await expect(panel).toBeVisible();expect(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        |                                                                           ^
+      7 |   await p.screenshot({animations:'disabled',path:`verification/overview-${width}-${name.replace(' ','-')}.png`});
+      8 |  }
+      9 |  await p.getByRole('button',{name:'Toggle Library panel',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\panelOverview.spec.ts:6:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\panelOverview-all-menu-overviews-at-1440-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\panelOverview-all-menu-overviews-at-1440-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\panelOverview-all-menu-overviews-at-1440-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\panelOverview-all-menu-overviews-at-1440-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [app] › e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1024 ───────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel .panel-content')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel .panel-content') with timeout 5000ms
+      - waiting for locator('.side-panel .panel-content')
+
+
+      4 |  for(const name of ['Board','Structures','Objects','Camera','Mechanics','Library','Battle','Field guide']){
+      5 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();
+    > 6 |   const panel=p.locator('.side-panel .panel-content');await expect(panel).toBeVisible();expect(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        |                                                                           ^
+      7 |   await p.screenshot({animations:'disabled',path:`verification/overview-${width}-${name.replace(' ','-')}.png`});
+      8 |  }
+      9 |  await p.getByRole('button',{name:'Toggle Library panel',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\panelOverview.spec.ts:6:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\panelOverview-all-menu-overviews-at-1024-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\panelOverview-all-menu-overviews-at-1024-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\panelOverview-all-menu-overviews-at-1024-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\panelOverview-all-menu-overviews-at-1024-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [app] › e2e\phase1.spec.ts:6:1 › complete board workflow, persisted domain data and input separation 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByRole('spinbutton', { name: 'Position X', exact: true })
+    Expected: "2"
+    Received: "35"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByRole('spinbutton', { name: 'Position X', exact: true }) with timeout 5000ms
+      - waiting for getByRole('spinbutton', { name: 'Position X', exact: true })
+        14 × locator resolved to <input min="0" max="36" step="1" value="35" type="number" aria-label="Position X"/>
+           - unexpected value "35"
+
+
+      20 |   expect((await data(p)).structures).toHaveLength(5);
+      21 |   await p.getByRole('button',{name:'Select V',exact:true}).click();await p.mouse.click(530,251);
+    > 22 |   await field(p,'Position X','35');await expect(p.getByRole('spinbutton',{name:'Position X',exact:true})).toHaveValue('2');
+         |                                                                                                           ^
+      23 |   await field(p,'Footprint width','7');await p.getByRole('button',{name:'Increase floors',exact:true}).click();
+      24 |   await p.getByLabel('Structure color',{exact:true}).fill('#b088cc');await p.getByRole('slider',{name:'Opacity'}).fill('55');
+      25 |   expect((await data(p)).structures[0]).toMatchObject({floors:2,height:6,color:'#b088cc',opacity:.55});
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase1.spec.ts:22:107
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase1-complete-board-work-0f1a6-n-data-and-input-separation-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase1-complete-board-work-0f1a6-n-data-and-input-separation-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase1-complete-board-work-0f1a6-n-data-and-input-separation-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase1-complete-board-work-0f1a6-n-data-and-input-separation-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [app] › e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 200
+    Received:    248
+
+      146 |  for(let index=0;index<20;index++){const x=page.getByLabel('Destination X',{exact:true});await x.fill(index%2?'56':'55');await x.press('Tab');await page.getByRole('button',{name:'Preview move',exact:true}).click();await page.getByRole('button',{name:'Commit move',exact:true}).click();}
+      147 |  await page.getByRole('button',{name:'Save',exact:true}).click();const result=await page.evaluate(()=>({longTasks:(window as unknown as {phase2LongTasks:number[]}).phase2LongTasks,inputDurations:(window as unknown as {phase3InputDurations:number[]}).phase3InputDurations,saved:JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!)}));
+    > 148 |  expect(result.saved.actions[setup.units[0].id]).toBe(20);expect(result.saved.setup.units[0].position).toEqual({x:56,y:56,z:0});await writeFile(info.outputPath('sustained-input.json'),JSON.stringify({actions:20,units:50,structures:25,inputDurations:result.inputDurations,inputP95Ms:[...(result.inputDurations??[])].sort((a,b)=>a-b)[Math.floor((result.inputDurations?.length??0)*.95)]??0,longTasks:result.longTasks,maxLongTaskMs:Math.max(0,...result.longTasks)},null,2));expect(Math.max(0,...result.longTasks)).toBeLessThanOrEqual(200);
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+      149 | });
+      150 |
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase2-acceptance.spec.ts:148:511
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [app] › e2e\polish.spec.ts:3:32 › final panel review at 1440 ─────────────────────────────────
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1440-board-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1440-structures-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1440-objects-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1440-camera-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1440-display-controls-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:13:102
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1440-field-guide-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.evaluate: Test ended.
+    Call log:
+      - waiting for locator('.side-panel .panel-content')
+
+
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+    > 12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+         |                                                                              ^
+      13 |   if(name==='Camera'){await p.getByRole('switch',{name:/Selection guides/}).scrollIntoViewIfNeeded();await shot('display-controls');}
+      14 |  }
+      15 |  await p.getByRole('button',{name:'Toggle Structures panel',exact:true}).click();await p.getByRole('button',{name:/On board/}).click();await p.getByRole('button',{name:/Communications and Operations/}).click();await p.getByRole('button',{name:'Close Structures',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:12:78
+
+    attachment #1: 1440-board (image/png) ──────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-board-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1440-app\1440-board-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: 1440-structures (image/png) ─────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-structures-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1440-app\1440-structures-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: 1440-objects (image/png) ────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-objects-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1440-app\1440-objects-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: 1440-camera (image/png) ─────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-camera-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1440-app\1440-camera-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: 1440-display-controls (image/png) ───────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-display-controls-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1440-app\1440-display-controls-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #6: 1440-field-guide (image/png) ────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-field-guide-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1440-app\1440-field-guide-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #7: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\polish-final-panel-review-at-1440-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\polish-final-panel-review-at-1440-app\error-context.md
+
+    attachment #9: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\polish-final-panel-review-at-1440-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\polish-final-panel-review-at-1440-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [app] › e2e\polish.spec.ts:3:32 › final panel review at 1024 ─────────────────────────────────
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1024-board-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1024-structures-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1024-objects-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1024-camera-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1024-display-controls-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:13:102
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1024-field-guide-app-win32.png, writing actual.
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:104)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.evaluate: Test ended.
+    Call log:
+      - waiting for locator('.side-panel .panel-content')
+
+
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+    > 12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+         |                                                                              ^
+      13 |   if(name==='Camera'){await p.getByRole('switch',{name:/Selection guides/}).scrollIntoViewIfNeeded();await shot('display-controls');}
+      14 |  }
+      15 |  await p.getByRole('button',{name:'Toggle Structures panel',exact:true}).click();await p.getByRole('button',{name:/On board/}).click();await p.getByRole('button',{name:/Communications and Operations/}).click();await p.getByRole('button',{name:'Close Structures',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:12:78
+
+    attachment #1: 1024-board (image/png) ──────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-board-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1024-app\1024-board-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: 1024-structures (image/png) ─────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-structures-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1024-app\1024-structures-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: 1024-objects (image/png) ────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-objects-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1024-app\1024-objects-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: 1024-camera (image/png) ─────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-camera-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1024-app\1024-camera-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: 1024-display-controls (image/png) ───────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-display-controls-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1024-app\1024-display-controls-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #6: 1024-field-guide (image/png) ────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-field-guide-app-win32.png
+    Received: test-results\polish-final-panel-review-at-1024-app\1024-field-guide-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #7: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\polish-final-panel-review-at-1024-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\polish-final-panel-review-at-1024-app\error-context.md
+
+    attachment #9: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\polish-final-panel-review-at-1024-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\polish-final-panel-review-at-1024-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [app] › e2e\polish.spec.ts:23:32 › element and marker panels at 1440 ─────────────────────────
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1440-element-app-win32.png, writing actual.
+
+      28 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);await p.keyboard.press('Control+a');await p.getByText('Attached elements',{exact:true}).click();await p.getByRole('button',{name:/Doorway.*Floor 1/}).click();
+      29 |  expect((await p.locator('.scene-label').boundingBox())!.width).toBeGreaterThan(60);
+    > 30 |  await expect(p).toHaveScreenshot(`${width}-element.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+         |  ^
+      31 |  const m=emptyBoard();m.markers=[{id:'review-marker',name:'Eastern deployment and reinforcement staging area',type:'deployment',x:8,y:8,w:8,d:6,color:'#68e8ee',notes:'Deployment notes remain readable and editable. The panel must scroll without hiding its fixed action buttons.'}];
+      32 |  await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'markers.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await p.getByRole('button',{name:'Close Board settings',exact:true}).click();await p.keyboard.press('Control+a');await expect(p.getByLabel('Marker notes')).toHaveValue(m.markers[0].notes);await expect(p).toHaveScreenshot(`${width}-marker.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);expect(errors).toEqual([]);
+      33 | });
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:30:2
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1440-marker-app-win32.png, writing actual.
+
+      30 |  await expect(p).toHaveScreenshot(`${width}-element.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+      31 |  const m=emptyBoard();m.markers=[{id:'review-marker',name:'Eastern deployment and reinforcement staging area',type:'deployment',x:8,y:8,w:8,d:6,color:'#68e8ee',notes:'Deployment notes remain readable and editable. The panel must scroll without hiding its fixed action buttons.'}];
+    > 32 |  await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'markers.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await p.getByRole('button',{name:'Close Board settings',exact:true}).click();await p.keyboard.press('Control+a');await expect(p.getByLabel('Marker notes')).toHaveValue(m.markers[0].notes);await expect(p).toHaveScreenshot(`${width}-marker.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);expect(errors).toEqual([]);
+         |                                                                                                                                                                                                                                                                                                                                                                                                                        ^
+      33 | });
+      34 |
+      35 |
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:32:408
+
+    attachment #1: 1440-element (image/png) ────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-element-app-win32.png
+    Received: test-results\polish-element-and-marker-panels-at-1440-app\1440-element-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: 1440-marker (image/png) ─────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-marker-app-win32.png
+    Received: test-results\polish-element-and-marker-panels-at-1440-app\1440-marker-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\polish-element-and-marker-panels-at-1440-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\polish-element-and-marker-panels-at-1440-app\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\polish-element-and-marker-panels-at-1440-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\polish-element-and-marker-panels-at-1440-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [app] › e2e\polish.spec.ts:23:32 › element and marker panels at 1024 ─────────────────────────
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1024-element-app-win32.png, writing actual.
+
+      28 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);await p.keyboard.press('Control+a');await p.getByText('Attached elements',{exact:true}).click();await p.getByRole('button',{name:/Doorway.*Floor 1/}).click();
+      29 |  expect((await p.locator('.scene-label').boundingBox())!.width).toBeGreaterThan(60);
+    > 30 |  await expect(p).toHaveScreenshot(`${width}-element.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+         |  ^
+      31 |  const m=emptyBoard();m.markers=[{id:'review-marker',name:'Eastern deployment and reinforcement staging area',type:'deployment',x:8,y:8,w:8,d:6,color:'#68e8ee',notes:'Deployment notes remain readable and editable. The panel must scroll without hiding its fixed action buttons.'}];
+      32 |  await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'markers.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await p.getByRole('button',{name:'Close Board settings',exact:true}).click();await p.keyboard.press('Control+a');await expect(p.getByLabel('Marker notes')).toHaveValue(m.markers[0].notes);await expect(p).toHaveScreenshot(`${width}-marker.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);expect(errors).toEqual([]);
+      33 | });
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:30:2
+
+    Error: A snapshot doesn't exist at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts-snapshots\1024-marker-app-win32.png, writing actual.
+
+      30 |  await expect(p).toHaveScreenshot(`${width}-element.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+      31 |  const m=emptyBoard();m.markers=[{id:'review-marker',name:'Eastern deployment and reinforcement staging area',type:'deployment',x:8,y:8,w:8,d:6,color:'#68e8ee',notes:'Deployment notes remain readable and editable. The panel must scroll without hiding its fixed action buttons.'}];
+    > 32 |  await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'markers.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await p.getByRole('button',{name:'Close Board settings',exact:true}).click();await p.keyboard.press('Control+a');await expect(p.getByLabel('Marker notes')).toHaveValue(m.markers[0].notes);await expect(p).toHaveScreenshot(`${width}-marker.png`,{animations:'disabled',maxDiffPixelRatio:.001});expect(await p.locator('.inspector .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);expect(errors).toEqual([]);
+         |                                                                                                                                                                                                                                                                                                                                                                                                                        ^
+      33 | });
+      34 |
+      35 |
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:32:408
+
+    attachment #1: 1024-element (image/png) ────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-element-app-win32.png
+    Received: test-results\polish-element-and-marker-panels-at-1024-app\1024-element-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: 1024-marker (image/png) ─────────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1024-marker-app-win32.png
+    Received: test-results\polish-element-and-marker-panels-at-1024-app\1024-marker-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\polish-element-and-marker-panels-at-1024-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\polish-element-and-marker-panels-at-1024-app\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\polish-element-and-marker-panels-at-1024-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\polish-element-and-marker-panels-at-1024-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [app] › e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1440 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel .panel-content')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel .panel-content') with timeout 5000ms
+      - waiting for locator('.side-panel .panel-content')
+
+
+      19 |         name: name === 'Field guide' ? 'Toggle Field guide' : `Toggle ${name} panel`, exact: true,
+      20 |       }).click();
+    > 21 |       await expect(page.locator('.side-panel .panel-content')).toBeVisible();
+         |                                                                ^
+      22 |     }
+      23 |
+      24 |     await page.getByText('Demos and saved battles',{exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\runtime-health.spec.ts:21:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\runtime-health-panel-navig-b3426-e-no-browser-errors-at-1440-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\runtime-health-panel-navig-b3426-e-no-browser-errors-at-1440-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\runtime-health-panel-navig-b3426-e-no-browser-errors-at-1440-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\runtime-health-panel-navig-b3426-e-no-browser-errors-at-1440-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [app] › e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1024 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel .panel-content')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel .panel-content') with timeout 5000ms
+      - waiting for locator('.side-panel .panel-content')
+
+
+      19 |         name: name === 'Field guide' ? 'Toggle Field guide' : `Toggle ${name} panel`, exact: true,
+      20 |       }).click();
+    > 21 |       await expect(page.locator('.side-panel .panel-content')).toBeVisible();
+         |                                                                ^
+      22 |     }
+      23 |
+      24 |     await page.getByText('Demos and saved battles',{exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\runtime-health.spec.ts:21:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\runtime-health-panel-navig-3c4c0-e-no-browser-errors-at-1024-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\runtime-health-panel-navig-3c4c0-e-no-browser-errors-at-1024-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\runtime-health-panel-navig-3c4c0-e-no-browser-errors-at-1024-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\runtime-health-panel-navig-3c4c0-e-no-browser-errors-at-1024-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [app] › e2e\ui-audit-closure.spec.ts:34:1 › empty board guidance and compact information expose direct next actions 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('complementary', { name: 'Field guide' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('complementary', { name: 'Field guide' }) with timeout 5000ms
+      - waiting for getByRole('complementary', { name: 'Field guide' })
+
+
+      40 |   await page.keyboard.press('Escape');await expect(page.locator('.board-information')).not.toHaveAttribute('open');
+      41 |   await page.getByRole('button',{name:'Set board',exact:true}).click();await expect(page.getByLabel('Board name',{exact:true})).toBeVisible();
+    > 42 |   await page.getByRole('button',{name:'Open Field Guide',exact:true}).click();await expect(page.getByRole('complementary',{name:'Field guide'})).toBeVisible();
+         |                                                                                                                                                  ^
+      43 | });
+      44 |
+      45 | test('many structures retain readable names, selection and list position',async({page})=>{
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-audit-closure.spec.ts:42:146
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-audit-closure-empty-boa-620ac--expose-direct-next-actions-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-audit-closure-empty-boa-620ac--expose-direct-next-actions-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-audit-closure-empty-boa-620ac--expose-direct-next-actions-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-audit-closure-empty-boa-620ac--expose-direct-next-actions-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [app] › e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in clean display 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Toggle Library panel' })
+        - locator resolved to <button class="" title="Library" aria-expanded="false" aria-label="Toggle Library panel" aria-controls="workspace-panel-content">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div role="presentation" class="field-guide-modal">…</div> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div role="presentation" class="field-guide-modal">…</div> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        233 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <div role="presentation" class="field-guide-modal">…</div> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+
+
+      66 |     violations.push(...result.violations.map(v=>({panel:name,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
+      67 |   }
+    > 68 |   await page.getByRole('button',{name:'Toggle Library panel'}).click();
+         |                                                                ^
+      69 |   for(const kind of ['Stat','Faction','Unit','Team','equipment']){
+      70 |     await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
+      71 |     await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-audit-closure.spec.ts:68:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-audit-closure-panels-an-9a2c5-ity-checks-in-clean-display-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-audit-closure-panels-an-9a2c5-ity-checks-in-clean-display-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-audit-closure-panels-an-9a2c5-ity-checks-in-clean-display-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-audit-closure-panels-an-9a2c5-ity-checks-in-clean-display-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [app] › e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in maximum glow display 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Toggle Library panel' })
+        - locator resolved to <button class="" title="Library" aria-expanded="false" aria-label="Toggle Library panel" aria-controls="workspace-panel-content">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div role="presentation" class="field-guide-modal">…</div> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div role="presentation" class="field-guide-modal">…</div> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        232 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <div role="presentation" class="field-guide-modal">…</div> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+
+
+      66 |     violations.push(...result.violations.map(v=>({panel:name,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
+      67 |   }
+    > 68 |   await page.getByRole('button',{name:'Toggle Library panel'}).click();
+         |                                                                ^
+      69 |   for(const kind of ['Stat','Faction','Unit','Team','equipment']){
+      70 |     await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
+      71 |     await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-audit-closure.spec.ts:68:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-audit-closure-panels-an-eb75f-cks-in-maximum-glow-display-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-audit-closure-panels-an-eb75f-cks-in-maximum-glow-display-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-audit-closure-panels-an-eb75f-cks-in-maximum-glow-display-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-audit-closure-panels-an-eb75f-cks-in-maximum-glow-display-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) [app] › e2e\ui-declutter.spec.ts:27:1 › secondary tools stay discoverable while main tasks remain concise 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.side-panel details[open]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.side-panel details[open]') with timeout 5000ms
+      - waiting for locator('.side-panel details[open]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      35 |   await page.getByText('Demos and saved battles',{exact:true}).click();await expect(page.getByRole('button',{name:'Run demo battle',exact:true})).toBeVisible();
+      36 |   await page.getByRole('button',{name:'Toggle Field guide'}).click();
+    > 37 |   await expect(page.locator('.side-panel details[open]')).toHaveCount(1);
+         |                                                           ^
+      38 |   await page.getByText('Keyboard & camera',{exact:true}).click();await expect(page.getByText('Ctrl / ⌘ D',{exact:true})).toBeVisible();
+      39 | });
+      40 |
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-declutter.spec.ts:37:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-declutter-secondary-too-ce8a2-e-main-tasks-remain-concise-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-declutter-secondary-too-ce8a2-e-main-tasks-remain-concise-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-declutter-secondary-too-ce8a2-e-main-tasks-remain-concise-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-declutter-secondary-too-ce8a2-e-main-tasks-remain-concise-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1440x900 ──────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel') with timeout 5000ms
+      - waiting for locator('.side-panel')
+
+
+      13 |    await expect(toggle).toHaveAttribute('aria-expanded','true');
+      14 |    const panel=page.locator('.side-panel');
+    > 15 |    await expect(panel).toBeVisible();
+         |                        ^
+      16 |    const bounds=(await panel.boundingBox())!;
+      17 |    expect(bounds.x).toBeGreaterThanOrEqual(76);
+      18 |    expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-workspace-chrome.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-worksp-adec7-me-stays-usable-at-1440x900-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-workspace-chrome-worksp-adec7-me-stays-usable-at-1440x900-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-worksp-adec7-me-stays-usable-at-1440x900-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-workspace-chrome-worksp-adec7-me-stays-usable-at-1440x900-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x720 ──────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel') with timeout 5000ms
+      - waiting for locator('.side-panel')
+
+
+      13 |    await expect(toggle).toHaveAttribute('aria-expanded','true');
+      14 |    const panel=page.locator('.side-panel');
+    > 15 |    await expect(panel).toBeVisible();
+         |                        ^
+      16 |    const bounds=(await panel.boundingBox())!;
+      17 |    expect(bounds.x).toBeGreaterThanOrEqual(76);
+      18 |    expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-workspace-chrome.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-worksp-f4c58-me-stays-usable-at-1024x720-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-workspace-chrome-worksp-f4c58-me-stays-usable-at-1024x720-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-worksp-f4c58-me-stays-usable-at-1024x720-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-workspace-chrome-worksp-f4c58-me-stays-usable-at-1024x720-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x600 ───────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel') with timeout 5000ms
+      - waiting for locator('.side-panel')
+
+
+      13 |    await expect(toggle).toHaveAttribute('aria-expanded','true');
+      14 |    const panel=page.locator('.side-panel');
+    > 15 |    await expect(panel).toBeVisible();
+         |                        ^
+      16 |    const bounds=(await panel.boundingBox())!;
+      17 |    expect(bounds.x).toBeGreaterThanOrEqual(76);
+      18 |    expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-workspace-chrome.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-workspace-chrome-stays-usable-at-768x600-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-workspace-chrome-workspace-chrome-stays-usable-at-768x600-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-workspace-chrome-stays-usable-at-768x600-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-workspace-chrome-workspace-chrome-stays-usable-at-768x600-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x480 ───────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel') with timeout 5000ms
+      - waiting for locator('.side-panel')
+
+
+      13 |    await expect(toggle).toHaveAttribute('aria-expanded','true');
+      14 |    const panel=page.locator('.side-panel');
+    > 15 |    await expect(panel).toBeVisible();
+         |                        ^
+      16 |    const bounds=(await panel.boundingBox())!;
+      17 |    expect(bounds.x).toBeGreaterThanOrEqual(76);
+      18 |    expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-workspace-chrome.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-workspace-chrome-stays-usable-at-768x480-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-workspace-chrome-workspace-chrome-stays-usable-at-768x480-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-workspace-chrome-stays-usable-at-768x480-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-workspace-chrome-workspace-chrome-stays-usable-at-768x480-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  26) [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x480 ──────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel') with timeout 5000ms
+      - waiting for locator('.side-panel')
+
+
+      13 |    await expect(toggle).toHaveAttribute('aria-expanded','true');
+      14 |    const panel=page.locator('.side-panel');
+    > 15 |    await expect(panel).toBeVisible();
+         |                        ^
+      16 |    const bounds=(await panel.boundingBox())!;
+      17 |    expect(bounds.x).toBeGreaterThanOrEqual(76);
+      18 |    expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-workspace-chrome.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-worksp-4399a-me-stays-usable-at-1024x480-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-workspace-chrome-worksp-4399a-me-stays-usable-at-1024x480-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-worksp-4399a-me-stays-usable-at-1024x480-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-workspace-chrome-worksp-4399a-me-stays-usable-at-1024x480-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  27) [app] › e2e\ui-workspace-chrome.spec.ts:40:1 › sidebar keyboard navigation does not modify selected board objects 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTitle('Select (V)', { exact: true })
+    Expected: "true"
+    Received: "false"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTitle('Select (V)', { exact: true }) with timeout 5000ms
+      - waiting for getByTitle('Select (V)', { exact: true })
+        14 × locator resolved to <button class="" title="Select (V)" aria-pressed="false">…</button>
+           - unexpected value "false"
+
+
+      47 |  for(const key of ['Delete','Backspace','ArrowRight','b','p'])await page.keyboard.press(key);
+      48 |  expect(await snapshot()).toBe(before);
+    > 49 |  await expect(page.getByTitle('Select (V)',{exact:true})).toHaveAttribute('aria-pressed','true');
+         |                                                           ^
+      50 |  await page.keyboard.press('Enter');
+      51 |  const preset=page.getByRole('button',{name:'Top down',exact:true});
+      52 |  await preset.focus();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\ui-workspace-chrome.spec.ts:49:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-sideba-732b5-dify-selected-board-objects-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-workspace-chrome-sideba-732b5-dify-selected-board-objects-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-workspace-chrome-sideba-732b5-dify-selected-board-objects-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-workspace-chrome-sideba-732b5-dify-selected-board-objects-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  27 failed
+    [app] › e2e\batch11-18-complete.spec.ts:21:1 › authors, duplicates, exports and persists the complete advanced package 
+    [app] › e2e\batch2.spec.ts:7:1 › Batch 2 authored critical rule is repeatable, saved, and isolated from the board 
+    [app] › e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1440 
+    [app] › e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1024 
+    [app] › e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload ──────
+    [app] › e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload ───
+    [app] › e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1024 ──────────────
+    [app] › e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1440 ────────────────────────────
+    [app] › e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1024 ────────────────────────────
+    [app] › e2e\phase1.spec.ts:6:1 › complete board workflow, persisted domain data and input separation 
+    [app] › e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state 
+    [app] › e2e\polish.spec.ts:3:32 › final panel review at 1440 ───────────────────────────────────
+    [app] › e2e\polish.spec.ts:3:32 › final panel review at 1024 ───────────────────────────────────
+    [app] › e2e\polish.spec.ts:23:32 › element and marker panels at 1440 ───────────────────────────
+    [app] › e2e\polish.spec.ts:23:32 › element and marker panels at 1024 ───────────────────────────
+    [app] › e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1440 
+    [app] › e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1024 
+    [app] › e2e\ui-audit-closure.spec.ts:34:1 › empty board guidance and compact information expose direct next actions 
+    [app] › e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in clean display 
+    [app] › e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in maximum glow display 
+    [app] › e2e\ui-declutter.spec.ts:27:1 › secondary tools stay discoverable while main tasks remain concise 
+    [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1440x900 ────────
+    [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x720 ────────
+    [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x600 ─────────
+    [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x480 ─────────
+    [app] › e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x480 ────────
+    [app] › e2e\ui-workspace-chrome.spec.ts:40:1 › sidebar keyboard navigation does not modify selected board objects 
+  109 passed (33.7m)
+EXIT=1

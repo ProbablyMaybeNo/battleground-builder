@@ -22,8 +22,8 @@ Not yet *verified on staging* (needs a hosting account) and not *approved for pu
 | 1.6 | Pinned Node/Python runtimes, reproducible image | DONE | `Dockerfile`, node 22.23.3 / Python 3.13.5 |
 | 1.7 | Non-root user, read-only filesystem, resource limits | DONE | uid 10001, `--read-only` verified |
 | 1.8 | Liveness/readiness, structured logs, graceful shutdown, child cleanup | DONE | `/healthz`, `/readyz`, SIGTERM handler, `killAllBridgeProcesses` |
-| 1.9 | Engine/build identity verified on Linux vs Windows | DONE | both `5245fb9c2c88…`; seeded results byte-identical |
-| 1.10 | HTTPS, security headers, CSP | PART | headers live and verified; CSP needs a real browser pass (see §6) |
+| 1.9 | Engine/build identity verified on Linux vs Windows | DONE | both `ea4022a5dcb3…`; seeded results byte-identical |
+| 1.10 | HTTPS, security headers, CSP | DONE | headers verified live; CSP verified in Chrome with no violations, WebGL and fonts working. HTTPS itself is the host's, untested |
 | 1.11 | Protected staging configuration | DONE | Basic auth via `BASIC_AUTH_USER`/`BASIC_AUTH_PASSWORD` |
 | 1.12 | Hosting config + environment template | DONE | `render.yaml`, `.env.example` |
 
@@ -70,11 +70,29 @@ Not yet *verified on staging* (needs a hosting account) and not *approved for pu
 | 5.4 | Release notes | DONE | `release/RELEASE-NOTES.md` |
 | 5.5 | Support and bug reporting | DONE | `release/SUPPORT.md` |
 | 5.6 | Licence inventory and attribution | DONE | `LICENSING.md` |
-| 5.7 | Privacy and terms drafts | BLOCKED | drafted; owner approval + legal review required |
+| 5.7 | Privacy and terms drafts | BLOCKED | drafted from actual behaviour; owner must supply provider log retention, then legal review |
+| 5.8 | Stale README replaced | DONE | was the original build prompt; archived to `design/ORIGINAL-BRIEF.md` |
 
 ## 6. Verification
 
-See `release/VERIFICATION.md` for the full evidence log.
+Full evidence log in `release/VERIFICATION.md`; regression attribution in
+`release/REGRESSION-ANALYSIS.md`.
+
+| Suite | Result |
+| --- | --- |
+| TypeScript (app + server) | 0 errors |
+| Unit tests (vitest) | **437 passed** |
+| Server API contract and admission control | **34 passed** |
+| Python engine | **16 passed** + 3 subtests |
+| Production suite against the container | **17 passed** (incl. 6 accessibility) |
+| `npm audit --omit=dev` | **0 vulnerabilities** |
+| Regression suite (`app`) | 109/136 under load; **22 pre-existing, 5 environment, 0 regressions** |
+| Engine hash, Windows vs Linux image | **identical** (`ea4022a5dcb3…`) |
+| Seeded results, Windows vs container | **byte-identical** |
+
+**Not verified:** any hosted environment, Firefox, Safari, mobile, real-device
+GPU performance, first-load timing on a real connection, penetration testing,
+screen readers, capacity on rented hardware. See `VERIFICATION.md` §9.
 
 ## 7. Decisions taken as implementation defaults
 
@@ -93,3 +111,5 @@ These follow the stated working assumptions. Each can be overridden.
 | F2 | Persistent Python worker pool | ~75 ms of each ~106 ms request is interpreter startup; a pool would roughly 3–5× throughput. Deferred as a behaviour risk not required at beta scale — see `release/CAPACITY.md` |
 | F3 | PWA / offline shell | Does not make Python-dependent features work offline |
 | F4 | Mobile and touch pass | Desktop-first release; support must be earned separately |
+| F5 | Update the 19 Field Guide tests to the modal design | Needs a product decision on intended behaviour first — see `release/REGRESSION-ANALYSIS.md` |
+| F6 | Investigate `batch8` reaction persistence and `phase2-acceptance:141` | Pre-existing at `ae1b780`, reproduced on the baseline; close to a launch gate |

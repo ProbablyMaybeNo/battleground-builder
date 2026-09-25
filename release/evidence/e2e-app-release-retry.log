@@ -1,0 +1,122 @@
+
+Running 19 tests using 1 worker
+
+  ✓   1 [app] › e2e\batch11-18-complete.spec.ts:21:1 › authors, duplicates, exports and persists the complete advanced package (2.8s)
+  ✓   2 [app] › e2e\batch11-18-complete.spec.ts:92:1 › plays authored support and hacking, inspects resources, and reloads equipment (6.1s)
+  ✓   3 [app] › e2e\batch2.spec.ts:7:1 › Batch 2 authored critical rule is repeatable, saved, and isolated from the board (4.4s)
+  ✓   4 [app] › e2e\batch2.spec.ts:36:1 › Batch 2 distributions and bounded explosion errors are visible (2.2s)
+  ✓   5 [app] › e2e\batch2.spec.ts:43:1 › Batch 2 source values and invalid opponent drafts recover correctly (2.4s)
+  ✓   6 [app] › e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1440 (2.9s)
+  ✓   7 [app] › e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1024 (2.9s)
+  ✓   8 [app] › e2e\batch26.spec.ts:63:1 › automatic blocked elimination and finished-battle reset are visible without an active actor (1.4s)
+  ✓   9 [app] › e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1024 (8.3s)
+  ✓  10 [app] › e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1440 (8.2s)
+  ✓  11 [app] › e2e\batch34-36.spec.ts:29:1 › archive round trip preserves replay, refuses duplicates and corruption atomically (1.5s)
+  ✘  12 [app] › e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload (2.0m)
+  ✘  13 [app] › e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload (2.0m)
+  ✓  14 [app] › e2e\batch8.spec.ts:37:1 › deployment return button exits directly and preserves setup for resume (2.0s)
+  ✓  15 [app] › e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1440 (3.6s)
+  ✓  16 [app] › e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1024 (3.7s)
+  ✓  17 [app] › e2e\phase2-acceptance.spec.ts:57:1 › authors and plays the three reference systems through the Phase 2 browser matrix (5.9s)
+  ✓  18 [app] › e2e\phase2-acceptance.spec.ts:123:1 › captures fresh 50-unit/25-structure and 100-unit/100-structure browser performance evidence (7.5s)
+  ✘  19 [app] › e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state (8.7s)
+
+
+  1) [app] › e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload ─────
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Resume battle', exact: true })
+
+
+      24 |  const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
+      25 |  await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+    > 26 |  await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
+         |                                                                ^
+      27 |  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
+      28 |  await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+      29 |  await p.getByRole('button',{name:'Resume',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch8.spec.ts:26:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [app] › e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload ──
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Resume battle', exact: true })
+
+
+      24 |  const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
+      25 |  await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+    > 26 |  await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
+         |                                                                ^
+      27 |  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
+      28 |  await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+      29 |  await p.getByRole('button',{name:'Resume',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch8.spec.ts:26:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [app] › e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 200
+    Received:    234
+
+      146 |  for(let index=0;index<20;index++){const x=page.getByLabel('Destination X',{exact:true});await x.fill(index%2?'56':'55');await x.press('Tab');await page.getByRole('button',{name:'Preview move',exact:true}).click();await page.getByRole('button',{name:'Commit move',exact:true}).click();}
+      147 |  await page.getByRole('button',{name:'Save',exact:true}).click();const result=await page.evaluate(()=>({longTasks:(window as unknown as {phase2LongTasks:number[]}).phase2LongTasks,inputDurations:(window as unknown as {phase3InputDurations:number[]}).phase3InputDurations,saved:JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!)}));
+    > 148 |  expect(result.saved.actions[setup.units[0].id]).toBe(20);expect(result.saved.setup.units[0].position).toEqual({x:56,y:56,z:0});await writeFile(info.outputPath('sustained-input.json'),JSON.stringify({actions:20,units:50,structures:25,inputDurations:result.inputDurations,inputP95Ms:[...(result.inputDurations??[])].sort((a,b)=>a-b)[Math.floor((result.inputDurations?.length??0)*.95)]??0,longTasks:result.longTasks,maxLongTaskMs:Math.max(0,...result.longTasks)},null,2));expect(Math.max(0,...result.longTasks)).toBeLessThanOrEqual(200);
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+      149 | });
+      150 |
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase2-acceptance.spec.ts:148:511
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state-app\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state-app\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state-app\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase2-acceptance-sustaine-0ba77-unded-and-saves-exact-state-app\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [app] › e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload ──────
+    [app] › e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload ───
+    [app] › e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state 
+  16 passed (5.4m)
