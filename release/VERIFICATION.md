@@ -90,8 +90,8 @@ trip (§5) and accessibility (§8).
 The launch plan required Windows/Linux hash consistency. **Observed identical:**
 
 ```
-Windows host build : ea4022a5dcb3f658d56da363bb0d389f5150efa56e2eba13693f9f71f854b4ac
-Linux container    : ea4022a5dcb3f658d56da363bb0d389f5150efa56e2eba13693f9f71f854b4ac
+Windows host build : ef0129c78e2e75448c58c98014d96b55a43c5619835b5b31e316dae919fec34b
+Linux container    : ef0129c78e2e75448c58c98014d96b55a43c5619835b5b31e316dae919fec34b
 ```
 
 Seeded `check` and `distribution` responses were compared byte-for-byte between

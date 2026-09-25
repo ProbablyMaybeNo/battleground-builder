@@ -6,6 +6,10 @@ Baseline: `main` @ `ae1b780`. Updated as work proceeds.
 **Current milestone: PREPARED FOR DEPLOYMENT.**
 Not yet *verified on staging* (needs a hosting account) and not *approved for public release* (owner decision).
 
+**Release candidate:** `546f323` on `release/public-beta-prep`
+· build `1.0.0-beta.1+546f32311907` · engine `ef0129c78e2e…`
+· image `battleground-builder:release` · working tree clean.
+
 ## Status key
 
 `DONE` implemented and verified · `PART` implemented, verification blocked · `BLOCKED` needs the owner · `FOLLOW-UP` deliberately out of scope
@@ -22,7 +26,7 @@ Not yet *verified on staging* (needs a hosting account) and not *approved for pu
 | 1.6 | Pinned Node/Python runtimes, reproducible image | DONE | `Dockerfile`, node 22.23.3 / Python 3.13.5 |
 | 1.7 | Non-root user, read-only filesystem, resource limits | DONE | uid 10001, `--read-only` verified |
 | 1.8 | Liveness/readiness, structured logs, graceful shutdown, child cleanup | DONE | `/healthz`, `/readyz`, SIGTERM handler, `killAllBridgeProcesses` |
-| 1.9 | Engine/build identity verified on Linux vs Windows | DONE | both `ea4022a5dcb3…`; seeded results byte-identical |
+| 1.9 | Engine/build identity verified on Linux vs Windows | DONE | both `ef0129c78e2e…`; seeded results byte-identical |
 | 1.10 | HTTPS, security headers, CSP | DONE | headers verified live; CSP verified in Chrome with no violations, WebGL and fonts working. HTTPS itself is the host's, untested |
 | 1.11 | Protected staging configuration | DONE | Basic auth via `BASIC_AUTH_USER`/`BASIC_AUTH_PASSWORD` |
 | 1.12 | Hosting config + environment template | DONE | `render.yaml`, `.env.example` |
@@ -87,7 +91,7 @@ Full evidence log in `release/VERIFICATION.md`; regression attribution in
 | Production suite against the container | **17 passed** (incl. 6 accessibility) |
 | `npm audit --omit=dev` | **0 vulnerabilities** |
 | Regression suite (`app`) | 109/136 under load; **22 pre-existing, 5 environment, 0 regressions** |
-| Engine hash, Windows vs Linux image | **identical** (`ea4022a5dcb3…`) |
+| Engine hash, Windows vs Linux image | **identical** (`ef0129c78e2e…`) |
 | Seeded results, Windows vs container | **byte-identical** |
 
 **Not verified:** any hosted environment, Firefox, Safari, mobile, real-device
