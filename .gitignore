@@ -23,3 +23,8 @@ testing/screenshots/**/*-error-context
 .playwright-mcp/
 
 .local-launch/
+
+# Local environment files must never be committed
+.env
+.env.*
+!.env.example

@@ -1,0 +1,319 @@
+// @ts-check
+/**
+ * Production HTTP server: built frontend plus the simulation API on one origin.
+ *
+ * Vite's dev and preview servers are explicitly not production servers, so this
+ * process — not `vite preview` — is what a deployment runs.
+ */
+import {createReadStream} from 'node:fs';
+import {readFile, stat} from 'node:fs/promises';
+import {createServer} from 'node:http';
+import {dirname, join, normalize, resolve, sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {timingSafeEqual} from 'node:crypto';
+import {loadConfig} from './config.mjs';
+import {createSimulationApi} from './simulationApi.mjs';
+import {killAllBridgeProcesses, runBridge} from './simulationRuntime.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(here, '..');
+const DIST = process.env.STATIC_ROOT ? resolve(process.env.STATIC_ROOT) : join(ROOT, 'dist');
+
+const TYPES = new Map(Object.entries({
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.txt': 'text/plain; charset=utf-8',
+  '.map': 'application/json; charset=utf-8',
+}));
+
+/**
+ * Self-hosted assets only. `style-src` keeps 'unsafe-inline' because the bundler
+ * injects styles at runtime; scripts do not get the same allowance. `blob:`
+ * covers bundled workers and any canvas snapshot the editor creates.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "worker-src 'self' blob:",
+  "child-src 'self' blob:",
+  "media-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
+const config = loadConfig();
+const buildInfo = await loadBuildInfo();
+
+/** Structured, single-line logs. Request bodies are never included. */
+/** @param {Record<string,unknown>} entry */
+const log = entry => {
+  if (config.logLevel === 'silent') return;
+  process.stdout.write(`${JSON.stringify({time: new Date().toISOString(), ...entry})}\n`);
+};
+
+const api = createSimulationApi(config, {buildInfo, log});
+
+async function loadBuildInfo() {
+  const fallback = {
+    name: 'battleground-builder',
+    version: process.env.APP_VERSION ?? '0.0.0-dev',
+    commit: process.env.GIT_COMMIT ?? 'unknown',
+    engineHash: process.env.ENGINE_HASH ?? 'unknown',
+    builtAt: process.env.BUILD_TIME ?? null,
+  };
+  try {
+    return {...fallback, ...JSON.parse(await readFile(join(DIST, 'build-info.json'), 'utf8')), startedAt: new Date().toISOString()};
+  } catch {
+    return {...fallback, startedAt: new Date().toISOString()};
+  }
+}
+
+/** @param {import('node:http').ServerResponse} res */
+function securityHeaders(res) {
+  res.setHeader('Content-Security-Policy', CSP);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=()');
+  if (config.hsts) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+}
+
+/** Constant-time comparison so staging credentials cannot be probed by timing. */
+/** @param {string} a @param {string} b */
+function sameSecret(a, b) {
+  const left = Buffer.from(a);
+  const right = Buffer.from(b);
+  if (left.length !== right.length) return false;
+  return timingSafeEqual(left, right);
+}
+
+/** @param {import('node:http').IncomingMessage} req */
+function authorised(req) {
+  if (!config.basicAuthUser || !config.basicAuthPassword) return true;
+  const header = req.headers.authorization ?? '';
+  if (!header.startsWith('Basic ')) return false;
+  const [user, ...rest] = Buffer.from(header.slice(6), 'base64').toString('utf8').split(':');
+  return sameSecret(user ?? '', config.basicAuthUser) && sameSecret(rest.join(':'), config.basicAuthPassword);
+}
+
+/**
+ * Resolve a URL path inside dist, refusing traversal and encoded separators.
+ * @param {string} urlPath
+ */
+function safePath(urlPath) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(urlPath.split('?')[0]);
+  } catch {
+    return null;
+  }
+  if (decoded.includes('\0')) return null;
+  const relative = normalize(decoded).replace(/^([/\\])+/, '');
+  const target = resolve(DIST, relative);
+  if (target !== DIST && !target.startsWith(DIST + sep)) return null;
+  return target;
+}
+
+/**
+ * Prefer a precompressed sibling when the client accepts it.
+ * @param {string} path @param {string} accept
+ */
+async function pickEncoding(path, accept) {
+  if (/(^|,)\s*br\b/.test(accept)) {
+    const file = await describe(`${path}.br`);
+    if (file) return {file, encoding: 'br', path: `${path}.br`};
+  }
+  if (/(^|,)\s*gzip\b/.test(accept)) {
+    const file = await describe(`${path}.gz`);
+    if (file) return {file, encoding: 'gzip', path: `${path}.gz`};
+  }
+  const file = await describe(path);
+  return file ? {file, encoding: null, path} : null;
+}
+
+/** @param {string} path */
+async function describe(path) {
+  try {
+    const info = await stat(path);
+    return info.isFile() ? info : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * @param {import('node:http').IncomingMessage} req
+ * @param {import('node:http').ServerResponse} res
+ */
+async function serveStatic(req, res) {
+  const urlPath = (req.url ?? '/').split('?')[0];
+  const resolved = safePath(urlPath === '/' ? '/index.html' : urlPath);
+  if (!resolved) {
+    plain(res, 400, 'Bad request');
+    return;
+  }
+
+  const extension = resolved.slice(resolved.lastIndexOf('.'));
+  const known = TYPES.has(extension);
+  let target = resolved;
+  let type = TYPES.get(extension) ?? 'application/octet-stream';
+  let immutable = urlPath.startsWith('/assets/');
+
+  let chosen = known ? await pickEncoding(target, String(req.headers['accept-encoding'] ?? '')) : null;
+  if (!chosen) {
+    // Unknown deep link: the single-page app resolves the route itself. Files
+    // that look like assets get a real 404 instead of an HTML body.
+    if (known && extension !== '.html') {
+      plain(res, 404, 'Not found');
+      return;
+    }
+    target = join(DIST, 'index.html');
+    type = 'text/html; charset=utf-8';
+    immutable = false;
+    chosen = await pickEncoding(target, String(req.headers['accept-encoding'] ?? ''));
+    if (!chosen) {
+      plain(res, 404, 'Not found');
+      return;
+    }
+  }
+
+  const etag = `W/"${chosen.file.size.toString(16)}-${chosen.file.mtimeMs.toString(16)}"`;
+  /** @type {Record<string,string>} */
+  const headers = {
+    'Content-Type': type,
+    'Content-Length': String(chosen.file.size),
+    'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'no-cache',
+    ETag: etag,
+    Vary: 'Accept-Encoding',
+  };
+  if (chosen.encoding) headers['Content-Encoding'] = chosen.encoding;
+
+  if (req.headers['if-none-match'] === etag) {
+    res.writeHead(304, {ETag: etag, 'Cache-Control': headers['Cache-Control'], Vary: 'Accept-Encoding'});
+    res.end();
+    return;
+  }
+  res.writeHead(200, headers);
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
+  const stream = createReadStream(chosen.path);
+  stream.on('error', () => res.destroy());
+  res.on('close', () => stream.destroy());
+  stream.pipe(res);
+}
+
+/** @param {import('node:http').ServerResponse} res @param {number} status @param {string} message */
+function plain(res, status, message) {
+  if (res.writableEnded) return;
+  res.writeHead(status, {'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store'});
+  res.end(message);
+}
+
+/** @param {import('node:http').ServerResponse} res @param {number} status @param {unknown} body @param {Record<string,string>} [headers] */
+function json(res, status, body, headers) {
+  if (res.writableEnded) return;
+  res.writeHead(status, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers});
+  res.end(JSON.stringify(body));
+}
+
+/** Readiness is cached briefly: a probe must not itself become load. */
+let readiness = {at: 0, ok: false, detail: 'not checked'};
+async function checkReady() {
+  if (Date.now() - readiness.at < 10_000) return readiness;
+  const probe = await runBridge({operation: 'validate-board', body: {}, timeoutMs: Math.min(config.timeoutMs, 10_000)});
+  // A 400 proves the interpreter ran and rejected the empty body, which is the
+  // healthy answer here. 503 means the runtime itself is missing.
+  const ok = probe.status === 400 || probe.status === 200;
+  readiness = {at: Date.now(), ok, detail: ok ? 'python runtime responded' : `python runtime status ${probe.status}`};
+  return readiness;
+}
+
+let shuttingDown = false;
+
+const server = createServer(async (req, res) => {
+  const path = (req.url ?? '/').split('?')[0];
+  try {
+    securityHeaders(res);
+
+    if (path === '/healthz') {
+      json(res, shuttingDown ? 503 : 200, {status: shuttingDown ? 'shutting-down' : 'ok', uptimeSeconds: Math.round(process.uptime())});
+      return;
+    }
+    if (path === '/readyz') {
+      const state = await checkReady();
+      json(res, state.ok && !shuttingDown ? 200 : 503, {status: state.ok && !shuttingDown ? 'ready' : 'not-ready', detail: state.detail, ...api.stats()});
+      return;
+    }
+
+    if (!authorised(req)) {
+      res.writeHead(401, {'WWW-Authenticate': 'Basic realm="Battleground Builder", charset="UTF-8"', 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store'});
+      res.end('Authentication required.');
+      return;
+    }
+
+    if (api.handle(req, res)) return;
+
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      plain(res, 405, 'Method not allowed');
+      return;
+    }
+    await serveStatic(req, res);
+  } catch (error) {
+    // Never surface an internal message or stack to the client.
+    log({event: 'error', path, message: error instanceof Error ? error.message : 'unknown'});
+    if (!res.headersSent) json(res, 500, {error: 'The server could not complete that request.'});
+    else res.destroy();
+  }
+});
+
+server.headersTimeout = 20_000;
+server.requestTimeout = Math.max(30_000, config.timeoutMs + 15_000);
+server.keepAliveTimeout = 65_000;
+
+server.listen(config.port, config.host, () => {
+  log({event: 'listening', port: config.port, host: config.host, concurrency: config.concurrency, queueLimit: config.queueLimit, simulationEnabled: config.simulationEnabled, staticRoot: DIST, ...buildInfo});
+});
+
+/** Stop taking work, let in-flight requests finish, then exit. */
+/** @param {string} signal */
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  log({event: 'shutdown', signal});
+  api.beginShutdown();
+  server.close(() => {
+    killAllBridgeProcesses();
+    process.exit(0);
+  });
+  const force = setTimeout(() => {
+    killAllBridgeProcesses();
+    process.exit(0);
+  }, config.shutdownGraceMs);
+  force.unref();
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('unhandledRejection', reason => log({event: 'unhandled-rejection', message: reason instanceof Error ? reason.message : String(reason)}));

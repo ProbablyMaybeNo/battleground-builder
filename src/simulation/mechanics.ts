@@ -74,10 +74,47 @@ export interface DistributionResult {
  histogram:Record<string,number>;
  successRate:number;
 }
-export async function simulationRequest<T>(operation:'check'|'validate-board'|'distribution',body:unknown):Promise<T>{
- const response=await fetch('/api/simulation/'+operation,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- const text=await response.text();let data;
- try{data=JSON.parse(text);}catch{throw Error('The simulation service is unavailable. Start the app with npm run dev.');}
- if(!response.ok)throw Error(data.error??'Unable to run the check.');
- return data as T;
+export interface SimulationRequestOptions {signal?:AbortSignal;maxWaitMs?:number;onWait?:(info:{attempt:number;waitMs:number;status:number})=>void}
+/** A shared service answers 429/503 under load; waiting is correct, failing the run is not. */
+const RETRYABLE=new Set([429,503]);
+function retryDelay(response:Response,attempt:number){
+ const header=Number(response.headers.get('Retry-After'));
+ const advertised=Number.isFinite(header)&&header>0?header*1000:0;
+ // Exponential backoff with jitter so many waiting tabs do not resume together.
+ return Math.max(advertised,Math.min(8000,250*2**(attempt-1)))+Math.random()*250;
+}
+export async function simulationRequest<T>(operation:'check'|'validate-board'|'distribution',body:unknown,options:SimulationRequestOptions={}):Promise<T>{
+ const maxWaitMs=options.maxWaitMs??30000;let waited=0;
+ for(let attempt=1;;attempt++){
+  options.signal?.throwIfAborted();
+  let response:Response;
+  try{response=await fetch('/api/simulation/'+operation,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});}
+  catch(error){
+   if(options.signal?.aborted)throw error;
+   throw Error(typeof navigator!=='undefined'&&navigator.onLine===false
+    ?'You are offline. Editing, saving and exporting still work; checks and simulations need a connection.'
+    :'The simulation service could not be reached. Check your connection, then try again.');
+  }
+  const text=await response.text();let data;
+  try{data=JSON.parse(text);}catch{
+   if(response.ok)throw Error('The simulation service returned an unexpected response. Try again in a moment.');
+   data={};
+  }
+  if(response.ok)return data as T;
+  if(RETRYABLE.has(response.status)){
+   const waitMs=retryDelay(response,attempt);
+   // A long Retry-After means deliberately switched off, not transient load.
+   if(waited+waitMs<=maxWaitMs&&waitMs<=60000){
+    options.onWait?.({attempt,waitMs,status:response.status});
+    waited+=waitMs;
+    await new Promise<void>((resolve,reject)=>{
+     const timer=setTimeout(()=>{options.signal?.removeEventListener('abort',stop);resolve();},waitMs);
+     const stop=()=>{clearTimeout(timer);reject(options.signal?.reason??Error('Cancelled.'));};
+     options.signal?.addEventListener('abort',stop,{once:true});
+    });
+    continue;
+   }
+  }
+  throw Error(data.error??'Unable to run the check.');
+ }
 }

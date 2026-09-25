@@ -1,0 +1,36 @@
+# Keep the build context small and keep local work, QA output and any secret
+# out of the image. Everything here is either rebuildable or must not ship.
+.git
+.gitignore
+node_modules
+dist
+.env
+.env.*
+!.env.example
+
+# Local QA output and recordings
+test-results
+test-results-*
+playwright-report
+blob-report
+.playwright-mcp
+testing
+verification
+milestones
+e2e
+design
+Style References
+release/evidence
+
+# Python bytecode: stale .pyc must never shadow the source in the image.
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+
+# Planning and review documents
+*.md
+!LICENSING.md
+Start-Battleground.ps1
+Stop-Battleground.ps1
+.local-launch
+({text
