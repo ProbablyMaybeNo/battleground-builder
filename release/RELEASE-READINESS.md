@@ -6,9 +6,14 @@ Baseline: `main` @ `ae1b780`. Updated as work proceeds.
 **Current milestone: PREPARED FOR DEPLOYMENT.**
 Not yet *verified on staging* (needs a hosting account) and not *approved for public release* (owner decision).
 
-**Release candidate:** `590b608` on `release/public-beta-prep`
-· build `1.0.0-beta.1+590b608d727b` · engine `ef0129c78e2e…`
-· image `battleground-builder:release` · working tree clean.
+**Release candidate:** the tip of `release/public-beta-prep`
+· engine identity `ef0129c78e2e…` · image `battleground-builder:release`
+· working tree clean.
+
+The engine identity is the figure that matters and is stable across the
+documentation commits at the end of this branch — confirm it with
+`node -p "require('./dist/build-info.json').engineHash"` after a build, and
+against the deployed service at `/api/version`.
 
 ## Status key
 
