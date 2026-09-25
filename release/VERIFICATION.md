@@ -50,7 +50,7 @@ have failed at build time.
 | Suite | Tests | Result |
 | --- | --- | --- |
 | Application units (vitest) | **437** | Passed |
-| Server API contract and admission control (`node:test`) | **34** | Passed |
+| Server API, admission, readiness and access configuration (`node:test`) | **57** | Passed |
 | Python engine (pytest) | **16** + 3 subtests | Passed |
 
 The 437 includes 11 new tests for backup validation. The 34 server tests are new
@@ -75,9 +75,9 @@ Observed against the **built container**, not the dev server.
 | Container builds | Passed |
 | Runs as uid 10001, not root | Observed |
 | Read-only filesystem (`--read-only`) | Observed — writing to `/app` refused |
-| Python 3.13.5, Node 22.23.3 | Observed |
+| Node 22.23.3, Python 3.13.5 | Observed, and now recorded inside the image (`runtime` in build-info) |
 | `/healthz`, `/readyz`, `/api/version` | Observed correct |
-| Production browser suite (`--project=production`) | **17 passed** |
+| Production browser suite (`--project=production`) | **43 passed** (open and password-protected containers) |
 
 The production suite covers: no console errors under the real CSP, WebGL
 initialises, the bundled font loads under the policy, security headers, immutable
@@ -90,8 +90,8 @@ trip (§5) and accessibility (§8).
 The launch plan required Windows/Linux hash consistency. **Observed identical:**
 
 ```
-Windows host build : ef0129c78e2e75448c58c98014d96b55a43c5619835b5b31e316dae919fec34b
-Linux container    : ef0129c78e2e75448c58c98014d96b55a43c5619835b5b31e316dae919fec34b
+Windows host build : e8753a6e23c6c58516ed5866dfc56de331abb07fb953a3d57d548c613c30f1a2
+Linux container    : e8753a6e23c6c58516ed5866dfc56de331abb07fb953a3d57d548c613c30f1a2
 ```
 
 Seeded `check` and `distribution` responses were compared byte-for-byte between
@@ -144,31 +144,18 @@ dev server it requires.
 > failures that were entirely this artifact, not defects. The suites are now
 > split so the distinction is structural rather than something to remember.
 
-**Result: 109 passed, 27 failed of 136 tests (33.7 minutes). Zero regressions.**
+**Result of a controlled run: 144 passed, 2 failed of 146 (9.5 minutes).**
 
-Every failure was categorised and each category tested, not assumed:
+Before this correction pass the same suite was 109 passed / 27 failed. Of those
+27: two were genuine product defects (now fixed), 19 were tests still encoding
+the Field Guide as a side panel (retargeted to the modal), four were resolved
+alongside them, and five were environment noise on a loaded machine.
 
-| Category | Tests | Verdict |
-| --- | --- | --- |
-| Fail identically on the untouched `ae1b780` baseline | 22 | **Pre-existing** |
-| Pass when the machine is not overloaded | 5 | **Environment** |
-| Caused by this release | **0** | — |
-
-Effective figure on a quiet machine: **114 passing, 22 pre-existing failures.**
-
-Nineteen of the pre-existing failures are tests that still encode the Field
-Guide as a side panel; commit `621a0ce` made it a modal, after the last QA
-campaign. Three others (`batch8` x2, `phase2-acceptance:141`) also reproduce
-exactly on the baseline.
-
-The environment failures were traced to the workstation exhausting its Windows
-commit limit (`VirtualAlloc ... errno=1455`) with the container, a second
-worktree and the suite running together — 21 GB of RAM was free, so this was
-address-space exhaustion, not memory pressure.
-
-Full working, including the baseline comparison runs, is in
-`release/REGRESSION-ANALYSIS.md`. Evidence:
-`release/evidence/e2e-app-release.log` and `e2e-app-release-retry.log`.
+The two that remain are a reproducible performance-budget breach that also
+reproduces on the untouched baseline, and two repository tests that assert
+opposite behaviour and cannot both pass. Neither was papered over; full working
+in `release/REGRESSION-ANALYSIS.md`. Evidence:
+`release/evidence/e2e-app-full-controlled.log`.
 
 ## 8. Accessibility
 
@@ -204,6 +191,21 @@ and neither is claimed.
 | **Provider log retention** | Unknown — blocks publishing the privacy notice. |
 | **Rollback on a host** | Rehearsed locally; not on a platform. |
 | **Multi-user concurrency** | Only synthetic load; no real cohort. |
+
+## 9a. Corrections made after the first release-readiness review
+
+| Defect | Status |
+| --- | --- |
+| `/readyz` started Python outside the admission controls, unauthenticated, while simulations were off | Fixed; 10 unit + 5 browser tests |
+| A restore replaced settings even when a database write failed | Fixed; 6 browser tests incl. a simulated database failure and an aborted transaction |
+| A missing username *or* password opened the whole site | Fixed; refuses to start, 12 config tests + 11 browser tests |
+| `render.yaml` used an unsupported `fromService.property: commit`, a deprecated `autoDeploy`, and an unquoted `off` that YAML reads as `false` | Fixed and validated in CI |
+| `SUPPORT_CONTACT` was documented as a build input the Dockerfile never accepted | Fixed; verified reaching a container build |
+| The base image was `node:22-trixie-slim` while the documents claimed pinned runtimes | Pinned to `node:22.23.3-trixie-slim`; the image now records the versions it shipped |
+| Leaving a live battle discarded it while reporting "Battle paused" | Fixed; regression test added |
+| A rejected numeric edit still displayed the typed value | Fixed; full suite re-run |
+| Keyboard shortcuts fired through the Field Guide modal | Fixed |
+| Adding Playwright projects orphaned the committed visual baseline | Fixed via `snapshotPathTemplate` |
 
 ## 10. Defects found and fixed during preparation
 

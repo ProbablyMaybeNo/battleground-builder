@@ -1,7 +1,7 @@
 {
   "schema": "nexus.battle_setup",
   "version": 1,
-  "id": "8ab1fe28-6025-42d0-bad9-dab128bc0209",
+  "id": "b5e157ac-4e85-420b-89cb-5262a9f7e362",
   "board": {
     "version": 1,
     "name": "Relay skirmish",
@@ -71,7 +71,7 @@
     },
     "structures": [
       {
-        "id": "355e0ec9-aba8-465d-b23c-aecd4100292b",
+        "id": "503f52d6-c412-4757-bc6a-d407afabacb7",
         "name": "Relay shelter",
         "type": "building",
         "x": 11,
@@ -94,7 +94,7 @@
         "id": "demo-door",
         "name": "Shelter door",
         "type": "doorway",
-        "parentId": "355e0ec9-aba8-465d-b23c-aecd4100292b",
+        "parentId": "503f52d6-c412-4757-bc6a-d407afabacb7",
         "x": 2,
         "y": 0,
         "side": "north",

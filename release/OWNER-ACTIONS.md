@@ -91,8 +91,9 @@ Then set these environment variables **in the provider's dashboard**:
 
 | Variable | Value | Why |
 | --- | --- | --- |
+| `ACCESS_MODE` | `protected` | Already in `render.yaml`. The service **refuses to start** without valid credentials, so a missing secret takes staging down instead of opening it |
 | `BASIC_AUTH_USER` | a name you pick | Gates staging |
-| `BASIC_AUTH_PASSWORD` | `openssl rand -base64 24` | Gates staging |
+| `BASIC_AUTH_PASSWORD` | `openssl rand -base64 24` | Gates staging; under 12 characters is rejected |
 | `SIMULATION_CONCURRENCY` | `2` | Tune after measuring (item 10) |
 | `SIMULATION_QUEUE_LIMIT` | `32` | |
 | `RATE_LIMIT_MAX` | `1200` | Below ~900 throttles one legitimate user |
@@ -119,7 +120,9 @@ deleting the message.
 ### 8. Set a support contact
 
 Pick a channel — an email address is enough for a beta — and set
-`SUPPORT_CONTACT` at build time (a `mailto:` or a URL). The app then shows a
+`SUPPORT_CONTACT` as a service environment variable in the dashboard. Render
+turns it into a Docker build argument and the Dockerfile accepts it (it did not
+before; that was a gap between the documents and the build). The app then shows a
 **Report a problem** link in the Data panel. Until it is set, users get **Copy
 build details** instead, which still works.
 

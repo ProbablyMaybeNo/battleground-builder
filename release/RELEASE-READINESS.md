@@ -7,7 +7,7 @@ Baseline: `main` @ `ae1b780`. Updated as work proceeds.
 Not yet *verified on staging* (needs a hosting account) and not *approved for public release* (owner decision).
 
 **Release candidate:** the tip of `release/public-beta-prep`
-· engine identity `ef0129c78e2e…` · image `battleground-builder:release`
+· engine identity `e8753a6e23c6…` · image `battleground-builder:release`
 · working tree clean.
 
 The engine identity is the figure that matters and is stable across the
@@ -28,13 +28,13 @@ against the deployed service at `/api/version`.
 | 1.3 | Contract tests around the extraction | DONE | `server/simulationApi.test.mjs`, 34 tests |
 | 1.4 | Static serving: types, compression, cache headers, routing | DONE | brotli/gzip precompressed; `/assets/*` immutable, `index.html` no-cache |
 | 1.5 | Unknown API route never falls back to HTML | DONE | contract test + live check |
-| 1.6 | Pinned Node/Python runtimes, reproducible image | DONE | `Dockerfile`, node 22.23.3 / Python 3.13.5 |
+| 1.6 | Pinned Node/Python runtimes, reproducible image | DONE | base image pinned to `node:22.23.3-trixie-slim`; the image records the versions it actually shipped (`runtime` in build-info) rather than claiming them |
 | 1.7 | Non-root user, read-only filesystem, resource limits | DONE | uid 10001, `--read-only` verified |
 | 1.8 | Liveness/readiness, structured logs, graceful shutdown, child cleanup | DONE | `/healthz`, `/readyz`, SIGTERM handler, `killAllBridgeProcesses` |
-| 1.9 | Engine/build identity verified on Linux vs Windows | DONE | both `ef0129c78e2e…`; seeded results byte-identical |
+| 1.9 | Engine/build identity verified on Linux vs Windows | DONE | both `e8753a6e23c6…`; seeded results byte-identical |
 | 1.10 | HTTPS, security headers, CSP | DONE | headers verified live; CSP verified in Chrome with no violations, WebGL and fonts working. HTTPS itself is the host's, untested |
-| 1.11 | Protected staging configuration | DONE | Basic auth via `BASIC_AUTH_USER`/`BASIC_AUTH_PASSWORD` |
-| 1.12 | Hosting config + environment template | DONE | `render.yaml`, `.env.example` |
+| 1.11 | Protected staging configuration | DONE | `ACCESS_MODE=protected` refuses to start without valid credentials; every surface gated except `/healthz`; 12 config tests + 11 browser tests |
+| 1.12 | Hosting config + environment template | DONE | `render.yaml` validated against the provider spec and in CI; `.env.example` |
 
 ## 2. Security, capacity and cost
 
@@ -43,6 +43,7 @@ against the deployed service at `/api/version`.
 | 2.1 | Payload, complexity and output limits | DONE | 6 MB in/out, 413 before buffering |
 | 2.2 | Bounded concurrency + bounded queue + queue timeout | DONE | `server/admission.mjs`; peak concurrency asserted in tests |
 | 2.3 | Timeouts and process cleanup | DONE | 15 s default, SIGTERM→SIGKILL escalation |
+| 2.9 | Readiness obeys the same limits as real work | DONE | `server/readiness.mjs`: single-flight, gate-bound, never probes when disabled; 10 tests |
 | 2.4 | Rate limiting | DONE | fixed window per client, bounded client table |
 | 2.5 | Emergency simulation kill switch | DONE | `SIMULATION_ENABLED=false`; editor keeps working |
 | 2.6 | Safe error handling, no payload logging | DONE | test asserts board data never appears in an error |
@@ -57,6 +58,7 @@ against the deployed service at `/api/version`.
 | 3.2 | Browser-local vs downloadable backup made unmistakable | DONE | backup panel + status wording |
 | 3.3 | One combined backup covering every store | DONE | `src/simulation/fullBackup.ts` |
 | 3.4 | Storage-failure handling | DONE | explicit failure surfaces, never a silent success |
+| 3.7 | A failed restore never half-replaces a workspace | DONE | rollback point, databases before settings, undo on failure; 6 browser tests incl. simulated database failure and an interrupted transaction |
 | 3.5 | Schema/version round-trip and rollback safety | DONE | unit tests over export→import |
 | 3.6 | Localhost→production migration instructions | DONE | `release/USER-GUIDE-BACKUP.md` |
 
@@ -91,12 +93,13 @@ Full evidence log in `release/VERIFICATION.md`; regression attribution in
 | --- | --- |
 | TypeScript (app + server) | 0 errors |
 | Unit tests (vitest) | **437 passed** |
-| Server API contract and admission control | **34 passed** |
+| Server API, admission, readiness and access config | **57 passed** |
 | Python engine | **16 passed** + 3 subtests |
-| Production suite against the container | **17 passed** (incl. 6 accessibility) |
+| Production suite against the container | **43 passed** (open + password-protected) |
+| Regression suite (`app`), controlled run | **144 passed, 2 failed** of 146 |
 | `npm audit --omit=dev` | **0 vulnerabilities** |
-| Regression suite (`app`) | 109/136 under load; **22 pre-existing, 5 environment, 0 regressions** |
-| Engine hash, Windows vs Linux image | **identical** (`ef0129c78e2e…`) |
+| Blueprint validation | passes `scripts/validate_blueprint.py` |
+| Engine hash, host vs Linux image | **identical** (`e8753a6e23c6…`) |
 | Seeded results, Windows vs container | **byte-identical** |
 
 **Not verified:** any hosted environment, Firefox, Safari, mobile, real-device

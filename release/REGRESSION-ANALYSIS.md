@@ -1,152 +1,155 @@
-# Regression analysis of the `app` suite
+# Regression suite: state and remaining failures
 
-**Conclusion: this release introduces no regressions.** Every failure in the
-regression suite was reproduced on the untouched baseline, or disappeared when
-the machine was not overloaded.
+Supersedes the earlier version of this document, which reported 22 failures as
+"pre-existing" without resolving them. Pre-existing is not a reason to waive a
+gate, so each was investigated. **Two were genuine product defects and are
+fixed.** Twenty were resolved. Two remain, both explained below.
 
-That claim is evidence-based, not assumed. Each failure was put in one of three
-categories and each category was tested.
+## Controlled full run
 
-## Method
-
-| Environment | What it is |
-| --- | --- |
-| **Release candidate** | `release/public-beta-prep`, worktree `D:\AI-Workstation\Battleground-builder-release` |
-| **Baseline** | `main` @ `ae1b780`, untouched, worktree `D:\AI-Workstation\Battleground-builder-baseline` |
-
-Both run against their own Vite dev server, one at a time on port 5173, with the
-same Playwright version and the same Chrome channel.
-
-## Headline result
-
-Full `app` suite on the release candidate: **109 passed, 27 failed** (136 tests,
-33.7 minutes).
-
-| Category | Tests | Verdict |
-| --- | --- | --- |
-| Passed | 109 | — |
-| Fail on the baseline too | 22 | **Pre-existing** |
-| Pass when the machine is quiet | 5 | **Environment** |
-| Caused by this release | **0** | — |
-
-Re-run on a quiet machine, the effective figure is **114 passing, 22 pre-existing
-failures, 0 regressions.**
-
-## Category 1 — pre-existing failures (22)
-
-### 1a. The Field Guide became a modal (19 tests)
-
-Commit `621a0ce` ("feat: move field guide into reference modal") changed the
-Field Guide from a side panel to a modal dialog. It landed **after** the last QA
-campaign (`d1e4646`), and these tests still encode the side-panel design.
-
-They fail in one of two ways:
-
-* They expect `.side-panel .panel-content` or
-  `getByRole('complementary', {name:'Field guide'})` — a modal is neither.
-* They open the Guide and then click a rail button. The modal backdrop covers
-  the viewport and takes the click, so the first click closes the Guide rather
-  than switching panel.
-
-**Verified on the baseline:** the same 19 tests fail identically at `ae1b780`.
-
-| Spec | Tests |
-| --- | --- |
-| `ui-workspace-chrome.spec.ts` | 6 |
-| `polish.spec.ts` | 4 |
-| `ui-audit-closure.spec.ts` | 3 |
-| `runtime-health.spec.ts` | 2 |
-| `panelOverview.spec.ts` | 2 |
-| `phase1.spec.ts` | 1 |
-| `ui-declutter.spec.ts` | 1 |
-
-⚠ **These need a decision, not a quick fix.** The second failure mode is a
-question about intended behaviour: a dialog with `aria-modal="true"` *should*
-trap interaction, so the current behaviour is arguably correct and the tests are
-out of date. Changing the product to satisfy them would weaken the modal;
-changing the tests without deciding would hide the question. Neither was done
-here. See "Recommended" below.
-
-### 1b. Failures unrelated to the Field Guide (3 tests)
-
-| Spec | Test |
-| --- | --- |
-| `batch8.spec.ts` | `reaction survives Back to board editor and saved reload` |
-| `batch8.spec.ts` | `reaction survives Return to board editing and saved reload` |
-| `phase2-acceptance.spec.ts:141` | `sustained 50-unit manual movement keeps input work bounded` |
-
-All three time out. **Verified on the baseline:** the same three fail
-identically at `ae1b780`, with the same timeouts.
-
-These are genuine open questions about the product, independent of this release.
-`batch8` covers reaction persistence across a board-editor round trip, which is
-close to the "board is preserved through battle" gate in the launch plan — it is
-worth investigating before launch, but it is **not something this release broke**.
-
-## Category 2 — environment, not the product (5 tests)
-
-| Spec | Test |
-| --- | --- |
-| `batch2.spec.ts` | authored critical rule is repeatable, saved, isolated |
-| `batch9.spec.ts` | resource authoring, spending and reload at 1024 |
-| `batch11-18-complete.spec.ts` | authors, duplicates, exports the advanced package |
-| `batch26.spec.ts` | reserve preview, ownership, alternate entry at 1440 |
-| `batch34-36.spec.ts` | recorded replay and controlled experiment at 1024 |
-
-All five failed as `page.goto` or `page.reload` timeouts waiting for `load`.
-
-**Cause:** the workstation exhausted its Windows commit limit while the suite,
-the production container and a second worktree ran together — around 63 Node and
-49 Chrome processes. The symptom was a Go runtime error surfacing in an
-unrelated tool:
+Run on a quiet machine — no container, no second worktree, nothing else
+building. That matters: an earlier run on a loaded machine produced five false
+timeouts, so the environment is stated as part of the result.
 
 ```
-runtime: VirtualAlloc of 8192 bytes failed with errno=1455
-fatal error: out of memory
+npx playwright test --project=app
+144 passed, 2 failed of 146 — 9.5 minutes
+release/evidence/e2e-app-full-controlled.log
 ```
 
-21 GB of physical RAM was free at the time, so this was address-space commit
-exhaustion, not memory pressure. The dev server itself stayed healthy throughout
-(2 ms responses, one Python process).
+The same suite before this correction pass: **109 passed, 27 failed**, 33.7
+minutes on a loaded machine.
 
-**Re-run on a quiet machine: all five passed** (16 of 19 re-run tests passed;
-the other 3 are category 1b). Evidence:
-`release/evidence/e2e-app-release-retry.log`.
+Targeted reruns of individual specs are reported separately below and were never
+used in place of the full run.
 
-## What this run did *not* cover
+## Defects found by investigating the failures
 
-The `app` suite runs against the Vite dev server, because 42 of its spec files
-call `await import('/src/simulation/….ts')` in the browser. It therefore says
-nothing about the deployed artifact.
+### 1. Leaving a live battle discarded it
 
-The `production` suite covers that: **17 tests, all passing** against the
-hardened container (read-only filesystem, non-root, no new privileges).
+`batch8` waited on a "Resume battle" control that no longer exists. Chasing why
+found a real defect rather than a stale test.
 
-An initial attempt to run the whole legacy suite against the container produced
-a large number of failures that were entirely this artifact. That is why the
-suites are now separated in `playwright.config.ts` — so the distinction is
-structural rather than something a future run has to remember.
+`leave()` clears the in-memory runtime — deliberate, from the D3/D4 fixes — and
+`pause()` only sets an in-memory status. So an unsaved live battle was thrown
+away while the notice said *"Battle paused."*
 
-## One accessibility defect found and fixed
+Reproduced directly: nothing in storage before or after the exit, no route back,
+no warning.
 
-The new `production/accessibility.spec.ts` found a genuine pre-existing
-violation: the Guide rail button declared `aria-controls="workspace-panel-help"`,
-but after the modal redesign no element had that id. axe reported
-`aria-valid-attr-value`.
+**Fixed.** `leave()` now persists the battle before clearing it and says where
+it went. Covered by a test that starts a battle, never saves, exits, and
+requires it to load again.
 
-Fixed by giving the Field Guide dialog that id, so the relationship it advertises
-is real. All 17 production tests, including six accessibility checks, now pass.
+### 2. A rejected numeric edit still displayed the typed value
 
-## Recommended, not done here
+`phase1` set Position X to 35 for a 6-wide structure on a 36-wide board and
+expected it to revert to 2. It showed 35.
 
-1. **Decide the Field Guide's intended behaviour**, then update the 19 tests to
-   match it. If the modal is right — and modal semantics say it is — the tests
-   should assert the dialog role and that the backdrop dismisses it. This is a
-   test-maintenance task that needs a product decision first, which is why it was
-   left rather than guessed at.
-2. **Investigate the two `batch8` reaction-persistence timeouts.** They are
-   pre-existing and close to a launch gate.
-3. **Investigate `phase2-acceptance:141`**, a sustained-input performance
-   assertion.
-4. **Run the suite on a quiet machine** or reduce parallel work. Five false
-   failures out of 136 is a poor signal-to-noise ratio for a release gate.
+`NumberField` kept its own draft and set it to the typed value after calling
+`onChange`. When the board rejected the edit, `value` never changed, so the
+syncing effect never fired and the field kept showing a number that was never
+applied — a silently ignored edit that looked applied.
+
+**Fixed.** The field now shows what the board accepted. `NumberField` is used
+throughout the editor, so the full suite was re-run afterwards: no regression.
+
+## Resolved: the Field Guide became a modal
+
+Nineteen failures came from `621a0ce` turning the Guide from a side panel into a
+modal dialog, after the last QA campaign. Suites walked it as a panel, asserted
+`.side-panel .panel-content`, and then clicked the rail through its backdrop.
+
+The modal is the intended design, so the tests were retargeted rather than the
+product changed:
+
+* `e2e/panels.ts` separates rail panels from the Guide.
+* `e2e/field-guide-modal.spec.ts` — 9 new tests pinning the intended behaviour:
+  dialog role and accessible name, focus entering the dialog, Escape and
+  backdrop dismissal, the close control, background interaction blocked, clean
+  reopen, and no page overflow.
+* `ui-declutter` and `ui-audit-closure` retargeted to the Guide's current
+  structure; the accessibility sweep now covers the Guide too.
+
+One of those tests was right about a real bug: keyboard shortcuts fired
+*through* the modal, so typing `b` while the Guide had focus changed the editor
+mode behind it. **Fixed** — the handler ignores shortcuts originating inside any
+`[role=dialog]`.
+
+Also fixed while here: adding Playwright projects had silently renamed every
+stored screenshot to include the project name, orphaning the committed visual
+baseline. `snapshotPathTemplate` pins the original filenames, and all four
+`polish` visual tests now pass against the original committed images with no
+regeneration.
+
+## Remaining failure 1 — a real performance budget breach
+
+`phase2-acceptance.spec.ts:141`, *sustained 50-unit manual movement*.
+
+The budget: no single main-thread task over **200 ms** during 20 sustained move
+previews on a 50-unit / 25-structure board.
+
+| Measurement | Longest task |
+| --- | --- |
+| Recorded at the Phase 2 release (`verification/phase2-release-evidence/`) | 182 ms |
+| Recorded at the Phase 3 release (`verification/phase3-release/`) | 198 ms |
+| This branch, 3 consecutive runs | 238, 243, 241, 233 ms |
+| Untouched `ae1b780` baseline, 2 runs | 234, 232 ms |
+
+**Conclusion: reproducible, not flaky, and not caused by this release.** The
+branch and the baseline measure the same, so it arrived between the Phase 3
+release and `ae1b780`.
+
+What cannot be separated from here: the historical figures were recorded on a
+different machine at a different time, and the Phase 3 figure had 1% headroom,
+so hardware alone could account for part of the gap. What is certain is that
+roughly 240 ms of main-thread blocking occurs during heavy manual movement on a
+50-unit board — perceptible jank.
+
+**The budget was deliberately left at 200 ms.** Raising it to make the suite
+green would be weakening a test to get a pass, and would erase the only signal
+that this got worse.
+
+**Owner decision:** ship the beta with this as a published limitation — desktop
+browsers, large boards, manual movement — or hold for a profiling pass. It is
+not data loss and does not block any workflow. Recommended: ship, and profile
+after the beta, because the fix is an unknown-size investigation.
+
+## Remaining failure 2 — two tests contradict each other
+
+`ui-workspace-chrome.spec.ts:41` line 50, *sidebar keyboard navigation does not
+modify selected board objects*.
+
+Two tests in the repository assert opposite behaviour for the same situation —
+a rail button holding keyboard focus:
+
+| Test | Focus | Presses | Expects |
+| --- | --- | --- | --- |
+| `audit.spec.ts:41` | Board rail toggle (via click) | `b` | Build mode becomes active — **passes** |
+| `ui-workspace-chrome.spec.ts:41` | Camera rail toggle (via focus) | `b`, `p` | Select mode stays active — **fails** |
+
+From the key handler's point of view these are identical: a rail button is the
+event target in both. They cannot both pass, and no change to the product makes
+them both pass.
+
+Its other two phases now pass, including the Field Guide one, after the modal
+keyboard fix.
+
+**Left alone deliberately.** Making this one pass means breaking a passing test,
+with no evidence about which behaviour is intended. That is a product decision:
+
+* If shortcuts *should* work while the rail has focus, `audit.spec.ts` is right
+  and this assertion should be dropped.
+* If the rail should swallow them, this test is right and `audit.spec.ts` needs
+  changing — along with the handler.
+
+Either is a two-line change once decided. **Neither test was bent to produce a
+green run.**
+
+## Suite split, unchanged
+
+The `app` project runs against the Vite dev server because 42 of its spec files
+call `await import('/src/…')` in the browser. The `production` project is
+black-box over HTTP and is the only one that judges a deployed artifact:
+**43 tests, all passing**, against both an open and a password-protected
+container.

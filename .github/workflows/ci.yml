@@ -47,6 +47,9 @@ jobs:
       - name: Python tests
         run: python -m pytest simulation -q
 
+      - name: Validate the hosting blueprint
+        run: pip install pyyaml --quiet && python scripts/validate_blueprint.py
+
       - name: Production dependency audit
         run: npm audit --omit=dev --audit-level=moderate
 
@@ -118,15 +121,38 @@ jobs:
           docker logs rc
           exit 1
 
+      - name: A half-configured access gate must refuse to start
+        run: |
+          set +e
+          for env in "-e ACCESS_MODE=protected" "-e BASIC_AUTH_USER=someone" "-e ACCESS_MODE=protected -e BASIC_AUTH_USER=a -e BASIC_AUTH_PASSWORD=short"; do
+            docker run --rm $env battleground-builder:ci > /dev/null 2>&1
+            if [ $? -eq 0 ]; then echo "Server started with invalid access configuration: $env"; exit 1; fi
+            echo "refused as expected: $env"
+          done
+
       - name: Must run as a non-root user
         run: |
           UID_IN_IMAGE=$(docker exec rc id -u)
           test "$UID_IN_IMAGE" != "0" || { echo 'Container is running as root'; exit 1; }
 
-      - name: Production browser tests
+      - name: Start a protected staging container
+        run: |
+          docker run -d --name rc-protected -p 8081:8080             --read-only --tmpfs /tmp --security-opt no-new-privileges             -e ACCESS_MODE=protected             -e BASIC_AUTH_USER=ci-tester             -e BASIC_AUTH_PASSWORD=ci-only-throwaway-password             -e SIMULATION_CONCURRENCY=1             battleground-builder:ci
+          for i in $(seq 1 30); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' localhost:8081/healthz)" = "200" ]; then echo protected-ready; exit 0; fi
+            sleep 2
+          done
+          docker logs rc-protected
+          exit 1
+
+      - name: Production browser tests, open and protected
         run: npx playwright install --with-deps chrome && npx playwright test --project=production
         env:
           PLAYWRIGHT_BASE_URL: http://localhost:8080
+          EXPECTED_CONCURRENCY: "2"
+          PROTECTED_BASE_URL: http://localhost:8081
+          PROTECTED_USER: ci-tester
+          PROTECTED_PASSWORD: ci-only-throwaway-password
 
       - name: Capacity smoke
         run: node scripts/loadtest.mjs --url http://localhost:8080 --clients 8 --seconds 10 --op check
@@ -150,6 +176,6 @@ jobs:
         if: always()
         run: docker logs rc | tail -50
 
-      - name: Stop the container
+      - name: Stop the containers
         if: always()
-        run: docker rm -f rc || true
+        run: docker rm -f rc rc-protected || true

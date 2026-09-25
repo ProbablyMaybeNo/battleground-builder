@@ -8,7 +8,12 @@
 # every test and QA run used. Determinism was separately verified against 3.12,
 # but production should not be the first place a version difference appears.
 
-FROM node:22-trixie-slim AS build
+# Pinned to an exact patch tag, not `node:22`, so a rebuild does not silently
+# change the runtime underneath a verified release. Bumping it is a deliberate
+# edit followed by the release checks — see release/DEPLOYMENT.md.
+ARG NODE_IMAGE=node:22.23.3-trixie-slim
+
+FROM ${NODE_IMAGE} AS build
 WORKDIR /app
 
 # Dependencies first so a source-only change reuses the cached install layer.
@@ -34,7 +39,7 @@ ENV SUPPORT_CONTACT=$SUPPORT_CONTACT
 RUN npm run build
 
 
-FROM node:22-trixie-slim AS runtime
+FROM ${NODE_IMAGE} AS runtime
 
 # tini reaps the Python children the API starts; without a real init they would
 # accumulate as zombies under PID 1.
@@ -57,6 +62,11 @@ COPY --chown=root:root simulation ./simulation
 COPY --chown=root:root package.json ./
 
 # Precompiled so a read-only filesystem never has to write bytecode at runtime.
+# Debian's python3 cannot be pinned reliably, so instead of claiming a version
+# the image records the one it actually shipped with. /api/version then reports
+# the truth rather than a documented intention.
+RUN node -e "const fs=require('node:fs'),cp=require('node:child_process');const python=cp.execFileSync('/usr/bin/python3',['-c','import platform;print(platform.python_version())'],{encoding:'utf8'}).trim();const path='/app/dist/build-info.json';const info=JSON.parse(fs.readFileSync(path,'utf8'));info.runtime={node:process.versions.node,python:python};fs.writeFileSync(path,JSON.stringify(info,null,2));"
+
 RUN python3 -m compileall -q /app/simulation && chmod -R a-w /app
 
 USER app
