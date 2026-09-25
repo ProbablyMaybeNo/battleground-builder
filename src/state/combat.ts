@@ -79,11 +79,16 @@ export const useCombat=create<CombatState>((set,get)=>({
  importBattle:raw=>{if(get().busy)return false;try{if(new Blob([raw]).size>MAX_PORTABLE_BYTES)throw Error('Choose a battle under 50 MB.');const value=JSON.parse(raw);const bundle=value?.schema==='nexus.phase2_bundle'?parsePhase2Bundle(raw):undefined;const runtime=bundle?(bundle.runtime??startBattle(bundle.setup,bundle.rules??{...defaultBattleRules(bundle.setup),phase2:bundle.package,milestone:bundle.system},42)):validateBattleRuntime(value);if(runtime.automation){runtime.automation.status='paused';runtime.automation.message='Saved automation restored paused. Resume explicitly.';}open(runtime);set({runtime,reservePlacement:null,message:'Battle restored with its original state.'});return true;}catch(e){set({message:(e as Error).message});return false;}},
  leave:()=>{
   if(get().busy)return;get().pause();
+  // Leaving clears the in-memory runtime, so an unsaved battle would simply be
+  // gone while the notice claimed it was paused. Persist it first: "paused"
+  // has to be true.
+  const kept=get().save();
+  const where=kept?'Saved battle ready — load it from Demos and saved battles to resume.':'It could not be saved, so it has been lost.';
   useBattle.setState({active:false,interactionLocked:false,placingId:null,selectedId:null});
   try{const raw=localStorage.getItem(BACKUP);if(raw){const board:Board=parseBoard(raw);useEditor.getState().load(board);localStorage.removeItem(BACKUP);}}
-  catch(e){set({runtime:null,reservePlacement:null,message:`Battle paused. Board backup could not be restored: ${(e as Error).message}`});return;}
-  useEditor.setState({notice:'Battle paused. Original editor board restored.'});
-  set({runtime:null,reservePlacement:null,message:'Battle paused. Original editor board restored.'});
+  catch(e){set({runtime:null,reservePlacement:null,message:`Battle paused. ${where} Board backup could not be restored: ${(e as Error).message}`});return;}
+  useEditor.setState({notice:`Battle paused. Original editor board restored. ${where}`});
+  set({runtime:null,reservePlacement:null,message:`Battle paused. Original editor board restored. ${where}`});
  },
  demo:(mode='team')=>{if(get().busy)return;try{
   const setup=battleExample(),rules=defaultBattleRules(setup);rules.healthStatId='health';rules.armorStatId='armor';rules.movementStatId='move';rules.objectiveId='demo-objective';rules.turnMode=mode;

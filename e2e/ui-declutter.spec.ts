@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide} from './panels';
 
 test('interface uses the loaded font, black surfaces and consistent action semantics',async({page})=>{
   await page.goto('/');await page.evaluate(()=>document.fonts.ready);
@@ -17,8 +18,8 @@ test('interface uses the loaded font, black surfaces and consistent action seman
   await expect(toggle.locator('.toggle')).toHaveCSS('border-top-color',red);
   await toggle.click();await expect(toggle).toHaveAttribute('aria-checked','true');
   await expect(toggle.locator('.toggle')).toHaveCSS('border-top-color',green);
-  for(const panel of ['Board','Structures','Objects','Mechanics','Library','Battle','Field guide']){
-    await page.getByRole('button',{name:panel==='Field guide'?'Toggle Field guide':`Toggle ${panel} panel`,exact:true}).click();
+  for(const panel of ['Board','Structures','Objects','Mechanics','Library','Battle']){
+    await page.getByRole('button',{name:`Toggle ${panel} panel`,exact:true}).click();
     const wrong=await page.locator('.app').evaluate(app=>Array.from(app.querySelectorAll('*')).filter(el=>el.getClientRects().length&&Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent?.trim())).filter(el=>!getComputedStyle(el).fontFamily.startsWith('"JetBrains Mono"')).map(el=>el.textContent?.slice(0,80)));
     expect(wrong,panel).toEqual([]);
   }
@@ -33,9 +34,19 @@ test('secondary tools stay discoverable while main tasks remain concise',async({
   await expect(page.getByRole('button',{name:'Open game library',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Run demo battle',exact:true})).toBeHidden();
   await page.getByText('Demos and saved battles',{exact:true}).click();await expect(page.getByRole('button',{name:'Run demo battle',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Field guide'}).click();
-  await expect(page.locator('.side-panel details[open]')).toHaveCount(1);
-  await page.getByText('Keyboard & camera',{exact:true}).click();await expect(page.getByText('Ctrl / ⌘ D',{exact:true})).toBeVisible();
+  // The Guide is a modal now, and its content is split into a reference view
+  // and a getting-started view rather than a "Keyboard & camera" disclosure.
+  // The point of this check is unchanged: the shortcut reference is reachable
+  // without hunting for it.
+  const guide=await openFieldGuide(page);
+  await expect(guide.locator('details[open]')).toHaveCount(1);
+  await guide.getByRole('button',{name:'Guide reference',exact:true}).click();
+  await guide.getByText('Shortcuts, terms, and troubleshooting',{exact:true}).click();
+  const shortcuts=guide.locator('.guide-shortcuts');
+  await shortcuts.scrollIntoViewIfNeeded();
+  await expect(shortcuts.getByRole('heading',{name:'Shortcuts',exact:true})).toBeVisible();
+  await expect(shortcuts.getByText('Ctrl/⌘ Z',{exact:true})).toBeVisible();
+  await closeFieldGuide(page);
 });
 
 test('long names wrap while editing and resize without losing the draft',async({page})=>{
@@ -55,8 +66,8 @@ test('long names wrap while editing and resize without losing the draft',async({
 for(const width of [1440,1024,768])test(`control labels fit without horizontal clipping at ${width}`,async({page})=>{
   await page.setViewportSize({width,height:600});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  for(const panel of ['Board','Structures','Objects','Camera','Mechanics','Library','Battle','Field guide']){
-    await page.getByRole('button',{name:panel==='Field guide'?'Toggle Field guide':`Toggle ${panel} panel`,exact:true}).click();
+  for(const panel of SIDE_PANELS){
+    await page.getByRole('button',{name:`Toggle ${panel} panel`,exact:true}).click();
     const clipped=await page.locator('.app').evaluate(app=>{
       const failures:string[]=[];
       for(const el of app.querySelectorAll('button,summary')){

@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {emptyBoard,makeStructure,snapElement} from '../src/domain/model';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide} from './panels';
 for(const width of [1440,1024])test(`final panel review at ${width}`,async({page:p})=>{
  await p.setViewportSize({width,height:800});const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  const b=emptyBoard();b.name='Terminal typography and panel review';const a=makeStructure(b,'building',{x:6,y:8,w:6,d:8});a.id='review-a';a.name='Communications and Operations Headquarters';a.floors=12;a.height=36;b.structures.push(a);const c=makeStructure(b,'building',{x:20,y:18,w:6,d:8});c.id='review-b';b.structures.push(c);
@@ -7,11 +8,14 @@ for(const width of [1440,1024])test(`final panel review at ${width}`,async({page
  // Reference images must use the shipped font, not a fallback after a failed asset load.
  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
- for(const name of ['Board','Structures','Objects','Camera','Field guide']){
-  await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+ for(const name of ['Board','Structures','Objects','Camera']){
+  await p.getByRole('button',{name:`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
   if(name==='Camera'){await p.getByRole('switch',{name:/Selection guides/}).scrollIntoViewIfNeeded();await shot('display-controls');}
  }
+ const guide=await openFieldGuide(p);await shot('field-guide');
+ expect(await guide.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+ await closeFieldGuide(p);
  await p.getByRole('button',{name:'Toggle Structures panel',exact:true}).click();await p.getByRole('button',{name:/On board/}).click();await p.getByRole('button',{name:/Communications and Operations/}).click();await p.getByRole('button',{name:'Close Structures',exact:true}).click();
  await shot('long-name');await p.getByRole('button',{name:'Select floor 12',exact:true}).click();await expect(p.getByRole('button',{name:'Select floor 12',exact:true})).toHaveAttribute('aria-pressed','true');
  await p.getByText('Dimensions & appearance',{exact:true}).click();await p.getByRole('spinbutton',{name:'Footprint width',exact:true}).scrollIntoViewIfNeeded();await shot('expanded-properties');

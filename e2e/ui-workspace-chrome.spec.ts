@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide} from './panels';
 
 for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:768,height:600},{width:768,height:480},{width:1024,height:480}]) {
  test(`workspace chrome stays usable at ${viewport.width}x${viewport.height}`,async({page})=>{
@@ -7,8 +8,8 @@ for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:76
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto('/');
-  for(const name of ['Board','Structures','Objects','Camera','Mechanics','Library','Battle','Field guide']) {
-   const toggle=page.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true});
+  for(const name of SIDE_PANELS) {
+   const toggle=page.getByRole('button',{name:`Toggle ${name} panel`,exact:true});
    await toggle.click();
    await expect(toggle).toHaveAttribute('aria-expanded','true');
    const panel=page.locator('.side-panel');
@@ -54,7 +55,7 @@ test('sidebar keyboard navigation does not modify selected board objects',async(
  expect(await snapshot()).toBe(before);
  await page.keyboard.press('Enter');
  await expect(preset).toHaveClass(/active/);
- await page.getByRole('button',{name:'Toggle Field guide'}).click();
+ await openFieldGuide(page);
  await page.getByLabel('Field Guide content',{exact:true}).focus();
  for(const key of ['ArrowDown','Delete','b','p'])await page.keyboard.press(key);
  expect(await snapshot()).toBe(before);

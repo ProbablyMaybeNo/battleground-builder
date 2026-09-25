@@ -23,7 +23,12 @@ for(const exitName of ['Back to board editor','Return to board editing'])test(`r
  if(exitName==='Return to board editing')await p.getByRole('button',{name:'Toggle Battle panel'}).click();
  const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
  await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
- await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
+ // Leaving a live battle clears the in-memory runtime by design (D3/D4), so the
+ // route back is the saved battle. What matters for the gate is that the pending
+ // reaction survives the round trip, not which control reopens it.
+ await p.getByText('Demos and saved battles',{exact:true}).click();
+ await p.getByRole('button',{name:'Load saved battle',exact:true}).click();
+ await p.getByRole('button',{name:'Resume',exact:true}).click();await expect(region).toBeVisible();
  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
  await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
  await p.getByRole('button',{name:'Resume',exact:true}).click();
@@ -45,4 +50,32 @@ test('deployment return button exits directly and preserves setup for resume',as
  await p.getByRole('button',{name:'Resume current setup',exact:true}).click();
  await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await expect(p.getByRole('button',{name:'Start battle',exact:true})).toBeVisible();
+});
+
+/**
+ * Regression: leaving a live battle clears the in-memory runtime, so before
+ * this was fixed an unsaved battle was discarded while the notice said it was
+ * paused. Nothing was written to storage and no route back existed.
+ */
+test('leaving a live battle without saving keeps it, and says where it went',async({page:p})=>{
+ await p.goto('/');
+ await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'unsaved.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
+ if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
+ await p.getByRole('button',{name:'Start battle',exact:true}).click();
+
+ // Deliberately never press Save.
+ expect(await p.evaluate(()=>localStorage.getItem('nexus.battle.runtime.v1'))).toBeNull();
+
+ await p.getByRole('button',{name:'Back to board editor',exact:true}).click();
+
+ const stored=await p.evaluate(()=>localStorage.getItem('nexus.battle.runtime.v1'));
+ expect(stored,'an unsaved live battle must not be discarded on exit').not.toBeNull();
+ await expect(p.locator('.status-notice')).toContainText(/Saved battle ready/i);
+
+ // And it must actually load back.
+ await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByText('Demos and saved battles',{exact:true}).click();
+ await p.getByRole('button',{name:'Load saved battle',exact:true}).click();
+ await expect(p.getByRole('button',{name:'Resume',exact:true})).toBeVisible();
 });

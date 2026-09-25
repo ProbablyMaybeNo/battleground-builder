@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide} from './panels';
 
 for (const width of [1440, 1024]) {
   test(`panel navigation and demo recovery have no browser errors at ${width}`, async ({ page }, testInfo) => {
@@ -14,12 +15,14 @@ for (const width of [1440, 1024]) {
     await page.goto('/');
     await expect(page.locator('canvas')).toBeVisible();
 
-    for (const name of ['Board', 'Structures', 'Objects', 'Camera', 'Mechanics', 'Library', 'Field guide', 'Battle']) {
-      await page.getByRole('button', {
-        name: name === 'Field guide' ? 'Toggle Field guide' : `Toggle ${name} panel`, exact: true,
-      }).click();
+    for (const name of SIDE_PANELS) {
+      await page.getByRole('button', {name: `Toggle ${name} panel`, exact: true}).click();
       await expect(page.locator('.side-panel .panel-content')).toBeVisible();
     }
+    // The Field Guide is a modal dialog, not a side panel.
+    await openFieldGuide(page);
+    await closeFieldGuide(page);
+    await page.getByRole('button', {name: 'Toggle Battle panel', exact: true}).click();
 
     await page.getByText('Demos and saved battles',{exact:true}).click();
     await page.getByRole('button', { name: 'Run demo battle', exact: true }).click();
