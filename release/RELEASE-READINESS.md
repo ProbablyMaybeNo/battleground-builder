@@ -6,8 +6,8 @@ Baseline: `main` @ `ae1b780`. Updated as work proceeds.
 **Current milestone: PREPARED FOR DEPLOYMENT.**
 Not yet *verified on staging* (needs a hosting account) and not *approved for public release* (owner decision).
 
-**Release candidate:** `546f323` on `release/public-beta-prep`
-· build `1.0.0-beta.1+546f32311907` · engine `ef0129c78e2e…`
+**Release candidate:** `590b608` on `release/public-beta-prep`
+· build `1.0.0-beta.1+590b608d727b` · engine `ef0129c78e2e…`
 · image `battleground-builder:release` · working tree clean.
 
 ## Status key
