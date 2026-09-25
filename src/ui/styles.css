@@ -3317,6 +3317,20 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 .app .library-section > .catalog-head .icon-button { min-width:28px; min-height:28px; }
 .app .canvas-quick-tools button { width:auto; min-width:42px; height:auto; min-height:36px; display:flex; flex-direction:column; gap:3px; padding:5px 7px; }
 .app .canvas-quick-tools button small { font-size:10px; line-height:1.1; white-space:nowrap; }
+.app .view-cube { position:absolute; z-index:8; top:18px; right:18px; width:126px; padding:8px; display:grid; gap:6px; border:1px solid #55756d; border-radius:8px; background:#050b0dE8; box-shadow:0 6px 18px #0008; color:#fff; font:600 10px/1.1 'JetBrains Mono',monospace; }
+.app .view-cube-faces { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+.app .view-cube-faces button:nth-child(1) { grid-column:2; }
+.app .view-cube-faces button:nth-child(2) { grid-column:1; grid-row:2; }
+.app .view-cube-faces button:nth-child(3) { grid-column:3; grid-row:2; }
+.app .view-cube-faces button:nth-child(4) { grid-column:1; grid-row:3; }
+.app .view-cube-faces button:nth-child(5) { grid-column:2; grid-row:3; }
+.app .view-cube-faces button:nth-child(6) { grid-column:3; grid-row:3; }
+.app .view-cube button { min-height:24px; padding:3px 2px; border:1px solid #42645b; border-radius:3px; background:#0b1618; color:#fff; cursor:pointer; }
+.app .view-cube button:hover,.app .view-cube button:focus-visible,.app .view-cube button.active { border-color:#80ff00; color:#80ff00; outline:none; }
+.app .view-cube-corners { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; }
+.app .view-cube-corners button { font-size:9px; }
+.app .view-cube-home { width:100%; }
+@media (prefers-reduced-motion: reduce) { .app .view-cube button { transition:none; } }
 .app .workflow-guide { padding-left:20px; font-size:13px; line-height:1.5; }
 .app .workflow-guide li + li { margin-top:8px; }
 

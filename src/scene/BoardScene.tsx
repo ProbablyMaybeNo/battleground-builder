@@ -7,7 +7,7 @@ import { OrbitControls, Html, Edges, Line } from '@react-three/drei';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
-import { useEditor, movedBoard } from '../state/editor';
+import { useEditor, movedBoard, type CameraView } from '../state/editor';
 import { useDisplay } from '../state/display';
 import { type Rect, type Structure, inside, makeStructure, placementError, snapElement, interiorElement, elementFits, elevation, bounds, groundLayer } from '../domain/model';
 import { marqueeIds } from './selection';
@@ -17,6 +17,21 @@ import { StructureMesh, ElementMesh, MarkerMesh } from './Entities';
 interface Preview { rect?: Rect; offset?: [number,number]; invalid?: boolean; marquee?: { x: number; y: number; w: number; h: number }; marqueeIds?: string[]; element?: ReturnType<typeof snapElement> }
 interface Drag { pointerId: number; button: number; revision: number; kind: 'pick' | 'build' | 'move' | 'marquee' | 'place' | 'element'; start: THREE.Vector3; screen: { x: number; y: number }; last: THREE.Vector3; hit: string | null; moved: boolean; shift: boolean; selected: string[] }
 const plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
+function cameraOffset(view: CameraView, max: number) {
+  const corners: Record<string, [number, number, number]> = {
+    'corner-ne': [0.9, 0.95, -0.9], 'corner-nw': [-0.9, 0.95, -0.9],
+    'corner-se': [0.9, 0.95, 0.9], 'corner-sw': [-0.9, 0.95, 0.9],
+  };
+  if (view === 'top') return new THREE.Vector3(0, max * 1.5, 0.001);
+  if (view === 'bottom') return new THREE.Vector3(0, -max * 1.5, 0.001);
+  if (view === 'front') return new THREE.Vector3(0, max * 0.42, max * 1.5);
+  if (view === 'back') return new THREE.Vector3(0, max * 0.42, -max * 1.5);
+  if (view === 'left') return new THREE.Vector3(-max * 1.5, max * 0.42, 0);
+  if (view === 'right') return new THREE.Vector3(max * 1.5, max * 0.42, 0);
+  if (view in corners) { const [x, y, z] = corners[view]; return new THREE.Vector3(x * max, y * max, z * max); }
+  if (view === 'low') return new THREE.Vector3(max * 0.85, max * 0.42, max * 0.85);
+  return new THREE.Vector3(max * 0.9, max * 0.95, max * 0.9);
+}
 function Scene() {
   const battleActive=useBattle(s=>s.active);
   const battleSetup=useBattle(s=>s.active?s.setup:null),battleSelected=useBattle(s=>s.selectedId);
@@ -52,7 +67,7 @@ function Scene() {
     const tallest = Math.max(0, ...useEditor.getState().board.structures.map(s => s.height+elevation(useEditor.getState().board,s)));
     const extraHeight = view === 'top' ? 0 : Math.max(0, tallest - max * .4);
     const center = new THREE.Vector3(board.width / 2, 0, board.depth / 2);
-    camera.position.copy(center).add(view === 'top' ? new THREE.Vector3(0,max * 1.5,0.001) : view === 'low' ? new THREE.Vector3(max * 0.85,max * 0.42,max * 0.85) : new THREE.Vector3(max * 0.9,max * 0.95,max * 0.9));
+    camera.position.copy(center).add(cameraOffset(view, max));
     const cam = camera as THREE.OrthographicCamera; cam.zoom = Math.min(size.width / (max * 1.58), size.height / (max * 1.25 + extraHeight * 2.4)); cam.clearViewOffset(); cam.updateProjectionMatrix();
     controls.current?.target.copy(center); controls.current?.update(); camera.lookAt(center);
   // A resize keeps navigation framing stable; explicit presets refit the board.
@@ -220,10 +235,20 @@ function Scene() {
     {!battleActive&&<SelectionGuides/>}
     <DeploymentLayer/>
     <Phosphor/>
-    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={!cleanDisplay && !reducedMotion} dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI/2-0.06} minPolarAngle={0.001} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
+    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={!cleanDisplay && !reducedMotion} dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI-0.001} minPolarAngle={0.001} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
   </>;
 }
-export default function BoardScene() { return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,2]} gl={{ antialias:true, preserveDrawingBuffer:true }}><Scene /></Canvas></div>; }
+function ViewCube() {
+  const view = useEditor(s => s.cameraView);
+  const choose = (next: CameraView) => useEditor.setState(s => ({ cameraView: next, cameraReset: s.cameraReset + 1 }));
+  const face = (next: CameraView, label: string) => <button type="button" className={view === next ? 'active' : ''} aria-pressed={view === next} aria-label={`View ${label}`} onClick={() => choose(next)}>{label}</button>;
+  return <div className="view-cube" aria-label="Orientation views">
+    <div className="view-cube-faces">{face('top','Top')}{face('front','Front')}{face('right','Right')}{face('back','Back')}{face('left','Left')}{face('bottom','Bottom')}</div>
+    <div className="view-cube-corners" aria-label="Angled views">{face('corner-nw','NW')}{face('corner-ne','NE')}{face('corner-sw','SW')}{face('corner-se','SE')}</div>
+    <button type="button" className="view-cube-home" aria-label="Home isometric view" onClick={() => choose('iso')}>Home</button>
+  </div>;
+}
+export default function BoardScene() { return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true, preserveDrawingBuffer:true }}><Scene /></Canvas><ViewCube /></div>; }
 // Kept outside the render model: diagnostics can query the editor data without inspecting meshes.
 export type { Structure };
 

@@ -4,10 +4,11 @@ import { type Board, type Structure, type Rect, type ElementKind, type Structure
 import { DRAFT_KEY, SAVE_KEY, parseBoard } from '../domain/persistence';
 export type Mode = 'select' | 'build' | 'place' | 'element';
 export type Panel = 'board' | 'structures' | 'objects' | 'camera' | 'mechanics' | 'content' | 'battle' | 'data' | 'help' | null;
+export type CameraView = 'iso' | 'top' | 'bottom' | 'front' | 'back' | 'left' | 'right' | 'corner-ne' | 'corner-nw' | 'corner-se' | 'corner-sw' | 'low';
 interface Editor {
   clipboard:BoardClipboard|null; copy:()=>void; cut:()=>void; paste:()=>void;
   board: Board; selected: string[]; mode: Mode; panel: Panel; buildType: StructureKind; markerType: MarkerKind; elementType: ElementKind; elementParent: string | null; elementFloor: number; elementPlacement: 'edge' | 'interior'; elementSide: Side; elementWidth: number; objectiveDiameter:number;
-  past: Board[]; future: Board[]; notice: string; revision: number; cameraView: 'iso' | 'top' | 'low'; cameraReset: number; cursor: { x: number; y: number } | null; storageOk: boolean;
+  past: Board[]; future: Board[]; notice: string; revision: number; cameraView: CameraView; cameraReset: number; cursor: { x: number; y: number } | null; storageOk: boolean;
   commit: (fn: (b: Board) => Board, message?: string) => boolean;
   notify: (message: string) => void; setMode: (mode: Mode) => void; setPanel: (panel: Panel) => void; select: (ids: string[], toggle?: boolean) => void;
   addStructure: (r: Rect) => void; addMarker: (r: Rect) => void; addElement: (x: number, y: number) => void;
@@ -78,4 +79,3 @@ export const useEditor = create<Editor>((set, get) => ({
 if (typeof window !== 'undefined') window.addEventListener('storage', event => {
   if (event.key === DRAFT_KEY && event.newValue !== draftSnapshot) useEditor.setState({ storageOk: false, notice: conflictNotice });
 });
-
