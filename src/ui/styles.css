@@ -3429,3 +3429,11 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 .storage-banner small { display:block; line-height:1.55; opacity:.85; }
 .confirm-block { padding:11px 12px; border:1px solid var(--negative); border-left:3px solid var(--negative); background:#ffffff08; }
 .confirm-block p { margin:0 0 10px; }
+
+/* Service notices: deploy-under-open-tab, simulations off, offline */
+.service-notice { display:flex; gap:10px; align-items:center; padding:8px 14px; border-bottom:1px solid var(--line); border-top:1px solid var(--line); background:#ffffff0d; font-size:13px; }
+.service-notice svg { flex:none; color:var(--secondary); }
+.service-notice div { flex:1; line-height:1.5; }
+.service-notice b { margin-right:4px; }
+.service-notice .action { flex:none; }
+.service-notice.offline svg { color:var(--negative); }

@@ -1,5 +1,30 @@
 import { defineConfig } from '@playwright/test';
-export default defineConfig({ testDir:'./e2e', timeout:120000, use:{ baseURL:process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:5173', viewport:{width:1440,height:900}, channel:'chrome', headless:true, screenshot:'only-on-failure', trace:'retain-on-failure' }, workers:1 });
 
-
-
+/**
+ * Two suites, because they need different targets.
+ *
+ * `app` is the existing regression suite. Much of it reaches into the app's
+ * internals with `await import('/src/…')`, which only the Vite dev server can
+ * serve, so it must run against `npm run dev`.
+ *
+ * `production` is black-box: it drives the built container over HTTP and is the
+ * only suite that says anything about the deployed artifact. Point it at the
+ * container with PLAYWRIGHT_BASE_URL.
+ */
+export default defineConfig({
+  testDir: './e2e',
+  timeout: 120000,
+  use: {
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:5173',
+    viewport: { width: 1440, height: 900 },
+    channel: 'chrome',
+    headless: true,
+    screenshot: 'only-on-failure',
+    trace: 'retain-on-failure',
+  },
+  workers: 1,
+  projects: [
+    { name: 'app', testIgnore: '**/production/**' },
+    { name: 'production', testMatch: '**/production/**' },
+  ],
+});

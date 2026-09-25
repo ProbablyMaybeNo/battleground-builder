@@ -69,7 +69,7 @@ export function downloadContent(value: ContentDocument): void {
   const url = URL.createObjectURL(new Blob([JSON.stringify(validateContentDocument(value), null, 2)], { type: 'application/json' }));
   const anchor = globalThis.document.createElement('a');
   anchor.href = url;
-  anchor.download = 'nexus-content-library.json';
+  anchor.download = 'battleground-builder-library.json';
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

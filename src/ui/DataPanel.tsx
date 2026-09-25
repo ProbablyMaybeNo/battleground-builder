@@ -3,6 +3,10 @@ import {Download,Upload,HardDrive,ShieldCheck,RefreshCw} from 'lucide-react';
 import {Action} from './Controls';
 import FormError from './FormError';
 import {describeLocalData,downloadWorkspaceBackup,parseWorkspaceBackup,restoreWorkspaceBackup,type BackupSummary} from '../simulation/fullBackup';
+import {BUILD_ID,fetchServerBuild,type ServerBuild} from '../simulation/buildCheck';
+
+declare const __SUPPORT_CONTACT__:string;
+const SUPPORT_CONTACT=typeof __SUPPORT_CONTACT__==='string'?__SUPPORT_CONTACT__:'';
 
 function megabytes(bytes:number|null){return bytes===null?null:`${(bytes/1_000_000).toFixed(bytes>=10_000_000?0:1)} MB`;}
 
@@ -20,13 +24,14 @@ export default function DataPanel(){
  const [busy,setBusy]=useState(false);
  const [persisted,setPersisted]=useState<boolean|null>(null);
  const [pending,setPending]=useState<string|null>(null);
+ const [server,setServer]=useState<ServerBuild|null>(null);
  const file=useRef<HTMLInputElement>(null);
 
  const refresh=useCallback(async()=>{
   try{setState(await describeLocalData());setError('');}
   catch(e){setError((e as Error).message);}
  },[]);
- useEffect(()=>{void refresh();navigator.storage?.persisted?.().then(setPersisted,()=>setPersisted(null));},[refresh]);
+ useEffect(()=>{void refresh();navigator.storage?.persisted?.().then(setPersisted,()=>setPersisted(null));void fetchServerBuild().then(setServer);},[refresh]);
 
  const run=async(work:()=>Promise<string>)=>{
   setBusy(true);setError('');setNotice('');
@@ -110,6 +115,21 @@ export default function DataPanel(){
       return granted?'Storage marked as persistent. Keep downloading backups anyway.':'The browser declined persistent storage. Downloaded backups are the reliable option.';
      })}><ShieldCheck size={15}/>Ask the browser to keep this data</Action>
     <p className="hint">Browsers may clear site data when disk space runs low. Asking helps, but only a downloaded file protects your work.</p></>}
+
+  <div className="divider"/>
+  <div className="section-label">ABOUT THIS BUILD</div>
+  <dl className="key-list">
+   <div><dt>Version</dt><dd><code>{BUILD_ID}</code></dd></div>
+   <div><dt>Engine</dt><dd><code>{server?.engineHash?.slice(0,12)??'—'}</code></dd></div>
+   <div><dt>Simulations</dt><dd>{server?server.simulationEnabled===false?'switched off':'available':'not reachable'}</dd></div>
+  </dl>
+  <p className="hint">Quote the version when reporting a problem. It identifies the exact build without needing any of your project files.</p>
+  <div className="button-pair">
+   <Action onClick={()=>window.open('/licenses.txt','_blank','noopener')}>Third-party licences</Action>
+   {SUPPORT_CONTACT
+    ?<Action onClick={()=>window.open(SUPPORT_CONTACT,'_blank','noopener')}>Report a problem</Action>
+    :<Action onClick={()=>void navigator.clipboard?.writeText(`Battleground Builder ${BUILD_ID} · engine ${server?.engineHash?.slice(0,12)??'unknown'}`).then(()=>setNotice('Build details copied.'),()=>setError('Could not copy to the clipboard.'))}>Copy build details</Action>}
+  </div>
 
   <FormError message={error}/>
   {notice&&<p className="quiet-note" role="status">{notice}</p>}

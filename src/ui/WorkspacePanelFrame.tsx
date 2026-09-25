@@ -54,6 +54,6 @@ export default function WorkspacePanelFrame({panel, title, header, children}: {
       requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.inspector .panel-header button')?.focus());
     }}>Edit selection · {selection} selected</button>}
     <div ref={content} className="panel-content" tabIndex={panel==='help'?0:undefined} aria-label={panel==='help'?'Field Guide content':undefined}>{children}</div>
-    <div className="panel-footer"><span className="status-dot"/>NEXUS / WORKSPACE</div>
+    <div className="panel-footer"><span className="status-dot"/>BATTLEGROUND BUILDER / WORKSPACE</div>
   </aside>;
 }

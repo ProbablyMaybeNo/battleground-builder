@@ -1,0 +1,824 @@
+
+Running 147 tests using 1 worker
+
+  ✓    1 e2e\audit.spec.ts:2:1 › board dimensions follow history while settings remain open (1.1s)
+  ✓    2 e2e\audit.spec.ts:13:1 › undo during footprint drawing cancels the pending edit (897ms)
+  ✓    3 e2e\audit.spec.ts:30:1 › lost pointer capture cancels a footprint and the next drag still works (1.0s)
+  ✓    4 e2e\audit.spec.ts:41:1 › mode shortcuts work while a workspace panel owns focus (494ms)
+  ✓    5 e2e\audit.spec.ts:49:1 › releasing a footprint outside the canvas cancels the gesture (691ms)
+  ✓    6 e2e\authoringWindows.spec.ts:3:1 › authoring window isolates board input, retains a closed draft and saves to the browser (1.6s)
+  ✓    7 e2e\backup-restore.spec.ts:36:1 › a full backup restores boards and stored records after site data is cleared (1.2s)
+  ✓    8 e2e\backup-restore.spec.ts:102:1 › an unreadable backup file is refused without changing anything (766ms)
+  ✓    9 e2e\backup-restore.spec.ts:123:1 › cancelling a restore leaves current work untouched (866ms)
+  ✓   10 e2e\batch1.spec.ts:5:1 › Batch 1 forces retain weapons, squads, shapes and independent live facing on the original board (1.9s)
+  ✓   11 e2e\batch1.spec.ts:29:1 › invalid roster budget and faction explain why deployment is blocked (793ms)
+  ✓   12 e2e\batch10.spec.ts:4:32 › round recovery authors and resumes once at 1440 (2.4s)
+  ✓   13 e2e\batch10.spec.ts:4:32 › round recovery authors and resumes once at 1024 (2.4s)
+  ✓   14 e2e\batch11-18-board.spec.ts:19:1 › previews an authored area on the board with the exact affected models (962ms)
+  ✓   15 e2e\batch11-18-board.spec.ts:31:1 › previews, interrupts, saves and resumes an authored flight path (2.0s)
+  ✓   16 e2e\batch11-18-board.spec.ts:45:1 › previews and executes an existing circle weapon through the original attack controls (1.3s)
+  ✓   17 e2e\batch11-18-complete.spec.ts:21:1 › authors, duplicates, exports and persists the complete advanced package (1.6s)
+  ✓   18 e2e\batch11-18-complete.spec.ts:92:1 › plays authored support and hacking, inspects resources, and reloads equipment (4.0s)
+  ✓   19 e2e\batch11-18.spec.ts:5:1 › authors a versioned system and plays persisted actions, equipment and pending sequences (2.7s)
+  ✓   20 e2e\batch11-18.spec.ts:19:1 › shows plain-language authored action unavailability and compact layout (776ms)
+  ✓   21 e2e\batch1Authoring.spec.ts:4:1 › Batch 1 authoring captures weapons and preserves faction, shape, squad and zero settings (2.7s)
+  ✓   22 e2e\batch2.spec.ts:7:1 › Batch 2 authored critical rule is repeatable, saved, and isolated from the board (2.9s)
+  ✓   23 e2e\batch2.spec.ts:36:1 › Batch 2 distributions and bounded explosion errors are visible (1.5s)
+  ✓   24 e2e\batch2.spec.ts:43:1 › Batch 2 source values and invalid opponent drafts recover correctly (1.6s)
+  ✓   25 e2e\batch25.spec.ts:6:35 › objective pickup, move, drop, reload and delivery at 1440 (1.8s)
+  ✓   26 e2e\batch25.spec.ts:6:35 › objective pickup, move, drop, reload and delivery at 1024 (1.7s)
+  ✓   27 e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1440 (1.5s)
+  ✓   28 e2e\batch26.spec.ts:6:33 › reserve preview, ownership, alternate entry, reload and reset at 1024 (1.5s)
+  ✓   29 e2e\batch26.spec.ts:63:1 › automatic blocked elimination and finished-battle reset are visible without an active actor (710ms)
+  ✓   30 e2e\batch27.spec.ts:6:32 › terrain costs, hazard crossing, expiry and reload at 1440 (1.6s)
+  ✓   31 e2e\batch27.spec.ts:6:32 › terrain costs, hazard crossing, expiry and reload at 1024 (1.6s)
+  ✓   32 e2e\batch28-30.spec.ts:9:32 › pending objective, portable save, recovery and victory at 1440 (1.7s)
+  ✓   33 e2e\batch28-30.spec.ts:9:32 › pending objective, portable save, recovery and victory at 1024 (1.7s)
+  ✘   34 e2e\batch28-30.spec.ts:19:1 › database transaction keeps valid recovery after corruption, abort and records above quick-save quota (523ms)
+  ✓   35 e2e\batch28-30.spec.ts:32:1 › scenario template export preserves authored base rules and starts a fresh battle (1.4s)
+  ✓   36 e2e\batch3.spec.ts:8:1 › spatial doorway movement, sight and saved interior position use the existing board (2.4s)
+  ✓   37 e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1024 (3.3s)
+  ✓   38 e2e\batch31.spec.ts:4:32 › automated objective, policy persistence and human ownership at 1440 (3.4s)
+  ✓   39 e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1024 (9.4s)
+  ✓   40 e2e\batch32-33.spec.ts:5:32 › batch create, cancel, reload and resume with editor isolation at 1440 (9.5s)
+  ✘   41 e2e\batch32-33.spec.ts:21:1 › durable transactions reject stale writers and corruption and preserve atomic journals (453ms)
+  ✘   42 e2e\batch32-33.spec.ts:36:1 › seeded worker batches agree across concurrency and with interactive engine commands (751ms)
+  ✘   43 e2e\batch32-33.spec.ts:49:1 › abrupt page restart resumes the last action once and keeps its full journal (824ms)
+  ✘   44 e2e\batch32-33.spec.ts:62:1 › mixed failed, capped and complete runs retain outcomes and retry only unfinished work (792ms)
+  ✓   45 e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1024 (6.4s)
+  ✓   46 e2e\batch34-36.spec.ts:5:32 › recorded replay and controlled experiment user journey at 1440 (5.8s)
+  ✘   47 e2e\batch34-36.spec.ts:29:1 › archive round trip preserves replay, refuses duplicates and corruption atomically (501ms)
+  ✓   48 e2e\batch4.spec.ts:6:1 › authored live effects and status duration survive battle save and turns (1.8s)
+  ✓   49 e2e\batch4.spec.ts:15:1 › play both teams through hacking, attacks, pause/save/resume and elimination victory (3.1s)
+  ✓   50 e2e\batch4.spec.ts:32:1 › configured objective victory, legal movement and invalid manual input are usable at compact width (1.0s)
+  ✓   51 e2e\batch5.spec.ts:5:1 › authored battle uses its selected turn structure (789ms)
+  ✓   52 e2e\batch5.spec.ts:14:69 › alternating-unit selection, action lock, round transition and exact resume (2.1s)
+  ✓   53 e2e\batch5.spec.ts:14:69 › alternating-squad selection, action lock, round transition and exact resume (1.8s)
+  ✓   54 e2e\batch6.spec.ts:5:56 › action economy authored and resumed in team (2.1s)
+  ✓   55 e2e\batch6.spec.ts:5:56 › action economy authored and resumed in alternating-unit (2.3s)
+  ✓   56 e2e\batch7.spec.ts:6:54 › initiative highest authors, orders and resumes on the existing board (2.5s)
+  ✓   57 e2e\batch7.spec.ts:6:54 › initiative lowest authors, orders and resumes on the existing board (2.6s)
+  ✘   58 e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload (2.0m)
+  ✘   59 e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload (2.2m)
+  ✓   60 e2e\batch8.spec.ts:37:1 › deployment return button exits directly and preserves setup for resume (1.4s)
+  ✓   61 e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1440 (2.0s)
+  ✓   62 e2e\batch9.spec.ts:4:32 › resource authoring, spending and reload at 1024 (2.0s)
+  ✓   63 e2e\clear-board.spec.ts:3:1 › clear board preserves settings and supports undo, redo and reload (716ms)
+  ✓   64 e2e\clipboard.spec.ts:3:1 › structure keyboard clipboard includes children, undo, repeated paste and text-field isolation (723ms)
+  ✓   65 e2e\content.spec.ts:3:1 › custom stats, units and teams save and reload without changing the board (2.2s)
+  ✓   66 e2e\content.spec.ts:36:1 › closed draft can be resumed and invalid save/import preserves saved library (1.1s)
+  ✓   67 e2e\deployment.spec.ts:12:1 › teams deploy on the existing board and save independent live values (2.0s)
+  ✓   68 e2e\display.spec.ts:2:1 › terminal display settings persist without modifying board data (1.2s)
+  ✓   69 e2e\duplication.spec.ts:4:1 › duplicates equipped units, teams and equipment without sharing editable data (4.1s)
+  ✓   70 e2e\element-save.spec.ts:3:1 › element Save finishes editing and Cancel discards only the placement preview (2.1s)
+  ✓   71 e2e\equipment.spec.ts:3:1 › equipment authoring, unit loadouts and referenced deletion protection persist (2.0s)
+  ✓   72 e2e\extended.spec.ts:10:1 › floor targeting, type defaults, child resizing, and laptop layout (1.7s)
+Dense board: 100 structures, 20 elements, 20 markers; median frame 16.7ms, p95 16.8ms
+  ✓   73 e2e\extended.spec.ts:42:1 › dense board remains editable and preserves imported domain data (3.0s)
+  ✓   74 e2e\field-guide.spec.ts:3:1 › field guide keeps reference help separate from the start here walkthrough (825ms)
+  ✓   75 e2e\interior-snapping.spec.ts:3:1 › live wall length, boundary snapping and attached interior openings (1.3s)
+  ✓   76 e2e\interior.spec.ts:3:1 › interior preview, floor cutaway, rotation, selection and persistence (2.0s)
+  ✓   77 e2e\marquee.spec.ts:3:1 › live box selection, shift add, cancel and join with children preserved (1.8s)
+  ✓   78 e2e\mechanics.spec.ts:3:1 › mechanics save, repeat, reload and export on the original board (1.6s)
+  ✓   79 e2e\mechanics.spec.ts:20:1 › pool and opposed controls remain usable at compact desktop width (993ms)
+  ✓   80 e2e\mechanics.spec.ts:32:1 › duplicated mechanic saves independently of its original (1.1s)
+  ✓   81 e2e\orbit.spec.ts:14:1 › orbit keeps board center fixed before and after panning, presets and Build mode (2.5s)
+  ✘   82 e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1440 (6.7s)
+  ✘   83 e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1024 (7.3s)
+  ✘   84 e2e\phase1.spec.ts:6:1 › complete board workflow, persisted domain data and input separation (8.9s)
+  ✓   85 e2e\phase2-acceptance.spec.ts:57:1 › authors and plays the three reference systems through the Phase 2 browser matrix (4.0s)
+  ✓   86 e2e\phase2-acceptance.spec.ts:123:1 › captures fresh 50-unit/25-structure and 100-unit/100-structure browser performance evidence (5.9s)
+  ✓   87 e2e\phase2-acceptance.spec.ts:141:1 › sustained 50-unit manual movement keeps input work bounded and saves exact state (5.8s)
+  ✘   88 e2e\phase2-reference-integration.spec.ts:2:85 › reference summed-roll-over resolves real Python checks and portable manual commands (377ms)
+  ✘   89 e2e\phase2-reference-integration.spec.ts:2:85 › reference success-pool resolves real Python checks and portable manual commands (668ms)
+  ✘   90 e2e\phase2-reference-integration.spec.ts:2:85 › reference opposed-roll-under resolves real Python checks and portable manual commands (681ms)
+  ✓   91 e2e\phase3-examples.spec.ts:2:76 › load and complete the Summed roll-over reference from the interface (43.6s)
+  ✓   92 e2e\phase3-examples.spec.ts:2:76 › load and complete the Success pool reference from the interface (3.0s)
+  ✓   93 e2e\phase3-examples.spec.ts:2:76 › load and complete the Opposed roll-under reference from the interface (2.0s)
+  ✓   94 e2e\phase3-input.spec.ts:5:28 › release editor input response with 8 structures (1.1s)
+  ✓   95 e2e\phase3-input.spec.ts:5:28 › release editor input response with 100 structures (1.5s)
+  ✘   96 e2e\phase3-performance.spec.ts:4:1 › large recorded replay and comparison stay within release budgets (370ms)
+  ✘   97 e2e\phase3-performance.spec.ts:17:85 › release summed-roll-over real automated commands match manual execution and replay (693ms)
+  ✘   98 e2e\phase3-performance.spec.ts:17:85 › release success-pool real automated commands match manual execution and replay (649ms)
+  ✘   99 e2e\phase3-performance.spec.ts:17:85 › release opposed-roll-under real automated commands match manual execution and replay (684ms)
+  ✓  100 e2e\phase3-restore.spec.ts:6:1 › loading a different portable battle clears targets from the previous game (1.5s)
+  ✓  101 e2e\phase3-restore.spec.ts:22:1 › eliminating the selected enemy keeps the battle controls usable (820ms)
+  ✘  102 e2e\polish.spec.ts:3:32 › final panel review at 1440 (2.0s)
+  ✘  103 e2e\polish.spec.ts:3:32 › final panel review at 1024 (0ms)
+  -  104 e2e\polish.spec.ts:23:32 › element and marker panels at 1440
+  -  105 e2e\polish.spec.ts:23:32 › element and marker panels at 1024
+  ✘  106 e2e\production-smoke.spec.ts:9:1 › the app loads under the production security policy with no console errors (0ms)
+  -  107 e2e\production-smoke.spec.ts:24:1 › WebGL initialises and the board renders
+  -  108 e2e\production-smoke.spec.ts:36:1 › the bundled font loads under the policy
+  -  109 e2e\production-smoke.spec.ts:46:1 › security headers and caching are set as deployed
+  -  110 e2e\production-smoke.spec.ts:59:1 › hashed assets are served immutable and compressed
+  -  111 e2e\production-smoke.spec.ts:68:1 › the simulation API answers through the same origin
+  -  112 e2e\production-smoke.spec.ts:82:1 › a deep link returns the app, a missing asset returns 404
+  -  113 e2e\production-smoke.spec.ts:92:1 › health and readiness report honestly
+  ✘  114 e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1440 (0ms)
+  -  115 e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1024
+  ✘  116 e2e\selection.spec.ts:2:1 › click a structure directly after building without switching tools (0ms)
+  ✘  117 e2e\statBindings.spec.ts:4:1 › stat checks include equipment and repeat original values after library edits (0ms)
+  ✘  118 e2e\terrain-rules.spec.ts:3:1 › hover labels, anchored controls, objective diameter and layered terrain (0ms)
+  ✘  119 e2e\terrain.spec.ts:2:1 › expanded terrain catalog places, counts, and reloads all requested categories (0ms)
+  ✘  120 e2e\ui-audit-closure.spec.ts:5:1 › panel keyboard order, Escape, disclosure and scroll position survive navigation (0ms)
+  -  121 e2e\ui-audit-closure.spec.ts:22:1 › compact selection handoff preserves selected objects and avoids competing panels
+  -  122 e2e\ui-audit-closure.spec.ts:34:1 › empty board guidance and compact information expose direct next actions
+  -  123 e2e\ui-audit-closure.spec.ts:45:1 › many structures retain readable names, selection and list position
+  -  124 e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in clean display
+  -  125 e2e\ui-audit-closure.spec.ts:58:33 › panels and authoring dialogs pass accessibility checks in maximum glow display
+  ✘  126 e2e\ui-authoring-accessibility.spec.ts:3:1 › all Library editors announce failed saves, keep drafts and recover without changing the board (0ms)
+  -  127 e2e\ui-authoring-accessibility.spec.ts:28:1 › Library dialogs retain drafts, isolate shortcuts and wrap focus at a narrow viewport
+  -  128 e2e\ui-authoring-accessibility.spec.ts:46:1 › Mechanics failed saves announce the error and retain the editable draft
+  ✘  129 e2e\ui-declutter.spec.ts:3:1 › interface uses the loaded font, black surfaces and consistent action semantics (0ms)
+  -  130 e2e\ui-declutter.spec.ts:27:1 › secondary tools stay discoverable while main tasks remain concise
+  -  131 e2e\ui-declutter.spec.ts:41:1 › long names wrap while editing and resize without losing the draft
+  -  132 e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 1440
+  -  133 e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 1024
+  -  134 e2e\ui-declutter.spec.ts:55:36 › control labels fit without horizontal clipping at 768
+  ✘  135 e2e\ui-density.spec.ts:7:1 › compact library preserves CRUD, search, draft focus and responsive readability (0ms)
+  -  136 e2e\ui-density.spec.ts:31:1 › separate mechanic and battle views keep drafts and distinct rule editor identities
+  ✘  137 e2e\ui-library-stress.spec.ts:57:1 › large library supports long-name search and stays within 1024px panel width (0ms)
+  -  138 e2e\ui-library-stress.spec.ts:74:1 › large stat lists remain editable inside the Unit dialog at compact width
+  -  139 e2e\ui-library-stress.spec.ts:89:1 › each content kind opens an authoring dialog and closes with Escape at 1024px
+  ✘  140 e2e\ui-motion-and-log.spec.ts:18:1 › camera settles immediately with clean display or live OS reduced motion (0ms)
+  -  141 e2e\ui-motion-and-log.spec.ts:35:1 › large battle log is searchable, retains its position and keeps progress visible
+  ✘  142 e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1440x900 (0ms)
+  -  143 e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x720
+  -  144 e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x600
+  -  145 e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 768x480
+  -  146 e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1024x480
+  -  147 e2e\ui-workspace-chrome.spec.ts:40:1 › sidebar keyboard navigation does not modify selected board objects
+
+
+  1) e2e\batch28-30.spec.ts:19:1 › database transaction keeps valid recovery after corruption, abort and records above quick-save quota 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/phase2Completion.ts
+
+      18 | });
+      19 | test('database transaction keeps valid recovery after corruption, abort and records above quick-save quota',async({page})=>{
+    > 20 |  await page.goto('/');const initial=fixture();const results=await page.evaluate(async runtime=>{
+         |                                                                        ^
+      21 |   const {createPhase2Bundle,parsePhase2Bundle}=await import('/src/simulation/phase2Completion.ts');const {savePortableBattle,loadPortableBattle}=await import('/src/simulation/portableBattleStorage.ts');
+      22 |   const bundle=createPhase2Bundle(runtime.setup,runtime.phase2.configuration,runtime);await savePortableBattle(bundle);bundle.runtime.events.push({seq:bundle.runtime.events.length,round:1,teamId:'cyan',action:'note',summary:'large record',details:['x'.repeat(6_000_000)]});await savePortableBattle(bundle);
+      23 |   const large=(await loadPortableBattle()).runtime.events.at(-1).details[0].length;
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch28-30.spec.ts:20:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch28-30-database-transa-b920a-ords-above-quick-save-quota\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch28-30-database-transa-b920a-ords-above-quick-save-quota\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch28-30-database-transa-b920a-ords-above-quick-save-quota\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch28-30-database-transa-b920a-ords-above-quick-save-quota\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e\batch32-33.spec.ts:21:1 › durable transactions reject stale writers and corruption and preserve atomic journals 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/simulationRuns.ts
+
+      20 |
+      21 | test('durable transactions reject stale writers and corruption and preserve atomic journals',async({page})=>{
+    > 22 |  await page.goto('/');const result=await page.evaluate(async source=>{
+         |                                               ^
+      23 |   const {createSimulationBatch,advanceSimulationRun}=await import('/src/simulation/simulationRuns.ts');const {saveNewBatch,checkpointRun,loadRun,loadDecisions}=await import('/src/simulation/runStorage.ts');const {resolveBattleCheck}=await import('/src/simulation/battleCheck.ts');
+      24 |   const b=createSimulationBatch(source,{name:'Atomic',seeds:[42],concurrency:1,delayMs:0,maxTimeMs:120000});await saveNewBatch(b.manifest,b.runs);const next=await advanceSimulationRun(b.runs[0],resolveBattleCheck);
+      25 |   const writers=await Promise.allSettled([checkpointRun(next.record,0,next.decision,next.frame),checkpointRun(next.record,0,next.decision,next.frame)]);
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch32-33.spec.ts:22:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch32-33-durable-transac-ec4fa-nd-preserve-atomic-journals\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch32-33-durable-transac-ec4fa-nd-preserve-atomic-journals\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch32-33-durable-transac-ec4fa-nd-preserve-atomic-journals\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch32-33-durable-transac-ec4fa-nd-preserve-atomic-journals\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) e2e\batch32-33.spec.ts:36:1 › seeded worker batches agree across concurrency and with interactive engine commands 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/simulationRuns.ts
+
+      35 |
+      36 | test('seeded worker batches agree across concurrency and with interactive engine commands',async({page})=>{
+    > 37 |  await page.goto('/');const result=await page.evaluate(async source=>{
+         |                                               ^
+      38 |   const {createSimulationBatch,summarizeRuns}=await import('/src/simulation/simulationRuns.ts');const {saveNewBatch,loadRun,loadDecisions}=await import('/src/simulation/runStorage.ts');const {useRunScheduler}=await import('/src/simulation/runScheduler.ts');const {executeBattleAction}=await import('/src/simulation/battleRuntime.ts');const {resolveBattleCheck}=await import('/src/simulation/battleCheck.ts');
+      39 |   const batches=[1,3].map(concurrency=>createSimulationBatch(source,{name:'Repeat',seeds:[42,44,46],concurrency,delayMs:0,maxTimeMs:120000}));
+      40 |   const outcomes=[];for(const b of batches){await saveNewBatch(b.manifest,b.runs);await useRunScheduler.getState().start(b.manifest);outcomes.push(await Promise.all(b.manifest.runIds.map(loadRun)));}
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch32-33.spec.ts:37:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch32-33-seeded-worker-b-2680b-interactive-engine-commands\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch32-33-seeded-worker-b-2680b-interactive-engine-commands\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch32-33-seeded-worker-b-2680b-interactive-engine-commands\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch32-33-seeded-worker-b-2680b-interactive-engine-commands\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) e2e\batch32-33.spec.ts:49:1 › abrupt page restart resumes the last action once and keeps its full journal 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/simulationRuns.ts
+
+      48 |
+      49 | test('abrupt page restart resumes the last action once and keeps its full journal',async({page})=>{
+    > 50 |  await page.goto('/');const id=await page.evaluate(async source=>{
+         |                                           ^
+      51 |   const {createSimulationBatch}=await import('/src/simulation/simulationRuns.ts');const {saveNewBatch}=await import('/src/simulation/runStorage.ts');const {useRunScheduler}=await import('/src/simulation/runScheduler.ts');
+      52 |   const b=createSimulationBatch(source,{name:'Crash recovery',seeds:[42],concurrency:1,delayMs:5000,maxTimeMs:120000});await saveNewBatch(b.manifest,b.runs);void useRunScheduler.getState().start(b.manifest);return b.manifest.id;
+      53 |  },await fixture());
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch32-33.spec.ts:50:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch32-33-abrupt-page-res-ab2b5--and-keeps-its-full-journal\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch32-33-abrupt-page-res-ab2b5--and-keeps-its-full-journal\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch32-33-abrupt-page-res-ab2b5--and-keeps-its-full-journal\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch32-33-abrupt-page-res-ab2b5--and-keeps-its-full-journal\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) e2e\batch32-33.spec.ts:62:1 › mixed failed, capped and complete runs retain outcomes and retry only unfinished work 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/simulationRuns.ts
+
+      62 | test('mixed failed, capped and complete runs retain outcomes and retry only unfinished work',async({page,context})=>{
+      63 |  await context.route('**/api/simulation/check',async route=>{const request=route.request().postDataJSON();if(request.seed===42)await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'Python unavailable for this run'})});else await route.continue();});await page.goto('/');
+    > 64 |  const first=await page.evaluate(async source=>{
+         |                         ^
+      65 |   const {createSimulationBatch}=await import('/src/simulation/simulationRuns.ts');const {saveNewBatch,loadRun}=await import('/src/simulation/runStorage.ts');const {useRunScheduler}=await import('/src/simulation/runScheduler.ts');
+      66 |   const b=createSimulationBatch(source,{name:'Mixed outcomes',seeds:[42,44,46],concurrency:3,delayMs:0,maxTimeMs:120000});b.runs[1].initial.automation.maxSteps=1;b.runs[1].checkpoint.automation.maxSteps=1;await saveNewBatch(b.manifest,b.runs);await useRunScheduler.getState().start(b.manifest);
+      67 |   const runs=await Promise.all(b.manifest.runIds.map(loadRun));return {id:b.manifest.id,statuses:runs.map(r=>r.status),revisions:runs.map(r=>r.revision),failedIndex:runs[0].checkpoint.checkIndex,message:runs[0].message};
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch32-33.spec.ts:64:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch32-33-mixed-failed-ca-0cec8--retry-only-unfinished-work\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch32-33-mixed-failed-ca-0cec8--retry-only-unfinished-work\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch32-33-mixed-failed-ca-0cec8--retry-only-unfinished-work\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch32-33-mixed-failed-ca-0cec8--retry-only-unfinished-work\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) e2e\batch34-36.spec.ts:29:1 › archive round trip preserves replay, refuses duplicates and corruption atomically 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/runExperiments.ts
+
+      28 | });
+      29 | test('archive round trip preserves replay, refuses duplicates and corruption atomically',async({page})=>{
+    > 30 |  await page.goto('/');const result=await page.evaluate(async source=>{
+         |                                               ^
+      31 |   const {createExperiment}=await import('/src/simulation/runExperiments.ts');const {advanceSimulationRun}=await import('/src/simulation/simulationRuns.ts');const storage=await import('/src/simulation/runStorage.ts');const {resolveBattleCheck}=await import('/src/simulation/battleCheck.ts');
+      32 |   const bundle=createExperiment(source,'Portable',[42],{kind:'rule',field:'damage',value:9});await storage.saveExperiment(bundle);
+      33 |   for(const batch of bundle.batches){let r=batch.runs[0];while(r.status!=='finished'){const next=await advanceSimulationRun(r,resolveBattleCheck);await storage.checkpointRun(next.record,r.revision,next.decision,next.frame);r=next.record;if(r.status!=='running'&&r.status!=='finished')throw Error(r.message);}}
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch34-36.spec.ts:30:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch34-36-archive-round-t-c2064-s-and-corruption-atomically\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch34-36-archive-round-t-c2064-s-and-corruption-atomically\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch34-36-archive-round-t-c2064-s-and-corruption-atomically\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch34-36-archive-round-t-c2064-s-and-corruption-atomically\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload ─────────────
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Resume battle', exact: true })
+
+
+      24 |  const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
+      25 |  await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+    > 26 |  await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
+         |                                                                ^
+      27 |  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
+      28 |  await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+      29 |  await p.getByRole('button',{name:'Resume',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch8.spec.ts:26:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch8-reaction-survives-B-2e3c0-ard-editor-and-saved-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload ──────────
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Resume battle', exact: true })
+
+
+      24 |  const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
+      25 |  await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+    > 26 |  await p.getByRole('button',{name:'Resume battle',exact:true}).click();await expect(region).toBeVisible();
+         |                                                                ^
+      27 |  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
+      28 |  await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+      29 |  await p.getByRole('button',{name:'Resume',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\batch8.spec.ts:26:64
+
+    Error Context: test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\batch8-reaction-survives-R-b8bec-rd-editing-and-saved-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1440 ───────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel .panel-content')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel .panel-content') with timeout 5000ms
+      - waiting for locator('.side-panel .panel-content')
+
+
+      4 |  for(const name of ['Board','Structures','Objects','Camera','Mechanics','Library','Battle','Field guide']){
+      5 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();
+    > 6 |   const panel=p.locator('.side-panel .panel-content');await expect(panel).toBeVisible();expect(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        |                                                                           ^
+      7 |   await p.screenshot({animations:'disabled',path:`verification/overview-${width}-${name.replace(' ','-')}.png`});
+      8 |  }
+      9 |  await p.getByRole('button',{name:'Toggle Library panel',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\panelOverview.spec.ts:6:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\panelOverview-all-menu-overviews-at-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\panelOverview-all-menu-overviews-at-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\panelOverview-all-menu-overviews-at-1440\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\panelOverview-all-menu-overviews-at-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1024 ──────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel .panel-content')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel .panel-content') with timeout 5000ms
+      - waiting for locator('.side-panel .panel-content')
+
+
+      4 |  for(const name of ['Board','Structures','Objects','Camera','Mechanics','Library','Battle','Field guide']){
+      5 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();
+    > 6 |   const panel=p.locator('.side-panel .panel-content');await expect(panel).toBeVisible();expect(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        |                                                                           ^
+      7 |   await p.screenshot({animations:'disabled',path:`verification/overview-${width}-${name.replace(' ','-')}.png`});
+      8 |  }
+      9 |  await p.getByRole('button',{name:'Toggle Library panel',exact:true}).click();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\panelOverview.spec.ts:6:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\panelOverview-all-menu-overviews-at-1024\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\panelOverview-all-menu-overviews-at-1024\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\panelOverview-all-menu-overviews-at-1024\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\panelOverview-all-menu-overviews-at-1024\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) e2e\phase1.spec.ts:6:1 › complete board workflow, persisted domain data and input separation ─
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByRole('spinbutton', { name: 'Position X', exact: true })
+    Expected: "2"
+    Received: "35"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByRole('spinbutton', { name: 'Position X', exact: true }) with timeout 5000ms
+      - waiting for getByRole('spinbutton', { name: 'Position X', exact: true })
+        14 × locator resolved to <input min="0" max="36" step="1" value="35" type="number" aria-label="Position X"/>
+           - unexpected value "35"
+
+
+      20 |   expect((await data(p)).structures).toHaveLength(5);
+      21 |   await p.getByRole('button',{name:'Select V',exact:true}).click();await p.mouse.click(530,251);
+    > 22 |   await field(p,'Position X','35');await expect(p.getByRole('spinbutton',{name:'Position X',exact:true})).toHaveValue('2');
+         |                                                                                                           ^
+      23 |   await field(p,'Footprint width','7');await p.getByRole('button',{name:'Increase floors',exact:true}).click();
+      24 |   await p.getByLabel('Structure color',{exact:true}).fill('#b088cc');await p.getByRole('slider',{name:'Opacity'}).fill('55');
+      25 |   expect((await data(p)).structures[0]).toMatchObject({floors:2,height:6,color:'#b088cc',opacity:.55});
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase1.spec.ts:22:107
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase1-complete-board-work-0f1a6-n-data-and-input-separation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase1-complete-board-work-0f1a6-n-data-and-input-separation\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase1-complete-board-work-0f1a6-n-data-and-input-separation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase1-complete-board-work-0f1a6-n-data-and-input-separation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) e2e\phase2-reference-integration.spec.ts:2:85 › reference summed-roll-over resolves real Python checks and portable manual commands 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/referenceBattles.ts
+
+      2 | for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as const)test(`reference ${kind} resolves real Python checks and portable manual commands`,async({page},info)=>{
+      3 |  await page.goto('/');const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+    > 4 |  const runtime=await page.evaluate(async kind=>{
+        |                           ^
+      5 |  const {referenceBattle}=await import('/src/simulation/referenceBattles.ts');
+      6 |  const {executeBattleAction}=await import('/src/simulation/battleRuntime.ts');
+      7 |  const {activationCandidates}=await import('/src/simulation/battleActivations.ts');
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase2-reference-integration.spec.ts:4:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase2-reference-integrati-533c8-nd-portable-manual-commands\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase2-reference-integrati-533c8-nd-portable-manual-commands\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase2-reference-integrati-533c8-nd-portable-manual-commands\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase2-reference-integrati-533c8-nd-portable-manual-commands\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) e2e\phase2-reference-integration.spec.ts:2:85 › reference success-pool resolves real Python checks and portable manual commands 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/referenceBattles.ts
+
+      2 | for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as const)test(`reference ${kind} resolves real Python checks and portable manual commands`,async({page},info)=>{
+      3 |  await page.goto('/');const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+    > 4 |  const runtime=await page.evaluate(async kind=>{
+        |                           ^
+      5 |  const {referenceBattle}=await import('/src/simulation/referenceBattles.ts');
+      6 |  const {executeBattleAction}=await import('/src/simulation/battleRuntime.ts');
+      7 |  const {activationCandidates}=await import('/src/simulation/battleActivations.ts');
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase2-reference-integration.spec.ts:4:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase2-reference-integrati-077af-nd-portable-manual-commands\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase2-reference-integrati-077af-nd-portable-manual-commands\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase2-reference-integrati-077af-nd-portable-manual-commands\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase2-reference-integrati-077af-nd-portable-manual-commands\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) e2e\phase2-reference-integration.spec.ts:2:85 › reference opposed-roll-under resolves real Python checks and portable manual commands 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/referenceBattles.ts
+
+      2 | for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as const)test(`reference ${kind} resolves real Python checks and portable manual commands`,async({page},info)=>{
+      3 |  await page.goto('/');const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+    > 4 |  const runtime=await page.evaluate(async kind=>{
+        |                           ^
+      5 |  const {referenceBattle}=await import('/src/simulation/referenceBattles.ts');
+      6 |  const {executeBattleAction}=await import('/src/simulation/battleRuntime.ts');
+      7 |  const {activationCandidates}=await import('/src/simulation/battleActivations.ts');
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase2-reference-integration.spec.ts:4:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase2-reference-integrati-e8491-nd-portable-manual-commands\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase2-reference-integrati-e8491-nd-portable-manual-commands\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase2-reference-integrati-e8491-nd-portable-manual-commands\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase2-reference-integrati-e8491-nd-portable-manual-commands\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) e2e\phase3-performance.spec.ts:4:1 › large recorded replay and comparison stay within release budgets 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/testing/runFixtures.ts
+
+      3 |
+      4 | test('large recorded replay and comparison stay within release budgets',async({page},info)=>{
+    > 5 |  await page.goto('/');const measurements=await page.evaluate(async()=>{
+        |                                                     ^
+      6 |   const {source}=await import('/src/testing/runFixtures.ts');const {recordFrame,openReplay}=await import('/src/simulation/runReplay.ts');const {defaultPlayerPolicy}=await import('/src/simulation/automationTypes.ts');const {observeRun,compareObservations,createExperiment}=await import('/src/simulation/runExperiments.ts');const {createSimulationBatch,advanceSimulationRun}=await import('/src/simulation/simulationRuns.ts');const {check}=await import('/src/testing/runFixtures.ts');
+      7 |   const initial=source();let current=structuredClone(initial);const frames=[];const heap=()=> (performance as Performance&{memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize??null;const before=heap();
+      8 |   for(let i=0;i<1000;i++){const next=structuredClone(current);next.events.push({seq:i+1,round:1,teamId:'cyan',action:'benchmark',summary:`Recorded action ${i}`,details:[]});next.scores.cyan=i+1;frames.push(await recordFrame(current,next,{step:i,teamId:'cyan',policy:defaultPlayerPolicy(),action:{type:'endTurn'},reason:'Synthetic replay workload',seed:42,checkIndex:0,rejected:[]},[]));current=next;}
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase3-performance.spec.ts:5:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase3-performance-large-r-535ad-stay-within-release-budgets\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase3-performance-large-r-535ad-stay-within-release-budgets\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase3-performance-large-r-535ad-stay-within-release-budgets\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase3-performance-large-r-535ad-stay-within-release-budgets\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) e2e\phase3-performance.spec.ts:17:85 › release summed-roll-over real automated commands match manual execution and replay 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/referenceBattles.ts
+
+      16 |
+      17 | for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as const)test(`release ${kind} real automated commands match manual execution and replay`,async({page},info)=>{
+    > 18 |  test.setTimeout(240000);await page.goto('/');const result=await page.evaluate(async kind=>{
+         |                                                                       ^
+      19 |   const {referenceBattle}=await import('/src/simulation/referenceBattles.ts');const {createAutomation,defaultPlayerPolicy}=await import('/src/simulation/automationTypes.ts');const {createSimulationBatch,advanceSimulationRun}=await import('/src/simulation/simulationRuns.ts');const {executeBattleAction}=await import('/src/simulation/battleRuntime.ts');const {resolveBattleCheck}=await import('/src/simulation/battleCheck.ts');const {openReplay,replayState}=await import('/src/simulation/runReplay.ts');
+      20 |   const source=referenceBattle(kind);source.automation=createAutomation(source);for(const id of source.teamOrder)source.automation.teams[id]={...defaultPlayerPolicy(),checks:{morale:'hacking',rally:'hacking',retreatDistance:2}};
+      21 |   let run=createSimulationBatch(source,{name:kind,seeds:[42],concurrency:1,delayMs:0,maxTimeMs:180000}).runs[0],manual=structuredClone(run.initial);const frames=[],start=performance.now();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase3-performance.spec.ts:18:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase3-performance-release-65738-manual-execution-and-replay\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase3-performance-release-65738-manual-execution-and-replay\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase3-performance-release-65738-manual-execution-and-replay\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase3-performance-release-65738-manual-execution-and-replay\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) e2e\phase3-performance.spec.ts:17:85 › release success-pool real automated commands match manual execution and replay 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/referenceBattles.ts
+
+      16 |
+      17 | for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as const)test(`release ${kind} real automated commands match manual execution and replay`,async({page},info)=>{
+    > 18 |  test.setTimeout(240000);await page.goto('/');const result=await page.evaluate(async kind=>{
+         |                                                                       ^
+      19 |   const {referenceBattle}=await import('/src/simulation/referenceBattles.ts');const {createAutomation,defaultPlayerPolicy}=await import('/src/simulation/automationTypes.ts');const {createSimulationBatch,advanceSimulationRun}=await import('/src/simulation/simulationRuns.ts');const {executeBattleAction}=await import('/src/simulation/battleRuntime.ts');const {resolveBattleCheck}=await import('/src/simulation/battleCheck.ts');const {openReplay,replayState}=await import('/src/simulation/runReplay.ts');
+      20 |   const source=referenceBattle(kind);source.automation=createAutomation(source);for(const id of source.teamOrder)source.automation.teams[id]={...defaultPlayerPolicy(),checks:{morale:'hacking',rally:'hacking',retreatDistance:2}};
+      21 |   let run=createSimulationBatch(source,{name:kind,seeds:[42],concurrency:1,delayMs:0,maxTimeMs:180000}).runs[0],manual=structuredClone(run.initial);const frames=[],start=performance.now();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase3-performance.spec.ts:18:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase3-performance-release-450d5-manual-execution-and-replay\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase3-performance-release-450d5-manual-execution-and-replay\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase3-performance-release-450d5-manual-execution-and-replay\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase3-performance-release-450d5-manual-execution-and-replay\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) e2e\phase3-performance.spec.ts:17:85 › release opposed-roll-under real automated commands match manual execution and replay 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8100/src/simulation/referenceBattles.ts
+
+      16 |
+      17 | for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as const)test(`release ${kind} real automated commands match manual execution and replay`,async({page},info)=>{
+    > 18 |  test.setTimeout(240000);await page.goto('/');const result=await page.evaluate(async kind=>{
+         |                                                                       ^
+      19 |   const {referenceBattle}=await import('/src/simulation/referenceBattles.ts');const {createAutomation,defaultPlayerPolicy}=await import('/src/simulation/automationTypes.ts');const {createSimulationBatch,advanceSimulationRun}=await import('/src/simulation/simulationRuns.ts');const {executeBattleAction}=await import('/src/simulation/battleRuntime.ts');const {resolveBattleCheck}=await import('/src/simulation/battleCheck.ts');const {openReplay,replayState}=await import('/src/simulation/runReplay.ts');
+      20 |   const source=referenceBattle(kind);source.automation=createAutomation(source);for(const id of source.teamOrder)source.automation.teams[id]={...defaultPlayerPolicy(),checks:{morale:'hacking',rally:'hacking',retreatDistance:2}};
+      21 |   let run=createSimulationBatch(source,{name:kind,seeds:[42],concurrency:1,delayMs:0,maxTimeMs:180000}).runs[0],manual=structuredClone(run.initial);const frames=[],start=performance.now();
+        at D:\AI-Workstation\Battleground-builder-release\e2e\phase3-performance.spec.ts:18:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\phase3-performance-release-201e9-manual-execution-and-replay\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\phase3-performance-release-201e9-manual-execution-and-replay\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase3-performance-release-201e9-manual-execution-and-replay\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase3-performance-release-201e9-manual-execution-and-replay\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) e2e\polish.spec.ts:3:32 › final panel review at 1440 ─────────────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      61584 pixels (ratio 0.06 of all image pixels) are different.
+
+      Snapshot: 1440-field-guide.png
+
+    Call log:
+      - Expect "toHaveScreenshot(1440-field-guide.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 61584 pixels (ratio 0.06 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 61584 pixels (ratio 0.06 of all image pixels) are different.
+
+
+       7 |  // Reference images must use the shipped font, not a fallback after a failed asset load.
+       8 |  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
+    >  9 |  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
+         |                                                                                                                        ^
+      10 |  for(const name of ['Board','Structures','Objects','Camera','Field guide']){
+      11 |   await p.getByRole('button',{name:name==='Field guide'?'Toggle Field guide':`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+      12 |   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+        at shot (D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:9:120)
+        at D:\AI-Workstation\Battleground-builder-release\e2e\polish.spec.ts:11:122
+
+    attachment #1: 1440-field-guide (image/png) ────────────────────────────────────────────────────
+    Expected: e2e\polish.spec.ts-snapshots\1440-field-guide-win32.png
+    Received: test-results\polish-final-panel-review-at-1440\1440-field-guide-actual.png
+    Diff:     test-results\polish-final-panel-review-at-1440\1440-field-guide-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\polish-final-panel-review-at-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\polish-final-panel-review-at-1440\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\polish-final-panel-review-at-1440\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\polish-final-panel-review-at-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) e2e\polish.spec.ts:3:32 › final panel review at 1024 ─────────────────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  21) e2e\production-smoke.spec.ts:9:1 › the app loads under the production security policy with no console errors 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  22) e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1440 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  23) e2e\selection.spec.ts:2:1 › click a structure directly after building without switching tools 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  24) e2e\statBindings.spec.ts:4:1 › stat checks include equipment and repeat original values after library edits 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  25) e2e\terrain-rules.spec.ts:3:1 › hover labels, anchored controls, objective diameter and layered terrain 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  26) e2e\terrain.spec.ts:2:1 › expanded terrain catalog places, counts, and reloads all requested categories 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  27) e2e\ui-audit-closure.spec.ts:5:1 › panel keyboard order, Escape, disclosure and scroll position survive navigation 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  28) e2e\ui-authoring-accessibility.spec.ts:3:1 › all Library editors announce failed saves, keep drafts and recover without changing the board 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  29) e2e\ui-declutter.spec.ts:3:1 › interface uses the loaded font, black surfaces and consistent action semantics 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  30) e2e\ui-density.spec.ts:7:1 › compact library preserves CRUD, search, draft focus and responsive readability 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  31) e2e\ui-library-stress.spec.ts:57:1 › large library supports long-name search and stays within 1024px panel width 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  32) e2e\ui-motion-and-log.spec.ts:18:1 › camera settles immediately with clean display or live OS reduced motion 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  33) e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1440x900 ──────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  33 failed
+    e2e\batch28-30.spec.ts:19:1 › database transaction keeps valid recovery after corruption, abort and records above quick-save quota 
+    e2e\batch32-33.spec.ts:21:1 › durable transactions reject stale writers and corruption and preserve atomic journals 
+    e2e\batch32-33.spec.ts:36:1 › seeded worker batches agree across concurrency and with interactive engine commands 
+    e2e\batch32-33.spec.ts:49:1 › abrupt page restart resumes the last action once and keeps its full journal 
+    e2e\batch32-33.spec.ts:62:1 › mixed failed, capped and complete runs retain outcomes and retry only unfinished work 
+    e2e\batch34-36.spec.ts:29:1 › archive round trip preserves replay, refuses duplicates and corruption atomically 
+    e2e\batch8.spec.ts:4:74 › reaction survives Back to board editor and saved reload ──────────────
+    e2e\batch8.spec.ts:4:74 › reaction survives Return to board editing and saved reload ───────────
+    e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1440 ────────────────────────────────────
+    e2e\panelOverview.spec.ts:2:32 › all menu overviews at 1024 ────────────────────────────────────
+    e2e\phase1.spec.ts:6:1 › complete board workflow, persisted domain data and input separation ───
+    e2e\phase2-reference-integration.spec.ts:2:85 › reference summed-roll-over resolves real Python checks and portable manual commands 
+    e2e\phase2-reference-integration.spec.ts:2:85 › reference success-pool resolves real Python checks and portable manual commands 
+    e2e\phase2-reference-integration.spec.ts:2:85 › reference opposed-roll-under resolves real Python checks and portable manual commands 
+    e2e\phase3-performance.spec.ts:4:1 › large recorded replay and comparison stay within release budgets 
+    e2e\phase3-performance.spec.ts:17:85 › release summed-roll-over real automated commands match manual execution and replay 
+    e2e\phase3-performance.spec.ts:17:85 › release success-pool real automated commands match manual execution and replay 
+    e2e\phase3-performance.spec.ts:17:85 › release opposed-roll-under real automated commands match manual execution and replay 
+    e2e\polish.spec.ts:3:32 › final panel review at 1440 ───────────────────────────────────────────
+    e2e\polish.spec.ts:3:32 › final panel review at 1024 ───────────────────────────────────────────
+    e2e\production-smoke.spec.ts:9:1 › the app loads under the production security policy with no console errors 
+    e2e\runtime-health.spec.ts:4:3 › panel navigation and demo recovery have no browser errors at 1440 
+    e2e\selection.spec.ts:2:1 › click a structure directly after building without switching tools ──
+    e2e\statBindings.spec.ts:4:1 › stat checks include equipment and repeat original values after library edits 
+    e2e\terrain-rules.spec.ts:3:1 › hover labels, anchored controls, objective diameter and layered terrain 
+    e2e\terrain.spec.ts:2:1 › expanded terrain catalog places, counts, and reloads all requested categories 
+    e2e\ui-audit-closure.spec.ts:5:1 › panel keyboard order, Escape, disclosure and scroll position survive navigation 
+    e2e\ui-authoring-accessibility.spec.ts:3:1 › all Library editors announce failed saves, keep drafts and recover without changing the board 
+    e2e\ui-declutter.spec.ts:3:1 › interface uses the loaded font, black surfaces and consistent action semantics 
+    e2e\ui-density.spec.ts:7:1 › compact library preserves CRUD, search, draft focus and responsive readability 
+    e2e\ui-library-stress.spec.ts:57:1 › large library supports long-name search and stays within 1024px panel width 
+    e2e\ui-motion-and-log.spec.ts:18:1 › camera settles immediately with clean display or live OS reduced motion 
+    e2e\ui-workspace-chrome.spec.ts:4:2 › workspace chrome stays usable at 1440x900 ────────────────
+  31 did not run
+  83 passed (8.8m)

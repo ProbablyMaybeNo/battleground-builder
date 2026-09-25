@@ -20,7 +20,7 @@ export default function FieldGuideModal(){
  useEffect(()=>{dialog.current?.focus();const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')useEditor.setState({panel:null});};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[]);
 
  const start=<>
-  <p className="guide-lead"><b>Build a board, prepare a battle, and test your ideas.</b> NEXUS has three layers: the board editor, the game library, and Battle. You can stop after any layer and return later.</p>
+  <p className="guide-lead"><b>Build a board, prepare a battle, and test your ideas.</b> Battleground Builder has three layers: the board editor, the game library, and Battle. You can stop after any layer and return later.</p>
   <div className="guide-grid">
    <GuideCard title="1 · Make the table" tone="positive" action={<Action className="open-board-action guide-open-action" onClick={()=>go('board')}>Open Board <ArrowRight size={14}/></Action>}>Create the physical layout first. Choose dimensions, then add structures, terrain, objectives, and deployment zones. Save before making a major change.</GuideCard>
    <GuideCard title="2 · Define the game" action={<Action className="guide-open-action" onClick={()=>go('content')}>Open Library <ArrowRight size={14}/></Action>}>Create reusable stats, factions, equipment, unit profiles, and teams. Start with one stat, one unit profile, and one team so you can learn the complete loop.</GuideCard>

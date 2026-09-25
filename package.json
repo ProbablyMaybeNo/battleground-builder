@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build && node scripts/postbuild.mjs",
+    "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build && node scripts/licenses.mjs && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "start": "node server/productionServer.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json",

@@ -1,0 +1,155 @@
+name: CI
+
+# Every check that must pass before a release candidate is considered buildable.
+# The container job is the one that matters most: it exercises the artifact that
+# would actually be deployed, not the development server.
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Types, unit tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - run: npm ci
+
+      - name: Type check (app and server)
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Server tests
+        run: npm run test:server
+
+      - name: Python tests
+        run: python -m pytest simulation -q
+
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=moderate
+
+      - name: Build
+        run: npm run build
+        env:
+          GIT_COMMIT: ${{ github.sha }}
+
+      - name: Record build identity
+        run: |
+          cat dist/build-info.json
+          echo "--- licences ---"
+          node -e "const j=require('./dist/licenses.json');console.log(j.count,'packages',JSON.stringify(j.summary))"
+
+      - name: Fail if a copyleft licence reached the browser bundle
+        run: |
+          node -e "
+            const {summary} = require('./dist/licenses.json');
+            const copyleft = Object.keys(summary).filter(l => /GPL|AGPL|MPL|SSPL|CC-BY-SA/i.test(l));
+            if (copyleft.length) { console.error('Copyleft licence in production dependencies:', copyleft); process.exit(1); }
+            console.log('No copyleft licence in the production bundle.');
+          "
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-info
+          path: |
+            dist/build-info.json
+            dist/licenses.json
+          retention-days: 30
+
+  container:
+    name: Container build and production tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build the production image
+        run: docker build --build-arg GIT_COMMIT=${{ github.sha }} -t battleground-builder:ci .
+
+      - name: Engine identity must match a host build
+        run: |
+          npm run build
+          HOST=$(node -p "require('./dist/build-info.json').engineHash")
+          IMAGE=$(docker run --rm battleground-builder:ci node -p "require('/app/dist/build-info.json').engineHash")
+          echo "host:  $HOST"
+          echo "image: $IMAGE"
+          test "$HOST" = "$IMAGE" || { echo 'Engine hash differs between host and image'; exit 1; }
+        env:
+          GIT_COMMIT: ${{ github.sha }}
+
+      - name: Start the container
+        run: |
+          docker run -d --name rc -p 8080:8080 \
+            --read-only --tmpfs /tmp --security-opt no-new-privileges \
+            -e SIMULATION_CONCURRENCY=2 \
+            battleground-builder:ci
+          for i in $(seq 1 30); do
+            if curl -fs localhost:8080/readyz > /dev/null; then echo ready; exit 0; fi
+            sleep 2
+          done
+          docker logs rc
+          exit 1
+
+      - name: Must run as a non-root user
+        run: |
+          UID_IN_IMAGE=$(docker exec rc id -u)
+          test "$UID_IN_IMAGE" != "0" || { echo 'Container is running as root'; exit 1; }
+
+      - name: Production browser tests
+        run: npx playwright install --with-deps chrome && npx playwright test --project=production
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:8080
+
+      - name: Capacity smoke
+        run: node scripts/loadtest.mjs --url http://localhost:8080 --clients 8 --seconds 10 --op check
+
+      - name: Overload must be refused, not crash
+        run: |
+          node scripts/loadtest.mjs --url http://localhost:8080 --clients 40 --seconds 10 --op check > overload.json
+          cat overload.json
+          node -e "
+            const r = require('./overload.json');
+            if (r.statuses['200'] === undefined) { console.error('no request succeeded under load'); process.exit(1); }
+            const networkErrors = Object.keys(r.statuses).filter(k => k.startsWith('network:'));
+            if (networkErrors.length) { console.error('connection failures under load:', networkErrors); process.exit(1); }
+            console.log('Overload handled without dropped connections.');
+          "
+
+      - name: Service must still be ready afterwards
+        run: curl -fs localhost:8080/readyz
+
+      - name: Container logs
+        if: always()
+        run: docker logs rc | tail -50
+
+      - name: Stop the container
+        if: always()
+        run: docker rm -f rc || true

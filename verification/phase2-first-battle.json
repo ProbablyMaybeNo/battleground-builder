@@ -1,11 +1,11 @@
 {
   "schema": "nexus.phase2_bundle",
   "version": 1,
-  "exportedAt": "2026-09-14T04:08:49.009Z",
+  "exportedAt": "2026-09-25T07:10:53.972Z",
   "package": {
     "schema": "nexus.phase2",
     "version": 1,
-    "id": "18deada6-2cb6-4a91-ae7e-7207d550f90e",
+    "id": "e6dfef4c-468e-40b2-b390-9c0967709fe1",
     "revision": 1,
     "name": "Phase 2 scenario package",
     "systemId": "starter-system",
@@ -39,7 +39,7 @@
         "id": "standard-scenario",
         "version": 1,
         "name": "Standard manual scenario",
-        "boardId": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+        "boardId": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
         "systemId": "starter-system",
         "systemVersion": 1,
         "deployment": [
@@ -96,7 +96,7 @@
     "id": "standard-scenario",
     "version": 1,
     "name": "Standard manual scenario",
-    "boardId": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+    "boardId": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
     "systemId": "starter-system",
     "systemVersion": 1,
     "deployment": [
@@ -126,7 +126,7 @@
   "setup": {
     "schema": "nexus.battle_setup",
     "version": 1,
-    "id": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+    "id": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
     "board": {
       "version": 1,
       "name": "Relay skirmish",
@@ -196,7 +196,7 @@
       },
       "structures": [
         {
-          "id": "67edb3c7-30f6-40a1-9143-c6492adc2a39",
+          "id": "5073bb5c-122f-4b53-b2c3-9d3c7e8d767c",
           "name": "Relay shelter",
           "type": "building",
           "x": 11,
@@ -219,7 +219,7 @@
           "id": "demo-door",
           "name": "Shelter door",
           "type": "doorway",
-          "parentId": "67edb3c7-30f6-40a1-9143-c6492adc2a39",
+          "parentId": "5073bb5c-122f-4b53-b2c3-9d3c7e8d767c",
           "x": 2,
           "y": 0,
           "side": "north",
@@ -708,7 +708,7 @@
     "attack": {
       "schema": "nexus.mechanic",
       "version": 1,
-      "id": "6cf82516-db09-49d8-bb26-5dd1a9005902",
+      "id": "ba67e7a1-53af-4bb2-b65b-fe1806cbb3c0",
       "name": "My check",
       "sides": 6,
       "count": 1,
@@ -727,7 +727,7 @@
     "hacking": {
       "schema": "nexus.mechanic",
       "version": 1,
-      "id": "bba9ca47-2837-41ba-9913-69d6756571ca",
+      "id": "6323df8c-0d30-410c-8384-30ae21928417",
       "name": "My check",
       "sides": 6,
       "count": 1,
@@ -752,7 +752,7 @@
     "milestone": {
       "schema": "nexus.manual_mechanics",
       "version": 1,
-      "id": "eb88a548-f1e2-4581-8909-273ddea9fe1c",
+      "id": "ed6ae739-e33e-4ed0-bdd8-d48364d03531",
       "revision": 1,
       "name": "Manual mechanics package",
       "system": {
@@ -805,7 +805,7 @@
             "value": {
               "schema": "nexus.mechanic",
               "version": 1,
-              "id": "6cf82516-db09-49d8-bb26-5dd1a9005902",
+              "id": "ba67e7a1-53af-4bb2-b65b-fe1806cbb3c0",
               "name": "My check",
               "sides": 6,
               "count": 1,
@@ -829,7 +829,7 @@
             "value": {
               "schema": "nexus.mechanic",
               "version": 1,
-              "id": "bba9ca47-2837-41ba-9913-69d6756571ca",
+              "id": "6323df8c-0d30-410c-8384-30ae21928417",
               "name": "My check",
               "sides": 6,
               "count": 1,
@@ -2062,7 +2062,7 @@
     "phase2": {
       "schema": "nexus.phase2",
       "version": 1,
-      "id": "18deada6-2cb6-4a91-ae7e-7207d550f90e",
+      "id": "e6dfef4c-468e-40b2-b390-9c0967709fe1",
       "revision": 1,
       "name": "Phase 2 scenario package",
       "systemId": "starter-system",
@@ -2096,7 +2096,7 @@
           "id": "standard-scenario",
           "version": 1,
           "name": "Standard manual scenario",
-          "boardId": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+          "boardId": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
           "systemId": "starter-system",
           "systemVersion": 1,
           "deployment": [
@@ -2153,7 +2153,7 @@
   "system": {
     "schema": "nexus.manual_mechanics",
     "version": 1,
-    "id": "eb88a548-f1e2-4581-8909-273ddea9fe1c",
+    "id": "ed6ae739-e33e-4ed0-bdd8-d48364d03531",
     "revision": 1,
     "name": "Manual mechanics package",
     "system": {
@@ -2206,7 +2206,7 @@
           "value": {
             "schema": "nexus.mechanic",
             "version": 1,
-            "id": "6cf82516-db09-49d8-bb26-5dd1a9005902",
+            "id": "ba67e7a1-53af-4bb2-b65b-fe1806cbb3c0",
             "name": "My check",
             "sides": 6,
             "count": 1,
@@ -2230,7 +2230,7 @@
           "value": {
             "schema": "nexus.mechanic",
             "version": 1,
-            "id": "bba9ca47-2837-41ba-9913-69d6756571ca",
+            "id": "6323df8c-0d30-410c-8384-30ae21928417",
             "name": "My check",
             "sides": 6,
             "count": 1,
@@ -3463,11 +3463,11 @@
   "runtime": {
     "schema": "nexus.battle",
     "version": 1,
-    "id": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf:battle:42",
+    "id": "a0dd95f1-0fba-47d9-99f8-36ae35993f83:battle:42",
     "setup": {
       "schema": "nexus.battle_setup",
       "version": 1,
-      "id": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+      "id": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
       "board": {
         "version": 1,
         "name": "Relay skirmish",
@@ -3537,7 +3537,7 @@
         },
         "structures": [
           {
-            "id": "67edb3c7-30f6-40a1-9143-c6492adc2a39",
+            "id": "5073bb5c-122f-4b53-b2c3-9d3c7e8d767c",
             "name": "Relay shelter",
             "type": "building",
             "x": 11,
@@ -3560,7 +3560,7 @@
             "id": "demo-door",
             "name": "Shelter door",
             "type": "doorway",
-            "parentId": "67edb3c7-30f6-40a1-9143-c6492adc2a39",
+            "parentId": "5073bb5c-122f-4b53-b2c3-9d3c7e8d767c",
             "x": 2,
             "y": 0,
             "side": "north",
@@ -4049,7 +4049,7 @@
       "attack": {
         "schema": "nexus.mechanic",
         "version": 1,
-        "id": "6cf82516-db09-49d8-bb26-5dd1a9005902",
+        "id": "ba67e7a1-53af-4bb2-b65b-fe1806cbb3c0",
         "name": "My check",
         "sides": 6,
         "count": 1,
@@ -4068,7 +4068,7 @@
       "hacking": {
         "schema": "nexus.mechanic",
         "version": 1,
-        "id": "bba9ca47-2837-41ba-9913-69d6756571ca",
+        "id": "6323df8c-0d30-410c-8384-30ae21928417",
         "name": "My check",
         "sides": 6,
         "count": 1,
@@ -4093,7 +4093,7 @@
       "milestone": {
         "schema": "nexus.manual_mechanics",
         "version": 1,
-        "id": "eb88a548-f1e2-4581-8909-273ddea9fe1c",
+        "id": "ed6ae739-e33e-4ed0-bdd8-d48364d03531",
         "revision": 1,
         "name": "Manual mechanics package",
         "system": {
@@ -4146,7 +4146,7 @@
               "value": {
                 "schema": "nexus.mechanic",
                 "version": 1,
-                "id": "6cf82516-db09-49d8-bb26-5dd1a9005902",
+                "id": "ba67e7a1-53af-4bb2-b65b-fe1806cbb3c0",
                 "name": "My check",
                 "sides": 6,
                 "count": 1,
@@ -4170,7 +4170,7 @@
               "value": {
                 "schema": "nexus.mechanic",
                 "version": 1,
-                "id": "bba9ca47-2837-41ba-9913-69d6756571ca",
+                "id": "6323df8c-0d30-410c-8384-30ae21928417",
                 "name": "My check",
                 "sides": 6,
                 "count": 1,
@@ -5403,7 +5403,7 @@
       "phase2": {
         "schema": "nexus.phase2",
         "version": 1,
-        "id": "18deada6-2cb6-4a91-ae7e-7207d550f90e",
+        "id": "e6dfef4c-468e-40b2-b390-9c0967709fe1",
         "revision": 1,
         "name": "Phase 2 scenario package",
         "systemId": "starter-system",
@@ -5437,7 +5437,7 @@
             "id": "standard-scenario",
             "version": 1,
             "name": "Standard manual scenario",
-            "boardId": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+            "boardId": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
             "systemId": "starter-system",
             "systemVersion": 1,
             "deployment": [
@@ -5540,7 +5540,7 @@
       "configuration": {
         "schema": "nexus.manual_mechanics",
         "version": 1,
-        "id": "eb88a548-f1e2-4581-8909-273ddea9fe1c",
+        "id": "ed6ae739-e33e-4ed0-bdd8-d48364d03531",
         "revision": 1,
         "name": "Manual mechanics package",
         "system": {
@@ -5593,7 +5593,7 @@
               "value": {
                 "schema": "nexus.mechanic",
                 "version": 1,
-                "id": "6cf82516-db09-49d8-bb26-5dd1a9005902",
+                "id": "ba67e7a1-53af-4bb2-b65b-fe1806cbb3c0",
                 "name": "My check",
                 "sides": 6,
                 "count": 1,
@@ -5617,7 +5617,7 @@
               "value": {
                 "schema": "nexus.mechanic",
                 "version": 1,
-                "id": "bba9ca47-2837-41ba-9913-69d6756571ca",
+                "id": "6323df8c-0d30-410c-8384-30ae21928417",
                 "name": "My check",
                 "sides": 6,
                 "count": 1,
@@ -6855,7 +6855,7 @@
           "id": "starter-system",
           "version": 1
         },
-        "capturedAt": "2026-09-14T04:08:48.994Z",
+        "capturedAt": "2026-09-25T07:10:53.958Z",
         "system": {
           "schema": "nexus.game_system",
           "version": 1,
@@ -6906,7 +6906,7 @@
               "value": {
                 "schema": "nexus.mechanic",
                 "version": 1,
-                "id": "6cf82516-db09-49d8-bb26-5dd1a9005902",
+                "id": "ba67e7a1-53af-4bb2-b65b-fe1806cbb3c0",
                 "name": "My check",
                 "sides": 6,
                 "count": 1,
@@ -6930,7 +6930,7 @@
               "value": {
                 "schema": "nexus.mechanic",
                 "version": 1,
-                "id": "bba9ca47-2837-41ba-9913-69d6756571ca",
+                "id": "6323df8c-0d30-410c-8384-30ae21928417",
                 "name": "My check",
                 "sides": 6,
                 "count": 1,
@@ -8454,7 +8454,7 @@
       "configuration": {
         "schema": "nexus.phase2",
         "version": 1,
-        "id": "18deada6-2cb6-4a91-ae7e-7207d550f90e",
+        "id": "e6dfef4c-468e-40b2-b390-9c0967709fe1",
         "revision": 1,
         "name": "Phase 2 scenario package",
         "systemId": "starter-system",
@@ -8488,7 +8488,7 @@
             "id": "standard-scenario",
             "version": 1,
             "name": "Standard manual scenario",
-            "boardId": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+            "boardId": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
             "systemId": "starter-system",
             "systemVersion": 1,
             "deployment": [
@@ -8545,7 +8545,7 @@
       "initialSetup": {
         "schema": "nexus.battle_setup",
         "version": 1,
-        "id": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+        "id": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
         "board": {
           "version": 1,
           "name": "Relay skirmish",
@@ -8615,7 +8615,7 @@
           },
           "structures": [
             {
-              "id": "67edb3c7-30f6-40a1-9143-c6492adc2a39",
+              "id": "5073bb5c-122f-4b53-b2c3-9d3c7e8d767c",
               "name": "Relay shelter",
               "type": "building",
               "x": 11,
@@ -8638,7 +8638,7 @@
               "id": "demo-door",
               "name": "Shelter door",
               "type": "doorway",
-              "parentId": "67edb3c7-30f6-40a1-9143-c6492adc2a39",
+              "parentId": "5073bb5c-122f-4b53-b2c3-9d3c7e8d767c",
               "x": 2,
               "y": 0,
               "side": "north",
@@ -9172,8 +9172,8 @@
       ],
       "boundaryKeys": [
         "scenario-start:standard-scenario",
-        "terrain-boundary:battle-start:895b334d-eebe-4cea-8f6f-0178ac5f3ccf:battle:42",
-        "reserves:battle-start:895b334d-eebe-4cea-8f6f-0178ac5f3ccf:battle:42",
+        "terrain-boundary:battle-start:a0dd95f1-0fba-47d9-99f8-36ae35993f83:battle:42",
+        "reserves:battle-start:a0dd95f1-0fba-47d9-99f8-36ae35993f83:battle:42",
         "reserves:round-start:round:1",
         "terrain-boundary:round-start:round:1",
         "hazard:round-start:round:1:cyan:unit:1:relay-scout",
@@ -9189,7 +9189,7 @@
         "setup": {
           "schema": "nexus.battle_setup",
           "version": 1,
-          "id": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+          "id": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
           "board": {
             "version": 1,
             "name": "Relay skirmish",
@@ -9259,7 +9259,7 @@
             },
             "structures": [
               {
-                "id": "67edb3c7-30f6-40a1-9143-c6492adc2a39",
+                "id": "5073bb5c-122f-4b53-b2c3-9d3c7e8d767c",
                 "name": "Relay shelter",
                 "type": "building",
                 "x": 11,
@@ -9282,7 +9282,7 @@
                 "id": "demo-door",
                 "name": "Shelter door",
                 "type": "doorway",
-                "parentId": "67edb3c7-30f6-40a1-9143-c6492adc2a39",
+                "parentId": "5073bb5c-122f-4b53-b2c3-9d3c7e8d767c",
                 "x": 2,
                 "y": 0,
                 "side": "north",
@@ -9766,7 +9766,7 @@
           "attack": {
             "schema": "nexus.mechanic",
             "version": 1,
-            "id": "6cf82516-db09-49d8-bb26-5dd1a9005902",
+            "id": "ba67e7a1-53af-4bb2-b65b-fe1806cbb3c0",
             "name": "My check",
             "sides": 6,
             "count": 1,
@@ -9785,7 +9785,7 @@
           "hacking": {
             "schema": "nexus.mechanic",
             "version": 1,
-            "id": "bba9ca47-2837-41ba-9913-69d6756571ca",
+            "id": "6323df8c-0d30-410c-8384-30ae21928417",
             "name": "My check",
             "sides": 6,
             "count": 1,
@@ -9810,7 +9810,7 @@
           "milestone": {
             "schema": "nexus.manual_mechanics",
             "version": 1,
-            "id": "eb88a548-f1e2-4581-8909-273ddea9fe1c",
+            "id": "ed6ae739-e33e-4ed0-bdd8-d48364d03531",
             "revision": 1,
             "name": "Manual mechanics package",
             "system": {
@@ -9863,7 +9863,7 @@
                   "value": {
                     "schema": "nexus.mechanic",
                     "version": 1,
-                    "id": "6cf82516-db09-49d8-bb26-5dd1a9005902",
+                    "id": "ba67e7a1-53af-4bb2-b65b-fe1806cbb3c0",
                     "name": "My check",
                     "sides": 6,
                     "count": 1,
@@ -9887,7 +9887,7 @@
                   "value": {
                     "schema": "nexus.mechanic",
                     "version": 1,
-                    "id": "bba9ca47-2837-41ba-9913-69d6756571ca",
+                    "id": "6323df8c-0d30-410c-8384-30ae21928417",
                     "name": "My check",
                     "sides": 6,
                     "count": 1,
@@ -11120,7 +11120,7 @@
           "phase2": {
             "schema": "nexus.phase2",
             "version": 1,
-            "id": "18deada6-2cb6-4a91-ae7e-7207d550f90e",
+            "id": "e6dfef4c-468e-40b2-b390-9c0967709fe1",
             "revision": 1,
             "name": "Phase 2 scenario package",
             "systemId": "starter-system",
@@ -11154,7 +11154,7 @@
                 "id": "standard-scenario",
                 "version": 1,
                 "name": "Standard manual scenario",
-                "boardId": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+                "boardId": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
                 "systemId": "starter-system",
                 "systemVersion": 1,
                 "deployment": [
@@ -11214,7 +11214,7 @@
     }
   },
   "manifest": {
-    "boardId": "895b334d-eebe-4cea-8f6f-0178ac5f3ccf",
+    "boardId": "a0dd95f1-0fba-47d9-99f8-36ae35993f83",
     "systemId": "starter-system",
     "systemVersion": 1,
     "scenarioId": "standard-scenario",

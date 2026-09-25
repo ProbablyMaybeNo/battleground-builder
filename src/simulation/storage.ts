@@ -19,5 +19,5 @@ export async function readRecords<T>(store:'mechanics'|'runs'):Promise<T[]>{
 }
 export function downloadRun(value:SavedRun){
  const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
- const a=document.createElement('a');a.href=url;a.download='nexus-check-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const a=document.createElement('a');a.href=url;a.download='battleground-builder-check-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }

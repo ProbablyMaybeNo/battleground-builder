@@ -1,0 +1,78 @@
+# Render blueprint — staging and production.
+#
+# NOT applied automatically. Creating these services is a billable action and
+# belongs to the account owner; see release/DEPLOYMENT.md before using this.
+#
+# Both services are deliberately password-protected at first. Remove the
+# staging-style gate from production only as a deliberate launch step.
+
+services:
+  - type: web
+    name: battleground-builder-staging
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: frankfurt
+    branch: release/public-beta-prep
+    autoDeploy: false
+    healthCheckPath: /healthz
+    envVars:
+      - key: SIMULATION_CONCURRENCY
+        value: "2"
+      - key: SIMULATION_QUEUE_LIMIT
+        value: "32"
+      - key: RATE_LIMIT_MAX
+        value: "1200"
+      - key: SIMULATION_ENABLED
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: ENABLE_HSTS
+        value: "true"
+      - key: LOG_LEVEL
+        value: "info"
+      # Set both in the dashboard, never here. Staging stays gated.
+      - key: BASIC_AUTH_USER
+        sync: false
+      - key: BASIC_AUTH_PASSWORD
+        sync: false
+      - key: GIT_COMMIT
+        fromService:
+          type: web
+          name: battleground-builder-staging
+          property: commit
+
+  - type: web
+    name: battleground-builder
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: frankfurt
+    branch: main
+    autoDeploy: false
+    healthCheckPath: /healthz
+    envVars:
+      - key: SIMULATION_CONCURRENCY
+        value: "2"
+      - key: SIMULATION_QUEUE_LIMIT
+        value: "64"
+      - key: RATE_LIMIT_MAX
+        value: "1200"
+      - key: SIMULATION_ENABLED
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: ENABLE_HSTS
+        value: "true"
+      - key: LOG_LEVEL
+        value: "info"
+      # Keep the gate on until the owner decides to open the beta.
+      - key: BASIC_AUTH_USER
+        sync: false
+      - key: BASIC_AUTH_PASSWORD
+        sync: false
+      - key: GIT_COMMIT
+        fromService:
+          type: web
+          name: battleground-builder
+          property: commit

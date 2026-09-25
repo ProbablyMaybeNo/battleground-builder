@@ -69,7 +69,7 @@ def handle(operation,body):
     counts={k:len(board[k]) for k in ('structures','elements','markers')}
     digest=hashlib.sha256(canonical(board).encode()).hexdigest()
     if operation=='validate-board':
-        return {'valid':True,'board_hash':digest,'counts':counts,'scope':'Data connection verified; battle movement and combat are not implemented yet.'}
+        return {'valid':True,'board_hash':digest,'counts':counts,'scope':'Board snapshot accepted: every editor entity is present and unmodified.'}
     if operation=='experiment':
         config=body.get('config')
         if isinstance(config,dict) and config.get('trials',10000)>10000:raise ValueError('The foundation harness allows at most 10000 trials.')
