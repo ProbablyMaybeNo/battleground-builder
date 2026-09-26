@@ -1,0 +1,5411 @@
+{
+  "label": "after",
+  "baseURL": "http://127.0.0.1:5186",
+  "browser": "154.0.8037.57",
+  "headless": false,
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 10370,
+        "subSysId": 2302021699,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4060",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.15.9186"
+      },
+      {
+        "vendorId": 4098,
+        "deviceId": 5056,
+        "subSysId": 3489666136,
+        "revision": 197,
+        "vendorString": "",
+        "deviceString": "AMD Radeon(TM) Graphics",
+        "driverVendor": "",
+        "driverVersion": "32.0.21045.5002"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9278"
+      }
+    ],
+    "auxAttributes": {
+      "amdSwitchable": false,
+      "bgra8OverlaySupport": "DIRECT",
+      "canSupportThreadedTextureMailbox": false,
+      "directComposition": true,
+      "directMLFeatureLevel": "Not supported",
+      "directRenderingVersion": "",
+      "displayType": "ANGLE_D3D11",
+      "dx12FeatureLevel": "Not supported",
+      "glExtensions": "GL_AMD_performance_monitor GL_ANGLE_base_vertex_base_instance_shader_builtin GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_copy_texture_3d GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_multiview_multisample GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ANGLE_texture_multisample GL_ANGLE_texture_usage GL_ANGLE_translated_shader_source GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_compressed_texture GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_EGL_image_external_wrap_modes GL_EXT_base_instance GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_clip_cull_distance GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_draw_elements_base_vertex GL_EXT_float_blend GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_shader_texture_lod GL_EXT_texture_border_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc_srgb GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_storage GL_EXT_texture_type_2_10_10_10_REV GL_EXT_unpack_subimage GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_NV_EGL_stream_consumer_external GL_NV_fence GL_NV_framebuffer_blit GL_NV_pack_subimage GL_NV_pixel_buffer_object GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_depth24 GL_OES_depth32 GL_OES_draw_buffers_indexed GL_OES_draw_elements_base_vertex GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_border_clamp GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_vertex_array_object GL_OVR_multiview GL_OVR_multiview2 ",
+      "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+      "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9186)",
+      "glResetNotificationStrategy": 33362,
+      "glVendor": "Google Inc. (NVIDIA)",
+      "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.28731 git hash: 1ff8799c596d)",
+      "glWsExtensions": "EGL_EXT_create_context_robustness EGL_ANGLE_d3d_share_handle_client_buffer EGL_ANGLE_d3d_texture_client_buffer EGL_ANGLE_surface_d3d_texture_2d_share_handle EGL_ANGLE_query_surface_pointer EGL_ANGLE_window_fixed_size EGL_ANGLE_keyed_mutex EGL_ANGLE_surface_orientation EGL_ANGLE_direct_composition EGL_NV_post_sub_buffer EGL_KHR_create_context EGL_KHR_image EGL_KHR_image_base EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_renderbuffer_image EGL_KHR_get_all_proc_addresses EGL_KHR_stream EGL_KHR_stream_consumer_gltexture EGL_NV_stream_consumer_gltexture_yuv EGL_ANGLE_stream_producer_d3d_texture EGL_ANGLE_create_context_webgl_compatibility EGL_CHROMIUM_create_context_bind_generates_resource EGL_CHROMIUM_sync_control EGL_EXT_pixel_format_float EGL_KHR_surfaceless_context EGL_ANGLE_display_texture_share_group EGL_ANGLE_display_semaphore_share_group EGL_ANGLE_create_context_client_arrays EGL_ANGLE_program_cache_control EGL_ANGLE_robust_resource_initialization EGL_ANGLE_create_context_extensions_enabled EGL_ANDROID_blob_cache EGL_ANDROID_recordable EGL_ANGLE_image_d3d11_texture EGL_ANGLE_create_context_backwards_compatible EGL_KHR_no_config_context EGL_KHR_create_context_no_error EGL_KHR_reusable_sync EGL_ANGLE_memory_usage_report ",
+      "glWsVendor": "Google Inc. (NVIDIA)",
+      "glWsVersion": "1.5 (ANGLE 2.1.28731 git hash: 1ff8799c596d)",
+      "inProcessGpu": false,
+      "initializationTime": 0.15795,
+      "isAsan": false,
+      "isClangCoverage": false,
+      "jpegDecodeAcceleratorSupported": false,
+      "maxMsaaSamples": "8",
+      "nv12OverlaySupport": "DIRECT",
+      "optimus": false,
+      "p010OverlaySupport": "DIRECT",
+      "passthroughCmdDecoder": true,
+      "pixelShaderVersion": "5.0",
+      "processCrashCount": 0,
+      "rgb10a2OverlaySupport": "DIRECT",
+      "sandboxed": false,
+      "skiaBackendType": "GaneshGL",
+      "subpixelFontRendering": true,
+      "supportsD3dSharedImages": false,
+      "supportsDirectML": false,
+      "supportsDx12": false,
+      "supportsOverlays": true,
+      "supportsVulkan": false,
+      "targetCpuBits": 64,
+      "vertexShaderVersion": "5.0",
+      "visibilityCallbackCallCount": 0,
+      "vulkanVersion": "Not supported",
+      "yuy2OverlaySupport": "DIRECT"
+    },
+    "featureStatus": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "raw_draw": "disabled_off_ok",
+      "skia_graphite": "disabled_off",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    },
+    "driverBugWorkarounds": [
+      "disable_d3d11_vp9_ksvc_decoding",
+      "enable_webgl_timer_query_extensions",
+      "exit_on_context_lost",
+      "unpack_overlapping_rows_separately_unpack_buffer",
+      "disabled_extension_GL_KHR_blend_equation_advanced",
+      "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+    ],
+    "videoDecoding": [],
+    "videoEncoding": []
+  },
+  "results": [
+    {
+      "name": "empty",
+      "structures": 0,
+      "clean": false,
+      "glInfo": {
+        "dpr": 1.0000000298023224,
+        "buffer": [
+          1365,
+          788
+        ],
+        "display": [
+          1365,
+          788
+        ],
+        "transform": "none",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "orbit": {
+        "renderedFrames": 119,
+        "reactCommits": 5,
+        "refreshIntervalsMs": {
+          "n": 123,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999727,
+          "max": 16.800000000000182
+        },
+        "missed60HzRafSlots": 0,
+        "drawsPerFrame": {
+          "n": 119,
+          "p50": 19,
+          "p95": 19,
+          "max": 19
+        },
+        "inputToDrawSubmissionMs": {
+          "n": 117,
+          "p50": 0.6000000238418579,
+          "p95": 1,
+          "max": 1.5
+        },
+        "responseProxyMs": {
+          "n": 39,
+          "p50": 33.60000002384186,
+          "p95": 33.800000071525574,
+          "max": 33.89999997615814
+        },
+        "longTasks": [],
+        "metrics": {
+          "LayoutCount": 123,
+          "RecalcStyleCount": 121,
+          "LayoutDuration": 0.045629,
+          "RecalcStyleDuration": 0.043992,
+          "DevToolsCommandDuration": 0.00158,
+          "ScriptDuration": 0.116058,
+          "V8CompileDuration": 0,
+          "TaskDuration": 0.312365,
+          "TaskOtherDuration": 0.10510599999999999
+        }
+      },
+      "panels": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.10000002384185791,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 15.5,
+            "processing": 0.2999999523162842
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 15.799999952316284,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 15.799999952316284,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 15.799999952316284,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 15.799999952316284,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 15.799999952316284,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 15.799999952316284,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 15.799999952316284,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 15.799999952316284,
+            "processing": 0
+          },
+          {
+            "name": "pointerout",
+            "duration": 64,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 64,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 64,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerenter",
+            "duration": 64,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 64,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 64,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 64,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 64,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 64,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerdown",
+            "duration": 64,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0.19999992847442627
+          },
+          {
+            "name": "mousedown",
+            "duration": 64,
+            "inputDelay": 0.8999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 64,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 64,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 64,
+            "inputDelay": 1,
+            "processing": 7.100000023841858
+          },
+          {
+            "name": "pointerout",
+            "duration": 80,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "pointerleave",
+            "duration": 80,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 80,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 80,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 80,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 80,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 80,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 80,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 80,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 80,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 80,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 80,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseup",
+            "duration": 80,
+            "inputDelay": 0.9000000953674316,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 80,
+            "inputDelay": 0.9000000953674316,
+            "processing": 7.699999928474426
+          },
+          {
+            "name": "pointerout",
+            "duration": 64,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 64,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 64,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 64,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 64,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerenter",
+            "duration": 64,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 64,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 64,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 64,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 64,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 64,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 64,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 64,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 64,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 64,
+            "inputDelay": 0.7999999523162842,
+            "processing": 5.900000095367432
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 3.8000000715255737
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 4.399999976158142
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.9000000953674316,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.9000000953674316,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 5
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 3.799999952316284
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 4.299999952316284
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 3.799999952316284
+          }
+        ],
+        "longTasks": []
+      },
+      "idleRenderedFramesPerSecond": 0,
+      "requests": [],
+      "errors": []
+    },
+    {
+      "name": "empty",
+      "structures": 0,
+      "clean": true,
+      "glInfo": {
+        "dpr": 1.0000000298023224,
+        "buffer": [
+          1365,
+          788
+        ],
+        "display": [
+          1365,
+          788
+        ],
+        "transform": "none",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "orbit": {
+        "renderedFrames": 119,
+        "reactCommits": 5,
+        "refreshIntervalsMs": {
+          "n": 123,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 16.800000000000182
+        },
+        "missed60HzRafSlots": 0,
+        "drawsPerFrame": {
+          "n": 119,
+          "p50": 5,
+          "p95": 5,
+          "max": 5
+        },
+        "inputToDrawSubmissionMs": {
+          "n": 117,
+          "p50": 0.6000000238418579,
+          "p95": 1.2999999523162842,
+          "max": 2.1999999284744263
+        },
+        "responseProxyMs": {
+          "n": 39,
+          "p50": 33.5,
+          "p95": 33.800000071525574,
+          "max": 33.800000071525574
+        },
+        "longTasks": [],
+        "metrics": {
+          "LayoutCount": 123,
+          "RecalcStyleCount": 121,
+          "LayoutDuration": 0.041004,
+          "RecalcStyleDuration": 0.057713,
+          "DevToolsCommandDuration": 0.0017250000000000002,
+          "ScriptDuration": 0.089282,
+          "V8CompileDuration": 0,
+          "TaskDuration": 0.286164,
+          "TaskOtherDuration": 0.09644
+        }
+      },
+      "panels": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.10000002384185791,
+            "processing": 0
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.10000002384185791,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 15.700000047683716,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 15.900000095367432,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 15.900000095367432,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 15.900000095367432,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 15.900000095367432,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 15.900000095367432,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 15.900000095367432,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 15.900000095367432,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 15.900000095367432,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 6.899999976158142
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 6.5
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 6.200000047683716
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 4.5
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 4.5
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 3.600000023841858
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 3.3000000715255737
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 4
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.8999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.8999999761581421,
+            "processing": 5.199999928474426
+          }
+        ],
+        "longTasks": []
+      },
+      "idleRenderedFramesPerSecond": 0,
+      "requests": [],
+      "errors": []
+    },
+    {
+      "name": "default",
+      "structures": 8,
+      "clean": false,
+      "glInfo": {
+        "dpr": 1.0000000298023224,
+        "buffer": [
+          1365,
+          788
+        ],
+        "display": [
+          1365,
+          788
+        ],
+        "transform": "none",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "orbit": {
+        "renderedFrames": 119,
+        "reactCommits": 18,
+        "refreshIntervalsMs": {
+          "n": 123,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 16.800000000000182
+        },
+        "missed60HzRafSlots": 0,
+        "drawsPerFrame": {
+          "n": 119,
+          "p50": 54,
+          "p95": 54,
+          "max": 54
+        },
+        "inputToDrawSubmissionMs": {
+          "n": 120,
+          "p50": 0.6000000238418579,
+          "p95": 1.100000023841858,
+          "max": 2.100000023841858
+        },
+        "responseProxyMs": {
+          "n": 40,
+          "p50": 33.5,
+          "p95": 33.799999952316284,
+          "max": 33.799999952316284
+        },
+        "longTasks": [],
+        "metrics": {
+          "LayoutCount": 125,
+          "RecalcStyleCount": 123,
+          "LayoutDuration": 0.040534,
+          "RecalcStyleDuration": 0.037408,
+          "DevToolsCommandDuration": 0.001271,
+          "ScriptDuration": 0.141161,
+          "V8CompileDuration": 0,
+          "TaskDuration": 0.313162,
+          "TaskOtherDuration": 0.092788
+        }
+      },
+      "panels": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 1.6999999284744263,
+            "processing": 1.5
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 3.1999999284744263,
+            "processing": 0
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 1.2000000476837158,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 1.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 1.2999999523162842,
+            "processing": 7.200000047683716
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.9000000953674316,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 7
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.19999992847442627
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 6.5
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 4.100000023841858
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 4.700000047683716
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0.19999992847442627
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 4.899999976158142
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 4.5
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.8999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.8999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.8999999761581421,
+            "processing": 4.899999976158142
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 4.199999928474426
+          }
+        ],
+        "longTasks": []
+      },
+      "idleRenderedFramesPerSecond": 0,
+      "requests": [],
+      "errors": []
+    },
+    {
+      "name": "default",
+      "structures": 8,
+      "clean": true,
+      "glInfo": {
+        "dpr": 1.0000000298023224,
+        "buffer": [
+          1365,
+          788
+        ],
+        "display": [
+          1365,
+          788
+        ],
+        "transform": "none",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "orbit": {
+        "renderedFrames": 119,
+        "reactCommits": 18,
+        "refreshIntervalsMs": {
+          "n": 123,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 16.800000000000182
+        },
+        "missed60HzRafSlots": 0,
+        "drawsPerFrame": {
+          "n": 119,
+          "p50": 40,
+          "p95": 40,
+          "max": 40
+        },
+        "inputToDrawSubmissionMs": {
+          "n": 120,
+          "p50": 0.6000000238418579,
+          "p95": 1.2999999523162842,
+          "max": 1.5
+        },
+        "responseProxyMs": {
+          "n": 40,
+          "p50": 33.5,
+          "p95": 33.699999928474426,
+          "max": 33.89999997615814
+        },
+        "longTasks": [],
+        "metrics": {
+          "LayoutCount": 125,
+          "RecalcStyleCount": 123,
+          "LayoutDuration": 0.040088,
+          "RecalcStyleDuration": 0.052803,
+          "DevToolsCommandDuration": 0.001303,
+          "ScriptDuration": 0.124802,
+          "V8CompileDuration": 0,
+          "TaskDuration": 0.311897,
+          "TaskOtherDuration": 0.092901
+        }
+      },
+      "panels": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 1.7999999523162842,
+            "processing": 1.7000000476837158
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 3.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.30000007152557373
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 1.100000023841858,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 1.2000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 1.2000000476837158,
+            "processing": 7.5
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 8
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.10000002384185791,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 6
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.09999990463256836,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 4.200000047683716
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 4.799999952316284
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.10000002384185791,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 4.200000047683716
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 3.8000000715255737
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 5.100000023841858
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 4.100000023841858
+          }
+        ],
+        "longTasks": []
+      },
+      "idleRenderedFramesPerSecond": 0,
+      "requests": [],
+      "errors": []
+    },
+    {
+      "name": "complex",
+      "structures": 64,
+      "clean": false,
+      "glInfo": {
+        "dpr": 1.0000000298023224,
+        "buffer": [
+          1365,
+          788
+        ],
+        "display": [
+          1365,
+          788
+        ],
+        "transform": "none",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "orbit": {
+        "renderedFrames": 120,
+        "reactCommits": 64,
+        "refreshIntervalsMs": {
+          "n": 124,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 16.90000000000009
+        },
+        "missed60HzRafSlots": 0,
+        "drawsPerFrame": {
+          "n": 120,
+          "p50": 787,
+          "p95": 787,
+          "max": 787
+        },
+        "inputToDrawSubmissionMs": {
+          "n": 120,
+          "p50": 1.5,
+          "p95": 2.0999999046325684,
+          "max": 3.200000047683716
+        },
+        "responseProxyMs": {
+          "n": 40,
+          "p50": 33.5,
+          "p95": 33.800000071525574,
+          "max": 34
+        },
+        "longTasks": [],
+        "metrics": {
+          "LayoutCount": 129,
+          "RecalcStyleCount": 127,
+          "LayoutDuration": 0.039612,
+          "RecalcStyleDuration": 0.042333,
+          "DevToolsCommandDuration": 0.001833,
+          "ScriptDuration": 0.505348,
+          "V8CompileDuration": 0,
+          "TaskDuration": 0.686978,
+          "TaskOtherDuration": 0.097852
+        }
+      },
+      "panels": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 5.100000023841858,
+            "processing": 4.200000047683716
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 9.300000071525574,
+            "processing": 0
+          },
+          {
+            "name": "pointerout",
+            "duration": 48,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 48,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 48,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 48,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0.19999992847442627
+          },
+          {
+            "name": "mousedown",
+            "duration": 48,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 48,
+            "inputDelay": 1.2000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 48,
+            "inputDelay": 1.2000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 48,
+            "inputDelay": 1.2000000476837158,
+            "processing": 17.699999928474426
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.2999999523162842
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.8999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.8999999761581421,
+            "processing": 13.600000023841858
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.8000000715255737,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.9000000953674316,
+            "processing": 11.599999904632568
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 11.200000047683716
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.19999992847442627
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 13
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7999999523162842,
+            "processing": 10.600000023841858
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 10
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 10.199999928474426
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.6999999284744263,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 1.100000023841858,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 1.100000023841858,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 1.100000023841858,
+            "processing": 12
+          }
+        ],
+        "longTasks": []
+      },
+      "idleRenderedFramesPerSecond": 0,
+      "requests": [],
+      "errors": []
+    },
+    {
+      "name": "complex",
+      "structures": 64,
+      "clean": true,
+      "glInfo": {
+        "dpr": 1.0000000298023224,
+        "buffer": [
+          1365,
+          788
+        ],
+        "display": [
+          1365,
+          788
+        ],
+        "transform": "none",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "orbit": {
+        "renderedFrames": 120,
+        "reactCommits": 64,
+        "refreshIntervalsMs": {
+          "n": 124,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 16.800000000000182
+        },
+        "missed60HzRafSlots": 0,
+        "drawsPerFrame": {
+          "n": 120,
+          "p50": 773,
+          "p95": 773,
+          "max": 773
+        },
+        "inputToDrawSubmissionMs": {
+          "n": 120,
+          "p50": 1.5999999046325684,
+          "p95": 2,
+          "max": 2.5
+        },
+        "responseProxyMs": {
+          "n": 40,
+          "p50": 33.5,
+          "p95": 33.799999952316284,
+          "max": 33.800000071525574
+        },
+        "longTasks": [],
+        "metrics": {
+          "LayoutCount": 129,
+          "RecalcStyleCount": 127,
+          "LayoutDuration": 0.040082,
+          "RecalcStyleDuration": 0.058553,
+          "DevToolsCommandDuration": 0.00127,
+          "ScriptDuration": 0.510339,
+          "V8CompileDuration": 0,
+          "TaskDuration": 0.709615,
+          "TaskOtherDuration": 0.099371
+        }
+      },
+      "panels": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 5.299999952316284,
+            "processing": 4.799999952316284
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 10.099999904632568,
+            "processing": 0
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.19999992847442627
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.7000000476837158,
+            "processing": 0.19999992847442627
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.8999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.8999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 1,
+            "processing": 16.699999928474426
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 18.100000023841858
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.09999990463256836,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 11.200000047683716
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0.20000004768371582
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 10.900000095367432
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.10000002384185791,
+            "processing": 0.19999992847442627
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5999999046325684,
+            "processing": 10.800000071525574
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 15.200000047683716
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 9.699999928474426
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.20000004768371582,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.30000007152557373,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 10.5
+          },
+          {
+            "name": "pointerout",
+            "duration": 32,
+            "inputDelay": 0.19999992847442627,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerleave",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0
+          },
+          {
+            "name": "pointerover",
+            "duration": 32,
+            "inputDelay": 0.2999999523162842,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerenter",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseout",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "mouseover",
+            "duration": 32,
+            "inputDelay": 0.3999999761581421,
+            "processing": 0
+          },
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "inputDelay": 0.40000009536743164,
+            "processing": 0.09999990463256836
+          },
+          {
+            "name": "mousedown",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "inputDelay": 0.5,
+            "processing": 0.10000002384185791
+          },
+          {
+            "name": "mouseup",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 0
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "inputDelay": 0.6000000238418579,
+            "processing": 9.800000071525574
+          }
+        ],
+        "longTasks": []
+      },
+      "idleRenderedFramesPerSecond": 0,
+      "requests": [],
+      "errors": []
+    }
+  ]
+}
