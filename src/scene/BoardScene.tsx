@@ -2,13 +2,14 @@ import SpatialWalls from './SpatialWalls';
 import DeploymentLayer from './DeploymentLayer';
 import {useBattle} from '../state/battle';
 import SelectionGuides from './SelectionGuides';
+import OrientationCube from './OrientationCube';
+import {CameraNavigation, type NavigationBridge} from './CameraNavigation';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, Html, Edges, Line } from '@react-three/drei';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
-import { useEditor, movedBoard, type CameraView } from '../state/editor';
-import { useDisplay } from '../state/display';
+import { useEditor, movedBoard } from '../state/editor';
 import { type Rect, type Structure, inside, makeStructure, placementError, snapElement, interiorElement, elementFits, elevation, bounds, groundLayer } from '../domain/model';
 import { marqueeIds } from './selection';
 import { Phosphor } from './Phosphor';
@@ -17,38 +18,13 @@ import { StructureMesh, ElementMesh, MarkerMesh } from './Entities';
 interface Preview { rect?: Rect; offset?: [number,number]; invalid?: boolean; marquee?: { x: number; y: number; w: number; h: number }; marqueeIds?: string[]; element?: ReturnType<typeof snapElement> }
 interface Drag { pointerId: number; button: number; revision: number; kind: 'pick' | 'build' | 'move' | 'marquee' | 'place' | 'element'; start: THREE.Vector3; screen: { x: number; y: number }; last: THREE.Vector3; hit: string | null; moved: boolean; shift: boolean; selected: string[] }
 const plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
-function cameraOffset(view: CameraView, max: number) {
-  const corners: Record<string, [number, number, number]> = {
-    'corner-ne': [0.9, 0.95, -0.9], 'corner-nw': [-0.9, 0.95, -0.9],
-    'corner-se': [0.9, 0.95, 0.9], 'corner-sw': [-0.9, 0.95, 0.9],
-  };
-  if (view === 'top') return new THREE.Vector3(0, max * 1.5, 0.001);
-  if (view === 'bottom') return new THREE.Vector3(0, -max * 1.5, 0.001);
-  if (view === 'front') return new THREE.Vector3(0, max * 0.42, max * 1.5);
-  if (view === 'back') return new THREE.Vector3(0, max * 0.42, -max * 1.5);
-  if (view === 'left') return new THREE.Vector3(-max * 1.5, max * 0.42, 0);
-  if (view === 'right') return new THREE.Vector3(max * 1.5, max * 0.42, 0);
-  if (view in corners) { const [x, y, z] = corners[view]; return new THREE.Vector3(x * max, y * max, z * max); }
-  if (view === 'low') return new THREE.Vector3(max * 0.85, max * 0.42, max * 0.85);
-  return new THREE.Vector3(max * 0.9, max * 0.95, max * 0.9);
-}
-function Scene() {
+function Scene({bridge}:{bridge:NavigationBridge}) {
   const battleActive=useBattle(s=>s.active);
   const battleSetup=useBattle(s=>s.active?s.setup:null),battleSelected=useBattle(s=>s.selectedId);
   const terrainStates=battleSetup?.spatial?.states??{};
   const inactive=(id:string)=>terrainStates[id]?.destroyed||terrainStates[id]?.enabled===false;
   const board = useEditor(s => s.board), selected = useEditor(s => s.selected), mode = useEditor(s => s.mode);
-  const cleanDisplay = useDisplay(s => s.clean);
-  const [reducedMotion, setReducedMotion] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReducedMotion(media.matches);
-    update();
-    media.addEventListener?.('change', update);
-    return () => media.removeEventListener?.('change', update);
-  }, []);
-  const view = useEditor(s => s.cameraView), reset = useEditor(s => s.cameraReset);
-  const { camera, gl, scene, size } = useThree();
+  const { camera, gl, scene, size, invalidate } = useThree();
   const controls = useRef<OrbitImpl>(null);
   const drag = useRef<Drag | null>(null);
   const [hover,setHover]=useState<{id:string;x:number;y:number}|null>(null);
@@ -62,17 +38,6 @@ function Scene() {
   const ruler=useMemo(()=>rulerGeometry(board.width,board.depth),[board.width,board.depth]);
   useEffect(() => () => { minor.dispose(); major.dispose(); ruler.dispose(); }, [minor, major,ruler]);
   useEffect(() => {
-    const max = Math.max(board.width, board.depth);
-    // Include unusually tall terrain when loading or explicitly refitting, without moving the camera during edits.
-    const tallest = Math.max(0, ...useEditor.getState().board.structures.map(s => s.height+elevation(useEditor.getState().board,s)));
-    const extraHeight = view === 'top' ? 0 : Math.max(0, tallest - max * .4);
-    const center = new THREE.Vector3(board.width / 2, 0, board.depth / 2);
-    camera.position.copy(center).add(cameraOffset(view, max));
-    const cam = camera as THREE.OrthographicCamera; cam.zoom = Math.min(size.width / (max * 1.58), size.height / (max * 1.25 + extraHeight * 2.4)); cam.clearViewOffset(); cam.updateProjectionMatrix();
-    controls.current?.target.copy(center); controls.current?.update(); camera.lookAt(center);
-  // A resize keeps navigation framing stable; explicit presets refit the board.
-  }, [camera, board.width, board.depth, reset, view, size.width, size.height]);
-  useEffect(() => {
     const canvas=gl.domElement,cam=camera as THREE.OrthographicCamera;
     let pan:{id:number;x:number;y:number;offsetX:number;offsetY:number}|null=null;
     const start=(e:PointerEvent)=>{
@@ -84,7 +49,7 @@ function Scene() {
     const move=(e:PointerEvent)=>{
       if(!pan||pan.id!==e.pointerId)return;
       // Pan the projection, never the orbit pivot: the board center stays at the same screen position while rotating.
-      cam.setViewOffset(size.width,size.height,pan.offsetX-(e.clientX-pan.x),pan.offsetY-(e.clientY-pan.y),size.width,size.height);
+      cam.setViewOffset(size.width,size.height,pan.offsetX-(e.clientX-pan.x),pan.offsetY-(e.clientY-pan.y),size.width,size.height);invalidate();
     };
     const stop=()=>{
       if(!pan)return;const id=pan.id;pan=null;
@@ -94,11 +59,11 @@ function Scene() {
     canvas.addEventListener('pointerdown',start,true);canvas.addEventListener('pointermove',move);
     canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);window.addEventListener('blur',stop);
     return()=>{stop();canvas.removeEventListener('pointerdown',start,true);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',stop);canvas.removeEventListener('pointercancel',stop);canvas.removeEventListener('lostpointercapture',stop);window.removeEventListener('blur',stop);};
-  },[camera,gl,size.width,size.height,reset,view,board.width,board.depth]);
+  },[camera,gl,size.width,size.height,invalidate]);
   useEffect(() => {
     if(battleActive)return;
     const canvas = gl.domElement, ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
-    const point = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera); const st=useEditor.getState(), parent=st.mode==='element'&&st.elementPlacement==='interior'?st.board.structures.find(s=>s.id===st.elementParent):undefined; const floorY=parent?elevation(st.board,parent)+(Math.min(parent.floors,st.elementFloor)-1)*parent.height/parent.floors+.1:0; return ray.ray.intersectPlane(new THREE.Plane(plane.normal,-floorY), new THREE.Vector3()); };
+    const point = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera); if(Math.abs(ray.ray.direction.y)<1e-5)return null; const st=useEditor.getState(), parent=st.mode==='element'&&st.elementPlacement==='interior'?st.board.structures.find(s=>s.id===st.elementParent):undefined; const floorY=parent?elevation(st.board,parent)+(Math.min(parent.floors,st.elementFloor)-1)*parent.height/parent.floors+.1:0; return ray.ray.intersectPlane(new THREE.Plane(plane.normal,-floorY), new THREE.Vector3()); };
     let lastPointer: PointerEvent | null = null;
     const elementPreview = (e: PointerEvent) => {
       const state = useEditor.getState(), p = point(e), parent = state.board.structures.find(s=>s.id===state.elementParent);
@@ -115,7 +80,15 @@ function Scene() {
       return { x: Math.min(ax,bx), y: Math.min(ay,by), w: Math.abs(bx-ax) + 1, d: Math.abs(by-ay) + 1 }; };
     const down = (e: PointerEvent) => {
       setHover(null);if (drag.current) return;
-      const state = useEditor.getState(), p = point(e); if (!p) return;
+      const state = useEditor.getState(), p = point(e);
+      if (!p) {
+        // At an exact side view the ground plane is parallel to the ray, but
+        // a visible wall can still be selected. Ground-plane dragging cannot.
+        if(e.button===0&&(state.mode==='select'||state.mode==='build')) {
+          const hit=hitId();if(hit){if(state.mode==='build')state.setMode('select');useEditor.getState().select([hit],e.shiftKey);}
+        }
+        return;
+      }
       let kind: Drag['kind'] | null = null;
       if (state.mode === 'build' && e.button === 2) kind = 'build';
       if (state.mode === 'build' && e.button === 0) kind = 'pick';
@@ -140,6 +113,8 @@ function Scene() {
     };
     const move = (e: PointerEvent) => {
       lastPointer = e;
+      // Camera gestures do not need cursor updates, hover raycasts or React work.
+      if(e.buttons && !drag.current){setHover(null);return;}
       const p = point(e); if (!p) return; const state = useEditor.getState();
       const cursor = p.x >= 0 && p.z >= 0 && p.x < state.board.width && p.z < state.board.depth ? { x: Math.floor(p.x), y: Math.floor(p.z) } : null;
       const old = state.cursor; if (cursor?.x !== old?.x || cursor?.y !== old?.y) useEditor.setState({ cursor });
@@ -210,6 +185,7 @@ function Scene() {
   const buildPreview=preview.rect&&mode==='build'?makeStructure(board,useEditor.getState().buildType,preview.rect):undefined;
   const previewRect=buildPreview?bounds(buildPreview):preview.rect;
   const previewBase=buildPreview?elevation(board,buildPreview):0;
+  useEffect(()=>{gl.shadowMap.autoUpdate=false;gl.shadowMap.needsUpdate=true;invalidate();},[gl,invalidate,board,preview,cutawayId,cutawayFloor,battleSetup]);
   return <>
     <color attach="background" args={['#020607']} />
     <ambientLight intensity={0.65} />
@@ -235,20 +211,14 @@ function Scene() {
     {!battleActive&&<SelectionGuides/>}
     <DeploymentLayer/>
     <Phosphor/>
-    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={!cleanDisplay && !reducedMotion} dampingFactor={0.12} minZoom={2} maxZoom={100} maxPolarAngle={Math.PI-0.001} minPolarAngle={0.001} onStart={() => useEditor.setState({ cameraOrientation: 'iso' })} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
+    <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={false} minZoom={.1} maxZoom={100} maxPolarAngle={Math.PI} minPolarAngle={0} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
+    <CameraNavigation controls={controls} bridge={bridge}/>
   </>;
 }
-function ViewCube() {
-  const view = useEditor(s => s.cameraOrientation);
-  const choose = (next: CameraView) => useEditor.getState().setCameraView(next);
-  const face = (next: CameraView, label: string) => <button type="button" className={view === next ? 'active' : ''} aria-pressed={view === next} aria-label={`View ${label}`} onClick={() => choose(next)}>{label}</button>;
-  return <div className="view-cube" aria-label="Orientation views">
-    <div className="view-cube-faces">{face('top','Top')}{face('front','Front')}{face('right','Right')}{face('back','Back')}{face('left','Left')}{face('bottom','Bottom')}</div>
-    <div className="view-cube-corners" aria-label="Angled views">{face('corner-nw','NW')}{face('corner-ne','NE')}{face('corner-sw','SW')}{face('corner-se','SE')}</div>
-    <button type="button" className="view-cube-home" aria-label="Home isometric view" onClick={() => choose('iso')}>Home</button>
-  </div>;
+export default function BoardScene() {
+  const bridge=useMemo<NavigationBridge>(()=>({}),[]);
+  return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge}/></Canvas><OrientationCube bridge={bridge}/></div>;
 }
-export default function BoardScene() { return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true, preserveDrawingBuffer:true }}><Scene /></Canvas><ViewCube /></div>; }
 // Kept outside the render model: diagnostics can query the editor data without inspecting meshes.
 export type { Structure };
 

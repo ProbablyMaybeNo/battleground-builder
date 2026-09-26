@@ -13,7 +13,7 @@ export default function BoardInformation() {
         <div><dt>Objects</dt><dd>{board.markers.length}</dd></div>
         <div><dt>Grid</dt><dd>1 inch · {board.grid.visible?'visible':'hidden'}</dd></div>
         <div><dt>Snap</dt><dd>{board.grid.snap?'On':'Off · ¼-inch placement'}</dd></div>
-        <div><dt>Camera</dt><dd>{{iso:'Isometric',top:'Top down',bottom:'Bottom',front:'Front',back:'Back',left:'Left',right:'Right','corner-ne':'Corner NE','corner-nw':'Corner NW','corner-se':'Corner SE','corner-sw':'Corner SW',low:'Low angle'}[view]}</dd></div></dl>
+        <div><dt>Camera</dt><dd>{{custom:'Free orbit',iso:'Isometric',top:'Top down',bottom:'Bottom',front:'Front',back:'Back',left:'Left',right:'Right','corner-ne':'Corner NE','corner-nw':'Corner NW','corner-se':'Corner SE','corner-sw':'Corner SW',low:'Low angle'}[view]}</dd></div></dl>
     </details>
     {empty&&!battle&&!panel&&mode==='select'&&<section className="empty-board-prompt" aria-label="Start your board">
       <h2>Start your board</h2><p>Set the size, then add terrain and objectives.</p>

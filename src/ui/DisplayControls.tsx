@@ -17,7 +17,7 @@ export default function DisplayControls() {
       <label className="slider-field"><span>Map glow <b>{Math.round(d.glow*100)}%</b></span><input aria-label="Glow intensity" aria-describedby={d.clean?'clean-display-note':undefined} type="range" min="0" max="2" step="0.1" value={d.glow} disabled={d.clean} onChange={e=>d.set({glow:Number(e.target.value)})}/></label>
       {d.clean&&<p id="clean-display-note" className="hint" role="status">Clean display is on. Turn it off to adjust glow.</p>}
 
-      <Toggle label="Clean display" detail="Reduce map effects and camera motion" checked={d.clean} onChange={()=>d.set({clean:!d.clean})}/>
+      <Toggle label="Clean display" detail="Reduce map effects" checked={d.clean} onChange={()=>d.set({clean:!d.clean})}/>
     </details>
     <details open={open.guides} onToggle={e=>{disclosureState.guides=e.currentTarget.open;setOpen({...disclosureState});}}>
       <summary>Guides</summary>

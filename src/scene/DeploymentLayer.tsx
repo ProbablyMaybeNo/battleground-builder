@@ -26,6 +26,7 @@ export default function DeploymentLayer(){
   const point=(e:PointerEvent)=>{
    const b=useBattle.getState().setup?.board;if(!b)return null;
    const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(mouse,camera);
+   if(Math.abs(ray.ray.direction.y)<1e-5)return null;
    let p=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),new THREE.Vector3());
    let distance=p?ray.ray.origin.distanceTo(p):Infinity;
    for(const platform of b.structures.filter(s=>s.type==='platform')){
@@ -47,10 +48,10 @@ export default function DeploymentLayer(){
    if(!down||e.pointerId!==down.id||e.button!==0)return;
    const click=Math.hypot(e.clientX-down.x,e.clientY-down.y)<5;down=null;
    if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
-   if(!click)return;const p=point(e),s=useBattle.getState();if(!p||!s.setup)return;
-   if(useCombat.getState().reservePlacement?.armed){useCombat.getState().previewReserveAt(p);setGhost(null);return;}
-   if(useSpatial.getState().armed){useSpatial.getState().previewAt(p);setGhost(null);return;}
-   if(s.placingId){s.place(p.x,p.y);setGhost(null);return;}
+   if(!click)return;const p=point(e),s=useBattle.getState();if(!s.setup)return;
+   if(useCombat.getState().reservePlacement?.armed){if(!p)return;useCombat.getState().previewReserveAt(p);setGhost(null);return;}
+   if(useSpatial.getState().armed){if(!p)return;useSpatial.getState().previewAt(p);setGhost(null);return;}
+   if(s.placingId){if(!p)return;s.place(p.x,p.y);setGhost(null);return;}
    scene.updateMatrixWorld(true);let id:string|null=null;
    for(const hit of ray.intersectObjects(scene.children,true)){let obj:THREE.Object3D|null=hit.object;while(obj){if(obj.userData.battleUnitId){id=obj.userData.battleUnitId;break;}obj=obj.parent;}if(id)break;}
    s.select(id);if(id)useEditor.setState({panel:'battle'});
