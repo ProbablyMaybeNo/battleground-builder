@@ -2,6 +2,7 @@ import {type BoardClipboard,copySelection,pasteSelection} from '../domain/clipbo
 import { create } from 'zustand';
 import { type Board, type Structure, type Rect, type ElementKind, type StructureKind, type MarkerKind, type Element, type Marker, uid, emptyBoard, sampleBoard, makeStructure, placementError, inside, bounds, joinStructures, joinError, area, markerColors, markerNames, snapElement, interiorElement, elementFits, type Side, reconcileWallAttachments, groundLayer } from '../domain/model';
 import { DRAFT_KEY, SAVE_KEY, parseBoard } from '../domain/persistence';
+import {rotatedBoard} from '../domain/rotation';
 export type Mode = 'select' | 'build' | 'place' | 'element';
 export type Panel = 'board' | 'structures' | 'objects' | 'camera' | 'mechanics' | 'content' | 'battle' | 'data' | 'help' | null;
 export type CameraView = 'iso' | 'top' | 'bottom' | 'front' | 'back' | 'left' | 'right' | 'corner-ne' | 'corner-nw' | 'corner-se' | 'corner-sw' | 'low';
@@ -13,6 +14,7 @@ interface Editor {
   notify: (message: string) => void; setMode: (mode: Mode) => void; setPanel: (panel: Panel) => void; select: (ids: string[], toggle?: boolean) => void; setCameraView: (view: CameraView) => void;
   addStructure: (r: Rect) => void; addMarker: (r: Rect) => void; addElement: (x: number, y: number) => void;
   move: (dx: number, dy: number) => void; patchStructure: (id: string, changes: Partial<Structure>) => void; resize: (id: string, w: number, d: number) => void;
+  rotateStructure: (id:string,turns:number) => void;
   patchMarker: (id: string, changes: Partial<Marker>) => void; patchElement: (id: string, changes: Partial<Element>) => void;
   deleteSelected: () => void; duplicate: () => void; join: () => void; setFloors: (floors: number) => void;
   undo: () => void; redo: () => void; clearBoard: () => void; newBoard: (width: number, depth: number) => void; load: (board: Board) => void; save: () => void;
@@ -49,6 +51,13 @@ export const useEditor = create<Editor>((set, get) => ({
   addMarker: r => { const { markerType, commit, objectiveDiameter } = get(); const marker: Marker = { ...r, ...(markerType==='objective'?{w:objectiveDiameter,d:objectiveDiameter}:{}), id: uid(), type: markerType, name: markerNames[markerType], color: markerColors[markerType], notes: '' }; commit(b => { if (!inside(marker, b)) throw Error('Keep markers inside the board.'); return { ...b, markers: [...b.markers, marker] }; }, `${marker.name} placed`); },
   addElement: (x, y) => { const s = get(), parent = s.board.structures.find(p => p.id === s.elementParent); if (!parent) return; const e = s.elementPlacement === 'interior' ? interiorElement(parent, x-parent.x, y-parent.y, s.elementType, s.elementFloor, s.elementSide, s.elementWidth, s.board.grid.snap, s.board.elements, s.selected[0]) : snapElement(parent, x - parent.x, y - parent.y, s.elementType, s.elementFloor); if (!elementFits(parent,e)) { s.notify('Keep the entire element inside the building.'); return; } const original = s.board.elements.find(a => s.selected.includes(a.id) && a.parentId === parent.id); if (original) { e.id = original.id; e.name = original.name; } const exists = s.board.elements.some(a => a.id !== e.id && a.parentId === e.parentId && a.type === e.type && a.floor === e.floor && a.x === e.x && a.y === e.y && a.side === e.side); if (exists) { s.notify('This element already exists at that position on this floor.'); return; } if (s.commit(b => ({ ...b, elements: original ? b.elements.map(a => a.id === e.id ? e : a) : [...b.elements, e] }), `${e.name} ${original ? "repositioned" : "added"}`)) set({ mode: 'select', elementParent: null, selected: [e.id] }); },
   move: (dx, dy) => get().commit(b => movedBoard(b, get().selected, dx, dy), 'Selection moved'),
+  rotateStructure: (id,turns) => get().commit(b=>{
+    const next=rotatedBoard(b,id,turns),structure=next.structures.find(s=>s.id===id);
+    if(!structure)return b;
+    const error=placementError(b,[structure]);if(error)throw Error(error);
+    if(next.elements.some(e=>e.parentId===id&&!elementFits(structure,e)))throw Error('Keep attached elements inside the building.');
+    return next;
+  },'Structure rotated'),
   patchStructure: (id, changes) => get().commit(b => { const structures = b.structures.map(s => s.id === id ? { ...s, ...changes } : s); structures.forEach(s => { if(groundLayer(s))s.floors=1;if(s.type==='woods'){const d=Math.min(s.parts[0].w,s.parts[0].d);s.parts=[{...s.parts[0],w:d,d}];} if (s.type === 'building') s.height = s.floors * 3; }); const err = placementError(b, structures); if (err) throw Error(err); return { ...b, structures, elements: b.elements.map(e => ({ ...e, floor: Math.min(e.floor, structures.find(s => s.id === e.parentId)!.floors) })) }; }),
   resize: (id, w, d) => get().commit(b => { const s = b.structures.find(s => s.id === id)!; if(s.type==='woods')d=w; const r = bounds(s); const minX = r.x - s.x, minY = r.y - s.y;
     const parts = s.parts.map(p => { const x = Math.round((p.x - minX) * w / r.w), y = Math.round((p.y - minY) * d / r.d); return { x, y, w: Math.round((p.x + p.w - minX) * w / r.w) - x, d: Math.round((p.y + p.d - minY) * d / r.d) - y }; });

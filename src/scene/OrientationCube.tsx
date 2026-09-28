@@ -2,7 +2,6 @@ import {useEffect, useRef} from 'react';
 import {Matrix4, OrthographicCamera, Quaternion, Vector3} from 'three';
 import {useEditor} from '../state/editor';
 import type {NavigationBridge} from './CameraNavigation';
-import {viewDirections} from './cameraMath';
 
 // Real cube geometry projected through the inverse camera rotation. SVG keeps
 // this small HUD independent of bloom, scene raycasting and another GL context.
@@ -19,7 +18,6 @@ const tiles=faces.flatMap((face,f)=>Array.from({length:9},(_,i)=>{
   const col=i%3,row=Math.floor(i/3),direction=face.n.clone().addScaledVector(face.u,col-1).addScaledVector(face.v,row-1);
   return {f,i,direction,points:[[col,row],[col+1,row],[col+1,row+1],[col,row+1]].map(([x,y])=>face.n.clone().addScaledVector(face.u,cuts[x]).addScaledVector(face.v,cuts[y]))};
 }));
-const snaps=Array.from(new Map(tiles.map(t=>[t.direction.toArray().join(','),t.direction])).values());
 const directionName=(v:Vector3)=>[v.y>0?'Top':v.y<0?'Bottom':'',v.z>0?'Front':v.z<0?'Back':'',v.x>0?'Right':v.x<0?'Left':''].filter(Boolean).join(' ');
 
 export default function OrientationCube({bridge}:{bridge:NavigationBridge}) {
@@ -62,6 +60,6 @@ export default function OrientationCube({bridge}:{bridge:NavigationBridge}) {
       <title>Click a face, edge or corner to snap. Drag to orbit.</title>
       {faces.map((face,f)=><g key={face.name} data-face={f}>{tiles.filter(t=>t.f===f).map(t=><polygon key={t.i} data-tile={t.i} data-direction={t.direction.toArray().join(',')} aria-label={`View ${directionName(t.direction)}`} className={t.i===4?'cube-face':'cube-snap'}><title>{directionName(t.direction)}</title></polygon>)}<text textAnchor="middle" dominantBaseline="central">{face.name.toUpperCase()}</text></g>)}
     </svg>
-    <div className="cube-actions"><button type="button" aria-label="Home isometric view" onClick={()=>useEditor.getState().resetCamera()}>Home</button><details><summary aria-label="Choose camera view">Views</summary><div className="cube-view-list">{Object.entries(viewDirections).filter(([v])=>!v.startsWith('corner')).map(([view,xyz])=><button key={view} onClick={()=>bridge.snap?.(new Vector3(...xyz))}>View {view==='iso'?'Isometric':view==='low'?'Low angle':view[0].toUpperCase()+view.slice(1)}</button>)}{snaps.filter(v=>Math.abs(v.x)+Math.abs(v.y)+Math.abs(v.z)>1).map(v=><button key={v.toArray().join(',')} onClick={()=>bridge.snap?.(v)}>View {directionName(v)}</button>)}</div></details></div>
+    <div className="cube-actions"><button type="button" aria-label="Home isometric view" onClick={()=>useEditor.getState().resetCamera()}>Home</button></div>
   </div>;
 }

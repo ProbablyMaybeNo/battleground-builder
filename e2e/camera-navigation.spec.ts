@@ -12,7 +12,17 @@ async function project(page:Page,p:number[]){return page.evaluate(async(p)=>{
 },p);}
 async function drag(page:Page,button:'right'|'left'|'middle',dx=80,dy=30){await page.mouse.move(700,420);await page.mouse.down({button});await page.mouse.move(700+dx,420+dy,{steps:8});await page.mouse.up({button});}
 async function settle(page:Page){await page.waitForTimeout(100);}
-async function view(page:Page,name:string){const menu=page.getByLabel('Choose camera view');if(!await page.getByRole('button',{name:`View ${name}`,exact:true}).isVisible())await menu.click();await page.getByRole('button',{name:`View ${name}`,exact:true}).click();await menu.click();await settle(page);}
+async function view(page:Page,name:string){
+  const cube=page.getByRole('application',{name:/Drag orientation cube/});
+  const target=cube.locator(`[aria-label="View ${name}"]:visible`).first();
+  const box=await target.isVisible()?await target.boundingBox():null;
+  if(!box||box.width<2||box.height<2){
+    await cube.press('Home');
+    if(name.includes('Back')||name.includes('Left'))for(let i=0;i<12;i++)await cube.press('ArrowRight');
+    if(name.includes('Bottom'))for(let i=0;i<6;i++)await cube.press('ArrowUp');
+  }
+  await target.click();await settle(page);
+}
 test.beforeEach(async({page})=>{await page.addInitScript(b=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),sampleBoard());await page.goto('/');await expect(page.locator('.ruler-label')).toHaveCount(6);await settle(page);});
 
 test('preserves actual camera pose, pan, scale and projection through resize and panel switches',async({page})=>{

@@ -154,7 +154,8 @@ export function reconcileWallAttachments(board: Board, previous: Board): Board {
   if(!e.wallId)return e;
   const wall=board.elements.find(w=>w.id===e.wallId)!,oldWall=previous.elements.find(w=>w.id===e.wallId),old=previous.elements.find(a=>a.id===e.id);
   let next={...e};
-  if(oldWall&&old&&(wall.x!==oldWall.x||wall.y!==oldWall.y||wall.side!==oldWall.side||wall.width!==oldWall.width||wall.floor!==oldWall.floor)) {
+  const alreadyTransformed=old&&(e.x!==old.x||e.y!==old.y||e.side!==old.side)&&wallAttachmentFits(e,wall);
+  if(oldWall&&old&&!alreadyTransformed&&(wall.x!==oldWall.x||wall.y!==oldWall.y||wall.side!==oldWall.side||wall.width!==oldWall.width||wall.floor!==oldWall.floor)) {
     const oldHorizontal=oldWall.side==='north'||oldWall.side==='south',horizontal=wall.side==='north'||wall.side==='south';
     const offset=oldHorizontal?old.x-oldWall.x:old.y-oldWall.y;
     const along=Math.max(-(wall.width-e.width)/2,Math.min((wall.width-e.width)/2,offset));

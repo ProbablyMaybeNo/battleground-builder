@@ -3441,20 +3441,15 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 
 /* Projected solid orientation cube, outside scene picking and bloom. */
 .app .orientation-cube { position:absolute; z-index:8; top:36px; right:16px; width:140px; color:#dcfff0; font:600 10px/1.2 'JetBrains Mono',monospace; }
-.orientation-cube svg { display:block; width:140px; height:136px; touch-action:none; cursor:grab; border-radius:10px; background:#030c10b8; }
+.orientation-cube svg { display:block; width:140px; height:136px; touch-action:none; cursor:grab; border-radius:10px; background:#000; }
 .orientation-cube svg:active { cursor:grabbing; }
 .orientation-cube svg:focus-visible { outline:2px solid #aaffb4; outline-offset:2px; }
 .orientation-cube polygon { fill:#285a59; fill-opacity:var(--face-light,1); stroke:#b3eac8; stroke-width:.65; stroke-linejoin:round; }
 .orientation-cube .cube-snap { fill:#173c3e; }
 .orientation-cube polygon:hover { fill:#85cf86; fill-opacity:1; }
 .orientation-cube text { font:700 10px 'JetBrains Mono',monospace; fill:#fff; pointer-events:none; }
-.cube-actions { display:flex; align-items:start; gap:4px; padding:3px 0; }
-.cube-actions > * { flex:1; }
-.app .cube-actions button,.cube-actions summary { border:1px solid #72958a; background:#061014; color:#fff; padding:5px; min-height:28px; border-radius:3px; cursor:pointer; font:inherit; text-align:center; }
-.app .cube-actions details { position:relative; margin:0; padding:0; border:0; }
-.app .cube-actions summary { margin:0; padding:5px 2px; display:block; list-style:none; font:inherit; line-height:16px; min-height:28px; white-space:nowrap; }
-.cube-view-list { position:absolute; right:0; top:100%; width:170px; max-height:min(420px,50vh); overflow:auto; display:grid; gap:3px; padding:6px; background:#061014; border:1px solid #72958a; }
-.app .cube-view-list button { text-align:left; }
+.cube-actions { display:flex; justify-content:center; padding:3px 0; }
+.app .cube-actions button { border:1px solid #72958a; background:#000; color:#fff; padding:5px 16px; min-height:28px; border-radius:3px; cursor:pointer; font:inherit; text-align:center; }
 .app.has-inspector .orientation-cube { right:calc(var(--inspector-space, 362px) + 12px); }
 @media(max-width:1200px) { .app.has-panel.has-inspector .orientation-cube { right:16px; } }
 @media(max-width:800px) { .app .orientation-cube { width:112px; right:8px; top:38px; } .orientation-cube svg { width:112px; height:109px; } .app.has-panel .orientation-cube { right:8px; } }
