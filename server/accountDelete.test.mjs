@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAccountDeleteHandler} from './accountDelete.mjs';
+
+/** @returns {{status:number,headers:Record<string,string>,body:string,writableEnded:boolean,writeHead:(status:number,headers:Record<string,string>)=>void,end:(body?:string)=>void}} */
+function response() {
+  return {
+    status: 0, headers: {}, body: '', writableEnded: false,
+    writeHead(status, headers) { this.status = status; this.headers = headers; },
+    end(body = '') { this.body = body; this.writableEnded = true; },
+  };
+}
+
+test('account deletion requires a bearer token and never contacts Supabase without one', async () => {
+  let calls = 0;
+  const handle = createAccountDeleteHandler({url:'https://project.supabase.co',anonKey:'public',serviceRoleKey:'server-only',fetchImpl:async()=>{calls++;throw Error('unexpected');}});
+  const res = response();
+  await handle({method:'POST',headers:{}},res);
+  assert.equal(res.status,401);
+  assert.equal(calls,0);
+});
+
+test('account deletion verifies the token and deletes only its verified user id', async () => {
+  /** @type {Array<{url:string,options:RequestInit}>} */
+  const calls = [];
+  const handle = createAccountDeleteHandler({url:'https://project.supabase.co/path',anonKey:'public-key',serviceRoleKey:'secret-service-key',fetchImpl:async(input,options)=>{
+    const url=String(input); const request=options??{};
+    calls.push({url,options:request});
+    if (url.endsWith('/auth/v1/user')) return new Response(JSON.stringify({id:'12345678-1234-1234-1234-123456789abc',email:'private@example.test'}),{status:200});
+    return new Response(null,{status:204});
+  }});
+  const res = response();
+  await handle({method:'POST',headers:{authorization:`Bearer ${'x'.repeat(24)}`}},res);
+  assert.equal(res.status,200);
+  assert.equal(JSON.parse(res.body).ok,true);
+  assert.equal(calls.length,2);
+  assert.equal(calls[0].url,'https://project.supabase.co/auth/v1/user');
+  const verifyCall = calls[0];
+  const deleteCall = calls[1];
+  if (!verifyCall || !deleteCall) throw Error('expected both Supabase API calls');
+  assert.equal((/** @type {Record<string,string>} */ (verifyCall.options.headers)).apikey,'public-key');
+  assert.equal(deleteCall.url,'https://project.supabase.co/auth/v1/admin/users/12345678-1234-1234-1234-123456789abc');
+  assert.equal((/** @type {Record<string,string>} */ (deleteCall.options.headers)).apikey,'secret-service-key');
+  assert.equal(JSON.stringify(res.body).includes('private@example.test'),false);
+});
+
+test('account deletion rejects an unverified identity and never calls the admin endpoint', async () => {
+  let calls = 0;
+  const handle = createAccountDeleteHandler({url:'https://project.supabase.co',anonKey:'public',serviceRoleKey:'secret',fetchImpl:async()=>{calls++;return new Response(JSON.stringify({message:'bad token'}),{status:401});}});
+  const res = response();
+  await handle({method:'POST',headers:{authorization:`Bearer ${'t'.repeat(24)}`}},res);
+  assert.equal(res.status,401);
+  assert.equal(calls,1);
+});
+
+test('account deletion refuses to run when server-only configuration is missing', async () => {
+  let calls = 0;
+  const handle = createAccountDeleteHandler({url:'https://project.supabase.co',anonKey:'public',serviceRoleKey:'',fetchImpl:async()=>{calls++;return new Response(null,{status:200});}});
+  const res = response();
+  await handle({method:'POST',headers:{authorization:`Bearer ${'t'.repeat(24)}`}},res);
+  assert.equal(res.status,503);
+  assert.equal(calls,0);
+});

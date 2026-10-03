@@ -28,14 +28,19 @@ COPY . .
 # here is what makes the deployed build identify its own revision.
 #
 # Nothing here may be a secret: build arguments can be read from the image.
+# The Supabase service-role key is intentionally absent and is runtime-only.
 ARG GIT_COMMIT=unknown
 ARG RENDER_GIT_COMMIT=
 ARG SOURCE_DATE_EPOCH=
 ARG SUPPORT_CONTACT=
+ARG VITE_SUPABASE_URL=
+ARG VITE_SUPABASE_ANON_KEY=
 ENV GIT_COMMIT=$GIT_COMMIT
 ENV RENDER_GIT_COMMIT=$RENDER_GIT_COMMIT
 ENV SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH
 ENV SUPPORT_CONTACT=$SUPPORT_CONTACT
+ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
+ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
 RUN npm run build
 
 

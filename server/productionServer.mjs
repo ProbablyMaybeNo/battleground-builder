@@ -15,6 +15,7 @@ import {loadConfig} from './config.mjs';
 import {createSimulationApi} from './simulationApi.mjs';
 import {killAllBridgeProcesses, runBridge} from './simulationRuntime.mjs';
 import {createReadiness} from './readiness.mjs';
+import {createAccountDeleteHandler} from './accountDelete.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(here, '..');
@@ -43,13 +44,16 @@ const TYPES = new Map(Object.entries({
  * injects styles at runtime; scripts do not get the same allowance. `blob:`
  * covers bundled workers and any canvas snapshot the editor creates.
  */
+const supabaseOrigin = (() => {
+  try { return new URL(process.env.VITE_SUPABASE_URL ?? '').origin; } catch { return ''; }
+})();
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self'${supabaseOrigin ? ` ${supabaseOrigin}` : ''}`,
   "worker-src 'self' blob:",
   "child-src 'self' blob:",
   "media-src 'self' blob:",
@@ -71,6 +75,7 @@ const log = entry => {
 };
 
 const api = createSimulationApi(config, {buildInfo, log});
+const deleteAccount = createAccountDeleteHandler();
 
 async function loadBuildInfo() {
   const fallback = {
@@ -282,6 +287,11 @@ const server = createServer(async (req, res) => {
 
     if (!authorised(req)) {
       unauthorised(res);
+      return;
+    }
+
+    if (path === '/api/account/delete') {
+      await deleteAccount(req, res);
       return;
     }
 

@@ -56,6 +56,12 @@ services:
       # bundle, so it must not be a secret. Leave unset until chosen.
       - key: SUPPORT_CONTACT
         sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
 
   - type: web
     name: battleground-builder
@@ -91,4 +97,10 @@ services:
       - key: LOG_LEVEL
         value: "info"
       - key: SUPPORT_CONTACT
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false

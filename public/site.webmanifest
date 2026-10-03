@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "Battleground Builder",
+  "short_name": "BGB",
+  "description": "Build tabletop boards and test battle ideas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#030708",
+  "theme_color": "#030708",
+  "icons": [
+    { "src": "/icons/app.svg", "sizes": "192x192 512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
