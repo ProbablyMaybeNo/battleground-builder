@@ -65,6 +65,9 @@ COPY --from=build --chown=root:root /app/dist ./dist
 COPY --chown=root:root server ./server
 COPY --chown=root:root simulation ./simulation
 COPY --chown=root:root package.json ./
+# The billing API uses Stripe's official Node SDK. Keep the runtime image lean
+# by copying only that dependency (it has no runtime dependencies of its own).
+COPY --from=build --chown=root:root /app/node_modules/stripe ./node_modules/stripe
 
 # Precompiled so a read-only filesystem never has to write bytecode at runtime.
 # Debian's python3 cannot be pinned reliably, so instead of claiming a version
