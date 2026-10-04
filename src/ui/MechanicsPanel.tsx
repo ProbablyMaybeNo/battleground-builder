@@ -15,6 +15,8 @@ import {simulationInput} from '../simulation/boardAdapter';
 import {saveRecord,readRecords,downloadRun,type SavedRun} from '../simulation/storage';
 import AdvancedMechanicsEditor from './AdvancedMechanicsEditor';
 import AuthoringDialog from './AuthoringDialog';
+import AccountSaveAction from '../account/AccountSaveAction';
+import type {SavedItem} from '../account/cloudSaves';
 
 export default function MechanicsPanel(){
  const board=useEditor(s=>s.board);
@@ -50,6 +52,10 @@ export default function MechanicsPanel(){
  const targetStatNames=useMemo(()=>checkContent?.stats.map(stat=>({id:stat.id,name:stat.name,value:targetSource?.stats[stat.id]??stat.min}))??[],[checkContent,targetSource]);
  const statNames=actorStatNames;
  useEffect(()=>{ if(!checkContent)return; setSandboxState(previous=>({ ...previous, actor:Object.fromEntries(checkContent.stats.map(stat=>[stat.id,actorSource?.stats[stat.id]??stat.min])) })); },[checkContent,actorSource]);
+ useEffect(()=>{
+  const restore=(event:Event)=>{const item=(event as CustomEvent<SavedItem>).detail;if(!item||!['mechanic','check_run'].includes(item.itemType)||Array.isArray(item.payload))return;void(async()=>{try{if(item.itemType==='mechanic')await saveRecord('mechanics',item.payload as unknown as Mechanic);else await saveRecord('runs',item.payload as unknown as SavedRun);setLibrary(await readRecords<Mechanic>('mechanics'));setMessage(`Loaded ${item.name} into this session.`);}catch(error){setError((error as Error).message);}})();};
+  window.addEventListener('bgb:restore-account-item',restore);return()=>window.removeEventListener('bgb:restore-account-item',restore);
+ },[]);
  useEffect(()=>{ if(!checkContent)return; setSandboxState(previous=>({ ...previous, target:Object.fromEntries(checkContent.stats.map(stat=>[stat.id,targetSource?.stats[stat.id]??stat.min])) })); },[checkContent,targetSource]);
  useEffect(()=>{let active=true;Promise.all([readRecords<Mechanic>('mechanics'),readRecords<SavedRun>('runs')]).then(([checks,runs])=>{if(active){setLibrary(checks);setSaved(runs.sort((a,b)=>b.createdAt.localeCompare(a.createdAt))[0]??null);}}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[]);
  const test=async(repeat?:SavedRun)=>{
@@ -106,6 +112,7 @@ export default function MechanicsPanel(){
      <div className="property-line"><span>Goal</span><b>{item.goal==='opposed'?'Head to head':`${item.goal} ${item.target}`}</b></div>
      <div className="property-line"><span>Bindings</span><b>{item.bindings?.length ? `${item.bindings.length} stat binding${item.bindings.length===1?'':'s'}` : 'None'}</b></div>
      <div className="property-line"><span>Advanced rules</span><b>{item.advanced ? 'Configured' : 'None'}</b></div>
+     <AccountSaveAction itemType="mechanic" name={item.name} payload={item as unknown as Record<string,unknown>}/>
     </div>}
    </div>)}</div>
    {draftAvailable&&<Action className="full" disabled={busy} onClick={()=>setDialog('edit')}>Resume draft</Action>}
@@ -115,7 +122,7 @@ export default function MechanicsPanel(){
    <div className="section-label">LATEST TEST · {saved.mechanic.name}</div><h3>{roll.success?'SUCCESS':'FAILURE'} · {roll.score}</h3>
    {saved.bindingAudit&&<div className="binding-audit" aria-label="Stat contributions">{saved.bindingAudit.contributions.map((c,i)=><p className="hint" key={i}>{c.sourceName} / {c.statName}: ({c.base} base + {c.equipment} equipment) × {c.multiplier} = {c.amount}</p>)}</div>}
    <p className="hint">Seed {saved.run.seed} · Board: {saved.input.board.name}</p>
-   <div className="button-pair"><Action disabled={busy} onClick={()=>test(saved)}><RotateCcw size={14}/>Repeat saved test</Action><Action onClick={()=>downloadRun(saved)}><Download size={14}/>Export test run</Action></div>
+   <div className="button-pair"><Action disabled={busy} onClick={()=>test(saved)}><RotateCcw size={14}/>Repeat saved test</Action><Action onClick={()=>downloadRun(saved)}><Download size={14}/>Export test run</Action><AccountSaveAction itemType="check_run" name={`${saved.mechanic.name} · test ${saved.run.seed}`} payload={saved as unknown as Record<string,unknown>}/></div>
   </section>}
   {dialog&&<AuthoringDialog title={dialog==='new'?'New mechanic':dialog==='edit'?'Edit mechanic':'Test mechanic'} onClose={()=>{setDraftAvailable(true);setDialog(null);}}>
   <nav ref={viewNavigation} className="view-navigation" aria-label="Mechanic views">{(['definition','advanced','test'] as const).map(item=><button key={item} aria-pressed={view===item} onClick={()=>setView(item)}>{item[0].toUpperCase()+item.slice(1)}</button>)}</nav>
@@ -162,6 +169,7 @@ export default function MechanicsPanel(){
    {roll?.audit.advanced&&<details><summary>Outcome audit</summary><AdvancedAuditView audit={roll.audit.advanced}/></details>}
    <p className="hint">Seed {saved.run.seed} · Board: {saved.input.board.name}</p>
    <Action className="full" disabled={busy} onClick={()=>test(saved)}><RotateCcw size={14}/>Repeat saved test</Action>
+   <AccountSaveAction itemType="check_run" name={`${saved.mechanic.name} · test ${saved.run.seed}`} payload={saved as unknown as Record<string,unknown>}/>
    <Action className="full" onClick={()=>downloadRun(saved)}><Download size={14}/>Export test run</Action>
   </section>}
   <p className="hint">Checks use saved profiles or live units and their equipment bonuses.</p>

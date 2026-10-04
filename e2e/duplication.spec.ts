@@ -6,7 +6,7 @@ test('duplicates equipped units, teams and equipment without sharing editable da
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(value => {
-    localStorage.setItem('nexus.board.draft.v1', JSON.stringify(value));
+    sessionStorage.setItem('nexus.board.draft.v1', JSON.stringify(value));
   }, board);
   await page.goto('/');
   await page.getByRole('button', { name: 'Toggle Library panel' }).click();

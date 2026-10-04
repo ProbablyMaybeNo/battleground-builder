@@ -7,7 +7,7 @@ test('stat checks include equipment and repeat original values after library edi
  library.equipment=[{id:'scope',name:'Scope',kind:'equipment',slot:'',slotCost:0,cost:5,requiredTags:[],statModifiers:{aim:2},notes:''}];
  library.profiles=[{id:'scout',name:'Scout',stats:{aim:3},baseDiameter:1,silhouette:1,color:'#00ffff',loadout:[{equipmentId:'scope',quantity:1}]}];
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
- await p.addInitScript(b=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),board);
+ await p.addInitScript(b=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),board);
  await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
  const upload=async()=>{await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Validated and imported content library.',{exact:true})).toBeVisible();};
  await upload();await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();

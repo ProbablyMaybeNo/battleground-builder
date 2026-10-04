@@ -1,6 +1,7 @@
 import {create} from 'zustand';
 import {checkpointRun,loadRun} from './runStorage';
 import {ENGINE_VERSION,type BatchManifest} from './simulationRuns';
+import {getOrCreateSessionId} from '../account/sessionPersistence';
 interface RunnerState {activeId:string|null;revision:number;message:string;cancel:()=>void;start:(batch:BatchManifest)=>Promise<void>}
 const workers=new Set<Worker>();
 let stopping=false;
@@ -18,7 +19,7 @@ function run(id:string,delayMs:number):Promise<void>{return new Promise(resolve=
   const arm=()=>{clearTimeout(watchdog);watchdog=setTimeout(()=>{void fail(id,'Worker stopped responding; resume from the last committed action.').finally(finish);},60000+delayMs);};
   worker.onmessage=e=>{arm();changed();if(e.data.type==='error'){useRunScheduler.setState({message:e.data.message});void fail(id,e.data.message).finally(finish);}else if(e.data.type==='done')finish();};
   worker.onerror=e=>{e.preventDefault();void fail(id,e.message||'Worker failed.').finally(finish);};
-  arm();worker.postMessage({type:'start',id,delayMs});
+  arm();worker.postMessage({type:'start',id,delayMs,sessionId:getOrCreateSessionId(sessionStorage)});
 });}
 export const useRunScheduler=create<RunnerState>((set,get)=>({
   activeId:null,revision:0,message:'',

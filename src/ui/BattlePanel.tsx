@@ -6,6 +6,8 @@ import { Download, MapPin, Play, RotateCcw, Save, Undo2, Upload, Users } from 'l
 import { useEditor } from '../state/editor';
 import { useBattle } from '../state/battle';
 import { Action, NumberField, TextField } from './Controls';
+import AccountSaveAction from '../account/AccountSaveAction';
+import type {SavedItem} from '../account/cloudSaves';
 import { readContent } from '../simulation/contentStorage';
 import { rosterSummary, profileCost, profileStatBonuses, type ContentDocument } from '../simulation/content';
 import {
@@ -144,6 +146,11 @@ export default function BattlePanel() {
     finally { setBusy(false); }
   };
 
+  useEffect(()=>{
+    const onRestore=(event:Event)=>{const item=(event as CustomEvent<SavedItem>).detail;if(item?.itemType!=='battle'||Array.isArray(item.payload))return;try{const setup=parseBattleSetup(JSON.stringify(item.payload));restore({...setup,name:item.name,savedAt:item.createdAt});setMessage(`Loaded ${item.name} into this session.`);}catch(reason){setError((reason as Error).message);}};
+    window.addEventListener('bgb:restore-account-item',onRestore);return()=>window.removeEventListener('bgb:restore-account-item',onRestore);
+  },[restore]);
+
   const importFile = async (file: File) => {
     setBusy(true); setError(''); setMessage('');
     try {
@@ -184,7 +191,7 @@ export default function BattlePanel() {
     <Action className="full" onClick={()=>setSetupView('rules')}>Review rules</Action></div><div hidden={setupView!=='rules'}>
     <CombatPanel/>
     <details><summary>Advanced movement and terrain checks</summary><SpatialPanel/></details>
-    </div><details><summary>Setup files</summary><div className="button-pair"><Action onClick={save}><Save size={14}/>Save setup</Action><Action onClick={() => exportSetup(setup, battleName)}><Download size={14}/>Export</Action></div></details>
+    </div><details><summary>Setup files</summary><div className="button-pair"><Action onClick={save}><Save size={14}/>Save setup</Action><AccountSaveAction itemType="battle" name={battleName.trim()||'Untitled battle'} payload={{...clone(setup),name:battleName.trim()||'Untitled battle'}}/><Action onClick={() => exportSetup(setup, battleName)}><Download size={14}/>Export</Action></div></details>
 
     {message && <p className="hint" role="status">{message}</p>}<p className="hint">{battle.message}</p>{error && <p className="hazard-note" role="alert">{error}</p>}
   </>;

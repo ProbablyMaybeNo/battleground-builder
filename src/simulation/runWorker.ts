@@ -1,11 +1,14 @@
 import {advanceSimulationRun} from './simulationRuns';
 import {loadRun,checkpointRun} from './runStorage';
 import {resolveBattleCheck} from './battleCheck';
+import {createSessionIndexedDBForId} from '../account/sessionPersistence';
 let cancelled=false,running=false;
-self.onmessage=async(event:MessageEvent<{type:'start'|'cancel';id?:string;delayMs?:number}>)=>{
+self.onmessage=async(event:MessageEvent<{type:'start'|'cancel';id?:string;delayMs?:number;sessionId?:string}>)=>{
   if(event.data.type==='cancel'){cancelled=true;return;}if(running)return;running=true;cancelled=false;
   const id=event.data.id!;
   try{
+    if(!event.data.sessionId)throw new Error('This simulation tab has no storage session. Reload and try again.');
+    Object.defineProperty(self,'indexedDB',{configurable:true,enumerable:true,value:createSessionIndexedDBForId(indexedDB,event.data.sessionId)});
     let record=await loadRun(id);
     while(!cancelled){
       const next=await advanceSimulationRun(record,resolveBattleCheck);

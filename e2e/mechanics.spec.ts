@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {sampleBoard} from '../src/domain/model';
 test('mechanics save, repeat, reload and export on the original board',async({page:p})=>{
  const board=sampleBoard();const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
- await p.addInitScript(b=>{if(!localStorage.getItem('nexus.board.draft.v1'))localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
+ await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
  await p.goto('/');await p.getByRole('button',{name:'Toggle Mechanics panel',exact:true}).click();
  await p.locator('.mechanics-utilities > summary').click();await p.getByRole('button',{name:'Check current board',exact:true}).click();await expect(p.locator('p[role=status]')).toContainText('Board connected: 8 structures, 6 elements, 1 board objects');
  await p.getByRole('button',{name:'New mechanic',exact:true}).click();

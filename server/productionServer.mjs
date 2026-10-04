@@ -16,6 +16,7 @@ import {createSimulationApi} from './simulationApi.mjs';
 import {killAllBridgeProcesses, runBridge} from './simulationRuntime.mjs';
 import {createReadiness} from './readiness.mjs';
 import {createAccountDeleteHandler} from './accountDelete.mjs';
+import {createBillingHandlers} from './billing.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(here, '..');
@@ -76,6 +77,7 @@ const log = entry => {
 
 const api = createSimulationApi(config, {buildInfo, log});
 const deleteAccount = createAccountDeleteHandler();
+const billing = createBillingHandlers();
 
 async function loadBuildInfo() {
   const fallback = {
@@ -285,6 +287,13 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    // Stripe cannot send our browser-facing Basic Auth credentials. This one
+    // endpoint is public but accepts only signed Stripe events.
+    if (path === '/api/billing/webhook') {
+      await billing.webhook(req,res);
+      return;
+    }
+
     if (!authorised(req)) {
       unauthorised(res);
       return;
@@ -294,6 +303,9 @@ const server = createServer(async (req, res) => {
       await deleteAccount(req, res);
       return;
     }
+
+    if (path === '/api/billing/checkout') { await billing.checkout(req,res); return; }
+    if (path === '/api/billing/portal') { await billing.portal(req,res); return; }
 
     if (api.handle(req, res)) return;
 

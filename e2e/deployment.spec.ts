@@ -15,7 +15,7 @@ test('teams deploy on the existing board and save independent live values',async
  const library=createDefaultLibrary();library.stats=[{id:'speed',name:'Speed',min:0,max:10}];
  library.profiles=[{id:'scout',name:'Scout',stats:{speed:4},baseDiameter:1,silhouette:1.5,color:'#68e8ee'}];
  library.teams=[{id:'blue',name:'Blue team',units:[{profileId:'scout',quantity:2}]},{id:'red',name:'Red team',units:[{profileId:'scout',quantity:1}]}];
- await p.addInitScript(b=>{if(!localStorage.getItem('nexus.board.draft.v1'))localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
+ await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
  await p.getByRole('button',{name:'Toggle Library panel'}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
  await expect(p.getByText('Validated and imported content library.')).toBeVisible();

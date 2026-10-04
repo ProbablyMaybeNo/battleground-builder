@@ -14,7 +14,7 @@ async function drag(p:Page,button:'right'|'middle'|'left',dx:number,dy:number){
 test('orbit keeps board center fixed before and after panning, presets and Build mode',async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  const b=emptyBoard(),s=makeStructure(b,'building',{x:6,y:8,w:6,d:8});s.floors=12;s.height=36;b.structures=[s];
- await p.addInitScript(board=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');await p.evaluate(()=>document.fonts.ready);await expect(p.locator('.ruler-label')).toHaveCount(6);
+ await p.addInitScript(board=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');await p.evaluate(()=>document.fonts.ready);await expect(p.locator('.ruler-label')).toHaveCount(6);
  const original=await center(p);
  const same=async(target:{x:number;y:number})=>{await expect.poll(async()=>{const c=await center(p);return Math.hypot(c.x-target.x,c.y-target.y);}).toBeLessThan(1);};
  for(const [dx,dy] of [[100,30],[-170,-45],[200,20]]){await drag(p,'right',dx,dy);await same(original);}

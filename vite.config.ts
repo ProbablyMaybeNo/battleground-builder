@@ -12,6 +12,10 @@ export default defineConfig(({ mode }) => {
   process.env.VITE_SUPABASE_URL ??= env.VITE_SUPABASE_URL ?? '';
   process.env.VITE_SUPABASE_ANON_KEY ??= env.VITE_SUPABASE_ANON_KEY ?? '';
   process.env.SUPPORT_CONTACT ??= env.SUPPORT_CONTACT ?? '';
+  process.env.STRIPE_SECRET_KEY ??= env.STRIPE_SECRET_KEY ?? '';
+  process.env.STRIPE_PRICE_ID ??= env.STRIPE_PRICE_ID ?? '';
+  process.env.STRIPE_WEBHOOK_SECRET ??= env.STRIPE_WEBHOOK_SECRET ?? '';
+  process.env.PUBLIC_APP_URL ??= env.PUBLIC_APP_URL ?? 'http://localhost:5173';
 
   const engine = engineHash();
   const build = buildIdentity(engine);

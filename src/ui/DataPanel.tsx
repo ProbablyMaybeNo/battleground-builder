@@ -1,9 +1,11 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {Download,Upload,HardDrive,ShieldCheck,RefreshCw} from 'lucide-react';
+import {Cloud,Download,Upload,HardDrive,RefreshCw} from 'lucide-react';
 import {Action} from './Controls';
 import FormError from './FormError';
 import {describeLocalData,downloadWorkspaceBackup,parseWorkspaceBackup,restoreWorkspaceBackup,type BackupSummary} from '../simulation/fullBackup';
 import {BUILD_ID,fetchServerBuild,type ServerBuild} from '../simulation/buildCheck';
+import {accountConfigured} from '../account/supabase';
+import {useEntitlement} from '../account/subscription';
 
 declare const __SUPPORT_CONTACT__:string;
 const SUPPORT_CONTACT=typeof __SUPPORT_CONTACT__==='string'?__SUPPORT_CONTACT__:'';
@@ -18,11 +20,11 @@ function megabytes(bytes:number|null){return bytes===null?null:`${(bytes/1_000_0
  * carry over. Only a downloaded file is a backup.
  */
 export default function DataPanel(){
+ const entitlement=useEntitlement();
  const [state,setState]=useState<(BackupSummary&{quotaBytes:number|null;usedBytes:number|null})|null>(null);
  const [error,setError]=useState('');
  const [notice,setNotice]=useState('');
  const [busy,setBusy]=useState(false);
- const [persisted,setPersisted]=useState<boolean|null>(null);
  const [pending,setPending]=useState<string|null>(null);
  const [server,setServer]=useState<ServerBuild|null>(null);
  const file=useRef<HTMLInputElement>(null);
@@ -31,7 +33,7 @@ export default function DataPanel(){
   try{setState(await describeLocalData());setError('');}
   catch(e){setError((e as Error).message);}
  },[]);
- useEffect(()=>{void refresh();navigator.storage?.persisted?.().then(setPersisted,()=>setPersisted(null));void fetchServerBuild().then(setServer);},[refresh]);
+ useEffect(()=>{void refresh();void fetchServerBuild().then(setServer);},[refresh]);
 
  const run=async(work:()=>Promise<string>)=>{
   setBusy(true);setError('');setNotice('');
@@ -40,10 +42,8 @@ export default function DataPanel(){
   finally{setBusy(false);}
  };
 
- const backup=()=>run(async()=>{
-  const summary=await downloadWorkspaceBackup();
-  return `Backup downloaded — ${summary.localKeys} saved settings and ${summary.records} records (${megabytes(summary.bytes)}). Keep it somewhere outside this browser.`;
- });
+ const saveEverything=()=>window.dispatchEvent(new Event('bgb:open-account'));
+ const downloadBackup=()=>run(async()=>{const summary=await downloadWorkspaceBackup();return `Backup downloaded — ${summary.localKeys} settings and ${summary.records} records.`;});
 
  const confirmRestore=()=>{
   const raw=pending;
@@ -66,7 +66,7 @@ export default function DataPanel(){
    <HardDrive size={16}/>
    <div>
     <b>Your work is stored in this browser only.</b>
-    <small>There is no account and no server copy. Clearing site data, switching browser or device, or opening a different web address all start empty.</small>
+    <small>Free sessions are held for this browser tab and disappear when you close it. Subscribe to save items or the whole workspace online.</small>
    </div>
   </div>
 
@@ -82,9 +82,11 @@ export default function DataPanel(){
   <Action className="full" disabled={busy} onClick={()=>void refresh()}><RefreshCw size={14}/>Recheck stored data</Action>
 
   <div className="divider"/>
-  <div className="section-label">BACKUP</div>
-  <Action className="primary full" disabled={busy} onClick={()=>void backup()}><Download size={15}/>Download full backup</Action>
-  <p className="hint">One file containing every board, library, battle setup, saved battle and recorded run in this browser. The individual exports elsewhere in the app each cover only their own feature.</p>
+  <div className="section-label">KEEP THIS WORK</div>
+  {(!accountConfigured||entitlement.state==='active')
+   ?<Action className="primary full" disabled={busy} onClick={()=>void downloadBackup()}><Download size={15}/>Download full backup</Action>
+   :<Action className="primary full" onClick={saveEverything}><Cloud size={15}/>Save Everything to account</Action>}
+  <p className="hint">Save Everything stores the board, custom library, mechanics, battle records, and simulation data currently in this session. Persistent saves require an active subscription.</p>
 
   <div className="divider"/>
   <div className="section-label">RESTORE</div>
@@ -110,17 +112,6 @@ export default function DataPanel(){
     }catch(e){setError((e as Error).message);}
    }}/>
   <p className="hint">The file is checked before anything is replaced. An unreadable file changes nothing.</p>
-
-  <div className="divider"/>
-  <div className="section-label">EVICTION</div>
-  {persisted===true
-   ?<p className="hint"><ShieldCheck size={13}/> This browser has marked the app’s storage as persistent. It still is not a backup.</p>
-   :<><Action className="full" disabled={busy||persisted===null} onClick={()=>void run(async()=>{
-      const granted=await navigator.storage?.persist?.();
-      setPersisted(granted??false);
-      return granted?'Storage marked as persistent. Keep downloading backups anyway.':'The browser declined persistent storage. Downloaded backups are the reliable option.';
-     })}><ShieldCheck size={15}/>Ask the browser to keep this data</Action>
-    <p className="hint">Browsers may clear site data when disk space runs low. Asking helps, but only a downloaded file protects your work.</p></>}
 
   <div className="divider"/>
   <div className="section-label">ABOUT THIS BUILD</div>

@@ -2,6 +2,7 @@ import type {Plugin} from 'vite';
 import {loadConfig} from './config.mjs';
 import {createSimulationApi} from './simulationApi.mjs';
 import {createAccountDeleteHandler} from './accountDelete.mjs';
+import {createBillingHandlers} from './billing.mjs';
 
 /**
  * Development and preview use the same API implementation as production, so a
@@ -12,8 +13,13 @@ export function simulationBridge():Plugin{
  const config={...loadConfig(),rateLimitMax:0,trustProxy:false};
  const api=createSimulationApi(config,{buildInfo:{mode:'development'}});
  const deleteAccount=createAccountDeleteHandler();
+ const billing=createBillingHandlers();
  const middleware=(req:Parameters<typeof api.handle>[0],res:Parameters<typeof api.handle>[1],next:()=>void)=>{
-  if((req.url??'').split('?')[0]==='/api/account/delete'){void deleteAccount(req,res);return;}
+  const path=(req.url??'').split('?')[0];
+  if(path==='/api/account/delete'){void deleteAccount(req,res);return;}
+  if(path==='/api/billing/checkout'){void billing.checkout(req,res);return;}
+  if(path==='/api/billing/portal'){void billing.portal(req,res);return;}
+  if(path==='/api/billing/webhook'){void billing.webhook(req,res);return;}
   if(!api.handle(req,res))next();
  };
  return {name:'nexus-simulation-bridge',

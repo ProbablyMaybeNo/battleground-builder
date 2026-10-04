@@ -3,7 +3,7 @@ import {emptyBoard,makeStructure,interiorElement} from '../src/domain/model';
 test('structure keyboard clipboard includes children, undo, repeated paste and text-field isolation',async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  const b=emptyBoard(),s=makeStructure(b,'building',{x:2,y:2,w:6,d:6});b.structures=[s];b.elements=[interiorElement(s,3,3,'wall',1,'north',4,true)];
- await p.addInitScript(board=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');
+ await p.addInitScript(board=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');
  const data=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!));
  await p.keyboard.press('Control+a');await p.keyboard.press('Control+c');expect((await data()).structures).toHaveLength(1);
  await p.keyboard.press('Control+v');expect((await data()).structures).toHaveLength(2);expect((await data()).elements).toHaveLength(2);

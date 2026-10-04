@@ -21,6 +21,8 @@ import { referenceMechanics, type Mechanic } from '../simulation/mechanics';
 import { readRecords, saveRecord } from '../simulation/storage';
 import { useEditor } from '../state/editor';
 import { useBattle } from '../state/battle';
+import AccountSaveAction from '../account/AccountSaveAction';
+import type {SavedItem} from '../account/cloudSaves';
 
 type ContentTab = 'stats' | 'factions' | 'units' | 'teams' | 'equipment';
 type BaseShape = 'circle' | 'rectangle';
@@ -86,6 +88,7 @@ function queueDraftSave(value: ContentDocument): Promise<void> {
 export default function ContentPanel() {
   const battleActive = useBattle(state => state.active);
   const [content, setContent] = useState<AuthoringContent>(() => createEmptyContent() as AuthoringContent);
+  const contentRef=useRef(content);contentRef.current=content;
   const [selected, setSelected] = useState<Record<ContentTab, string>>({ stats: '', factions: '', units: '', teams: '', equipment: '' });
   const [busy, setBusy] = useState(true);
   const [unsaved, setUnsaved] = useState(() => Boolean(sessionDraft && persistedRevision < draftRevision));
@@ -103,6 +106,23 @@ export default function ContentPanel() {
     mounted.current = true;
     return () => { mounted.current = false; };
   }, []);
+
+  useEffect(()=>{
+    const restore=(event:Event)=>{
+      const item=(event as CustomEvent<SavedItem>).detail;
+      const kindByType={stat:'stats',faction:'factions',unit:'units',team:'teams',equipment:'equipment'} as const;
+      const kind=kindByType[item?.itemType as keyof typeof kindByType];
+      if(!kind||!item.payload||Array.isArray(item.payload))return;
+      const entry=item.payload as {id?:string;name?:string};
+      if(typeof entry.id!=='string'||typeof entry.name!=='string')return;
+      const key={stats:'stats',factions:'factions',units:'profiles',teams:'teams',equipment:'equipment'}[kind] as 'stats'|'factions'|'profiles'|'teams'|'equipment';
+      const current=contentRef.current,next={...structuredClone(current),[key]:[...(current[key] as unknown[]??[]).filter(value=>(value as {id?:string}).id!==entry.id),entry]} as AuthoringContent;
+      try{parseContentJSON(JSON.stringify(next));sessionDraft=next;setUnsaved(true);void queueDraftSave(next);contentRef.current=next;setContent(next);select(kind as ContentTab,entry.id);setCategory(({stats:'Stats',factions:'Factions',units:'Units',teams:'Teams',equipment:'Equipment'} as const)[kind]);setMessage(`Loaded ${item.name} into this session’s library.`);}
+      catch(reason){setError((reason as Error).message);}
+    };
+    window.addEventListener('bgb:restore-account-item',restore);
+    return()=>window.removeEventListener('bgb:restore-account-item',restore);
+  },[]);
 
   useEffect(() => {
     let active = true;
@@ -301,6 +321,7 @@ function LibrarySection({ hidden, label, entries, filterText = '', selected, bus
       {visibleEntries.map(entry => <div className={`compact-library-row ${entry.id === selected && !simple ? 'active' : ''}`} key={entry.id}>
         <button className="compact-library-name" type="button" aria-label={entry.name} aria-pressed={simple ? undefined : entry.id === selected} onClick={() => simple ? onEdit(entry.id) : onSelect(entry.id === selected ? '' : entry.id)}>{entry.name}</button>
         <span className="compact-library-summary">{summary(entry)}</span>
+        <AccountSaveAction itemType={{Stats:'stat',Factions:'faction',Units:'unit',Teams:'team',Equipment:'equipment'}[label] as 'stat'|'faction'|'unit'|'team'|'equipment'} name={entry.name} payload={entry as unknown as Record<string,unknown>}/>
         <button className="icon-button" type="button" title={`Edit ${entry.name}`} aria-label={`Edit ${entry.name}`} disabled={busy} onClick={() => onEdit(entry.id)}><Pencil size={15}/></button>
         <button className="icon-button" type="button" data-tone="negative" title={`Delete ${entry.name}`} aria-label={`Delete ${entry.name}`} disabled={busy} onClick={() => onRemove(entry.id)}><Trash2 size={15}/></button>
       </div>)}

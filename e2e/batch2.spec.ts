@@ -6,7 +6,7 @@ async function reveal(p:Page,locator:Locator){if(await locator.isVisible())retur
 
 test('Batch 2 authored critical rule is repeatable, saved, and isolated from the board',async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));const board=sampleBoard();
- await p.addInitScript(b=>localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),board);
+ await p.addInitScript(b=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),board);
  await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
  await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(batch1Library()))});
  await expect(p.getByText('Validated and imported content library.')).toBeVisible();

@@ -3,7 +3,7 @@ import {emptyBoard,makeStructure} from '../src/domain/model';
 test('hover labels, anchored controls, objective diameter and layered terrain',async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  const b=emptyBoard();for(const [type,x,y,w,d] of [['platform',2,2,10,10],['water',14,3,6,20],['road',9,12,20,3],['woods',19,17,8,8],['woods',23,21,6,6]] as const)b.structures.push(makeStructure(b,type,{x,y,w,d}));
- await p.addInitScript(board=>{if(!localStorage.getItem('nexus.board.draft.v1'))localStorage.setItem('nexus.board.draft.v1',JSON.stringify(board));},b);
+ await p.addInitScript(board=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(board));},b);
  await p.goto('/');await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();
  await p.getByRole('button',{name:'Build B',exact:true}).click();await p.getByRole('button',{name:'Close Structures',exact:true}).click();
  await p.mouse.move(518,233);await p.mouse.down({button:'right'});await p.mouse.move(567,280,{steps:5});await p.mouse.up({button:'right'});

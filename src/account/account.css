@@ -41,6 +41,11 @@
 .account-muted { display: block; color: #a5b0bc; font-size: 12px; line-height: 1.5; }
 .account-notice,.account-message { padding: 10px 12px; border: 1px solid #52677d; color: #d5e9ff; overflow-wrap: anywhere; }
 .account-message { border-color: #8dbf9b; color: #cbf6d4; }
+.account-save-prompt { display: grid; gap: 10px; padding: 15px; border: 1px solid #a87839; background: linear-gradient(135deg, #24190c, #100d09); }
+.account-save-prompt h3 { display: flex; align-items: center; gap: 8px; margin: 0; color: #ffd58b; font-size: 16px; }
+.account-save-prompt p { margin: 0; line-height: 1.55; }
+.account-save-prompt strong { color: #fff0d1; }
+.account-subscribe-cta { justify-self: start; min-height: 40px; border-color: #a87839 !important; color: #ffe1ad !important; }
 .account-form { display: grid; gap: 14px; }
 .account-form label { display: grid; gap: 7px; color: #dce9f6; }
 .account-form input {
@@ -62,6 +67,15 @@
 .account-delete { justify-self: start; color: #f28686 !important; text-decoration: underline; }
 .account-install { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; }
 .account-install-hint { margin: 0; color: #9eabb7; font-size: 11px; line-height: 1.5; }
+.save-name { display: grid; gap: 7px; color: #dce9f6; }
+.save-name input { min-height: 38px; padding: 8px 10px; border: 1px solid #43576b; border-radius: 3px; color: #fff; background: #080f14; }
+.account-save-all { border-color: #38a5af; color: #b5faff; background: #062027; }
+.account-save-list { display: grid; gap: 8px; max-height: 240px; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.account-save-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px; border: 1px solid #263640; background: #050a0d; }
+.account-save-list li > span { min-width: 0; overflow-wrap: anywhere; }
+.account-save-list li small { display: block; margin-top: 3px; color: #9eabb7; font-size: 11px; }
+.account-save-list li > div { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
+.account-cloud h4 { margin: 8px 0 0; color: #dce9f6; font-size: 13px; }
 @media (max-width: 820px) {
   .account-button { min-width: 36px; width: 36px; padding: 6px; }
   .account-button span { display: none; }

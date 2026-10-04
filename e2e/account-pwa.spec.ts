@@ -6,8 +6,34 @@ test('guest can explore while account controls explain that cloud saves need set
   await expect(page.locator('.save-button')).toContainText('Save board');
   await page.getByRole('button',{name:'Sign in or create an account'}).click();
   await expect(page.getByRole('dialog',{name:'Sign in'})).toBeVisible();
-  await expect(page.getByText(/Accounts are not configured yet/)).toBeVisible();
-  await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeDisabled();
+  if(process.env.VITE_SUPABASE_URL){
+    await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeEnabled();
+  }else{
+    await expect(page.getByText(/Accounts are not configured yet/)).toBeVisible();
+    await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeDisabled();
+  }
+});
+
+test('guest downloads are stopped and explain the subscription save gate',async({page})=>{
+  test.skip(!process.env.VITE_SUPABASE_URL,'The save gate is active when online accounts are configured.');
+  await page.goto('/');
+  const download=page.waitForEvent('download',{timeout:1200}).then(()=>true,()=>false);
+  await page.evaluate(()=>{const link=document.createElement('a');link.href='data:application/json,%7B%7D';link.download='temporary-export.json';document.body.append(link);link.click();link.remove();});
+  expect(await download).toBe(false);
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Support Battleground Builder and keep your work'})).toBeVisible();
+  await expect(page.getByText(/An active subscription is required to save your board and return to it in the future/)).toBeVisible();
+  await expect(page.getByRole('button',{name:/Create an account to subscribe/})).toBeEnabled();
+});
+
+test('an item save attempt opens a subscription warning with a save CTA',async({page})=>{
+  test.skip(!process.env.VITE_SUPABASE_URL,'The save gate is active when online accounts are configured.');
+  await page.goto('/');
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('bgb:open-account',{detail:'An active subscription is required to save or restore persistent work.'})));
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Support Battleground Builder and keep your work'})).toBeVisible();
+  await expect(page.getByText(/this session’s progress is temporary and will be lost when you close this browser tab/i)).toBeVisible();
+  await expect(page.getByRole('button',{name:/Create an account to subscribe/})).toBeEnabled();
 });
 
 test('PWA manifest declares the installable app shell and required icon sizes',async({request})=>{

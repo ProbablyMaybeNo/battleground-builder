@@ -5,7 +5,7 @@ async function boardPoint(p:Page,x:number,y:number){return p.locator('.ruler-lab
 test('Batch 1 forces retain weapons, squads, shapes and independent live facing on the original board',async({page:p})=>{
  const board=emptyBoard();board.name='Batch 1 acceptance';board.structures=[makeStructure(board,'building',{x:6,y:8,w:6,d:6}),makeStructure(board,'platform',{x:22,y:8,w:6,d:6})];
  const library=batch1Library(),errors:string[]=[];p.on('pageerror',e=>{errors.push(e.message);console.log('Browser error:',e.message);});
- await p.addInitScript(b=>{if(!localStorage.getItem('nexus.board.draft.v1'))localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
+ await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
  await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
  await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Validated and imported content library.')).toBeVisible();
  await p.locator('details').filter({hasText:'Library files'}).locator('summary').click();const libraryDownload=p.waitForEvent('download');await p.getByRole('button',{name:'Export JSON',exact:true}).click();await (await libraryDownload).saveAs('verification/batch1-example-library.json');

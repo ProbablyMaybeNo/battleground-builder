@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {sampleBoard} from '../src/domain/model';
 test('custom stats, units and teams save and reload without changing the board',async({page:p})=>{
  const board=sampleBoard(),errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
- await p.addInitScript(b=>{if(!localStorage.getItem('nexus.board.draft.v1'))localStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
+ await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
  await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
  const fill=async(label:string,value:string)=>{const field=p.getByRole('dialog').getByLabel(label,{exact:true});if(!(await field.isVisible()))await p.getByRole('dialog').getByText('Token appearance',{exact:true}).click();await field.fill(value);await field.press('Tab');};
  const saveDraft=async()=>{await p.getByRole('button',{name:'Save',exact:true}).click();};
