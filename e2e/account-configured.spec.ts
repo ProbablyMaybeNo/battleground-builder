@@ -50,6 +50,7 @@ test('configured subscribed account can save an individual cloud board',async({p
   await page.goto('/');
   await page.getByRole('button',{name:'Sign in or create an account'}).click();
   await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeEnabled();
+  await expect(page.getByText(/Google sign-in is not set up yet/)).toBeVisible();
   await page.getByRole('button',{name:'Create an account',exact:true}).click();
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill('a-long-test-password-123');
@@ -59,10 +60,10 @@ test('configured subscribed account can save an individual cloud board',async({p
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill('a-long-test-password-123');
   await page.getByRole('button',{name:'Sign in',exact:true}).click();
-  await expect(page.getByText(`Signed in as ${email}`)).toBeVisible();
-  await page.getByRole('button',{name:'Close account'}).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
   await page.getByRole('button',{name:`Account: ${email}`}).click();
   await expect(page.getByRole('dialog',{name:'Your account'})).toBeVisible();
+  await expect(page.getByText(`Signed in as ${email}`)).toBeVisible();
   await expect(page.getByRole('button',{name:'Save this board'})).toBeVisible();
   await page.getByRole('button',{name:'Save this board'}).click();
   await expect(page.getByRole('status').filter({hasText:'Board saved to your account'})).toBeVisible();

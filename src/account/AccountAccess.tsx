@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Cloud, Download, LogIn, LogOut, Save, Trash2, UserRound, X } from 'lucide-react';
-import { accountConfigMessage, accountConfigured, supabase } from './supabase';
+import { accountConfigMessage, accountConfigured, googleAuthConfigured, supabase } from './supabase';
 import { deleteAccountItem, deleteWorkspaceSave, listSavedItems, listWorkspaceSaves, loadAccountItem, restoreEntireWorkspace, saveAccountItem, saveEntireWorkspace, type SavedItem, type WorkspaceSave } from './cloudSaves';
 import { clearAccountEntitlement, refreshAccountEntitlement, useEntitlement } from './subscription';
 import { openStripePortal, startStripeCheckout } from './billing';
@@ -10,10 +10,10 @@ import { useEditor } from '../state/editor';
 
 type Mode = 'sign-in' | 'sign-up' | 'reset' | 'update-password';
 
-export default function AccountAccess() {
+export default function AccountAccess({ required = false }: { required?: boolean }) {
   const board = useEditor(state => state.board);
   const entitlement = useEntitlement();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(required);
   const [savePrompt, setSavePrompt] = useState(false);
   const [mode, setMode] = useState<Mode>('sign-in');
   const [email, setEmail] = useState('');
@@ -28,6 +28,11 @@ export default function AccountAccess() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [topbar, setTopbar] = useState<HTMLElement | null>(null);
   const [installPrompt, setInstallPrompt] = useState<(Event & {prompt:()=>Promise<void>;userChoice:Promise<{outcome:'accepted'|'dismissed'}>}) | null>(null);
+
+  useEffect(() => {
+    if (required && !userEmail) setOpen(true);
+    else if (userEmail) setOpen(false);
+  }, [required, userEmail]);
 
   useEffect(() => {
     if (!supabase) { clearAccountEntitlement(); return; }
@@ -179,6 +184,18 @@ export default function AccountAccess() {
     finally { setBusy(false); }
   }
 
+  async function signInWithGoogle() {
+    if (!supabase) { setMessage(accountConfigMessage); return; }
+    setBusy(true); setMessage('Redirecting to Google…');
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
+      if (error) throw error;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Google sign-in could not be started. Please try again.');
+      setBusy(false);
+    }
+  }
+
   async function saveCurrentBoard() {
     setBusy(true); setMessage('Saving this board to your account…');
     try {
@@ -250,8 +267,8 @@ export default function AccountAccess() {
   const label = userEmail ? userEmail.split('@')[0] : 'Account';
   const launcher = topbar && createPortal(<button className="account-button" onClick={() => { setMessage(''); setOpen(true); }} aria-label={userEmail ? `Account: ${userEmail}` : 'Sign in or create an account'}><UserRound size={15}/><span>{label}</span></button>, topbar);
   const dialogPortal = createPortal(<>
-    <dialog ref={dialog} className="account-dialog" aria-labelledby="account-title" onCancel={event => { event.preventDefault(); setOpen(false); }} onClose={() => setOpen(false)} onPointerDown={event => event.stopPropagation()}>
-      <header className="account-header"><div><span className="account-kicker">BATTLEGROUND BUILDER</span><h2 id="account-title">{userEmail ? 'Your account' : mode === 'sign-up' ? 'Create your account' : mode === 'reset' ? 'Reset password' : mode === 'update-password' ? 'Choose a new password' : 'Sign in'}</h2></div><button className="icon-button" aria-label="Close account" onClick={() => setOpen(false)}><X size={20}/></button></header>
+    <dialog ref={dialog} className="account-dialog" aria-labelledby="account-title" onCancel={event => { event.preventDefault(); if (!required) setOpen(false); }} onClose={() => setOpen(false)} onPointerDown={event => event.stopPropagation()}>
+      <header className="account-header"><div><span className="account-kicker">BATTLEGROUND BUILDER</span><h2 id="account-title">{userEmail ? 'Your account' : mode === 'sign-up' ? 'Create your account' : mode === 'reset' ? 'Reset password' : mode === 'update-password' ? 'Choose a new password' : 'Sign in'}</h2></div>{!required && <button className="icon-button" aria-label="Close account" onClick={() => setOpen(false)}><X size={20}/></button>}</header>
       <div className="account-content">
         {savePrompt && <section className="account-save-prompt" aria-labelledby="save-prompt-title">
           <h3 id="save-prompt-title"><Cloud size={17}/> Support Battleground Builder and keep your work</h3>
@@ -287,12 +304,15 @@ export default function AccountAccess() {
           <button className="text-button account-signout" onClick={() => void signOut()} disabled={busy}><LogOut size={15}/>Sign out</button>
           <button className="text-button account-delete" onClick={() => void deleteAccount()} disabled={busy}>Delete account and all cloud saves</button>
         </> : <>
-          <p className="account-intro">Explore every feature for free. Your work is temporary and disappears when you close this browser tab. Create an account when you’re ready to subscribe and save online.</p>
+          <p className="account-intro">Sign in or create a free account to enter the workspace. Explore every feature at no cost; a subscription is only needed to keep your work saved online between visits.</p>
           <form className="account-form" onSubmit={event => void submit(event)}>
             {mode !== 'update-password' && <label>Email<input type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} /></label>}
             {mode !== 'reset' && <label>{mode === 'update-password' ? 'New password' : 'Password'}<input type="password" autoComplete={mode === 'sign-up' || mode === 'update-password' ? 'new-password' : 'current-password'} minLength={12} required value={password} onChange={event => setPassword(event.target.value)} /><span className="account-muted">Use at least 12 characters.</span></label>}
             <button className="action account-submit" disabled={busy || !accountConfigured}>{busy ? 'Please wait…' : mode === 'sign-up' ? 'Create account' : mode === 'reset' ? 'Send reset email' : mode === 'update-password' ? 'Update password' : <><LogIn size={15}/>Sign in</>}</button>
           </form>
+          {(mode === 'sign-in' || mode === 'sign-up') && (googleAuthConfigured
+            ? <button type="button" className="action account-google" disabled={busy || !accountConfigured} onClick={() => void signInWithGoogle()}>Continue with Google</button>
+            : <p className="account-muted">Google sign-in is not set up yet. Use email and password for now.</p>)}
           {mode === 'sign-in' && <div className="account-links"><button className="text-button" onClick={() => { setMode('sign-up'); setMessage(''); }}>Create an account</button><button className="text-button" onClick={() => { setMode('reset'); setMessage(''); }}>Forgot password?</button></div>}
           {mode === 'sign-up' && <button className="text-button" onClick={() => { setMode('sign-in'); setMessage(''); }}>Already have an account? Sign in</button>}
           {(mode === 'reset' || mode === 'update-password') && <button className="text-button" onClick={() => { setMode('sign-in'); setMessage(''); }}>Back to sign in</button>}

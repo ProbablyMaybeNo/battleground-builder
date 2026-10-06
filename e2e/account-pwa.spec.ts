@@ -9,8 +9,9 @@ test('guest can explore while account controls explain that cloud saves need set
   if(process.env.VITE_SUPABASE_URL){
     await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeEnabled();
   }else{
-    await expect(page.getByText(/Accounts are not configured yet/)).toBeVisible();
+    await expect(page.getByText(/Online account access is not available yet/)).toBeVisible();
     await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeDisabled();
+    await expect(page.getByText(/Google sign-in is not set up yet/)).toBeVisible();
   }
 });
 

@@ -26,6 +26,7 @@
   background: #030708;
 }
 .account-dialog::backdrop { background: #000c; }
+.account-checking { display: grid; min-height: 100dvh; place-items: center; color: #c5d4df; background: #030708; font: 14px/1.5 var(--font-mono, monospace); }
 .account-header {
   display: flex;
   align-items: center;
@@ -55,6 +56,7 @@
 }
 .account-form input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 .account-submit { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 42px; }
+.account-google { display: flex; width: 100%; min-height: 42px; justify-content: center; align-items: center; }
 .account-links,.account-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .account-cloud { display: grid; gap: 10px; padding: 15px; border: 1px solid var(--line); background: #070d11; }
 .account-cloud h3 { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--blue); font-size: 15px; }
