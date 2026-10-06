@@ -17,6 +17,7 @@ import {killAllBridgeProcesses, runBridge} from './simulationRuntime.mjs';
 import {createReadiness} from './readiness.mjs';
 import {createAccountDeleteHandler} from './accountDelete.mjs';
 import {createBillingHandlers} from './billing.mjs';
+import {isPublicSiteRequest, publicSitePage} from './publicSiteAccess.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(here, '..');
@@ -291,6 +292,21 @@ const server = createServer(async (req, res) => {
     // endpoint is public but accepts only signed Stripe events.
     if (path === '/api/billing/webhook') {
       await billing.webhook(req,res);
+      return;
+    }
+
+    // Serve a small, isolated public marketing site on the apex/www domains.
+    // Its HTML and /landing assets do not expose the editor's JavaScript bundle.
+    if (isPublicSiteRequest(req.headers.host, path, req.method)) {
+      const page = publicSitePage(path);
+      if (page) {
+        const originalUrl = req.url;
+        req.url = `/landing/${page}`;
+        try { await serveStatic(req, res); }
+        finally { req.url = originalUrl; }
+      } else {
+        await serveStatic(req, res);
+      }
       return;
     }
 
