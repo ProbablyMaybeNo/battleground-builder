@@ -50,6 +50,13 @@ export default function AccountAccess() {
 
   useEffect(() => {
     setTopbar(document.querySelector('.topbar'));
+    const requestedAccount=new URLSearchParams(window.location.search).get('account');
+    if(requestedAccount==='sign-in'||requestedAccount==='sign-up'){
+      setMode(requestedAccount);
+      setOpen(true);
+      const url=new URL(window.location.href);url.searchParams.delete('account');
+      window.history.replaceState({},'',`${url.pathname}${url.search}${url.hash}`);
+    }
     const openAccount = (event: Event) => {
       const detail=(event as CustomEvent<string>).detail;
       setOpen(true);
