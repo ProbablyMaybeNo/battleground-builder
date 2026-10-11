@@ -96,21 +96,89 @@ export function snapElement(s: Structure, x: number, y: number, type: ElementKin
   }
   return { id: uid(), name: type === 'access' ? 'Access point' : type[0].toUpperCase() + type.slice(1), type, parentId: s.id, x: best.x, y: best.y, side: best.side, floor: Math.min(s.floors, Math.max(1, floor)), width: best.width };
 }
+function floorSpans(s:Structure,horizontal:boolean,cross:number,halfThickness:number):{start:number;end:number}[]{
+ const spans=s.parts.flatMap(part=>{
+  const crossStart=horizontal?part.y:part.x,crossEnd=crossStart+(horizontal?part.d:part.w);
+  if(cross<crossStart+halfThickness-1e-6||cross>crossEnd-halfThickness+1e-6)return [];
+  const start=(horizontal?part.x:part.y)+halfThickness,end=start+(horizontal?part.w:part.d)-halfThickness*2;
+  return end-start>=.25?[{start,end}]:[];
+ }).sort((a,b)=>a.start-b.start);
+ return spans.reduce<{start:number;end:number}[]>((merged,span)=>{
+  const previous=merged.at(-1);
+  if(previous&&span.start<=previous.end+1e-6)previous.end=Math.max(previous.end,span.end);
+  else merged.push({...span});
+  return merged;
+ },[]);
+}
+function splitSpans(spans:{start:number;end:number}[],blockStart:number,blockEnd:number){
+ return spans.flatMap(span=>{
+  if(blockEnd<=span.start+1e-6||blockStart>=span.end-1e-6)return [span];
+  return [{start:span.start,end:Math.min(span.end,blockStart)},{start:Math.max(span.start,blockEnd),end:span.end}].filter(piece=>piece.end-piece.start>=.25);
+ });
+}
+function stretchInteriorWall(s:Structure,result:Element,side:Side,elements:Element[],ignoreId?:string):Element{
+ const horizontal=side==='north'||side==='south',half=.11,axis=horizontal?result.x:result.y;
+ let cross=horizontal?result.y:result.x;
+ // Snap only the wall's cross-floor coordinate to a nearby perimeter. Its
+ // endpoints are computed from the floor footprint below, not exterior walls.
+ const boundaryCandidates=exteriorEdges(s).flatMap(edge=>{
+  if(horizontal&&(edge.side==='north'||edge.side==='south')&&axis>=edge.x-.5&&axis<=edge.x+edge.length+.5){
+   const value=edge.y+(edge.side==='north'?half:-half);
+   return [{value,distance:Math.abs(cross-value)}];
+  }
+  if(!horizontal&&(edge.side==='west'||edge.side==='east')&&axis>=edge.y-.5&&axis<=edge.y+edge.length+.5){
+   const value=edge.x+(edge.side==='west'?half:-half);
+   return [{value,distance:Math.abs(cross-value)}];
+  }
+  return [];
+ }).filter(candidate=>candidate.distance<=.65).sort((a,b)=>a.distance-b.distance);
+ if(boundaryCandidates[0])cross=boundaryCandidates[0].value;
+ const spans=floorSpans(s,horizontal,cross,half);
+ const original=spans.find(span=>axis>=span.start-1e-6&&axis<=span.end+1e-6)
+  ??spans.map(span=>({...span,distance:axis<span.start?span.start-axis:axis>span.end?axis-span.end:0})).filter(span=>span.distance<=.65).sort((a,b)=>a.distance-b.distance)[0];
+ if(!original)return result;
+ let available=[original];
+ for(const wall of elements.filter(element=>element.id!==ignoreId&&element.id!==result.id&&element.type==='wall'&&element.placement==='interior'&&element.parentId===s.id&&element.floor===result.floor)){
+  const otherHorizontal=wall.side==='north'||wall.side==='south';
+  const otherCross=otherHorizontal?wall.y:wall.x;
+  if(otherHorizontal===horizontal){
+   if(Math.abs(cross-otherCross)<half*2){
+    const center=otherHorizontal?wall.x:wall.y;
+    available=splitSpans(available,center-wall.width/2-half,center+wall.width/2+half);
+   }
+  }else{
+   const otherStart=(otherHorizontal?wall.x:wall.y)-wall.width/2-half;
+   const otherEnd=(otherHorizontal?wall.x:wall.y)+wall.width/2+half;
+   if(cross>=otherStart-1e-6&&cross<=otherEnd+1e-6){
+    const center=otherHorizontal?wall.y:wall.x;
+    available=splitSpans(available,center-half,center+half);
+   }
+  }
+ }
+ if(!available.length)return result;
+ const target=horizontal?result.x:result.y;
+ const chosen=available.find(span=>target>=span.start-1e-6&&target<=span.end+1e-6)
+  ??available.map(span=>({...span,distance:target<span.start?span.start-target:target>span.end?target-span.end:0})).sort((a,b)=>a.distance-b.distance)[0];
+ if(!chosen)return result;
+ result.x=horizontal?(chosen.start+chosen.end)/2:cross;
+ result.y=horizontal?cross:(chosen.start+chosen.end)/2;
+ result.width=chosen.end-chosen.start;
+ return result;
+}
 export function interiorElement(s: Structure, x: number, y: number, type: ElementKind, floor: number, side: Side, width: number, snap: boolean, elements: Element[] = [], ignoreId?: string): Element {
   const step = snap ? 1 : 0.25;
   const result: Element = { id: uid(), name: type === 'access' ? 'Access point' : type[0].toUpperCase() + type.slice(1), type, parentId: s.id, x: Math.round(x / step) * step, y: Math.round(y / step) * step, side, floor: Math.min(s.floors, Math.max(1, floor)), width, placement: 'interior' };
+  if(type==='wall')return stretchInteriorWall(s,result,side,elements,ignoreId);
   // Openings align to the nearest wall on this floor; the stored link survives later edits.
-  if(type !== 'wall') {
-    let best = .85;
-    for(const wall of elements.filter(e=>e.id!==ignoreId&&e.type==='wall'&&e.placement==='interior'&&e.parentId===s.id&&e.floor===result.floor&&e.width>=width)) {
-      const horizontal=wall.side==='north'||wall.side==='south';
-      const along=Math.max(-(wall.width-width)/2,Math.min((wall.width-width)/2,Math.round(((horizontal?x-wall.x:y-wall.y))/step)*step));
-      const candidate={...result,x:wall.x+(horizontal?along:0),y:wall.y+(horizontal?0:along),side:wall.side,wallId:wall.id};
-      const distance=Math.hypot(candidate.x-x,candidate.y-y);
-      if(distance<best&&elementFits(s,candidate)){Object.assign(result,candidate);best=distance;}
-    }
-    if(result.wallId)return result;
+  let best = .85;
+  for(const wall of elements.filter(e=>e.id!==ignoreId&&e.type==='wall'&&e.placement==='interior'&&e.parentId===s.id&&e.floor===result.floor&&e.width>=width)) {
+    const horizontal=wall.side==='north'||wall.side==='south';
+    const along=Number(Math.max(-(wall.width-width)/2,Math.min((wall.width-width)/2,Math.round(((horizontal?x-wall.x:y-wall.y))/step)*step)).toFixed(6));
+    const candidate={...result,x:Number((wall.x+(horizontal?along:0)).toFixed(6)),y:Number((wall.y+(horizontal?0:along)).toFixed(6)),side:wall.side,wallId:wall.id};
+    const distance=Math.hypot(candidate.x-x,candidate.y-y);
+    if(distance<best&&elementFits(s,candidate)){Object.assign(result,candidate);best=distance;}
   }
+  if(result.wallId)return result;
   // Snap ends and the inner face to the building boundary, retaining the chosen orientation.
   const horizontal=side==='north'||side==='south', halfX=horizontal?width/2:.11, halfY=horizontal?.11:width/2;
   const xs=[result.x],ys=[result.y];
@@ -159,7 +227,7 @@ export function reconcileWallAttachments(board: Board, previous: Board): Board {
     const oldHorizontal=oldWall.side==='north'||oldWall.side==='south',horizontal=wall.side==='north'||wall.side==='south';
     const offset=oldHorizontal?old.x-oldWall.x:old.y-oldWall.y;
     const along=Math.max(-(wall.width-e.width)/2,Math.min((wall.width-e.width)/2,offset));
-    next={...next,x:wall.x+(horizontal?along:0),y:wall.y+(horizontal?0:along),side:wall.side,floor:wall.floor};
+    next={...next,x:Number((wall.x+(horizontal?along:0)).toFixed(6)),y:Number((wall.y+(horizontal?0:along)).toFixed(6)),side:wall.side,floor:wall.floor};
   }
   if(!wallAttachmentFits(next,wall))throw Error('The wall must contain its attached door or window. Move the opening or increase the wall length.');
   return next;
