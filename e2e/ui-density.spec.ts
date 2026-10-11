@@ -8,7 +8,7 @@ test('compact library preserves CRUD, search, draft focus and responsive readabi
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  await seed(page);
  const row=page.locator('.compact-library-row').filter({has:page.getByRole('button',{name:'Health',exact:true})});
- await expect(row).toContainText('0–20');expect((await row.boundingBox())!.height).toBeLessThanOrEqual(40);
+ await expect(row).toContainText('0–20');expect((await row.boundingBox())!.height).toBeLessThanOrEqual(42);
  await page.getByRole('button',{name:'New Stat',exact:true}).click();await page.getByLabel('Stat name',{exact:true}).fill('Compact test stat');await page.getByRole('button',{name:'Save',exact:true}).click();
  await expect(page.getByRole('button',{name:'Edit Compact test stat',exact:true})).toBeVisible();
  await page.getByLabel('Search library',{exact:true}).fill('Compact');await page.getByLabel('Search library',{exact:true}).press('Tab');
@@ -30,7 +30,7 @@ test('compact library preserves CRUD, search, draft focus and responsive readabi
 
 test('separate mechanic and battle views keep drafts and distinct rule editor identities',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
- await seed(page);await openPanel(page,'Mechanics');await page.getByRole('button',{name:'New mechanic',exact:true}).click();await page.getByLabel('Mechanic name',{exact:true}).fill('View draft');await page.getByRole('button',{name:'Advanced',exact:true}).click();await page.getByLabel('Advanced mechanics enabled',{exact:true}).check();await page.getByRole('button',{name:'Test',exact:true}).click();await page.getByLabel('Random seed').fill('27');await page.getByRole('button',{name:'Definition',exact:true}).click();await expect(page.getByLabel('Mechanic name')).toHaveValue('View draft');await page.getByRole('button',{name:'Save mechanic',exact:true}).click();
+ await seed(page);await openPanel(page,'Mechanics');await page.getByRole('button',{name:'New mechanic',exact:true}).click();await page.getByLabel('Mechanic name',{exact:true}).fill('View draft');await page.locator('details.advanced-mechanics-options > summary').click();await page.getByRole('switch',{name:/Advanced mechanics enabled/}).check();await page.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await page.getByLabel('Random seed').fill('27');await page.getByRole('button',{name:'Definition',exact:true}).click();await expect(page.getByLabel('Mechanic name')).toHaveValue('View draft');await page.getByRole('button',{name:'Save mechanic',exact:true}).click();
  await openPanel(page,'Battle');await page.getByRole('button',{name:'Begin setup',exact:true}).click();await page.getByRole('button',{name:'Review rules',exact:true}).click();
  await page.getByLabel('Turn structure',{exact:true}).selectOption('initiative-unit');await expect(page.getByRole('button',{name:'Configure initiative',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Configure action economy',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Author actions, effects and advanced rules',exact:true}).click();

@@ -27,6 +27,16 @@ class ManualRollIntegrationTests(unittest.TestCase):
         self.assertEqual(result['manual'], [2, 5])
         self.assertEqual(result['result']['audit']['manualRolls'], [2, 5])
 
+    def test_natural_lowest_and_highest_faces_override_the_target(self):
+        spec = {'dice': {'mode': 'single', 'count': 1, 'sides': 20},
+                'target': {'op': '>=', 'value': 15}, 'modifier': 0,
+                'natural': {'fail': 1, 'success': 20},
+                'effects': {'reroll_ones': False, 'explode_max': False}}
+        failed = self.run_check(spec, [1])
+        passed = self.run_check(spec, [20])
+        self.assertFalse(failed['result']['success'])
+        self.assertTrue(passed['result']['success'])
+
     def test_manual_rolls_cover_advanced_effects_and_defender_in_order(self):
         spec = {'dice': {'mode': 'sum', 'count': 1, 'sides': 6},
                 'target': {'op': '>=', 'value': 0}, 'modifier': 0,

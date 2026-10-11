@@ -23,7 +23,7 @@ export function TextField({label,value,onChange}:{label:string;value:string;onCh
   return <label className="field"><span>{label}</span>{/name$/i.test(label)?<textarea ref={area} className="name-field" rows={1} {...props}/>:<input {...props}/>}</label>;
 }
 export function PanelHeader({eyebrow,title,onClose}:{eyebrow:string;title:string;onClose:()=>void}) { return <div className="panel-header"><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2></div><button className="icon-button" onClick={onClose} aria-label={`Close ${title}`}><X size={17}/></button></div>; }
-export function Toggle({label,checked,onChange,detail}:{label:string;checked:boolean;onChange:()=>void;detail?:string}) { return <button className="toggle-row" onClick={onChange} role="switch" aria-checked={checked}><div>{label}{detail&&<small>{detail}</small>}</div><span className={`toggle ${checked?'on':''}`}><i/></span></button>; }
+export function Toggle({label,checked,onChange,detail,disabled=false}:{label:string;checked:boolean;onChange:()=>void;detail?:string;disabled?:boolean}) { return <button className="toggle-row" onClick={onChange} role="switch" aria-checked={checked} disabled={disabled}><div>{label}{detail&&<small>{detail}</small>}</div><span className={`toggle ${checked?'on':''}`}><i/></span></button>; }
 // Action semantics are shared across editors; an explicit tone overrides the label default.
 function actionText(children:ReactNode):string {
   return Children.toArray(children).map(child=>typeof child==='string'||typeof child==='number'?String(child):isValidElement<{children?:ReactNode}>(child)?actionText(child.props.children):'').join(' ').trim();

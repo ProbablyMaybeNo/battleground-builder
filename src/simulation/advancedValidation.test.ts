@@ -35,4 +35,13 @@ describe('advanced check contracts', () => {
   expect(spec).not.toHaveProperty('advanced');
   expect(referenceMechanics().map(mechanic => mechanic.id)).toEqual(['reference.sum-rollover', 'reference.success-pool', 'reference.opposed', 'reference.roll-under']);
  });
+
+ it('maps automatic lowest/highest face rules to natural die overrides', () => {
+  const mechanic = defaultMechanic();
+  mechanic.sides = 20; mechanic.target = 15;
+  mechanic.autoFailLowest = true; mechanic.autoPassHighest = true;
+  expect(mechanicSpec(mechanic)).toMatchObject({dice:{mode:'single',count:1,sides:20},natural:{fail:1,success:20}});
+  mechanic.count = 2;
+  expect(() => mechanicSpec(mechanic)).toThrow(/one standard die/);
+ });
 });

@@ -181,9 +181,9 @@ def _one(spec, rng, seed=None):
     target = {"op": ">=", "value": cfg["pool"]["required"]} if mode == "count_successes" else cfg["target"]
     success = _compare(score, target)
     natural = cfg["natural"]
-    if natural and base[0] == natural.get("fail"):
+    if natural and original[0] == natural.get("fail"):
         success = False
-    if natural and base[0] == natural.get("success"):
+    if natural and original[0] == natural.get("success"):
         success = True
     if not success and spec.get("reroll_failed", False):
         retry = dict(spec)

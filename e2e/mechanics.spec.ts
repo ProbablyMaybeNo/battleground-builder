@@ -40,3 +40,26 @@ test('duplicated mechanic saves independently of its original',async({page:p})=>
  await p.locator('.mechanic-library-row').filter({has:p.getByText('Accuracy',{exact:true})}).getByRole('button',{name:'Edit',exact:true}).click();await expect(p.getByLabel('Modifier',{exact:true})).toHaveValue('2');await p.getByRole('button',{name:'Close Edit mechanic'}).click();
  await p.locator('.mechanic-library-row').filter({hasText:'Accuracy copy'}).getByRole('button',{name:'Edit',exact:true}).click();await expect(p.getByLabel('Modifier',{exact:true})).toHaveValue('5');
 });
+
+test('explains seeded testing and reports exact one-die odds in plain language',async({page:p})=>{
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
+ const views=p.getByRole('navigation',{name:'Mechanic views'});await expect(views.getByRole('button')).toHaveText(['Definition','Test']);
+ await expect(p.getByText('Unit stat bindings',{exact:true})).toBeVisible();await expect(p.locator('details.advanced-mechanics-options > summary')).toContainText('Advanced options');
+ const fill=async(label:string,value:string)=>{await p.getByLabel(label,{exact:true}).fill(value);await p.getByLabel(label,{exact:true}).press('Tab');};
+ await fill('Die sides','20');await fill('Target number','15');
+ await views.getByRole('button',{name:'Test',exact:true}).click();
+ await expect(p.getByRole('region',{name:'How mechanic testing works'})).toContainText('same seed and settings reproduce the same roll');
+ await expect(p.getByRole('region',{name:'How mechanic testing works'})).toContainText('6 ÷ 20 = 30%');
+ await p.getByRole('button',{name:'Run dice distribution',exact:true}).click();
+ const distribution=p.getByRole('status',{name:'Dice distribution result'});await expect(distribution).toContainText('Exact chance for this simple one-die check: 30.0%.');
+ await expect(distribution).toContainText('Average score (expected result)');await expect(distribution).toContainText('Most common score (mode)');await expect(distribution).toContainText('Typical score spread');
+});
+
+test('natural last-face success changes exact odds and advanced rules remain under Definition',async({page:p})=>{
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
+ const fill=async(label:string,value:string)=>{await p.getByLabel(label,{exact:true}).fill(value);await p.getByLabel(label,{exact:true}).press('Tab');};
+ await fill('Die sides','20');await fill('Target number','21');
+ await p.getByRole('switch',{name:'Last face (20) automatically succeeds'}).click();
+ await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Run dice distribution',exact:true}).click();
+ await expect(p.getByRole('status',{name:'Dice distribution result'})).toContainText('Exact chance for this simple one-die check: 5.0%.');
+});

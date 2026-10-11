@@ -3,10 +3,10 @@
   "captured": "2026-09-07",
   "sha256": {
     "__init__.py": "d8768c74ef6b78cd4c8b2749a8a979515d83187684594d7f9ac6427380c2bdba",
-    "resolution.py": "ec383a0806a20705d36cbdec866724869dc12fb3169a0cd64692f53157b2913d",
+    "resolution.py": "d747fbcf4a4f7627d2686662a2adcd16fe9d9f84f7126970554f9c02033d1297",
     "experiments.py": "bb4014dffa662fd649d71624f38dab9a5cfc60fd55f87ba96849d6534a2f84e3",
     "scene.py": "577c15daf8327a8ea2d1c6a7641777f2c6013957a6f7fac201049afc35dd10a8",
     "events.py": "0f64f079494c5dce895c0fbf09e6b37e8f72fd883b04b8f9fed47d5d9168912c"
   },
-  "scope": "Generic modules only; no Settlements game data or adapters."
+  "scope": "Generic modules only; no Settlements game data or adapters. resolution.py has a local Battleground Builder patch so natural 1/maximum overrides use the original face even when reroll-one effects are active."
 }

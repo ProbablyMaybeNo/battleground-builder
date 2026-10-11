@@ -8,7 +8,7 @@ import {useEffect,useState,useMemo,useRef} from 'react';
 import {Dices,Save,Download,RotateCcw} from 'lucide-react';
 import {useEditor} from '../state/editor';
 import {Action,NumberField,TextField,Toggle} from './Controls';
-import {defaultMechanic,mechanicSpec,simulationRequest,type Mechanic,type CheckRun,type Comparison,type DistributionResult} from '../simulation/mechanics';
+import {defaultMechanic,mechanicSpec,simulationRequest,type Mechanic,type CheckRun,type CheckResult,type Comparison,type DistributionResult} from '../simulation/mechanics';
 import {validateAdvanced} from '../simulation/advancedValidation';
 import type {SandboxState} from '../simulation/advancedTypes';
 import {simulationInput} from '../simulation/boardAdapter';
@@ -41,7 +41,7 @@ export default function MechanicsPanel(){
  const checkContext:CheckContext={actor:sourceContext(actorId),target:sourceContext(targetId)};
  const [mechanic,setMechanic]=useState<Mechanic>(defaultMechanic),[seed,setSeed]=useState(42);
  const [advancedEnabled,setAdvancedEnabled]=useState(false),[advancedInputValid,setAdvancedInputValid]=useState(true),[sandboxState,setSandboxState]=useState<SandboxState>({actor:{},target:{}}),[elapsedTicks,setElapsedTicks]=useState(0);
- const [distribution,setDistribution]=useState<DistributionResult|null>(null),[distributionTrials,setDistributionTrials]=useState(1000);
+ const [distribution,setDistribution]=useState<DistributionResult|null>(null),[distributionTrials,setDistributionTrials]=useState(1000),[distributionExactRate,setDistributionExactRate]=useState<number|null>(null);
  const [library,setLibrary]=useState<Mechanic[]>([]),[saved,setSaved]=useState<SavedRun|null>(null),[expandedMechanicId,setExpandedMechanicId]=useState<string|null>(null);
  const [dialog,setDialog]=useState<'new'|'edit'|'test'|null>(null),[draftAvailable,setDraftAvailable]=useState(false);
  const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
@@ -80,12 +80,14 @@ export default function MechanicsPanel(){
   setMechanic({...structuredClone(mechanic),id:crypto.randomUUID(),name});setAdvancedEnabled(Boolean(mechanic.advanced));setAdvancedInputValid(true);setMessage("Independent mechanic copy created. Save it to keep this variant.");setError("");
  };
  const save=async()=>{setSaveAttempt(value=>value+1);setError('');try{if(!mechanic.name.trim())throw new Error('Enter a mechanic name before saving.');if(advancedEnabled&&!advancedInputValid)throw new Error('Fix the custom numeric faces before saving.');if(advancedEnabled&&mechanic.advanced)validateAdvanced(mechanic.advanced,checkContent?.stats.map(stat=>stat.id));const resolved=resolveStatBindings(mechanic,checkContext);mechanicSpec(resolved.mechanic);await saveRecord('mechanics',mechanic);setLibrary(await readRecords<Mechanic>('mechanics'));setMessage('Mechanic saved.');setDraftAvailable(false);setDialog(null);}catch(e){setError((e as Error).message);}};
- const runDistribution=async()=>{setBusy(true);setError('');setDistribution(null);try{const resolved=resolveStatBindings(mechanic,checkContext);const result=await simulationRequest<DistributionResult>('distribution',{input:simulationInput(board),spec:mechanicSpec(resolved.mechanic),seed,trials:Math.min(2000,Math.max(1,distributionTrials)),sandboxState,elapsedTicks});setDistribution(result);}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
+ const runDistribution=async()=>{setBusy(true);setError('');setDistribution(null);setDistributionExactRate(null);try{const resolved=resolveStatBindings(mechanic,checkContext);const result=await simulationRequest<DistributionResult>('distribution',{input:simulationInput(board),spec:mechanicSpec(resolved.mechanic),seed,trials:Math.min(2000,Math.max(1,distributionTrials)),sandboxState,elapsedTicks});setDistribution(result);setDistributionExactRate(exactSingleDieSuccessRate(resolved.mechanic));}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
  const verify=async()=>{setBusy(true);setError('');try{const result=await simulationRequest<{counts:{structures:number;elements:number;markers:number}}>('validate-board',{input:simulationInput(board)});setMessage(`Board connected: ${result.counts.structures} structures, ${result.counts.elements} elements, ${result.counts.markers} board objects.`);}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
  const roll=saved?.run.result;
  const attacker=(roll?.audit.attacker??roll?.audit) as {original?:number[];after_face_rerolls?:number[];explosion_bonus?:number[]}|undefined;
  const defender=roll?.audit.defender as {score:number;rolls:number[]}|undefined;
- const [view,setView]=useState<'definition'|'advanced'|'test'>('definition');
+ const plainResultSummary=saved&&roll?explainCheckResult(saved.mechanic,roll,defender,saved.run.commands[0].spec):'';
+ const [view,setView]=useState<'definition'|'test'>('definition');
+ const naturalRulesAvailable=mechanic.mode==='sum'&&mechanic.count===1&&mechanic.goal!=='opposed'&&!mechanic.advanced?.faces?.length;
  const viewNavigation=useRef<HTMLElement>(null);
  useEffect(()=>{viewNavigation.current?.closest('.authoring-body')?.scrollTo(0,0);},[view]);
  return <>
@@ -120,12 +122,21 @@ export default function MechanicsPanel(){
   </section>
   {!dialog&&saved&&roll&&<section className="mechanic-result" aria-label="Check result">
    <div className="section-label">LATEST TEST · {saved.mechanic.name}</div><h3>{roll.success?'SUCCESS':'FAILURE'} · {roll.score}</h3>
-   {saved.bindingAudit&&<div className="binding-audit" aria-label="Stat contributions">{saved.bindingAudit.contributions.map((c,i)=><p className="hint" key={i}>{c.sourceName} / {c.statName}: ({c.base} base + {c.equipment} equipment) × {c.multiplier} = {c.amount}</p>)}</div>}
-   <p className="hint">Seed {saved.run.seed} · Board: {saved.input.board.name}</p>
+   <div className="plain-language-result"><b>In plain language</b><p>{plainResultSummary}</p><small>This is one repeatable example, not the overall chance of success. Open Test and run Dice Distribution to see the odds estimate.</small></div>
+   <details><summary>Detailed roll breakdown</summary>
+    <div className="property-line"><span>Rolled</span><b>{(attacker?.original??roll.rolls).join(', ')}</b></div>
+    {saved.mechanic.rerollOnes&&<div className="property-line"><span>After rerolls</span><b>{attacker?.after_face_rerolls?.join(', ')}</b></div>}
+    {saved.mechanic.explodeMax&&<div className="property-line"><span>Extra dice</span><b>{attacker?.explosion_bonus?.filter(n=>n>0).join(', ')||'None'}</b></div>}
+    <div className="property-line"><span>Kept</span><b>{roll.kept.join(', ')||'None'}</b></div><div className="property-line"><span>Score</span><b>{roll.score}</b></div>
+    {defender?<><div className="property-line"><span>Opponent dice</span><b>{defender.rolls.join(', ')}</b></div><div className="property-line"><span>Opponent score</span><b>{defender.score}</b></div></>:<div className="property-line"><span>Goal</span><b>{saved.mechanic.mode==='count_successes'?`need ${saved.mechanic.target} successes`: `${saved.mechanic.goal} ${saved.mechanic.target}`}</b></div>}
+    {saved.bindingAudit&&<div className="binding-audit" aria-label="Stat contributions"><p className="hint">Fixed modifier: {saved.mechanic.modifier}</p>{saved.bindingAudit.contributions.map((c,i)=><p className="hint" key={i}>{c.sourceName} / {c.statName}: ({c.base} base + {c.equipment} equipment) × {c.multiplier} = {c.amount} → {{modifier:'result modifier',target:'target number',count:'dice count',defenderModifier:'opponent modifier'}[c.applyTo]}</p>)}</div>}
+    {roll.audit.advanced&&<details><summary>Advanced outcome audit</summary><AdvancedAuditView audit={roll.audit.advanced}/></details>}
+    <p className="hint">Seed {saved.run.seed} · Board: {saved.input.board.name}</p>
+   </details>
    <div className="button-pair"><Action className="mechanic-result-icon-action" ariaLabel="Repeat saved test" title="Repeat saved test" disabled={busy} onClick={()=>test(saved)}><RotateCcw size={18}/></Action><Action className="mechanic-result-icon-action" ariaLabel="Export test run" title="Export test run" onClick={()=>downloadRun(saved)}><Download size={18}/></Action><AccountSaveAction compactIconOnly itemType="check_run" name={`${saved.mechanic.name} · test ${saved.run.seed}`} payload={saved as unknown as Record<string,unknown>}/></div>
   </section>}
   {dialog&&<AuthoringDialog title={dialog==='new'?'New mechanic':dialog==='edit'?'Edit mechanic':'Test mechanic'} onClose={()=>{setDraftAvailable(true);setDialog(null);}}>
-  <nav ref={viewNavigation} className="view-navigation" aria-label="Mechanic views">{(['definition','advanced','test'] as const).map(item=><button key={item} aria-pressed={view===item} onClick={()=>setView(item)}>{item[0].toUpperCase()+item.slice(1)}</button>)}</nav>
+  <nav ref={viewNavigation} className="view-navigation" aria-label="Mechanic views">{(['definition','test'] as const).map(item=><button key={item} aria-pressed={view===item} onClick={()=>setView(item)}>{item==='definition'?'Definition':'Test'}</button>)}</nav>
   <div hidden={view!=='definition'} className="authoring-columns">
 
   <div className="editor-section">
@@ -133,11 +144,11 @@ export default function MechanicsPanel(){
   <TextField label="Mechanic name" value={mechanic.name} onChange={name=>change({name})}/>
   <div className="field-grid">
    <NumberField label="Die sides" value={mechanic.sides} min={2} max={1000000} onChange={sides=>change({sides})}/>
-   <NumberField label="Dice count" value={mechanic.count} min={1} max={20} onChange={count=>change({count,target:mechanic.mode==='count_successes'?Math.min(count,mechanic.target):mechanic.target})}/>
+   <NumberField label="Dice count" value={mechanic.count} min={1} max={20} onChange={count=>change({count,target:mechanic.mode==='count_successes'?Math.min(count,mechanic.target):mechanic.target,...(count===1?{}:{autoFailLowest:false,autoPassHighest:false})})}/>
   </div>
-  <label className="field"><span>Combine dice</span><select aria-label="Combine dice" value={mechanic.mode} onChange={e=>{const mode=e.target.value as Mechanic['mode'];const goal=mode==='count_successes'?'>=':mechanic.goal;change({mode,target:mode==='count_successes'?1:4,goal,advanced:mechanic.advanced?{...mechanic.advanced,...(goal==='opposed'?{}:{defender:undefined})}:undefined});}}><option value="sum">Add results</option><option value="keep_highest">Highest die</option><option value="keep_lowest">Lowest die</option><option value="count_successes">Count successes</option></select></label>
+  <label className="field"><span>Combine dice</span><select aria-label="Combine dice" value={mechanic.mode} onChange={e=>{const mode=e.target.value as Mechanic['mode'];const goal=mode==='count_successes'?'>=':mechanic.goal;change({mode,target:mode==='count_successes'?1:4,goal,autoFailLowest:mode==='sum'?mechanic.autoFailLowest:false,autoPassHighest:mode==='sum'?mechanic.autoPassHighest:false,advanced:mechanic.advanced?{...mechanic.advanced,...(goal==='opposed'?{}:{defender:undefined})}:undefined});}}><option value="sum">Add results</option><option value="keep_highest">Highest die</option><option value="keep_lowest">Lowest die</option><option value="count_successes">Count successes</option></select></label>
   {mechanic.mode==='count_successes'?<NumberField label="Each die succeeds at" value={mechanic.poolThreshold} min={advancedEnabled&&mechanic.advanced?.faces?.length ? -1000000 : 1} max={advancedEnabled&&mechanic.advanced?.faces?.length ? 1000000 : mechanic.sides} step={advancedEnabled&&mechanic.advanced?.faces?.length ? 0.1 : 1} onChange={poolThreshold=>change({poolThreshold})}/>:<NumberField label="Modifier" value={mechanic.modifier} min={-1000} max={1000} onChange={modifier=>change({modifier})}/>}
-  <label className="field"><span>Goal</span><select disabled={mechanic.mode==='count_successes'} aria-label="Goal" value={mechanic.goal} onChange={e=>{const goal=e.target.value as Comparison|'opposed';change({goal,advanced:mechanic.advanced?{...mechanic.advanced,...(goal==='opposed'?{}:{defender:undefined})}:undefined});}}><option value=">=">At least (≥)</option><option value=">">Greater than (&gt;)</option><option value="==">Equal to (=)</option><option value="<=">At most (≤)</option><option value="<">Less than (&lt;)</option><option value="!=">Not equal to (≠)</option><option value="opposed">Head to head</option></select></label>
+  <label className="field"><span>Goal</span><select disabled={mechanic.mode==='count_successes'} aria-label="Goal" value={mechanic.goal} onChange={e=>{const goal=e.target.value as Comparison|'opposed';change({goal,autoFailLowest:goal==='opposed'?false:mechanic.autoFailLowest,autoPassHighest:goal==='opposed'?false:mechanic.autoPassHighest,advanced:mechanic.advanced?{...mechanic.advanced,...(goal==='opposed'?{}:{defender:undefined})}:undefined});}}><option value=">=">At least (≥)</option><option value=">">Greater than (&gt;)</option><option value="==">Equal to (=)</option><option value="<=">At most (≤)</option><option value="<">Less than (&lt;)</option><option value="!=">Not equal to (≠)</option><option value="opposed">Head to head</option></select></label>
   {mechanic.goal==='opposed'?<>
    <div className="section-label">OPPOSING CHECK / SUM</div>
    <div className="field-grid"><NumberField label="Opponent die sides" value={mechanic.defenderSides} min={2} max={1000000} onChange={defenderSides=>change({defenderSides})}/><NumberField label="Opponent dice count" value={mechanic.defenderCount} min={1} max={20} onChange={defenderCount=>change({defenderCount})}/></div>
@@ -146,31 +157,36 @@ export default function MechanicsPanel(){
   </>:<NumberField label={mechanic.mode==='count_successes'?'Required successes':'Target number'} value={mechanic.target} min={mechanic.mode==='count_successes'?1:-1000000} max={mechanic.mode==='count_successes'?mechanic.count:1000000} onChange={target=>change({target})}/>}
   </div><div className="editor-section">
   <StatBindingsEditor bindings={mechanic.bindings??[]} definitions={checkContent?.stats??[]} sources={sources} actorId={actorId} targetId={targetId} onActor={setActorChoice} onTarget={setTargetChoice} onChange={bindings=>change({bindings})}/>
-  {advancedEnabled&&mechanic.advanced?.faces?.length?<label className="toggle-row"><span>Reroll ones<small>Disabled while custom numeric faces are active; configure Advanced reroll instead.</small></span><input aria-label="Reroll ones" type="checkbox" checked={mechanic.rerollOnes} disabled onChange={()=>{}}/></label>:<Toggle label="Reroll ones" detail="Reroll each natural 1 once" checked={mechanic.rerollOnes} onChange={()=>change({rerollOnes:!mechanic.rerollOnes})}/>} 
-  {advancedEnabled&&mechanic.advanced?.faces?.length?<label className="toggle-row"><span>Explode maximum<small>Disabled while custom numeric faces are active; configure Advanced explode instead.</small></span><input aria-label="Explode maximum" type="checkbox" checked={mechanic.explodeMax} disabled onChange={()=>{}}/></label>:<Toggle label="Explode maximum" detail="One extra die per maximum; no chain" checked={mechanic.explodeMax} onChange={()=>change({explodeMax:!mechanic.explodeMax})}/>} 
-  </div></div><div hidden={view!=='advanced'}>
-  <label className="toggle-row"><span>Advanced mechanics enabled<small>Advanced reroll/explode settings supersede the simple toggles when configured.</small></span><input aria-label="Advanced mechanics enabled" type="checkbox" checked={advancedEnabled} onChange={event=>{const enabled=event.target.checked;setAdvancedEnabled(enabled);setAdvancedInputValid(true);change({advanced:enabled?(mechanic.advanced??{}):undefined});setDistribution(null);}} /></label>
-  {advancedEnabled&&<AdvancedMechanicsEditor advanced={mechanic.advanced??{}} statNames={statNames} actorStatNames={actorStatNames} targetStatNames={targetStatNames} sandboxState={sandboxState} elapsedTicks={elapsedTicks} opposed={mechanic.goal==='opposed'} mode={mechanic.mode} onChange={advanced=>change({advanced})} onSandboxChange={setSandboxState} onElapsedTicksChange={setElapsedTicks} onValidityChange={setAdvancedInputValid} onLoadReference={reference=>{setMechanic({...structuredClone(reference),id:crypto.randomUUID(),name:`${reference.name} copy`});setAdvancedEnabled(true);setAdvancedInputValid(true);setMessage('Independent reference mechanic copy loaded.');setError('');}} />}
-  </div><div hidden={view!=='test'}>
+  {advancedEnabled&&mechanic.advanced?.faces?.length?<label className="toggle-row"><span>Reroll ones<small>Disabled while custom numeric faces are active; configure Advanced reroll instead.</small></span><input aria-label="Reroll ones" type="checkbox" checked={mechanic.rerollOnes} disabled onChange={()=>{}}/></label>:<Toggle label="Reroll ones" detail="Reroll each natural 1 once" checked={mechanic.rerollOnes} onChange={()=>change({rerollOnes:!mechanic.rerollOnes})}/>}
+  {advancedEnabled&&mechanic.advanced?.faces?.length?<label className="toggle-row"><span>Explode maximum<small>Disabled while custom numeric faces are active; configure Advanced explode instead.</small></span><input aria-label="Explode maximum" type="checkbox" checked={mechanic.explodeMax} disabled onChange={()=>{}}/></label>:<Toggle label="Explode maximum" detail="One extra die per maximum; no chain" checked={mechanic.explodeMax} onChange={()=>change({explodeMax:!mechanic.explodeMax})}/>}
+  <div className="section-label">NATURAL FACE RULES</div>
+  <Toggle label="First face (1) automatically fails" detail="A natural 1 fails even if its total would meet the target." checked={Boolean(mechanic.autoFailLowest)} disabled={!naturalRulesAvailable} onChange={()=>change({autoFailLowest:!mechanic.autoFailLowest})}/>
+  <Toggle label={`Last face (${mechanic.sides}) automatically succeeds`} detail={`A natural ${mechanic.sides} succeeds even if its total would miss the target.`} checked={Boolean(mechanic.autoPassHighest)} disabled={!naturalRulesAvailable} onChange={()=>change({autoPassHighest:!mechanic.autoPassHighest})}/>
+  {!naturalRulesAvailable&&<p className="hint">These natural-face rules apply to one standard die on a non-opposed check. They are unavailable for multiple dice, dice pools, opposed checks, or custom faces.</p>}
+  <details className="advanced-mechanics-options"><summary><span>Advanced options</span><small>Custom faces, criticals, outcome rules and sandbox state</small></summary>
+   <Toggle label="Advanced mechanics enabled" detail="Unlock custom dice, critical rules, and outcome effects." checked={advancedEnabled} onChange={()=>{const enabled=!advancedEnabled;setAdvancedEnabled(enabled);setAdvancedInputValid(true);change({advanced:enabled?(mechanic.advanced??{}):undefined,...(!enabled?{}:{autoFailLowest:mechanic.autoFailLowest,autoPassHighest:mechanic.autoPassHighest})});setDistribution(null);}} />
+   {advancedEnabled&&<AdvancedMechanicsEditor advanced={mechanic.advanced??{}} statNames={statNames} actorStatNames={actorStatNames} targetStatNames={targetStatNames} sandboxState={sandboxState} elapsedTicks={elapsedTicks} opposed={mechanic.goal==='opposed'} mode={mechanic.mode} onChange={advanced=>change({advanced,...(advanced.faces?.length?{autoFailLowest:false,autoPassHighest:false}:{})})} onSandboxChange={setSandboxState} onElapsedTicksChange={setElapsedTicks} onValidityChange={setAdvancedInputValid} onLoadReference={reference=>{setMechanic({...structuredClone(reference),id:crypto.randomUUID(),name:`${reference.name} copy`});setAdvancedEnabled(true);setAdvancedInputValid(true);setMessage('Independent reference mechanic copy loaded.');setError('');}} />}
+  </details>
+  </div></div><div hidden={view!=='test'}>
+  <section className="mechanic-help" aria-label="How mechanic testing works"><div className="section-label">HOW TO READ THESE TESTS</div><p><b>Random seed:</b> the starting value for the random-number generator. The same seed and settings reproduce the same roll; changing the seed gives a different sample. A seed does not change the underlying odds.</p><p><b>Dice Distribution:</b> repeats the check many times and counts how often each score and pass/fail result occurs. It is a simulation-based estimate; more trials usually make it steadier, but the underlying odds stay the same.</p><p>Example: <b>1d20 ≥ 15</b> passes on 15–20: six successful faces out of 20, or <b>6 ÷ 20 = 30%</b>. A single roll can only pass or fail; the distribution shows the long-run picture.</p></section>
   <NumberField label="Random seed" value={seed} min={0} max={2147483647} onChange={setSeed}/>
   <Action className="primary full" disabled={busy||!advancedInputValid} onClick={()=>test()}><Dices size={16}/>{busy?'Working…':'Test mechanic'}</Action>
-  <section className="mechanic-result" aria-label="Dice distribution"><div className="section-label">DICE DISTRIBUTION</div><p className="hint">Sampled dice sandbox checks; this does not run automated battles.</p><NumberField label="Distribution trials" value={distributionTrials} min={1} max={2000} onChange={setDistributionTrials}/><Action className="full" disabled={busy||!advancedInputValid} onClick={runDistribution}>Run dice distribution</Action>{distribution&&<DistributionView result={distribution}/>}</section>
+  <section className="mechanic-result" aria-label="Dice distribution"><div className="section-label">DICE DISTRIBUTION</div><p className="hint">Run many seeded checks to estimate how often this mechanic succeeds and what scores are common. More trials make the estimate steadier; they do not change the mechanic’s odds.</p><NumberField label="Distribution trials" value={distributionTrials} min={1} max={2000} onChange={setDistributionTrials}/><Action className="full" disabled={busy||!advancedInputValid} onClick={runDistribution}>Run dice distribution</Action>{distribution&&<DistributionView result={distribution} exactSuccessRate={distributionExactRate}/>}</section>
 
   {saved&&roll&&<section className="mechanic-result" aria-label="Check result">
-   <div className="section-label">{saved.mechanic.name}</div>
-   <h3>{roll.success?'SUCCESS':'FAILURE'} · {roll.score}</h3>
-   <div className="property-line"><span>Rolled</span><b>{(attacker?.original??roll.rolls).join(', ')}</b></div>
-   {saved.mechanic.rerollOnes&&<div className="property-line"><span>After rerolls</span><b>{attacker?.after_face_rerolls?.join(', ')}</b></div>}
-   {saved.mechanic.explodeMax&&<div className="property-line"><span>Extra dice</span><b>{attacker?.explosion_bonus?.filter(n=>n>0).join(', ')||'None'}</b></div>}
-   <div className="property-line"><span>Kept</span><b>{roll.kept.join(', ')||'None'}</b></div>
-   <div className="property-line"><span>Modifier</span><b>{saved.run.commands[0].spec.modifier}</b></div>
-   {defender?<><div className="property-line"><span>Opponent dice</span><b>{defender.rolls.join(', ')}</b></div><div className="property-line"><span>Opponent score</span><b>{defender.score}</b></div></>:<div className="property-line"><span>Goal</span><b>{saved.mechanic.mode==='count_successes'?'≥':saved.mechanic.goal} {saved.run.commands[0].spec.target.value}</b></div>}
-   {saved.bindingAudit&&<div className="binding-audit" aria-label="Stat contributions"><p className="hint">Fixed modifier: {saved.mechanic.modifier}</p>{saved.bindingAudit.contributions.map((c,i)=><p className="hint" key={i}>{c.sourceName} / {c.statName}: ({c.base} base + {c.equipment} equipment) × {c.multiplier} = {c.amount} → {{modifier:'result modifier',target:'target number',count:'dice count',defenderModifier:'opponent modifier'}[c.applyTo]}</p>)}</div>}
-   {roll?.audit.advanced&&<details><summary>Outcome audit</summary><AdvancedAuditView audit={roll.audit.advanced}/></details>}
-   <p className="hint">Seed {saved.run.seed} · Board: {saved.input.board.name}</p>
-   <Action className="full" disabled={busy} onClick={()=>test(saved)}><RotateCcw size={14}/>Repeat saved test</Action>
-   <AccountSaveAction itemType="check_run" name={`${saved.mechanic.name} · test ${saved.run.seed}`} payload={saved as unknown as Record<string,unknown>}/>
-   <Action className="full" onClick={()=>downloadRun(saved)}><Download size={14}/>Export test run</Action>
+   <div className="section-label">{saved.mechanic.name}</div><h3>{roll.success?'SUCCESS':'FAILURE'} · {roll.score}</h3>
+   <div className="plain-language-result"><b>In plain language</b><p>{plainResultSummary}</p><small>This one seeded roll is an example, not the overall chance. Run Dice Distribution to estimate how often the mechanic succeeds.</small></div>
+   <details><summary>Detailed roll breakdown</summary>
+    <div className="property-line"><span>Rolled</span><b>{(attacker?.original??roll.rolls).join(', ')}</b></div>
+    {saved.mechanic.rerollOnes&&<div className="property-line"><span>After rerolls</span><b>{attacker?.after_face_rerolls?.join(', ')}</b></div>}
+    {saved.mechanic.explodeMax&&<div className="property-line"><span>Extra dice</span><b>{attacker?.explosion_bonus?.filter(n=>n>0).join(', ')||'None'}</b></div>}
+    <div className="property-line"><span>Kept</span><b>{roll.kept.join(', ')||'None'}</b></div><div className="property-line"><span>Modifier</span><b>{saved.run.commands[0].spec.modifier}</b></div>
+    {defender?<><div className="property-line"><span>Opponent dice</span><b>{defender.rolls.join(', ')}</b></div><div className="property-line"><span>Opponent score</span><b>{defender.score}</b></div></>:<div className="property-line"><span>Goal</span><b>{saved.mechanic.mode==='count_successes'?'≥':saved.mechanic.goal} {saved.run.commands[0].spec.target.value}</b></div>}
+    {saved.bindingAudit&&<div className="binding-audit" aria-label="Stat contributions"><p className="hint">Fixed modifier: {saved.mechanic.modifier}</p>{saved.bindingAudit.contributions.map((c,i)=><p className="hint" key={i}>{c.sourceName} / {c.statName}: ({c.base} base + {c.equipment} equipment) × {c.multiplier} = {c.amount} → {{modifier:'result modifier',target:'target number',count:'dice count',defenderModifier:'opponent modifier'}[c.applyTo]}</p>)}</div>}
+    {roll.audit.advanced&&<details><summary>Advanced outcome audit</summary><AdvancedAuditView audit={roll.audit.advanced}/></details>}
+    <p className="hint">Seed {saved.run.seed} · Board: {saved.input.board.name}</p>
+   </details>
+   <div className="button-pair"><Action className="mechanic-result-icon-action" ariaLabel="Repeat saved test" title="Repeat saved test" disabled={busy} onClick={()=>test(saved)}><RotateCcw size={18}/></Action><Action className="mechanic-result-icon-action" ariaLabel="Export test run" title="Export test run" onClick={()=>downloadRun(saved)}><Download size={18}/></Action><AccountSaveAction compactIconOnly itemType="check_run" name={`${saved.mechanic.name} · test ${saved.run.seed}`} payload={saved as unknown as Record<string,unknown>}/></div>
   </section>}
   <p className="hint">Checks use saved profiles or live units and their equipment bonuses.</p>
   </div><div className="authoring-actions">{message&&<p className="hint" role="status">{message}</p>}<FormError message={error} attempt={saveAttempt}/>  <div className="button-pair"><Action disabled={busy||!advancedInputValid} onClick={save}><Save size={14}/>Save mechanic</Action><Action disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setSandboxState({actor:Object.fromEntries(actorStatNames.map(stat=>[stat.id,stat.value])),target:Object.fromEntries(targetStatNames.map(stat=>[stat.id,stat.value]))});setElapsedTicks(0);setDistribution(null);}}>New mechanic</Action></div>
@@ -195,7 +211,48 @@ function ReadableStatuses({ value }: { value: unknown }) {
  return <div><div className="section-label">STATUSES</div>{(['actor','target'] as const).map(side=>{const values=statuses[side]&&typeof statuses[side]==='object'?statuses[side] as Record<string, unknown>:{};return Object.entries(values).map(([key,status])=>{const record=status&&typeof status==='object'?status as Record<string, unknown>:{};return <div className="property-line" key={`${side}-${key}`}><span>{side} · {key}</span><b>{String(record.stacks??0)} stacks · {record.remaining===null?'unlimited':`${String(record.remaining)} ticks`}</b></div>;});})}</div>;
 }
 
-function DistributionView({ result }: { result: DistributionResult }) {
- const entries=Object.entries(result.histogram).sort((a,b)=>Number(a[0])-Number(b[0]));
- return <div className="mechanic-result" aria-label="Dice distribution result"><div className="property-line"><span>Trials</span><b>{result.trials}</b></div><div className="property-line"><span>Success rate</span><b>{(result.successRate*100).toFixed(1)}%</b></div><div className="property-line"><span>Mean score</span><b>{result.meanScore}</b></div><div className="property-line"><span>Critical count</span><b>{result.criticalCount}</b></div><table className="compact-table"><thead><tr><th>Score</th><th>Count</th></tr></thead><tbody>{entries.map(([score,count])=><tr key={score}><td>{score}</td><td>{count}</td></tr>)}</tbody></table></div>;
+function exactSingleDieSuccessRate(mechanic:Mechanic):number|null {
+ if(mechanic.mode!=='sum'||mechanic.count!==1||mechanic.goal==='opposed'||mechanic.rerollOnes||mechanic.explodeMax||mechanic.advanced?.faces||mechanic.advanced?.reroll||mechanic.advanced?.explode||mechanic.advanced?.selection)return null;
+ const natural=Boolean(mechanic.autoFailLowest||mechanic.autoPassHighest);
+ let successes=0;
+ for(let face=1;face<=mechanic.sides;face+=1){
+  const passed=natural&&mechanic.autoFailLowest&&face===1?false:natural&&mechanic.autoPassHighest&&face===mechanic.sides?true:compareNumber(face+mechanic.modifier,mechanic.goal,mechanic.target);
+  if(passed)successes+=1;
+ }
+ return successes/mechanic.sides;
+}
+
+function compareNumber(score:number,op:Comparison,target:number):boolean {
+ return op==='>='?score>=target:op==='>'?score>target:op==='<='?score<=target:op==='<'?score<target:op==='=='?score===target:score!==target;
+}
+
+function explainCheckResult(mechanic:Mechanic,roll:CheckResult,defender:{score:number;rolls:number[]}|undefined,spec:unknown):string {
+ const natural=(spec&&typeof spec==='object'?(spec as {natural?:{fail?:number;success?:number}}).natural:undefined);
+ const audit=roll.audit as Record<string,unknown>,advanced=audit.advanced&&typeof audit.advanced==='object'?audit.advanced as Record<string,unknown>:undefined;
+ const original=Array.isArray(audit.original)?audit.original:Array.isArray(advanced?.original)?advanced.original:undefined;
+ const face=original?.[0];
+ if(advanced?.naturalOverride==='automatic failure'||(natural?.fail!==undefined&&face===natural.fail))return `The natural ${face} is set to fail automatically, so this check fails regardless of its total.`;
+ if(advanced?.naturalOverride==='automatic success'||(natural?.success!==undefined&&face===natural.success))return `The natural ${face} is set to pass automatically, so this check succeeds regardless of its total.`;
+ if(mechanic.mode==='count_successes')return `The dice produced ${roll.score} successes; this check needs ${mechanic.target}. It ${roll.success?'passes':'does not pass'}.`;
+ if(defender)return `Your score is ${roll.score}; the opponent's score is ${defender.score}. ${roll.success?'You win this opposed check.':'You do not win this opposed check.'}${roll.score===defender.score?` The tie goes to the ${mechanic.ties==='attacker'?'acting unit':'opponent'}.`:''}`;
+ const goal=mechanic.goal==='>='?`at least ${mechanic.target}`:mechanic.goal==='>'?`more than ${mechanic.target}`:mechanic.goal==='<='?`at most ${mechanic.target}`:mechanic.goal==='<'?`less than ${mechanic.target}`:mechanic.goal==='=='?`exactly ${mechanic.target}`:`anything except ${mechanic.target}`;
+ return `Your total is ${roll.score}. The target is ${goal}, so this check ${roll.success?'passes':'does not pass'}.`;
+}
+
+function DistributionView({ result,exactSuccessRate }: { result: DistributionResult; exactSuccessRate:number|null }) {
+ const entries=Object.entries(result.histogram).sort((a,b)=>Number(b[1])-Number(a[1])||Number(a[0])-Number(b[0]));
+ const shown=entries.slice(0,12),omitted=entries.length-shown.length;
+ const standardDeviation=Math.sqrt(entries.reduce((sum,[score,count])=>sum+(Number(score)-result.meanScore)**2*Number(count),0)/result.trials);
+ const common=entries[0];
+ return <div className="distribution-summary" aria-label="Dice distribution result" role="status">
+  <div className="section-label">WHAT THESE RUNS SUGGEST</div>
+  <p><b>Success chance (estimate): {(result.successRate*100).toFixed(1)}%</b> — {result.successes} of {result.trials} runs passed.</p>
+  {exactSuccessRate!==null&&<p><b>Exact chance for this simple one-die check: {(exactSuccessRate*100).toFixed(1)}%.</b> The sample can land a little above or below that.</p>}
+  <div className="distribution-metrics"><div><small>Average score (expected result)</small><b>{result.meanScore.toFixed(1)}</b></div>{common&&<div><small>Most common score (mode)</small><b>{common[0]} · {common[1]} runs</b></div>}<div><small>Typical score spread</small><b>about ±{standardDeviation.toFixed(1)}</b></div>{result.criticalCount>0&&<div><small>Critical outcomes</small><b>{result.criticalCount} · {(result.criticalCount/result.trials*100).toFixed(1)}%</b></div>}</div>
+  <p className="hint">Average is the mean across all runs. The mode is the single score seen most often. “±” is standard deviation: a rough measure of how spread out scores are, not a guaranteed minimum or maximum.</p>
+  <details className="distribution-score-list"><summary>Most common results ({entries.length} distinct scores)</summary>
+   <table className="compact-table"><thead><tr><th>Score</th><th>Runs</th><th>Share</th></tr></thead><tbody>{shown.map(([score,count])=><tr key={score}><td>{score}</td><td>{count}</td><td>{(Number(count)/result.trials*100).toFixed(1)}%</td></tr>)}</tbody></table>
+   {omitted>0&&<small className="hint">Showing the 12 most common scores; {omitted} less-common score values omitted.</small>}
+  </details>
+ </div>;
 }

@@ -453,6 +453,14 @@ def resolve_advanced(spec: dict[str, Any], *, rng: random.Random, sandbox_state:
     else:
         success = compare(score, target["op"], target["value"])
         margin = target["value"] - score if target["op"] in {"<", "<="} else score - target["value"]
+    natural = numeric.get("natural")
+    natural_override = None
+    if natural and original[0] == natural.get("fail"):
+        success = False
+        natural_override = "automatic failure"
+    elif natural and original[0] == natural.get("success"):
+        success = True
+        natural_override = "automatic success"
     critical_spec = advanced.get("critical")
     critical = False
     if critical_spec:
@@ -491,7 +499,8 @@ def resolve_advanced(spec: dict[str, Any], *, rng: random.Random, sandbox_state:
                       "statuses": statuses, "ruleResults": rule_results,
                       "original": original, "afterFaceEffects": final_values, "selected": selected,
                       "rerolls": reroll_audit, "explosions": explosion_audit, "canceled": canceled,
-                      "generatedDice": generated, "expiredStatuses": expired_statuses}
+                      "generatedDice": generated, "expiredStatuses": expired_statuses,
+                      "naturalOverride": natural_override}
     audit: dict[str, Any] = {"mode": numeric["mode"], "target": target, "original": original,
                              "after_face_rerolls": final_values, "kept": selected, "score": score,
                              "advanced": audit_advanced}

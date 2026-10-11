@@ -15,7 +15,29 @@ def numeric(mode="sum", count=1, sides=6, target=1):
             "effects": {"reroll_ones": False, "explode_max": False}}
 
 
+def input_snapshot():
+    board = {'schema': 'nexus.board', 'version': 1, 'id': 'b', 'name': 'Board',
+             'width': 10, 'depth': 10, 'structures': [], 'elements': [], 'markers': []}
+    scene = {'schema': 'wargame.scene', 'version': 1, 'unit_system': 'inches',
+             'handedness': 'right', 'up_axis': 'z',
+             'dimensions': {'width': 10, 'depth': 10, 'height': 12},
+             'terrain': [], 'units': [], 'spawn_zones': [], 'objectives': []}
+    return {'schema': 'nexus.simulation_input', 'version': 1, 'board': board, 'scene': scene}
+
+
 class AdvancedResolutionTests(unittest.TestCase):
+    def test_natural_faces_override_even_when_advanced_rules_are_enabled(self):
+        spec = numeric(count=1, sides=20, target=15)
+        spec['dice']['mode'] = 'single'
+        spec['natural'] = {'fail': 1, 'success': 20}
+        spec['advanced'] = {'critical': {'basis': 'total', 'op': '>=', 'value': 100}}
+        failed = handle('check', {'input': input_snapshot(), 'spec': spec, 'seed': 1, 'manualRolls': [1]})['result']
+        passed = handle('check', {'input': input_snapshot(), 'spec': spec, 'seed': 1, 'manualRolls': [20]})['result']
+        self.assertFalse(failed['success'])
+        self.assertTrue(passed['success'])
+        self.assertEqual(failed['audit']['advanced']['naturalOverride'], 'automatic failure')
+        self.assertEqual(passed['audit']['advanced']['naturalOverride'], 'automatic success')
+
     def test_selection_limit_matches_authoring_contract(self):
         spec = numeric(count=2)
         spec["advanced"] = {"faces": [1, 1], "selection": {"mode": "keep_highest", "count": 200}}

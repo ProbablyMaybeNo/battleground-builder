@@ -5,13 +5,14 @@ export type Comparison='>='|'>'|'=='|'<='|'<'|'!=';
 export interface Mechanic {
  schema:'nexus.mechanic';version:1;id:string;name:string;
  sides:number;count:number;mode:'sum'|'keep_highest'|'keep_lowest'|'count_successes';
- modifier:number;goal:Comparison|'opposed';target:number;poolThreshold:number;
- defenderSides:number;defenderCount:number;defenderModifier:number;ties:'attacker'|'defender';
- rerollOnes:boolean;explodeMax:boolean;
+	modifier:number;goal:Comparison|'opposed';target:number;poolThreshold:number;
+	defenderSides:number;defenderCount:number;defenderModifier:number;ties:'attacker'|'defender';
+	rerollOnes:boolean;explodeMax:boolean;
+	autoFailLowest?:boolean;autoPassHighest?:boolean;
  bindings?:StatBinding[];
  advanced?:AdvancedCheck;
 }
-export const defaultMechanic=():Mechanic=>({schema:'nexus.mechanic',version:1,id:crypto.randomUUID(),name:'My check',sides:6,count:1,mode:'sum',modifier:0,goal:'>=',target:4,poolThreshold:4,defenderSides:6,defenderCount:1,defenderModifier:0,ties:'defender',rerollOnes:false,explodeMax:false});
+export const defaultMechanic=():Mechanic=>({schema:'nexus.mechanic',version:1,id:crypto.randomUUID(),name:'My check',sides:6,count:1,mode:'sum',modifier:0,goal:'>=',target:4,poolThreshold:4,defenderSides:6,defenderCount:1,defenderModifier:0,ties:'defender',rerollOnes:false,explodeMax:false,autoFailLowest:false,autoPassHighest:false});
 
 /** Stable, hand-checkable examples used by the authoring sandbox and documentation. */
 export function referenceMechanics():Mechanic[] {
@@ -42,10 +43,14 @@ export function referenceMechanics():Mechanic[] {
 export function mechanicSpec(m:Mechanic) {
  if(m.bindings?.length)throw Error('Resolve unit stat bindings before running this check.');
  if(m.mode==='count_successes'&&m.goal!=='>=')throw Error('Success pools currently require an at-least goal.');
- const advanced=m.advanced&&Object.keys(m.advanced).length>0?validateAdvanced(m.advanced):undefined;
- if(advanced?.defender&&m.goal!=='opposed')throw Error('Independent defender dice require an opposed check.');
- return {dice:{mode:m.mode,count:m.count,sides:m.sides},modifier:m.mode==='count_successes'?0:m.modifier,
-  target:{op:m.mode==='count_successes'?'>=':m.goal==='opposed'?'>=':m.goal,value:m.target},
+	const advanced=m.advanced&&Object.keys(m.advanced).length>0?validateAdvanced(m.advanced):undefined;
+	if(advanced?.defender&&m.goal!=='opposed')throw Error('Independent defender dice require an opposed check.');
+	const naturalEnabled=Boolean(m.autoFailLowest||m.autoPassHighest);
+	if(naturalEnabled&&(m.mode!=='sum'||m.count!==1||m.goal==='opposed'||advanced?.faces))throw Error('Automatic lowest/highest face rules require one standard die and a non-opposed check.');
+	const natural=naturalEnabled?{...(m.autoFailLowest?{fail:1}:{}),...(m.autoPassHighest?{success:m.sides}:{})}:undefined;
+	return {dice:{mode:naturalEnabled?'single':m.mode,count:m.count,sides:m.sides},modifier:m.mode==='count_successes'?0:m.modifier,
+	 target:{op:m.mode==='count_successes'?'>=':m.goal==='opposed'?'>=':m.goal,value:m.target},
+	 ...(natural?{natural}:{}),
   ...(m.mode==='count_successes'?{success_pool:{threshold:m.poolThreshold,required:m.target}}:{}),
   effects:{reroll_ones:m.rerollOnes,explode_max:m.explodeMax},
   ...(m.goal==='opposed'?{opposed:{ties:m.ties,defender:{dice:{mode:'sum',count:m.defenderCount,sides:m.defenderSides},modifier:m.defenderModifier,target:{op:'>=',value:0}}}}:{}),

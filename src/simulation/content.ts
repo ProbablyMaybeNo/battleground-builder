@@ -320,6 +320,10 @@ function parseMechanic(value: unknown, path: string, statDefinitions: Map<string
  if (ties !== 'attacker' && ties !== 'defender') fail('invalid_value', `${path}.ties`, 'expected attacker or defender');
  if (typeof object.rerollOnes !== 'boolean') fail('invalid_value', `${path}.rerollOnes`, 'expected a boolean');
  if (typeof object.explodeMax !== 'boolean') fail('invalid_value', `${path}.explodeMax`, 'expected a boolean');
+ const autoFailLowest = object.autoFailLowest === undefined ? false : object.autoFailLowest;
+ const autoPassHighest = object.autoPassHighest === undefined ? false : object.autoPassHighest;
+ if (typeof autoFailLowest !== 'boolean') fail('invalid_value', `${path}.autoFailLowest`, 'expected a boolean');
+ if (typeof autoPassHighest !== 'boolean') fail('invalid_value', `${path}.autoPassHighest`, 'expected a boolean');
  let bindings: StatBinding[] | undefined;
  if (object.bindings !== undefined) {
   bindings = arrayAt(object.bindings, `${path}.bindings`).map((rawBinding, index) => {
@@ -361,7 +365,8 @@ function parseMechanic(value: unknown, path: string, statDefinitions: Map<string
   if (!Number.isInteger(poolThreshold) || poolThreshold < 1) fail('invalid_value', `${path}.poolThreshold`, 'expected a whole number greater than or equal to 1');
   if (mode === 'count_successes' && poolThreshold > sides) fail('invalid_range', `${path}.poolThreshold`, `cannot exceed dice sides ${sides}`);
  }
- return {schema: 'nexus.mechanic', version: 1, id, name, sides, count, mode, modifier: mode === 'count_successes' ? 0 : modifier, goal, target, poolThreshold, defenderSides, defenderCount, defenderModifier, ties, rerollOnes: object.rerollOnes, explodeMax: object.explodeMax, ...(bindings === undefined ? {} : {bindings}), ...(advanced === undefined ? {} : {advanced})};
+ if ((autoFailLowest || autoPassHighest) && (mode !== 'sum' || count !== 1 || goal === 'opposed' || advanced?.faces)) fail('invalid_value', path, 'automatic lowest/highest face rules require one standard die on a non-opposed check');
+ return {schema: 'nexus.mechanic', version: 1, id, name, sides, count, mode, modifier: mode === 'count_successes' ? 0 : modifier, goal, target, poolThreshold, defenderSides, defenderCount, defenderModifier, ties, rerollOnes: object.rerollOnes, explodeMax: object.explodeMax, ...(object.autoFailLowest === undefined ? {} : {autoFailLowest}), ...(object.autoPassHighest === undefined ? {} : {autoPassHighest}), ...(bindings === undefined ? {} : {bindings}), ...(advanced === undefined ? {} : {advanced})};
 }
 
 function parseWeapon(value: unknown, path: string, statDefinitions: Map<string, StatDefinition>): WeaponDefinition {
