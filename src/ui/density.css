@@ -10,11 +10,18 @@
 .app.app .dense-library h3 { color:var(--interest); margin:0; font-size:14px; }
 .app.app .dense-library h3 small { color:#fff; margin-left:6px; }
 .app.app .dense-library .entity-list { display:block; max-height:none; padding:0; border:0; }
-.app.app .compact-library-row { display:grid; grid-template-columns:minmax(0,1fr) auto 32px 32px; align-items:center; gap:6px; min-height:39px; border-bottom:1px solid #263440; padding:2px 0; }
+.app.app .compact-library-row { display:grid; grid-template-columns:minmax(0,1fr) auto 32px 32px 32px; align-items:center; gap:6px; min-height:39px; border-bottom:1px solid #263440; padding:2px 0; }
 .app.app .compact-library-row.active { border-left:2px solid var(--blue); padding-left:6px; }
 .app.app .compact-library-name { text-align:left; color:#fff !important; background:#000; border:0; font:inherit; line-height:1.45; overflow-wrap:anywhere; padding:5px 4px; min-width:0; min-height:32px; }
 .app.app .compact-library-summary { color:#fff; font-size:12px; overflow-wrap:anywhere; max-width:100px; }
 .app.app .compact-library-row .icon-button { width:32px; height:32px; min-height:32px; padding:5px; }
+.app.app .compact-library-row .account-save-icon { width:32px; height:32px; min-height:32px; padding:5px; color:#6ee7a8; }
+.app.app .compact-library-row .account-save-icon svg { color:currentColor; }
+.app.app .mechanic-result > .button-pair { justify-content:flex-start; gap:8px; }
+.app.app .mechanic-result > .button-pair > .mechanic-result-icon-action,
+.app.app .mechanic-result > .button-pair > .account-save-control { flex:0 0 42px; width:42px; min-width:42px; }
+.app.app .mechanic-result > .button-pair > .mechanic-result-icon-action,
+.app.app .mechanic-result > .button-pair .compact-account-save .account-save-icon { display:inline-flex; align-items:center; justify-content:center; width:42px; min-width:42px; height:42px; min-height:42px; padding:8px; }
 .app.app .library-preview { border:1px solid var(--blue); padding:8px; margin-top:14px; }
 .app.app .library-preview h4 { margin:0 0 6px; color:var(--interest); overflow-wrap:anywhere; }
 .app.app .property-line { padding:4px 0; min-height:0; gap:10px; border:0; border-bottom:1px solid #263440; background:#000; }
@@ -60,8 +67,13 @@
  .app.app .terminal-readouts { display:none; }
 }
 @media(pointer:coarse) {
- .app.app .compact-library-row { min-height:46px; grid-template-columns:minmax(0,1fr) auto 44px 44px; }
+ .app.app .compact-library-row { min-height:46px; grid-template-columns:minmax(0,1fr) auto 44px 44px 44px; }
  .app.app .compact-library-row .icon-button { width:44px; height:44px; }
+ .app.app .compact-library-row .account-save-icon { width:44px; height:44px; min-height:44px; }
+ .app.app .mechanic-result > .button-pair > .mechanic-result-icon-action,
+ .app.app .mechanic-result > .button-pair > .account-save-control { flex-basis:44px; width:44px; min-width:44px; }
+ .app.app .mechanic-result > .button-pair > .mechanic-result-icon-action,
+ .app.app .mechanic-result > .button-pair .compact-account-save .account-save-icon { width:44px; min-width:44px; height:44px; min-height:44px; }
 }
 .app.app .authoring-dialog { height:fit-content; }
 .app.app .property-line { margin:2px 0; }

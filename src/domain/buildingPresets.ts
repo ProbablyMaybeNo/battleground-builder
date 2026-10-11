@@ -9,7 +9,7 @@ export const buildingPresets: BuildingPreset[] = [
   { id: 'basic', name: 'Building Basic', width: 6, depth: 6, floors: 1, summary: '6 × 6 · 1 door + 2 windows per side' },
   { id: 'large', name: 'Building Large', width: 12, depth: 12, floors: 1, summary: '12 × 12 · 2 doors + 4 windows per side' },
   { id: 'l-shape', name: 'L-Shape', width: 8, depth: 8, floors: 1, summary: '8 × 8 footprint · 2 doors + 5 windows' },
-  { id: 'tall', name: 'Tall Building', width: 10, depth: 10, floors: 2, summary: '10 × 10 · 2 stories · access points + windows' },
+  { id: 'tall', name: 'Tall Building', width: 10, depth: 10, floors: 2, summary: '10 × 10 · 2 stories · internal stair access + windows' },
 ];
 
 export function getBuildingPreset(id: BuildingPresetId) {
@@ -59,18 +59,27 @@ export function createBuildingPresetPlan(board: Board, id: BuildingPresetId, rec
     add('doorway', 'north', 2.5); add('doorway', 'west', 6.5);
     add('window', 'north', 6.5); add('window', 'east', 1.5); add('window', 'west', 1.5); add('window', 'west', 3.5); add('window', 'south', 1.5);
   } else {
-    add('doorway', 'south', 5); add('window', 'north', 2.5); add('window', 'north', 7.5); add('access', 'west', 5);
+    add('doorway', 'south', 5); add('window', 'north', 2.5); add('window', 'north', 7.5);
   }
-  // Upper stories only receive exterior windows and one access point each.
+  // Upper stories get exterior windows only; none should have doors opening outside.
   for (let floor = 2; floor <= stories; floor += 1) {
     if (id === 'large') {
       for (const side of ['north', 'east', 'south', 'west'] as const) for (const along of [1, 5, 7, 11]) add('window', side, along, floor);
-      add('access', 'east', 6, floor);
     } else if (id === 'l-shape') {
-      add('window', 'north', 6.5, floor); add('window', 'east', 1.5, floor); add('window', 'west', 1.5, floor); add('window', 'west', 3.5, floor); add('window', 'south', 1.5, floor); add('access', 'north', 4.5, floor);
+      add('window', 'north', 6.5, floor); add('window', 'east', 1.5, floor); add('window', 'west', 1.5, floor); add('window', 'west', 3.5, floor); add('window', 'south', 1.5, floor);
+    } else if (id === 'basic') {
+      for (const side of ['north', 'east', 'south', 'west'] as const) { add('window', side, 1.5, floor); add('window', side, 4.5, floor); }
     } else {
       for (const side of ['north', 'east', 'south', 'west'] as const) { add('window', side, 2.5, floor); add('window', side, 7.5, floor); }
-      add('access', 'east', 5, floor);
+    }
+  }
+  // A vertically aligned interior access marker on every story connects the
+  // floors without creating doors or ladders on the building's exterior.
+  if (stories > 1) {
+    const [x, y] = id === 'l-shape' ? [1.5, 5.5] : id === 'large' ? [6, 6] : id === 'tall' ? [5, 5] : [3, 3];
+    for (let floor = 1; floor <= stories; floor += 1) {
+      const index = elements.length;
+      elements.push({ id: preview ? `preview-${id}-${index}` : uid(), name: 'Internal access point', type: 'access', parentId: structure.id, x, y, side: 'north', floor, width: 0.75, placement: 'interior' });
     }
   }
   return { structure, elements };

@@ -28,8 +28,8 @@ export function Toggle({label,checked,onChange,detail}:{label:string;checked:boo
 function actionText(children:ReactNode):string {
   return Children.toArray(children).map(child=>typeof child==='string'||typeof child==='number'?String(child):isValidElement<{children?:ReactNode}>(child)?actionText(child.props.children):'').join(' ').trim();
 }
-export function Action({children,onClick,disabled=false,title,className='',tone}:{children:ReactNode;onClick:()=>void;disabled?:boolean;title?:string;className?:string;tone?:'positive'|'negative'|'neutral'}){
+export function Action({children,onClick,disabled=false,title,className='',tone,ariaLabel}:{children:ReactNode;onClick:()=>void;disabled?:boolean;title?:string;className?:string;tone?:'positive'|'negative'|'neutral';ariaLabel?:string}){
   const label=actionText(children);
   const intent=tone??(/\b(danger|dismiss-action)\b/.test(className)||/^(close|remove|delete|cancel|clear|discard|stop|pause|skip|leave|return)\b/i.test(label)?'negative':/^(save|complete|check|confirm|apply|accept|finish|start|begin|resume|run|test|roll|resolve|end|create)\b/i.test(label)?'positive':'neutral');
-  return <button data-tone={intent} className={`action ${className}`} onClick={onClick} disabled={disabled} title={title}>{children}</button>;
+  return <button data-tone={intent} className={`action ${className}`} onClick={onClick} disabled={disabled} title={title} aria-label={ariaLabel}>{children}</button>;
 }

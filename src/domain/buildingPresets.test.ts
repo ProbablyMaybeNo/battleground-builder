@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyBoard, exteriorEdges } from './model';
+import { emptyBoard, elementFits, exteriorEdges } from './model';
 import { buildingPresetRectAt, buildingPresets, createBuildingPresetPlan } from './buildingPresets';
 
 describe('building templates', () => {
@@ -28,6 +28,8 @@ describe('building templates', () => {
     expect(plan.elements.filter(e => e.type === 'window' && e.floor === 1)).toHaveLength(2);
     expect(plan.elements.filter(e => e.type === 'window' && e.floor === 2)).toHaveLength(8);
     expect(plan.elements.filter(e => e.type === 'access').map(e => e.floor)).toEqual([1, 2]);
+    expect(plan.elements.filter(e => e.type === 'access').every(e => e.placement === 'interior')).toBe(true);
+    expect(plan.elements.filter(e => e.type === 'doorway' && e.floor > 1)).toHaveLength(0);
   });
   it('supports multiple stories, validates story counts, and centers/clamps previews', () => {
     const board = emptyBoard(20, 18);
@@ -35,7 +37,17 @@ describe('building templates', () => {
     expect(buildingPresetRectAt(board, 'large', 0, 0)).toEqual({ x: 0, y: 0, w: 12, d: 12 });
     expect(() => buildingPresetRectAt(emptyBoard(8, 8), 'large', 4, 4)).toThrow('at least 12 × 12');
     expect(() => createBuildingPresetPlan(board, 'basic', { x: 1, y: 1, w: 6, d: 6 }, false, 0)).toThrow('between 1 and 12');
-    expect(createBuildingPresetPlan(board, 'large', { x: 1, y: 1, w: 12, d: 12 }, false, 3).elements.filter(e => e.type === 'access')).toHaveLength(2);
+    const multiStoryPlans = (['basic', 'large', 'l-shape', 'tall'] as const).map(id => {
+      const preset = buildingPresets.find(item => item.id === id)!;
+      return createBuildingPresetPlan(board, id, { x: 1, y: 1, w: preset.width, d: preset.depth }, false, 3);
+    });
+    for (const plan of multiStoryPlans) {
+      const access = plan.elements.filter(e => e.type === 'access');
+      expect(access.map(e => e.floor)).toEqual([1, 2, 3]);
+      expect(access.every(e => e.placement === 'interior' && e.x === access[0].x && e.y === access[0].y)).toBe(true);
+      expect(access.every(e => elementFits(plan.structure, e))).toBe(true);
+      expect(plan.elements.filter(e => e.type === 'doorway' && e.floor > 1)).toHaveLength(0);
+    }
     expect(buildingPresets).toHaveLength(4);
   });
 });

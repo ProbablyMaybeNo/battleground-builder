@@ -321,7 +321,7 @@ function LibrarySection({ hidden, label, entries, filterText = '', selected, bus
       {visibleEntries.map(entry => <div className={`compact-library-row ${entry.id === selected && !simple ? 'active' : ''}`} key={entry.id}>
         <button className="compact-library-name" type="button" aria-label={entry.name} aria-pressed={simple ? undefined : entry.id === selected} onClick={() => simple ? onEdit(entry.id) : onSelect(entry.id === selected ? '' : entry.id)}>{entry.name}</button>
         <span className="compact-library-summary">{summary(entry)}</span>
-        <AccountSaveAction itemType={{Stats:'stat',Factions:'faction',Units:'unit',Teams:'team',Equipment:'equipment'}[label] as 'stat'|'faction'|'unit'|'team'|'equipment'} name={entry.name} payload={entry as unknown as Record<string,unknown>}/>
+        <AccountSaveAction compactIconOnly itemType={{Stats:'stat',Factions:'faction',Units:'unit',Teams:'team',Equipment:'equipment'}[label] as 'stat'|'faction'|'unit'|'team'|'equipment'} name={entry.name} payload={entry as unknown as Record<string,unknown>}/>
         <button className="icon-button" type="button" title={`Edit ${entry.name}`} aria-label={`Edit ${entry.name}`} disabled={busy} onClick={() => onEdit(entry.id)}><Pencil size={15}/></button>
         <button className="icon-button" type="button" data-tone="negative" title={`Delete ${entry.name}`} aria-label={`Delete ${entry.name}`} disabled={busy} onClick={() => onRemove(entry.id)}><Trash2 size={15}/></button>
       </div>)}

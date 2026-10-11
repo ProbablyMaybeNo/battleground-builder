@@ -52,8 +52,9 @@ export const BuildingPreview = memo(function BuildingPreview({ plan, board, inva
 export const ElementMesh = memo(function ElementMesh({ element: e, parent, selected, offset = [0,0], preview = false, invalid = false, openings = [], base=0 }: { base?:number; openings?: Element[]; element: Element; parent: Structure; selected: boolean; offset?: number[]; preview?: boolean; invalid?: boolean }) {
   const horizontal = e.side === 'north' || e.side === 'south';
   const floorHeight = parent.height / parent.floors;
+  const internalAccess = e.type === 'access' && e.placement === 'interior';
   const h = e.type === 'window' ? Math.min(0.65, floorHeight * 0.3) : e.type === 'wall' ? Math.min(2.7, floorHeight * 0.9) : Math.min(1.6, floorHeight * 0.8);
-  const elevation = (e.floor - 1) * floorHeight + (e.type === 'window' ? floorHeight * 0.55 : h / 2);
+  const elevation = (e.floor - 1) * floorHeight + (internalAccess ? 0 : e.type === 'window' ? floorHeight * 0.55 : h / 2);
   const outward = e.placement === 'interior' ? 0 : 0.065;
   const color = invalid ? '#ff604e' : selected ? '#ffe5a0' : e.type === 'doorway' ? '#83dde2' : e.type === 'window' ? '#82bfcf' : e.type === 'wall' ? '#bfca99' : '#ff9b70';
   // Split an interior wall around its attached openings rather than hiding them inside a solid cuboid.
@@ -65,7 +66,13 @@ export const ElementMesh = memo(function ElementMesh({ element: e, parent, selec
     if(end<e.width/2)wallPieces.push({along:(end+e.width/2)/2,bottom:0,width:e.width/2-end,height:h});
   }
   return <group position={[parent.x + e.x + offset[0] + (e.side === 'east' ? outward : e.side === 'west' ? -outward : 0), elevation + 0.05+base, parent.y + e.y + offset[1] + (e.side === 'south' ? outward : e.side === 'north' ? -outward : 0)]}>
-    {e.type==='wall'&&openings.length?wallPieces.map((p,i)=><mesh key={i} position={[horizontal?p.along:0,p.bottom+p.height/2-h/2,horizontal?0:p.along]} userData={{entityId:e.id}}><boxGeometry args={horizontal?[p.width,p.height,.22]:[.22,p.height,p.width]}/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={.08}/><Edges color={color}/></mesh>):<mesh userData={preview ? {} : { entityId: e.id }}>
+    {internalAccess ? <>
+      <mesh position={[0,0.05,0]} userData={preview ? {} : { entityId: e.id }}><boxGeometry args={[e.width,0.08,e.width]}/><meshStandardMaterial color="#0b1c22" emissive={color} emissiveIntensity={0.12} transparent={preview} opacity={preview ? 0.65 : 1}/><Edges color={color}/></mesh>
+      {e.floor < parent.floors && <group>
+        {[-0.27,0.27].map(x=><mesh key={`rail-${x}`} position={[x,floorHeight/2,0]} userData={preview ? {} : { entityId: e.id }}><boxGeometry args={[0.055,floorHeight-0.12,0.055]}/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.08} transparent={preview} opacity={preview ? 0.65 : 1}/><Edges color={color}/></mesh>)}
+        {Array.from({length:Math.max(2,Math.floor(floorHeight/0.35))},(_,i)=>{const y=0.16+i*(floorHeight-0.32)/Math.max(1,Math.floor(floorHeight/0.35)-1);return <mesh key={`rung-${i}`} position={[0,y,0]} userData={preview ? {} : { entityId: e.id }}><boxGeometry args={[0.58,0.045,0.055]}/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.08} transparent={preview} opacity={preview ? 0.65 : 1}/><Edges color={color}/></mesh>;})}
+      </group>}
+    </> : e.type==='wall'&&openings.length?wallPieces.map((p,i)=><mesh key={i} position={[horizontal?p.along:0,p.bottom+p.height/2-h/2,horizontal?0:p.along]} userData={{entityId:e.id}}><boxGeometry args={horizontal?[p.width,p.height,.22]:[.22,p.height,p.width]}/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={.08}/><Edges color={color}/></mesh>):<mesh userData={preview ? {} : { entityId: e.id }}>
       <boxGeometry args={horizontal ? [e.width, h, e.type === 'wall' ? 0.22 : e.wallId ? 0.30 : 0.14] : [e.type === 'wall' ? 0.22 : e.wallId ? 0.30 : 0.14, h, e.width]} />
       <meshStandardMaterial transparent={preview} opacity={preview ? .55 : 1} color={e.type === 'doorway'&&!preview ? '#0b1c22' : color} emissive={color} emissiveIntensity={e.type === 'window' ? 0.4 : 0.08} />
       <Edges color={color} />

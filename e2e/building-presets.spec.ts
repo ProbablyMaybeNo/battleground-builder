@@ -41,5 +41,9 @@ test('pre-built buildings preview and place complete templates with story contro
   expect(data.structures[1]).toMatchObject({ floors: 3, height: 9, parts: [{ x: 0, y: 0, w: 8, d: 3 }, { x: 0, y: 3, w: 3, d: 5 }] });
   expect(data.elements.filter((e: { parentId: string; type: string }) => e.parentId === data.structures[1].id && e.type === 'doorway')).toHaveLength(2);
   expect(data.elements.filter((e: { parentId: string; type: string }) => e.parentId === data.structures[1].id && e.type === 'window')).toHaveLength(15);
-  expect(data.elements.filter((e: { floor: number; parentId: string; type: string }) => e.parentId === data.structures[1].id && e.type === 'access').map((e: { floor: number }) => e.floor)).toEqual([2, 3]);
+  const upperDoors = data.elements.filter((e: { floor: number; parentId: string; type: string }) => e.parentId === data.structures[1].id && e.type === 'doorway' && e.floor > 1);
+  expect(upperDoors).toHaveLength(0);
+  const access = data.elements.filter((e: { floor: number; parentId: string; placement: string; type: string }) => e.parentId === data.structures[1].id && e.type === 'access');
+  expect(access.map((e: { floor: number }) => e.floor)).toEqual([1, 2, 3]);
+  expect(access.every((e: { x: number; y: number; placement: string }) => e.placement === 'interior' && e.x === access[0].x && e.y === access[0].y)).toBe(true);
 });
