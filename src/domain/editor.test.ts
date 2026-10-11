@@ -99,9 +99,10 @@ it('roundtrips every new terrain category and preserves customized type styles',
  b.types.water.color='#2266ff';expect(parseBoard(JSON.stringify(b))).toEqual(b);
 });
 
-it('places a complete pre-built building and its openings as one undoable edit',()=>{
- state().load(emptyBoard());useEditor.setState({buildPresetStories:1});state().addBuildingPreset('basic',18,18);
+it('places a complete pre-built building and its openings as one undoable edit, then clears the active preview',()=>{
+ state().load(emptyBoard());useEditor.setState({buildPresetStories:1,buildPresetId:'basic'});state().addBuildingPreset('basic',18,18);
  expect(state().board.structures).toHaveLength(1);expect(state().board.elements).toHaveLength(12);expect(state().past).toHaveLength(1);
+ expect(state().buildPresetId).toBeNull();
  state().undo();expect(state().board.structures).toHaveLength(0);expect(state().board.elements).toHaveLength(0);
  state().redo();expect(state().board.structures).toHaveLength(1);expect(state().board.elements).toHaveLength(12);
 });

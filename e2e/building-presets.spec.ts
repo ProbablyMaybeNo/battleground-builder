@@ -28,6 +28,7 @@ test('pre-built buildings preview and place complete templates with story contro
   expect(data.structures[0]).toMatchObject({ name: 'Building Basic 01', floors: 1, parts: [{ x: 0, y: 0, w: 6, d: 6 }] });
   expect(data.elements.filter((element: { type: string }) => element.type === 'doorway')).toHaveLength(4);
   expect(data.elements.filter((element: { type: string }) => element.type === 'window')).toHaveLength(8);
+  await expect(page.getByText('Right-drag to build · Left-drag to orbit', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Toggle Structures panel', exact: true }).click();
   await page.getByRole('combobox', { name: 'Pre-built building' }).selectOption('l-shape');
