@@ -15,15 +15,20 @@
 .app.app .compact-library-name { text-align:left; color:#fff !important; background:#000; border:0; font:inherit; line-height:1.45; overflow-wrap:anywhere; padding:5px 4px; min-width:0; min-height:32px; }
 .app.app .compact-library-summary { color:#fff; font-size:12px; overflow-wrap:anywhere; max-width:100px; }
 .app.app .compact-library-row .icon-button { width:32px; height:32px; min-height:32px; padding:5px; }
-.app.app .compact-library-row .account-save-icon { width:32px; height:32px; min-height:32px; padding:5px; color:#6ee7a8; border-color:transparent; background:transparent; box-shadow:none; }
+.app.app .compact-library-row .account-save-icon { width:32px; height:32px; min-height:32px; padding:5px; color:#39ff14; border-color:transparent; background:transparent; box-shadow:none; }
 .app.app .compact-library-row .account-save-icon:hover:not(:disabled),
-.app.app .mechanic-result > .button-pair .compact-account-save .account-save-icon:hover:not(:disabled) { border-color:transparent; background:transparent; box-shadow:none; color:#8bffc0; }
+.app.app .mechanic-result > .button-pair .compact-account-save .account-save-icon:hover:not(:disabled) { border-color:transparent; background:transparent; box-shadow:none; color:#39ff14; }
 .app.app .compact-library-row .account-save-icon svg { color:currentColor; }
 .app.app .mechanic-result > .button-pair { justify-content:flex-start; gap:8px; }
 .app.app .mechanic-result > .button-pair > .mechanic-result-icon-action,
 .app.app .mechanic-result > .button-pair > .account-save-control { flex:0 0 42px; width:42px; min-width:42px; }
 .app.app .mechanic-result > .button-pair > .mechanic-result-icon-action,
-.app.app .mechanic-result > .button-pair .compact-account-save .account-save-icon { display:inline-flex; align-items:center; justify-content:center; width:42px; min-width:42px; height:42px; min-height:42px; padding:8px; color:#6ee7a8; border-color:transparent; background:transparent; box-shadow:none; }
+.app.app .mechanic-result > .button-pair .compact-account-save .account-save-icon { display:inline-flex; align-items:center; justify-content:center; width:42px; min-width:42px; height:42px; min-height:42px; padding:8px; color:#39ff14; border-color:transparent; background:transparent; box-shadow:none; }
+.app.app .mechanic-result > .button-pair > .mechanic-result-icon-action { color:#39ff14; border-color:transparent; background:transparent; box-shadow:none; }
+.app.app .mechanic-result > .button-pair > .mechanic-result-icon-action:hover:not(:disabled),
+.app.app .mechanic-result > .button-pair > .mechanic-result-icon-action:focus-visible { color:#39ff14; border-color:transparent; background:transparent; box-shadow:none; }
+.app.app .mechanic-result > .button-pair > .mechanic-result-icon-action:focus-visible,
+.app.app .mechanic-result > .button-pair .compact-account-save .account-save-icon:focus-visible { outline:2px solid #39ff14; outline-offset:2px; }
 .app.app .library-preview { border:1px solid var(--blue); padding:8px; margin-top:14px; }
 .app.app .library-preview h4 { margin:0 0 6px; color:var(--interest); overflow-wrap:anywhere; }
 .app.app .property-line { padding:4px 0; min-height:0; gap:10px; border:0; border-bottom:1px solid #263440; background:#000; }
