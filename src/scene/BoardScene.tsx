@@ -16,8 +16,9 @@ import { type Rect, type Structure, inside, makeStructure, placementError, snapE
 import { marqueeIds } from './selection';
 import { Phosphor } from './Phosphor';
 import { gridGeometry, rulerGeometry } from './geometry';
-import { StructureMesh, ElementMesh, MarkerMesh } from './Entities';
-interface Preview { rotation?:Board; rotationTurns?:number; rotationError?:string|null; rect?: Rect; offset?: [number,number]; invalid?: boolean; marquee?: { x: number; y: number; w: number; h: number }; marqueeIds?: string[]; element?: ReturnType<typeof snapElement> }
+import { StructureMesh, ElementMesh, MarkerMesh, BuildingPreview } from './Entities';
+import { buildingPresetRectAt, createBuildingPresetPlan, getBuildingPreset, type BuildingPresetId } from '../domain/buildingPresets';
+interface Preview { rotation?:Board; rotationTurns?:number; rotationError?:string|null; rect?: Rect; building?: ReturnType<typeof createBuildingPresetPlan>; offset?: [number,number]; invalid?: boolean; marquee?: { x: number; y: number; w: number; h: number }; marqueeIds?: string[]; element?: ReturnType<typeof snapElement> }
 interface Drag { pointerId: number; button: number; revision: number; kind: 'rotate' | 'pick' | 'build' | 'move' | 'marquee' | 'place' | 'element'; start: THREE.Vector3; screen: { x: number; y: number }; last: THREE.Vector3; hit: string | null; moved: boolean; shift: boolean; selected: string[] }
 const plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
 function Scene({bridge}:{bridge:NavigationBridge}) {
@@ -74,6 +75,14 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
       const element = state.elementPlacement==='interior' ? interiorElement(parent,p.x-parent.x,p.z-parent.y,state.elementType,state.elementFloor,state.elementSide,state.elementWidth,state.board.grid.snap,state.board.elements,state.selected[0]) : snapElement(parent,p.x-parent.x,p.z-parent.y,state.elementType,state.elementFloor);
       previewSet({element,invalid:!elementFits(parent,element)});
     };
+    const buildingPreview = (id: BuildingPresetId, x: number, y: number) => {
+      const state = useEditor.getState(), preset = getBuildingPreset(id);
+      let rect: Rect, invalid = false;
+      try { rect = buildingPresetRectAt(state.board, id, x, y); }
+      catch { rect = { x: 0, y: 0, w: preset.width, d: preset.depth }; invalid = true; }
+      const plan = createBuildingPresetPlan(state.board, id, rect, true, state.buildPresetStories);
+      previewSet({ building: plan, invalid: invalid || !!placementError(state.board, [plan.structure]) });
+    };
     const hitId = () => { scene.updateMatrixWorld(true); const hits = ray.intersectObjects(scene.children, true); for (const hit of hits) { let obj: THREE.Object3D | null = hit.object; while (obj) { if (obj.userData.entityId) return obj.userData.entityId as string; obj = obj.parent; } } return null; };
     const rect = (a: THREE.Vector3, b: THREE.Vector3): Rect => { const state = useEditor.getState(), snap = state.board.grid.snap;
       const ax = Math.max(0, Math.min(state.board.width - 1, snap ? Math.floor(a.x) : Math.round(a.x * 4) / 4));
@@ -117,7 +126,7 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
         kind = movable && !e.shiftKey ? 'move' : 'marquee';
       }
       drag.current = { pointerId: e.pointerId, button: e.button, revision: state.revision, kind, start: p.clone(), last: p.clone(), screen: { x: e.clientX, y: e.clientY }, moved: false, hit, shift: e.shiftKey, selected: useEditor.getState().selected };
-      if (kind === 'build') { const r = rect(p,p); const s = makeStructure(state.board,state.buildType,r); previewSet({ rect: r, invalid: !!placementError(state.board,[s]) }); }
+      if (kind === 'build') { if(state.buildPresetId) buildingPreview(state.buildPresetId,p.x,p.z);else { const r = rect(p,p); const s = makeStructure(state.board,state.buildType,r); previewSet({ rect: r, invalid: !!placementError(state.board,[s]) }); } }
     };
     const move = (e: PointerEvent) => {
       lastPointer = e;
@@ -138,10 +147,11 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
       const cursor = p.x >= 0 && p.z >= 0 && p.x < state.board.width && p.z < state.board.depth ? { x: Math.floor(p.x), y: Math.floor(p.z) } : null;
       const old = state.cursor; if (cursor?.x !== old?.x || cursor?.y !== old?.y) useEditor.setState({ cursor });
       const d = drag.current;
-      if (!d) { if(e.buttons){setHover(null);return;} if (state.mode === 'element'){setHover(null);elementPreview(e);}else{const id=hitId(),r=canvas.getBoundingClientRect();setHover(id&&state.board.structures.some(s=>s.id===id)&&!state.selected.includes(id)?{id,x:e.clientX-r.left,y:e.clientY-r.top}:null);} return; }
+      if (!d) { if(e.buttons){setHover(null);return;} if (state.mode === 'element'){setHover(null);elementPreview(e);}else if(state.mode==='build'&&state.buildPresetId){setHover(null);buildingPreview(state.buildPresetId,p.x,p.z);}else{previewSet({});const id=hitId(),r=canvas.getBoundingClientRect();setHover(id&&state.board.structures.some(s=>s.id===id)&&!state.selected.includes(id)?{id,x:e.clientX-r.left,y:e.clientY-r.top}:null);} return; }
       if (e.pointerId !== d.pointerId) return;
       d.last = p; d.moved ||= Math.hypot(e.clientX - d.screen.x,e.clientY - d.screen.y) > 4;
-      if (d.kind === 'build' || d.kind === 'place') { const r = d.kind === 'place' && state.markerType !== 'deployment' ? {...rect(p,p),...(state.markerType==='objective'?{w:state.objectiveDiameter,d:state.objectiveDiameter}:{})} : rect(d.start,p); previewSet({ rect: r, invalid: d.kind === 'build' ? !!placementError(state.board,[makeStructure(state.board,state.buildType,r)]) : !inside(r,state.board) }); }
+      if (d.kind === 'build' && state.buildPresetId) buildingPreview(state.buildPresetId,p.x,p.z);
+      else if (d.kind === 'build' || d.kind === 'place') { const r = d.kind === 'place' && state.markerType !== 'deployment' ? {...rect(p,p),...(state.markerType==='objective'?{w:state.objectiveDiameter,d:state.objectiveDiameter}:{})} : rect(d.start,p); previewSet({ rect: r, invalid: d.kind === 'build' ? !!placementError(state.board,[makeStructure(state.board,state.buildType,r)]) : !inside(r,state.board) }); }
       if (d.kind === 'move' && d.moved) {
         const step = state.board.grid.snap ? 1 : 0.25; const dx = Math.round((p.x - d.start.x) / step) * step, dy = Math.round((p.z - d.start.z) / step) * step;
         let invalid = false; try { movedBoard(state.board,d.selected,dx,dy); } catch { invalid = true; } previewSet({ offset: [dx,dy], invalid });
@@ -170,7 +180,7 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
       drag.current = null;
       if(d.kind==='rotate'&&pv.rotationTurns)state.rotateStructure(d.hit!,pv.rotationTurns);
       if (d.kind === 'pick' && !d.moved && d.hit) { state.setMode('select'); state.select([d.hit]); }
-      if (d.kind === 'build') state.addStructure(rect(d.start,p));
+      if (d.kind === 'build') { if(state.buildPresetId)state.addBuildingPreset(state.buildPresetId,p.x,p.z);else state.addStructure(rect(d.start,p)); }
       if (d.kind === 'place') state.addMarker(state.markerType === 'deployment' ? rect(d.start,p) : rect(p,p));
       if (d.kind === 'element') state.addElement(p.x,p.z);
       if (d.kind === 'move' && d.moved && pv.offset) state.move(...pv.offset);
@@ -202,7 +212,8 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
   const cutawayFloor=spatialBuilding&&spatialUnit?.position?Math.floor((spatialUnit.position.z-elevation(board,spatialBuilding))/(spatialBuilding.height/spatialBuilding.floors))+1:cutawayParent?Math.min(cutawayParent.floors,mode==='element'?activeFloor:selectedChild?.floor??activeFloor):1;
   const offset = (id: string) => selected.includes(id) && preview.offset ? preview.offset : [0,0];
   const previewParent = board.structures.find(s=>s.id===elementParent);
-  const buildPreview=preview.rect&&mode==='build'?makeStructure(board,useEditor.getState().buildType,preview.rect):undefined;
+  const buildPreset=preview.building&&mode==='build'?preview.building:undefined;
+  const buildPreview=!buildPreset&&preview.rect&&mode==='build'?makeStructure(board,useEditor.getState().buildType,preview.rect):undefined;
   const previewRect=buildPreview?bounds(buildPreview):preview.rect;
   const previewBase=buildPreview?elevation(board,buildPreview):0;
   useEffect(()=>{gl.shadowMap.autoUpdate=false;gl.shadowMap.needsUpdate=true;invalidate();},[gl,invalidate,board,preview,cutawayId,cutawayFloor,battleSetup]);
@@ -224,6 +235,7 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
       {viewBoard.elements.filter(e=>!(battleSetup?.spatial&&e.type==='wall'&&board.structures.find(s=>s.id===e.parentId)?.type==='building')&&!inactive(e.id)&&!inactive(e.parentId)&&!(e.wallId&&inactive(e.wallId))&&!(e.type==='doorway'&&terrainStates[e.id]?.open)).map(e => { const p = viewBoard.structures.find(s=>s.id===e.parentId); return p && (!battleSetup?.spatial||p.type!=='building'||e.floor===(p.id===cutawayId?cutawayFloor:1)) && (p.id!==cutawayId||e.floor===cutawayFloor) && <ElementMesh key={e.id} element={e} openings={wallOpenings.get(e.id)} parent={p} base={elevation(viewBoard,{...p,x:p.x+offset(p.id)[0],y:p.y+offset(p.id)[1]})} selected={selected.includes(e.id)} offset={offset(p.id)} />; })}
       {board.markers.filter(m=>!inactive(m.id)).map(m => <MarkerMesh key={m.id} marker={m} selected={preview.marqueeIds?preview.marqueeIds.includes(m.id):selected.includes(m.id)} offset={offset(m.id)} />)}
       {preview.element && previewParent && <ElementMesh element={preview.element} parent={previewParent} base={elevation(board,previewParent)} selected preview invalid={preview.invalid} />}
+      {buildPreset&&<BuildingPreview plan={buildPreset} board={board} invalid={preview.invalid}/>}
       {previewRect && <group position={[previewRect.x+previewRect.w/2,0.09+previewBase,previewRect.y+previewRect.d/2]}><mesh>{(mode==='place'&&useEditor.getState().markerType==='objective'||mode==='build'&&useEditor.getState().buildType==='woods')?<cylinderGeometry args={[Math.min(previewRect.w,previewRect.d)/2,Math.min(previewRect.w,previewRect.d)/2,.04,64]}/>:<boxGeometry args={[previewRect.w,0.04,previewRect.d]} />}<meshBasicMaterial color={preview.invalid ? '#ff735e' : '#83e3d4'} transparent opacity={0.35} /><Edges color={preview.invalid ? '#ff735e' : '#b8ffe7'} /></mesh><Html position={[0,0.8,0]} center zIndexRange={[4,0]} style={{ pointerEvents:'none' }}><div style={{transform:'translateY(-42px)'}} className={`dimension-label ${preview.invalid ? 'invalid' : ''}`}>{previewRect.w} × {previewRect.d}″<span>{preview.invalid ? 'OVERLAP / OUTSIDE BOARD' : 'RELEASE TO PLACE'}</span></div></Html></group>}
     </group>
     {preview.marquee && <Html fullscreen calculatePosition={(_object,_camera,viewport)=>[viewport.width/2,viewport.height/2]} zIndexRange={[5,0]} style={{ pointerEvents:'none' }}><div className="marquee" role="region" aria-label="Selection box" style={{ left: preview.marquee.x, top: preview.marquee.y, width: preview.marquee.w, height: preview.marquee.h }}><span className="marquee-count">{preview.marqueeIds?.length??0} selected{drag.current?.shift?' · ADD':''}</span></div></Html>}

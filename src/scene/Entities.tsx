@@ -5,6 +5,7 @@ import { Edges, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { type Structure, type Element, type Marker, type Board, exteriorEdges, elevation, groundLayer } from '../domain/model';
 import { footprintGeometry } from './geometry';
+import type { BuildingPresetPlan } from '../domain/buildingPresets';
 export const StructureMesh = memo(function StructureMesh({ structure: s, board, selected, offset = [0,0], invalid = false, highlighted = false, cutawayFloor }: { structure: Structure; board: Board; selected: boolean; offset?: number[]; invalid?: boolean; cutawayFloor?: number; highlighted?: boolean }) {
   const xray=useDisplay(s=>s.view==='xray');
   const geometry = useMemo(() => {if(s.type==='woods'){const p=s.parts[0];return new THREE.CylinderGeometry(p.w/2,p.w/2,s.height,64).translate(p.x+p.w/2,s.height/2,p.y+p.d/2);}return footprintGeometry(s.parts, cutawayFloor ? 0.06 : s.height);}, [s.parts, s.height, cutawayFloor,s.type]);
@@ -32,6 +33,21 @@ export const StructureMesh = memo(function StructureMesh({ structure: s, board, 
     </mesh>))}
 
   </group>;
+});
+export const BuildingPreview = memo(function BuildingPreview({ plan, board, invalid = false }: { plan: BuildingPresetPlan; board: Board; invalid?: boolean }) {
+  const { structure } = plan;
+  const geometry = useMemo(() => footprintGeometry(structure.parts, structure.height), [structure.parts, structure.height]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  const base = elevation(board, structure);
+  return <>
+    <group position={[structure.x, 0.04 + base, structure.y]}>
+      <mesh geometry={geometry}>
+        <meshBasicMaterial color={invalid ? '#ff604e' : '#83e3d4'} transparent opacity={0.13} depthWrite={false} side={THREE.DoubleSide}/>
+        <Edges color={invalid ? '#ff735e' : '#b8ffe7'} />
+      </mesh>
+    </group>
+    {plan.elements.map(element=><ElementMesh key={element.id} element={element} parent={structure} base={base} selected={false} preview invalid={invalid}/>)}
+  </>;
 });
 export const ElementMesh = memo(function ElementMesh({ element: e, parent, selected, offset = [0,0], preview = false, invalid = false, openings = [], base=0 }: { base?:number; openings?: Element[]; element: Element; parent: Structure; selected: boolean; offset?: number[]; preview?: boolean; invalid?: boolean }) {
   const horizontal = e.side === 'north' || e.side === 'south';

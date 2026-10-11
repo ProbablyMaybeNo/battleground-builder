@@ -99,6 +99,19 @@ it('roundtrips every new terrain category and preserves customized type styles',
  b.types.water.color='#2266ff';expect(parseBoard(JSON.stringify(b))).toEqual(b);
 });
 
+it('places a complete pre-built building and its openings as one undoable edit',()=>{
+ state().load(emptyBoard());useEditor.setState({buildPresetStories:1});state().addBuildingPreset('basic',18,18);
+ expect(state().board.structures).toHaveLength(1);expect(state().board.elements).toHaveLength(12);expect(state().past).toHaveLength(1);
+ state().undo();expect(state().board.structures).toHaveLength(0);expect(state().board.elements).toHaveLength(0);
+ state().redo();expect(state().board.structures).toHaveLength(1);expect(state().board.elements).toHaveLength(12);
+});
+
+it('rejects a colliding template without partially adding any attached elements',()=>{
+ state().load(emptyBoard());useEditor.setState({buildPresetStories:1});state().addBuildingPreset('basic',18,18);const before=structuredClone(state().board),history=state().past.length;
+ state().addBuildingPreset('basic',18,18);
+ expect(state().board).toEqual(before);expect(state().past).toHaveLength(history);expect(state().notice).toContain('cannot overlap');
+});
+
 it('stores, rotates, moves and reloads interior elements with their building',()=>{
  state().addStructure({x:2,y:2,w:10,d:10});const parent=state().board.structures[0];state().patchStructure(parent.id,{floors:3});
  for(const [i,type] of (['wall','doorway','window','access'] as const).entries()){
