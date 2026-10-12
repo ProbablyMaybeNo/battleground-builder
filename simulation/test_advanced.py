@@ -3,6 +3,7 @@ import hashlib
 import random
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from advanced_resolution import resolve_advanced
 from bridge import handle
@@ -37,6 +38,72 @@ class AdvancedResolutionTests(unittest.TestCase):
         self.assertTrue(passed['success'])
         self.assertEqual(failed['audit']['advanced']['naturalOverride'], 'automatic failure')
         self.assertEqual(passed['audit']['advanced']['naturalOverride'], 'automatic success')
+
+    def test_custom_modifier_bundle_applies_before_roll_and_is_audited(self):
+        spec = numeric(count=1, sides=6, target=5)
+        spec["advanced"] = {"faces": [2, 2], "modifiers": [{
+            "id": "steady-aim", "name": "Steady aim", "enabled": True,
+            "conditions": [{"source": "actor", "key": "aim", "op": ">=", "value": 3}],
+            "effects": [{"type": "roll_modifier", "amount": 2},
+                        {"type": "target_number", "amount": -1},
+                        {"type": "dice_count", "amount": 1}],
+        }]}
+        result = resolve_advanced(spec, rng=random.Random(4), sandbox_state={"actor": {"aim": 3}, "target": {}})
+        audit = result["audit"]["advanced"]
+        self.assertEqual(result["rolls"], [2, 2])
+        self.assertEqual(result["score"], 6)
+        self.assertTrue(result["success"])
+        self.assertEqual(result["audit"]["target"]["value"], 4)
+        self.assertEqual(audit["modifierResults"], [{"name": "Steady aim", "applied": True, "reason": "conditions met"}])
+
+    def test_named_modifier_can_explicitly_subtract_from_roll_total(self):
+        spec = numeric(target=3)
+        spec["advanced"] = {"faces": [4, 4], "modifiers": [{"id": "cover", "name": "Cover", "enabled": True,
+            "conditions": [], "effects": [{"type": "roll_subtract", "amount": 2}]}]}
+        result = resolve_advanced(spec, rng=random.Random(4), sandbox_state={"actor": {}, "target": {}})
+        self.assertEqual(result["score"], 2)
+        self.assertFalse(result["success"])
+
+    def test_stat_condition_can_skip_modifier_bundle(self):
+        spec = numeric(target=3)
+        spec["advanced"] = {"faces": [2, 2], "modifiers": [{
+            "id": "situational", "name": "Situational bonus", "enabled": True,
+            "conditions": [{"source": "target", "key": "cover", "op": "==", "value": 0}],
+            "effects": [{"type": "roll_modifier", "amount": 2}],
+        }]}
+        result = resolve_advanced(spec, rng=random.Random(4), sandbox_state={"actor": {}, "target": {"cover": 1}})
+        self.assertEqual(result["score"], 2)
+        self.assertEqual(result["audit"]["advanced"]["modifierResults"][0]["reason"], "target cover condition not met")
+
+    def test_modifier_reroll_and_explosion_use_the_existing_face_pipeline(self):
+        reroll = numeric()
+        reroll["advanced"] = {"faces": [1, 2], "modifiers": [{"id": "reroll-ones", "name": "Reroll ones", "enabled": True,
+            "conditions": [], "effects": [{"type": "reroll", "op": "==", "value": 1, "limit": 1}]}]}
+        with patch("advanced_resolution._draw", side_effect=[1, 4]):
+            result = resolve_advanced(reroll, rng=random.Random(4), sandbox_state={"actor": {}, "target": {}})
+        self.assertEqual(result["rolls"], [4])
+        self.assertEqual(result["audit"]["advanced"]["rerolls"], [[1, 4]])
+
+        explode = numeric()
+        explode["advanced"] = {"faces": [1, 6], "modifiers": [{"id": "exploding-sixes", "name": "Exploding sixes", "enabled": True,
+            "conditions": [], "effects": [{"type": "explode", "op": "==", "value": 6, "limit": 1}]}]}
+        with patch("advanced_resolution._draw", side_effect=[6, 1]):
+            result = resolve_advanced(explode, rng=random.Random(4), sandbox_state={"actor": {}, "target": {}})
+        self.assertEqual(result["score"], 7)
+        self.assertEqual(result["audit"]["advanced"]["explosions"], [[1]])
+
+    def test_target_adjusts_required_success_count_and_conflicts_are_explicit(self):
+        pool = numeric("count_successes", count=2, sides=6, target=1)
+        pool["success_pool"] = {"threshold": 4, "required": 1}
+        pool["advanced"] = {"faces": [5, 5], "modifiers": [{"id": "need-two", "name": "Need two", "enabled": True,
+            "conditions": [], "effects": [{"type": "target_number", "amount": 1}]}]}
+        result = resolve_advanced(pool, rng=random.Random(4), sandbox_state={"actor": {}, "target": {}})
+        self.assertTrue(result["success"])
+        self.assertEqual(result["audit"]["target"]["value"], 2)
+        pool["advanced"]["modifiers"][0]["effects"] = [{"type": "reroll", "op": "==", "value": 1, "limit": 1}]
+        pool["effects"]["reroll_ones"] = True
+        with self.assertRaisesRegex(ValueError, "Only one reroll effect"):
+            resolve_advanced(pool, rng=random.Random(4), sandbox_state={"actor": {}, "target": {}})
 
     def test_selection_limit_matches_authoring_contract(self):
         spec = numeric(count=2)

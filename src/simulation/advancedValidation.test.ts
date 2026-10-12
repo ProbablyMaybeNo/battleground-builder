@@ -29,6 +29,17 @@ describe('advanced check contracts', () => {
   expect(validateAdvanced({faces: [1, 2], selection: {mode: 'keep_highest', count: 200}}).selection?.count).toBe(200);
  });
 
+ it('validates generic bundled modifiers and stat conditions', () => {
+  const source = {modifiers: [{id: 'aim', name: 'Steady aim', enabled: true,
+   conditions: [{source: 'actor', key: 'aim', op: '>=', value: 3}],
+   effects: [{type: 'roll_modifier', amount: 1}, {type: 'explode', op: '==', value: 6, limit: 2}]}]};
+  expect(validateAdvanced(source, ['aim'])).toEqual(source);
+  expect(() => validateAdvanced(source, ['movement'])).toThrow(/missing stat/);
+  expect(() => validateAdvanced({modifiers: [{...source.modifiers[0], effects: []}]})).toThrow(/1 to 8 effects/);
+  expect(() => validateAdvanced({modifiers: [{...source.modifiers[0], effects: [{type: 'dice_count', amount: 0.5}]}]})).toThrow(/whole number/);
+  expect(() => validateAdvanced({modifiers: [{...source.modifiers[0], effects: [{type: 'roll_subtract', amount: -1}]}]})).toThrow(/zero or greater/);
+ });
+
  it('leaves legacy specs unchanged and exposes stable reference IDs', () => {
   const legacy = defaultMechanic();
   const spec = mechanicSpec(legacy);

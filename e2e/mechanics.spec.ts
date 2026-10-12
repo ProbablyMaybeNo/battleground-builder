@@ -63,3 +63,13 @@ test('natural last-face success changes exact odds and advanced rules remain und
  await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Run dice distribution',exact:true}).click();
  await expect(p.getByRole('status',{name:'Dice distribution result'})).toContainText('Exact chance for this simple one-die check: 5.0%.');
 });
+
+test('custom modifier bundles can alter a check and explain whether they applied',async({page:p})=>{
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
+ await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Advanced',exact:true}).click();
+ await p.getByLabel('Advanced mechanics enabled').check();await p.getByRole('button',{name:'Add modifier',exact:true}).click();
+ await p.getByLabel('Modifier 1 name').fill('Field-tested bonus');await p.getByLabel('Modifier 1 name').press('Tab');
+ await p.getByLabel('Amount to add').fill('2');await p.getByLabel('Amount to add').press('Tab');
+ await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Test mechanic',exact:true}).click();
+ const result=p.getByRole('region',{name:'Check result'});await expect(result).toContainText('MODIFIER STATUS');await expect(result).toContainText('Field-tested bonus');await expect(result).toContainText('Applied');
+});

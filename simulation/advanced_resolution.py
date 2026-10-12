@@ -14,7 +14,7 @@ from collections import Counter
 from typing import Any
 
 OPS = {">", ">=", "<", "<=", "==", "!="}
-ADVANCED_KEYS = {"faces", "reroll", "explode", "selection", "cancellation", "critical", "rules", "defender"}
+ADVANCED_KEYS = {"faces", "reroll", "explode", "selection", "cancellation", "critical", "rules", "defender", "modifiers"}
 RULE_KEYS = {"id", "name", "trigger", "priority", "stacking", "conditions", "costs", "effects"}
 MAX_DICE = 200
 
@@ -150,10 +150,64 @@ def _validate_advanced(spec: dict[str, Any], state: dict[str, dict[str, float | 
             raise ValueError("critical basis unsupported")
         out["critical"] = {"basis": critical["basis"], "op": _op(critical["op"], "critical op"),
                             "value": _finite(critical["value"], "critical value")}
+    known_states = {owner: set(values) for owner, values in state.items()}
+    modifiers = out.get("modifiers", [])
+    if not isinstance(modifiers, list) or len(modifiers) > 16:
+        raise ValueError("advanced modifiers must contain at most 16 entries")
+    normalized_modifiers = []
+    modifier_ids: set[str] = set()
+    for index, modifier in enumerate(modifiers):
+        if not isinstance(modifier, dict) or set(modifier) != {"id", "name", "enabled", "conditions", "effects"}:
+            raise ValueError("modifier requires id, name, enabled, conditions and effects")
+        if not isinstance(modifier["id"], str) or not modifier["id"] or not isinstance(modifier["name"], str) or not modifier["name"].strip():
+            raise ValueError("modifier id and name must be non-empty strings")
+        if modifier["id"] in modifier_ids:
+            raise ValueError("modifier IDs must be unique")
+        modifier_ids.add(modifier["id"])
+        if not isinstance(modifier["enabled"], bool):
+            raise ValueError("modifier enabled must be a boolean")
+        conditions, effects = modifier["conditions"], modifier["effects"]
+        if not isinstance(conditions, list) or len(conditions) > 8:
+            raise ValueError("modifier conditions must contain at most 8 entries")
+        if not isinstance(effects, list) or not 1 <= len(effects) <= 8:
+            raise ValueError("modifier effects must contain 1 to 8 entries")
+        normalized_conditions = []
+        for condition in conditions:
+            if not isinstance(condition, dict) or set(condition) != {"source", "key", "op", "value"}:
+                raise ValueError("modifier condition requires source, key, op and value")
+            if condition["source"] not in {"actor", "target"} or not isinstance(condition["key"], str) or condition["key"] not in known_states[condition["source"]]:
+                raise ValueError("modifier condition references an unknown actor or target stat")
+            normalized_conditions.append({"source": condition["source"], "key": condition["key"],
+                                          "op": _op(condition["op"], "modifier condition op"),
+                                          "value": _finite(condition["value"], "modifier condition value")})
+        normalized_effects = []
+        for effect in effects:
+            if not isinstance(effect, dict) or effect.get("type") not in {"roll_modifier", "roll_add", "roll_subtract", "target_number", "dice_count", "reroll", "explode"}:
+                raise ValueError("modifier effect type unsupported")
+            kind = effect["type"]
+            if kind in {"roll_modifier", "roll_add", "roll_subtract", "target_number", "dice_count"}:
+                if set(effect) != {"type", "amount"}:
+                    raise ValueError("numeric modifier effect requires type and amount")
+                amount = _finite(effect["amount"], "modifier effect amount")
+                if kind == "dice_count" and not isinstance(amount, int):
+                    raise ValueError("dice count adjustment must be a whole number")
+                if kind in {"roll_add", "roll_subtract"} and amount < 0:
+                    raise ValueError("roll add/subtract amount must be nonnegative")
+                normalized_effects.append({"type": kind, "amount": amount})
+            else:
+                if set(effect) != {"type", "op", "value", "limit"}:
+                    raise ValueError("face modifier effect requires type, op, value and limit")
+                normalized_effects.append({"type": kind, "op": _op(effect["op"], "modifier face op"),
+                    "value": _finite(effect["value"], "modifier face value"),
+                    "limit": _integer(effect["limit"], "modifier face limit", 0, 10)})
+        normalized_modifiers.append({"id": modifier["id"], "name": modifier["name"].strip(),
+                                     "enabled": modifier["enabled"], "conditions": normalized_conditions,
+                                     "effects": normalized_effects})
+    if "modifiers" in out:
+        out["modifiers"] = normalized_modifiers
     rules = out.get("rules", [])
     if not isinstance(rules, list) or len(rules) > 32:
         raise ValueError("advanced rules must contain at most 32 rules")
-    known_states = {owner: set(values) for owner, values in state.items()}
     normalized_rules = []
     for index, rule in enumerate(rules):
         if not isinstance(rule, dict) or set(rule) - RULE_KEYS:
@@ -225,6 +279,53 @@ def _validate_advanced(spec: dict[str, Any], state: dict[str, dict[str, float | 
     normalized_rules.sort(key=lambda rule: (rule["priority"], rule["_index"]))
     out["rules"] = normalized_rules
     return out
+
+
+def _apply_modifiers(spec: dict[str, Any], advanced: dict[str, Any],
+                     state: dict[str, dict[str, float | int]]) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]]]:
+    """Apply eligible, pre-roll modifier bundles to an isolated copy of the check."""
+    effective = copy.deepcopy(_legacy_without_advanced(spec))
+    effective_advanced = {key: copy.deepcopy(value) for key, value in advanced.items() if key != "modifiers"}
+    results: list[dict[str, Any]] = []
+    for modifier in advanced.get("modifiers", []):
+        if not modifier["enabled"]:
+            results.append({"name": modifier["name"], "applied": False, "reason": "disabled"})
+            continue
+        failed = next((condition for condition in modifier["conditions"]
+                       if not compare(state[condition["source"]].get(condition["key"], float("nan")),
+                                      condition["op"], condition["value"])), None)
+        if failed is not None:
+            results.append({"name": modifier["name"], "applied": False,
+                            "reason": f"{failed['source']} {failed['key']} condition not met"})
+            continue
+        for effect in modifier["effects"]:
+            kind = effect["type"]
+            if kind in {"roll_modifier", "roll_add", "roll_subtract"}:
+                if effective.get("dice", {}).get("mode") == "count_successes":
+                    raise ValueError("Roll modifiers do not apply to success-counting pools; adjust the success target instead.")
+                delta = -effect["amount"] if kind == "roll_subtract" else effect["amount"]
+                effective["modifier"] = effective.get("modifier", 0) + delta
+            elif kind == "target_number":
+                if "opposed" in effective:
+                    raise ValueError("Target-number modifiers do not apply to opposed checks.")
+                if effective.get("dice", {}).get("mode") == "count_successes" and not isinstance(effect["amount"], int):
+                    raise ValueError("Required-success adjustments must be whole numbers.")
+                effective["target"]["value"] += effect["amount"]
+                if "success_pool" in effective:
+                    effective["success_pool"]["required"] = effective["target"]["value"]
+            elif kind == "dice_count":
+                count = effective["dice"]["count"] + effect["amount"]
+                if not 1 <= count <= MAX_DICE:
+                    raise ValueError(f"Modifier {modifier['name']} makes dice count fall outside 1 to {MAX_DICE}.")
+                effective["dice"]["count"] = count
+                if "success_pool" in effective and effective["success_pool"]["required"] > count:
+                    raise ValueError("Dice-count modifier leaves fewer dice than the required successes.")
+            else:
+                if kind in effective_advanced or (kind == "reroll" and effective.get("effects", {}).get("reroll_ones")) or (kind == "explode" and effective.get("effects", {}).get("explode_max")):
+                    raise ValueError(f"Only one {kind} effect can be active; remove the duplicate from the base mechanic or modifier list.")
+                effective_advanced[kind] = {key: value for key, value in effect.items() if key != "type"}
+        results.append({"name": modifier["name"], "applied": True, "reason": "conditions met"})
+    return effective, effective_advanced, results
 
 
 def _draw(rng: random.Random, faces: list[float | int] | None, sides: int) -> float | int:
@@ -352,7 +453,8 @@ def resolve_advanced(spec: dict[str, Any], *, rng: random.Random, sandbox_state:
 
     state = _validate_state(sandbox_state)
     advanced = _validate_advanced(spec, state)
-    numeric = _spec(_legacy_without_advanced(spec))
+    effective_spec, advanced, modifier_results = _apply_modifiers(spec, advanced, state)
+    numeric = _spec(effective_spec)
     count = numeric["count"]
     faces = advanced.get("faces")
     sides = numeric["sides"]
@@ -492,11 +594,13 @@ def resolve_advanced(spec: dict[str, Any], *, rng: random.Random, sandbox_state:
              f"comparison: score {score}, margin {margin}, success {bool(success)}",
              f"critical: {critical}",
              f"rules: {sum(1 for item in rule_results if item['applied'])} applied"]
+    steps.extend(f"modifier {item['name']}: {item['reason']}" for item in modifier_results)
     if expired_statuses:
         steps.append(f"expired statuses: {expired_statuses}")
     audit_advanced = {"steps": steps,
                       "critical": critical, "tie": tie, "stateBefore": state_before, "stateAfter": _state_snapshot(state),
                       "statuses": statuses, "ruleResults": rule_results,
+                      "modifierResults": modifier_results,
                       "original": original, "afterFaceEffects": final_values, "selected": selected,
                       "rerolls": reroll_audit, "explosions": explosion_audit, "canceled": canceled,
                       "generatedDice": generated, "expiredStatuses": expired_statuses,
