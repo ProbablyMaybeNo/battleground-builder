@@ -79,8 +79,8 @@ test('duplicates equipped units, teams and equipment without sharing editable da
   await page.getByRole('button', { name: 'Close', exact: true }).click();
 
   await openFiles();
-  await page.getByRole('button', { name: 'Save library', exact: true }).click();
-  await expect(page.locator('p[role=status]').filter({ hasText: 'Content library saved.' })).toBeVisible();
+  await page.getByRole('button', { name: 'Keep library in session', exact: true }).click();
+  await expect(page.locator('p[role=status]').filter({ hasText: 'Added to this session’s library.' })).toBeVisible();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
 
   await page.reload();

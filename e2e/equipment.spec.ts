@@ -47,8 +47,8 @@ test('equipment authoring, unit loadouts and referenced deletion protection pers
   await page.getByRole('button', { name: 'Save', exact: true }).click();
 
   await page.locator('details').filter({ hasText: 'Library files' }).locator('summary').click();
-  await page.getByRole('button', { name: 'Save library', exact: true }).click();
-  await expect(page.locator('p[role=status]').filter({ hasText: 'Content library saved.' })).toBeVisible();
+  await page.getByRole('button', { name: 'Keep library in session', exact: true }).click();
+  await expect(page.locator('p[role=status]').filter({ hasText: 'Added to this session’s library.' })).toBeVisible();
 
   await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Equipment/}).click();if(await page.getByRole('button', { name: 'Rifle', exact: true }).getAttribute('aria-pressed')!=='true')await page.getByRole('button', { name: 'Rifle', exact: true }).click();
   await page.getByRole('button', { name: 'Delete Rifle', exact: true }).click();

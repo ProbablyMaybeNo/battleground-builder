@@ -277,7 +277,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
       <div className="account-content">
         {savePrompt && <section className="account-save-prompt" aria-labelledby="save-prompt-title">
           <h3 id="save-prompt-title"><Cloud size={17}/> Support Battleground Builder and keep your work</h3>
-          <p>A subscription supports Battleground Builder’s continued development and unlocks online saves. <strong>An active subscription is required to save your board and return to it in the future.</strong> Without one, this session’s progress is temporary and will be lost when you close this browser tab.</p>
+          <p>Subscribe to save your work online and support Battleground Builder’s development. Free work is temporary; it will not be available in a new session.</p>
           {!userEmail && <p className="account-muted">Create an account first, then subscribe when checkout is available.</p>}
           {!userEmail
             ? <button className="action account-subscribe-cta" disabled={!accountConfigured} onClick={()=>{setMode('sign-up');setMessage('Create an account to continue to subscription checkout.');}}>Create an account to subscribe · $5.99/month</button>

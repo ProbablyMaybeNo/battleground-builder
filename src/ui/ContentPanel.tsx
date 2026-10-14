@@ -152,7 +152,7 @@ export default function ContentPanel() {
   };
 
   const select = (kind: ContentTab, value: string) => setSelected(current => ({ ...current, [kind]: value }));
-  const save = async (next: AuthoringContent = content, success = 'Content library saved.') => {
+  const save = async (next: AuthoringContent = content, success = 'Added to this session’s library. Subscribe to save it online.') => {
     setSaveAttempt(value=>value+1);
     setBusy(true); setError(''); setMessage('');
     try {
@@ -185,7 +185,7 @@ export default function ContentPanel() {
     else if (editing.kind === 'units') next = { ...content, profiles: editing.isNew ? [...content.profiles, entry] : content.profiles.map(item => item.id === entry.id ? entry : item) };
     else if (editing.kind === 'teams') next = { ...content, teams: editing.isNew ? [...content.teams, entry] : content.teams.map(item => item.id === entry.id ? entry : item) };
     else next = { ...content, equipment: editing.isNew ? [...(content.equipment ?? []), entry] : (content.equipment ?? []).map(item => item.id === entry.id ? entry : item) };
-    const saved = await save(next, 'Content library saved.');
+    const saved = await save(next);
     if (saved) { select(editing.kind, entry.id); setClosedDrafts(current => { const next = { ...current }; delete next[editing.isNew ? `new:${editing.kind}` : `${editing.kind}:${editing.id}`]; return next; }); setEditing(null); }
   };
   const remove = (kind: ContentTab, entryId: string) => {
@@ -292,7 +292,8 @@ export default function ContentPanel() {
     </div>
     <details className="library-files"><summary>Library files</summary>
     <div className="button-pair">
-      <Action disabled={busy} onClick={() => save()}><Save size={14} />Save library</Action>
+      <Action disabled={busy} onClick={() => save()}><Save size={14} />Keep library in session</Action>
+      <AccountSaveAction itemType="content_library" name="Content library" payload={content as unknown as Record<string,unknown>} label="Save library to account" />
       <Action disabled={busy} onClick={() => { try { downloadContent(content); setMessage('Content library exported.'); setError(''); } catch (reason) { setError((reason as Error).message); } }}><Download size={14} />Export JSON</Action>
     </div>
     <Action className="full" disabled={busy} onClick={() => importInput.current?.click()}><Upload size={14} />Import JSON</Action>
