@@ -29,7 +29,7 @@ describe('board editor regression coverage', () => {
     useEditor.setState({elementParent:parent.id, elementType:'doorway', mode:'element'});
     state().addElement(4.5,10);
     const original = state().board.elements[0];
-    useEditor.setState({elementParent:parent.id, mode:'element'});
+    useEditor.setState({elementParent:parent.id, mode:'element', selected:[original.id]});
     state().addElement(8,5.5);
     expect(state().board.elements).toHaveLength(1);
     expect(state().board.elements[0]).toMatchObject({id:original.id,side:'east'});
@@ -122,6 +122,36 @@ it('stores, rotates, moves and reloads interior elements with their building',()
  const wall=state().board.elements[0];state().patchElement(wall.id,{side:'east'});expect(state().board.elements[0].side).toBe('east');state().undo();expect(state().board.elements[0].side).toBe('north');state().redo();
  const children=structuredClone(state().board.elements);state().select([parent.id]);state().move(2,2);expect(state().board.elements).toEqual(children);
  expect(parseBoard(JSON.stringify(state().board))).toEqual(state().board);
+});
+it('keeps new element placement active until finished while relocation remains one-off',()=>{
+ state().addStructure({x:2,y:2,w:8,d:8});const parent=state().board.structures[0];
+ useEditor.setState({selected:[parent.id],mode:'element',elementParent:parent.id,elementType:'window',elementPlacement:'edge'});
+ state().addElement(4,2);state().addElement(6,2);
+ expect(state().board.elements).toHaveLength(2);
+ expect(state().mode).toBe('element');expect(state().selected).toEqual([parent.id]);
+ const first=state().board.elements[0];
+ useEditor.setState({selected:[first.id]});state().addElement(8,2);
+ expect(state().board.elements).toHaveLength(2);
+ expect(state().mode).toBe('select');
+});
+it('defaults walls to the available span but accepts shorter walls at the clicked position',()=>{
+ const b=emptyBoard(),s=makeStructure(b,'building',{x:2,y:2,w:10,d:10});
+ const full=interiorElement(s,5,5,'wall',1,'north',0,true);
+ const short=interiorElement(s,5,5,'wall',1,'north',3,true);
+ expect(full.autoLength).toBe(true);expect(full.width).toBeGreaterThan(9);
+ expect(short.autoLength).toBe(false);expect(short.width).toBe(3);
+ expect(short.x).toBe(5);expect(elementFits(s,short)).toBe(true);
+ expect(elementFits(s,interiorElement(s,20,20,'wall',1,'north',0,true))).toBe(false);
+});
+it('adds a starter layout in one undoable action and leaves existing openings alone',()=>{
+ state().addStructure({x:2,y:2,w:6,d:6});const parent=state().board.structures[0];
+ const existing=snapElement(parent,3,0,'window');
+ state().commit(b=>({...b,elements:[existing]}));
+ const before=state().past.length;
+ state().addSuggestedElements(parent.id,1);
+ expect(state().board.elements.some(e=>e.id===existing.id)).toBe(true);
+ expect(state().past).toHaveLength(before+1);
+ state().undo();expect(state().board.elements).toEqual([existing]);
 });
 it('rejects interior elements and rotations extending outside a joined footprint',()=>{
  const b=emptyBoard(),s=makeStructure(b,'building',{x:0,y:0,w:8,d:8});s.parts=[{x:0,y:0,w:8,d:2},{x:0,y:2,w:2,d:6}];

@@ -4,7 +4,7 @@ export type ElementKind = 'access' | 'doorway' | 'window' | 'wall';
 export type Side = 'north' | 'east' | 'south' | 'west';
 export interface Rect { x: number; y: number; w: number; d: number }
 export interface Structure { id: string; name: string; type: StructureKind; x: number; y: number; parts: Rect[]; floors: number; height: number; color?: string; opacity: number }
-export interface Element { id: string; name: string; type: ElementKind; parentId: string; x: number; y: number; side: Side; floor: number; width: number; placement?: 'edge' | 'interior'; wallId?: string }
+export interface Element { id: string; name: string; type: ElementKind; parentId: string; x: number; y: number; side: Side; floor: number; width: number; placement?: 'edge' | 'interior'; wallId?: string; autoLength?: boolean }
 export interface Marker extends Rect { id: string; name: string; type: MarkerKind; color: string; notes: string }
 export interface TypeStyle { name: string; color: string; height: number }
 export interface Board { version: 1; name: string; width: number; depth: number; grid: { visible: boolean; snap: boolean }; appearance: 'teal' | 'slate'; types: Record<StructureKind, TypeStyle>; structures: Structure[]; elements: Element[]; markers: Marker[] }
@@ -117,6 +117,7 @@ function splitSpans(spans:{start:number;end:number}[],blockStart:number,blockEnd
  });
 }
 function stretchInteriorWall(s:Structure,result:Element,side:Side,elements:Element[],ignoreId?:string):Element{
+ const requestedLength=result.width;
  const horizontal=side==='north'||side==='south',half=.11,axis=horizontal?result.x:result.y;
  let cross=horizontal?result.y:result.x;
  // Snap only the wall's cross-floor coordinate to a nearby perimeter. Its
@@ -160,9 +161,13 @@ function stretchInteriorWall(s:Structure,result:Element,side:Side,elements:Eleme
  const chosen=available.find(span=>target>=span.start-1e-6&&target<=span.end+1e-6)
   ??available.map(span=>({...span,distance:target<span.start?span.start-target:target>span.end?target-span.end:0})).sort((a,b)=>a.distance-b.distance)[0];
  if(!chosen)return result;
- result.x=horizontal?(chosen.start+chosen.end)/2:cross;
- result.y=horizontal?cross:(chosen.start+chosen.end)/2;
- result.width=chosen.end-chosen.start;
+ const availableLength=chosen.end-chosen.start;
+ const length=requestedLength>0?Math.min(requestedLength,availableLength):availableLength;
+ const start=requestedLength>0?Math.max(chosen.start,Math.min(chosen.end-length,target-length/2)):chosen.start;
+ result.x=horizontal?start+length/2:cross;
+ result.y=horizontal?cross:start+length/2;
+ result.width=length;
+ result.autoLength=requestedLength<=0;
  return result;
 }
 export function interiorElement(s: Structure, x: number, y: number, type: ElementKind, floor: number, side: Side, width: number, snap: boolean, elements: Element[] = [], ignoreId?: string): Element {
@@ -195,6 +200,7 @@ export function interiorElement(s: Structure, x: number, y: number, type: Elemen
   return result;
 }
 export function elementFits(s: Structure, e: Element): boolean {
+  if (!Number.isFinite(e.width) || e.width < 0.25) return false;
   if (e.placement !== 'interior') return true;
   const horizontal = e.side === 'north' || e.side === 'south';
   const r = { x: e.x - (horizontal ? e.width / 2 : 0.11), y: e.y - (horizontal ? 0.11 : e.width / 2), w: horizontal ? e.width : 0.22, d: horizontal ? 0.22 : e.width };

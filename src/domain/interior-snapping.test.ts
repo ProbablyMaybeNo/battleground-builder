@@ -6,10 +6,10 @@ const {useEditor}=await import('../state/editor');
 function setup(){const b=emptyBoard();const s=makeStructure(b,'building',{x:2,y:2,w:10,d:10});b.structures=[s];return {b,s};}
 beforeEach(()=>useEditor.setState({selected:[],past:[],future:[],mode:'select'}));
 it('stretches interior walls across the floor and snaps only their cross-floor position',()=>{
- const {s}=setup();for(const [x,y,side] of [[1.7,5,'north'],[5,.2,'north'],[5,1.7,'east'],[9.9,5,'east']] as const){const e=interiorElement(s,x,y,'wall',1,side,3,true);expect(elementFits(s,e)).toBe(true);expect(e.width).toBeCloseTo(9.78);if(side==='north')expect(e.y).toBeCloseTo(y<1?.11:5);else expect(e.x).toBeCloseTo(x>9?9.89:5);}
+ const {s}=setup();for(const [x,y,side] of [[1.7,5,'north'],[5,.2,'north'],[5,1.7,'east'],[9.9,5,'east']] as const){const e=interiorElement(s,x,y,'wall',1,side,0,true);expect(elementFits(s,e)).toBe(true);expect(e.width).toBeCloseTo(9.78);if(side==='north')expect(e.y).toBeCloseTo(y<1?.11:5);else expect(e.x).toBeCloseTo(x>9?9.89:5);}
 });
 it('cuts a partition at an existing perpendicular wall and fills each connected room span',()=>{
- const {s}=setup();const cross=interiorElement(s,6,5,'wall',1,'east',3,true);const left=interiorElement(s,3,5,'wall',1,'north',3,true,[cross]);const right=interiorElement(s,8,5,'wall',1,'north',3,true,[cross,left]);
+ const {s}=setup();const cross=interiorElement(s,6,5,'wall',1,'east',0,true);const left=interiorElement(s,3,5,'wall',1,'north',0,true,[cross]);const right=interiorElement(s,8,5,'wall',1,'north',0,true,[cross,left]);
  expect(cross.width).toBeCloseTo(9.78);expect(left.x).toBeCloseTo((.11+5.89)/2);expect(left.width).toBeCloseTo(5.78);expect(right.x).toBeCloseTo((6.11+9.89)/2);expect(right.width).toBeCloseTo(3.78);expect(elementFits(s,left)&&elementFits(s,right)).toBe(true);
 });
 it('does not snap a wall across a gap in an irregular footprint',()=>{

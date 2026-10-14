@@ -10,12 +10,12 @@ test('interior preview, floor cutaway, rotation, selection and persistence',asyn
  await p.getByRole('button',{name:'Wall',exact:true}).click();await p.mouse.move(530,242);await expect(p.getByText(/^CLICK TO PLACE/)).toBeVisible();expect((await board()).elements).toHaveLength(0);
  await p.keyboard.press('r');await expect(p.getByText(/^CLICK TO PLACE/)).toContainText('90°');await p.screenshot({path:'verification/interior-preview.png'});
  await p.mouse.click(530,242);expect((await board()).elements[0]).toMatchObject({placement:'interior',floor:2,side:'east'});expect((await board()).elements[0].width).toBeCloseTo(9.78);
- await p.getByRole('button',{name:'Rotate 90°',exact:true}).click();expect((await board()).elements[0].side).toBe('north');
+ await p.getByRole('button',{name:'Finish placing',exact:true}).click();await p.getByText('Attached elements',{exact:true}).click();await p.getByRole('button',{name:/^Wall.*Floor 2/}).click();await p.getByRole('button',{name:'Rotate 90°',exact:true}).click();expect((await board()).elements[0].side).toBe('north');await p.getByRole('button',{name:'Building 01',exact:true}).click();
  for(const [name,x,y] of [['Doorway',582,242],['Window',530,295],['Access point',582,295]] as const){
-  await p.getByRole('button',{name:'Building 01',exact:true}).click();await p.getByRole('button',{name,exact:true}).click();await p.mouse.move(x,y);await expect(p.getByText(/^CLICK TO PLACE/)).toBeVisible();await p.mouse.click(x,y);
+  await p.getByRole('button',{name,exact:true}).click();await p.mouse.move(x,y);await expect(p.getByText(/^CLICK TO PLACE/)).toBeVisible();await p.mouse.click(x,y);await p.getByRole('button',{name:'Finish placing',exact:true}).click();
  }
  expect((await board()).elements).toHaveLength(4);expect((await board()).elements.every((e:{placement:string;floor:number})=>e.placement==='interior'&&e.floor===2)).toBe(true);
- await p.getByRole('button',{name:'Building 01',exact:true}).click();await p.getByRole('button',{name:'Wall',exact:true}).click();await p.mouse.move(900,550);await expect(p.getByText(/^OUTSIDE BUILDING/)).toBeVisible();await p.mouse.click(900,550);expect((await board()).elements).toHaveLength(4);await p.keyboard.press('Escape');
+ await p.getByRole('button',{name:'Wall',exact:true}).click();await p.mouse.move(900,550);await expect(p.getByText(/^OUTSIDE BUILDING/)).toBeVisible();await p.mouse.click(900,550);expect((await board()).elements).toHaveLength(4);await p.getByRole('button',{name:'Finish placing',exact:true}).click();
  await p.getByText('Attached elements',{exact:true}).click();await p.getByRole('button',{name:/^Wall.*Floor 2/}).click();await expect(p.getByRole('textbox',{name:'Name',exact:true})).toHaveValue('Wall');
  await p.getByRole('button',{name:'Reposition inside',exact:true}).click();await p.mouse.move(548,260);await p.mouse.click(548,260);expect((await board()).elements).toHaveLength(4);
  const populated=await board();await p.getByRole('button',{name:'Save board',exact:true}).click();await p.reload();expect(await board()).toEqual(populated);

@@ -33,6 +33,7 @@ export function parseBoard(raw: string): Board {
     const s = b.structures.find(s => s.id === e.parentId);
     assert(s && ['access', 'doorway', 'window', 'wall'].includes(e.type) && ['north', 'east', 'south', 'west'].includes(e.side) && number(e.x, -120, 120) && number(e.y, -120, 120) && number(e.floor, 1, s.floors, true) && number(e.width, 0.25, 120), 'attached element.');
     assert(e.placement === undefined || e.placement === 'edge' || e.placement === 'interior', 'element placement.');
+    assert(e.autoLength === undefined || (e.type === 'wall' && e.placement === 'interior' && typeof e.autoLength === 'boolean'), 'wall length mode.');
     assert(elementFits(s!,e), 'interior element outside its building.');
     // Internal edges may remain after a join, but every element must touch its parent footprint.
     assert(s!.parts.some(p => e.x >= p.x - 0.001 && e.x <= p.x + p.w + 0.001 && e.y >= p.y - 0.001 && e.y <= p.y + p.d + 0.001), 'element position.');

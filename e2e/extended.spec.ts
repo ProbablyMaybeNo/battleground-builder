@@ -20,7 +20,7 @@ test('floor targeting, type defaults, child resizing, and laptop layout',async({
  await expect(p.getByRole('button',{name:'Select floor 2',exact:true})).toHaveAttribute('aria-pressed','true');
  await p.getByRole('button',{name:'Window',exact:true}).click();await p.mouse.click(720,450);
  expect((await data(p)).elements[0]).toMatchObject({type:'window',floor:2,parentId:s.id});
- await p.getByRole('button',{name:'Building 01',exact:true}).click();
+ await p.getByRole('button',{name:'Finish placing',exact:true}).click();
  await p.getByText('Dimensions & appearance',{exact:true}).click();
  await expect(p.getByLabel('Structure color',{exact:true})).toHaveValue('#ff6600');
  await p.getByRole('combobox',{name:'Structure type',exact:true}).selectOption('container');
