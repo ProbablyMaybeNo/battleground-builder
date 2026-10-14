@@ -1,19 +1,40 @@
-import {Plus,Trash2} from 'lucide-react';
+import {useEffect,useState} from 'react';
+import {Cloud,Plus,Trash2} from 'lucide-react';
 import {Action,NumberField,TextField} from './Controls';
+import {accountConfigured} from '../account/supabase';
+import {listSavedItems,saveAccountItem} from '../account/cloudSaves';
+import {useEntitlement} from '../account/subscription';
+import {createModifierStarter,modifierStarters,type ModifierStarterId} from '../simulation/modifierStarters';
 import type {MechanicModifier,ModifierCondition,ModifierEffect} from '../simulation/advancedTypes';
 import type {Comparison,Mechanic} from '../simulation/mechanics';
 
 type StatOption={id:string;name:string;value:number};
 const OPS:Comparison[]=['>=','>','==','<=','<','!='];
 const newModifier=():MechanicModifier=>({id:crypto.randomUUID(),name:'New modifier',enabled:true,conditions:[],effects:[{type:'roll_add',amount:1}]});
+const isSavedModifier=(value:unknown):value is MechanicModifier=>{
+ if(!value||typeof value!=='object')return false;
+ const item=value as Partial<MechanicModifier>;
+ return typeof item.id==='string'&&typeof item.name==='string'&&typeof item.enabled==='boolean'&&Array.isArray(item.conditions)&&Array.isArray(item.effects);
+};
 
-export default function MechanicModifiersEditor({modifiers,actorStats,targetStats,mode,opposed,onChange}:{modifiers:MechanicModifier[];actorStats:StatOption[];targetStats:StatOption[];mode:Mechanic['mode'];opposed:boolean;onChange:(modifiers:MechanicModifier[])=>void}){
+export default function MechanicModifiersEditor({modifiers,actorStats,targetStats,mode,opposed,sides,onChange,onCreateStat}:{modifiers:MechanicModifier[];actorStats:StatOption[];targetStats:StatOption[];mode:Mechanic['mode'];opposed:boolean;sides:number;onChange:(modifiers:MechanicModifier[])=>void;onCreateStat:()=>void}){
+ const entitlement=useEntitlement();
+ const [starter,setStarter]=useState<ModifierStarterId>('roll_bonus');
+ const [savedTemplates,setSavedTemplates]=useState<MechanicModifier[]>([]);
+ const [savedId,setSavedId]=useState('');
+ const [notice,setNotice]=useState('');
+ const [busy,setBusy]=useState(false);
+ const availableStarters=modifierStarters.filter(item=>!(mode==='count_successes'&&(item.id==='roll_bonus'||item.id==='roll_penalty'))&&!(opposed&&item.id==='target_adjustment'));
+ const chosenStarter=availableStarters.some(item=>item.id===starter)?starter:availableStarters[0].id;
+ useEffect(()=>{if(!accountConfigured||entitlement.state!=='active')return;let live=true;void listSavedItems().then(items=>{if(live)setSavedTemplates(items.flatMap(item=>{if(item.itemType!=='other'||Array.isArray(item.payload)||item.payload.kind!=='mechanic_modifier'||!isSavedModifier(item.payload.modifier))return [];return [item.payload.modifier];}));}).catch(()=>{if(live)setNotice('Saved modifiers could not be loaded. Try again from your account.');});return()=>{live=false;};},[entitlement.state]);
  const patch=(index:number,next:Partial<MechanicModifier>)=>onChange(modifiers.map((item,row)=>row===index?{...item,...next}:item));
  const remove=(index:number)=>onChange(modifiers.filter((_,row)=>row!==index));
  const add=()=>onChange([...modifiers,newModifier()]);
+ const saveTemplate=async(modifier:MechanicModifier)=>{setBusy(true);setNotice('');try{await saveAccountItem({itemType:'other',name:modifier.name,payload:{kind:'mechanic_modifier',modifier}});setSavedTemplates(items=>[...items,structuredClone(modifier)]);setNotice(`${modifier.name} saved to your account for reuse.`);}catch(error){const detail=(error as Error).message;setNotice(detail);if(/subscription|sign in/i.test(detail))window.dispatchEvent(new CustomEvent('bgb:open-account',{detail}));}finally{setBusy(false);}};
  return <section className="mechanic-result" aria-label="Custom modifiers">
   <div className="section-label">CUSTOM MODIFIERS</div>
-  <p className="hint">Build named rule bundles. Enabled modifiers apply before the roll when every listed condition is true. Leave conditions empty for an always-on modifier. For an at-least check, raising the target makes it harder; for roll-under checks, lowering the target makes it harder. “Add/remove dice” changes this check’s dice pool, not the number of separate attacks or actions.</p>
+  <p className="hint">Choose a starter or build your own. WHEN conditions are optional; THEN effects change this check, not separate attacks or actions.</p>
+  <div className="modifier-starters"><label className="field"><span>Start with</span><select aria-label="Modifier starter" value={chosenStarter} onChange={event=>setStarter(event.target.value as ModifierStarterId)}>{availableStarters.map(item=><option key={item.id} value={item.id}>{item.name} · {item.description}</option>)}</select></label><Action disabled={modifiers.length>=16} onClick={()=>onChange([...modifiers,createModifierStarter(chosenStarter,sides)])}><Plus size={14}/>Add starter</Action></div>
   {modifiers.map((modifier,index)=><article className="mechanic-result" key={modifier.id} aria-label={`Modifier ${index+1}`}>
    <div className="toggle-row"><label className="toggle-row"><span>Modifier enabled</span><input aria-label={`${modifier.name} enabled`} type="checkbox" checked={modifier.enabled} onChange={event=>patch(index,{enabled:event.target.checked})}/></label><button type="button" className="icon-button" aria-label={`Remove modifier ${modifier.name}`} onClick={()=>remove(index)}><Trash2 size={15}/></button></div>
    <TextField label={`Modifier ${index+1} name`} value={modifier.name} onChange={name=>patch(index,{name})}/>
@@ -23,10 +44,13 @@ export default function MechanicModifiersEditor({modifiers,actorStats,targetStat
    <div className="property-line"><span>THEN</span><b>{modifier.effects.length} effect{modifier.effects.length===1?'':'s'}</b></div>
    {modifier.effects.map((effect,effectIndex)=><EffectEditor key={`${modifier.id}-effect-${effectIndex}`} effect={effect} index={effectIndex} mode={mode} opposed={opposed} onChange={next=>patch(index,{effects:modifier.effects.map((entry,row)=>row===effectIndex?next:entry)})} onRemove={()=>patch(index,{effects:modifier.effects.filter((_,row)=>row!==effectIndex)})} canRemove={modifier.effects.length>1}/>)}
    <Action className="full" disabled={modifier.effects.length>=8} onClick={()=>patch(index,{effects:[...modifier.effects,{type:'roll_add',amount:1}]})}><Plus size={14}/>Add effect</Action>
+   {accountConfigured&&<Action className="full" disabled={busy} onClick={()=>void saveTemplate(modifier)}><Cloud size={14}/>Save this modifier to account</Action>}
   </article>)}
   {modifiers.length===0&&<p className="hint">No custom modifiers yet. Add one for a roll bonus, harder target, extra die, reroll, or exploding die.</p>}
   <Action className="full" disabled={modifiers.length>=16} onClick={add}><Plus size={14}/>Add modifier</Action>
-  {(!actorStats.length&&!targetStats.length)&&<p className="hint">Stat conditions become available after creating stats in the Library. Unconditional modifiers work without them.</p>}
+  {savedTemplates.length>0&&<div className="modifier-starters"><label className="field"><span>My saved modifiers</span><select aria-label="My saved modifiers" value={savedId} onChange={event=>setSavedId(event.target.value)}><option value="">Choose a saved modifier…</option>{savedTemplates.map((item,index)=><option key={`${item.id}-${index}`} value={String(index)}>{item.name}</option>)}</select></label><Action disabled={modifiers.length>=16||savedId===''} onClick={()=>{const item=savedTemplates[Number(savedId)];if(item)onChange([...modifiers,{...structuredClone(item),id:crypto.randomUUID()}]);}}>Add saved modifier</Action></div>}
+  {(!actorStats.length&&!targetStats.length)&&<div className="mechanic-dependency"><p className="hint">To add a stat condition, create a stat in Library. Your mechanic draft will be waiting when you return. Unconditional modifiers work now.</p><Action onClick={onCreateStat}>Create a stat in Library</Action></div>}
+  {notice&&<p className="hint" role="status">{notice}</p>}
  </section>;
 }
 

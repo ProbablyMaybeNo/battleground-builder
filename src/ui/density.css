@@ -64,6 +64,21 @@
 .app.app .compact-dialog { width:min(480px,calc(100vw - 24px)); }
 .app.app .compact-dialog .authoring-form { min-height:0; }
 .app.app .authoring-actions { position:sticky; bottom:0; padding:8px 0; background:#000; border-top:1px solid var(--blue); }
+.app.app .mechanic-sticky-heading { position:sticky; top:0; z-index:3; padding:4px 0 8px; background:#050d0f; border-bottom:1px solid var(--line); }
+.app.app .mechanic-sticky-heading .view-navigation { margin:0 0 4px; }
+.app.app .mechanic-rule-summary { margin:0; color:var(--muted); font-size:13px; line-height:1.4; overflow-wrap:anywhere; }
+.app.app .mechanic-rule-summary b { color:var(--mint); }
+.app.app .mechanics-definition { margin-top:12px; }
+.app.app .mechanics-definition > .mechanic-wide-section { grid-column:1 / -1; min-width:0; }
+.app.app .mechanics-definition > .mechanic-wide-section > .mechanic-result { margin:0; }
+.app.app .modifier-starters { display:flex; align-items:end; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.app.app .modifier-starters > .field { flex:1 1 250px; }
+.app.app .modifier-starters > .action { flex:0 0 auto; }
+.app.app .mechanic-dependency,.app.app .mechanic-return { border:1px solid var(--line); padding:10px; margin:8px 0; }
+.app.app .mechanic-test-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.app.app .mechanic-test-actions .mechanic-result { display:flex; flex-direction:column; min-width:0; }
+.app.app .mechanic-test-actions .action { margin-top:auto; }
+@media(max-width:640px) { .app.app .mechanic-test-actions { grid-template-columns:1fr; } }
 .app.app .roster-edit-row { display:grid; grid-template-columns:minmax(0,1fr) 90px 32px; gap:8px; align-items:end; padding:6px 0; border-bottom:1px solid #36516a; }
 .app.app .roster-edit-row > .field { grid-column:1; }
 .app.app .roster-edit-row > .icon-button { grid-column:3; grid-row:1; margin-bottom:8px; }

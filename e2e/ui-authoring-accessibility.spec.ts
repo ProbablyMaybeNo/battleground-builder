@@ -46,7 +46,7 @@ test('Library dialogs retain drafts, isolate shortcuts and wrap focus at a narro
 test('Mechanics failed saves announce the error and retain the editable draft',async({page})=>{
   await page.goto('/');await page.getByRole('button',{name:'Toggle Mechanics panel'}).click();await page.getByRole('button',{name:'New mechanic',exact:true}).click();
   const dialog=page.getByRole('dialog');await dialog.getByLabel('Mechanic name').fill('');await dialog.getByLabel('Mechanic name').press('Tab');
-  await dialog.getByRole('button',{name:'Save mechanic',exact:true}).click();await expect(dialog.getByRole('alert')).toBeFocused();
+  await dialog.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();await expect(dialog.getByRole('alert')).toBeFocused();
   await dialog.getByLabel('Mechanic name').fill('Verified mechanic');await dialog.getByLabel('Mechanic name').press('Tab');
-  await dialog.getByRole('button',{name:'Save mechanic',exact:true}).click();await expect(dialog).toHaveCount(0);
+  await dialog.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();await expect(dialog).toHaveCount(0);
 });

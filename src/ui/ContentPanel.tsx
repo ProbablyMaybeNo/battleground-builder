@@ -60,6 +60,7 @@ let persistedRevision = 0;
 let draftSavePromise: Promise<void> | null = null;
 let draftError = '';
 let activeLibraryCategory = 'Stats';
+export function showLibraryStats(){activeLibraryCategory='Stats';}
 const libraryUiState: { search: string; collapsed: Record<string, boolean>; queries: Record<string, string> } = { search: '', collapsed: {}, queries: {} };
 
 function queueDraftSave(value: ContentDocument): Promise<void> {
@@ -279,6 +280,7 @@ export default function ContentPanel() {
   };
   const equipment = content.equipment ?? [];
   return <>
+    {sessionStorage.getItem('bgb:return-to-mechanic')==='1'&&<div className="mechanic-return"><p className="hint">Your unfinished mechanic is ready to resume after you create a stat.</p><Action onClick={()=>useEditor.getState().setPanel('mechanics')}>Return to mechanic draft</Action></div>}
     <TextField label="Search library" value={librarySearch} onChange={value => { libraryUiState.search = value; libraryUiState.queries[category] = value; setLibrarySearch(value); }} />
     <nav className="library-categories" aria-label="Library categories">{[['Units', content.profiles.length], ['Teams', content.teams.length], ['Equipment', equipment.length], ['Stats', content.stats.length], ['Factions', (content.factions ?? []).length]].map(([name, count]) => <button type="button" key={name} aria-pressed={category === name} onClick={() => { activeLibraryCategory = String(name); setCategory(String(name)); const query = libraryUiState.queries[String(name)] ?? ''; setLibrarySearch(query); libraryUiState.search = query; }}>{name} <small>{count}</small></button>)}</nav>
     <div className="content-overview" aria-label="Content library overview">

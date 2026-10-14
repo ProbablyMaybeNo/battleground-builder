@@ -3,7 +3,6 @@ import { Action, NumberField } from './Controls';
 import { referenceMechanics, type Comparison, type Mechanic } from '../simulation/mechanics';
 import type { AdvancedCheck, FaceEffect, SandboxState } from '../simulation/advancedTypes';
 import RuleEditor from './RuleEditor';
-import MechanicModifiersEditor from './MechanicModifiersEditor';
 
 type AdvancedMechanicsEditorProps = {
   advanced: AdvancedCheck;
@@ -32,7 +31,6 @@ export default function AdvancedMechanicsEditor({ advanced, statNames, actorStat
   useEffect(() => { onValidityChange?.(attackerFacesValid && (!opposed || !advanced.defender || defenderFacesValid)); }, [attackerFacesValid, defenderFacesValid, opposed, advanced.defender, onValidityChange]);
   const patch = (next: Partial<AdvancedCheck>) => onChange({ ...advanced, ...next });
   return <section className="advanced-editor" aria-label="Advanced mechanics">
-    <MechanicModifiersEditor modifiers={advanced.modifiers??[]} actorStats={actorStatNames} targetStats={targetStatNames} mode={mode} opposed={opposed} onChange={modifiers=>patch({modifiers:modifiers.length?modifiers:undefined})}/>
     <details className="mechanic-result" open>
       <summary><span>Advanced dice controls</span><small>Custom faces, rerolls, explosions, keep/drop</small></summary>
       <p className="hint">These controls supersede the simple reroll and explode toggles when enabled.</p>

@@ -215,6 +215,11 @@ export default function AccountAccess({ required = false }: { required?: boolean
   }
 
   async function loadItem(item:SavedItem) {
+    if(item.itemType==='other'&&!Array.isArray(item.payload)&&item.payload.kind==='mechanic_modifier'){
+      useEditor.getState().setPanel('mechanics');setOpen(false);
+      useEditor.getState().notify('Open a mechanic, then choose this item under My saved modifiers.');
+      return;
+    }
     if (!window.confirm(item.itemType==='board'?`Replace the current session board with “${item.name}”?`:`Load “${item.name}” into the matching area of this session?`)) return;
     try { const full=await loadAccountItem(item.id);if(full.itemType==='board')useEditor.getState().load(parseBoard(JSON.stringify(full.payload)));else window.dispatchEvent(new CustomEvent('bgb:restore-account-item',{detail:full}));setMessage(`Loaded “${item.name}” into this session.`); }
     catch (error) { setMessage(error instanceof Error ? error.message : 'This saved board could not be loaded.'); }
@@ -294,7 +299,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
                     <div className="account-actions"><button className="action" disabled={busy} onClick={() => void saveCurrentBoard()}><Save size={15}/>Save this board</button><button className="action account-save-all" disabled={busy} onClick={() => void saveEverything()}><Cloud size={15}/>SAVE EVERYTHING</button></div>
                     <p className="account-muted">“Save Everything” captures the board, custom library, mechanics, battle records, and simulation data currently in this session.</p>
                     <h4>Individual saves</h4>
-                    {!savesChecked ? <p>Loading saves…</p> : items.length ? <ul className="account-save-list">{items.map(item=><li key={item.id}><span><b>{item.name}</b><small>{item.itemType.replaceAll('_',' ')} · {new Date(item.updatedAt).toLocaleDateString()}</small></span><div><button className="action" disabled={busy} onClick={()=>void loadItem(item)}>Load</button><button className="icon-button" aria-label={`Delete ${item.name}`} disabled={busy} onClick={()=>void removeItem(item)}><Trash2 size={14}/></button></div></li>)}</ul> : <p>No individual saves yet.</p>}
+                     {!savesChecked ? <p>Loading saves…</p> : items.length ? <ul className="account-save-list">{items.map(item=>{const modifier=item.itemType==='other'&&!Array.isArray(item.payload)&&item.payload.kind==='mechanic_modifier';return <li key={item.id}><span><b>{item.name}</b><small>{modifier?'modifier':item.itemType.replaceAll('_',' ')} · {new Date(item.updatedAt).toLocaleDateString()}</small></span><div><button className="action" disabled={busy} onClick={()=>void loadItem(item)}>{modifier?'Use in Mechanics':'Load'}</button><button className="icon-button" aria-label={`Delete ${item.name}`} disabled={busy} onClick={()=>void removeItem(item)}><Trash2 size={14}/></button></div></li>;})}</ul> : <p>No individual saves yet.</p>}
                     <h4>Complete workspace saves</h4>
                     {!savesChecked ? <p>Loading saves…</p> : workspaces.length ? <ul className="account-save-list">{workspaces.map(save=><li key={save.id}><span><b>{save.name}</b><small>{new Date(save.createdAt).toLocaleString()} · {save.summary.records} records</small></span><div><button className="action" disabled={busy} onClick={()=>void loadWorkspace(save)}>Restore</button><button className="icon-button" aria-label={`Delete workspace ${save.name}`} disabled={busy} onClick={()=>void removeWorkspace(save)}><Trash2 size={14}/></button></div></li>)}</ul> : <p>No complete workspace saves yet.</p>}
                     <button className="text-button" onClick={()=>void refreshSaves()} disabled={busy}>Refresh cloud saves</button>
