@@ -17,7 +17,7 @@ async function driftAfterOrbit(page:Page) {
 
 test('camera settles immediately with clean display or live OS reduced motion',async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');
-  await expect(page.locator('.ruler-label')).toHaveCount(6);
+  await expect(page.locator('.ruler-label')).toHaveCount(10);
   const board=await page.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));
   const normal=await driftAfterOrbit(page);expect(normal).toBeGreaterThan(.5);
   await page.getByRole('button',{name:'Toggle Camera panel'}).click();

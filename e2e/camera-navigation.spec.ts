@@ -23,7 +23,7 @@ async function view(page:Page,name:string){
   }
   await target.click();await settle(page);
 }
-test.beforeEach(async({page})=>{await page.addInitScript(b=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),sampleBoard());await page.goto('/');await expect(page.locator('.ruler-label')).toHaveCount(6);await settle(page);});
+test.beforeEach(async({page})=>{await page.addInitScript(b=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),sampleBoard());await page.goto('/');await expect(page.locator('.ruler-label')).toHaveCount(10);await settle(page);});
 
 test('preserves actual camera pose, pan, scale and projection through resize and panel switches',async({page})=>{
   await drag(page,'right');await drag(page,'middle',70,40);await page.mouse.wheel(0,-180);await settle(page);

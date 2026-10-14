@@ -15,9 +15,7 @@ function megabytes(bytes:number|null){return bytes===null?null:`${(bytes/1_000_0
 /**
  * The one place that answers "where is my work and how do I keep it".
  *
- * Deliberately blunt about the distinction: saving puts work in this browser,
- * which site-data clearing, a different browser or a different address will not
- * carry over. Only a downloaded file is a backup.
+ * Working data in the browser is separate from explicit online account saves.
  */
 export default function DataPanel(){
  const entitlement=useEntitlement();
@@ -42,7 +40,9 @@ export default function DataPanel(){
   finally{setBusy(false);}
  };
 
- const saveEverything=()=>window.dispatchEvent(new Event('bgb:open-account'));
+ const saveEverything=()=>window.dispatchEvent(entitlement.state==='active'
+  ?new Event('bgb:open-account')
+  :new CustomEvent('bgb:open-account',{detail:'Subscribe to save your complete workspace online.'}));
  const downloadBackup=()=>run(async()=>{const summary=await downloadWorkspaceBackup();return `Backup downloaded — ${summary.localKeys} settings and ${summary.records} records.`;});
 
  const confirmRestore=()=>{
@@ -65,8 +65,8 @@ export default function DataPanel(){
   <div className="storage-banner" role="note">
    <HardDrive size={16}/>
    <div>
-    <b>Your work is stored in this browser only.</b>
-    <small>Free sessions are held for this browser tab and disappear when you close it. Subscribe to save items or the whole workspace online.</small>
+    <b>Working changes are in this browser session.</b>
+    <small>{entitlement.state==='active'?'Use Save Everything to keep an online copy you can open later. Unsaved changes stay in this session.':'Free work is temporary. Subscribe to save individual items or your whole workspace online.'}</small>
    </div>
   </div>
 
@@ -83,10 +83,9 @@ export default function DataPanel(){
 
   <div className="divider"/>
   <div className="section-label">KEEP THIS WORK</div>
-  {(!accountConfigured||entitlement.state==='active')
-   ?<Action className="primary full" disabled={busy} onClick={()=>void downloadBackup()}><Download size={15}/>Download full backup</Action>
-   :<Action className="primary full" onClick={saveEverything}><Cloud size={15}/>Save Everything to account</Action>}
-  <p className="hint">Save Everything stores the board, custom library, mechanics, battle records, and simulation data currently in this session. Persistent saves require an active subscription.</p>
+  {accountConfigured&&<Action className="primary full" onClick={saveEverything}><Cloud size={15}/>Save Everything to account</Action>}
+  {(!accountConfigured||entitlement.state==='active')&&<Action className="full" disabled={busy} onClick={()=>void downloadBackup()}><Download size={15}/>Download full backup</Action>}
+  <p className="hint">Save Everything captures the current board, custom library, mechanics, battle records, and simulation data online. A subscription is required.</p>
 
   <div className="divider"/>
   <div className="section-label">RESTORE</div>

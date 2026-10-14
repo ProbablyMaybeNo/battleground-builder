@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 import {emptyBoard,makeStructure} from '../src/domain/model';
 import {batch1Library} from './batch1Fixture';
-async function boardPoint(p:Page,x:number,y:number){return p.locator('.ruler-label').evaluateAll((nodes,{x,y})=>{const point=(i:number)=>{const r=nodes[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};};const a=point(0),b=point(1),c=point(3),v=(y-36.85)/(10-36.85),u=(x-10+10.85*v)/10;return{x:a.x+u*(b.x-a.x)+v*(c.x-a.x),y:a.y+u*(b.y-a.y)+v*(c.y-a.y)};},{x,y});}
+async function boardPoint(p:Page,x:number,y:number){return p.locator('.ruler-label').evaluateAll((nodes,{x,y})=>{const point=(i:number)=>{const r=nodes[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};};const a=point(0),b=point(1),c=point(5),v=(y-36.85)/(6-36.85),u=(x-6+6.85*v)/6;return{x:a.x+u*(b.x-a.x)+v*(c.x-a.x),y:a.y+u*(b.y-a.y)+v*(c.y-a.y)};},{x,y});}
 test('Batch 1 forces retain weapons, squads, shapes and independent live facing on the original board',async({page:p})=>{
  const board=emptyBoard();board.name='Batch 1 acceptance';board.structures=[makeStructure(board,'building',{x:6,y:8,w:6,d:6}),makeStructure(board,'platform',{x:22,y:8,w:6,d:6})];
  const library=batch1Library(),errors:string[]=[];p.on('pageerror',e=>{errors.push(e.message);console.log('Browser error:',e.message);});
@@ -17,7 +17,7 @@ test('Batch 1 forces retain weapons, squads, shapes and independent live facing 
  await p.getByText('Facing, stats & equipment',{exact:true}).click();await p.getByRole('button',{name:'Rotate unit 90°',exact:true}).click();await expect(p.getByLabel('Live facing')).toHaveValue('90');
  await expect(p.getByLabel('Deployment readiness')).toContainText('Ready');
  await p.getByRole('button',{name:/Scout/}).first().click();await p.getByLabel('Aim',{exact:true}).fill('8');await p.getByLabel('Aim',{exact:true}).press('Tab');
- await p.getByText('Setup files',{exact:true}).click();await p.getByRole('button',{name:'Save setup',exact:true}).click();
+ await p.getByText('Setup files',{exact:true}).click();await p.getByRole('button',{name:'Keep setup in session',exact:true}).click();
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.setup.v1')!));
  expect(saved.content.equipment[0].weapon).toEqual(library.equipment![0].weapon);expect(saved.units[0].squadId).toBe('patrol');expect(saved.units[0].stats.aim).toBe(8);expect(saved.units[1].stats.aim).toBe(3);expect(saved.content.profiles[0].stats.aim).toBe(3);expect(saved.units[2].facing).toBe(90);expect(saved.units[2].profileSnapshot.facing).toBe(0);expect(saved.units[2].position.z).toBe(1);
  const setupDownload=p.waitForEvent('download');await p.getByRole('button',{name:'Export',exact:true}).click();await (await setupDownload).saveAs('verification/batch1-example-setup.json');

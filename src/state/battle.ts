@@ -155,7 +155,7 @@ export const useBattle = create<BattleState>((set, get) => ({
     if (!setup) { set({ message: 'There is no deployment to save.' }); return false; }
     try {
       saveBattleSetup(setup);
-      set({ message: 'Deployment saved in this browser.' });
+      set({ message: 'Deployment kept for this session.' });
       return true;
     } catch (error) {
       set({ message: error instanceof Error ? error.message : 'Unable to save deployment.' });

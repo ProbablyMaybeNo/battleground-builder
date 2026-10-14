@@ -5,7 +5,7 @@ import {createDefaultLibrary} from '../src/simulation/content';
 async function boardPoint(p:Page,x:number,y:number){
  return p.locator('.ruler-label').evaluateAll((nodes,{x,y})=>{
   const point=(i:number)=>{const r=nodes[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};};
-  const a=point(0),b=point(1),c=point(3),v=(y-36.85)/(10-36.85),u=(x-10+10.85*v)/10;
+  const a=point(0),b=point(1),c=point(5),v=(y-36.85)/(6-36.85),u=(x-6+6.85*v)/6;
   return{x:a.x+u*(b.x-a.x)+v*(c.x-a.x),y:a.y+u*(b.y-a.y)+v*(c.y-a.y)};
  },{x,y});
 }
@@ -37,7 +37,7 @@ test('teams deploy on the existing board and save independent live values',async
  await p.mouse.move(free.x,free.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('overlap');
  const platform=await boardPoint(p,24.5,10.5);await p.mouse.move(platform.x,platform.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('CLICK TO DEPLOY');await p.mouse.click(platform.x,platform.y);
  await p.locator('summary').filter({hasText:'Setup files'}).click();
- await p.getByRole('button',{name:'Save setup',exact:true}).click();
+ await p.getByRole('button',{name:'Keep setup in session',exact:true}).click();
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.setup.v1')!));
  expect(saved.units[0].stats.speed).toBe(9);expect(saved.units[1].stats.speed).toBe(4);expect(saved.content.profiles[0].stats.speed).toBe(4);
  expect(saved.units[1].position).toEqual({x:24.5,y:10.5,z:1});

@@ -129,7 +129,7 @@ export default function BattlePanel() {
       saveBattleSetup(next);
       const record: SavedSetup = { ...next, name: battleName.trim() || 'Untitled battle', savedAt: new Date().toISOString() };
       const all = [record, ...savedSetups.filter(item => item.id !== record.id)];
-      persistSavedSetups(all); setSavedSetups(all); setSavedId(record.id); setMessage('Battle setup saved with its board and live unit state.');
+      persistSavedSetups(all); setSavedSetups(all); setSavedId(record.id); setMessage('Battle setup kept in this session. Save it to your account to use it later.');
       battle.save();
     } catch (reason) { setError((reason as Error).message); }
   };
@@ -191,7 +191,7 @@ export default function BattlePanel() {
     <Action className="full" onClick={()=>setSetupView('rules')}>Review rules</Action></div><div hidden={setupView!=='rules'}>
     <CombatPanel/>
     <details><summary>Advanced movement and terrain checks</summary><SpatialPanel/></details>
-    </div><details><summary>Setup files</summary><div className="button-pair"><Action onClick={save}><Save size={14}/>Save setup</Action><AccountSaveAction itemType="battle" name={battleName.trim()||'Untitled battle'} payload={{...clone(setup),name:battleName.trim()||'Untitled battle'}}/><Action onClick={() => exportSetup(setup, battleName)}><Download size={14}/>Export</Action></div></details>
+    </div><details><summary>Setup files</summary><div className="button-pair"><Action onClick={save}><Save size={14}/>Keep setup in session</Action><AccountSaveAction itemType="battle" label="Save battle setup to account" name={battleName.trim()||'Untitled battle'} payload={{...clone(setup),name:battleName.trim()||'Untitled battle'}}/><Action onClick={() => exportSetup(setup, battleName)}><Download size={14}/>Export</Action></div></details>
 
     {message && <p className="hint" role="status">{message}</p>}<p className="hint">{battle.message}</p>{error && <p className="hazard-note" role="alert">{error}</p>}
   </>;
@@ -206,8 +206,8 @@ export default function BattlePanel() {
     {(!library || !teamIds.length || rosterErrors.length>0)&&<p className="hint">{rosterErrors.length?'Resolve the roster issues above to begin.':teams.length?'Select at least one team above to begin.':'Choose or create a team to begin.'}</p>}
     {battle.setup && <Action className="full" disabled={busy} onClick={resumeCurrent}><RotateCcw size={14}/>Resume current setup</Action>}
     <details className="battle-utilities" open={Boolean(runtime)}><summary>Demos and saved battles</summary><CombatPanel/></details>
-    <details><summary>Saved setups &amp; files</summary>
-    {savedSetups.length > 0 ? <><label className="field"><span>Saved battle</span><select aria-label="Saved battle" value={savedId} onChange={event => setSavedId(event.target.value)}><option value="">Choose a setup</option>{savedSetups.map(record => <option key={record.id} value={record.id}>{record.name}</option>)}</select></label><Action className="full" disabled={!savedId || busy} onClick={() => { const record = savedSetups.find(item => item.id === savedId); if (record) restore(record); }}><Save size={14}/>Restore saved setup</Action></> : <p className="hint">Saved setups appear here after you save a deployment.</p>}
+    <details><summary>Session setups &amp; files</summary>
+    {savedSetups.length > 0 ? <><label className="field"><span>Session setup</span><select aria-label="Session setup" value={savedId} onChange={event => setSavedId(event.target.value)}><option value="">Choose a setup</option>{savedSetups.map(record => <option key={record.id} value={record.id}>{record.name}</option>)}</select></label><Action className="full" disabled={!savedId || busy} onClick={() => { const record = savedSetups.find(item => item.id === savedId); if (record) restore(record); }}><Save size={14}/>Restore session setup</Action></> : <p className="hint">Session setups appear here after you keep a deployment in this session.</p>}
     <div className="button-pair"><Action onClick={() => { const record = savedSetups.find(item => item.id === savedId); if (record) exportSetup(record, record.name); }} disabled={!savedId}><Download size={14}/>Export</Action><Action onClick={() => importInput.current?.click()}><Upload size={14}/>Import</Action></div>
     <input ref={importInput} className="sr-only" type="file" accept=".json,application/json" aria-label="Import battle setup" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }}/>
     </details>{message && <p className="hint" role="status">{message}</p>}{error && <p className="hazard-note" role="alert">{error}</p>}

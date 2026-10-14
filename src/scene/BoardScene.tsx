@@ -15,7 +15,7 @@ import type {Board} from '../domain/model';
 import { type Rect, type Structure, inside, makeStructure, placementError, snapElement, interiorElement, elementFits, elevation, bounds, groundLayer } from '../domain/model';
 import { marqueeIds } from './selection';
 import { Phosphor } from './Phosphor';
-import { gridGeometry, rulerGeometry } from './geometry';
+import { gridGeometry, rulerGeometry, RULER_INTERVAL } from './geometry';
 import { StructureMesh, ElementMesh, MarkerMesh, BuildingPreview } from './Entities';
 import { buildingPresetRectAt, createBuildingPresetPlan, getBuildingPreset, type BuildingPresetId } from '../domain/buildingPresets';
 interface Preview { rotation?:Board; rotationTurns?:number; rotationError?:string|null; rect?: Rect; building?: ReturnType<typeof createBuildingPresetPlan>; offset?: [number,number]; invalid?: boolean; marquee?: { x: number; y: number; w: number; h: number }; marqueeIds?: string[]; element?: ReturnType<typeof snapElement> }
@@ -226,8 +226,8 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
       <mesh position={[board.width/2,-0.22,board.depth/2]} receiveShadow><boxGeometry args={[board.width,0.4,board.depth]} /><meshStandardMaterial color={board.appearance === 'teal' ? '#030b0e' : '#090c12'} roughness={0.94} /><Edges color={new THREE.Color('#55dee8').multiplyScalar(1.5)} /></mesh>
       {board.grid.visible && <><lineSegments geometry={minor}><lineBasicMaterial color="#28646c" transparent opacity={0.45} /></lineSegments><Line points={majorPoints} segments lineWidth={2} color="#459ca5" transparent opacity={0.7} /></>}
       <lineSegments geometry={ruler}><lineBasicMaterial color="#83cbbd" transparent opacity={.8}/></lineSegments>
-      {Array.from({length:Math.floor((board.width-1)/10)},(_,i)=>(i+1)*10).map(x=><Html key={`x${x}`} position={[x,.03,board.depth+.85]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{x.toString().padStart(2,'0')}</span></Html>)}
-      {Array.from({length:Math.floor((board.depth-1)/10)},(_,i)=>(i+1)*10).map(z=><Html key={`y${z}`} position={[-.85,.03,z]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{z.toString().padStart(2,'0')}</span></Html>)}
+      {Array.from({length:Math.floor((board.width-1)/RULER_INTERVAL)},(_,i)=>(i+1)*RULER_INTERVAL).map(x=><Html key={`x${x}`} position={[x,.03,board.depth+.85]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{x.toString().padStart(2,'0')}</span></Html>)}
+      {Array.from({length:Math.floor((board.depth-1)/RULER_INTERVAL)},(_,i)=>(i+1)*RULER_INTERVAL).map(z=><Html key={`y${z}`} position={[-.85,.03,z]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{z.toString().padStart(2,'0')}</span></Html>)}
       <Html position={[board.width/2,0,board.depth+5.5]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label">{board.width} IN / X</div></Html>
       <Html position={[-5.5,0,board.depth/2]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label">{board.depth} IN / Y</div></Html>
       {viewBoard.structures.filter(s=>!inactive(s.id)).map(s => <StructureMesh key={s.id} structure={s} board={viewBoard} cutawayFloor={battleSetup?.spatial&&s.type==='building'?(s.id===cutawayId?cutawayFloor:1):cutawayParent&&s.id===cutawayId?cutawayFloor:undefined} selected={!preview.marquee&&selected.includes(s.id)} highlighted={preview.marqueeIds?.includes(s.id)} offset={offset(s.id)} invalid={preview.invalid} />)}

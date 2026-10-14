@@ -4,7 +4,7 @@ async function center(p:Page){
  return p.locator('.ruler-label').evaluateAll(nodes=>{
   const point=(i:number)=>{const r=nodes[i].getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};};
   // Three known ground-plane ruler positions recover the board center under orthographic projection.
-  const a=point(0),b=point(1),c=point(3),v=(18-36.85)/(10-36.85),u=(18-10+10.85*v)/10;
+  const a=point(0),b=point(1),c=point(5),v=(18-36.85)/(6-36.85),u=(18-6+6.85*v)/6;
   return {x:a.x+u*(b.x-a.x)+v*(c.x-a.x),y:a.y+u*(b.y-a.y)+v*(c.y-a.y)};
  });
 }
@@ -14,7 +14,7 @@ async function drag(p:Page,button:'right'|'middle'|'left',dx:number,dy:number){
 test('orbit keeps board center fixed before and after panning, presets and Build mode',async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  const b=emptyBoard(),s=makeStructure(b,'building',{x:6,y:8,w:6,d:8});s.floors=12;s.height=36;b.structures=[s];
- await p.addInitScript(board=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');await p.evaluate(()=>document.fonts.ready);await expect(p.locator('.ruler-label')).toHaveCount(6);
+ await p.addInitScript(board=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(board)),b);await p.goto('/');await p.evaluate(()=>document.fonts.ready);await expect(p.locator('.ruler-label')).toHaveCount(10);
  const original=await center(p);
  const same=async(target:{x:number;y:number})=>{await expect.poll(async()=>{const c=await center(p);return Math.hypot(c.x-target.x,c.y-target.y);}).toBeLessThan(1);};
  for(const [dx,dy] of [[100,30],[-170,-45],[200,20]]){await drag(p,'right',dx,dy);await same(original);}

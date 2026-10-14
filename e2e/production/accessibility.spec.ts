@@ -26,7 +26,7 @@ test('the workspace has no automatically detectable violations',async({page})=>{
 test('the data and backup panel is accessible',async({page})=>{
  await page.goto('/');
  await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
- await expect(page.getByText('Your work is stored in this browser only.')).toBeVisible();
+ await expect(page.getByText('Working changes are in this browser session.')).toBeVisible();
  const {violations}=await scan(page).analyze();
  expect(violations.map(v=>`${v.id} (${v.nodes.length}): ${v.help}`)).toEqual([]);
 });

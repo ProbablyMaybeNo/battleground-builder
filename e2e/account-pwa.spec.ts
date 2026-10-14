@@ -37,6 +37,17 @@ test('an item save attempt opens a subscription warning with a save CTA',async({
   await expect(page.getByRole('button',{name:/Create an account to subscribe/})).toBeEnabled();
 });
 
+test('board and complete-workspace save attempts show the subscription offer to a free user',async({page})=>{
+  test.skip(!process.env.VITE_SUPABASE_URL,'The save gate is active when online accounts are configured.');
+  await page.goto('/');
+  await page.getByRole('button',{name:'Save board',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Support Battleground Builder and keep your work'})).toBeVisible();
+  await page.getByRole('button',{name:'Close account'}).click();
+  await page.getByRole('button',{name:'Toggle Data panel'}).click();
+  await page.getByRole('button',{name:'Save Everything to account'}).click();
+  await expect(page.getByRole('heading',{name:'Support Battleground Builder and keep your work'})).toBeVisible();
+});
+
 test('PWA manifest declares the installable app shell and required icon sizes',async({request})=>{
   const response=await request.get('/site.webmanifest');
   expect(response.ok()).toBeTruthy();

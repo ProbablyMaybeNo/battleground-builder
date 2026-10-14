@@ -23,7 +23,7 @@ async function wipeBrowserData(page:import('@playwright/test').Page){
 }
 
 async function storedKeys(page:import('@playwright/test').Page){
- return page.evaluate(()=>Object.keys(localStorage).filter(key=>key.startsWith('nexus.')).sort());
+ return page.evaluate(()=>Array.from({length:localStorage.length},(_,index)=>localStorage.key(index)).filter((key):key is string=>Boolean(key?.startsWith('nexus.'))).sort());
 }
 
 async function loadBrowserSave(page:import('@playwright/test').Page){
@@ -54,7 +54,7 @@ test('a full backup restores boards and stored records after site data is cleare
  expect(before.length,'the app should have written at least one storage key').toBeGreaterThan(0);
 
  await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
- await expect(page.getByText('Your work is stored in this browser only.')).toBeVisible();
+ await expect(page.getByText('Working changes are in this browser session.')).toBeVisible();
 
  const download=await Promise.all([
   page.waitForEvent('download'),

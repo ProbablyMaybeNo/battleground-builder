@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { footprintTiles, type Rect } from '../domain/model';
+export const RULER_INTERVAL = 6;
 export function footprintGeometry(parts: Rect[], height: number) {
   const vertices: number[] = [];
   const quad = (a: number[], b: number[], c: number[], d: number[]) => vertices.push(...a, ...b, ...c, ...a, ...c, ...d);
@@ -22,7 +23,7 @@ export function gridGeometry(width: number, depth: number, major = false) {
 
 export function rulerGeometry(width:number,depth:number){
  const points:number[]=[];
- for(let x=0;x<=width;x++){const length=x%5===0?.5:.2;points.push(x,.035,depth,x,.035,depth+length);}
- for(let z=0;z<=depth;z++){const length=z%5===0?.5:.2;points.push(0,.035,z,-length,.035,z);}
+ for(let x=0;x<=width;x++){const length=x%RULER_INTERVAL===0?.5:.2;points.push(x,.035,depth,x,.035,depth+length);}
+ for(let z=0;z<=depth;z++){const length=z%RULER_INTERVAL===0?.5:.2;points.push(0,.035,z,-length,.035,z);}
  return new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(points,3));
 }
