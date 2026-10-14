@@ -23,7 +23,7 @@ test('guest downloads are stopped and explain the subscription save gate',async(
   expect(await download).toBe(false);
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('heading',{name:'Support Battleground Builder and keep your work'})).toBeVisible();
-  await expect(page.getByText(/An active subscription is required to save your board and return to it in the future/)).toBeVisible();
+  await expect(page.getByText(/Subscribe to save your work online and support Battleground Builder/)).toBeVisible();
   await expect(page.getByRole('button',{name:/Create an account to subscribe/})).toBeEnabled();
 });
 
@@ -33,7 +33,7 @@ test('an item save attempt opens a subscription warning with a save CTA',async({
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('bgb:open-account',{detail:'An active subscription is required to save or restore persistent work.'})));
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('heading',{name:'Support Battleground Builder and keep your work'})).toBeVisible();
-  await expect(page.getByText(/this session’s progress is temporary and will be lost when you close this browser tab/i)).toBeVisible();
+  await expect(page.getByText(/Free work is temporary; it will not be available in a new session/i)).toBeVisible();
   await expect(page.getByRole('button',{name:/Create an account to subscribe/})).toBeEnabled();
 });
 

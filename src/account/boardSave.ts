@@ -1,0 +1,20 @@
+import { useEditor } from '../state/editor';
+import { saveAccountItem } from './cloudSaves';
+import { accountConfigured } from './supabase';
+
+/** The toolbar and Ctrl/⌘ S share one durable-save action on the hosted app. */
+export async function saveBoardFromWorkspace(): Promise<void> {
+  if (!accountConfigured) {
+    useEditor.getState().save();
+    return;
+  }
+
+  const board = useEditor.getState().board;
+  try {
+    await saveAccountItem({ itemType: 'board', name: board.name, payload: board as unknown as Record<string, unknown> });
+    useEditor.setState({ notice: 'Board saved to your account.' });
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : 'The board could not be saved online.';
+    window.dispatchEvent(new CustomEvent('bgb:open-account', { detail }));
+  }
+}
