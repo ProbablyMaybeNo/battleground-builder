@@ -2,9 +2,10 @@
  * All anonymous work is scoped to this browser tab's session. The app uses
  * `nexus.*` localStorage keys throughout its editor and simulation modules, so
  * route only that namespace to sessionStorage while leaving Supabase's auth
- * session and other unrelated browser storage untouched. IndexedDB is replaced
- * with an in-memory implementation for the app runtime; durable subscriber
- * saves live in the account service, not in this browser cache.
+ * session and other unrelated browser storage untouched. IndexedDB uses
+ * tab-scoped database names. These browser databases are not online saves and
+ * may remain in site storage until the browser clears them; durable subscriber
+ * saves live in the account service.
  */
 const APP_PREFIX = 'nexus.';
 

@@ -252,7 +252,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
   async function signOut() {
     if (!supabase) return;
     setBusy(true); const { error } = await supabase.auth.signOut(); setBusy(false);
-    setMessage(error ? 'Sign out failed. Try again.' : 'Signed out. This session’s work remains until you close this browser tab.');
+    setMessage(error ? 'Sign out failed. Try again.' : 'Signed out. This session’s work is not saved to your account.');
   }
 
   async function deleteAccount() {
@@ -293,7 +293,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
               : entitlement.state === 'error'
                 ? <p role="alert">{entitlement.message} Cloud saving stays locked until status can be verified.</p>
                 : entitlement.state !== 'active'
-                  ? <><p>Your account is on the free explore level. All app features remain available; this session’s work disappears when you close the tab. Subscribe for $5.99/month to keep boards, units, mechanics, battles, and simulation results.</p>{!savePrompt&&<button className="action" disabled={busy} onClick={()=>void subscribe()}><Cloud size={15}/>Subscribe · $5.99/month</button>}</>
+                  ? <><p>Your account is on the free explore level. All app features remain available, but your work is not saved to your account. Subscribe for $5.99/month to keep boards, units, mechanics, battles, and simulation results between visits.</p>{!savePrompt&&<button className="action" disabled={busy} onClick={()=>void subscribe()}><Cloud size={15}/>Subscribe · $5.99/month</button>}</>
                   : <>
                     <label className="save-name">Save name<input value={saveName} maxLength={160} onChange={event => setSaveName(event.target.value)} /></label>
                     <div className="account-actions"><button className="action" disabled={busy} onClick={() => void saveCurrentBoard()}><Save size={15}/>Save this board</button><button className="action account-save-all" disabled={busy} onClick={() => void saveEverything()}><Cloud size={15}/>SAVE EVERYTHING</button></div>
