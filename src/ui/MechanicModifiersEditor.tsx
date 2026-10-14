@@ -19,24 +19,34 @@ const isSavedModifier=(value:unknown):value is MechanicModifier=>{
  return typeof item.id==='string'&&typeof item.name==='string'&&typeof item.enabled==='boolean'&&Array.isArray(item.conditions)&&Array.isArray(item.effects);
 };
 
-export default function MechanicModifiersEditor({modifiers,actorStats,targetStats,mode,opposed,sides,bindings,statDefinitions,statSources,actorId,targetId,onActor,onTarget,onBindingsChange,onChange,onCreateStat}:{modifiers:MechanicModifier[];actorStats:StatOption[];targetStats:StatOption[];mode:Mechanic['mode'];opposed:boolean;sides:number;bindings:StatBinding[];statDefinitions:{id:string;name:string}[];statSources:StatSource[];actorId:string;targetId:string;onActor:(id:string)=>void;onTarget:(id:string)=>void;onBindingsChange:(bindings:StatBinding[])=>void;onChange:(modifiers:MechanicModifier[])=>void;onCreateStat:()=>void}){
+export default function MechanicModifiersEditor({modifiers,actorStats,targetStats,mode,opposed,sides,fixedBonus,onFixedBonus,bindings,statDefinitions,statSources,actorId,targetId,onActor,onTarget,onBindingsChange,onChange,onCreateStat}:{modifiers:MechanicModifier[];actorStats:StatOption[];targetStats:StatOption[];mode:Mechanic['mode'];opposed:boolean;sides:number;fixedBonus:number;onFixedBonus:(value:number)=>void;bindings:StatBinding[];statDefinitions:{id:string;name:string}[];statSources:StatSource[];actorId:string;targetId:string;onActor:(id:string)=>void;onTarget:(id:string)=>void;onBindingsChange:(bindings:StatBinding[])=>void;onChange:(modifiers:MechanicModifier[])=>void;onCreateStat:()=>void}){
  const entitlement=useEntitlement();
- const [starter,setStarter]=useState<ModifierStarterId>('roll_bonus');
+ const [choice,setChoice]=useState<string>('roll_bonus');
  const [savedTemplates,setSavedTemplates]=useState<MechanicModifier[]>([]);
- const [savedId,setSavedId]=useState('');
  const [notice,setNotice]=useState('');
  const [busy,setBusy]=useState(false);
  const availableStarters=modifierStarters.filter(item=>!(mode==='count_successes'&&(item.id==='roll_bonus'||item.id==='roll_penalty'))&&!(opposed&&item.id==='target_adjustment'));
- const chosenStarter=availableStarters.some(item=>item.id===starter)?starter:availableStarters[0].id;
+ const chosenChoice=choice==='blank'||choice==='unit_stat'||choice.startsWith('saved:')&&savedTemplates[Number(choice.slice(6))]||availableStarters.some(item=>item.id===choice)?choice:availableStarters[0].id;
+ const canAdd=chosenChoice==='unit_stat'?Boolean(statDefinitions.length&&statSources.length&&bindings.length<16):modifiers.length<16;
  useEffect(()=>{if(!accountConfigured||entitlement.state!=='active')return;let live=true;void listSavedItems().then(items=>{if(live)setSavedTemplates(items.flatMap(item=>{if(item.itemType!=='other'||Array.isArray(item.payload)||item.payload.kind!=='mechanic_modifier'||!isSavedModifier(item.payload.modifier))return [];return [item.payload.modifier];}));}).catch(()=>{if(live)setNotice('Saved modifiers could not be loaded. Try again from your account.');});return()=>{live=false;};},[entitlement.state]);
  const patch=(index:number,next:Partial<MechanicModifier>)=>onChange(modifiers.map((item,row)=>row===index?{...item,...next}:item));
  const remove=(index:number)=>onChange(modifiers.filter((_,row)=>row!==index));
- const add=()=>onChange([...modifiers,newModifier()]);
+ const add=()=>{
+  if(chosenChoice==='unit_stat'){
+   if(statDefinitions.length&&statSources.length&&bindings.length<16)onBindingsChange([...bindings,{source:'actor',statId:statDefinitions[0].id,applyTo:mode==='count_successes'?'count':'modifier',multiplier:1}]);
+   return;
+  }
+  if(modifiers.length>=16)return;
+  if(chosenChoice==='blank'){onChange([...modifiers,newModifier()]);return;}
+  if(chosenChoice.startsWith('saved:')){const item=savedTemplates[Number(chosenChoice.slice(6))];if(item)onChange([...modifiers,{...structuredClone(item),id:crypto.randomUUID()}]);return;}
+  onChange([...modifiers,createModifierStarter(chosenChoice as ModifierStarterId,sides)]);
+ };
  const saveTemplate=async(modifier:MechanicModifier)=>{setBusy(true);setNotice('');try{await saveAccountItem({itemType:'other',name:modifier.name,payload:{kind:'mechanic_modifier',modifier}});setSavedTemplates(items=>[...items,structuredClone(modifier)]);setNotice(`${modifier.name} saved to your account for reuse.`);}catch(error){const detail=(error as Error).message;setNotice(detail);if(/subscription|sign in/i.test(detail))window.dispatchEvent(new CustomEvent('bgb:open-account',{detail}));}finally{setBusy(false);}};
  return <section className="mechanic-result" aria-label="Modifiers">
   <div className="section-label">MODIFIERS</div>
-  <p className="hint">Choose a starter or build your own. WHEN conditions are optional; THEN effects change this check, not separate attacks or actions.</p>
-  <div className="modifier-starters"><label className="field"><span>Start with</span><select aria-label="Modifier starter" value={chosenStarter} onChange={event=>setStarter(event.target.value as ModifierStarterId)}>{availableStarters.map(item=><option key={item.id} value={item.id}>{item.name} · {item.description}</option>)}</select></label><Action disabled={modifiers.length>=16} onClick={()=>onChange([...modifiers,createModifierStarter(chosenStarter,sides)])}><Plus size={14}/>Add starter</Action></div>
+  <p className="hint">Choose what changes this check, then edit it below. A unit stat varies by unit; a fixed bonus stays the same.</p>
+  {mode!=='count_successes'&&<NumberField label="Fixed bonus or penalty" value={fixedBonus} min={-1000} max={1000} onChange={onFixedBonus}/>}
+  <div className="modifier-starters"><label className="field"><span>Modifier type</span><select aria-label="Modifier type" value={chosenChoice} onChange={event=>setChoice(event.target.value)}><optgroup label="Presets">{availableStarters.map(item=><option key={item.id} value={item.id}>{item.name} · {item.description}</option>)}</optgroup><optgroup label="Build your own"><option value="blank">Blank custom modifier</option><option value="unit_stat" disabled={!statDefinitions.length||!statSources.length}>Use a unit stat and equipment</option></optgroup>{savedTemplates.length>0&&<optgroup label="Saved to your account">{savedTemplates.map((item,index)=><option key={`${item.id}-${index}`} value={`saved:${index}`}>{item.name}</option>)}</optgroup>}</select></label><Action disabled={!canAdd} onClick={add}><Plus size={14}/>Add modifier</Action></div>
   {modifiers.map((modifier,index)=><article className="mechanic-result" key={modifier.id} aria-label={`Modifier ${index+1}`}>
    <div className="toggle-row"><label className="toggle-row"><span>Modifier enabled</span><input aria-label={`${modifier.name} enabled`} type="checkbox" checked={modifier.enabled} onChange={event=>patch(index,{enabled:event.target.checked})}/></label><button type="button" className="icon-button" aria-label={`Remove modifier ${modifier.name}`} onClick={()=>remove(index)}><Trash2 size={15}/></button></div>
    <TextField label={`Modifier ${index+1} name`} value={modifier.name} onChange={name=>patch(index,{name})}/>
@@ -48,10 +58,7 @@ export default function MechanicModifiersEditor({modifiers,actorStats,targetStat
    <Action className="full" disabled={modifier.effects.length>=8} onClick={()=>patch(index,{effects:[...modifier.effects,{type:'roll_add',amount:1}]})}><Plus size={14}/>Add effect</Action>
    {accountConfigured&&<Action className="full" disabled={busy} onClick={()=>void saveTemplate(modifier)}><Cloud size={14}/>Save this modifier to account</Action>}
   </article>)}
-  {modifiers.length===0&&<p className="hint">No custom modifiers yet. Add one for a roll bonus, harder target, extra die, reroll, or exploding die.</p>}
-  <Action className="full" disabled={modifiers.length>=16} onClick={add}><Plus size={14}/>Add modifier</Action>
-  {savedTemplates.length>0&&<div className="modifier-starters"><label className="field"><span>My saved modifiers</span><select aria-label="My saved modifiers" value={savedId} onChange={event=>setSavedId(event.target.value)}><option value="">Choose a saved modifier…</option>{savedTemplates.map((item,index)=><option key={`${item.id}-${index}`} value={String(index)}>{item.name}</option>)}</select></label><Action disabled={modifiers.length>=16||savedId===''} onClick={()=>{const item=savedTemplates[Number(savedId)];if(item)onChange([...modifiers,{...structuredClone(item),id:crypto.randomUUID()}]);}}>Add saved modifier</Action></div>}
-  {(!actorStats.length&&!targetStats.length)&&<div className="mechanic-dependency"><p className="hint">To add a stat condition, create a stat in Library. Your mechanic draft will be waiting when you return. Unconditional modifiers work now.</p><Action onClick={onCreateStat}>Create a stat in Library</Action></div>}
+  {(!actorStats.length&&!targetStats.length)&&<div className="mechanic-dependency"><p className="hint">Create a stat in Library to use unit-based modifiers or stat conditions. Your mechanic draft will be waiting when you return.</p><Action onClick={onCreateStat}>Create a stat in Library</Action></div>}
   <StatBindingsEditor bindings={bindings} definitions={statDefinitions} sources={statSources} actorId={actorId} targetId={targetId} onActor={onActor} onTarget={onTarget} onChange={onBindingsChange}/>
   {notice&&<p className="hint" role="status">{notice}</p>}
  </section>;

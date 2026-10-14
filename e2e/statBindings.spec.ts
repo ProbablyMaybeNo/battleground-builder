@@ -13,8 +13,10 @@ test('stat checks include equipment and repeat original values after library edi
  await upload();await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
  await p.getByLabel('Fixed bonus or penalty',{exact:true}).fill('-1');await p.getByLabel('Fixed bonus or penalty',{exact:true}).press('Tab');
  const modifiers=p.getByRole('region',{name:'Modifiers'});
- await modifiers.getByText('Use unit stats as modifiers (optional)',{exact:true}).click();
- await modifiers.getByRole('button',{name:'Add unit stat modifier',exact:true}).click();
+ await expect(modifiers.getByLabel('Acting unit for check')).toHaveCount(0);
+ await modifiers.getByLabel('Modifier type').selectOption('unit_stat');
+ await modifiers.getByRole('button',{name:'Add modifier',exact:true}).click();
+ await expect(modifiers.getByLabel('Acting unit for check')).toBeVisible();
  await p.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();
  await p.locator('.mechanic-library-row').filter({hasText:'My check'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Try one roll',exact:true}).click();
  const result=p.getByRole('dialog').getByRole('region',{name:'Check result'});
