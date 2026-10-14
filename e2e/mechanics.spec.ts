@@ -44,7 +44,7 @@ test('duplicated mechanic saves independently of its original',async({page:p})=>
 test('explains seeded testing and reports exact one-die odds in plain language',async({page:p})=>{
  await p.goto('/');await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
  const views=p.getByRole('navigation',{name:'Mechanic views'});await expect(views.getByRole('button')).toHaveText(['Definition','Test']);
- await expect(p.getByText('Unit stat bindings',{exact:true})).toBeVisible();await expect(p.locator('details.advanced-mechanics-options > summary')).toContainText('Other advanced options');
+ await expect(p.getByRole('region',{name:'Modifiers'}).getByText('Use unit stats as modifiers (optional)',{exact:true})).toBeVisible();await expect(p.locator('details.advanced-mechanics-options > summary')).toContainText('Other advanced options');
  const fill=async(label:string,value:string)=>{await p.getByLabel(label,{exact:true}).fill(value);await p.getByLabel(label,{exact:true}).press('Tab');};
  await fill('Die sides','20');await fill('Target number','15');
  await views.getByRole('button',{name:'Test',exact:true}).click();

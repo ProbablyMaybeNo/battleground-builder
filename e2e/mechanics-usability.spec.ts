@@ -4,7 +4,7 @@ test('modifier starters are visible in Definition and test results lead the Test
  await page.goto('/');
  await page.getByRole('button',{name:'Toggle Mechanics panel'}).click();
  await page.getByRole('button',{name:'New mechanic',exact:true}).click();
- await expect(page.getByRole('region',{name:'Custom modifiers'})).toBeVisible();
+ await expect(page.getByRole('region',{name:'Modifiers'})).toBeVisible();
  await expect(page.getByLabel('Fixed bonus or penalty')).toBeVisible();
  await page.getByLabel('Mechanic name').fill('Design check');
  await page.getByLabel('Die sides').fill('20');await page.getByLabel('Die sides').press('Tab');
