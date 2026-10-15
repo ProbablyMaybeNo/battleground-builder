@@ -1,4 +1,5 @@
 import FormError from './FormError';
+import SavedItemsList from '../account/SavedItemsList';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Copy, Download, Pencil, Plus, Save, Trash2, Upload } from 'lucide-react';
 import { Action, NumberField, TextField } from './Controls';
@@ -309,6 +310,8 @@ export default function ContentPanel() {
     {message && <p className="hint" role="status">{message}</p>}
     {!editing && error && <p className="hazard-note" role="alert">{error}</p>}
     <p className="hint">Use saved teams in Battle.</p>
+    <SavedItemsList types={{Units:['unit'],Teams:['team'],Equipment:['equipment'],Stats:['stat'],Factions:['faction']}[category] as ('unit'|'team'|'equipment'|'stat'|'faction')[]} title={`Saved ${category.toLowerCase()}`}/>
+    <SavedItemsList types={['content_library']} title="Saved libraries"/>
   </>;
 }
 

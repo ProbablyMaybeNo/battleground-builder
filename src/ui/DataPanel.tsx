@@ -1,11 +1,13 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {Cloud,Download,Upload,HardDrive,RefreshCw} from 'lucide-react';
+import {Cloud,Download,Upload,HardDrive,RefreshCw,Trash2} from 'lucide-react';
 import {Action} from './Controls';
 import FormError from './FormError';
 import {describeLocalData,downloadWorkspaceBackup,parseWorkspaceBackup,restoreWorkspaceBackup,type BackupSummary} from '../simulation/fullBackup';
 import {BUILD_ID,fetchServerBuild,type ServerBuild} from '../simulation/buildCheck';
 import {accountConfigured} from '../account/supabase';
 import {useEntitlement} from '../account/subscription';
+import {deleteWorkspaceSave,listWorkspaceSaves,restoreEntireWorkspace,saveEntireWorkspace,type WorkspaceSave} from '../account/cloudSaves';
+import {useEditor} from '../state/editor';
 
 declare const __SUPPORT_CONTACT__:string;
 const SUPPORT_CONTACT=typeof __SUPPORT_CONTACT__==='string'?__SUPPORT_CONTACT__:'';
@@ -25,6 +27,8 @@ export default function DataPanel(){
  const [busy,setBusy]=useState(false);
  const [pending,setPending]=useState<string|null>(null);
  const [server,setServer]=useState<ServerBuild|null>(null);
+ const [workspaceName,setWorkspaceName]=useState(useEditor.getState().board.name);
+ const [workspaces,setWorkspaces]=useState<WorkspaceSave[]>([]);
  const file=useRef<HTMLInputElement>(null);
 
  const refresh=useCallback(async()=>{
@@ -32,6 +36,8 @@ export default function DataPanel(){
   catch(e){setError((e as Error).message);}
  },[]);
  useEffect(()=>{void refresh();void fetchServerBuild().then(setServer);},[refresh]);
+ const refreshWorkspaces=useCallback(async()=>{if(entitlement.state!=='active')return;try{setWorkspaces(await listWorkspaceSaves());}catch(e){setError((e as Error).message);}},[entitlement.state]);
+ useEffect(()=>{if(entitlement.state==='active')void refreshWorkspaces();else setWorkspaces([]);},[entitlement.state,refreshWorkspaces]);
 
  const run=async(work:()=>Promise<string>)=>{
   setBusy(true);setError('');setNotice('');
@@ -40,9 +46,18 @@ export default function DataPanel(){
   finally{setBusy(false);}
  };
 
- const saveEverything=()=>window.dispatchEvent(entitlement.state==='active'
-  ?new Event('bgb:open-account')
-  :new CustomEvent('bgb:open-account',{detail:'Subscribe to save your complete workspace online.'}));
+ const saveEverything=()=>{
+  if(entitlement.state!=='active'){window.dispatchEvent(new CustomEvent('bgb:open-account',{detail:'Subscribe to save your complete workspace online.'}));return;}
+  void run(async()=>{await saveEntireWorkspace(workspaceName.trim()||'Workspace');await refreshWorkspaces();return 'Everything in this session was saved to your account.';});
+ };
+ const loadWorkspace=(save:WorkspaceSave)=>{
+  if(!window.confirm(`Replace this session with “${save.name}”? Unsaved work will be lost.`))return;
+  void run(async()=>{await restoreEntireWorkspace(save.id);window.location.reload();return 'Workspace restored.';});
+ };
+ const removeWorkspace=(save:WorkspaceSave)=>{
+  if(!window.confirm(`Permanently delete “${save.name}” from your account?`))return;
+  void run(async()=>{await deleteWorkspaceSave(save.id);await refreshWorkspaces();return 'Workspace save deleted.';});
+ };
  const downloadBackup=()=>run(async()=>{const summary=await downloadWorkspaceBackup();return `Backup downloaded — ${summary.localKeys} settings and ${summary.records} records.`;});
 
  const confirmRestore=()=>{
@@ -83,9 +98,11 @@ export default function DataPanel(){
 
   <div className="divider"/>
   <div className="section-label">KEEP THIS WORK</div>
+  {accountConfigured&&entitlement.state==='active'&&<label className="field"><span>Workspace save name</span><input value={workspaceName} maxLength={160} onChange={event=>setWorkspaceName(event.target.value)}/></label>}
   {accountConfigured&&<Action className="primary full" onClick={saveEverything}><Cloud size={15}/>Save Everything to account</Action>}
   {(!accountConfigured||entitlement.state==='active')&&<Action className="full" disabled={busy} onClick={()=>void downloadBackup()}><Download size={15}/>Download full backup</Action>}
   <p className="hint">Save Everything captures the current board, custom library, mechanics, battle records, and simulation data online. A subscription is required.</p>
+  {entitlement.state==='active'&&<section className="saved-items-panel" aria-label="Complete workspace saves"><div className="saved-items-heading"><span className="section-label">COMPLETE WORKSPACE SAVES</span><button className="icon-button" aria-label="Refresh workspace saves" onClick={()=>void refreshWorkspaces()}><RefreshCw size={14}/></button></div>{workspaces.length?<div className="saved-items-list">{workspaces.map(save=><div className="saved-items-row" key={save.id}><span><b>{save.name}</b><small>{new Date(save.createdAt).toLocaleDateString()} · {save.summary.records} records</small></span><Action disabled={busy} onClick={()=>loadWorkspace(save)}>Restore</Action><button className="icon-button" aria-label={`Delete workspace ${save.name}`} disabled={busy} onClick={()=>removeWorkspace(save)}><Trash2 size={14}/></button></div>)}</div>:<p className="hint">No complete workspace saves yet.</p>}</section>}
 
   <div className="divider"/>
   <div className="section-label">RESTORE</div>

@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { footprintTiles, type Rect } from '../domain/model';
 export const RULER_INTERVAL = 6;
-export function footprintGeometry(parts: Rect[], height: number) {
+export function footprintGeometry(parts: Rect[], height: number, includeTop = true) {
   const vertices: number[] = [];
   const quad = (a: number[], b: number[], c: number[], d: number[]) => vertices.push(...a, ...b, ...c, ...a, ...c, ...d);
   for (const p of footprintTiles(parts)) {
     const x = p.x, z = p.y, r = x + p.w, t = z + p.d, h = height;
-    quad([x,h,z], [x,h,t], [r,h,t], [r,h,z]);
+    if (includeTop) quad([x,h,z], [x,h,t], [r,h,t], [r,h,z]);
     quad([x,0,z], [r,0,z], [r,0,t], [x,0,t]);
     if (p.n) quad([x,0,z], [x,h,z], [r,h,z], [r,0,z]);
     if (p.s) quad([x,0,t], [r,0,t], [r,h,t], [x,h,t]);

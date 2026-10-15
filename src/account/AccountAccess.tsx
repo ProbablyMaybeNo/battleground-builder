@@ -1,17 +1,13 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Cloud, Download, LogIn, LogOut, Save, Trash2, UserRound, X } from 'lucide-react';
+import { Cloud, Download, LogIn, LogOut, UserRound, X } from 'lucide-react';
 import { accountConfigMessage, accountConfigured, googleAuthConfigured, supabase } from './supabase';
-import { deleteAccountItem, deleteWorkspaceSave, listSavedItems, listWorkspaceSaves, loadAccountItem, restoreEntireWorkspace, saveAccountItem, saveEntireWorkspace, type SavedItem, type WorkspaceSave } from './cloudSaves';
 import { clearAccountEntitlement, refreshAccountEntitlement, useEntitlement } from './subscription';
 import { openStripePortal, startStripeCheckout } from './billing';
-import { parseBoard } from '../domain/persistence';
-import { useEditor } from '../state/editor';
 
 type Mode = 'sign-in' | 'sign-up' | 'reset' | 'update-password';
 
 export default function AccountAccess({ required = false }: { required?: boolean }) {
-  const board = useEditor(state => state.board);
   const entitlement = useEntitlement();
   const [open, setOpen] = useState(required);
   const [savePrompt, setSavePrompt] = useState(false);
@@ -21,10 +17,8 @@ export default function AccountAccess({ required = false }: { required?: boolean
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [userEmail, setUserEmail] = useState<string | null>(null);
-  const [savesChecked, setSavesChecked] = useState(false);
-  const [items, setItems] = useState<SavedItem[]>([]);
-  const [workspaces, setWorkspaces] = useState<WorkspaceSave[]>([]);
-  const [saveName, setSaveName] = useState(board.name);
+  const [newEmail, setNewEmail] = useState('');
+  const [newPassword, setNewPassword] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const [topbar, setTopbar] = useState<HTMLElement | null>(null);
   const [installPrompt, setInstallPrompt] = useState<(Event & {prompt:()=>Promise<void>;userChoice:Promise<{outcome:'accepted'|'dismissed'}>}) | null>(null);
@@ -47,7 +41,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
       if (!live) return;
       setUserEmail(session?.user.email ?? null);
       if (event === 'PASSWORD_RECOVERY') setMode('update-password');
-      if (!session) { setItems([]); setWorkspaces([]); setSavesChecked(false); clearAccountEntitlement(); }
+      if (!session) clearAccountEntitlement();
       else window.setTimeout(() => { if (live) void refreshAccountEntitlement(); }, 0);
     });
     return () => { live = false; subscription.subscription.unsubscribe(); };
@@ -65,7 +59,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
     const openAccount = (event: Event) => {
       const detail=(event as CustomEvent<string>).detail;
       setOpen(true);
-      setSavePrompt(Boolean(detail));
+      setSavePrompt(Boolean(detail)&&entitlement.state!=='active');
       if(detail)setMessage(detail);
       else setMessage(userEmail ? '' : 'Sign in or create an account to save this work.');
     };
@@ -96,23 +90,6 @@ export default function AccountAccess({ required = false }: { required?: boolean
     if (open && !element.open) element.showModal();
     if (!open && element.open) element.close();
   }, [open]);
-
-  async function refreshSaves() {
-    if (entitlement.state !== 'active') return;
-    setSavesChecked(false);
-    try {
-      const [nextItems, nextWorkspaces] = await Promise.all([listSavedItems(), listWorkspaceSaves()]);
-      setItems(nextItems); setWorkspaces(nextWorkspaces);
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'Your cloud saves could not be loaded.'); }
-    finally { setSavesChecked(true); }
-  }
-
-  useEffect(() => {
-    if (!open || !userEmail || entitlement.state !== 'active') return;
-    void refreshSaves();
-    // The effect is intentionally keyed to the account and entitlement state.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, userEmail, entitlement.state]);
 
   async function installApp() { if (!installPrompt) return; await installPrompt.prompt(); await installPrompt.userChoice; setInstallPrompt(null); }
 
@@ -196,57 +173,20 @@ export default function AccountAccess({ required = false }: { required?: boolean
     }
   }
 
-  async function saveCurrentBoard() {
-    setBusy(true); setMessage('Saving this board to your account…');
-    try {
-      const saved = await saveAccountItem({ itemType: 'board', name: saveName || board.name, payload: board as unknown as Record<string, unknown> });
-      setItems(current => [saved, ...current]); setMessage('Board saved to your account.');
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'The board could not be saved.'); }
-    finally { setBusy(false); }
+  async function changeEmail(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();if(!supabase||!newEmail.trim())return;
+    setBusy(true);setMessage('');
+    try{const {error}=await supabase.auth.updateUser({email:newEmail.trim()},{emailRedirectTo:window.location.origin});if(error)throw error;setNewEmail('');setMessage('Email change requested. Check your inbox for any confirmation links.');}
+    catch(error){setMessage(error instanceof Error?error.message:'Email could not be changed.');}
+    finally{setBusy(false);}
   }
 
-  async function saveEverything() {
-    setBusy(true); setMessage('Creating a complete workspace save…');
-    try {
-      const saved = await saveEntireWorkspace(saveName || `Workspace · ${new Date().toLocaleDateString()}`);
-      setWorkspaces(current => [saved, ...current]); setMessage('Everything in this session was saved to your account.');
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'The workspace could not be saved.'); }
-    finally { setBusy(false); }
-  }
-
-  async function loadItem(item:SavedItem) {
-    if(item.itemType==='other'&&!Array.isArray(item.payload)&&item.payload.kind==='mechanic_modifier'){
-      useEditor.getState().setPanel('mechanics');setOpen(false);
-      useEditor.getState().notify('Open a mechanic, then choose this item under My saved modifiers.');
-      return;
-    }
-    if (!window.confirm(item.itemType==='board'?`Replace the current session board with “${item.name}”?`:`Load “${item.name}” into the matching area of this session?`)) return;
-    try { const full=await loadAccountItem(item.id);if(full.itemType==='board')useEditor.getState().load(parseBoard(JSON.stringify(full.payload)));else window.dispatchEvent(new CustomEvent('bgb:restore-account-item',{detail:full}));setMessage(`Loaded “${item.name}” into this session.`); }
-    catch (error) { setMessage(error instanceof Error ? error.message : 'This saved board could not be loaded.'); }
-  }
-
-  async function loadWorkspace(save:WorkspaceSave) {
-    if (!window.confirm(`Replace this session with the complete workspace “${save.name}”?`)) return;
-    setBusy(true); setMessage('Restoring the saved workspace…');
-    try { await restoreEntireWorkspace(save.id); window.location.reload(); }
-    catch (error) { setMessage(error instanceof Error ? error.message : 'The workspace could not be restored.'); }
-    finally { setBusy(false); }
-  }
-
-  async function removeItem(item:SavedItem) {
-    if (!window.confirm(`Delete “${item.name}” from your account?`)) return;
-    setBusy(true);
-    try { await deleteAccountItem(item.id); setItems(current => current.filter(value => value.id !== item.id)); }
-    catch (error) { setMessage(error instanceof Error ? error.message : 'The item could not be deleted.'); }
-    finally { setBusy(false); }
-  }
-
-  async function removeWorkspace(save:WorkspaceSave) {
-    if (!window.confirm(`Delete the complete workspace save “${save.name}”?`)) return;
-    setBusy(true);
-    try { await deleteWorkspaceSave(save.id); setWorkspaces(current => current.filter(value => value.id !== save.id)); }
-    catch (error) { setMessage(error instanceof Error ? error.message : 'The workspace save could not be deleted.'); }
-    finally { setBusy(false); }
+  async function changePassword(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();if(!supabase||newPassword.length<12)return;
+    setBusy(true);setMessage('');
+    try{const {error}=await supabase.auth.updateUser({password:newPassword});if(error)throw error;setNewPassword('');setMessage('Password updated.');}
+    catch(error){setMessage(error instanceof Error?error.message:'Password could not be changed.');}
+    finally{setBusy(false);}
   }
 
   async function signOut() {
@@ -270,7 +210,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
   }
 
   const label = userEmail ? userEmail.split('@')[0] : 'Account';
-  const launcher = topbar && createPortal(<button className="account-button" onClick={() => { setMessage(''); setOpen(true); }} aria-label={userEmail ? `Account: ${userEmail}` : 'Sign in or create an account'}><UserRound size={15}/><span>{label}</span></button>, topbar);
+  const launcher = topbar && createPortal(<button className="account-button" onClick={() => { setMessage(''); setSavePrompt(false); setOpen(true); }} aria-label={userEmail ? `Account: ${userEmail}` : 'Sign in or create an account'}><UserRound size={15}/><span>{label}</span></button>, topbar);
   const dialogPortal = createPortal(<>
     <dialog ref={dialog} className="account-dialog" aria-labelledby="account-title" onCancel={event => { event.preventDefault(); if (!required) setOpen(false); }} onClose={() => setOpen(false)} onPointerDown={event => event.stopPropagation()}>
       <header className="account-header"><div><span className="account-kicker">BATTLEGROUND BUILDER</span><h2 id="account-title">{userEmail ? 'Your account' : mode === 'sign-up' ? 'Create your account' : mode === 'reset' ? 'Reset password' : mode === 'update-password' ? 'Choose a new password' : 'Sign in'}</h2></div>{!required && <button className="icon-button" aria-label="Close account" onClick={() => setOpen(false)}><X size={20}/></button>}</header>
@@ -286,26 +226,27 @@ export default function AccountAccess({ required = false }: { required?: boolean
         {!accountConfigured && <p className="account-notice" role="note">{accountConfigMessage} You can explore this session; accounts and cloud saves will be enabled after setup.</p>}
         {userEmail && mode !== 'update-password' ? <>
           <div className="account-identity"><UserRound size={17}/><span>Signed in as <strong>{userEmail}</strong></span></div>
-          <section className="account-cloud" aria-live="polite">
-            <h3><Cloud size={16}/> Save access</h3>
-            {entitlement.state === 'unknown' || entitlement.state === 'loading'
-              ? <p>Checking subscription…</p>
-              : entitlement.state === 'error'
-                ? <p role="alert">{entitlement.message} Cloud saving stays locked until status can be verified.</p>
-                : entitlement.state !== 'active'
-                  ? <><p>Your account is on the free explore level. All app features remain available, but your work is not saved to your account. Subscribe for $5.99/month to keep boards, units, mechanics, battles, and simulation results between visits.</p>{!savePrompt&&<button className="action" disabled={busy} onClick={()=>void subscribe()}><Cloud size={15}/>Subscribe · $5.99/month</button>}</>
-                  : <>
-                    <label className="save-name">Save name<input value={saveName} maxLength={160} onChange={event => setSaveName(event.target.value)} /></label>
-                    <div className="account-actions"><button className="action" disabled={busy} onClick={() => void saveCurrentBoard()}><Save size={15}/>Save this board</button><button className="action account-save-all" disabled={busy} onClick={() => void saveEverything()}><Cloud size={15}/>SAVE EVERYTHING</button></div>
-                    <p className="account-muted">“Save Everything” captures the board, custom library, mechanics, battle records, and simulation data currently in this session.</p>
-                    <h4>Individual saves</h4>
-                     {!savesChecked ? <p>Loading saves…</p> : items.length ? <ul className="account-save-list">{items.map(item=>{const modifier=item.itemType==='other'&&!Array.isArray(item.payload)&&item.payload.kind==='mechanic_modifier';return <li key={item.id}><span><b>{item.name}</b><small>{modifier?'modifier':item.itemType.replaceAll('_',' ')} · {new Date(item.updatedAt).toLocaleDateString()}</small></span><div><button className="action" disabled={busy} onClick={()=>void loadItem(item)}>{modifier?'Use in Mechanics':'Load'}</button><button className="icon-button" aria-label={`Delete ${item.name}`} disabled={busy} onClick={()=>void removeItem(item)}><Trash2 size={14}/></button></div></li>;})}</ul> : <p>No individual saves yet.</p>}
-                    <h4>Complete workspace saves</h4>
-                    {!savesChecked ? <p>Loading saves…</p> : workspaces.length ? <ul className="account-save-list">{workspaces.map(save=><li key={save.id}><span><b>{save.name}</b><small>{new Date(save.createdAt).toLocaleString()} · {save.summary.records} records</small></span><div><button className="action" disabled={busy} onClick={()=>void loadWorkspace(save)}>Restore</button><button className="icon-button" aria-label={`Delete workspace ${save.name}`} disabled={busy} onClick={()=>void removeWorkspace(save)}><Trash2 size={14}/></button></div></li>)}</ul> : <p>No complete workspace saves yet.</p>}
-                    <button className="text-button" onClick={()=>void refreshSaves()} disabled={busy}>Refresh cloud saves</button>
-                    <button className="text-button" onClick={()=>void manageSubscription()} disabled={busy}>Manage or cancel subscription</button>
-                  </>}
+          <section className="account-cloud" aria-label="Subscription" aria-live="polite">
+            <div className="account-section-heading"><h3><Cloud size={16}/> Subscription</h3><span className={`account-status account-status-${entitlement.state}`}>{entitlement.state==='active'?'Active':entitlement.state==='inactive'?'Free':entitlement.state==='error'?'Unavailable':'Checking'}</span></div>
+            {entitlement.state==='active'
+              ? <p>Your subscription is active. You can keep boards and other work online. {entitlement.currentPeriodEnd?`Current paid period ends ${new Date(entitlement.currentPeriodEnd).toLocaleDateString()}.`:''}</p>
+              : entitlement.state==='inactive'
+                ? <p>Free access lets you explore the app. Work is not kept between sessions unless you subscribe.</p>
+                : entitlement.state==='error'
+                  ? <p role="alert">{entitlement.message} Saving stays locked until your status can be verified.</p>
+                  : <p>Checking subscription status…</p>}
+            <div className="account-actions">
+              {entitlement.state==='active'?<button className="action" disabled={busy} onClick={()=>void manageSubscription()}>Manage billing or cancel</button>:entitlement.state==='inactive'&&!savePrompt?<button className="action" disabled={busy} onClick={()=>void subscribe()}>Subscribe · $5.99/month</button>:null}
+              <button className="text-button" disabled={busy} onClick={()=>void refreshAccountEntitlement()}>Refresh status</button>
+            </div>
           </section>
+          <section className="account-cloud" aria-label="Account security">
+            <h3>Sign-in details</h3>
+            <form className="account-form" onSubmit={event=>void changeEmail(event)}><label>Change email address<input type="email" autoComplete="email" required value={newEmail} onChange={event=>setNewEmail(event.target.value)} placeholder={userEmail}/></label><button className="action" disabled={busy||!newEmail.trim()||newEmail.trim()===userEmail}>Send confirmation email</button></form>
+            <form className="account-form" onSubmit={event=>void changePassword(event)}><label>Set or change password<input type="password" autoComplete="new-password" minLength={12} required value={newPassword} onChange={event=>setNewPassword(event.target.value)} placeholder="At least 12 characters"/></label><button className="action" disabled={busy||newPassword.length<12}>Update password</button></form>
+            <p className="account-muted">Email changes may require confirmation. Google sign-in continues to work if it is linked to this account.</p>
+          </section>
+          <p className="account-muted">Your saved boards are in Board, saved structures in Structures, and full workspace backups in Data.</p>
           <button className="text-button account-signout" onClick={() => void signOut()} disabled={busy}><LogOut size={15}/>Sign out</button>
           <button className="text-button account-delete" onClick={() => void deleteAccount()} disabled={busy}>Delete account and all cloud saves</button>
         </> : <>

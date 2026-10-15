@@ -70,6 +70,7 @@
 .app.app .mechanic-rule-summary b { color:var(--mint); }
 .app.app .mechanics-definition { margin-top:12px; }
 .app.app .mechanics-definition > .mechanic-wide-section { grid-column:1 / -1; min-width:0; }
+.app.app .mechanics-definition > .editor-section:first-child { grid-column:1 / -1; }
 .app.app .mechanics-definition > .mechanic-wide-section > .mechanic-result { margin:0; }
 .app.app .modifier-starters { display:flex; align-items:end; flex-wrap:wrap; gap:8px; margin:8px 0; }
 .app.app .modifier-starters > .field { flex:1 1 250px; }

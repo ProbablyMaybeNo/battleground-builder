@@ -96,11 +96,13 @@ export function snapElement(s: Structure, x: number, y: number, type: ElementKin
   }
   return { id: uid(), name: type === 'access' ? 'Access point' : type[0].toUpperCase() + type.slice(1), type, parentId: s.id, x: best.x, y: best.y, side: best.side, floor: Math.min(s.floors, Math.max(1, floor)), width: best.width };
 }
+const INTERIOR_WALL_HALF_THICKNESS = .11;
+const INTERIOR_WALL_END_INSET = .3;
 function floorSpans(s:Structure,horizontal:boolean,cross:number,halfThickness:number):{start:number;end:number}[]{
  const spans=s.parts.flatMap(part=>{
   const crossStart=horizontal?part.y:part.x,crossEnd=crossStart+(horizontal?part.d:part.w);
   if(cross<crossStart+halfThickness-1e-6||cross>crossEnd-halfThickness+1e-6)return [];
-  const start=(horizontal?part.x:part.y)+halfThickness,end=start+(horizontal?part.w:part.d)-halfThickness*2;
+  const start=(horizontal?part.x:part.y)+INTERIOR_WALL_END_INSET,end=(horizontal?part.x+part.w:part.y+part.d)-INTERIOR_WALL_END_INSET;
   return end-start>=.25?[{start,end}]:[];
  }).sort((a,b)=>a.start-b.start);
  return spans.reduce<{start:number;end:number}[]>((merged,span)=>{
@@ -110,6 +112,26 @@ function floorSpans(s:Structure,horizontal:boolean,cross:number,halfThickness:nu
   return merged;
  },[]);
 }
+/** Keep even older saved partitions behind the building's exterior face. */
+export function visibleInteriorWall(s:Structure,wall:Element):Element{
+ if(wall.type!=='wall'||wall.placement!=='interior')return wall;
+ const horizontal=wall.side==='north'||wall.side==='south';
+ const spans=floorSpans(s,horizontal,horizontal?wall.y:wall.x,INTERIOR_WALL_HALF_THICKNESS);
+ const axis=horizontal?wall.x:wall.y;
+ const span=spans.find(part=>axis>=part.start-1e-6&&axis<=part.end+1e-6);
+ if(!span)return wall;
+ const start=Math.max(span.start,axis-wall.width/2),end=Math.min(span.end,axis+wall.width/2);
+ if(end-start<.25)return wall;
+ return {...wall,x:horizontal?(start+end)/2:wall.x,y:horizontal?wall.y:(start+end)/2,width:end-start};
+}
+/** Keep floor hatches (including those in older saves) inside the footprint. */
+export function visibleInteriorAccess(s:Structure,access:Element):Element{
+ if(access.type!=='access'||access.placement!=='interior')return access;
+ const inset=access.width/2+.15;
+ const part=s.parts.find(p=>access.x>=p.x&&access.x<=p.x+p.w&&access.y>=p.y&&access.y<=p.y+p.d&&p.w>=inset*2&&p.d>=inset*2);
+ if(!part)return access;
+ return {...access,x:Math.max(part.x+inset,Math.min(part.x+part.w-inset,access.x)),y:Math.max(part.y+inset,Math.min(part.y+part.d-inset,access.y))};
+}
 function splitSpans(spans:{start:number;end:number}[],blockStart:number,blockEnd:number){
  return spans.flatMap(span=>{
   if(blockEnd<=span.start+1e-6||blockStart>=span.end-1e-6)return [span];
@@ -118,7 +140,7 @@ function splitSpans(spans:{start:number;end:number}[],blockStart:number,blockEnd
 }
 function stretchInteriorWall(s:Structure,result:Element,side:Side,elements:Element[],ignoreId?:string):Element{
  const requestedLength=result.width;
- const horizontal=side==='north'||side==='south',half=.11,axis=horizontal?result.x:result.y;
+ const horizontal=side==='north'||side==='south',half=INTERIOR_WALL_HALF_THICKNESS,axis=horizontal?result.x:result.y;
  let cross=horizontal?result.y:result.x;
  // Snap only the wall's cross-floor coordinate to a nearby perimeter. Its
  // endpoints are computed from the floor footprint below, not exterior walls.
@@ -185,7 +207,7 @@ export function interiorElement(s: Structure, x: number, y: number, type: Elemen
   }
   if(result.wallId)return result;
   // Snap ends and the inner face to the building boundary, retaining the chosen orientation.
-  const horizontal=side==='north'||side==='south', halfX=horizontal?width/2:.11, halfY=horizontal?.11:width/2;
+  const horizontal=side==='north'||side==='south', halfX=type==='access'?width/2+.15:horizontal?width/2:.11, halfY=type==='access'?width/2+.15:horizontal?.11:width/2;
   const xs=[result.x],ys=[result.y];
   for(const edge of exteriorEdges(s)) {
     if(edge.side==='west'&&Math.abs(x-(edge.x+halfX))<=.65)xs.push(edge.x+halfX);
@@ -197,13 +219,16 @@ export function interiorElement(s: Structure, x: number, y: number, type: Elemen
   for(const sx of [...xs].reverse())for(const sy of [...ys].reverse()) {
     const candidate={...result,x:sx,y:sy};if(elementFits(s,candidate))return candidate;
   }
-  return result;
+  return type==='access'?visibleInteriorAccess(s,result):result;
 }
 export function elementFits(s: Structure, e: Element): boolean {
   if (!Number.isFinite(e.width) || e.width < 0.25) return false;
   if (e.placement !== 'interior') return true;
   const horizontal = e.side === 'north' || e.side === 'south';
-  const r = { x: e.x - (horizontal ? e.width / 2 : 0.11), y: e.y - (horizontal ? 0.11 : e.width / 2), w: horizontal ? e.width : 0.22, d: horizontal ? 0.22 : e.width };
+  const access=e.type==='access';
+  const halfX=access?e.width/2+.15:horizontal?e.width/2:(e.wallId ? .15 : .11);
+  const halfY=access?e.width/2+.15:horizontal?(e.wallId ? .15 : .11):e.width/2;
+  const r = { x:e.x-halfX,y:e.y-halfY,w:halfX*2,d:halfY*2 };
   const xs = [...new Set([r.x, r.x+r.w, ...s.parts.flatMap(p=>[p.x,p.x+p.w]).filter(x=>x>r.x&&x<r.x+r.w)])].sort((a,b)=>a-b);
   const ys = [...new Set([r.y, r.y+r.d, ...s.parts.flatMap(p=>[p.y,p.y+p.d]).filter(y=>y>r.y&&y<r.y+r.d)])].sort((a,b)=>a-b);
   return xs.slice(1).every((x,i)=>ys.slice(1).every((y,j)=>s.parts.some(p=>(xs[i]+x)/2>=p.x-1e-6&&(xs[i]+x)/2<=p.x+p.w+1e-6&&(ys[j]+y)/2>=p.y-1e-6&&(ys[j]+y)/2<=p.y+p.d+1e-6)));

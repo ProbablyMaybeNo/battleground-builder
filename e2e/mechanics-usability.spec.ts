@@ -5,6 +5,12 @@ test('modifier starters are visible in Definition and test results lead the Test
  await page.getByRole('button',{name:'Toggle Mechanics panel'}).click();
  await page.getByRole('button',{name:'New mechanic',exact:true}).click();
  await expect(page.getByRole('region',{name:'Modifiers'})).toBeVisible();
+ const modifiers=page.getByRole('region',{name:'Modifiers'});
+ await expect(modifiers.getByText('Reroll ones')).toBeVisible();
+ await expect(modifiers.getByText('Explode maximum')).toBeVisible();
+ await expect(modifiers.getByText('First face (1) automatically fails')).toBeVisible();
+ await expect(modifiers.getByText('Last face (6) automatically succeeds')).toBeVisible();
+ await expect(page.getByText('NATURAL FACE RULES',{exact:true})).toHaveCount(0);
  await expect(page.getByLabel('Fixed bonus or penalty')).toBeVisible();
  await page.getByLabel('Mechanic name').fill('Design check');
  await page.getByLabel('Die sides').fill('20');await page.getByLabel('Die sides').press('Tab');
@@ -13,7 +19,6 @@ test('modifier starters are visible in Definition and test results lead the Test
  await page.getByLabel('Modifier type').selectOption('roll_penalty');
  await page.getByRole('button',{name:'Add modifier'}).click();
  await expect(page.getByLabel('Modifier 1 name')).toHaveValue('Roll penalty');
- await page.screenshot({path:'verification/mechanics-definition-usability.png'});
  await page.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test'}).click();
  await expect(page.getByRole('button',{name:'Try one roll'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Estimate success chance'})).toBeVisible();

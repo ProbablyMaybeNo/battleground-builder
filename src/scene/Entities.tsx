@@ -3,12 +3,12 @@ import {useDisplay} from '../state/display';
 import { memo, useEffect, useMemo } from 'react';
 import { Edges, Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { type Structure, type Element, type Marker, type Board, exteriorEdges, elevation, groundLayer } from '../domain/model';
+import { type Structure, type Element, type Marker, type Board, exteriorEdges, elevation, groundLayer, visibleInteriorWall, visibleInteriorAccess } from '../domain/model';
 import { footprintGeometry } from './geometry';
 import type { BuildingPresetPlan } from '../domain/buildingPresets';
 export const StructureMesh = memo(function StructureMesh({ structure: s, board, selected, offset = [0,0], invalid = false, highlighted = false, cutawayFloor }: { structure: Structure; board: Board; selected: boolean; offset?: number[]; invalid?: boolean; cutawayFloor?: number; highlighted?: boolean }) {
   const xray=useDisplay(s=>s.view==='xray');
-  const geometry = useMemo(() => {if(s.type==='woods'){const p=s.parts[0];return new THREE.CylinderGeometry(p.w/2,p.w/2,s.height,64).translate(p.x+p.w/2,s.height/2,p.y+p.d/2);}return footprintGeometry(s.parts, cutawayFloor ? 0.06 : s.height);}, [s.parts, s.height, cutawayFloor,s.type]);
+  const geometry = useMemo(() => {if(s.type==='woods'){const p=s.parts[0];return new THREE.CylinderGeometry(p.w/2,p.w/2,s.height,64).translate(p.x+p.w/2,s.height/2,p.y+p.d/2);}return footprintGeometry(s.parts, cutawayFloor ? 0.06 : s.height, s.type !== 'ruins');}, [s.parts, s.height, cutawayFloor,s.type]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   const color = s.color ?? board.types[s.type].color;
   const surface = new THREE.Color(color).multiplyScalar(0.018);
@@ -50,6 +50,7 @@ export const BuildingPreview = memo(function BuildingPreview({ plan, board, inva
   </>;
 });
 export const ElementMesh = memo(function ElementMesh({ element: e, parent, selected, offset = [0,0], preview = false, invalid = false, openings = [], base=0 }: { base?:number; openings?: Element[]; element: Element; parent: Structure; selected: boolean; offset?: number[]; preview?: boolean; invalid?: boolean }) {
+  const wall = visibleInteriorAccess(parent,visibleInteriorWall(parent,e));
   const horizontal = e.side === 'north' || e.side === 'south';
   const floorHeight = parent.height / parent.floors;
   const internalAccess = e.type === 'access' && e.placement === 'interior';
@@ -60,12 +61,12 @@ export const ElementMesh = memo(function ElementMesh({ element: e, parent, selec
   // Split an interior wall around its attached openings rather than hiding them inside a solid cuboid.
   const wallPieces:{along:number;bottom:number;width:number;height:number}[]=[];
   if(e.type==='wall'&&openings.length){
-    const spans=openings.map(o=>{const oh=o.type==='window'?Math.min(.65,floorHeight*.3):Math.min(1.6,floorHeight*.8);const bottom=o.type==='window'?floorHeight*.55-oh/2:0;return {start:(horizontal?o.x-e.x:o.y-e.y)-o.width/2,end:(horizontal?o.x-e.x:o.y-e.y)+o.width/2,bottom,top:Math.min(h,bottom+oh)};}).sort((a,b)=>a.start-b.start);
-    let end=-e.width/2;
+    const spans=openings.map(o=>{const oh=o.type==='window'?Math.min(.65,floorHeight*.3):Math.min(1.6,floorHeight*.8);const bottom=o.type==='window'?floorHeight*.55-oh/2:0;return {start:(horizontal?o.x-wall.x:o.y-wall.y)-o.width/2,end:(horizontal?o.x-wall.x:o.y-wall.y)+o.width/2,bottom,top:Math.min(h,bottom+oh)};}).filter(span=>span.start>=-wall.width/2&&span.end<=wall.width/2).sort((a,b)=>a.start-b.start);
+    let end=-wall.width/2;
     for(const span of spans){if(span.start>end)wallPieces.push({along:(end+span.start)/2,bottom:0,width:span.start-end,height:h});if(span.bottom>0)wallPieces.push({along:(span.start+span.end)/2,bottom:0,width:span.end-span.start,height:span.bottom});if(span.top<h)wallPieces.push({along:(span.start+span.end)/2,bottom:span.top,width:span.end-span.start,height:h-span.top});end=span.end;}
-    if(end<e.width/2)wallPieces.push({along:(end+e.width/2)/2,bottom:0,width:e.width/2-end,height:h});
+    if(end<wall.width/2)wallPieces.push({along:(end+wall.width/2)/2,bottom:0,width:wall.width/2-end,height:h});
   }
-  return <group position={[parent.x + e.x + offset[0] + (e.side === 'east' ? outward : e.side === 'west' ? -outward : 0), elevation + 0.05+base, parent.y + e.y + offset[1] + (e.side === 'south' ? outward : e.side === 'north' ? -outward : 0)]}>
+  return <group position={[parent.x + wall.x + offset[0] + (e.side === 'east' ? outward : e.side === 'west' ? -outward : 0), elevation + 0.05+base, parent.y + wall.y + offset[1] + (e.side === 'south' ? outward : e.side === 'north' ? -outward : 0)]}>
     {internalAccess ? <>
       <mesh position={[0,0.05,0]} userData={preview ? {} : { entityId: e.id }}><boxGeometry args={[e.width,0.08,e.width]}/><meshStandardMaterial color="#0b1c22" emissive={color} emissiveIntensity={0.12} transparent={preview} opacity={preview ? 0.65 : 1}/><Edges color={color}/></mesh>
       {e.floor < parent.floors && <group>
@@ -73,7 +74,7 @@ export const ElementMesh = memo(function ElementMesh({ element: e, parent, selec
         {Array.from({length:Math.max(2,Math.floor(floorHeight/0.35))},(_,i)=>{const y=0.16+i*(floorHeight-0.32)/Math.max(1,Math.floor(floorHeight/0.35)-1);return <mesh key={`rung-${i}`} position={[0,y,0]} userData={preview ? {} : { entityId: e.id }}><boxGeometry args={[0.58,0.045,0.055]}/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.08} transparent={preview} opacity={preview ? 0.65 : 1}/><Edges color={color}/></mesh>;})}
       </group>}
     </> : e.type==='wall'&&openings.length?wallPieces.map((p,i)=><mesh key={i} position={[horizontal?p.along:0,p.bottom+p.height/2-h/2,horizontal?0:p.along]} userData={{entityId:e.id}}><boxGeometry args={horizontal?[p.width,p.height,.22]:[.22,p.height,p.width]}/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={.08}/><Edges color={color}/></mesh>):<mesh userData={preview ? {} : { entityId: e.id }}>
-      <boxGeometry args={horizontal ? [e.width, h, e.type === 'wall' ? 0.22 : e.wallId ? 0.30 : 0.14] : [e.type === 'wall' ? 0.22 : e.wallId ? 0.30 : 0.14, h, e.width]} />
+      <boxGeometry args={horizontal ? [wall.width, h, e.type === 'wall' ? 0.22 : e.wallId ? 0.30 : 0.14] : [e.type === 'wall' ? 0.22 : e.wallId ? 0.30 : 0.14, h, wall.width]} />
       <meshStandardMaterial transparent={preview} opacity={preview ? .55 : 1} color={e.type === 'doorway'&&!preview ? '#0b1c22' : color} emissive={color} emissiveIntensity={e.type === 'window' ? 0.4 : 0.08} />
       <Edges color={color} />
     </mesh>}

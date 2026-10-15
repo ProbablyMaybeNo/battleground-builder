@@ -52,6 +52,15 @@ describe('spatial geometry contracts', () => {
   expect(closed.walls.length).toBeGreaterThan(8);
  });
 
+ it('gives ruins walkable interior floors but no roof surface or solid interior volume',()=>{
+  const board=emptyBoard(20,20);
+  board.structures.push(structure('ruin','ruins',3,3,[{x:0,y:0,w:5,d:5}],2,6));
+  const geometry=buildSpatialGeometry(board);
+  expect(geometry.surfaces.filter(surface=>surface.ownerId==='ruin').map(surface=>surface.id)).toEqual(['ruin:floor:1','ruin:floor:2']);
+  expect(geometry.volumes.some(volume=>volume.id==='ruin')).toBe(false);
+  expect(geometry.walls.some(wall=>wall.id.startsWith('ruin:exterior:2:'))).toBe(true);
+ });
+
  it('keeps woods circular, respects explicit bridge profiles, and removes destroyed blockers', () => {
   const board = emptyBoard(20, 20);
   board.structures.push(structure('woods-a', 'woods', 1, 1, [{x: 0, y: 0, w: 4, d: 4}], 1, 0.5));

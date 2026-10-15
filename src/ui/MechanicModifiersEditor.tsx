@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {Cloud,Plus,Trash2} from 'lucide-react';
-import {Action,NumberField,TextField} from './Controls';
+import {Action,NumberField,TextField,Toggle} from './Controls';
 import {accountConfigured} from '../account/supabase';
 import {listSavedItems,saveAccountItem} from '../account/cloudSaves';
 import {useEntitlement} from '../account/subscription';
@@ -19,7 +19,7 @@ const isSavedModifier=(value:unknown):value is MechanicModifier=>{
  return typeof item.id==='string'&&typeof item.name==='string'&&typeof item.enabled==='boolean'&&Array.isArray(item.conditions)&&Array.isArray(item.effects);
 };
 
-export default function MechanicModifiersEditor({modifiers,actorStats,targetStats,mode,opposed,sides,fixedBonus,onFixedBonus,bindings,statDefinitions,statSources,actorId,targetId,onActor,onTarget,onBindingsChange,onChange,onCreateStat}:{modifiers:MechanicModifier[];actorStats:StatOption[];targetStats:StatOption[];mode:Mechanic['mode'];opposed:boolean;sides:number;fixedBonus:number;onFixedBonus:(value:number)=>void;bindings:StatBinding[];statDefinitions:{id:string;name:string}[];statSources:StatSource[];actorId:string;targetId:string;onActor:(id:string)=>void;onTarget:(id:string)=>void;onBindingsChange:(bindings:StatBinding[])=>void;onChange:(modifiers:MechanicModifier[])=>void;onCreateStat:()=>void}){
+export default function MechanicModifiersEditor({modifiers,actorStats,targetStats,mode,opposed,sides,fixedBonus,onFixedBonus,bindings,statDefinitions,statSources,actorId,targetId,onActor,onTarget,onBindingsChange,onChange,onCreateStat,rerollOnes,explodeMax,autoFailLowest,autoPassHighest,naturalRulesAvailable,customFaces,onFaceRuleChange}:{modifiers:MechanicModifier[];actorStats:StatOption[];targetStats:StatOption[];mode:Mechanic['mode'];opposed:boolean;sides:number;fixedBonus:number;onFixedBonus:(value:number)=>void;bindings:StatBinding[];statDefinitions:{id:string;name:string}[];statSources:StatSource[];actorId:string;targetId:string;onActor:(id:string)=>void;onTarget:(id:string)=>void;onBindingsChange:(bindings:StatBinding[])=>void;onChange:(modifiers:MechanicModifier[])=>void;onCreateStat:()=>void;rerollOnes:boolean;explodeMax:boolean;autoFailLowest:boolean;autoPassHighest:boolean;naturalRulesAvailable:boolean;customFaces:boolean;onFaceRuleChange:(changes:Partial<Pick<Mechanic,'rerollOnes'|'explodeMax'|'autoFailLowest'|'autoPassHighest'>>)=>void}){
  const entitlement=useEntitlement();
  const [choice,setChoice]=useState<string>('roll_bonus');
  const [savedTemplates,setSavedTemplates]=useState<MechanicModifier[]>([]);
@@ -58,6 +58,14 @@ export default function MechanicModifiersEditor({modifiers,actorStats,targetStat
    <Action className="full" disabled={modifier.effects.length>=8} onClick={()=>patch(index,{effects:[...modifier.effects,{type:'roll_add',amount:1}]})}><Plus size={14}/>Add effect</Action>
    {accountConfigured&&<Action className="full" disabled={busy} onClick={()=>void saveTemplate(modifier)}><Cloud size={14}/>Save this modifier to account</Action>}
   </article>)}
+  <div className="modifier-face-rules"><div className="section-label">DICE FACE RULES</div><p className="hint">Quick rules for standard dice. For other face values or chain limits, use a custom modifier above.</p>
+   <Toggle label="Reroll ones" detail="Reroll each natural 1 once" checked={rerollOnes} disabled={customFaces} onChange={()=>onFaceRuleChange({rerollOnes:!rerollOnes})}/>
+   <Toggle label="Explode maximum" detail="One extra die per maximum; no chain" checked={explodeMax} disabled={customFaces} onChange={()=>onFaceRuleChange({explodeMax:!explodeMax})}/>
+   <Toggle label="First face (1) automatically fails" detail="A natural 1 fails even if its total meets the target." checked={autoFailLowest} disabled={!naturalRulesAvailable} onChange={()=>onFaceRuleChange({autoFailLowest:!autoFailLowest})}/>
+   <Toggle label={`Last face (${sides}) automatically succeeds`} detail={`A natural ${sides} succeeds even if its total misses the target.`} checked={autoPassHighest} disabled={!naturalRulesAvailable} onChange={()=>onFaceRuleChange({autoPassHighest:!autoPassHighest})}/>
+   {customFaces&&<p className="hint">Custom numeric faces use custom reroll and explode modifiers instead.</p>}
+   {!naturalRulesAvailable&&<p className="hint">Automatic first/last-face results require one standard die and a non-opposed check.</p>}
+  </div>
   {(!actorStats.length&&!targetStats.length)&&<div className="mechanic-dependency"><p className="hint">Create a stat in Library to use unit-based modifiers or stat conditions. Your mechanic draft will be waiting when you return.</p><Action onClick={onCreateStat}>Create a stat in Library</Action></div>}
   <StatBindingsEditor bindings={bindings} definitions={statDefinitions} sources={statSources} actorId={actorId} targetId={targetId} onActor={onActor} onTarget={onTarget} onChange={onBindingsChange}/>
   {notice&&<p className="hint" role="status">{notice}</p>}

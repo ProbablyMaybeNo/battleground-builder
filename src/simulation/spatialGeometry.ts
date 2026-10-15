@@ -1,6 +1,6 @@
 import type {ScenarioSpatialEffects} from './scenarioSpatial';
 import type {Board, Element, Rect, Structure, StructureKind} from '../domain/model';
-import {elevation, footprintTiles} from '../domain/model';
+import {elevation, footprintTiles, visibleInteriorWall} from '../domain/model';
 
 export interface SpatialConfig {
  distance: 'euclidean'|'manhattan'|'chebyshev';
@@ -236,30 +236,31 @@ export function buildSpatialGeometry(board: Board, configInput: unknown = undefi
  for (const structure of board.structures) {
   if (destroyed(config, structure.id)) continue;
   const rects = absoluteRects(structure), terrain = profile(config, structure.type, structure.id), base = elevation(board, structure);
-  // A building's walkable interior is represented by its floor surfaces and
-  // wall shells. Keeping a non-traversable building volume here would make
+  // Buildings and roofless ruins have walkable interiors represented by floor
+  // surfaces and wall shells. Keeping a non-traversable volume here would make
   // every interior position look occupied to consumers that evaluate terrain
   // volumes, so only terrain/solid structures get a volume.
   const top = base + (structure.type === 'woods' ? Math.max(structure.height, 2) : structure.height);
-  if (structure.type !== 'building') volumes.push({id: structure.id, type: structure.type, rects, circular: structure.type === 'woods', bottom: base, top, profile: clone(terrain)});
+  if (structure.type !== 'building' && structure.type !== 'ruins') volumes.push({id: structure.id, type: structure.type, rects, circular: structure.type === 'woods', bottom: base, top, profile: clone(terrain)});
   if (structure.type === 'platform') surfaces.push({id: `${structure.id}:surface`, ownerId: structure.id, rects, z: top});
   if (structure.type === 'road' && terrain.bridge) surfaces.push({id: `${structure.id}:bridge`, ownerId: structure.id, rects, z: top});
-  if (structure.type === 'building') {
+  if (structure.type === 'building' || structure.type === 'ruins') {
    const height = floorHeight(structure);
    for (let floor = 1; floor <= Math.max(1, structure.floors); floor += 1) surfaces.push({id: `${structure.id}:floor:${floor}`, ownerId: structure.id, rects, z: base + (floor - 1) * height});
-   surfaces.push({id: `${structure.id}:roof`, ownerId: structure.id, rects, z: top});
+   if (structure.type === 'building') surfaces.push({id: `${structure.id}:roof`, ownerId: structure.id, rects, z: top});
   }
   const solid = structure.type === 'building' || (terrain.blocksSight && !['woods', 'water', 'road', 'platform'].includes(structure.type));
   if (solid) {
-   const levelCount = structure.type === 'building' ? Math.max(1, structure.floors) : 1, level = floorHeight(structure);
+   const levelCount = structure.type === 'building' || structure.type === 'ruins' ? Math.max(1, structure.floors) : 1, level = floorHeight(structure);
    for (let floor = 1; floor <= levelCount; floor += 1) for (const [index, edge] of edges(rects).entries()) walls.push({id: `${structure.id}:exterior:${floor}:${index}`, ownerId: structure.id, a: edge.a, b: edge.b, bottom: base + (floor - 1) * level, top: base + floor * level, openings: [], structureId: structure.id, floor, side: edge.side});
   }
   for (const element of elementsByParent.get(structure.id) ?? []) {
    if (destroyed(config, element.id)) continue;
    const level = floorHeight(structure), bottom = base + (element.floor - 1) * level;
    if (element.type === 'wall' && element.placement === 'interior') {
-    const x = element.x + structure.x, y = element.y + structure.y, horizontal = element.side === 'north' || element.side === 'south';
-    const a = horizontal ? {x: x - element.width / 2, y} : {x, y: y - element.width / 2}, b = horizontal ? {x: x + element.width / 2, y} : {x, y: y + element.width / 2};
+    const visible = visibleInteriorWall(structure,element);
+    const x = visible.x + structure.x, y = visible.y + structure.y, horizontal = element.side === 'north' || element.side === 'south';
+    const a = horizontal ? {x: x - visible.width / 2, y} : {x, y: y - visible.width / 2}, b = horizontal ? {x: x + visible.width / 2, y} : {x, y: y + visible.width / 2};
     walls.push({id: element.id, ownerId: structure.id, a, b, bottom, top: bottom + Math.min(2.7, level * 0.9), openings: [], structureId: structure.id, floor: element.floor, side: element.side});
    }
   }
