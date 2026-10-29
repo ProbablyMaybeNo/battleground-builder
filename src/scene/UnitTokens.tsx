@@ -1,12 +1,24 @@
 import {Edges,Html} from '@react-three/drei';
 import type {UnitInstance} from '../simulation/content';
+import {useRef} from 'react';
+import {useFrame,useThree} from '@react-three/fiber';
+import type {Group} from 'three';
+import {MOTION_MS,pointAlongPath,type BattleVisual} from '../state/battleVisuals';
 
 export interface TokenPosition {x:number;y:number;z:number}
-export function UnitToken({unit,position,selected=false,preview=false,invalid=false}:{unit:UnitInstance;position:TokenPosition;selected?:boolean;preview?:boolean;invalid?:boolean}){
+export function UnitToken({unit,position,selected=false,preview=false,invalid=false,motion}:{unit:UnitInstance;position:TokenPosition;selected?:boolean;preview?:boolean;invalid?:boolean;motion?:BattleVisual}){
+ const group=useRef<Group>(null),invalidate=useThree(state=>state.invalidate);
+ useFrame(()=>{
+  if(!group.current)return;
+  const progress=motion?(performance.now()-motion.started)/MOTION_MS:1;
+  const p=motion?.movement&&progress<1?pointAlongPath(motion.movement.path,progress):position;
+  group.current.position.set(p.x,p.z+.06,p.y);
+  if(progress<1)invalidate();
+ });
  const width=unit.baseDiameter,depth=unit.baseShape==='rectangle'?(unit.baseDepth??width):width,r=Math.min(width,depth)/2,h=unit.silhouette,color=invalid?'#ff735e':selected?'#f1d873':unit.color;
  const facing=((unit.facing??0)*Math.PI)/180;
  const facingColor=invalid?'#fff4ec':selected?'#15181d':'#f4f5ef';
- return <group position={[position.x,position.z+.06,position.y]} rotation={[0,facing,0]} userData={preview?{}:{battleUnitId:unit.id}}>
+ return <group ref={group} position={[position.x,position.z+.06,position.y]} rotation={[0,facing,0]} userData={preview?{}:{battleUnitId:unit.id}}>
   <mesh><>{unit.baseShape==='rectangle'?<boxGeometry args={[width,.1,depth]}/>:<cylinderGeometry args={[r,r,.1,32]}/>}</><meshBasicMaterial color={color} transparent opacity={preview ? .22 : .2}/><Edges color={color}/></mesh>
   <mesh position={[0,h*.46,0]}><cylinderGeometry args={[r*.38,r*.55,h*.8,8]}/><meshBasicMaterial color={color} transparent opacity={preview ? .15 : .22}/><Edges color={color}/></mesh>
   <mesh position={[0,h*.92,0]}><octahedronGeometry args={[Math.min(r*.45,h*.15),0]}/><meshBasicMaterial color={color}/></mesh>

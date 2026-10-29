@@ -1,0 +1,48 @@
+import {test,expect} from '@playwright/test';
+
+test('movement interpolates, target expires, ownership and feed follow live state',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/');
+ await page.getByRole('button',{name:'Toggle Battle panel',exact:true}).click();
+ await page.getByText('Demos and saved battles',{exact:true}).click();
+ await page.getByRole('button',{name:'Run demo battle',exact:true}).click();
+ const samples=await page.evaluate(async()=>{
+  const {useCombat}=await import('/src/state/combat.ts');
+  const {_roots}=await import('/node_modules/.vite/deps/@react-three_fiber.js');
+  const root=_roots.get(document.querySelector('canvas')).store.getState();
+  const actor=useCombat.getState().runtime!.setup.units[0];
+  let token:any;root.scene.traverse((object:any)=>{if(object.userData.battleUnitId===actor.id)token=object;});
+  await useCombat.getState().dispatch({type:'move',actorId:actor.id,destination:{x:6,y:10,z:0}});
+  await new Promise(resolve=>setTimeout(resolve,150));const middle=token.position.x;
+  await new Promise(resolve=>setTimeout(resolve,450));
+  return {middle,end:token.position.x,actual:useCombat.getState().runtime!.setup.units[0].position!.x};
+ });
+ expect(samples.middle).toBeGreaterThan(4);expect(samples.middle).toBeLessThan(6);expect(samples.end).toBe(6);expect(samples.actual).toBe(6);
+ const feed=page.getByRole('complementary',{name:'Live battle feed'});
+ await expect(feed).toContainText('move resolved');
+ await page.evaluate(async()=>{
+  const {useCombat}=await import('/src/state/combat.ts');
+  const {useBattleVisuals}=await import('/src/state/battleVisuals.ts');
+  const runtime=structuredClone(useCombat.getState().runtime!);runtime.objectiveOwner='cyan';useCombat.setState({runtime});
+  useBattleVisuals.setState({visual:{battleId:runtime.id,seq:99,started:performance.now(),target:{from:{x:6,y:10,z:0},to:{x:20,y:10,z:0},name:'Raider scout'}}});
+ });
+ await expect(feed).toContainText('Cyan Wardens');
+ await expect(page.getByText('Target · Raider scout',{exact:true})).toBeVisible();
+ await page.screenshot({path:info.outputPath('battle-effects.png')});
+ await expect(page.getByText('Target · Raider scout',{exact:true})).toHaveCount(0,{timeout:4000});
+ await page.getByRole('button',{name:/Battle feed · Round/}).click();
+ await expect(page.getByRole('list',{name:'Recent battle actions'})).toBeHidden();
+ expect(errors).toEqual([]);
+});
+
+test('reduced motion snaps units to the resolved position',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+ const result=await page.evaluate(async()=>{
+  const {useCombat}=await import('/src/state/combat.ts');const {_roots}=await import('/node_modules/.vite/deps/@react-three_fiber.js');
+  useCombat.getState().demo();await new Promise(resolve=>setTimeout(resolve,200));
+  const actor=useCombat.getState().runtime!.setup.units[0];
+  await useCombat.getState().dispatch({type:'move',actorId:actor.id,destination:{x:6,y:10,z:0}});
+  await new Promise(resolve=>setTimeout(resolve,100));
+  let x=0;_roots.get(document.querySelector('canvas')).store.getState().scene.traverse((object:any)=>{if(object.userData.battleUnitId===actor.id)x=object.position.x;});return x;
+ });expect(result).toBe(6);
+});

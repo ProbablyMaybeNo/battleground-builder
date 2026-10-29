@@ -4,26 +4,30 @@ import {useCombat} from '../state/combat';
 import {useBattle} from '../state/battle';
 import {createAutomation,defaultPlayerPolicy,type PlayerPolicy} from '../simulation/automationTypes';
 import {automatedChoiceOwner,automationUnsupported} from '../simulation/automatedPlayer';
+import {SHOWCASE_BRIEF} from '../simulation/showcaseBattle';
+import {MOTION_MS,useBattleVisuals} from '../state/battleVisuals';
+import {useReducedMotion} from './useReducedMotion';
 
 export default function AutomatedPlayerControls(){
   const {runtime,busy,configureAutomation,stepAutomation,stopAutomation}=useCombat();
   const active=useBattle(s=>s.active);
+  const animate=useBattleVisuals(state=>state.animate),reduced=useReducedMotion();
   useEffect(()=>()=>stopAutomation(),[stopAutomation]);
   const automation=runtime?.automation;
   const owner=runtime?automatedChoiceOwner(runtime):'';
   useEffect(()=>{
     if(!active||busy||runtime?.status!=='playing'||!automation||!['running','waiting'].includes(automation.status))return;
     if(!automation.teams[owner]){if(automation.status!=='waiting')configureAutomation({status:'waiting',message:`Waiting for human team ${owner}.`});return;}
-    const timer=setTimeout(()=>void stepAutomation(),automation.delayMs);
+    const timer=setTimeout(()=>void stepAutomation(),animate&&!reduced?Math.max(automation.delayMs,MOTION_MS+50):automation.delayMs);
     return ()=>clearTimeout(timer);
-  },[active,busy,runtime,automation,owner,stepAutomation]);
+  },[active,busy,runtime,automation,owner,stepAutomation,animate,reduced]);
   if(!runtime)return null;
   const state=automation??createAutomation(runtime);
   const policyChange=(id:string,patch:Partial<PlayerPolicy>)=>configureAutomation({teams:{...state.teams,[id]:{...(state.teams[id]??defaultPlayerPolicy()),...patch}},status:'paused'});
-  return <details className="automated-player-controls">
+  return <details className="automated-player-controls" open={runtime.rules.objectiveId === 'showcase-relay' ? true : undefined}>
     <summary>Automated players</summary>
     <section aria-label="Automated players" className="milestone-play">
-      <p className="hint">Policies choose from legal actions. Bind checks for morale and authored sequences before starting. Routes use a bounded search through legal movement; unsupported rules stop with an explanation.</p>
+      <p className="hint">{runtime.rules.objectiveId === 'showcase-relay' ? SHOWCASE_BRIEF : 'Policies choose from legal actions. Bind checks for morale and authored sequences before starting. Routes use a bounded search through legal movement; unsupported rules stop with an explanation.'}</p>
       {runtime.teamOrder.map(id=><fieldset key={id} disabled={busy} className="automation-team">
         <legend>{runtime.setup.content.teams.find(t=>t.id===id)?.name??id}</legend>
         <label className="field">Control <select aria-label={`${id} control`} value={state.teams[id]?'automated':'human'} onChange={e=>configureAutomation({teams:{...state.teams,[id]:e.target.value==='human'?null:defaultPlayerPolicy()},status:'paused'})}>
@@ -51,6 +55,7 @@ export default function AutomatedPlayerControls(){
       <p role="status">{state.status} · {state.steps} steps · Decision owner: {owner}. {state.message}</p>
       <div className="automation-fields">
         <Action disabled={busy||runtime.status!=='playing'||!Object.values(state.teams).some(Boolean)} onClick={()=>configureAutomation({status:'running'})}>Run automation</Action>
+        <Action disabled={busy||runtime.status!=='playing'||!state.teams[owner]||state.status==='running'} onClick={async()=>{await stepAutomation();stopAutomation();}}>Step one action</Action>
         <Action disabled={!automation} title="Stops after any in-flight action finishes." onClick={stopAutomation}>Pause automation</Action>
       </div>
       <details><summary>Decision explanations ({state.history.length} recent)</summary>

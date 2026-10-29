@@ -3,6 +3,7 @@ import DeploymentLayer from './DeploymentLayer';
 import {useBattle} from '../state/battle';
 import SelectionGuides from './SelectionGuides';
 import OrientationCube from './OrientationCube';
+import BattleFeed from '../ui/BattleFeed';
 import {CameraNavigation, type NavigationBridge} from './CameraNavigation';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, Html, Edges, Line } from '@react-three/drei';
@@ -250,7 +251,7 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
 }
 export default function BoardScene() {
   const bridge=useMemo<NavigationBridge>(()=>({}),[]);
-  return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge}/></Canvas><OrientationCube bridge={bridge}/></div>;
+  return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge}/></Canvas><OrientationCube bridge={bridge}/><BattleFeed/></div>;
 }
 // Kept outside the render model: diagnostics can query the editor data without inspecting meshes.
 export type { Structure };

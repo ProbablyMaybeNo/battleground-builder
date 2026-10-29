@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import type {BattleRuntime} from '../src/simulation/battleRuntimeTypes';
 import {battleExample} from '../src/simulation/battleExample';
+import {startBattle,defaultBattleRules} from '../src/simulation/battleRuntime';
 
 test('authored battle uses its selected turn structure',async({page:p})=>{
  await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
@@ -13,7 +14,11 @@ test('authored battle uses its selected turn structure',async({page:p})=>{
 
 for(const mode of ['alternating-unit','alternating-squad'] as const)test(`${mode} selection, action lock, round transition and exact resume`,async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
- await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByLabel('Demo turn structure',{exact:true}).selectOption(mode);await p.getByRole('button',{name:'Run demo battle',exact:true}).click();
+ // This regression relies on the original two-model squads, not the user-facing showcase.
+ const setup=battleExample();
+ if(mode==='alternating-squad')for(const team of setup.content.teams){team.squads=[{id:`${team.id}-patrol`,name:'Patrol',coherency:null}];for(const member of team.units)member.squadId=`${team.id}-patrol`;for(const unit of setup.units.filter(u=>u.teamId===team.id))unit.squadId=`${team.id}-patrol`;}
+ const rules={...defaultBattleRules(setup),armorStatId:'armor',movementStatId:'move',objectiveId:'demo-objective',turnMode:mode};
+ await p.getByLabel('Import battle',{exact:true}).setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(startBattle(setup,rules,42)))});
  const save=async()=>{await p.getByRole('button',{name:'Save',exact:true}).click();return p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!) as BattleRuntime);};
  const initial=await save(),firstTeam=initial.teamOrder[0],secondTeam=initial.teamOrder[1];const first=initial.setup.units.filter(u=>u.teamId===firstTeam),second=initial.setup.units.filter(u=>u.teamId===secondTeam);
  const activate=async(id:string)=>{await p.getByLabel('Active unit',{exact:true}).selectOption(id);await p.getByRole('button',{name:mode==='alternating-unit'?'Activate unit':'Activate squad',exact:true}).click();};

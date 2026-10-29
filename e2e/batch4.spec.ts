@@ -13,7 +13,10 @@ test('authored live effects and status duration survive battle save and turns',a
 });
 
 test('play both teams through hacking, attacks, pause/save/resume and elimination victory',async({page:p})=>{
- const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Run demo battle',exact:true}).click();
+ const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ // Keep this scripted regression on its original four-scout fixture; the public demo is tested separately.
+ const setup=battleExample(),rules={...defaultBattleRules(setup),armorStatId:'armor',movementStatId:'move',objectiveId:'demo-objective'};
+ await p.getByLabel('Import battle',{exact:true}).setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(startBattle(setup,rules,42)))});
  const save=async()=>{await p.getByRole('button',{name:'Save',exact:true}).click();return p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!) as BattleRuntime);};
  const initial=await save();const editorBackup=await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.editor-backup.v1')!));const cyan=initial.setup.units.filter(u=>u.teamId==='cyan'),amber=initial.setup.units.filter(u=>u.teamId==='amber');expect(initial.teamOrder[0]).toBe('cyan');
  const manual=async(v:string)=>{const input=p.getByRole('textbox',{name:'Rolls',exact:true});if(!await input.isVisible())await p.locator('summary').filter({hasText:'Manual dice entry'}).click();await input.fill(v);await input.press('Tab');};

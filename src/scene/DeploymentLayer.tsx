@@ -10,6 +10,9 @@ import {useEditor} from '../state/editor';
 import {elevation,rects} from '../domain/model';
 import {previewPlacement} from '../simulation/deployment';
 import {UnitToken,type TokenPosition} from './UnitTokens';
+import BattleEffects from './BattleEffects';
+import {useBattleVisuals} from '../state/battleVisuals';
+import {useReducedMotion} from '../ui/useReducedMotion';
 
 /** Adds models and setup interaction to the existing board canvas. */
 export default function DeploymentLayer(){
@@ -17,6 +20,7 @@ export default function DeploymentLayer(){
  const spatial=useSpatial();
  const reserve=useCombat(state=>state.reservePlacement);
  const objectives=useCombat(state=>state.runtime?.phase2);
+ const visual=useBattleVisuals(state=>state.visual),animate=useBattleVisuals(state=>state.animate),reduced=useReducedMotion();
  const {camera,gl,scene}=useThree();
  const [ghost,setGhost]=useState<{position:TokenPosition;error:string|null}|null>(null);
  useEffect(()=>{setGhost(null);},[active,placing]);
@@ -68,6 +72,7 @@ export default function DeploymentLayer(){
   return faction?{...unit,color:faction.color}:unit;
  };
  return <>
+  <BattleEffects/>
   {objectives?.configuration.objectives.map(definition=>{const live=objectives.objectives[definition.id];const point=live.carrierId?setup.units.find(unit=>unit.id===live.carrierId)?.position:live.droppedPosition;if(!point||live.delivered)return null;return <Html key={definition.id} position={[point.x,point.z+1,point.y]} center zIndexRange={[2,0]} style={{pointerEvents:'none'}}><span className="dimension-label">{definition.name} · {live.carrierId?'carried':'dropped'}</span></Html>;})}
 
   {setup.spatial?.links.filter(link=>link.enabled).map(link=><Line key={link.id} points={[[link.from.x,link.from.z+.1,link.from.y],[link.to.x,link.to.z+.1,link.to.y]]} color="#dfadff" lineWidth={2} dashed dashSize={.2} gapSize={.15}/>)}
@@ -75,7 +80,7 @@ export default function DeploymentLayer(){
   {spatial.authoredArea&&<><Line points={spatial.authoredArea.outline.map(p=>[p.x,p.z+.1,p.y] as [number,number,number])} color="#ffd36b" lineWidth={3}/>{setup.units.filter(unit=>unit.position&&spatial.authoredArea!.targetIds.includes(unit.id)).map(unit=>{const radius=Math.max(unit.baseDiameter,unit.baseDepth??unit.baseDiameter)/2+.18,points=Array.from({length:25},(_,index)=>{const angle=index/24*Math.PI*2;return [unit.position!.x+Math.cos(angle)*radius,unit.position!.z+.12,unit.position!.y+Math.sin(angle)*radius] as [number,number,number];});return <Line key={`area:${unit.id}`} points={points} color="#ff7bbd" lineWidth={2}/>;})}</>}
   {spatial.sight?.rays.map((r,i)=><Line key={i} points={[[r.from.x,r.from.z,r.from.y],[r.to.x,r.to.z,r.to.y]]} color={!spatial.sight?.inRange?"#e9b96a":r.clear?"#6bf5ee":"#ff634d"} lineWidth={1.5} dashed dashSize={.2} gapSize={.1}/>)}
   {spatial.destination&&selected&&(()=>{const u=setup.units.find(u=>u.id===selected);return u?<UnitToken unit={displayUnit(u)} position={spatial.destination} preview invalid={!spatial.preview?.legal}/>:null;})()}
-  {setup.units.filter(u=>u.position).map(u=><UnitToken key={u.id} unit={displayUnit(u)} position={u.position!} selected={u.id===selected}/>) }
+  {setup.units.filter(u=>u.position).map(u=><UnitToken key={u.id} unit={displayUnit(u)} position={u.position!} selected={u.id===selected} motion={animate&&!reduced&&visual?.movement?.unitId===u.id?visual:undefined}/>) }
   {reserve&&(()=>{const unit=setup.units.find(unit=>unit.id===reserve.unitId);return unit&&!unit.position?<UnitToken unit={displayUnit(unit)} position={reserve.position} preview invalid={!!reserve.error}/>:null;})()}
   {ghost&&armed&&<><UnitToken unit={displayUnit(armed)} position={ghost.position} preview invalid={!!ghost.error}/><Html position={[ghost.position.x,ghost.position.z+armed.silhouette+.5,ghost.position.y]} center style={{pointerEvents:'none'}} zIndexRange={[4,0]}><div className={`dimension-label ${ghost.error?'invalid':''}`} style={{transform:'translate(12px,-42px)',maxWidth:240,whiteSpace:'normal'}} data-testid="unit-placement-preview">{armed.profileSnapshot.name}<span>{ghost.error??'CLICK TO DEPLOY'}</span></div></Html></>}
  </>;

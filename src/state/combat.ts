@@ -7,7 +7,8 @@ import {useBattle} from './battle';
 import {useEditor} from './editor';
 import {startBattle,executeBattleAction,validateBattleRuntime,defaultBattleRules} from '../simulation/battleRuntime';
 import {resolveBattleCheck} from '../simulation/battleCheck';
-import {battleExample} from '../simulation/battleExample';
+import {showcaseBattle, SHOWCASE_BRIEF} from '../simulation/showcaseBattle';
+import {battleVisual,useBattleVisuals} from './battleVisuals';
 import type {BattleRuntime,BattleRules,BattleAction} from '../simulation/battleRuntimeTypes';
 import type {Board} from '../domain/model';
 import {parseBoard} from '../domain/persistence';
@@ -30,6 +31,8 @@ interface CombatState {
  importBattle:(raw:string)=>boolean;leave:()=>void;demo:(mode?:BattleRules['turnMode'])=>void;
 }
 function display(runtime:BattleRuntime){
+ // A presentation failure must never discard an already-resolved action.
+ try{useBattleVisuals.setState({visual:battleVisual(useCombat.getState().runtime,runtime)});}catch{useBattleVisuals.setState({visual:null});}
  useBattle.setState({active:true,interactionLocked:true,setup:runtime.setup,placingId:null,message:runtime.events.at(-1)?.summary??'Battle ready.'});
 }
 function backupEditor(){if(!localStorage.getItem(BACKUP))localStorage.setItem(BACKUP,JSON.stringify(useEditor.getState().board));}
@@ -91,9 +94,7 @@ export const useCombat=create<CombatState>((set,get)=>({
   set({runtime:null,reservePlacement:null,message:`Battle paused. Original editor board restored. ${where}`});
  },
  demo:(mode='team')=>{if(get().busy)return;try{
-  const setup=battleExample(),rules=defaultBattleRules(setup);rules.healthStatId='health';rules.armorStatId='armor';rules.movementStatId='move';rules.objectiveId='demo-objective';rules.turnMode=mode;
-  if(mode==='alternating-squad'){for(const team of setup.content.teams){team.squads=[{id:`${team.id}-patrol`,name:'Patrol',coherency:null}];for(const member of team.units)member.squadId=`${team.id}-patrol`;for(const unit of setup.units.filter(u=>u.teamId===team.id))unit.squadId=`${team.id}-patrol`;}}
-  const runtime=startBattle(setup,rules,42);open(runtime);set({runtime,reservePlacement:null,message:'Relay skirmish ready. Both sides are controlled manually.'});
+  const runtime=showcaseBattle(mode);open(runtime);set({runtime,reservePlacement:null,message:SHOWCASE_BRIEF});
  }catch(e){set({message:(e as Error).message});}},
 }));
 if(typeof window!=='undefined') queueMicrotask(restoreEditorBackup);
