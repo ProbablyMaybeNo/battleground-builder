@@ -1,3 +1,4 @@
+import {pickTerrain,placementSurfaces} from './terrainPicking';
 import SpatialWalls from './SpatialWalls';
 import DeploymentLayer from './DeploymentLayer';
 import {useBattle} from '../state/battle';
@@ -34,7 +35,13 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
   const [hover,setHover]=useState<{id:string;x:number;y:number}|null>(null);
   const [preview, setPreview] = useState<Preview>({});
   const previewRef = useRef<Preview>({});
-  const viewBoard=preview.rotation??board;
+  const viewBoard=useMemo(()=>{
+    if(preview.rotation)return preview.rotation;
+    if(!preview.offset)return board;
+    const [dx,dy]=preview.offset;
+    return {...board,structures:board.structures.map(s=>selected.includes(s.id)?{...s,x:s.x+dx,y:s.y+dy}:s)};
+  },[board,preview.rotation,preview.offset,selected]);
+  const platformSurfaces=useMemo(()=>placementSurfaces(board),[board.structures]);
   const previewSet = useCallback((p: Preview) => { previewRef.current = p; setPreview(p); }, []);
   const minor = useMemo(() => gridGeometry(board.width, board.depth), [board.width, board.depth]);
   const major = useMemo(() => gridGeometry(board.width, board.depth, true), [board.width, board.depth]);
@@ -68,7 +75,7 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
   useEffect(() => {
     if(battleActive)return;
     const canvas = gl.domElement, ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
-    const point = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera); if(Math.abs(ray.ray.direction.y)<1e-5)return null; const st=useEditor.getState(), parent=st.mode==='element'&&st.elementPlacement==='interior'?st.board.structures.find(s=>s.id===st.elementParent):undefined; const floorY=parent?elevation(st.board,parent)+(Math.min(parent.floors,st.elementFloor)-1)*parent.height/parent.floors+.1:0; return ray.ray.intersectPlane(new THREE.Plane(plane.normal,-floorY), new THREE.Vector3()); };
+    const point = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera); if(Math.abs(ray.ray.direction.y)<1e-5)return null; const st=useEditor.getState(), parent=st.mode==='element'&&st.elementPlacement==='interior'?st.board.structures.find(s=>s.id===st.elementParent):undefined; if(st.mode==='build' && groundLayer(st.buildType) && !st.buildPresetId)return pickTerrain(ray.ray,platformSurfaces).point; const floorY=parent?elevation(st.board,parent)+(Math.min(parent.floors,st.elementFloor)-1)*parent.height/parent.floors+.1:0; return ray.ray.intersectPlane(new THREE.Plane(plane.normal,-floorY), new THREE.Vector3()); };
     let lastPointer: PointerEvent | null = null;
     const elementPreview = (e: PointerEvent) => {
       const state = useEditor.getState(), p = point(e), parent = state.board.structures.find(s=>s.id===state.elementParent);
@@ -201,7 +208,7 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
     const menu = (e: Event) => e.preventDefault();
     canvas.addEventListener('pointerdown',down,true); canvas.addEventListener('pointermove',move); canvas.addEventListener('pointerup',up); canvas.addEventListener('pointercancel',cancel); canvas.addEventListener('lostpointercapture',cancel); canvas.addEventListener('contextmenu',menu); window.addEventListener('keydown',key,true); window.addEventListener('blur',cancel);
     return () => {canvas.removeEventListener('pointerleave',leave); unsubscribe(); canvas.removeEventListener('pointerdown',down,true); canvas.removeEventListener('pointermove',move); canvas.removeEventListener('pointerup',up); canvas.removeEventListener('pointercancel',cancel); canvas.removeEventListener('lostpointercapture',cancel); canvas.removeEventListener('contextmenu',menu); window.removeEventListener('keydown',key,true); window.removeEventListener('blur',cancel); cancel(); };
-  }, [camera, gl, scene, previewSet,battleActive]);
+  }, [camera, gl, scene, previewSet,battleActive,platformSurfaces]);
   useEffect(() => { drag.current = null; previewSet({}); if (controls.current) controls.current.enabled = true; }, [mode,previewSet]);
   const elementParent = useEditor(s => s.elementParent);
   const placement = useEditor(s=>s.elementPlacement), activeFloor = useEditor(s=>s.elementFloor);
@@ -215,6 +222,7 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
   const previewParent = board.structures.find(s=>s.id===elementParent);
   const buildPreset=preview.building&&mode==='build'?preview.building:undefined;
   const buildPreview=!buildPreset&&preview.rect&&mode==='build'?makeStructure(board,useEditor.getState().buildType,preview.rect):undefined;
+  const overlayPreview=buildPreview && groundLayer(buildPreview) ? buildPreview : undefined;
   const previewRect=buildPreview?bounds(buildPreview):preview.rect;
   const previewBase=buildPreview?elevation(board,buildPreview):0;
   useEffect(()=>{gl.shadowMap.autoUpdate=false;gl.shadowMap.needsUpdate=true;invalidate();},[gl,invalidate,board,preview,cutawayId,cutawayFloor,battleSetup]);
@@ -231,13 +239,14 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
       {Array.from({length:Math.floor((board.depth-1)/RULER_INTERVAL)},(_,i)=>(i+1)*RULER_INTERVAL).map(z=><Html key={`y${z}`} position={[-.85,.03,z]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{z.toString().padStart(2,'0')}</span></Html>)}
       <Html position={[board.width/2,0,board.depth+5.5]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label">{board.width} IN / X</div></Html>
       <Html position={[-5.5,0,board.depth/2]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label">{board.depth} IN / Y</div></Html>
-      {viewBoard.structures.filter(s=>!inactive(s.id)).map(s => <StructureMesh key={s.id} structure={s} board={viewBoard} cutawayFloor={battleSetup?.spatial&&(s.type==='building'||s.type==='ruins')?(s.id===cutawayId?cutawayFloor:1):cutawayParent&&s.id===cutawayId?cutawayFloor:undefined} selected={!preview.marquee&&selected.includes(s.id)} highlighted={preview.marqueeIds?.includes(s.id)} offset={offset(s.id)} invalid={preview.invalid} />)}
+      {viewBoard.structures.filter(s=>!inactive(s.id)).map(s => <StructureMesh key={s.id} structure={s} board={viewBoard} cutawayFloor={battleSetup?.spatial&&(s.type==='building'||s.type==='ruins')?(s.id===cutawayId?cutawayFloor:1):cutawayParent&&s.id===cutawayId?cutawayFloor:undefined} selected={!preview.marquee&&selected.includes(s.id)} highlighted={preview.marqueeIds?.includes(s.id)} invalid={preview.invalid} />)}
       {battleSetup?.spatial&&<SpatialWalls board={board} config={battleSetup.spatial} floors={cutawayId?{[cutawayId]:cutawayFloor}:{}}/>}
-      {viewBoard.elements.filter(e=>!(battleSetup?.spatial&&e.type==='wall'&&['building','ruins'].includes(board.structures.find(s=>s.id===e.parentId)?.type??''))&&!inactive(e.id)&&!inactive(e.parentId)&&!(e.wallId&&inactive(e.wallId))&&!(e.type==='doorway'&&terrainStates[e.id]?.open)).map(e => { const p = viewBoard.structures.find(s=>s.id===e.parentId); return p && (!battleSetup?.spatial||!['building','ruins'].includes(p.type)||e.floor===(p.id===cutawayId?cutawayFloor:1)) && (p.id!==cutawayId||e.floor===cutawayFloor) && <ElementMesh key={e.id} element={e} openings={wallOpenings.get(e.id)} parent={p} base={elevation(viewBoard,{...p,x:p.x+offset(p.id)[0],y:p.y+offset(p.id)[1]})} selected={selected.includes(e.id)} offset={offset(p.id)} />; })}
+      {viewBoard.elements.filter(e=>!(battleSetup?.spatial&&e.type==='wall'&&['building','ruins'].includes(board.structures.find(s=>s.id===e.parentId)?.type??''))&&!inactive(e.id)&&!inactive(e.parentId)&&!(e.wallId&&inactive(e.wallId))&&!(e.type==='doorway'&&terrainStates[e.id]?.open)).map(e => { const p = viewBoard.structures.find(s=>s.id===e.parentId); return p && (!battleSetup?.spatial||!['building','ruins'].includes(p.type)||e.floor===(p.id===cutawayId?cutawayFloor:1)) && (p.id!==cutawayId||e.floor===cutawayFloor) && <ElementMesh key={e.id} element={e} openings={wallOpenings.get(e.id)} parent={p} base={elevation(viewBoard,p)} selected={selected.includes(e.id)} />; })}
       {board.markers.filter(m=>!inactive(m.id)).map(m => <MarkerMesh key={m.id} marker={m} selected={preview.marqueeIds?preview.marqueeIds.includes(m.id):selected.includes(m.id)} offset={offset(m.id)} />)}
       {preview.element && previewParent && <ElementMesh element={preview.element} parent={previewParent} base={elevation(board,previewParent)} selected preview invalid={preview.invalid} />}
       {buildPreset&&<BuildingPreview plan={buildPreset} board={board} invalid={preview.invalid}/>}
-      {previewRect && <group position={[previewRect.x+previewRect.w/2,0.09+previewBase,previewRect.y+previewRect.d/2]}><mesh>{(mode==='place'&&useEditor.getState().markerType==='objective'||mode==='build'&&useEditor.getState().buildType==='woods')?<cylinderGeometry args={[Math.min(previewRect.w,previewRect.d)/2,Math.min(previewRect.w,previewRect.d)/2,.04,64]}/>:<boxGeometry args={[previewRect.w,0.04,previewRect.d]} />}<meshBasicMaterial color={preview.invalid ? '#ff735e' : '#83e3d4'} transparent opacity={0.35} /><Edges color={preview.invalid ? '#ff735e' : '#b8ffe7'} /></mesh><Html position={[0,0.8,0]} center zIndexRange={[4,0]} style={{ pointerEvents:'none' }}><div style={{transform:'translateY(-42px)'}} className={`dimension-label ${preview.invalid ? 'invalid' : ''}`}>{previewRect.w} × {previewRect.d}″<span>{preview.invalid ? 'OVERLAP / OUTSIDE BOARD' : 'RELEASE TO PLACE'}</span></div></Html></group>}
+      {overlayPreview && <StructureMesh structure={{...overlayPreview,opacity:.4}} board={board} selected invalid={preview.invalid}/>}
+      {previewRect && <group position={[previewRect.x+previewRect.w/2,0.09+previewBase,previewRect.y+previewRect.d/2]}>{!overlayPreview&&<mesh>{(mode==='place'&&useEditor.getState().markerType==='objective'||mode==='build'&&useEditor.getState().buildType==='woods')?<cylinderGeometry args={[Math.min(previewRect.w,previewRect.d)/2,Math.min(previewRect.w,previewRect.d)/2,.04,64]}/>:<boxGeometry args={[previewRect.w,0.04,previewRect.d]} />}<meshBasicMaterial color={preview.invalid ? '#ff735e' : '#83e3d4'} transparent opacity={0.35} /><Edges color={preview.invalid ? '#ff735e' : '#b8ffe7'} /></mesh>}<Html position={[0,0.8,0]} center zIndexRange={[4,0]} style={{ pointerEvents:'none' }}><div style={{transform:'translateY(-42px)'}} className={`dimension-label ${preview.invalid ? 'invalid' : ''}`}>{previewRect.w} × {previewRect.d}″<span>{preview.invalid ? 'OVERLAP / OUTSIDE BOARD' : 'RELEASE TO PLACE'}</span></div></Html></group>}
     </group>
     {preview.marquee && <Html fullscreen calculatePosition={(_object,_camera,viewport)=>[viewport.width/2,viewport.height/2]} zIndexRange={[5,0]} style={{ pointerEvents:'none' }}><div className="marquee" role="region" aria-label="Selection box" style={{ left: preview.marquee.x, top: preview.marquee.y, width: preview.marquee.w, height: preview.marquee.h }}><span className="marquee-count">{preview.marqueeIds?.length??0} selected{drag.current?.shift?' · ADD':''}</span></div></Html>}
     {hover&&!selected.includes(hover.id)&&!drag.current&&mode!=='element'&&<Html fullscreen calculatePosition={(_o,_c,v)=>[v.width/2,v.height/2]} style={{pointerEvents:'none'}} zIndexRange={[3,0]}><div className="scene-label hover-label" style={{position:'absolute',left:Math.min(hover.x+18,size.width-230),top:Math.max(0,hover.y-65)}}>{board.structures.find(s=>s.id===hover.id)?.name}<span>{(()=>{const s=board.structures.find(s=>s.id===hover.id);if(!s)return '';const b=bounds(s);return `${b.w} × ${b.d}″ · ${s.height}″ H`;})()}</span></div></Html>}

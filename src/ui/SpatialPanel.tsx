@@ -1,3 +1,4 @@
+import {onSpan,spanHeight} from '../domain/terrainSurface';
 import {Trash2} from 'lucide-react';
 import {useEffect,useState} from 'react';
 import {useBattle} from '../state/battle';
@@ -9,6 +10,7 @@ export default function SpatialPanel(){
  const setup=useBattle(s=>s.setup),selected=useBattle(s=>s.selectedId);const spatial=useSpatial();
  const [destination,setDestination]=useState({x:1,y:1,z:0}),[target,setTarget]=useState(''),[range,setRange]=useState(12),[origin,setOrigin]=useState<'center'|'base'>('center'),[samples,setSamples]=useState<'center'|'silhouette'>('silhouette');
  const [terrainId,setTerrainId]=useState(''),[damage,setDamage]=useState(1),[linkName,setLinkName]=useState('Access link'),[from,setFrom]=useState({x:1,y:1,z:0}),[to,setTo]=useState({x:1,y:1,z:3}),[linkCost,setLinkCost]=useState(3);
+ const surfaceHeight=(s:ReturnType<typeof buildSpatialGeometry>['surfaces'][number])=>s.road?spanHeight(s.road,destination.x,destination.y):s.z;
  const currentPosition=setup?.units.find(u=>u.id===selected)?.position;
  useEffect(()=>{if(currentPosition)setDestination({...currentPosition});},[selected,currentPosition]);
  if(!setup)return null;const config=setup.spatial??defaultSpatialConfig(setup.board),unit=setup.units.find(u=>u.id===selected);
@@ -29,7 +31,7 @@ export default function SpatialPanel(){
   {unit?.position&&<details open><summary>Move selected unit</summary>
    <p className="hint">{unit.profileSnapshot.name}: {unit.position.x}, {unit.position.y}, height {unit.position.z}″</p>
    <Action className="full" onClick={()=>spatial.arm(!spatial.armed)}>{spatial.armed?'Cancel destination picking':'Pick movement destination on board'}</Action>
-   <label className="field"><span>Destination surface</span><select aria-label="Destination surface" value="" onChange={e=>{const surface=surfaces.find(s=>s.id===e.target.value);if(surface)setDestination({...destination,z:surface.z});}}><option value="">Choose a floor or platform height</option>{surfaces.map(s=><option key={s.id} value={s.id}>{setup.board.structures.find(b=>b.id===s.ownerId)?.name??'Board'} · {s.id.split(':').slice(1).join(' ')} · {s.z}″</option>)}</select></label>
+   <label className="field"><span>Destination surface</span><select aria-label="Destination surface" value="" onChange={e=>{const surface=surfaces.find(s=>s.id===e.target.value);if(surface)setDestination({...destination,z:surfaceHeight(surface)});}}><option value="">Choose a floor or platform height</option>{surfaces.map(s=><option key={s.id} value={s.id} disabled={!!s.road&&!onSpan(s.road,destination.x,destination.y)}>{setup.board.structures.find(b=>b.id===s.ownerId)?.name??'Board'} · {s.id.split(':').slice(1).join(' ')} · {surfaceHeight(s)}″</option>)}</select></label>
    <div className="field-grid">{(['x','y','z'] as const).map(axis=><NumberField key={axis} label={`Destination ${axis.toUpperCase()}`} value={destination[axis]} min={0} max={axis==='x'?setup.board.width:axis==='y'?setup.board.depth:300} step={.25} onChange={v=>setDestination({...destination,[axis]:v})}/>)}</div>
    <Action className="full" onClick={()=>spatial.previewAt(destination)}>Preview movement</Action>
    {spatial.preview&&<div aria-label="Movement preview"><p className={spatial.preview.legal?'hint':'hazard-note'}>{spatial.preview.legal?'Legal path':'Blocked path'} · distance {spatial.preview.distance.toFixed(2)}″ · cost {spatial.preview.cost.toFixed(2)}</p>{[...spatial.preview.errors,...spatial.preview.warnings].map((message,i)=><p className="hint" key={i}>{message}</p>)}<Action className="primary full" disabled={!spatial.preview.legal} onClick={spatial.commit}>Confirm movement</Action></div>}

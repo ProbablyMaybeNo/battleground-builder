@@ -43,3 +43,20 @@ describe('spatial movement acceptance edges',()=>{
   config.mode='grid';config.gridSize=1;expect(previewMovement(setup,config,id,{x:1.3,y:5,z:0}).legal).toBe(false);
  });
 });
+it('uses a drawn road for a ground approach and bridge over water in both directions',()=>{
+  const {setup,config,id}=scene(), b=setup.board;
+  b.structures.push(makeStructure(b,'platform',{x:5,y:3,w:3,d:4}),makeStructure(b,'water',{x:8,y:3,w:3,d:4}),
+    makeStructure(b,'platform',{x:11,y:3,w:3,d:4}),makeStructure(b,'road',{x:1,y:4,w:12,d:2}));
+  const landing={x:12,y:5,z:1};
+  const crossing=previewMovement(setup,config,id,landing);
+  expect(crossing.legal,crossing.errors.join(' ')).toBe(true);
+  expect(crossing.path).toContainEqual({x:3,y:5,z:0});
+  expect(crossing.cost).toBeCloseTo(9+Math.sqrt(5));
+  setup.units[0].position=landing;
+  expect(previewMovement(setup,config,id,{x:1,y:5,z:0}).legal).toBe(true);
+  config.mode='grid';
+  expect(previewMovement(setup,config,id,{x:1,y:5,z:0}).legal).toBe(true);
+  setup.units[0].position={x:12.5,y:5.5,z:1};
+  const descent=previewMovement(setup,config,id,{x:1.5,y:5.5,z:0});
+  expect(descent.legal,descent.errors.join(' ')).toBe(true);
+});

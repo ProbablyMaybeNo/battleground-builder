@@ -1,6 +1,6 @@
-import {validateSpatialConfig,defaultSpatialConfig,type SpatialConfig} from './spatialGeometry';
+import {validateSpatialConfig,defaultSpatialConfig,buildSpatialGeometry,roadElevationAt,type SpatialConfig} from './spatialGeometry';
 import {positionErrors} from './movement';
-import { elevation, type Board, type Structure } from '../domain/model';
+import { type Board, type Structure } from '../domain/model';
 import { parseBoard } from '../domain/persistence';
 import {
   instantiateTeam,
@@ -253,25 +253,20 @@ function overlapsStructure(x: number, y: number, spec: FootprintSpec, structure:
   return footprintOverlapsStructure(spec, x, y, structure);
 }
 
-function positionFor(setup: BattleSetup, unit: DeployedUnit, x: number, y: number): UnitPosition | null {
-  if (!finite(x) || !finite(y)) return null;
-  const spec = unitSpec(unit);
-  const platform = platformAt(setup.board, x, y, spec);
-  return { x, y, z: platform ? elevation(setup.board, platform) + platform.height : 0 };
-}
-
 function previewPlacementChecked(checked: BattleSetup, unit: DeployedUnit, x: number, y: number): PlacementPreview {
   if (!finite(x) || !finite(y)) return { position: null, error: 'Place the model at a finite board position.' };
   const spec = unitSpec(unit);
-  const position = positionFor(checked, unit, x, y);
-  if (!position) return { position: null, error: 'Place the model at a finite board position.' };
+  const config=checked.spatial??defaultSpatialConfig(checked.board);
+  const activeBoard={...checked.board,structures:checked.board.structures.filter(s=>!config.states[s.id]?.destroyed && config.states[s.id]?.enabled!==false)};
+  const fullySupported=platformAt(activeBoard,x,y,spec);
+  const roadHeight=activeBoard.structures.some(s=>s.type==='road') ? roadElevationAt(buildSpatialGeometry(checked.board,config),spec,x,y) : 0;
+  const position={x,y,z:Math.max(fullySupported?.height??0,roadHeight)};
   const bounds = footprintBounds(spec);
   if (x + bounds.minX < -EPSILON || y + bounds.minY < -EPSILON || x + bounds.maxX > checked.board.width + EPSILON || y + bounds.maxY > checked.board.depth + EPSILON) return { position, error: 'Keep the entire model base inside the board.' };
-  const platforms = checked.board.structures.filter(structure => structure.type === 'platform');
-  const fullySupported = platformAt(checked.board, x, y, spec);
+  const platforms = activeBoard.structures.filter(structure => structure.type === 'platform');
   const touchingPlatform = platforms.some(platform => overlapsStructure(x, y, spec, platform));
-  if (touchingPlatform && !fullySupported) return { position, error: 'The model base must fit entirely on a supporting platform.' };
-  for (const structure of checked.board.structures) {
+  if (touchingPlatform && !fullySupported && roadHeight===0) return { position, error: 'The model base must fit entirely on a supporting platform.' };
+  for (const structure of activeBoard.structures) {
     if (structure.type === 'platform' || structure.type === 'road' || structure.type === 'woods' || structure.type === 'water') continue;
     if (overlapsStructure(x, y, spec, structure)) return { position, error: 'Models cannot be placed on solid structures.' };
   }

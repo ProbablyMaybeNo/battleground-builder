@@ -1,3 +1,5 @@
+import { terrainSpans, onSpan, spanHeight, type TerrainSpan } from '../domain/terrainSurface';
+import {footprintBounds, footprintCoveredByRects, type FootprintSpec} from './footprint';
 import type {ScenarioSpatialEffects} from './scenarioSpatial';
 import type {Board, Element, Rect, Structure, StructureKind} from '../domain/model';
 import {elevation, footprintTiles, visibleInteriorWall} from '../domain/model';
@@ -45,7 +47,18 @@ export interface AccessLink {
  enabled: boolean;
 }
 
-export interface SpatialSurface {id: string; ownerId: string; rects: Rect[]; z: number}
+export interface SpatialSurface {id: string; ownerId: string; rects: Rect[]; z: number; road?: TerrainSpan; support?: Rect[]}
+export function supportsRoadBase(surface: SpatialSurface,spec: FootprintSpec,x: number,y: number) {
+ if (!surface.road || !onSpan(surface.road,x,y)) return false;
+ const base=footprintBounds(spec);
+ const nearby=(surface.support ?? surface.rects).filter(r=>r.x<x+base.maxX && r.x+r.w>x+base.minX && r.y<y+base.maxY && r.y+r.d>y+base.minY);
+ return footprintCoveredByRects(spec,x,y,nearby);
+}
+
+export function roadElevationAt(geometry: SpatialGeometry,spec: FootprintSpec,x: number,y: number) {
+ return Math.max(0,...geometry.surfaces.filter(s=>supportsRoadBase(s,spec,x,y)).map(s=>spanHeight(s.road!,x,y)));
+}
+
 export interface SpatialOpening {id: string; a: {x: number; y: number}; b: {x: number; y: number}; bottom: number; top: number; passable: boolean}
 export interface SpatialWall {id: string; ownerId: string; a: {x: number; y: number}; b: {x: number; y: number}; bottom: number; top: number; openings: SpatialOpening[]}
 export interface SpatialVolume {id: string; type: string; rects: Rect[]; circular: boolean; bottom: number; top: number; profile: TerrainProfile}
@@ -233,17 +246,42 @@ export function buildSpatialGeometry(board: Board, configInput: unknown = undefi
  const volumes: SpatialVolume[] = [];
  const elementsByParent = new Map<string, Element[]>();
  for (const element of board.elements) elementsByParent.set(element.parentId, [...(elementsByParent.get(element.parentId) ?? []), element]);
- for (const structure of board.structures) {
-  if (destroyed(config, structure.id)) continue;
-  const rects = absoluteRects(structure), terrain = profile(config, structure.type, structure.id), base = elevation(board, structure);
+ const activeBoard = {...board, structures:board.structures.filter(s => !destroyed(config,s.id))};
+ for (const structure of activeBoard.structures) {
+  const rects = absoluteRects(structure), terrain = profile(config, structure.type, structure.id), base = elevation(activeBoard, structure);
   // Buildings and roofless ruins have walkable interiors represented by floor
   // surfaces and wall shells. Keeping a non-traversable volume here would make
   // every interior position look occupied to consumers that evaluate terrain
   // volumes, so only terrain/solid structures get a volume.
   const top = base + (structure.type === 'woods' ? Math.max(structure.height, 2) : structure.height);
-  if (structure.type !== 'building' && structure.type !== 'ruins') volumes.push({id: structure.id, type: structure.type, rects, circular: structure.type === 'woods', bottom: base, top, profile: clone(terrain)});
+  if (structure.type === 'road' || structure.type === 'water') {
+   const spans = terrainSpans(activeBoard,structure);
+   for (const [i,span] of spans.entries()) {
+    volumes.push({id:structure.id,type:structure.type,rects:[span],circular:false,bottom:Math.min(span.startHeight,span.endHeight),top:Math.max(span.startHeight,span.endHeight)+structure.height,profile:terrain});
+    if (structure.type !== 'road') continue;
+    if (span.kind !== 'surface' || span.startHeight > 0) {
+     const lane = spans.filter(p => p.axis===span.axis && (p.axis==='x' ? p.y===span.y && p.d===span.d : p.x===span.x && p.w===span.w));
+     const support: Rect[] = [...lane];
+     const axis=span.axis, length=axis==='x'?'w':'d';
+     // At a road end the base can extend onto the ground or an adjoining landing.
+     // Limit the ground extension to the lane width so the sides stay unsupported.
+     for(const [end,sign] of [[lane[0],-1],[lane[lane.length-1],1]] as const){
+       const z=sign<0?end.startHeight:end.endHeight;
+       if(z===0) support.push({...end,[axis]:sign<0?0:end[axis]+end[length],[length]:sign<0?end[axis]:(axis==='x'?board.width:board.depth)-end[axis]-end[length]});
+       else {
+         const edge=end[axis]+(sign>0?end[length]:0);
+         for(const p of activeBoard.structures)if(p.type==='platform' && p.height===z){
+           support.push(...absoluteRects(p).filter(r=>r[axis]<=edge && r[axis]+r[length]>=edge && (axis==='x'
+             ? r.y<end.y+end.d && r.y+r.d>end.y : r.x<end.x+end.w && r.x+r.w>end.x)));
+         }
+       }
+     }
+     surfaces.push({id:`${structure.id}:${i}:${span.kind}`,ownerId:structure.id,rects:[span],z:span.startHeight,road:span,support});
+    }
+    if (terrain.bridge && span.startHeight===span.endHeight) surfaces.push({id:spans.length===1 ? `${structure.id}:bridge` : `${structure.id}:${i}:deck:bridge`,ownerId:structure.id,rects:[span],z:span.startHeight+structure.height});
+   }
+  } else if (structure.type !== 'building' && structure.type !== 'ruins') volumes.push({id: structure.id, type: structure.type, rects, circular: structure.type === 'woods', bottom: base, top, profile: clone(terrain)});
   if (structure.type === 'platform') surfaces.push({id: `${structure.id}:surface`, ownerId: structure.id, rects, z: top});
-  if (structure.type === 'road' && terrain.bridge) surfaces.push({id: `${structure.id}:bridge`, ownerId: structure.id, rects, z: top});
   if (structure.type === 'building' || structure.type === 'ruins') {
    const height = floorHeight(structure);
    for (let floor = 1; floor <= Math.max(1, structure.floors); floor += 1) surfaces.push({id: `${structure.id}:floor:${floor}`, ownerId: structure.id, rects, z: base + (floor - 1) * height});

@@ -1,8 +1,9 @@
+import {onSpan, spanCuts, spanHeight, type TerrainSpan} from '../domain/terrainSurface';
 import {scenarioPathEffects} from './scenarioSpatial';
 import type { Board, Rect } from '../domain/model';
 import type { BattleSetup, DeployedUnit, UnitPosition } from './deployment';
 import { footprintBounds, footprintCoveredByRects, footprintOverlaps, footprintPolygon, polygonsOverlap, translatePolygon, type FootprintSpec } from './footprint';
-import { buildSpatialGeometry, type SpatialConfig } from './spatialGeometry';
+import { buildSpatialGeometry, supportsRoadBase, type SpatialConfig } from './spatialGeometry';
 
 export interface MovementResult {
   legal: boolean;
@@ -99,14 +100,21 @@ function segmentHitsBlockedVolume(unit: DeployedUnit, a: UnitPosition, b: UnitPo
   return volume.rects.some(rect => segmentHitsRect(a, b, { x: rect.x - radius, y: rect.y - radius, w: rect.w + radius * 2, d: rect.d + radius * 2 }));
 }
 
+function standingOn(surface: Geometry['surfaces'][number], spec: FootprintSpec, position: UnitPosition): boolean {
+  const {x,y,z} = position;
+  if (!surface.road) return eq(z,surface.z) && footprintCoveredByRects(spec,x,y,surface.rects);
+  const span = surface.road;
+  return eq(z,spanHeight(span,x,y)) && supportsRoadBase(surface,spec,x,y);
+}
+
 function supported(unit: DeployedUnit, position: UnitPosition, geometry: Geometry): boolean {
   const spec = unitSpec(unit);
-  return geometry.surfaces.some(surface => eq(surface.z, position.z) && footprintCoveredByRects(spec, position.x, position.y, surface.rects));
+  return geometry.surfaces.some(surface => standingOn(surface,spec,position));
 }
 
 function onBridge(unit: DeployedUnit, position: UnitPosition, geometry: Geometry): boolean {
   const spec = unitSpec(unit);
-  return geometry.surfaces.some(surface => surface.id.endsWith(':bridge') && eq(surface.z, position.z) && footprintCoveredByRects(spec, position.x, position.y, surface.rects));
+  return geometry.surfaces.some(surface => surface.id.endsWith(':bridge') && standingOn(surface,spec,position));
 }
 
 function accessLink(config: SpatialConfig, from: UnitPosition, to: UnitPosition): boolean {
@@ -128,10 +136,10 @@ function blockedAt(setup: BattleSetup, unit: DeployedUnit, position: UnitPositio
   const board = setup.board, spec = unitSpec(unit);
   if (!finite(position.x) || !finite(position.y) || !finite(position.z) || !footprintInside(spec, position.x, position.y, board)) return { blocked: true, dangerous: false };
   if (!supported(unit, position, geometry)) return { blocked: true, dangerous: false };
-  const standingSurfaces = geometry.surfaces.filter(surface => eq(surface.z, position.z) && surface.ownerId !== 'board' && footprintCoveredByRects(spec, position.x, position.y, surface.rects));
+  const standingSurfaces = geometry.surfaces.filter(surface => !surface.road && eq(surface.z, position.z) && surface.ownerId !== 'board' && footprintCoveredByRects(spec, position.x, position.y, surface.rects));
   for (const standing of standingSurfaces) {
     const ceiling = geometry.surfaces
-      .filter(surface => surface.ownerId === standing.ownerId && surface.z > position.z + EPS)
+      .filter(surface => !surface.road && surface.ownerId === standing.ownerId && surface.z > position.z + EPS)
       .sort((a, b) => a.z - b.z)[0];
     if (ceiling && position.z + unit.silhouette > ceiling.z + EPS) return { blocked: true, dangerous: false };
   }
@@ -175,11 +183,15 @@ function crossedClosedWall(geometry: Geometry, a: UnitPosition, b: UnitPosition,
 
 function segmentLegal(setup: BattleSetup, unit: DeployedUnit, a: UnitPosition, b: UnitPosition, config: SpatialConfig, geometry: Geometry): { legal: boolean; dangerous: boolean } {
   if (!eq(a.z, b.z)) {
-    if (!accessLink(config, a, b)) return { legal: false, dangerous: false };
-    const from = blockedAt(setup, unit, a, geometry), to = blockedAt(setup, unit, b, geometry);
-    return from.blocked || to.blocked ? { legal: false, dangerous: false } : { legal: true, dangerous: from.dangerous || to.dangerous };
+    if (accessLink(config,a,b)) {
+      const from = blockedAt(setup,unit,a,geometry), to = blockedAt(setup,unit,b,geometry);
+      return {legal:!from.blocked && !to.blocked,dangerous:from.dangerous || to.dangerous};
+    }
+    const onGrade = geometry.surfaces.some(({road}) => road && onSpan(road,a.x,a.y) && onSpan(road,b.x,b.y)
+      && eq(a.z,spanHeight(road,a.x,a.y)) && eq(b.z,spanHeight(road,b.x,b.y)));
+    if (!onGrade) return {legal:false,dangerous:false};
   }
-  if (geometry.volumes.some(volume => segmentHitsBlockedVolume(unit, a, b, volume, geometry))) return { legal: false, dangerous: false };
+  if (eq(a.z,b.z) && geometry.volumes.some(volume => segmentHitsBlockedVolume(unit, a, b, volume, geometry))) return { legal: false, dangerous: false };
   if (crossedClosedWall(geometry, a, b, unit)) return { legal: false, dangerous: false };
   const distance = Math.max(Math.hypot(b.x - a.x, b.y - a.y), Math.abs(b.z - a.z));
   const samples = Math.max(1, Math.ceil(distance / Math.max(.1, (config.gridSize ?? 1) / 4)));
@@ -193,8 +205,7 @@ function segmentLegal(setup: BattleSetup, unit: DeployedUnit, a: UnitPosition, b
   return { legal: true, dangerous };
 }
 
-function terrainCost(setup: BattleSetup, unit: DeployedUnit, path: UnitPosition[], config: SpatialConfig): { cost: number; dangerous: boolean } {
-  const geometry = buildSpatialGeometry(setup.board, config);
+function terrainCost(setup: BattleSetup, unit: DeployedUnit, path: UnitPosition[], config: SpatialConfig, geometry: Geometry): { cost: number; dangerous: boolean } {
   let cost = scenarioPathEffects(setup.board, config, path).cost, dangerous = false;
   for (let i = 1; i < path.length; i += 1) {
     const status = segmentLegal(setup, unit, path[i - 1], path[i], config, geometry);
@@ -222,6 +233,17 @@ function terrainCost(setup: BattleSetup, unit: DeployedUnit, path: UnitPosition[
     dangerous ||= status.dangerous;
   }
   return { cost, dangerous };
+}
+
+/** Break a straight traverse at each change of road grade. */
+function roadPath(a: UnitPosition, b: UnitPosition, geometry: Geometry): UnitPosition[] {
+  const grades = geometry.surfaces.map(s=>s.road).filter((p): p is TerrainSpan => !!p && p.kind!=='surface');
+  const waypoints = spanCuts(grades,a,b).slice(1,-1).map(t=>{
+    const x=a.x+t*(b.x-a.x), y=a.y+t*(b.y-a.y);
+    const span=grades.find(p=>onSpan(p,x,y))!;
+    return {x,y,z:spanHeight(span,x,y)};
+  });
+  return [a,...waypoints,b];
 }
 
 function pathDistance(path: UnitPosition[], metric: SpatialConfig['distance']): number {
@@ -264,31 +286,39 @@ export function previewMovement(setup: BattleSetup, config: SpatialConfig, unitI
   if (errors.length) return { legal: false, path: [], cost: 0, distance: lineDistance(start, target, metric), errors, warnings };
   const samePoint = eq(start.x, target.x) && eq(start.y, target.y) && eq(start.z, target.z);
   const direct = config.mode === 'grid' && !samePoint ? { legal: false, dangerous: false } : segmentLegal(setup, unit, start, target, config, geometry);
-  const directPath = direct.legal ? [start, target] : [];
-  const directCost = directPath.length ? terrainCost(setup, unit, directPath, config).cost : Infinity;
+  const directPath = direct.legal ? [start,target] : config.mode==='measured' ? roadPath(start,target,geometry) : [];
+  const directCost = directPath.length ? terrainCost(setup, unit, directPath, config, geometry).cost : Infinity;
   let path: UnitPosition[] = directCost <= config.budget + EPS ? directPath : [];
-  if (!direct.legal || !path.length) {
+  if (!path.length) {
     const step = config.gridSize > 0 ? config.gridSize : 1;
     const maxNodes = 5000;
     const open = [{ key: `${start.x},${start.y},${start.z}`, point: start, g: 0, f: lineDistance(start, target, metric) }];
-    const closed = new Set<string>(), previous = new Map<string, string>();
+    const closed = new Set<string>(), previous = new Map<string, {parent:string; via:UnitPosition[]}>();
     const pointByKey = new Map<string, UnitPosition>([[`${start.x},${start.y},${start.z}`, start]]);
     const gScore = new Map<string, number>([[`${start.x},${start.y},${start.z}`, 0]]); let inspected = 0;
     while (open.length && inspected < maxNodes) {
       open.sort((a, b) => a.f - b.f); const current = open.shift()!; if (closed.has(current.key)) continue;
       closed.add(current.key); inspected += 1;
-      if (Math.hypot(current.point.x - target.x, current.point.y - target.y) <= step / 2 && eq(current.point.z, target.z) && segmentLegal(setup, unit, current.point, target, config, geometry).legal && Number.isFinite(terrainCost(setup, unit, [current.point, target], config).cost)) {
+      if (Math.hypot(current.point.x - target.x, current.point.y - target.y) <= step / 2 && eq(current.point.z, target.z) && segmentLegal(setup, unit, current.point, target, config, geometry).legal && Number.isFinite(terrainCost(setup, unit, [current.point, target], config, geometry).cost)) {
         const points: UnitPosition[] = [target]; let key = current.key, startKey = `${start.x},${start.y},${start.z}`;
         while (true) {
           const point = pointByKey.get(key)!;
           if (!eq(point.x, target.x) || !eq(point.y, target.y) || !eq(point.z, target.z) || points.length > 1) points.unshift(point);
           if (key === startKey) break;
-          const parent = previous.get(key); if (!parent) { points.length = 0; break; } key = parent;
+          const parent = previous.get(key); if (!parent) { points.length = 0; break; } points.unshift(...parent.via); key = parent.parent;
         }
         if (points.length) path = points; break;
       }
       const candidates: Array<{ point: UnitPosition; diagonal: boolean }> = [];
       for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) if (dx !== 0 || dy !== 0) candidates.push({ point: { x: current.point.x + dx * step, y: current.point.y + dy * step, z: current.point.z }, diagonal: dx !== 0 && dy !== 0 });
+      for (const candidate of [...candidates]) {
+        const {x,y,z}=candidate.point;
+        if(z>0 && geometry.surfaces.some(({road})=>road?.kind==='ramp' && onSpan(road,current.point.x,current.point.y))) candidates.push({point:{x,y,z:0},diagonal:candidate.diagonal});
+        for(const {road} of geometry.surfaces)if(road && onSpan(road,x,y)){
+          const height=spanHeight(road,x,y);
+          if(!eq(z,height))candidates.push({point:{x,y,z:height},diagonal:candidate.diagonal});
+        }
+      }
       for (const link of config.links.filter(candidate => candidate.enabled)) {
         // Walk to the exact endpoint before taking the vertical transition. This
         // keeps the committed audit path honest and prevents a nearby shortcut.
@@ -305,18 +335,20 @@ export function previewMovement(setup: BattleSetup, config: SpatialConfig, unitI
         const next = candidateNode.point, key = `${next.x},${next.y},${next.z}`;
         if (closed.has(key)) continue;
         const one = segmentLegal(setup, unit, current.point, next, config, geometry);
-        if (!one.legal || (candidateNode.diagonal && (!segmentLegal(setup, unit, { x: current.point.x, y: current.point.y, z: current.point.z }, { x: next.x, y: current.point.y, z: current.point.z }, config, geometry).legal || !segmentLegal(setup, unit, { x: current.point.x, y: current.point.y, z: current.point.z }, { x: current.point.x, y: next.y, z: current.point.z }, config, geometry).legal))) continue;
-        const edgeCost = terrainCost(setup, unit, [current.point, next], config).cost;
+        if (candidateNode.diagonal && (!segmentLegal(setup, unit, { x: current.point.x, y: current.point.y, z: current.point.z }, { x: next.x, y: current.point.y, z: current.point.z }, config, geometry).legal || !segmentLegal(setup, unit, { x: current.point.x, y: current.point.y, z: current.point.z }, { x: current.point.x, y: next.y, z: current.point.z }, config, geometry).legal)) continue;
+        const edge=one.legal ? [current.point,next] : roadPath(current.point,next,geometry);
+        if(!one.legal && edge.length===2)continue;
+        const edgeCost = terrainCost(setup, unit, edge, config, geometry).cost;
         if (!Number.isFinite(edgeCost)) continue;
         const candidate = (gScore.get(current.key) ?? Infinity) + edgeCost, old = gScore.get(key) ?? Infinity;
         if (candidate >= old) continue;
-        pointByKey.set(key, next); gScore.set(key, candidate); previous.set(key, current.key); open.push({ key, point: next, g: candidate, f: candidate + lineDistance(next, target, metric) });
+        pointByKey.set(key, next); gScore.set(key, candidate); previous.set(key,{parent:current.key,via:edge.slice(1,-1)}); open.push({ key, point: next, g: candidate, f: candidate + lineDistance(next, target, metric) });
       }
     }
     if (!path.length) errors.push(inspected >= maxNodes ? 'Movement search reached its node limit.' : 'No legal path reaches the destination.');
   }
   if (!path.length) return { legal: false, path: [], cost: 0, distance: lineDistance(start, target, metric), errors, warnings };
-  const scored = terrainCost(setup, unit, path, config);
+  const scored = terrainCost(setup, unit, path, config, geometry);
   if (!Number.isFinite(scored.cost)) return { legal: false, path: [], cost: 0, distance: lineDistance(start, target, metric), errors: ['The path crosses blocked geometry.'], warnings };
   if (scored.cost > config.budget + EPS) errors.push(`Movement cost ${scored.cost} exceeds the budget.`);
   if (scored.dangerous) warnings.push('The path crosses dangerous terrain; no damage is applied by movement.');

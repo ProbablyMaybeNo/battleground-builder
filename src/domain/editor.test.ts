@@ -158,3 +158,18 @@ it('rejects interior elements and rotations extending outside a joined footprint
  const e=interiorElement(s,4,1,'wall',1,'north',3,true);expect(elementFits(s,e)).toBe(true);expect(elementFits(s,{...e,side:'east'})).toBe(false);
  b.structures=[s];b.elements=[{...e,side:'east'}];expect(()=>parseBoard(JSON.stringify(b))).toThrow('interior element outside');
 });
+it('uses building storey heights for new ruins and repairs legacy spacing when floors are edited',()=>{
+  const b=emptyBoard();
+  const ruin=makeStructure(b,'ruins',{x:3,y:3,w:4,d:4});
+  expect(ruin.height).toBe(3);
+  ruin.height=2;b.structures.push(ruin);
+  useEditor.setState({board:parseBoard(JSON.stringify(b)),selected:[ruin.id]});
+  state().patchStructure(ruin.id,{name:'Old tower'});
+  expect(state().board.structures[0].height).toBe(2);
+  state().patchStructure(ruin.id,{floors:2});
+  expect(state().board.structures[0].height).toBe(6);
+  state().setFloors(3);
+  expect(parseBoard(JSON.stringify(state().board)).structures[0].height).toBe(9);
+  state().patchStructure(ruin.id,{floors:2});
+  expect(state().board.structures[0].height).toBe(6);
+});

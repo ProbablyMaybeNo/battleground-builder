@@ -1,7 +1,8 @@
+import {onSpan,spanCuts,spanHeight,type TerrainSpan} from '../domain/terrainSurface';
 import {useMemo,useEffect} from 'react';
 import {BufferGeometry,Float32BufferAttribute} from 'three';
 import {type Structure,type Board,rects,intersects} from '../domain/model';
-export default function TerrainMarkings({s,board}:{s:Structure;board:Board}){
+export default function TerrainMarkings({s,board,spans}:{s:Structure;board:Board;spans?:TerrainSpan[]}){
  const geometry=useMemo(()=>{const points:number[]=[];const line=(x:number,z:number,xx:number,zz:number)=>points.push(x,s.height+(s.type==='water'?.015:.045),z,xx,s.height+(s.type==='water'?.015:.045),zz);
  for(const p of s.parts){
   if(s.type==='road'){const horizontal=p.w>=p.d;for(let t=.6;t<(horizontal?p.w:p.d)-.2;t+=1.8){const end=Math.min(t+.8,(horizontal?p.w:p.d)-.2);line(p.x+(horizontal?t:p.w/2),p.y+(horizontal?p.d/2:t),p.x+(horizontal?end:p.w/2),p.y+(horizontal?p.d/2:end));}}
@@ -38,5 +39,21 @@ export default function TerrainMarkings({s,board}:{s:Structure;board:Board}){
    if(r<1)tree(p.x+r,p.y+r,Math.min(1,r));
    else for(let z=.7;z<p.d;z+=1.5)for(let x=.7;x<p.w;x+=1.5)if(Math.hypot(x-r,z-r)<r-.45)tree(p.x+x,p.y+z);
   }
- }return new BufferGeometry().setAttribute('position',new Float32BufferAttribute(points,3));},[s.parts,s.type,s.height,s.x,s.y,board.structures]);useEffect(()=>()=>geometry.dispose(),[geometry]);return <lineSegments geometry={geometry}><lineBasicMaterial color={s.type==='water'?'#68dfed':s.type==='woods'?'#acf2c0':'#d6e3cf'} transparent opacity={.8}/></lineSegments>;
+ }
+ // Split painted lines at deck boundaries so dashes and waves follow the surface.
+ const painted:number[]=[];
+ if(spans)for(let i=0;i<points.length;i+=6){
+   const [x,z,y,x2,z2,y2]=points.slice(i,i+6);
+   const dx=x2-x,dy=y2-y;
+   const ts=spanCuts(spans,{x:s.x+x,y:s.y+y},{x:s.x+x2,y:s.y+y2});
+   for(let j=1;j<ts.length;j++){
+     const mid=(ts[j-1]+ts[j])/2,px=s.x+x+dx*mid,py=s.y+y+dy*mid;
+     const span=spans.find(p=>onSpan(p,px,py));
+     if(span)for(const t of [ts[j-1],ts[j]]){
+       const lx=x+dx*t,ly=y+dy*t;
+       painted.push(lx,z+(z2-z)*t+spanHeight(span,s.x+lx,s.y+ly),ly);
+     }
+   }
+ }
+ return new BufferGeometry().setAttribute('position',new Float32BufferAttribute(spans?painted:points,3));},[s.parts,s.type,s.height,s.x,s.y,board.structures,spans]);useEffect(()=>()=>geometry.dispose(),[geometry]);return <lineSegments geometry={geometry}><lineBasicMaterial color={s.type==='water'?'#68dfed':s.type==='woods'?'#acf2c0':'#d6e3cf'} transparent opacity={.8}/></lineSegments>;
 }

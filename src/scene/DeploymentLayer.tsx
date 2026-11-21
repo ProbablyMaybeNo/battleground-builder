@@ -7,7 +7,7 @@ import {Html} from '@react-three/drei';
 import * as THREE from 'three';
 import {useBattle} from '../state/battle';
 import {useEditor} from '../state/editor';
-import {elevation,rects} from '../domain/model';
+import {pickTerrain,placementSurfaces,snappedHeight} from './terrainPicking';
 import {previewPlacement} from '../simulation/deployment';
 import {UnitToken,type TokenPosition} from './UnitTokens';
 import BattleEffects from './BattleEffects';
@@ -27,19 +27,19 @@ export default function DeploymentLayer(){
  useEffect(()=>{
   if(!active)return;
   const canvas=gl.domElement,ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down:{x:number;y:number;id:number}|null=null;
+  const boardAtStart=useBattle.getState().setup?.board;
+  if(!boardAtStart)return;
+  const states=useBattle.getState().setup?.spatial?.states;
+  const surfaces=placementSurfaces({...boardAtStart,structures:boardAtStart.structures.filter(s=>!states?.[s.id]?.destroyed && states?.[s.id]?.enabled!==false)},true);
   const point=(e:PointerEvent)=>{
    const b=useBattle.getState().setup?.board;if(!b)return null;
    const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(mouse,camera);
    if(Math.abs(ray.ray.direction.y)<1e-5)return null;
-   let p=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),new THREE.Vector3());
-   let distance=p?ray.ray.origin.distanceTo(p):Infinity;
-   for(const platform of b.structures.filter(s=>s.type==='platform')){
-    const top=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-(elevation(b,platform)+platform.height)),new THREE.Vector3());
-    if(top&&rects(platform).some(q=>top.x>=q.x&&top.x<=q.x+q.w&&top.z>=q.y&&top.z<=q.y+q.d)&&ray.ray.origin.distanceTo(top)<distance){p=top;distance=ray.ray.origin.distanceTo(top);}
-   }
+   const {point:p,surface}=pickTerrain(ray.ray,surfaces);
    if(!p)return null;
-   const battle=useBattle.getState();if(useSpatial.getState().armed){const config=battle.setup?.spatial;const origin=battle.setup?.units.find(u=>u.id===battle.selectedId)?.position;if(config?.mode==='grid'&&origin){const step=config.gridSize;return {x:origin.x+Math.round((p.x-origin.x)/step)*step,y:origin.y+Math.round((p.z-origin.y)/step)*step,z:p.y};}return {x:Math.round(p.x*4)/4,y:Math.round(p.z*4)/4,z:p.y};}
-   return {x:b.grid.snap?Math.floor(p.x)+.5:Math.round(p.x*4)/4,y:b.grid.snap?Math.floor(p.z)+.5:Math.round(p.z*4)/4,z:p.y};
+   const position=(x:number,y:number)=>({x,y,z:snappedHeight(surface,x,y)});
+   const battle=useBattle.getState();if(useSpatial.getState().armed){const config=battle.setup?.spatial;const origin=battle.setup?.units.find(u=>u.id===battle.selectedId)?.position;if(config?.mode==='grid'&&origin){const step=config.gridSize;return position(origin.x+Math.round((p.x-origin.x)/step)*step,origin.y+Math.round((p.z-origin.y)/step)*step);}return position(Math.round(p.x*4)/4,Math.round(p.z*4)/4);}
+   return position(b.grid.snap?Math.floor(p.x)+.5:Math.round(p.x*4)/4,b.grid.snap?Math.floor(p.z)+.5:Math.round(p.z*4)/4);
   };
   const update=(e:PointerEvent)=>{
    if(e.buttons){setGhost(null);return;}
@@ -64,7 +64,7 @@ export default function DeploymentLayer(){
   const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){useSpatial.getState().clear();useCombat.getState().armReserve(false);}};window.addEventListener('keydown',key);
   canvas.addEventListener('pointerdown',start,true);canvas.addEventListener('pointermove',update);canvas.addEventListener('pointerup',end);canvas.addEventListener('pointerleave',cancel);canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',cancel);window.addEventListener('blur',cancel);
   return()=>{cancel();window.removeEventListener('keydown',key);canvas.removeEventListener('pointerdown',start,true);canvas.removeEventListener('pointermove',update);canvas.removeEventListener('pointerup',end);canvas.removeEventListener('pointerleave',cancel);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('lostpointercapture',cancel);window.removeEventListener('blur',cancel);};
- },[active,camera,gl,scene]);
+ },[active,camera,gl,scene,setup?.board,setup?.spatial?.states]);
  if(!active||!setup)return null;
  const armed=setup.units.find(u=>u.id===placing);
  const displayUnit=(unit: typeof setup.units[number])=>{

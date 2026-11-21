@@ -1,3 +1,4 @@
+import { spanHeight, type TerrainSpan } from '../domain/terrainSurface';
 import * as THREE from 'three';
 import { footprintTiles, type Rect } from '../domain/model';
 export const RULER_INTERVAL = 6;
@@ -15,6 +16,24 @@ export function footprintGeometry(parts: Rect[], height: number, includeTop = tr
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3)); g.computeVertexNormals(); return g;
 }
+/** Keep slab thickness constant along the grade, including the underside of bridges. */
+export function terrainGeometry(spans: TerrainSpan[], originX: number, originY: number, thickness: number) {
+  const vertices: number[] = [];
+  for (const span of spans) {
+    const slab = footprintGeometry([span], thickness);
+    const positions = slab.getAttribute('position');
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i), y = positions.getZ(i);
+      vertices.push(x-originX, positions.getY(i)+spanHeight(span,x,y), y-originY);
+    }
+    slab.dispose();
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 export function gridGeometry(width: number, depth: number, major = false) {
   const vs: number[] = []; for (let x = 0; x <= width; x++) if ((x % 6 === 0) === major) vs.push(x, 0.015, 0, x, 0.015, depth);
   for (let y = 0; y <= depth; y++) if ((y % 6 === 0) === major) vs.push(0, 0.015, y, width, 0.015, y);

@@ -9,13 +9,14 @@ export interface Marker extends Rect { id: string; name: string; type: MarkerKin
 export interface TypeStyle { name: string; color: string; height: number }
 export interface Board { version: 1; name: string; width: number; depth: number; grid: { visible: boolean; snap: boolean }; appearance: 'teal' | 'slate'; types: Record<StructureKind, TypeStyle>; structures: Structure[]; elements: Element[]; markers: Marker[] }
 export const FLOOR_HEIGHT = 3;
+export const usesStoreys = (type: StructureKind) => type === 'building' || type === 'ruins';
 export const uid = () => crypto.randomUUID();
 export const kinds: StructureKind[] = ['building', 'ruins', 'scatter', 'obstacle', 'road', 'water', 'woods', 'platform', 'wall', 'barrier', 'container'];
 export const markerNames: Record<MarkerKind, string> = { objective: 'Objective', terminal: 'Terminal', poi: 'Point of interest', loot: 'Loot cache', deployment: 'Deployment zone' };
 export const markerColors: Record<MarkerKind, string> = { objective: '#ff9867', terminal: '#61ddd9', poi: '#c9b6fa', loot: '#d4dc83', deployment: '#82c9ab' };
 export function emptyBoard(width = 36, depth = 36): Board {
   return { version: 1, name: 'Untitled sector', width, depth, grid: { visible: true, snap: true }, appearance: 'teal', types: {
-    ruins: { name: 'Ruins', color: '#b69c89', height: 2 }, scatter: { name: 'Scatter', color: '#c4b785', height: 0.75 }, obstacle: { name: 'Obstacles', color: '#de9875', height: 1.5 }, road: { name: 'Roads', color: '#a3acb9', height: 0.25 }, water: { name: 'Rivers / lakes', color: '#49bde9', height: 0.25 }, woods: { name: 'Woods', color: '#72b77a', height: 0.5 },
+    ruins: { name: 'Ruins', color: '#b69c89', height: FLOOR_HEIGHT }, scatter: { name: 'Scatter', color: '#c4b785', height: 0.75 }, obstacle: { name: 'Obstacles', color: '#de9875', height: 1.5 }, road: { name: 'Roads', color: '#a3acb9', height: 0.25 }, water: { name: 'Rivers / lakes', color: '#49bde9', height: 0.25 }, woods: { name: 'Woods', color: '#72b77a', height: 0.5 },
     building: { name: 'Building', color: '#65cbd1', height: 3 }, wall: { name: 'Wall', color: '#b4c791', height: 3 }, barrier: { name: 'Barrier', color: '#d5c080', height: 1 }, platform: { name: 'Platform', color: '#93a8c7', height: 1 }, container: { name: 'Container', color: '#d89371', height: 2 },
   }, structures: [], elements: [], markers: [] };
 }
@@ -31,7 +32,7 @@ export function supportedBy(s:Structure,p:Structure):boolean {
   return rects(s).every(r=>rects(p).some(q=>r.x>=q.x-EPS&&r.y>=q.y-EPS&&r.x+r.w<=q.x+q.w+EPS&&r.y+r.d<=q.y+q.d+EPS));
 }
 export function elevation(board:Board,s:Structure):number {
-  if(groundLayer(s)||s.type==='platform')return 0;
+  if(s.type==='platform')return 0;
   return Math.max(0,...board.structures.filter(p=>p.type==='platform'&&p.id!==s.id&&supportedBy(s,p)).map(p=>p.height));
 }
 export function placementError(board: Board, candidates: Structure[], ignored: string[] = candidates.map(s => s.id)): string | null {
@@ -56,7 +57,7 @@ export function placementError(board: Board, candidates: Structure[], ignored: s
   }
   return null;
 }
-export function makeStructure(board: Board, type: StructureKind, r: Rect): Structure { const diameter=Math.min(r.w,r.d);return { id: uid(), name: `${board.types[type].name} ${String(board.structures.filter(s => s.type === type).length + 1).padStart(2, '0')}`, type, x: r.x, y: r.y, parts: [{ x: 0, y: 0, w:type==='woods'?diameter:r.w, d:type==='woods'?diameter:r.d }], floors: 1, height: type === 'building' ? 3 : board.types[type].height, opacity: 1 }; }
+export function makeStructure(board: Board, type: StructureKind, r: Rect): Structure { const diameter=Math.min(r.w,r.d);return { id: uid(), name: `${board.types[type].name} ${String(board.structures.filter(s => s.type === type).length + 1).padStart(2, '0')}`, type, x: r.x, y: r.y, parts: [{ x: 0, y: 0, w:type==='woods'?diameter:r.w, d:type==='woods'?diameter:r.d }], floors: 1, height: usesStoreys(type) ? FLOOR_HEIGHT : board.types[type].height, opacity: 1 }; }
 export const touches = (a: Structure, b: Structure) => rects(a).some(r => rects(b).some(q => ((Math.abs(r.x + r.w - q.x) < EPS || Math.abs(q.x + q.w - r.x) < EPS) && Math.min(r.y + r.d, q.y + q.d) > Math.max(r.y, q.y) + EPS) || ((Math.abs(r.y + r.d - q.y) < EPS || Math.abs(q.y + q.d - r.y) < EPS) && Math.min(r.x + r.w, q.x + q.w) > Math.max(r.x, q.x) + EPS)));
 export function joinError(ss: Structure[]): string | null {
   if (ss.length < 2) return 'Select at least two buildings.';
@@ -237,7 +238,7 @@ export const circleContains=(r:Rect,x:number,y:number)=>Math.hypot(x-r.x-r.w/2,y
 export function occupancy(board: Board, x: number, y: number) { return { structures: board.structures.filter(s => s.type==='woods'?circleContains(bounds(s),x,y):rects(s).some(r => contains(r, x, y))), markers: board.markers.filter(m => m.type==='objective'?circleContains(m,x,y):contains(m, x, y)) }; }
 export function sampleBoard(): Board {
   const b = emptyBoard(); b.name = 'Outpost / Sector 07';
-  const add = (type: StructureKind, x: number, y: number, w: number, d: number, floors = 1) => { const s = makeStructure(b, type, { x, y, w, d }); s.floors = floors; if (type === 'building') s.height = floors * 3; b.structures.push(s); return s; };
+  const add = (type: StructureKind, x: number, y: number, w: number, d: number, floors = 1) => { const s = makeStructure(b, type, { x, y, w, d }); s.floors = floors; if (usesStoreys(type)) s.height = floors * FLOOR_HEIGHT; b.structures.push(s); return s; };
   const a = add('building', 7, 7, 6, 7, 2); a.name = 'Relay station';
   const c = add('building', 21, 11, 7, 6, 1); c.name = 'Operations';
   const d = add('building', 12, 24, 6, 5, 1); d.name = 'Supply depot'; d.color = '#d99b76';

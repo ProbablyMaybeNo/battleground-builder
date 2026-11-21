@@ -1,3 +1,4 @@
+import {terrainSpans,spanHeight} from '../domain/terrainSurface';
 import {elevation,type Board,type Rect} from '../domain/model';
 type Point={x:number;y:number};
 type Project=(x:number,y:number,z:number)=>Point;
@@ -17,6 +18,13 @@ export function marqueeIds(board:Board,r:Rect,project:Project,cutaway?:{id:strin
  const circle=(x:number,z:number,radius:number,bottom:number,top:number)=>[bottom,top].flatMap(y=>Array.from({length:32},(_,i)=>project(x+Math.cos(i*Math.PI/16)*radius,y,z+Math.sin(i*Math.PI/16)*radius)));
  const prism=(x:number,z:number,w:number,d:number,bottom:number,top:number)=>[bottom,top].flatMap(y=>[x,x+w].flatMap(px=>[z,z+d].map(pz=>project(px,y,pz))));
  return [...board.structures.filter(s=>{
+  if(s.type==='road'||s.type==='water')return terrainSpans(board,s).some(p=>{
+   const points=[p.x,p.x+p.w].flatMap(x=>[p.y,p.y+p.d].flatMap(y=>{
+    const z=spanHeight(p,x,y)+(s.type==='road'?.07:.03);
+    return [project(x,z,y),project(x,z+s.height,y)];
+   }));
+   return touchesSelection(points,r);
+  });
   const floor=cutaway?.id===s.id?Math.min(cutaway.floor,s.floors):undefined;
   const base=elevation(board,s);const bottom=base+(floor?(floor-1)*s.height/s.floors+.03:.03),top=floor?bottom+.06:base+s.height+.03;
   return s.parts.some(p=>touchesSelection(s.type==='woods'?circle(s.x+p.x+p.w/2,s.y+p.y+p.d/2,p.w/2,bottom,top):prism(s.x+p.x,s.y+p.y,p.w,p.d,bottom,top),r));

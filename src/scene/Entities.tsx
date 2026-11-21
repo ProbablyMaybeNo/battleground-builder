@@ -1,14 +1,16 @@
+import { terrainSpans } from '../domain/terrainSurface';
 import TerrainMarkings from './TerrainMarkings';
 import {useDisplay} from '../state/display';
 import { memo, useEffect, useMemo } from 'react';
 import { Edges, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { type Structure, type Element, type Marker, type Board, exteriorEdges, elevation, groundLayer, visibleInteriorWall, visibleInteriorAccess } from '../domain/model';
-import { footprintGeometry } from './geometry';
+import { footprintGeometry, terrainGeometry } from './geometry';
 import type { BuildingPresetPlan } from '../domain/buildingPresets';
-export const StructureMesh = memo(function StructureMesh({ structure: s, board, selected, offset = [0,0], invalid = false, highlighted = false, cutawayFloor }: { structure: Structure; board: Board; selected: boolean; offset?: number[]; invalid?: boolean; cutawayFloor?: number; highlighted?: boolean }) {
+export const StructureMesh = memo(function StructureMesh({ structure: s, board, selected, invalid = false, highlighted = false, cutawayFloor }: { structure: Structure; board: Board; selected: boolean; invalid?: boolean; cutawayFloor?: number; highlighted?: boolean }) {
   const xray=useDisplay(s=>s.view==='xray');
-  const geometry = useMemo(() => {if(s.type==='woods'){const p=s.parts[0];return new THREE.CylinderGeometry(p.w/2,p.w/2,s.height,64).translate(p.x+p.w/2,s.height/2,p.y+p.d/2);}return footprintGeometry(s.parts, cutawayFloor ? 0.06 : s.height, s.type !== 'ruins');}, [s.parts, s.height, cutawayFloor,s.type]);
+  const spans = useMemo(() => s.type === 'road' || s.type === 'water' ? terrainSpans(board,s) : undefined, [board.structures,s]);
+  const geometry = useMemo(() => {if(spans) return terrainGeometry(spans,s.x,s.y,s.height); if(s.type==='woods'){const p=s.parts[0];return new THREE.CylinderGeometry(p.w/2,p.w/2,s.height,64).translate(p.x+p.w/2,s.height/2,p.y+p.d/2);}return footprintGeometry(s.parts, cutawayFloor ? 0.06 : s.height, s.type !== 'ruins');}, [s.parts, s.height, cutawayFloor,s.type,spans,s.x,s.y]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   const color = s.color ?? board.types[s.type].color;
   const surface = new THREE.Color(color).multiplyScalar(0.018);
@@ -21,12 +23,12 @@ export const StructureMesh = memo(function StructureMesh({ structure: s, board, 
     return new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(points,3));
   },[s.parts,cutawayFloor]);
   useEffect(()=>()=>floorGrid.dispose(),[floorGrid]);
-  return <group position={[s.x + offset[0], 0.03+floorBase+elevation(board,{...s,x:s.x+offset[0],y:s.y+offset[1]})+(s.type==='road'?.04:s.type==='woods'?.02:0), s.y + offset[1]]}>
+  return <group position={[s.x, 0.03+floorBase+(spans ? 0 : elevation(board,s))+(s.type==='road'?.04:s.type==='woods'?.02:0), s.y]}>
     <mesh geometry={geometry} castShadow receiveShadow userData={{ entityId: s.id }}>
       <meshBasicMaterial color={surface} transparent={xray || s.opacity < 1} opacity={xray ? .035 : s.opacity} depthWrite={!xray} side={THREE.DoubleSide} />
       <Edges threshold={15} color={edgeColor} transparent opacity={selected || highlighted ? 1 : 0.95} />
     </mesh>
-    {groundLayer(s)&&<TerrainMarkings s={s} board={board}/>}
+    {groundLayer(s)&&<TerrainMarkings s={s} board={board} spans={spans}/>}
     {cutawayFloor&&<lineSegments geometry={floorGrid}><lineBasicMaterial color="#65cbd1" transparent opacity={.4}/></lineSegments>}
     {!cutawayFloor && s.floors > 1 && Array.from({ length: s.floors - 1 }, (_, i) => edges.map((e, j) => <mesh key={`${i}-${j}`} position={[e.x + (e.side === 'north' || e.side === 'south' ? e.length / 2 : 0), (i + 1) * s.height / s.floors, e.y + (e.side === 'east' || e.side === 'west' ? e.length / 2 : 0)]}>
       <boxGeometry args={e.side === 'north' || e.side === 'south' ? [e.length, 0.025, 0.025] : [0.025, 0.025, e.length]} /><meshBasicMaterial color={new THREE.Color(color).multiplyScalar(1.2)} transparent opacity={0.65} />
