@@ -1,4 +1,9 @@
 import CombatPanel from './CombatPanel';
+import SettlementsBattlePanel, { SettlementsControls } from './SettlementsBattlePanel';
+import FormError from './FormError';
+import { useSettlementsBattle } from '../state/settlementsBattle';
+import { useRulesPacks } from '../state/rulesPacks';
+import { GenericPackBattle, StartPackBattle } from './GenericPackBattle';
 import {useCombat} from '../state/combat';
 import SpatialPanel from './SpatialPanel';
 import { useEffect, useRef, useState, useMemo } from 'react';
@@ -75,6 +80,10 @@ export default function BattlePanel() {
   const board = useEditor(s => s.board);
   const battle = useBattle();
   const runtime=useCombat(s=>s.runtime);
+  const settlements = useSettlementsBattle();
+  const packs = useRulesPacks(state => state.packs);
+  const settlementsPacks = packs.filter(pack => pack.runtime === 'settlements');
+  const otherSystems = [...new Set(packs.filter(pack => pack.runtime === 'generic').map(pack => pack.id))];
   useEffect(()=>{if(battle.interactionLocked)document.querySelector('.workspace-battle .panel-content')?.scrollTo(0,0);},[battle.interactionLocked]);
   const [library, setLibrary] = useState<ContentDocument | null>(null);
   const [teamIds, setTeamIds] = useState<string[]>([]);
@@ -94,6 +103,8 @@ export default function BattlePanel() {
   }, []);
 
   const setup = battle.setup;
+  const packRef = setup?.rulesPack;
+  const deploymentPack = packRef && packs.find(pack => pack.id===packRef.id&&pack.revision===packRef.revision&&pack.sourceHash===packRef.sourceHash);
   const units = setup?.units ?? [];
   const active = battle.active && !!setup;
   const currentId = battle.selectedId;
@@ -172,6 +183,7 @@ export default function BattlePanel() {
     setMessage('Deployment resumed.');
   };
 
+  if (active && settlements.runtime && battle.interactionLocked) return <SettlementsBattlePanel battle={settlements.runtime}/>;
   if(active&&runtime&&battle.interactionLocked)return <CombatPanel key={runtime.id}/>;
   if (active && setup) return <>
     <nav ref={viewNavigation} className="view-navigation" aria-label="Battle setup views"><button aria-pressed={setupView==='deploy'} onClick={()=>setSetupView('deploy')}>Deploy · {placed}/{units.length}</button><button aria-pressed={setupView==='rules'} onClick={()=>setSetupView('rules')}>Rules &amp; play</button></nav>
@@ -189,7 +201,9 @@ export default function BattlePanel() {
       <details><summary>Equipped profile · {profileCost(setup.content,current.profileSnapshot)} points</summary>{(current.profileSnapshot.loadout??[]).map((entry,i)=><p className="hint" key={i}>{entry.quantity} × {setup.content.equipment?.find(e=>e.id===entry.equipmentId)?.name??'Missing item'}</p>)}{Object.entries(profileStatBonuses(setup.content,current.profileSnapshot)).filter(([,bonus])=>bonus!==0).map(([id,bonus])=><p className="hint" key={id}>{setup.content.stats.find(s=>s.id===id)?.name??'Stat'}: {bonus>=0?'+':''}{bonus} equipped bonus</p>)}</details>
       {Object.entries(current.stats).map(([statId, value]) => { const definition = setup.content.stats.find(stat => stat.id === statId); return <NumberField key={statId} label={definition?.name ?? statId} value={value} min={definition?.min ?? 0} max={definition?.max ?? 120} onChange={next => battle.updateStats(current.id, { [statId]: next })}/>; }) }</details></section>}
     <Action className="full" onClick={()=>setSetupView('rules')}>Review rules</Action></div><div hidden={setupView!=='rules'}>
-    <CombatPanel/>
+    {deploymentPack?.runtime==='settlements' ? <><Action disabled={readiness.length > 0} onClick={() => settlements.startPlaced(deploymentPack)}>Start Settlements battle</Action><FormError message={settlements.error}/></> :
+      deploymentPack ? <StartPackBattle pack={deploymentPack} setup={setup} ready={readiness.length === 0}/> : packRef ?
+      <p className="hint">Install {packRef.id} revision {packRef.revision} with the matching source hash through Library to use this deployment.</p> : <CombatPanel/>}
     <details><summary>Advanced movement and terrain checks</summary><SpatialPanel/></details>
     </div><details><summary>Setup files</summary><div className="button-pair"><Action onClick={save}><Save size={14}/>Keep setup in session</Action><AccountSaveAction itemType="battle" label="Save battle setup to account" name={battleName.trim()||'Untitled battle'} payload={{...clone(setup),name:battleName.trim()||'Untitled battle'}}/><Action onClick={() => exportSetup(setup, battleName)}><Download size={14}/>Export</Action></div></details>
 
@@ -197,6 +211,8 @@ export default function BattlePanel() {
   </>;
 
   return <>
+    {settlementsPacks.length > 0 && <SettlementsControls releases={settlementsPacks}/>}
+    {otherSystems.map(id => <GenericPackBattle key={id} releases={packs.filter(pack => pack.id === id)}/>)}
     <BattleSetupGuide hasLibrary={Boolean(library?.profiles.length || library?.teams.length)} hasTeams={teams.length > 0}/>
 
     {teams.length > 0 ? <><div className="section-label">TEAMS / CHOOSE ONE OR MORE</div><div className="entity-list">{teams.map(team => <button key={team.id} className={teamIds.includes(team.id) ? 'selected' : ''} aria-pressed={teamIds.includes(team.id)} onClick={() => setTeamIds(current => current.includes(team.id) ? current.filter(id => id !== team.id) : [...current, team.id])}><Users size={16}/><span>{team.name}<small>{team.units.reduce((total, member) => total + member.quantity, 0)} units · {library ? rosterSummary(library,team).points : 0} points{team.pointLimit!==undefined?` / ${team.pointLimit}`:""}</small></span></button>)}</div></> : null}

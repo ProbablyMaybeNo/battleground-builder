@@ -28,7 +28,8 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
   const battleSetup=useBattle(s=>s.active?s.setup:null),battleSelected=useBattle(s=>s.selectedId);
   const terrainStates=battleSetup?.spatial?.states??{};
   const inactive=(id:string)=>terrainStates[id]?.destroyed||terrainStates[id]?.enabled===false;
-  const board = useEditor(s => s.board), selected = useEditor(s => s.selected), mode = useEditor(s => s.mode);
+  const editorBoard = useEditor(s => s.board), selected = useEditor(s => s.selected), mode = useEditor(s => s.mode);
+  const board = battleSetup?.board ?? editorBoard;
   const { camera, gl, scene, size, invalidate } = useThree();
   const controls = useRef<OrbitImpl>(null);
   const drag = useRef<Drag | null>(null);

@@ -11,6 +11,9 @@ import './ui/styles.css';
 import './ui/interface.css';
 import './ui/density.css';
 import './account/account.css';
+import { useRulesPacks } from './state/rulesPacks';
+
+void useRulesPacks.getState().refresh().catch(() => {});
 
 function WorkspaceEntry() {
   const required = requiresWorkspaceAccount(window.location.hostname, import.meta.env.PROD);

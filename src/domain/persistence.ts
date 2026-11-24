@@ -21,6 +21,10 @@ export function parseBoard(raw: string): Board {
   assert(Array.isArray(b.structures) && b.structures.length <= 2000 && Array.isArray(b.elements) && b.elements.length <= 10000 && Array.isArray(b.markers) && b.markers.length <= 2000, 'object collections.');
   const ids = new Set<string>();
   for (const e of [...b.structures, ...b.elements, ...b.markers]) { assert(e && text(e.id, 100) && e.id.length > 0 && !ids.has(e.id) && text(e.name), 'unique IDs or names.'); ids.add(e.id); }
+  for (const entity of [...b.structures, ...b.elements, ...b.markers]) if (entity.rules !== undefined) {
+    const validId = (value: unknown) => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,99}$/.test(value);
+    assert(entity.rules && validId(entity.rules.systemId) && validId(entity.rules.cardId), 'rules profile binding.');
+  }
   for (const s of b.structures) {
     assert(kinds.includes(s.type) && number(s.x, 0, b.width) && number(s.y, 0, b.depth) && number(s.floors, 1, 12, true) && number(s.height, 0.25, 36) && number(s.opacity, 0.1, 1) && (s.color === undefined || color(s.color)), 'structure properties.');
     assert(s.type !== 'building' || s.height === s.floors * 3, 'building height must equal floors × 3 inches.');
@@ -42,6 +46,11 @@ export function parseBoard(raw: string): Board {
   for (const e of b.elements) if(e.wallId!==undefined) { const wall=b.elements.find(w=>w.id===e.wallId); assert(text(e.wallId,100)&&wall&&wallAttachmentFits(e,wall), 'interior wall attachment.'); }
   for(const m of b.markers)if(m.type==='objective')m.d=m.w;
   for (const m of b.markers) assert(Object.hasOwn(markerNames, m.type) && number(m.x, 0, b.width) && number(m.y, 0, b.depth) && number(m.w, 0.25, b.width) && number(m.d, 0.25, b.depth) && m.x + m.w <= b.width && m.y + m.d <= b.depth && color(m.color) && text(m.notes, 4000), 'marker properties.');
+  for (const marker of b.markers) if (marker.rulesLinks !== undefined) {
+    assert((marker.type === 'terminal' || marker.rules) && Array.isArray(marker.rulesLinks) && marker.rulesLinks.length <= 3 &&
+      new Set(marker.rulesLinks).size === marker.rulesLinks.length && marker.rulesLinks.every(id => text(id, 100) && id !== marker.id), 'board rule links.');
+    marker.rulesLinks = marker.rulesLinks.filter(id => ids.has(id));
+  }
   return b;
 }
 export const DRAFT_KEY = 'nexus.board.draft.v1';

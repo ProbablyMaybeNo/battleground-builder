@@ -301,3 +301,11 @@ export function queryVisibility(setup: BattleSetup, config: SpatialConfig, actor
   const resultWithoutExplanation = { visible: inRange && clearInRange, inRange, distance: minimumDistance, cover, blockedBy: [...blockedNames], rays };
   return { ...resultWithoutExplanation, explanation: explanation(resultWithoutExplanation, config.distance, woodsForResult) };
 }
+
+/** Tests a rules effect ray without unit bodies or cover sampling. */
+export function clearTerrainRay(setup: BattleSetup, config: SpatialConfig, from: UnitPosition, to: UnitPosition): boolean {
+  const geometry = buildSpatialGeometry(setup.board, config);
+  return !geometry.walls.some(wall => wallBlocks(setup, config, wall, from, to)) &&
+    !geometry.surfaces.some(surface => surfaceBlocks(surface, from, to)) &&
+    !geometry.volumes.some(volume => !geometry.walls.some(wall => wall.ownerId === volume.id) && volumeBlocks(volume, from, to));
+}

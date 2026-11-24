@@ -37,6 +37,14 @@ export interface UnitPosition { x: number; y: number; z: number }
 /** A live copy of a content profile, with a nullable board position. */
 export type DeployedUnit = UnitInstance & { position: UnitPosition | null };
 
+export interface DeploymentRules {
+  id: string;
+  revision: number;
+  sourceHash: string;
+  seed?: number;
+  fixture?: string;
+}
+
 /** The immutable inputs and mutable unit instances for a deployment session. */
 export interface BattleSetup {
   schema: typeof BATTLE_SETUP_SCHEMA;
@@ -47,6 +55,7 @@ export interface BattleSetup {
   teamIds: string[];
   units: DeployedUnit[];
   spatial?: SpatialConfig;
+  rulesPack?: DeploymentRules;
 }
 
 export interface PlacementPreview {
@@ -203,7 +212,20 @@ export function validateBattleSetup(value: unknown): BattleSetup {
     const expectedUnit = expectedById.get(unit.id);
     if (!expectedUnit || expectedUnit.teamId !== unit.teamId || expectedUnit.profileId !== unit.profileId) fail('$.units', `unit ID "${unit.id}" is not produced by its selected team`);
   }
-  const setup = { schema: BATTLE_SETUP_SCHEMA, version: BATTLE_SETUP_VERSION, id: source.id as string, board, content, teamIds, units, ...(source.spatial===undefined?{}:{spatial:validateSpatialConfig(source.spatial,board)}) } satisfies BattleSetup;
+  let rulesPack: DeploymentRules | undefined;
+  if (source.rulesPack !== undefined) {
+    const ref = source.rulesPack as Partial<DeploymentRules> | null;
+    if (!ref || typeof ref.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,99}$/.test(ref.id) ||
+      !finite(ref.revision) || !Number.isSafeInteger(ref.revision) || ref.revision < 1 ||
+      typeof ref.sourceHash !== 'string' || !/^[a-f0-9]{64}$/.test(ref.sourceHash) ||
+      ref.seed !== undefined && (!Number.isInteger(ref.seed) || ref.seed < 0 || ref.seed > 0xffffffff) ||
+      ref.fixture !== undefined && (typeof ref.fixture !== 'string' || !ref.fixture.trim() || ref.fixture.length > 100)) {
+      fail('$.rulesPack', 'expected a rules pack identity and valid deployment settings');
+    }
+    rulesPack = {id:ref.id, revision:ref.revision, sourceHash:ref.sourceHash, seed:ref.seed, fixture:ref.fixture};
+  }
+  const setup = { schema: BATTLE_SETUP_SCHEMA, version: BATTLE_SETUP_VERSION, id: source.id as string, board, content, teamIds, units,
+    ...(source.spatial===undefined?{}:{spatial:validateSpatialConfig(source.spatial,board)}), ...(rulesPack?{rulesPack}:{}) } satisfies BattleSetup;
   for (const unit of units) {
     if (!unit.position) continue;
     if(setup.spatial){const errors=positionErrors(setup,setup.spatial,unit.id,unit.position);if(errors.length)fail(`$.units[${units.indexOf(unit)}].position`,errors.join(" "));continue;}

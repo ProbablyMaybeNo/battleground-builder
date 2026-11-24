@@ -3,9 +3,10 @@ export type MarkerKind = 'objective' | 'terminal' | 'poi' | 'loot' | 'deployment
 export type ElementKind = 'access' | 'doorway' | 'window' | 'wall';
 export type Side = 'north' | 'east' | 'south' | 'west';
 export interface Rect { x: number; y: number; w: number; d: number }
-export interface Structure { id: string; name: string; type: StructureKind; x: number; y: number; parts: Rect[]; floors: number; height: number; color?: string; opacity: number }
-export interface Element { id: string; name: string; type: ElementKind; parentId: string; x: number; y: number; side: Side; floor: number; width: number; placement?: 'edge' | 'interior'; wallId?: string; autoLength?: boolean }
-export interface Marker extends Rect { id: string; name: string; type: MarkerKind; color: string; notes: string }
+export interface RulesBinding { systemId: string; cardId: string }
+export interface Structure { id: string; name: string; type: StructureKind; x: number; y: number; parts: Rect[]; floors: number; height: number; color?: string; opacity: number; rules?: RulesBinding }
+export interface Element { id: string; name: string; type: ElementKind; parentId: string; x: number; y: number; side: Side; floor: number; width: number; placement?: 'edge' | 'interior'; wallId?: string; autoLength?: boolean; rules?: RulesBinding }
+export interface Marker extends Rect { id: string; name: string; type: MarkerKind; color: string; notes: string; rules?: RulesBinding; rulesLinks?: string[] }
 export interface TypeStyle { name: string; color: string; height: number }
 export interface Board { version: 1; name: string; width: number; depth: number; grid: { visible: boolean; snap: boolean }; appearance: 'teal' | 'slate'; types: Record<StructureKind, TypeStyle>; structures: Structure[]; elements: Element[]; markers: Marker[] }
 export const FLOOR_HEIGHT = 3;

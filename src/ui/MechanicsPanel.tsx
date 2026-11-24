@@ -21,6 +21,7 @@ import {accountConfigured} from '../account/supabase';
 import {saveAccountItem} from '../account/cloudSaves';
 import {showLibraryStats} from './ContentPanel';
 import type {SavedItem} from '../account/cloudSaves';
+import {useRulesPacks} from '../state/rulesPacks';
 
 type MechanicDraft={mechanic:Mechanic;seed:number;distributionTrials:number;advancedEnabled:boolean};
 let pendingMechanicDraft:MechanicDraft|null=null;
@@ -29,9 +30,10 @@ export default function MechanicsPanel(){
  const returningDraft=pendingMechanicDraft;
  const board=useEditor(s=>s.board);
  const battle=useBattle(s=>s.active?s.setup:null);
+ const packCheck=useRulesPacks(s=>s.testCheck);
  const [content,setContent]=useState<ContentDocument|null>(null),[actorChoice,setActorChoice]=useState(''),[targetChoice,setTargetChoice]=useState('');
  useEffect(()=>{let active=true;readContent().then(c=>{if(active)setContent(c);}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[]);
- const checkContent=battle?.content??content;
+ const checkContent=battle?.content??packCheck?.pack.library??content;
  const sources=useMemo(()=>{
   if(!checkContent)return [];
   const statNames=Object.fromEntries(checkContent.stats.map(s=>[s.id,s.name]));
@@ -54,6 +56,7 @@ export default function MechanicsPanel(){
  const [dialog,setDialog]=useState<'new'|'edit'|'test'|null>(returningDraft?'edit':null),[draftAvailable,setDraftAvailable]=useState(Boolean(returningDraft));
  const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
  const [saveAttempt,setSaveAttempt]=useState(0);
+ useEffect(()=>{if(packCheck){setMechanic(structuredClone(packCheck.mechanic));setAdvancedEnabled(Boolean(packCheck.mechanic.advanced));setAdvancedInputValid(true);setError('');setMessage('');setDistribution(null);setView('test');setDialog('test');}},[packCheck]);
  const change=(patch:Partial<Mechanic>)=>setMechanic(m=>({...m,...patch}));
  useEffect(()=>{if(returningDraft){pendingMechanicDraft=null;sessionStorage.removeItem('bgb:return-to-mechanic');}},[]);
  const createStatInLibrary=()=>{

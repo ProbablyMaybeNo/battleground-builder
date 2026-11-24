@@ -250,6 +250,15 @@ function pathDistance(path: UnitPosition[], metric: SpatialConfig['distance']): 
   return path.slice(1).reduce((total, point, index) => total + lineDistance(path[index], point, metric), 0);
 }
 
+/** Check a supplied path without substituting a route for an attached model. */
+export function checkMovementPath(setup: BattleSetup, config: SpatialConfig, unit: DeployedUnit, path: UnitPosition[]) {
+  const geometry = buildSpatialGeometry(setup.board, config);
+  if (!path.length || !path.every(point => supported(unit, point, geometry))) {
+    return { cost: Infinity, dangerous: false };
+  }
+  return terrainCost(setup, unit, path, config, geometry);
+}
+
 /** Standing legality used by setup persistence; this intentionally ignores budget and path search. */
 export function positionErrors(setup: BattleSetup, config: SpatialConfig, unitId: string, position: UnitPosition): string[] {
   const unit = setup.units.find(candidate => candidate.id === unitId);

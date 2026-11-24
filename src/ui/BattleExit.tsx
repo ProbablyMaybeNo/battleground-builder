@@ -3,10 +3,15 @@ import {useBattle} from '../state/battle';
 import {useCombat} from '../state/combat';
 import {useEditor} from '../state/editor';
 import {useSpatial} from '../state/spatial';
+import {useSettlementsBattle} from '../state/settlementsBattle';
 
 export function returnToBoardEditor(){
  if(useCombat.getState().busy)return;
- if(useBattle.getState().interactionLocked)useCombat.getState().leave();
+ if(useSettlementsBattle.getState().runtime){
+  useSettlementsBattle.getState().leave();
+  if(useSettlementsBattle.getState().runtime)return;
+ }
+ else if(useBattle.getState().interactionLocked)useCombat.getState().leave();
  else if(useBattle.getState().active){
   useBattle.getState().stop();
   useCombat.getState().restoreEditorBackup();

@@ -13,6 +13,7 @@ import {UnitToken,type TokenPosition} from './UnitTokens';
 import BattleEffects from './BattleEffects';
 import {useBattleVisuals} from '../state/battleVisuals';
 import {useReducedMotion} from '../ui/useReducedMotion';
+import {useSettlementsBattle} from '../state/settlementsBattle';
 
 /** Adds models and setup interaction to the existing board canvas. */
 export default function DeploymentLayer(){
@@ -21,6 +22,8 @@ export default function DeploymentLayer(){
  const reserve=useCombat(state=>state.reservePlacement);
  const objectives=useCombat(state=>state.runtime?.phase2);
  const visual=useBattleVisuals(state=>state.visual),animate=useBattleVisuals(state=>state.animate),reduced=useReducedMotion();
+ const smoke=useSettlementsBattle(state=>state.runtime?.smoke);
+ const settlements=useSettlementsBattle(state=>state.runtime);
  const {camera,gl,scene}=useThree();
  const [ghost,setGhost]=useState<{position:TokenPosition;error:string|null}|null>(null);
  useEffect(()=>{setGhost(null);},[active,placing]);
@@ -54,14 +57,19 @@ export default function DeploymentLayer(){
    if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
    if(!click)return;const p=point(e),s=useBattle.getState();if(!s.setup)return;
    if(useCombat.getState().reservePlacement?.armed){if(!p)return;useCombat.getState().previewReserveAt(p);setGhost(null);return;}
-   if(useSpatial.getState().armed){if(!p)return;useSpatial.getState().previewAt(p);setGhost(null);return;}
+   if(useSpatial.getState().armed){
+    if(!p)return;
+    const settlements=useSettlementsBattle.getState();
+    if(settlements.moveMode)settlements.previewMove(p);else useSpatial.getState().previewAt(p);
+    setGhost(null);return;
+   }
    if(s.placingId){if(!p)return;s.place(p.x,p.y);setGhost(null);return;}
    scene.updateMatrixWorld(true);let id:string|null=null;
    for(const hit of ray.intersectObjects(scene.children,true)){let obj:THREE.Object3D|null=hit.object;while(obj){if(obj.userData.battleUnitId){id=obj.userData.battleUnitId;break;}obj=obj.parent;}if(id)break;}
    s.select(id);if(id)useEditor.setState({panel:'battle'});
   };
   const cancel=()=>{const id=down?.id;down=null;setGhost(null);if(id!==undefined&&canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);};
-  const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){useSpatial.getState().clear();useCombat.getState().armReserve(false);}};window.addEventListener('keydown',key);
+  const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){useSpatial.getState().clear();useCombat.getState().armReserve(false);if(useSettlementsBattle.getState().moveMode)useSettlementsBattle.getState().armMove(null);}};window.addEventListener('keydown',key);
   canvas.addEventListener('pointerdown',start,true);canvas.addEventListener('pointermove',update);canvas.addEventListener('pointerup',end);canvas.addEventListener('pointerleave',cancel);canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',cancel);window.addEventListener('blur',cancel);
   return()=>{cancel();window.removeEventListener('keydown',key);canvas.removeEventListener('pointerdown',start,true);canvas.removeEventListener('pointermove',update);canvas.removeEventListener('pointerup',end);canvas.removeEventListener('pointerleave',cancel);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('lostpointercapture',cancel);window.removeEventListener('blur',cancel);};
  },[active,camera,gl,scene,setup?.board,setup?.spatial?.states]);
@@ -73,6 +81,9 @@ export default function DeploymentLayer(){
  };
  return <>
   <BattleEffects/>
+  {settlements?.devices.filter(device=>!['destroyed','disarmed'].includes(device.state)).map(device=><group key={device.id} position={[device.position.x,device.position.z+.12,device.position.y]}><mesh><cylinderGeometry args={[.35,.4,.23,10]}/><meshBasicMaterial color={device.concealed?'#939baf':'#cbb4ef'}/></mesh><Html position={[0,.65,0]} center style={{pointerEvents:'none'}}><span className="dimension-label">{device.concealed?'Concealed':settlements.pack.cards.find(card=>card.id===device.ownerId)?.name}</span></Html></group>)}
+  {settlements?.weaponTokens.map(token=><group key={token.item.id} position={[token.position.x,token.position.z+.09,token.position.y]}><mesh><octahedronGeometry args={[.16,0]}/><meshBasicMaterial color="#bddd72"/></mesh><Html position={[0,.4,0]} center style={{pointerEvents:'none'}}><span className="dimension-label">Weapon token</span></Html></group>)}
+  {smoke?.map(screen=><group key={screen.id} position={[screen.x,.12,screen.y]}><mesh rotation={[-Math.PI/2,0,0]}><circleGeometry args={[screen.diameter/2,48]}/><meshBasicMaterial color="#a8bad1" transparent opacity={.35} depthWrite={false}/></mesh><Html center style={{pointerEvents:'none'}}><span className="dimension-label">Smoke</span></Html></group>)}
   {objectives?.configuration.objectives.map(definition=>{const live=objectives.objectives[definition.id];const point=live.carrierId?setup.units.find(unit=>unit.id===live.carrierId)?.position:live.droppedPosition;if(!point||live.delivered)return null;return <Html key={definition.id} position={[point.x,point.z+1,point.y]} center zIndexRange={[2,0]} style={{pointerEvents:'none'}}><span className="dimension-label">{definition.name} · {live.carrierId?'carried':'dropped'}</span></Html>;})}
 
   {setup.spatial?.links.filter(link=>link.enabled).map(link=><Line key={link.id} points={[[link.from.x,link.from.z+.1,link.from.y],[link.to.x,link.to.z+.1,link.to.y]]} color="#dfadff" lineWidth={2} dashed dashSize={.2} gapSize={.15}/>)}
