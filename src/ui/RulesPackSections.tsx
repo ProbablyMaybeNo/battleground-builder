@@ -4,10 +4,11 @@ import { settlementsLibrary } from '../simulation/settlementsContent';
 import { useEditor } from '../state/editor';
 import { useRulesPacks } from '../state/rulesPacks';
 import { useBattle } from '../state/battle';
-import { markerColors, uid } from '../domain/model';
-import { Action } from './Controls';
+import { bounds, markerColors, uid, type RulesBinding } from '../domain/model';
+import { Action, NumberField } from './Controls';
 import FormError from './FormError';
-import { hatchEnds, JUNCTION_BOX, SERVICE_HATCH, terrainControlLimits, terrainControls, terrainPosition } from '../simulation/settlementsTerrain';
+import { COMPACTOR, CONVEYOR, CRANE, hatchEnds, JUNCTION_BOX, RETRACTABLE, SERVICE_HATCH, terrainControlLimits, terrainControls, terrainPosition } from '../simulation/settlementsTerrain';
+import { craneLinks } from '../simulation/settlementsMachines';
 import SettlementsCrewBuilder from './SettlementsCrewBuilder';
 import SettlementsQuickChecks from './SettlementsQuickChecks';
 import { settlementsCardReadiness } from '../simulation/settlementsSupport';
@@ -159,14 +160,28 @@ function BindCard({ pack, card }: {pack: RulesPack; card: RulesCard}) {
   const board = useEditor(state => state.board);
   const selection = useEditor(state => state.selected);
   const active = useBattle(state => state.active);
-  const entities = [...board.structures, ...board.elements, ...board.markers];
+  const isConveyor=pack.id==='settlements'&&card.id===CONVEYOR;
+  const isCrane=pack.id==='settlements'&&card.id===CRANE;
+  const isCompactor=pack.id==='settlements'&&card.id===COMPACTOR;
+  const retractable=pack.id==='settlements'&&RETRACTABLE.has(card.id);
+  const entities = isConveyor||retractable?board.structures.filter(structure=>structure.type==='platform'&&structure.parts.length===1):
+    isCompactor?board.structures.filter(structure=>structure.type==='building'&&structure.parts.length===1&&structure.floors===1):
+    isCrane?board.markers.filter(marker=>marker.type==='poi'):[...board.structures, ...board.elements, ...board.markers];
   const selected = entities.find(entity => entity.id === selection[0]);
   const [target, setTarget] = useState('');
   const entity = entities.find(entity => entity.id === target) ?? selected;
-  const rules = { systemId: pack.id, cardId: card.id };
-  function bind() {
-    if (!entity) return;
-    const change = <T extends {id: string}>(entries: T[]) => entries.map(item => item.id === entity.id ? { ...item, rules } : item);
+  const rules:RulesBinding = { systemId: pack.id, cardId: card.id };
+  const bound=entity?.rules?.systemId===pack.id&&entity.rules.cardId===card.id?entity:null;
+  const boundPlatform=bound&&'parts'in bound?bound:null;
+  const crane=isCrane&&bound&&'w'in bound?bound:null;
+  const compactor=isCompactor?boundPlatform:null;
+  const belt=isConveyor?boundPlatform:null;
+  const params=belt?.rules?.parameters;
+  const profileSize=belt?bounds(belt):null;
+  const beltAxis=params?.axis==='y'||params?.axis!=='x'&&profileSize&&profileSize.d>profileSize.w?'y':'x';
+  function bind(profile:RulesBinding=rules,links?:string[]) {
+    if (!entity||active) return;
+    const change = <T extends {id: string}>(entries: T[]) => entries.map(item => item.id === entity.id ? { ...item, rules:profile,...(links?{rulesLinks:links}:{}) } : item);
     useEditor.getState().commit(board => ({ ...board, structures: change(board.structures), elements: change(board.elements), markers: change(board.markers) }), `${card.name} bound to ${entity.name}.`);
   }
   return <>
@@ -174,17 +189,61 @@ function BindCard({ pack, card }: {pack: RulesPack; card: RulesCard}) {
       <option value="">Choose an existing object</option>{entities.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
     </select></label>
     <div className="button-pair">
-      <Action disabled={active || !entity} onClick={bind}>Attach profile</Action>
-      <Action disabled={active} onClick={() => {
+      <Action disabled={active || !entity} onClick={()=>bind(bound?.rules,bound?undefined:[])}>Attach profile</Action>
+      {!isConveyor&&!retractable&&!isCompactor&&<Action disabled={active} onClick={() => {
         const id = uid();
         const editor = useEditor.getState();
         const x = Math.max(0, Math.min(board.width - 1, editor.cursor?.x ?? Math.floor(board.width / 2)));
         const y = Math.max(0, Math.min(board.depth - 1, editor.cursor?.y ?? Math.floor(board.depth / 2)));
         if (editor.commit(board => ({ ...board, markers: [...board.markers, { id, x, y, w: 1, d: 1,
           name: card.name, type: 'poi', color: markerColors.poi, notes: '', rules }] }), `${card.name} marker added.`)) editor.select([id]);
-      }}>Add profile marker</Action>
+      }}>Add profile marker</Action>}
     </div>
     {entity?.rules && <p className="hint">Attached profile · {entity.rules.systemId} / {entity.rules.cardId}</p>}
-    <p className="hint">Profile markers identify the rule. Mechanics that need a doorway, track, hazard or other geometry require a matching object.</p>
+    {belt&&profileSize&&<>
+      <label className="field"><span>Belt axis</span><select value={beltAxis} disabled={active} onChange={event=>bind({...rules,parameters:{...params,axis:event.target.value}})}><option value="x">Across the X axis</option><option value="y">Across the Y axis</option></select></label>
+      {(['low','high'] as const).map(end=>{
+        const endKey=`${end}End`,depthKey=`${end}CrushDepth`,type=params?.[endKey];
+        const length=beltAxis==='x'?profileSize.w:profileSize.d;
+        const savedDepth=params?.[depthKey],depth=typeof savedDepth==='number'&&savedDepth>0&&savedDepth<length?savedDepth:length/4;
+        return <div key={end}>
+          <label className="field"><span>{end==='low'?'Low belt end':'High belt end'}</span><select value={type==='fall'||type==='crush'?type:'stop'} disabled={active} onChange={event=>bind({...rules,parameters:{...params,[endKey]:event.target.value,[depthKey]:depth}})}><option value="stop">Safe stop</option><option value="fall">Fall</option><option value="crush">Crush</option></select></label>
+          {type==='crush'&&!active&&<NumberField label={end==='low'?'Low Crush zone depth':'High Crush zone depth'} value={depth} min={.05} max={length-.05} step={.05} suffix="IN" onChange={value=>bind({...rules,parameters:{...params,[depthKey]:value}})}/>}
+        </div>;
+      })}
+    </>}
+    {retractable&&boundPlatform&&<details><summary>Escape ends</summary>
+      <p className="hint">Link two Point of Interest markers on opposite ends at the height of the deck.</p>
+      {board.markers.filter(marker=>marker.type==='poi').map(marker=>{
+        const linked=boundPlatform.rulesLinks??[];
+        return <label className="property-line" key={marker.id}><span>{marker.name} · {marker.elevation??0}″ high</span><input type="checkbox" checked={linked.includes(marker.id)}
+          disabled={active||(!linked.includes(marker.id)&&(linked.length>=2||Math.abs((marker.elevation??0)-boundPlatform.height)>.001))}
+          onChange={event=>bind(boundPlatform.rules,event.target.checked?[...linked,marker.id]:linked.filter(id=>id!==marker.id))}/></label>;
+      })}
+    </details>}
+    {crane&&<details><summary>Cable and cargo</summary>
+      <p className="hint">{craneLinks(board,crane)?'Cable and cargo are linked.':'Link two unbound Point of Interest markers for the cable and one loot marker for the cargo.'}</p>
+      {board.markers.filter(marker=>marker.type==='loot'||marker.type==='poi'&&!marker.rules).map(marker=>{
+        const links=crane.rulesLinks??[],linked=links.includes(marker.id);
+        const sameKind=board.markers.filter(item=>item.type===marker.type&&links.includes(item.id)).length;
+        return <label className="property-line" key={marker.id}><span>{marker.name} · {marker.elevation??0}″ high</span><input type="checkbox" checked={linked}
+          disabled={active||!linked&&sameKind>=(marker.type==='loot'?1:2)}
+          onChange={event=>bind(crane.rules,event.target.checked?[...links,marker.id]:links.filter(id=>id!==marker.id))}/></label>;
+      })}
+    </details>}
+    {compactor&&<details><summary>Moving walls</summary>
+      <p className="hint">Link two parallel interior walls that span the enclosure.</p>
+      {board.elements.filter(element=>element.parentId===compactor.id&&element.type==='wall'&&element.placement==='interior').map(wall=>{
+        const links=compactor.rulesLinks??[],linked=links.includes(wall.id);
+        return <label className="property-line" key={wall.id}><span>{wall.name}</span><input type="checkbox" checked={linked}
+          disabled={active||!linked&&links.length>=2}
+          onChange={event=>bind(compactor.rules,event.target.checked?[...links,wall.id]:links.filter(id=>id!==wall.id))}/></label>;
+      })}
+    </details>}
+    <p className="hint">{isConveyor?'Attach to a rectangular platform. Set the loot marker elevation to the top of the platform to load it.':
+      retractable?'Attach to a rectangular platform. Link escape ends before retracting under fighters.':
+      isCrane?'Position the crane at cable height directly over the cargo. Link a terminal to operate it from the ground.':
+      isCompactor?'Place a terminal outside the enclosure to operate its linked walls.':
+      'Profile markers identify the rule. Mechanics that need a doorway, track, hazard or other geometry require a matching object.'}</p>
   </>;
 }

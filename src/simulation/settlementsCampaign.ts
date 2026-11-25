@@ -5,8 +5,9 @@ import { settlementsId, settlementsLibrary, weaponProfile, type SettlementsStat 
 import { settlementsRosterIssues, type SettlementsRosterEntry } from './settlementsRoster';
 
 type Phase = 'resolve' | 'build' | 'recruit' | 'settlement' | 'prepare';
-interface Member {profile: UnitProfile; advancement: number; injury: string; availability: 'available'|'pending'|'miss-next'|'lost'; worker: boolean}
-interface BuildRecord {name:string; cost:number; housing:number; output:number; demand:number; powered:boolean; ruling:string}
+interface Member {profile: UnitProfile; advancement: number; injury: string; availability: 'available'|'pending'|'miss-next'|'lost'; worker: boolean; workplace?:number}
+interface BuildRecord {name:string; cost:number; housing:number; output:number; demand:number; powered:boolean; ruling:string;
+  stashSlots?:number; workerSlots?:number; workerRequirement?:{stat:SettlementsStat;minimum:number}}
 interface Crew {id: string; name: string; credits: number; materials: number; xp: number; members: Member[]; stash: Record<string,number>; buildings?:BuildRecord[]}
 export interface SettlementCampaign {
   schema: 'nexus.settlements_campaign'; version: 1; sourceHash: string; revision: number;
@@ -30,42 +31,69 @@ export function campaignDebrief(battle: SettlementsBattle) {
       const survival = roster.filter(unit => ['standing','pinned','withdrawn','evacuated'].includes(battle.fighters[unit.id].health) && !battle.fighters[unit.id].capturedBy);
       const xp = deeds.reduce((sum,entry)=>sum+Number(byId.get(entry.ownerId)?.profile.xp ?? 0),0) + survival.length * Number(byId.get('V2-552')?.profile.xp ?? 0);
       return {id,name:battle.setup.content.teams.find(team=>team.id===id)!.name,vp:battle.scores[id],credits:battle.winner===id?250:125,xp,
-        loot:battle.loot.filter(entry=>survival.some(unit=>unit.id===entry.toId) && battle.setup.units.find(unit=>unit.id===entry.fromId)?.teamId!==id),
+        loot:battle.loot.filter(entry=>roster.some(unit=>unit.id===entry.toId)),
         members:roster.map(unit => ({profile:structuredClone(unit.profileSnapshot),health:battle.fighters[unit.id].health,
           captured:!!battle.fighters[unit.id].capturedBy,awaitingChart:['down','unconscious','out-of-action'].includes(battle.fighters[unit.id].health) || !!battle.fighters[unit.id].capturedBy}))};
     }),
   };
 }
 
-function freshCrew(crew: ReturnType<typeof campaignDebrief>['crews'][number]): Crew {
+function physicalItem(pack:RulesPack,id:string){
+  return pack.cards.some(card=>settlementsId(card.id)===id&&['Equipment','Weapon','Armour','Deployable'].includes(card.kind));
+}
+
+function freshCrew(crew: ReturnType<typeof campaignDebrief>['crews'][number],pack:RulesPack): Crew {
   const members: Member[] = [];
   const stash: Record<string,number> = {};
   for (const member of crew.members) for (const item of member.profile.loadout ?? []) {
-    if (item.equipmentId.startsWith('settlements:')) stash[item.equipmentId] = (stash[item.equipmentId] ?? 0) + item.quantity;
+    if (physicalItem(pack,item.equipmentId)) stash[item.equipmentId] = (stash[item.equipmentId] ?? 0) + item.quantity;
   }
   return {id:crew.id,name:crew.name,credits:0,materials:250,xp:0,members,stash};
 }
 
-export function campaignAssignWorker(source: SettlementCampaign, crewId: string, memberId: string, assigned: boolean) {
+export function campaignAssignWorker(source: SettlementCampaign, crewId: string, memberId: string, assigned: boolean, workplace?:number) {
   const next=structuredClone(source);
-  const member=next.crews.find(crew=>crew.id===crewId)?.members.find(member=>member.profile.id===memberId);
-  if(next.phase!=='settlement'||!member||member.availability!=='available')throw Error('Assign an available worker during the Settlement Phase.');
+  const crew=next.crews.find(crew=>crew.id===crewId),member=crew?.members.find(member=>member.profile.id===memberId);
+  if(next.phase!=='settlement'||!crew||!member||member.availability!=='available')throw Error('Assign an available worker during the Settlement Phase.');
+  if(assigned){
+    const building=workplace===undefined?undefined:crew.buildings?.[workplace];
+    if(!building?.powered||!building.workerSlots||crew.members.filter(other=>other!==member&&other.worker&&other.workplace===workplace).length>=building.workerSlots)
+      throw Error('Choose an active structure with a free worker position.');
+    const requirement=building.workerRequirement;
+    if(requirement&&member.profile.stats[requirement.stat]<requirement.minimum)throw Error('This inhabitant does not meet the profile’s worker Stat requirement.');
+    member.workplace=workplace;
+  }else delete member.workplace;
   member.worker=assigned;
   return next;
+}
+
+export function campaignStashUsage(crew:Crew,pack:RulesPack){
+  const used=Object.entries(crew.stash).filter(([id])=>physicalItem(pack,id)).reduce((sum,[id,quantity])=>{
+    const issued=crew.members.filter(member=>member.availability!=='lost')
+      .flatMap(member=>member.profile.loadout??[]).filter(item=>item.equipmentId===id).reduce((total,item)=>total+item.quantity,0);
+    return sum+Math.max(0,quantity-issued);
+  },0);
+  const capacity=25+(crew.buildings??[]).filter(building=>building.powered).reduce((sum,building)=>sum+(building.stashSlots??0),0);
+  return {used,capacity};
 }
 
 export function campaignPurchase(source: SettlementCampaign, pack: RulesPack, crewId: string, itemId: string) {
   const next=structuredClone(source),crew=next.crews.find(crew=>crew.id===crewId);
   const item=pack.cards.find(card=>card.id===itemId);
   if(next.phase!=='settlement'||!crew||next.sourceHash!==pack.sourceHash||!item||item.profile.access!=='Basic'||!['Equipment','Weapon','Armour'].includes(item.kind)||typeof item.profile.credits!=='number'||item.profile.credits<1||crew.credits<item.profile.credits)throw Error('The starting trader can sell a Basic item you can afford in the Settlement Phase.');
-  if(Object.values(crew.stash).reduce((sum,quantity)=>sum+quantity,0)>=25)throw Error('The stash has reached the provisional 25-item interpretation. Other slot rules require adjudication.');
+  const storage=campaignStashUsage(crew,pack);
+  if(storage.used>=storage.capacity)throw Error('The stash has no unassigned storage space.');
   const id=settlementsId(item.id);crew.stash[id]=(crew.stash[id]??0)+1;crew.credits-=item.profile.credits;
   return next;
 }
 
 export function campaignBuild(source:SettlementCampaign,crewId:string,record:Omit<BuildRecord,'powered'>){
   const next=structuredClone(source),crew=next.crews.find(item=>item.id===crewId);
-  if(next.phase!=='build'||!crew||!record.name.trim()||!record.ruling.trim()||![record.cost,record.housing,record.output,record.demand].every(value=>Number.isInteger(value)&&value>=0)||crew.materials<record.cost)throw Error('Enter the table-agreed structure profile and an affordable Material cost in the Build Phase.');
+  if(next.phase!=='build'||!crew||!record.name.trim()||!record.ruling.trim()||
+    ![record.cost,record.housing,record.output,record.demand,record.stashSlots??0,record.workerSlots??0].every(value=>Number.isSafeInteger(value)&&value>=0)||
+    record.workerRequirement&&(!record.workerSlots||!['str','dex','agi','int','nrv'].includes(record.workerRequirement.stat)||
+      !Number.isInteger(record.workerRequirement.minimum)||record.workerRequirement.minimum<0||record.workerRequirement.minimum>6)||
+    crew.materials<record.cost)throw Error('Enter the table-agreed structure profile and an affordable Material cost in the Build Phase.');
   crew.materials-=record.cost;
   (crew.buildings??=[]).push({...record,powered:record.demand===0});
   return next;
@@ -75,7 +103,8 @@ export function campaignPower(source:SettlementCampaign,crewId:string,index:numb
   const next=structuredClone(source),crew=next.crews.find(item=>item.id===crewId),structure=crew?.buildings?.[index];
   if(next.phase!=='settlement'||!crew||!structure||!structure.demand)throw Error('Choose a structure that uses Power during the Settlement Phase.');
   const total=1+(crew.buildings??[]).filter(item=>item.powered).reduce((sum,item)=>sum+item.output-item.demand,0);
-  if(!structure.powered&&structure.demand>total)throw Error('This crew has insufficient unassigned Power.');
+  if(structure.powered?total-structure.output+structure.demand<0:structure.demand>total)throw Error('This crew has insufficient unassigned Power.');
+  if(structure.powered&&crew.members.some(member=>member.worker&&member.workplace===index))throw Error('Release the assigned worker before turning off this structure.');
   structure.powered=!structure.powered;
   return next;
 }
@@ -107,6 +136,8 @@ export function campaignEquip(source:SettlementCampaign,pack:RulesPack,crewId:st
   const found=current.find(entry=>entry.equipmentId===equipmentId);
   if(remove){
     if(!found)throw Error('This fighter does not have the item.');
+    const storage=campaignStashUsage(crew,pack);
+    if(storage.used>=storage.capacity)throw Error('The stash has no room to return this equipment.');
     found.quantity--;member.profile.loadout=current.filter(entry=>entry.quantity>0);
   }else{
     const issued=crew.members.filter(member=>member.availability!=='lost').flatMap(item=>item.profile.loadout??[]).filter(entry=>entry.equipmentId===equipmentId).reduce((sum,entry)=>sum+entry.quantity,0);
@@ -129,27 +160,33 @@ export function applyDebrief(original: SettlementCampaign | null, battle: Settle
   const report = campaignDebrief(battle);
   if (battle.diagnostic || !['hold-the-block-core-r1','custom-board-control-r1','campaign-battle'].includes(battle.fixture)) throw Error('Mechanic drills and experiments are ineligible for campaign rewards.');
   const next: SettlementCampaign = original ? structuredClone(original) : {schema:'nexus.settlements_campaign',version:1,
-    sourceHash:report.sourceHash,revision:report.revision,round:0,phase:'prepare',crews:report.crews.map(freshCrew),completed:[]};
+    sourceHash:report.sourceHash,revision:report.revision,round:0,phase:'prepare',crews:report.crews.map(crew=>freshCrew(crew,battle.pack)),completed:[]};
   if (next.completed.includes(report.attemptId)) throw Error('This battle is already recorded.');
   if (next.sourceHash!==report.sourceHash || next.revision!==report.revision || next.phase!=='prepare' || report.crews.some(crew=>!next.crews.some(saved=>saved.id===crew.id))) throw Error('This campaign must be ready for the next battle and use the same crews and rules revision.');
   for (const crew of report.crews) {
     const record = next.crews.find(saved=>saved.id===crew.id)!;
     record.credits += crew.credits; record.xp += crew.xp;
-    for(const loot of crew.loot){
-      const from=battle.setup.units.find(unit=>unit.id===loot.fromId),former=next.crews.find(record=>record.id===from?.teamId);
-      const id=settlementsId(loot.ownerId);
-      if(former&&former.stash[id]>0)former.stash[id]--;
-      record.stash[id]=(record.stash[id]??0)+1;
-    }
     for (const member of record.members) {
       if (member.availability === 'miss-next') member.availability = 'available';
       member.worker = false;
+      delete member.workplace;
     }
     for (const result of crew.members) {
       const saved = record.members.find(member=>member.profile.id===result.profile.id);
       if (saved) saved.availability = result.awaitingChart ? 'pending' : 'available';
       else record.members.push({profile:result.profile,advancement:0,injury:'',availability:result.awaitingChart?'pending':'available',worker:false});
     }
+  }
+  const fighters=new Map(battle.setup.units.map(unit=>[unit.id,unit]));
+  for(const loot of [...battle.loot].sort((a,b)=>a.event-b.event)){
+    const from=fighters.get(loot.fromId),to=fighters.get(loot.toId),id=settlementsId(loot.ownerId);
+    const former=next.crews.find(crew=>crew.id===from?.teamId),recipient=next.crews.find(crew=>crew.id===to?.teamId);
+    if(!former||!recipient||!physicalItem(battle.pack,id)||!(former.stash[id]>0))continue;
+    former.stash[id]--;
+    recipient.stash[id]=(recipient.stash[id]??0)+1;
+    const member=former.members.find(member=>member.profile.id===from?.profileId);
+    const issued=member?.profile.loadout?.find(item=>item.equipmentId===id);
+    if(member&&issued){issued.quantity--;member.profile.loadout=member.profile.loadout!.filter(item=>item.quantity>0);}
   }
   next.completed.push(report.attemptId);next.round++;next.phase='resolve';
   return next;

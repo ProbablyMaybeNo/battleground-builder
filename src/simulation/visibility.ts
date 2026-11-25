@@ -6,6 +6,7 @@ export type VisibilityOptions = {
   range: number;
   origin: 'center' | 'base';
   target: 'center' | 'silhouette';
+  heavyCoverIds?: readonly string[];
 };
 
 export interface VisibilityRay {
@@ -265,6 +266,10 @@ export function queryVisibility(setup: BattleSetup, config: SpatialConfig, actor
   assertUnitGeometry(target);
   const geometry = buildSpatialGeometry(setup.board, config);
   const from = unitPoint(actor, 0.5);
+  const specifiedCover=new Set(resolvedOptions.heavyCoverIds??[]);
+  const heavyCoverVolumes=geometry.volumes.filter(volume=>specifiedCover.has(volume.id));
+  const proximityExceptions=new Set(heavyCoverVolumes.filter(volume=>volume.rects.some(rect=>
+    Math.hypot(Math.max(rect.x-from.x,0,from.x-rect.x-rect.w),Math.max(rect.y-from.y,0,from.y-rect.y-rect.d))<=actor.baseDiameter/2+1+EPSILON)).map(volume=>volume.id));
   const rangeFrom = unitPoint(actor, resolvedOptions.origin === 'center' ? 0.5 : 0);
   const targets = resolvedOptions.target === 'center' ? [unitPoint(target, 0.5)] : silhouettePoints(target);
   const rays: VisibilityRay[] = [];
@@ -274,10 +279,10 @@ export function queryVisibility(setup: BattleSetup, config: SpatialConfig, actor
   for (const to of targets) {
     const rayDistance = rangeDistance(actor, target, rangeFrom, to, resolvedOptions, config.distance);
     minimumDistance = Math.min(minimumDistance, rayDistance);
-    const blockers = geometry.walls.filter(wall => wallBlocks(setup, config, wall, from, to));
+    const blockers = geometry.walls.filter(wall => !proximityExceptions.has(wall.ownerId)&&wallBlocks(setup, config, wall, from, to));
     const surfaces = geometry.surfaces.filter(surface => surfaceBlocks(surface, from, to));
     const genericVolumes = geometry.volumes.filter(volume => !geometry.walls.some(wall => wall.ownerId === volume.id));
-    const volumeBlockers = genericVolumes.filter(volume => volumeBlocks(volume, from, to));
+    const volumeBlockers = genericVolumes.filter(volume => !proximityExceptions.has(volume.id)&&volumeBlocks(volume, from, to));
     const rayWoods = woodsCover(geometry.volumes, from, to);
     const clear = blockers.length === 0 && surfaces.length === 0 && volumeBlockers.length === 0 && !rayWoods.blocks;
     rays.push({ from: { ...from }, to: { ...to }, clear });
@@ -292,7 +297,8 @@ export function queryVisibility(setup: BattleSetup, config: SpatialConfig, actor
       inRangeCount += 1;
       if (clear) clearInRange = true;
       else blockedInRange += 1;
-      cover = Math.max(cover, rayWoods.cover);
+      const heavy=heavyCoverVolumes.some(volume=>!proximityExceptions.has(volume.id)&&volumeBlocks(volume,from,to));
+      cover = Math.max(cover, rayWoods.cover, heavy?.5:0);
     }
   }
   const inRange = inRangeCount > 0;

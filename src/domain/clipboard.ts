@@ -19,10 +19,11 @@ export function pasteSelection(board:Board,clipboard:BoardClipboard):{board:Boar
  const parentIds=new Map(clipboard.structures.map(s=>[s.id,uid()]));
  const childIds=new Map(clipboard.elements.map(e=>[e.id,uid()]));
  const markerIds=new Map(clipboard.markers.map(m=>[m.id,uid()]));
- const structures=clipboard.structures.map(s=>({...s,id:parentIds.get(s.id)!}));
- const markers=clipboard.markers.map(m=>({...m,id:markerIds.get(m.id)!,...(m.rulesLinks?{rulesLinks:m.rulesLinks.flatMap(id=>{
+ const remap=(links?:string[])=>links?{rulesLinks:links.flatMap(id=>{
   const copy=parentIds.get(id)??childIds.get(id)??markerIds.get(id);return copy?[copy]:[];
- })}:{})}));
+ })}:{};
+ const structures=clipboard.structures.map(s=>({...s,id:parentIds.get(s.id)!,...remap(s.rulesLinks)}));
+ const markers=clipboard.markers.map(m=>({...m,id:markerIds.get(m.id)!,...remap(m.rulesLinks)}));
  const elements=clipboard.elements.map(e=>({...e,id:childIds.get(e.id)!,parentId:parentIds.get(e.parentId)!,wallId:e.wallId?childIds.get(e.wallId):undefined}));
  const boxes=[...structures.map(bounds),...markers];
  const minDx=Math.ceil(-Math.min(...boxes.map(r=>r.x))),maxDx=Math.floor(board.width-Math.max(...boxes.map(r=>r.x+r.w)));

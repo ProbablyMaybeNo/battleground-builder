@@ -11,6 +11,7 @@ import {
   type UnitInstance,
 } from './content';
 import { footprintBounds, footprintCoveredByRects, footprintDistance, footprintOverlaps, footprintOverlapsStructure, structureRects, type FootprintSpec } from './footprint';
+import { guidedDeploymentIssue, validateSettlementsDeployment, type SettlementsDeployment } from './settlementsDeployment';
 
 export const BATTLE_SETUP_SCHEMA = 'nexus.battle_setup' as const;
 export const BATTLE_SETUP_VERSION = 1 as const;
@@ -43,6 +44,7 @@ export interface DeploymentRules {
   sourceHash: string;
   seed?: number;
   fixture?: string;
+  deployment?: SettlementsDeployment;
 }
 
 /** The immutable inputs and mutable unit instances for a deployment session. */
@@ -222,10 +224,12 @@ export function validateBattleSetup(value: unknown): BattleSetup {
       ref.fixture !== undefined && (typeof ref.fixture !== 'string' || !ref.fixture.trim() || ref.fixture.length > 100)) {
       fail('$.rulesPack', 'expected a rules pack identity and valid deployment settings');
     }
-    rulesPack = {id:ref.id, revision:ref.revision, sourceHash:ref.sourceHash, seed:ref.seed, fixture:ref.fixture};
+    rulesPack = {id:ref.id, revision:ref.revision, sourceHash:ref.sourceHash, seed:ref.seed, fixture:ref.fixture,
+      ...(ref.id==='settlements'&&ref.deployment!==undefined?{deployment:ref.deployment}:{})};
   }
   const setup = { schema: BATTLE_SETUP_SCHEMA, version: BATTLE_SETUP_VERSION, id: source.id as string, board, content, teamIds, units,
     ...(source.spatial===undefined?{}:{spatial:validateSpatialConfig(source.spatial,board)}), ...(rulesPack?{rulesPack}:{}) } satisfies BattleSetup;
+  if(rulesPack?.deployment!==undefined)rulesPack.deployment=validateSettlementsDeployment(rulesPack.deployment,setup);
   for (const unit of units) {
     if (!unit.position) continue;
     if(setup.spatial){const errors=positionErrors(setup,setup.spatial,unit.id,unit.position);if(errors.length)fail(`$.units[${units.indexOf(unit)}].position`,errors.join(" "));continue;}
@@ -306,7 +310,9 @@ export function previewPlacement(setup: BattleSetup, unitId: string, x: number, 
   const unit = setup.units.find(candidate => candidate.id === unitId);
   if (!unit) return { position: null, error: `Unit "${unitId}" was not found.` };
   if (facing !== undefined && !validFacing(facing)) return { position: null, error: 'Facing must be a finite degree from 0 inclusive to 360 exclusive.' };
-  return previewPlacementChecked(setup, facing === undefined ? unit : { ...unit, facing }, x, y);
+  const oriented=facing===undefined?unit:{...unit,facing};
+  const preview=previewPlacementChecked(setup,oriented,x,y);
+  return preview.error||!preview.position?preview:{...preview,error:guidedDeploymentIssue(setup,oriented,preview.position)};
 }
 
 export function placementError(setup: BattleSetup, unitId: string, x: number, y: number): string | null {
@@ -320,7 +326,10 @@ export function placeUnit(setup: BattleSetup, unitId: string, x: number, y: numb
   if (!unit) throw new Error(`Unit "${unitId}" was not found.`);
   const preview = previewPlacementChecked(checked, unit, x, y);
   if (preview.error || !preview.position) throw new Error(preview.error ?? 'Unable to place model.');
+  const issue=guidedDeploymentIssue(checked,unit,preview.position);
+  if(issue)throw Error(issue);
   const next={ ...checked, units: checked.units.map(unit => unit.id === unitId ? { ...unit, position: preview.position } : unit) };
+  if(checked.rulesPack?.deployment&&!unit.position)checked.rulesPack.deployment.order.push(unitId);
   const errors=positionErrors(next,next.spatial??defaultSpatialConfig(next.board),unitId,preview.position);
   const placementErrors=errors.filter(error=>/inside|surface/.test(error));
   if(placementErrors.length) throw new Error(placementErrors.join(' '));
@@ -333,6 +342,11 @@ export const place = placeUnit;
 export function removeUnitPosition(setup: BattleSetup, unitId: string): BattleSetup {
   const checked = validateBattleSetup(setup);
   if (!checked.units.some(unit => unit.id === unitId)) throw new Error(`Unit "${unitId}" was not found.`);
+  const guided=checked.rulesPack?.deployment;
+  if(guided&&guided.order.includes(unitId)){
+    if(guided.order.at(-1)!==unitId)throw Error('Return the most recently placed fighter to reserve first.');
+    guided.order.pop();
+  }
   return validateBattleSetup({ ...checked, units: checked.units.map(unit => unit.id === unitId ? { ...unit, position: null } : unit) });
 }
 

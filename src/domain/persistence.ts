@@ -24,6 +24,13 @@ export function parseBoard(raw: string): Board {
   for (const entity of [...b.structures, ...b.elements, ...b.markers]) if (entity.rules !== undefined) {
     const validId = (value: unknown) => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,99}$/.test(value);
     assert(entity.rules && validId(entity.rules.systemId) && validId(entity.rules.cardId), 'rules profile binding.');
+    const parameters = entity.rules.parameters;
+    if (parameters !== undefined) {
+      assert(parameters && typeof parameters === 'object' && !Array.isArray(parameters), 'rules profile parameters.');
+      const entries = Object.entries(parameters);
+      assert(entries.length <= 32 && entries.every(([key, value]) => validId(key) &&
+        (text(value, 200) || typeof value === 'boolean' || typeof value === 'number' && Number.isFinite(value))), 'rules profile parameters.');
+    }
   }
   for (const s of b.structures) {
     assert(kinds.includes(s.type) && number(s.x, 0, b.width) && number(s.y, 0, b.depth) && number(s.floors, 1, 12, true) && number(s.height, 0.25, 36) && number(s.opacity, 0.1, 1) && (s.color === undefined || color(s.color)), 'structure properties.');
@@ -46,10 +53,11 @@ export function parseBoard(raw: string): Board {
   for (const e of b.elements) if(e.wallId!==undefined) { const wall=b.elements.find(w=>w.id===e.wallId); assert(text(e.wallId,100)&&wall&&wallAttachmentFits(e,wall), 'interior wall attachment.'); }
   for(const m of b.markers)if(m.type==='objective')m.d=m.w;
   for (const m of b.markers) assert(Object.hasOwn(markerNames, m.type) && number(m.x, 0, b.width) && number(m.y, 0, b.depth) && number(m.w, 0.25, b.width) && number(m.d, 0.25, b.depth) && m.x + m.w <= b.width && m.y + m.d <= b.depth && color(m.color) && text(m.notes, 4000), 'marker properties.');
-  for (const marker of b.markers) if (marker.rulesLinks !== undefined) {
-    assert((marker.type === 'terminal' || marker.rules) && Array.isArray(marker.rulesLinks) && marker.rulesLinks.length <= 3 &&
-      new Set(marker.rulesLinks).size === marker.rulesLinks.length && marker.rulesLinks.every(id => text(id, 100) && id !== marker.id), 'board rule links.');
-    marker.rulesLinks = marker.rulesLinks.filter(id => ids.has(id));
+  for (const marker of b.markers) if (marker.elevation !== undefined) assert(['loot','poi'].includes(marker.type) && number(marker.elevation, 0, 72), 'marker elevation.');
+  for (const entity of [...b.markers,...b.structures]) if (entity.rulesLinks !== undefined) {
+    assert((entity.type === 'terminal' || entity.rules) && Array.isArray(entity.rulesLinks) && entity.rulesLinks.length <= 3 &&
+      new Set(entity.rulesLinks).size === entity.rulesLinks.length && entity.rulesLinks.every(id => text(id, 100) && id !== entity.id), 'board rule links.');
+    entity.rulesLinks = entity.rulesLinks.filter(id => ids.has(id));
   }
   return b;
 }

@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 import { batch1Library } from './batch1Fixture';
+import { emptyBoard, makeStructure } from '../src/domain/model';
 
 test('installs the Settlements sections and restores a guided battle', async ({page}) => {
   await page.goto('/');
@@ -66,6 +68,11 @@ test('runs paired diagnostics and installs a second game system side by side', a
   await page.getByRole('button',{name:'Run diagnostic batch'}).click();
   await expect(page.getByText(/8\/8 recorded/)).toBeVisible();
   await expect(page.getByRole('button',{name:'Open sample journal'})).toBeEnabled();
+  const coverageDownload=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Export rule coverage',exact:true}).click();
+  const coverage=JSON.parse(await readFile(await (await coverageDownload).path(),'utf8'));
+  expect(coverage.rows).toHaveLength(276);
+  expect(coverage.rows.find((row:{ownerId:string})=>row.ownerId==='V2-187').checks.length).toBeGreaterThan(0);
   await page.getByLabel('Batch fixture').selectOption('dual-swords');
   await page.getByLabel('Compare full off-hand ATK').check();
   await page.getByRole('button',{name:'Run diagnostic batch'}).click();
@@ -134,4 +141,264 @@ test('opens the Service hatch, then crosses using the remaining Move', async ({p
   await page.getByRole('button',{name:'Use physical control'}).click();
   await page.getByRole('button',{name:'Cross open hatch'}).click();
   await expect(page.getByText(/Move spent · Core spent/)).toBeVisible();
+});
+
+for(const [fixture,weapon] of [['push-collision','Magnum'],['pull-collision','Harpoon gun']] as const){
+  test(`${weapon} uses fixed Damage +4 for a structure collision`,async ({page})=>{
+    await page.goto('/');
+    await page.getByRole('button',{name:'Toggle Library panel'}).click();
+    await page.getByText('Game systems',{exact:true}).click();
+    await page.getByRole('button',{name:'Use Settlements'}).click();
+    await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
+    await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+    await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+    await page.getByRole('combobox',{name:'Mechanic test'}).selectOption(fixture);
+    await page.getByRole('button',{name:'Start mechanic test'}).click();
+    await page.getByRole('textbox',{name:'Manual dice (2)',exact:true}).fill('19 5');
+    await page.getByRole('button',{name:'Resolve initiative'}).click();
+    await page.getByRole('button',{name:'North Watch first'}).click();
+    await page.getByRole('button',{name:'Activate Mara'}).click();
+    await expect(page.getByRole('combobox',{name:'Primary weapon',exact:true}).locator('option:checked')).toHaveText(weapon);
+    await page.getByRole('combobox',{name:'Enemy target',exact:true}).selectOption({label:'Mara'});
+    await page.getByRole('button',{name:'Declare shoot',exact:true}).click();
+    await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+    await page.getByRole('button',{name:'Resolve attack and defence dice',exact:true}).click();
+    await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('1');
+    await page.getByRole('button',{name:'Resolve injury dice',exact:true}).click();
+    await expect(page.getByRole('heading',{name:'Structure collision Injury',exact:true})).toBeVisible();
+    await expect(page.getByText('Roll d20 + 4 Damage − Armour against 13+.')).toBeVisible();
+    await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+    await page.getByRole('button',{name:'Resolve collision Injury',exact:true}).click();
+    await page.getByText('Fighters and statuses',{exact:true}).click();
+    await expect(page.getByText(/1 W · 1 Stress · pinned/)).toBeVisible();
+  });
+}
+
+test('offers Return Fire only to the declared Blast target before the area roll',async ({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByText('Game systems',{exact:true}).click();
+  await page.getByRole('button',{name:'Use Settlements'}).click();
+  await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('area-return-fire');
+  await page.getByRole('button',{name:'Start mechanic test'}).click();
+  await page.getByRole('textbox',{name:'Manual dice (2)',exact:true}).fill('19 5');
+  await page.getByRole('button',{name:'Resolve initiative'}).click();
+  await page.getByRole('button',{name:'North Watch first'}).click();
+  await page.getByRole('button',{name:'Activate Mara'}).click();
+  const pass=page.getByRole('button',{name:'Pass reaction',exact:true});
+  while(await pass.isVisible())await pass.click();
+  await page.getByText('Blast, smoke and templates',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Area item',exact:true}).selectOption('V2-259');
+  await page.getByRole('combobox',{name:'Declared area target (optional)',exact:true}).selectOption({label:'Mara'});
+  await page.getByRole('button',{name:'Declare area attack',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Mara · ALERT',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Return Fire',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Resolve declared area attack',exact:true})).toBeVisible();
+  await page.getByRole('textbox',{name:'Manual hit and scatter dice',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Roll area attack',exact:true}).click();
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Resolve attack and defence dice',exact:true}).click();
+  await page.getByRole('textbox',{name:'Manual dice (3)',exact:true}).fill('1 1 1');
+  await page.getByRole('button',{name:'Resolve injury dice',exact:true}).click();
+  await expect(page.getByRole('button',{name:'End activation',exact:true})).toBeVisible();
+});
+
+test('operates the conveyor and restores its pending Fall Injury rolls', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByText('Game systems',{exact:true}).click();
+  await page.getByRole('button',{name:'Use Settlements'}).click();
+  await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('conveyor');
+  await page.getByRole('button',{name:'Start mechanic test'}).click();
+  await page.getByLabel('Manual dice (2)').fill('19 5');
+  await page.getByRole('button',{name:'Resolve initiative'}).click();
+  await page.getByRole('button',{name:'North Watch first'}).click();
+  await page.getByRole('button',{name:'Activate Mara'}).click();
+  await page.getByText('Operate terrain',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Terrain feature'}).selectOption('drill-conveyor');
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Operate conveyor'}).click();
+  await expect(page.getByRole('heading',{name:'Machinery Injury'})).toBeVisible();
+  await page.getByRole('button',{name:'Back to board editor'}).click();
+  await page.reload();
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+  await page.getByRole('button',{name:'Resume Settlements save'}).click();
+  await page.getByLabel('Manual dice (2)').fill('13 12');
+  await page.getByRole('button',{name:'Resolve machinery Injury'}).click();
+  await page.getByText('Fighters and statuses',{exact:true}).click();
+  await expect(page.getByText(/1 W · 1 Stress · pinned/)).toBeVisible();
+});
+
+test('resumes a compacting enclosure at the saved Crush decision',async ({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByText('Game systems',{exact:true}).click();
+  await page.getByRole('button',{name:'Use Settlements'}).click();
+  await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('compactor');
+  await page.getByRole('button',{name:'Start mechanic test'}).click();
+  await page.getByRole('textbox',{name:'Manual dice (2)',exact:true}).fill('19 5');
+  await page.getByRole('button',{name:'Resolve initiative'}).click();
+  await page.getByRole('button',{name:'North Watch first'}).click();
+  await page.getByRole('button',{name:'Activate Mara'}).click();
+  await page.getByText('Operate terrain',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Terminal (optional)',exact:true}).selectOption('drill-machine-console');
+  await page.getByRole('combobox',{name:'Terrain feature',exact:true}).selectOption('drill-compactor');
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Close compactor'}).click();
+  await expect(page.getByRole('heading',{name:'Crush escape',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Back to board editor'}).click();
+  await page.reload();
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+  await page.getByRole('button',{name:'Resume Settlements save'}).click();
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('1');
+  await page.getByRole('button',{name:'Resolve Crush escapes',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Machinery Injury'})).toBeVisible();
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('9');
+  await page.getByRole('button',{name:'Resolve machinery Injury'}).click();
+  await page.getByText('Fighters and statuses',{exact:true}).click();
+  await expect(page.getByText(/1 W · 0 Stress · pinned/)).toBeVisible();
+});
+
+test('collects, moves and drops cargo in three separate crane interactions',async ({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByText('Game systems',{exact:true}).click();
+  await page.getByRole('button',{name:'Use Settlements'}).click();
+  await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('cargo-crane');
+  await page.getByRole('button',{name:'Start mechanic test'}).click();
+  async function craneControls(){
+    await page.getByRole('textbox',{name:'Manual dice (2)',exact:true}).fill('19 5');
+    await page.getByRole('button',{name:'Resolve initiative'}).click();
+    await page.getByRole('button',{name:'North Watch first'}).click();
+    await page.getByRole('button',{name:'Activate Mara'}).click();
+    await page.getByText('Operate terrain',{exact:true}).click();
+    await page.getByRole('combobox',{name:'Terminal (optional)',exact:true}).selectOption('drill-machine-console');
+    await page.getByRole('combobox',{name:'Terrain feature',exact:true}).selectOption('drill-crane');
+  }
+  async function nextRound(){
+    await page.getByRole('button',{name:'End activation',exact:true}).click();
+    await page.getByRole('button',{name:'Activate Mara',exact:true}).click();
+    await page.getByRole('button',{name:'End activation',exact:true}).click();
+  }
+  await craneControls();
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Collect cargo',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Drop cargo',exact:true})).toBeDisabled();
+  await nextRound();
+  await craneControls();
+  await page.getByRole('spinbutton',{name:'Destination X',exact:true}).fill('12');
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Move crane along cable',exact:true}).click();
+  await expect(page.getByText(/Core spent/)).toBeVisible();
+  await nextRound();
+  await craneControls();
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Drop cargo',exact:true}).click();
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Resolve Crush escapes',exact:true}).click();
+  await page.getByText('Fighters and statuses',{exact:true}).click();
+  await expect(page.getByText(/2 W · 0 Stress · pinned/)).toBeVisible();
+});
+
+test('saves deployment after a tie, a reroll and the winning crew’s zone choice', async ({page})=>{
+  const board=emptyBoard();
+  board.markers.push({id:'test-objective',name:'Control area',type:'objective',x:12,y:12,w:6,d:6,color:'#ff9867',notes:''});
+  await page.addInitScript(value=>{
+    if(!sessionStorage.getItem('settlements-deployment-fixture')){
+      sessionStorage.setItem('settlements-deployment-fixture','1');
+      sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(value));
+    }
+  },board);
+  await page.goto('/');
+  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByText('Game systems',{exact:true}).click();
+  await page.getByRole('button',{name:'Use Settlements'}).click();
+  await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+  await page.getByRole('button',{name:'Deploy on current board',exact:true}).click();
+  const order=page.getByRole('region',{name:'Settlements deployment order'});
+  await order.getByRole('textbox',{name:'Manual dice (2)',exact:true}).fill('11 11');
+  await order.getByRole('button',{name:'Roll for deployment'}).click();
+  await expect(order.getByText(/Tie, roll again/)).toBeVisible();
+  await order.getByRole('textbox',{name:'Manual dice (2)',exact:true}).fill('19 5');
+  await order.getByRole('button',{name:'Roll for deployment'}).click();
+  await order.getByRole('button',{name:'Choose North edge · 6″'}).click();
+  await expect(order.getByText('South Watch places the next fighter.')).toBeVisible();
+  await page.getByText('Setup files',{exact:true}).click();
+  await page.getByRole('button',{name:'Keep setup in session',exact:true}).click();
+  await page.reload();
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('button',{name:'Resume current setup'}).click();
+  await expect(order.getByText('South Watch places the next fighter.')).toBeVisible();
+});
+
+test('binds conveyor settings to a platform and restores them on reload', async ({page}) => {
+  const board=emptyBoard();
+  board.structures.push({...makeStructure(board,'platform',{x:8,y:8,w:4,d:8}),id:'test-platform',name:'Loading Deck'});
+  await page.addInitScript(value=>{
+    if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(value));
+  },board);
+  await page.goto('/');
+  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByText('Game systems',{exact:true}).click();
+  await page.getByRole('button',{name:'Use Settlements'}).click();
+  await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
+  const openProfile=async()=>{
+    await page.getByRole('button',{name:'Toggle Structures panel'}).click();
+    await page.getByText(/Settlements · Terrain profiles/).click();
+    await page.getByRole('combobox',{name:'Profile',exact:true}).selectOption('V2-195');
+    await page.getByRole('combobox',{name:'Board object',exact:true}).selectOption('test-platform');
+  };
+  await openProfile();
+  await page.getByRole('button',{name:'Attach profile'}).click();
+  await expect(page.getByRole('combobox',{name:'Belt axis',exact:true})).toHaveValue('y');
+  await page.getByRole('combobox',{name:'High belt end',exact:true}).selectOption('crush');
+  const depth=page.getByRole('spinbutton',{name:'High Crush zone depth'});
+  await depth.fill('1.5');
+  await depth.press('Tab');
+  await page.reload();
+  await openProfile();
+  await expect(page.getByRole('combobox',{name:'High belt end',exact:true})).toHaveValue('crush');
+  await expect(depth).toHaveValue('1.5');
+});
+
+test('chooses a marked escape end after operating an occupied bridge', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByText('Game systems',{exact:true}).click();
+  await page.getByRole('button',{name:'Use Settlements'}).click();
+  await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
+  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('retractable-bridge');
+  await page.getByRole('button',{name:'Start mechanic test'}).click();
+  await page.getByLabel('Manual dice (2)').fill('19 5');
+  await page.getByRole('button',{name:'Resolve initiative'}).click();
+  await page.getByRole('button',{name:'North Watch first'}).click();
+  await page.getByRole('button',{name:'Activate Mara'}).click();
+  await page.getByText('Operate terrain',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Terrain feature'}).selectOption('drill-retractable');
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Use physical control'}).click();
+  await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Resolve escape tests'}).click();
+  await page.getByRole('combobox',{name:'Safe end for Mara',exact:true}).selectOption('drill-escape-east');
+  await page.getByRole('button',{name:'Finish retraction'}).click();
+  await expect(page.getByText(/Move available · Core spent/)).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Escape the retracting surface'})).toHaveCount(0);
 });

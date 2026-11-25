@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { HOLD_THE_BLOCK, SETTLEMENTS_DRILLS } from '../simulation/settlementsFixtures';
 import { BATCH_FIXTURES, SETTLEMENTS_POLICY, type SettlementsBatchResult } from '../simulation/settlementsBatch';
+import { settlementsCoverage } from '../simulation/settlementsCoverage';
 import type { RulesPack } from '../simulation/rulesPacks';
 import type { SettlementsBattle, SettlementsVariant } from '../simulation/settlementsBattle';
 import { useSettlementsBattle } from '../state/settlementsBattle';
@@ -35,10 +36,14 @@ export default function SettlementsBatchPanel({ pack }: {pack: RulesPack}) {
     worker.current.onerror = event => {setError(event.message || 'The batch worker failed.');cancel();};
     worker.current.postMessage({pack,fixture,seeds,compareOffhand});
   }
-  function download() {
-    const value = {schema:'nexus.settlements_batch',version:1,packRevision:pack.revision,sourceHash:pack.sourceHash,policy:SETTLEMENTS_POLICY,...manifest,total,results:rows,sample:samples[0],samples};
+  function download(value:unknown,name:string) {
     const url = URL.createObjectURL(new Blob([JSON.stringify(value)],{type:'application/json'}));
-    const link = document.createElement('a');link.href=url;link.download='settlements-experiment.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const link = document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function exportResults() {
+    const value={schema:'nexus.settlements_batch',version:2,packRevision:pack.revision,sourceHash:pack.sourceHash,policy:SETTLEMENTS_POLICY,
+      qualification:'diagnostic',...manifest,total,results:rows,sample:samples[0],samples};
+    download(value,'settlements-experiment.json');
   }
   return <details><summary>Repeatable experiments</summary>
     <p className="hint">Diagnostic policy using the guided rules. Each seed crosses both board sides and both first activators. Failed and interrupted runs stay visible.</p>
@@ -49,10 +54,13 @@ export default function SettlementsBatchPanel({ pack }: {pack: RulesPack}) {
     {total > 0 && <p role="status">{rows.length}/{total} recorded · {complete.length} finished · {failed.length} failed</p>}
     {[...new Set(complete.map(row=>row.variant))].map(variant=>{
       const group=complete.filter(row=>row.variant===variant);
-      return <div key={variant}><b>{variantName(variant)}</b>{[...new Set(group.map(row=>row.winner))].map(winner=><p key={winner??'draw'} className="hint">{winner??'Draw'} · {group.filter(row=>row.winner===winner).length} of {group.length} finished</p>)}</div>;
+      return <div key={variant}><b>{variantName(variant)}</b>{[...new Set(group.map(row=>row.winner))].map(winner=><p key={winner??'draw'} className="hint">{winner??'Draw'} · {group.filter(row=>row.winner===winner).length} of {group.length} finished</p>)}
+        <p className="hint">{group.reduce((total,row)=>total+row.attacks,0)} attacks · {group.reduce((total,row)=>total+row.reactions.fired,0)} of {group.reduce((total,row)=>total+row.reactions.opportunities,0)} reaction choices fired</p>
+      </div>;
     })}
     {failed.length > 0 && <details><summary>Failed cases</summary>{failed.map(row=><p key={`${row.seed}/${row.swapped}/${row.first}/${row.variant}`}>{row.seed} · {row.first} · {variantName(row.variant)} · {row.error}</p>)}</details>}
-    <div className="button-pair"><Action disabled={running||!rows.length} onClick={download}>Export results and sample</Action>
+    <div className="button-pair"><Action disabled={running||!rows.length} onClick={exportResults}>Export results and sample</Action>
+      <Action disabled={running} onClick={()=>download(settlementsCoverage(pack,rows),'settlements-rule-coverage.json')}>Export rule coverage</Action>
       {samples.map(sample=><Action key={sample.variant} disabled={running} onClick={()=>useSettlementsBattle.getState().restore(JSON.stringify(sample))}>{samples.length>1?`Open ${variantName(sample.variant)} journal`:'Open sample journal'}</Action>)}
     </div>
     <FormError message={error}/>

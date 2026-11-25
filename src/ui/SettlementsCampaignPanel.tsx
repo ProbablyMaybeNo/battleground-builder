@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { advanceCampaignMember, advanceCampaignPhase, applyDebrief, campaignAssignWorker, campaignBuild, campaignDebrief, campaignEquip, campaignLibrary,
-  campaignPower, campaignPurchase, campaignRecruit, readCampaign, recordAftermath, saveCampaign, STARTING_SETTLEMENT_ASSETS,type SettlementCampaign } from '../simulation/settlementsCampaign';
+  campaignPower, campaignPurchase, campaignRecruit, campaignStashUsage, readCampaign, recordAftermath, saveCampaign, STARTING_SETTLEMENT_ASSETS,type SettlementCampaign } from '../simulation/settlementsCampaign';
 import type { RulesPack } from '../simulation/rulesPacks';
 import type { SettlementsBattle } from '../simulation/settlementsBattle';
 import { SETTLEMENTS_STATS,type SettlementsStat } from '../simulation/settlementsContent';
@@ -20,10 +20,14 @@ export default function SettlementsCampaignPanel({pack,battle,seed=42}:{pack:Rul
   const [skill,setSkill]=useState(''),[item,setItem]=useState(''),[note,setNote]=useState('');
   const [rating,setRating]=useState(750),[error,setError]=useState(''),[message,setMessage]=useState('');
   const [selection,setSelection]=useState<string[]|null>(null);
-  const [structure,setStructure]=useState({name:'',ruling:'',cost:0,housing:0,output:0,demand:0});
+  const [structure,setStructure]=useState({name:'',ruling:'',cost:0,housing:0,output:0,demand:0,stashSlots:0,workerSlots:0});
+  const [workerStat,setWorkerStat]=useState<SettlementsStat|''>('');
+  const [workerMinimum,setWorkerMinimum]=useState(0);
+  const [workplace,setWorkplace]=useState('');
   const [recruit,setRecruit]=useState({name:'',grade:'V2-030',stats:Object.fromEntries(SETTLEMENTS_STATS.map(stat=>[stat,0])),selections:[] as string[]});
   const crew=campaign?.crews[side];
   const member=crew?.members.find(item=>item.profile.id===memberId)??crew?.members[0];
+  const storage=crew?campaignStashUsage(crew,pack):null;
   const debrief=battle?.phase==='finished'?campaignDebrief(battle):null;
   function update(create:()=>SettlementCampaign) {
     try{const next=create();saveCampaign(pack,next);setCampaign(next);setError('');setMessage('Campaign updated.');}
@@ -39,6 +43,7 @@ export default function SettlementsCampaignPanel({pack,battle,seed=42}:{pack:Rul
       <h3>Settlement Round {campaign.round} · {campaign.phase}</h3>
       <label className="field"><span>Crew record</span><select value={side} onChange={e=>{setSide(Number(e.target.value));setMemberId('');}}>{campaign.crews.map((item,index)=><option key={item.id} value={index}>{item.name}</option>)}</select></label>
       <p>{crew.credits} Credits · {crew.materials} Materials · {crew.xp} shared XP</p>
+      {storage&&<p className="hint">Stash · {storage.used} of {storage.capacity} storage slots used</p>}
       <p className="hint">{STARTING_SETTLEMENT_ASSETS.join(' · ')}</p>
       <label className="field"><span>Inhabitant</span><select value={member?.profile.id??''} onChange={e=>setMemberId(e.target.value)}>{crew.members.map(item=><option key={item.profile.id} value={item.profile.id}>{item.profile.name} · {item.availability}{item.worker?' · assigned':''}</option>)}</select></label>
       {member?.injury&&<p className="hint">Recorded aftermath · {member.injury}</p>}
@@ -51,8 +56,10 @@ export default function SettlementsCampaignPanel({pack,battle,seed=42}:{pack:Rul
         <p className="hint">Provide the table-approved profile and cost. Settlement structure costs and services are still open in the source rules.</p>
         <TextField label="Structure name" value={structure.name} onChange={name=>setStructure({...structure,name})}/>
         <TextField label="Profile source or ruling" value={structure.ruling} onChange={ruling=>setStructure({...structure,ruling})}/>
-        <div className="field-grid">{[['cost','Material cost'],['housing','Housing capacity'],['output','Power provided'],['demand','Power required']].map(([key,label])=><NumberField key={key} label={label} value={structure[key as 'cost'|'housing'|'output'|'demand']} max={500} onChange={value=>setStructure({...structure,[key]:value})}/>)}</div>
-        <Action disabled={!structure.name||!structure.ruling} onClick={()=>update(()=>campaignBuild(campaign,crew.id,structure))}>Spend Materials and record structure</Action>
+        <div className="field-grid">{([['cost','Material cost'],['housing','Housing capacity'],['output','Power provided'],['demand','Power required'],['stashSlots','Added stash slots'],['workerSlots','Worker positions']] as const).map(([key,label])=><NumberField key={key} label={label} value={structure[key]} max={500} onChange={value=>setStructure({...structure,[key]:value})}/>)}</div>
+        {structure.workerSlots>0&&<><label className="field"><span>Required worker Stat</span><select value={workerStat} onChange={event=>setWorkerStat(event.target.value as SettlementsStat|'')}><option value="">Any</option>{SETTLEMENTS_STATS.map(stat=><option key={stat} value={stat}>{stat.toUpperCase()}</option>)}</select></label>
+          {workerStat&&<NumberField label="Minimum worker Stat" value={workerMinimum} max={6} onChange={setWorkerMinimum}/>}</>}
+        <Action disabled={!structure.name||!structure.ruling} onClick={()=>update(()=>campaignBuild(campaign,crew.id,{...structure,...(structure.workerSlots&&workerStat?{workerRequirement:{stat:workerStat,minimum:workerMinimum}}:{})}))}>Spend Materials and record structure</Action>
       </details>}
       {campaign.phase==='recruit'&&<details><summary>Recruit inhabitant</summary>
         <TextField label="Recruit name" value={recruit.name} onChange={name=>setRecruit({...recruit,name})}/>
@@ -65,13 +72,16 @@ export default function SettlementsCampaignPanel({pack,battle,seed=42}:{pack:Rul
         <label className="field"><span>Advance Stat</span><select value={stat} onChange={e=>{setStat(e.target.value as SettlementsStat);setSkill('');}}>{SETTLEMENTS_STATS.map(stat=><option key={stat} value={stat}>{stat.toUpperCase()} · {member.profile.stats[stat]}</option>)}</select></label>
         {(member.profile.stats[stat]+1)%2===0&&<label className="field"><span>Unlocked skill</span><select value={skill} onChange={e=>setSkill(e.target.value)}><option value="">Choose</option>{pack.cards.filter(card=>card.kind==='Skill'&&card.profile.stat===stat.toUpperCase()).map(card=><option key={card.id} value={card.id}>{card.name}</option>)}</select></label>}
         <Action disabled={crew.xp<10} onClick={()=>update(()=>advanceCampaignMember(campaign,pack,crew.id,member.profile.id,stat,skill))}>Spend 10 XP</Action>
-        <Action disabled={member.availability!=='available'} onClick={()=>update(()=>campaignAssignWorker(campaign,crew.id,member.profile.id,!member.worker))}>{member.worker?'Release worker':'Assign worker for next battle'}</Action>
+        {crew.buildings?.some(building=>building.powered&&building.workerSlots)&&!member.worker&&<label className="field"><span>Workplace</span><select value={workplace} onChange={event=>setWorkplace(event.target.value)}>
+          <option value="">Choose a structure</option>{crew.buildings.map((building,index)=>building.powered&&building.workerSlots?<option key={index} value={index}>{building.name} · {crew.members.filter(item=>item.worker&&item.workplace===index).length}/{building.workerSlots} assigned</option>:null)}
+        </select></label>}
+        {(member.worker||workplace!=='')&&<Action disabled={member.availability!=='available'} onClick={()=>update(()=>campaignAssignWorker(campaign,crew.id,member.profile.id,!member.worker,Number(workplace)))}>{member.worker?'Release worker':'Assign worker for next battle'}</Action>}
         <label className="field"><span>Basic trader</span><select value={item} onChange={e=>setItem(e.target.value)}><option value="">Choose</option>{pack.cards.filter(card=>card.profile.access==='Basic'&&typeof card.profile.credits==='number'&&['Equipment','Armour','Weapon'].includes(card.kind)).map(card=><option key={card.id} value={card.id}>{card.name} · {String(card.profile.credits)} Cr</option>)}</select></label>
         <Action disabled={!item} onClick={()=>update(()=>campaignPurchase(campaign,pack,crew.id,item))}>Purchase into stash</Action>
         {crew.buildings?.map((structure,index)=><div className="property-line" key={`${structure.name}-${index}`}><span>{structure.name} · {structure.powered?'active':'unpowered'}</span>{structure.demand>0&&<Action onClick={()=>update(()=>campaignPower(campaign,crew.id,index))}>{structure.powered?'Unassign Power':'Assign Power'}</Action>}</div>)}
       </>}
       {campaign.phase==='prepare'&&member&&<details><summary>Stash and equipment</summary>
-        <label className="field"><span>Stash item</span><select value={item} onChange={e=>setItem(e.target.value)}><option value="">Choose</option>{Object.entries(crew.stash).filter(([,quantity])=>quantity>0).map(([id,quantity])=><option key={id} value={id.slice('settlements:'.length)}>{pack.cards.find(card=>`settlements:${card.id}`===id)?.name} · {quantity} owned</option>)}</select></label>
+        <label className="field"><span>Stash item</span><select value={item} onChange={e=>setItem(e.target.value)}><option value="">Choose</option>{Object.entries(crew.stash).filter(([id,quantity])=>quantity>0&&pack.cards.some(card=>`settlements:${card.id}`===id&&['Equipment','Weapon','Armour','Deployable'].includes(card.kind))).map(([id,quantity])=><option key={id} value={id.slice('settlements:'.length)}>{pack.cards.find(card=>`settlements:${card.id}`===id)?.name} · {quantity} owned</option>)}</select></label>
         <div className="button-pair"><Action disabled={!item} onClick={()=>update(()=>campaignEquip(campaign,pack,crew.id,member.profile.id,item))}>Issue equipment</Action><Action disabled={!item} onClick={()=>update(()=>campaignEquip(campaign,pack,crew.id,member.profile.id,item,true))}>Return equipment</Action></div>
       </details>}
       {campaign.phase==='prepare'&&!battle&&<><NumberField label="Agreed next Crew Rating" min={1} max={10000} value={rating} onChange={setRating}/>

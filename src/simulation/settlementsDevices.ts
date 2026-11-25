@@ -22,7 +22,7 @@ export interface BattleDevice {
 
 export const DEVICE_PLACEMENT:Record<string,number> = {'V2-212':3,'V2-213':2,'V2-551':6};
 export const DEVICE_PASSIVE = new Set(['V2-213','V2-550']);
-export const DEVICE_GUIDED = new Set([...DEVICE_PASSIVE,'V2-212','V2-551','V2-544','V2-546','V2-548']);
+export const DEVICE_GUIDED = new Set([...DEVICE_PASSIVE,'V2-212','V2-551','V2-544','V2-546','V2-547','V2-548']);
 export const isAerial = (card:RulesCard) => card.profile.device_type === 'Aerial drone';
 export const isDrone = (card:RulesCard) => ['Aerial drone','Ground drone'].includes(String(card.profile.device_type));
 

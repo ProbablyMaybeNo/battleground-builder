@@ -1,14 +1,19 @@
 import { validateBattleSetup, type BattleSetup, type DeployedUnit, type UnitPosition } from './deployment';
-import { footprintDistance, footprintOverlapsStructure } from './footprint';
+import { footprintBounds, footprintDistance, footprintOverlapsStructure } from './footprint';
 import { checkMovementPath, positionErrors, previewMovement } from './movement';
 import { defaultSpatialConfig } from './spatialGeometry';
 import { queryVisibility, type VisibilityRay } from './visibility';
 import { parseRulesPack, type RulesPack } from './rulesPacks';
 import { settlementsId, weaponProfile, type WeaponProfile } from './settlementsContent';
-import { boardFeature, hatchEnds, inContact, JUNCTION_BOX, lit, operateTerrain, SERVICE_HATCH, setTerrainMarkerActive, terrainControls, terrainForMovement, terrainPosition } from './settlementsTerrain';
+import { boardFeature, COMPACTOR, CONVEYOR, CRANE, hatchEnds, inContact, JUNCTION_BOX, lit, operateTerrain, RETRACTABLE, SERVICE_HATCH, setTerrainMarkerActive, terrainControls, terrainForMovement, terrainPosition, type MachineryHazard } from './settlementsTerrain';
+import { planConveyor, type ConveyorOperation } from './settlementsConveyor';
+import { planRetraction, retractedSpatial, type RetractionPlan } from './settlementsRetraction';
+import { planCompactor, planCrane, type CraneOperation, type MachinePlan } from './settlementsMachines';
+import { CLIMBING_GEAR, climbingLink, FOLDING_BARRICADE, foldingBarricade } from './settlementsFieldTools';
 import { AREA_EQUIPMENT, blastTargets, smokeOnLine, templateTargets, terrainRay, type SmokeScreen } from './settlementsArea';
 import { createDevice, DEVICE_PLACEMENT, isAerial, isDrone, type BattleDevice } from './settlementsDevices';
 import { settlementsOpposed, settlementsTest } from './settlementsChecks';
+import { WORKSHOP_BREAKTHROUGH, WORKSHOP_CONTROL } from './settlementsFixtures';
 export { settlementsTest } from './settlementsChecks';
 
 type Morale = 'broken' | 'bolting' | 'bugging-out';
@@ -52,6 +57,13 @@ export interface FighterState {
   auras: string[];
   toughness: boolean;
   taunt: number;
+  coordinationQueued?: true;
+  coordination?: 'extra-move' | 'spent';
+  motivateQueued?: true;
+  motivate?: 'active' | 'repeated';
+  extraCore?: true;
+  plannedRangedId?: string;
+  fieldTools?: Record<string,number>;
   weapons: WeaponInstance[];
   supplies: Record<string, number>;
 }
@@ -67,17 +79,33 @@ interface Attack {
   selfStress?: number;
   phantom?: boolean;
   thrown?: WeaponInstance;
+  riposte?: true;
+  furyStep?: 1|2;
+  aboutToBreak?: true;
+  area?: {ownerId:string; effect:'injury'|'stun'|'gas'|'fire'; piercing:boolean};
 }
+type AreaDeclaration = {type:'area'; point:UnitPosition; itemId:string; targetId?:string; dice?:number[]; scatterAngle?:number};
 type Continuation = 'begin' | 'end' | 'exchange' | 'charge';
 interface Charge {targetId: string; weaponIds: string[]; defenceId?: string}
 type AfterAttack = {endActivation?: boolean; charge?: Charge};
+type EyesAward = {sourceId:string; defeatedId:string};
+type MachineryDecision = {kind:'machinery'; ownerId:string; stage:'escape'|'injury'; hazards:MachineryHazard[]; escaped:string[]};
+type RetractionDecision = {kind:'retraction'; plan:RetractionPlan; escaped:string[]|null};
 type Pending =
-  | {kind: 'reaction'; triggeringId: string; candidates: string[]; then: Continuation; attacks: Attack[]; charge?: Charge}
+  | {kind: 'reaction'; triggeringId: string; candidates: string[]; then: Continuation; attacks: Attack[]; charge?: Charge; area?:AreaDeclaration}
+  | {kind:'areaRoll'; actorId:string; declaration:AreaDeclaration; attacks:Attack[]}
+  | {kind:'planningAhead'; actorId:string}
+  | {kind:'deviceAttack'; actorId:string; deviceId:string; weaponId:string; stage:'hit'|'injury'; count:number; modifier:number}
+  | {kind:'riposte'; actorId:string; targetId:string; after:AfterAttack}
+  | {kind:'bladeFury'; actorId:string; targets:string[]; step:1|2; after:AfterAttack}
+  | {kind:'shadows'; candidates:string[]; after:AfterAttack}
   | {kind: 'charge'; charge: Charge}
   | {kind: 'grappleEscape'; actorId: string; holderId: string}
   | {kind: 'areaInjury'; ownerId: string; targetIds: string[]; damage: number; piercing: boolean}
   | {kind: 'fall'; actorId:string; height:number; destination:UnitPosition}
-  | {kind: 'collision'; actorId:string; ownerId:string}
+  | MachineryDecision
+  | RetractionDecision
+  | ({kind: 'collision'; actorId:string; ownerId:string} & AfterAttack)
   | {kind: 'cleave'; actorId:string; targets:string[]; weapon:string}
   | ({kind: 'hit'; attacks: Attack[]} & AfterAttack)
   | ({kind: 'reroll'; attacks: Attack[]; eligible: {attack: number; die: number}[]} & AfterAttack)
@@ -109,6 +137,10 @@ export interface SettlementsBattle {
   firstTeam: string | null;
   turn: string | null;
   actorId: string | null;
+  followActivationId?: string;
+  eyesPeeled?: {awards:EyesAward[]; after?:AfterAttack};
+  eyesPeeledQueued?: EyesAward[];
+  forcedBreak?: {actorId:string; after:AfterAttack};
   moraleQueue: {id: string; rally: boolean}[];
   fighters: Record<string, FighterState>;
   scores: Record<string, number>;
@@ -136,11 +168,21 @@ export type SettlementsCommand =
   | {type: 'initiative'; dice?: number[]}
   | {type: 'chooseFirst'; teamId: string}
   | {type: 'activate'; actorId: string}
-  | {type: 'endActivation'}
+  | {type: 'endActivation'; followId?:string}
+  | {type: 'eyesAlert'; recipientId:string}
+  | {type:'selectRanged'; weaponId:string}
+  | {type:'convertMotivatedMove'}
+  | {type:'attackDevice'; deviceId:string; weaponId:string; mode:'shoot'|'fight'}
+  | {type:'deviceAttackDice'; dice?:number[]}
+  | {type:'breakthroughExit'}
+  | {type:'riposte'; weaponIds?:string[]; defenceId?:string}
+  | {type:'bladeFury'; targetId?:string; weaponIds?:string[]; defenceId?:string; destination?:UnitPosition}
+  | {type:'shadows'; destination?:UnitPosition; observerId?:string}
+  | {type:'forcedBreak'; dice?:number[]}
   | {type: 'move'; mode: 'move' | 'sprint' | 'sneak'; destination: UnitPosition; facing?: number; reloadId?:string}
   | {type: 'pivot'; facing: number}
   | {type: 'aim' | 'alert' | 'recover' | 'hide'}
-  | {type: 'attack'; kind: 'shoot' | 'fight'; targetId: string; weaponIds: string[]; defenceId?: string; rage?:number; implode?:number}
+  | {type: 'attack'; kind: 'shoot' | 'fight'; targetId: string; weaponIds: string[]; defenceId?: string; rage?:number; implode?:number; interceptionDie?:number}
   | {type: 'shove'; targetId: string; dice?: number[]}
   | {type: 'grapple'; targetId: string; dice?: number[]}
   | {type: 'escapeGrapple'; dice?: number[]}
@@ -148,15 +190,22 @@ export type SettlementsCommand =
   | {type: 'throwFighter'; direction?: number; dice?: number[]}
   | ({type: 'charge'} & Charge)
   | {type: 'chargeMove'; destination: UnitPosition; dice?: number[]}
-  | {type: 'area'; point: UnitPosition; itemId: string; dice?: number[]; scatterAngle?: number}
+  | AreaDeclaration
+  | {type:'areaRoll'; dice?:number[]}
   | {type: 'areaInjury'; dice?: number[]}
   | {type: 'traverse'; mode:'climb'|'jump'|'drop'; destination:UnitPosition; dice?:number[]}
+  | {type: 'deployBarricade'; start:UnitPosition; end:UnitPosition}
+  | {type: 'deployLadder'; destination:UnitPosition}
   | {type: 'fallDice'; dice?:number[]}
-  | {type: 'collisionInjury'; damage:number; dice?:number[]}
+  | {type: 'machineryDice'; dice?:number[]}
+  | {type: 'retractionDice'; dice?:number[]}
+  | {type: 'retractionExits'; exits:Record<string,string>}
+  | {type: 'collisionInjury'; dice?:number[]}
   | {type: 'cleave'; targetId?:string; defenceId?:string}
   | {type: 'breach'; doorId:string; weaponId?:string; charge?:boolean; dice?:number[]}
-  | {type: 'reaction'; weaponId?: string}
+  | {type: 'reaction'; weaponId?: string; watchOut?:{providerId:string;resource:'core'|'alert'}; interceptionDie?:number}
   | {type: 'dive'; destination: UnitPosition; dice?: number[]}
+  | {type:'reactionMove'; destination:UnitPosition}
   | {type: 'hitDice'; dice?: number[]}
   | {type: 'reroll'; choices: {attack: number; die: number}[]; dice?: number[]}
   | {type: 'bash'; die:number; dice?:number[]}
@@ -178,7 +227,7 @@ export type SettlementsCommand =
   | {type: 'reload'; weaponId: string}
   | {type: 'order'; issuerId: string; targetId: string}
   | {type: 'flight'; destination: UnitPosition}
-  | {type: 'interact'; featureId: string; terminalId?: string; dice?: number[]; destination?:UnitPosition; free?:boolean}
+  | {type: 'interact'; featureId: string; terminalId?: string; dice?: number[]; destination?:UnitPosition; free?:boolean; conveyor?:ConveyorOperation; crane?:CraneOperation}
   | {type: 'hatchTravel'; featureId: string}
   | {type: 'deployDevices'; ownerId: string; positions: UnitPosition[]; dice?: number[]; liveToken?: number}
   | {type: 'device'; id: string; operation:'disarm'|'repair'|'power-up'|'observe'; dice?: number[]; repairPack?: boolean}
@@ -189,6 +238,7 @@ export type SettlementsCommand =
 const EPS = 1e-5;
 const UNARMED = 'V2-283';
 const INCAPACITATE:WeaponProfile={id:'V2-325',name:'Incapacitate',range:6,dice:1,damage:0,hands:0,slots:0,keywords:[]};
+const AREA_IMPACT:WeaponProfile={id:'V2-248',name:'Area impact',range:0,dice:1,damage:1,hands:0,slots:0,keywords:[]};
 const tag = (weapon: WeaponProfile, id: string) => weapon.keywords.find(keyword => keyword.id === id);
 const span = (a: UnitPosition, b: UnitPosition) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const engagedDistance = 1;
@@ -239,13 +289,18 @@ function gap(a: DeployedUnit, b: DeployedUnit): number {
   return Math.hypot(footprintDistance(spec(a), a.position.x, a.position.y, spec(b), b.position.x, b.position.y), a.position.z - b.position.z);
 }
 
+function distanceToBoardEdge(battle:SettlementsBattle,unit:DeployedUnit,point:UnitPosition) {
+  const shape=footprintBounds(spec(unit)),board=battle.setup.board;
+  return Math.min(point.x+shape.minX,point.y+shape.minY,board.width-point.x-shape.maxX,board.depth-point.y-shape.maxY);
+}
+
 function forward(a: DeployedUnit, b: DeployedUnit) {
   if (!a.position || !b.position) return false;
   const angle = (a.facing ?? 0) * Math.PI / 180;
   return (b.position.x - a.position.x) * Math.sin(angle) + (b.position.y - a.position.y) * Math.cos(angle) >= -EPS;
 }
 
-function bodyBlocks(unit: DeployedUnit, ray: VisibilityRay) {
+function bodyBlocks(unit: Pick<DeployedUnit,'position'|'silhouette'|'baseDiameter'>, ray: VisibilityRay) {
   const position = unit.position!;
   const dx = ray.to.x - ray.from.x, dy = ray.to.y - ray.from.y, dz = ray.to.z - ray.from.z;
   const t = ((position.x - ray.from.x) * dx + (position.y - ray.from.y) * dy) / (dx * dx + dy * dy || 1);
@@ -255,7 +310,7 @@ function bodyBlocks(unit: DeployedUnit, ray: VisibilityRay) {
     Math.hypot(position.x - ray.from.x - dx * t, position.y - ray.from.y - dy * t) < unit.baseDiameter / 2 - EPS;
 }
 
-function sight(battle: SettlementsBattle, actor: DeployedUnit, target: DeployedUnit, ignoreBodies=false, ignoreUnitId?:string) {
+function sight(battle: SettlementsBattle, actor: DeployedUnit, target: DeployedUnit, ignoreBodies=false, ignoreUnitId?:string, screeningIds:string[] = []) {
   if (!actor.position || !target.position || !forward(actor, target)) return { visible: false, cover: 0 };
   const smoke = smokeOnLine(ability(actor,'V2-264') ? [] : [...battle.smoke,...battle.devices.filter(device=>device.ownerId==='V2-213'&&device.state==='active').map(device=>({id:device.id,x:device.position.x,y:device.position.y,diameter:3,expires:Infinity}))], actor.position, target.position);
   if (smoke.blocked) return { visible: false, cover: 0 };
@@ -263,11 +318,15 @@ function sight(battle: SettlementsBattle, actor: DeployedUnit, target: DeployedU
   const flat = targetState.health === 'pinned' || targetState.health === 'down';
   const setup = { ...battle.setup, units: battle.setup.units.map(unit => unit.id === target.id ? { ...target, silhouette: flat ? .08 : target.silhouette } : unit) };
   const result = queryVisibility(setup, setup.spatial ?? defaultSpatialConfig(setup.board), actor.id, target.id,
-    { range: 240, origin: 'base', target: 'silhouette' });
-  const blockers = ignoreBodies?[]:setup.units.filter(unit => unit.id !== actor.id && unit.id !== target.id && unit.id !== ignoreUnitId && unit.position &&
+    { range: 240, origin: 'base', target: 'silhouette',heavyCoverIds:setup.board.structures.filter(structure=>
+      structure.rules?.systemId==='settlements'&&structure.rules.cardId===FOLDING_BARRICADE).map(structure=>structure.id) });
+  const blockers = ignoreBodies?[]:setup.units.filter(unit => unit.id !== actor.id && unit.id !== target.id && unit.id !== ignoreUnitId && !screeningIds.includes(unit.id) && unit.position &&
     stateOf(battle, unit.id).health === 'standing');
-  const clear = result.rays.filter(ray => ray.clear && !blockers.some(unit => bodyBlocks(unit, ray))).length;
-  return { visible: clear > 0, cover: Math.max(smoke.cover ? .5 : 0, result.cover, 1 - clear / result.rays.length) };
+  const shields=battle.devices.filter(device=>device.ownerId==='V2-547'&&device.teamId!==actor.teamId&&device.state==='active')
+    .map(device=>({position:device.position,silhouette:2,baseDiameter:40/25.4}));
+  const screened=(ray:VisibilityRay)=>shields.some(unit=>bodyBlocks(unit,ray));
+  const clear = result.rays.filter(ray => ray.clear && !screened(ray)&&!blockers.some(unit => bodyBlocks(unit, ray))).length;
+  return { visible: clear > 0, cover: Math.max(smoke.cover||result.rays.some(screened) ? .5 : 0, result.cover, 1 - clear / result.rays.length) };
 }
 
 function enemies(battle: SettlementsBattle, unit: DeployedUnit, includeDown = false) {
@@ -275,26 +334,46 @@ function enemies(battle: SettlementsBattle, unit: DeployedUnit, includeDown = fa
     (conscious(stateOf(battle, other.id)) || (includeDown && stateOf(battle, other.id).health === 'down')));
 }
 
-function engaged(battle: SettlementsBattle, unit: DeployedUnit) {
-  const restrained=stateOf(battle,unit.id).entangledBy;
-  return enemies(battle, unit).some(other => other.id!==stateOf(battle,unit.id).holding && unit.position?.z === other.position?.z && gap(unit, other) <=
-    (restrained===other.id||wieldsReach(battle,unit)&&wieldsReach(battle,other)?3:engagedDistance) + EPS &&
-    (sight(battle, unit, other).visible || sight(battle, other, unit).visible));
+function engagementReach(battle:SettlementsBattle,unit:DeployedUnit,other:DeployedUnit){
+  if(stateOf(battle,unit.id).holding===other.id)return 0;
+  if(stateOf(battle,unit.id).entangledBy===other.id)return 3;
+  if(stateOf(battle,other.id).entangledBy===unit.id)return 0;
+  return wieldsReach(battle,unit)&&wieldsReach(battle,other)?3:engagedDistance;
 }
 
-function grappleIntercepts(battle:SettlementsBattle,actor:DeployedUnit,target:DeployedUnit) {
+function engaged(battle: SettlementsBattle, unit: DeployedUnit) {
+  return enemies(battle,unit).some(other=>{
+    const reach=engagementReach(battle,unit,other);
+    return reach>0&&unit.position?.z===other.position?.z&&gap(unit,other)<=reach+EPS&&
+      (stateOf(battle,unit.id).entangledBy===other.id||sight(battle,unit,other).visible||sight(battle,other,unit).visible);
+  });
+}
+
+function refreshEntanglements(battle:SettlementsBattle) {
+  for(const unit of battle.setup.units){
+    const state=stateOf(battle,unit.id);
+    if(!state.entangledBy)continue;
+    const source=battle.setup.units.find(other=>other.id===state.entangledBy);
+    if(!source||!conscious(state)||!conscious(stateOf(battle,source.id))||unit.position?.z!==source.position?.z||gap(unit,source)>3+EPS)
+      state.entangledBy=null;
+  }
+}
+
+function grappleScreens(battle:SettlementsBattle,actor:DeployedUnit,target:DeployedUnit) {
   const from={...actor.position!,z:actor.position!.z+Math.min(actor.silhouette,1.7)};
   const to={...target.position!,z:target.position!.z+(stateOf(battle,target.id).health==='standing'?Math.min(target.silhouette,1):.025)};
-  for(const holder of battle.setup.units){
+  return battle.setup.units.flatMap(holder=>{
     const captiveId=stateOf(battle,holder.id).holding;
-    if(!captiveId||holder.teamId===actor.teamId||target.teamId!==holder.teamId)continue;
-    if(target.id===holder.id||bodyBlocks(holder,{from,to,clear:true})||bodyBlocks(unitOf(battle,captiveId),{from,to,clear:true}))return true;
-  }
-  return false;
+    if(!captiveId||holder.teamId===actor.teamId||target.teamId!==holder.teamId)return [];
+    const direct=target.id===holder.id;
+    if(direct||bodyBlocks(holder,{from,to,clear:true})||bodyBlocks(unitOf(battle,captiveId),{from,to,clear:true}))return [{holderId:holder.id,captiveId,direct}];
+    return [];
+  });
 }
 
 function weapon(battle: SettlementsBattle, ownerId: string) {
   if(ownerId===INCAPACITATE.id)return INCAPACITATE;
+  if(ownerId===AREA_IMPACT.id)return AREA_IMPACT;
   const card = battle.pack.cards.find(card => card.id === ownerId);
   if (!card) throw Error(`Missing weapon ${ownerId}.`);
   return weaponProfile(card);
@@ -326,11 +405,26 @@ export function settlementsWeapons(battle: SettlementsBattle, id: string, mode: 
   const items = state.weapons.map(instance => ({ instance, profile: weapon(battle, instance.ownerId) }));
   const unit=unitOf(battle,id);
   const choices = items.filter(({ instance, profile }) => (!state.holding||profile.hands===1||ability(unit,'V2-309')&&!tag(profile,'V2-456'))&&
+    (typeof profile.range!=='number'||!state.plannedRangedId||state.plannedRangedId===instance.id)&&
     (mode === 'shoot' ? profile.range !== 'melee' : typeof profile.range !== 'number'||profile.hands===1&&ability(unit,'V2-554')) &&
     (mode === 'defend' ? typeof profile.dice === 'number' : canAttackWith(profile, instance)));
   const options = choices.map(({ instance, profile }) => ({ id: instance.id, name: profile.name }));
   if (mode !== 'shoot' && options.length === 0) options.push({ id: UNARMED, name: 'Unarmed' });
   return options;
+}
+
+export function settlementsRangedChoices(battle:SettlementsBattle,id:string) {
+  return stateOf(battle,id).weapons.filter(instance=>typeof weapon(battle,instance.ownerId).range==='number')
+    .map(instance=>({id:instance.id,name:weapon(battle,instance.ownerId).name,loaded:instance.loaded}));
+}
+
+export function settlementsAttackAvailable(state:FighterState) {
+  return !state.attacked||state.motivate==='active';
+}
+
+function recordAttack(state:FighterState) {
+  if(state.attacked&&state.motivate==='active')state.motivate='repeated';
+  state.attacked=true;
 }
 
 function reserveWeapon(battle: SettlementsBattle, unit: DeployedUnit, id: string) {
@@ -376,13 +470,14 @@ function attackPlan(battle: SettlementsBattle, actor: DeployedUnit, target: Depl
   const profiles = incapacitate?[INCAPACITATE]:ids.map(id => equipped(battle, actor, id).profile);
   if(!isMelee&&ids.length>1&&profiles.some(profile=>profile.range==='thrown'||tag(profile,'V2-585')))throw Error('Dual throws or multiple Impale shots need their own adjudicated resolution.');
   if(a.carrying&&(profiles.length!==1||profiles[0].hands!==1))throw Error('A carrying fighter can use one one-handed weapon.');
-  if(!isMelee&&grappleIntercepts(battle,actor,target))throw Error('Record this Grapple interception as a table ruling.');
   if((t.holding||t.heldBy)&&profiles.some(profile=>tag(profile,'V2-513')||tag(profile,'V2-568')))throw Error('Force moving a grappled pair requires a table ruling.');
   if (!incapacitate&&ids.some(id => !available.some(option => option.id === id))) throw Error('Choose a weapon that can execute this attack.');
   if (ids.length === 2 && (!isMelee && !ability(actor, 'V2-318') || profiles.some(profile => profile.hands !== 1 || profile.id === UNARMED))) throw Error('This pair is not legal for the selected attack.');
   if (profiles.some(profile => tag(profile, 'V2-573')) && battle.actorId===actor.id && a.moved) throw Error('Stationary cannot fire after moving this activation.');
   const distance = gap(actor, target);
-  const los = sight(battle, actor, target,profiles.some(profile=>tag(profile,'V2-585')),a.holding??undefined);
+  const screens=isMelee?[]:grappleScreens(battle,actor,target);
+  const los = sight(battle, actor, target,profiles.some(profile=>tag(profile,'V2-585')),a.holding??undefined,
+    screens.flatMap(screen=>[screen.holderId,screen.captiveId]));
   if (!los.visible) throw Error('The target is outside the forward arc or obscured.');
   const attackReach=profiles.every(profile=>tag(profile,'V2-512'))?3:engagedDistance;
   if (isMelee && (actor.position.z !== target.position.z || distance > (t.health === 'down' ? EPS : attackReach + EPS))) throw Error('Melee requires weapon reach on the same level, or contact for a Down target.');
@@ -444,6 +539,28 @@ function impaleTargets(battle:SettlementsBattle, actor:DeployedUnit,target:Deplo
   }).filter(item=>item!==null).sort((a,b)=>a.at-b.at).map(item=>item.unit);
 }
 
+function shootingPlans(battle:SettlementsBattle,actor:DeployedUnit,target:DeployedUnit,ids:string[],interceptionDie?:number) {
+  const secondary=ids.length===1&&ids[0]!==INCAPACITATE.id?impaleTargets(battle,actor,target,equipped(battle,actor,ids[0]).profile):[];
+  const plans=[target,...secondary].map(unit=>({unit,attack:attackPlan(battle,actor,unit,'shoot',ids,undefined,unit.id!==target.id),
+    screens:grappleScreens(battle,actor,unit)}));
+  let face:number|undefined;
+  for(const {unit,attack,screens} of plans){
+    const direct=screens.find(screen=>screen.direct);
+    if(!direct&&screens.length>1)throw Error('The shot crosses multiple Grapple pairs. Record the order at the table.');
+    const screen=direct??screens[0];
+    if(!screen)continue;
+    if(!direct&&face===undefined){
+      [face]=roll(battle,[6],interceptionDie===undefined?undefined:[interceptionDie]);
+      event(battle,`${fighterName(actor)} rolls ${face} for Grapple interception.`,['V2-308'],[face]);
+    }
+    if(direct||(face??6)<=3){
+      attack.targetId=screen.captiveId;
+      event(battle,`${fighterName(unitOf(battle,screen.captiveId))} shields ${fighterName(unit)} from the shot.`,['V2-308']);
+    }
+  }
+  return plans.map(plan=>plan.attack).filter((plan,index,all)=>all.findIndex(other=>other.targetId===plan.targetId)===index);
+}
+
 function throwInstance(battle:SettlementsBattle,unit:DeployedUnit,id:string,attack:Attack){
   const {instance,profile}=equipped(battle,unit,id);
   if(profile.range!=='thrown')return;
@@ -496,6 +613,86 @@ function defenseInjury(battle:SettlementsBattle,target:DeployedUnit){
   return Math.max(stateOf(battle,target.id).toughness?4:0,auraProvider(battle,target,'V2-344')?2:0);
 }
 
+export function settlementsEyesRecipients(battle:SettlementsBattle) {
+  const award=battle.eyesPeeled?.awards[0];
+  if(!award)return [];
+  const source=unitOf(battle,award.sourceId);
+  if(!source.position||!conscious(stateOf(battle,source.id)))return [];
+  return battle.setup.units.filter(unit=>unit.teamId===source.teamId&&unit.position&&conscious(stateOf(battle,unit.id))&&
+    !stateOf(battle,unit.id).holding&&!stateOf(battle,unit.id).heldBy&&
+    (unit.id===source.id||gap(source,unit)<=12+EPS&&sight(battle,source,unit).visible));
+}
+
+function afterExchange(battle:SettlementsBattle,after:AfterAttack,awards:EyesAward[] = []) {
+  for(const award of awards)if(conscious(stateOf(battle,award.sourceId)))(battle.eyesPeeledQueued??=[]).push(award);
+  if(battle.forcedBreak||battle.pending?.kind==='collision')return;
+  if(checkElimination(battle)||battle.pending)return;
+  if(after.endActivation||battle.actorId&&!conscious(stateOf(battle,battle.actorId)))nextActivation(battle);
+  else if(after.charge&&battle.actorId){
+    if(stateOf(battle,battle.actorId).health==='standing')battle.pending={kind:'charge',charge:after.charge};
+    else event(battle,'The reaction interrupted the Charge. Move and Core remain spent.',['V2-065','V2-082']);
+  }
+}
+
+function meleeFollowUp(battle:SettlementsBattle,attack:Attack,newlyDowned:boolean,hitCount:number,after:AfterAttack) {
+  if(attack.kind!=='fight'||battle.pending)return;
+  const actor=unitOf(battle,attack.actorId),defender=unitOf(battle,attack.targetId);
+  const state=stateOf(battle,actor.id);
+  if(newlyDowned&&ability(actor,'V2-530')&&state.health==='standing'&&!state.morale&&!state.holding&&!state.carrying&&
+    (attack.furyStep===1||attack.furyStep===undefined&&!state.usedSkills.includes('V2-530'))){
+    const step=attack.furyStep===1?2:1,range=step===1?6:3;
+    const targets=enemies(battle,actor).filter(enemy=>enemy.position?.z===actor.position?.z&&gap(actor,enemy)<=range+EPS);
+    if(targets.length)battle.pending={kind:'bladeFury',actorId:actor.id,targets:targets.map(enemy=>enemy.id),step,after};
+    if(battle.pending)return;
+  }
+  if(!hitCount&&!attack.riposte&&ability(defender,'V2-531')){
+    const defence=settlementsWeapons(battle,actor.id,'defend')[0]?.id;
+    const eligible=settlementsWeapons(battle,defender.id,'fight').some(item=>{
+      try{attackPlan(battle,defender,actor,'fight',[item.id],defence);return true;}catch{return false;}
+    });
+    if(eligible){battle.pending={kind:'riposte',actorId:defender.id,targetId:actor.id,after};return;}
+  }
+  offerShadows(battle,[actor.id,defender.id],after);
+}
+
+function offerShadows(battle:SettlementsBattle,participants:string[],after:AfterAttack) {
+  const candidates=participants.filter(id=>{
+    const unit=unitOf(battle,id),state=stateOf(battle,id);
+    return !!unit.position&&ability(unit,'V2-526')&&state.health==='standing'&&!state.morale&&!state.stunned&&state.fire===null&&
+      !state.holding&&!state.heldBy&&!state.carrying&&!state.capturedBy&&!state.usedSkills.includes('V2-526');
+  });
+  if(candidates.length)battle.pending={kind:'shadows',candidates,after};
+}
+
+function retreatToShadows(battle:SettlementsBattle,actor:DeployedUnit,observer:DeployedUnit,destination:UnitPosition) {
+  const origin=actor.position!;
+  if(!observer.position||observer.teamId===actor.teamId||origin.z!==destination.z)throw Error('Choose an enemy cover reference and a same-level destination.');
+  const route=measuredTravel(battle,actor,destination,6);
+  if(!route.legal||route.warnings.length||entersMineZone(battle,actor,route.path))throw Error('Choose a supported retreat route within 6 inches that avoids hazards.');
+  const other=enemies(battle,actor);
+  for(const enemy of other.filter(enemy=>enemy.position!.z===origin.z&&gap(actor,enemy)>1+EPS)){
+    if(route.path.slice(1).some((end,index)=>{
+      const start=route.path[index],dx=end.x-start.x,dy=end.y-start.y;
+      const along=Math.max(0,Math.min(1,((enemy.position!.x-start.x)*dx+(enemy.position!.y-start.y)*dy)/(dx*dx+dy*dy||1)));
+      const point={x:start.x+along*dx,y:start.y+along*dy,z:origin.z};
+      return gap({...actor,position:point},enemy)<1-EPS;
+    }))throw Error('The retreat cannot enter another engagement.');
+  }
+  actor.position=destination;
+  const setup=battle.setup,config=setup.spatial??defaultSpatialConfig(setup.board);
+  const cover=queryVisibility(setup,config,observer.id,actor.id,{range:240,origin:'base',target:'silhouette',
+    heavyCoverIds:setup.board.structures.filter(item=>item.rules?.cardId===FOLDING_BARRICADE).map(item=>item.id)});
+  const smoke=smokeOnLine(battle.smoke,observer.position,destination);
+  if(cover.visible&&cover.cover<.5&&!smoke.cover&&!smoke.blocked)throw Error('End in or behind Heavy cover from the selected enemy.');
+  if(other.some(enemy=>stateOf(battle,enemy.id).alert&&sight(battle,enemy,actor).visible))throw Error('An ALERT enemy can see that destination.');
+  const state=stateOf(battle,actor.id),previous=route.path.at(-2);
+  if(previous&&span(previous,destination)>EPS)actor.facing=(Math.atan2(destination.x-previous.x,destination.y-previous.y)*180/Math.PI+360)%360;
+  state.moved=true;state.alert=false;state.usedSkills.push('V2-526');
+  state.hidden=!lit(battle,destination)&&!battle.marks.some(mark=>mark.targetId===actor.id)&&!other.some(enemy=>sight(battle,enemy,actor).visible);
+  revealHidden(battle,actor);
+  event(battle,`${fighterName(actor)} retreats ${route.distance.toFixed(2)}″ and ${state.hidden?'becomes Hidden':'remains visible'}.`,['V2-526','V2-154']);
+}
+
 function receiveHits(battle: SettlementsBattle, target: DeployedUnit, hitCount: number, wounds: number, executeDown = false) {
   const state = stateOf(battle,target.id);
   if (hitCount) { applyStress(battle,target,hitCount); state.alert = false; state.hidden = false; }
@@ -509,6 +706,7 @@ function receiveHits(battle: SettlementsBattle, target: DeployedUnit, hitCount: 
 
 function down(battle: SettlementsBattle, unit: DeployedUnit) {
   const fighter = stateOf(battle, unit.id);
+  if(battle.eyesPeeledQueued)battle.eyesPeeledQueued=battle.eyesPeeledQueued.filter(award=>award.sourceId!==unit.id);
   endGrapple(battle,unit.id);
   fighter.health = 'down'; fighter.downRound = battle.round; fighter.alert = false; fighter.aimed = false; fighter.hidden = false;
   fighter.auras=[];fighter.brace=false;fighter.toughness=false;
@@ -546,18 +744,38 @@ export function settlementsLootOptions(battle:SettlementsBattle,targetId:string)
   const target=stateOf(battle,targetId);
   if(!target||target.health!=='down')return [];
   return [...target.weapons.filter(item=>item.uses===0||!tag(weapon(battle,item.ownerId),'V2-244')).map(item=>({id:item.id,name:weapon(battle,item.ownerId).name})),
-    ...Object.entries(target.supplies).filter(([,quantity])=>quantity>0).map(([id])=>({id,name:battle.pack.cards.find(card=>card.id===id)!.name}))];
+    ...Object.entries(target.supplies).filter(([id,quantity])=>quantity>(target.fieldTools?.[id]??0)).map(([id])=>({id,name:battle.pack.cards.find(card=>card.id===id)!.name}))];
 }
 
 function finish(battle: SettlementsBattle, winner: string | null, reason: string) {
   battle.phase = 'finished'; battle.pending = null; battle.actorId = null; battle.winner = winner; battle.result = reason;
+  delete battle.followActivationId;
+  delete battle.eyesPeeled;
+  delete battle.eyesPeeledQueued;
   event(battle, winner ? `${battle.setup.content.teams.find(team => team.id === winner)?.name} wins. ${reason}` : `Draw. ${reason}`, ['V2-153', 'V2-454']);
 }
 
 function checkElimination(battle: SettlementsBattle) {
   const remaining = battle.setup.teamIds.filter(id => battle.setup.units.some(unit => unit.teamId === id && unit.position && conscious(stateOf(battle, unit.id))));
-  if (remaining.length !== 2) finish(battle, remaining[0] ?? null, 'Conscious fighters remaining on the board determined the result.');
+  if (remaining.length !== 2){
+    const winner=workshopScenario(battle)?scoreWinner(battle):remaining[0]??null;
+    finish(battle,winner,workshopScenario(battle)?'Play ended when a crew had no conscious fighters on the board. VP determined the result.':'Conscious fighters remaining on the board determined the result.');
+  }
   return remaining.length !== 2;
+}
+
+function workshopScenario(battle:SettlementsBattle) {
+  return battle.fixture===WORKSHOP_CONTROL||battle.fixture===WORKSHOP_BREAKTHROUGH;
+}
+
+function scoreWinner(battle:SettlementsBattle) {
+  const [left,right]=battle.setup.teamIds;
+  return battle.scores[left]===battle.scores[right]?null:battle.scores[left]>battle.scores[right]?left:right;
+}
+
+export function breakthroughEdge(battle:SettlementsBattle,id:string) {
+  const initial=battle.start.units.find(other=>other.id===id)?.position;
+  return (initial?.y??0)<battle.setup.board.depth/2?battle.setup.board.depth:0;
 }
 
 function scoreRound(battle: SettlementsBattle) {
@@ -566,16 +784,17 @@ function scoreRound(battle: SettlementsBattle) {
   for (const marker of battle.setup.board.markers.filter(marker => marker.type === 'objective')) {
     const present = battle.setup.units.filter(unit => {
       const state = stateOf(battle, unit.id);
-      return unit.position?.z === 0 && conscious(state) && !state.morale && !state.capturedBy &&
-        footprintDistance(spec(unit), unit.position.x, unit.position.y, { shape: 'circle', width: marker.w }, marker.x + marker.w / 2, marker.y + marker.d / 2) <= EPS;
+      if(!unit.position||!conscious(state)||state.morale||state.capturedBy)return false;
+      return workshopScenario(battle)?span(unit.position,terrainPosition(battle.setup.board,marker))-unit.baseDiameter/2<=3+EPS:
+        unit.position.z===0&&footprintDistance(spec(unit),unit.position.x,unit.position.y,{shape:'circle',width:marker.w},
+          marker.x+marker.w/2,marker.y+marker.d/2)<=EPS;
     });
     const teams = [...new Set(present.map(unit => unit.teamId))];
     if (teams.length === 1) battle.scores[teams[0]]++;
     event(battle, `${marker.name} · ${teams.length === 1 ? `${battle.setup.content.teams.find(t => t.id === teams[0])?.name} +1 VP` : teams.length > 1 ? 'contested' : 'unclaimed'}`, ['V2-073', 'V2-454']);
   }
   if (battle.round === battle.roundLimit) {
-    const [left, right] = battle.setup.teamIds;
-    const winner = battle.withdrawal ? opponent(battle,battle.withdrawal) : battle.scores[left] === battle.scores[right] ? null : battle.scores[left] > battle.scores[right] ? left : right;
+    const winner = battle.withdrawal ? opponent(battle,battle.withdrawal) : scoreWinner(battle);
     finish(battle,winner,battle.withdrawal?'The withdrawing crew loses at the round limit.':'The round limit was reached.');
   } else {
     battle.round++;
@@ -634,11 +853,43 @@ export function commandingPresence(battle:SettlementsBattle,id:string) {
     gap(unit,target)<=8+EPS && sight(battle,unit,target).visible);
 }
 
+export function settlementsFollowOptions(battle:SettlementsBattle) {
+  if(!battle.actorId)return [];
+  const source=unitOf(battle,battle.actorId);
+  if(!source.position||!conscious(stateOf(battle,source.id))||!ability(source,'V2-525'))return [];
+  return activationCandidates(battle,source.teamId).filter(target=>target.id!==source.id&&gap(source,target)<=6+EPS&&sight(battle,source,target).visible);
+}
+
 function nextActivation(battle: SettlementsBattle) {
   if (!battle.actorId) return;
   const unit = unitOf(battle, battle.actorId), state = stateOf(battle, unit.id);
+  const awards=battle.eyesPeeledQueued?.filter(award=>award.sourceId===unit.id);
+  if(awards?.length){
+    battle.eyesPeeledQueued=battle.eyesPeeledQueued!.filter(award=>award.sourceId!==unit.id);
+    if(conscious(state)&&unit.position){
+      battle.eyesPeeled={awards};
+      if(settlementsEyesRecipients(battle).length)return;
+      delete battle.eyesPeeled;
+    }
+  }
+  const next=settlementsFollowOptions(battle).find(candidate=>candidate.id===battle.followActivationId);
+  delete battle.followActivationId;
   state.move = false; state.core = false; state.activated = true; battle.actorId = null;
+  delete state.extraCore;
+  delete state.motivate;
+  if(state.coordination){
+    delete state.coordination;
+    if(conscious(state)){
+      applyStress(battle,unit,1);
+      event(battle,`${fighterName(unit)} gains 1 Stress after Field Coordination.`,['V2-536']);
+    }
+  }
   for(const device of battle.devices.filter(device=>device.operatorId===unit.id&&device.state==='active'))device.armed=true;
+  if(next){
+    event(battle,`${fighterName(unit)} immediately activates ${fighterName(next)} with On Me.`,['V2-525']);
+    activateFighter(battle,next);
+    return;
+  }
   const other = opponent(battle, unit.teamId);
   battle.turn = activationCandidates(battle, other).length ? other : activationCandidates(battle, unit.teamId).length ? unit.teamId : null;
   if (!battle.turn) endRound(battle);
@@ -648,32 +899,71 @@ function reactionChoices(battle: SettlementsBattle, trigger: DeployedUnit, targe
   if (trigger.position && battle.devices.some(device=>device.ownerId==='V2-550'&&device.state==='active'&&device.teamId===trigger.teamId&&span(device.position,trigger.position!)<=2.5+EPS))return [];
   return enemies(battle, trigger).filter(unit => {
     if (targetId && unit.id !== targetId) return false;
-    const state = stateOf(battle, unit.id);
-    if (!state.alert || state.reacted || !conscious(state) || state.health !== 'standing' || state.morale || state.capturedBy || state.heldBy || state.brace || engaged(battle,unit)) return false;
-    if (targetId && sight(battle, unit, trigger).visible) return true;
-    return settlementsWeapons(battle, unit.id, 'shoot').some(({ id }) => {
-      try { attackPlan(battle, unit, trigger, 'shoot', [id]); return true; }
-      catch { return false; }
-    });
+    if (!settlementsHasAlert(battle,unit.id)||engaged(battle,unit)) return false;
+    return !!targetId||sight(battle,unit,trigger).visible;
   }).map(unit => unit.id);
 }
 
-function advanceReaction(battle: SettlementsBattle, continuation: Continuation, attacks: Attack[], charge?: Charge) {
+export function settlementsWatchOut(battle:SettlementsBattle,targetId:string) {
+  const target=unitOf(battle,targetId);
+  if(!target.position||stateOf(battle,targetId).health!=='standing')return [];
+  return battle.setup.units.filter(unit=>{
+    if(unit.id===targetId||unit.teamId!==target.teamId||!unit.position||!ability(unit,'V2-521')||
+      gap(unit,target)>12+EPS||!sight(battle,unit,target).visible||engaged(battle,unit))return false;
+    const state=stateOf(battle,unit.id);
+    return state.health==='standing'&&!state.morale&&!state.capturedBy&&!state.heldBy&&!state.brace&&(state.core||state.alert&&!state.reacted);
+  });
+}
+
+export function settlementsHasAlert(battle:SettlementsBattle,id:string) {
+  const state=stateOf(battle,id);
+  return state.alert&&!state.reacted&&state.health==='standing'&&!state.morale&&!state.capturedBy&&!state.holding&&!state.heldBy&&!state.brace;
+}
+
+function advanceReaction(battle: SettlementsBattle, continuation: Continuation, attacks: Attack[], charge?: Charge, area?:AreaDeclaration) {
+  if(area){
+    battle.pending={kind:'areaRoll',actorId:battle.actorId!,declaration:area,attacks};
+    return;
+  }
   battle.pending = attacks.length ? { kind: 'hit', attacks, endActivation: continuation === 'end', charge } : charge ? { kind: 'charge', charge } : null;
   if (continuation === 'end' && !attacks.length) nextActivation(battle);
 }
 
 function openReaction(battle: SettlementsBattle, trigger: DeployedUnit, continuation: Continuation, attacks: Attack[] = [], targetId?: string, charge?: Charge) {
   const candidates = reactionChoices(battle, trigger, targetId);
+  if(continuation==='charge'&&targetId&&!candidates.length&&settlementsWatchOut(battle,targetId).length)candidates.push(targetId);
   if (candidates.length) battle.pending = { kind: 'reaction', triggeringId: trigger.id, candidates, then: continuation, attacks, charge };
   else advanceReaction(battle, continuation, attacks, charge);
 }
 
 function revealHidden(battle: SettlementsBattle, unit: DeployedUnit) {
+  refreshEntanglements(battle);
   const own = stateOf(battle, unit.id);
   if (own.hidden && unit.position && lit(battle, unit.position)) own.hidden = false;
   if (own.hidden && enemies(battle, unit).some(other => gap(unit, other) <= 12 + EPS && sight(battle, other, unit).visible)) own.hidden = false;
   for (const other of enemies(battle, unit)) if (stateOf(battle, other.id).hidden && gap(unit, other) <= 3 + EPS && sight(battle, unit, other).visible) stateOf(battle, other.id).hidden = false;
+}
+
+function activateFighter(battle:SettlementsBattle,unit:DeployedUnit) {
+  battle.actorId=unit.id;
+  const state=stateOf(battle,unit.id);
+  state.droneTurn='ready';
+  state.moved=false;state.stationaryUsed=false;
+  state.brace=false;state.toughness=false;state.taunt=0;state.pivoted=false;
+  if(state.coordinationQueued){
+    state.coordination='extra-move';
+    delete state.coordinationQueued;
+    event(battle,`${fighterName(unit)} starts with one extra Move.`,['V2-536']);
+  }
+  if(state.motivateQueued){
+    state.motivate='active';
+    delete state.motivateQueued;
+    event(battle,`${fighterName(unit)} can convert Move to Core during this activation.`,['V2-342']);
+  }
+  for(const device of battle.devices.filter(device=>device.operatorId===unit.id&&device.ownerId==='V2-215'&&device.state==='active'))device.state='offline';
+  battle.marks=battle.marks.filter(mark=>mark.sourceId!==unit.id);
+  if(state.heldBy)battle.pending={kind:'grappleEscape',actorId:unit.id,holderId:state.heldBy};
+  else beginActivation(battle,unit);
 }
 
 function beginActivation(battle:SettlementsBattle,unit:DeployedUnit) {
@@ -684,6 +974,15 @@ function beginActivation(battle:SettlementsBattle,unit:DeployedUnit) {
     nextActivation(battle);
     return;
   }
+  if(ability(unit,'V2-524')){
+    const choices=settlementsRangedChoices(battle,unit.id);
+    if(choices.length>1){battle.pending={kind:'planningAhead',actorId:unit.id};return;}
+    state.plannedRangedId=choices[0]?.id;
+  }
+  startActivationActions(battle,unit);
+}
+
+function startActivationActions(battle:SettlementsBattle,unit:DeployedUnit) {
   revealHidden(battle,unit);
   event(battle,`${fighterName(unit)} activates.`,['V2-055']);
   openReaction(battle,unit,'begin');
@@ -698,7 +997,16 @@ function activator(battle: SettlementsBattle, allowMorale = false) {
 
 function spendCore(state: FighterState, allowPinned = false) {
   if (!state.core || (!allowPinned && state.health !== 'standing')) throw Error('This action requires an available Core and an eligible fighter.');
-  state.core = false; state.alert = false;
+  if(state.extraCore)delete state.extraCore;
+  else state.core=false;
+  state.alert=false;
+}
+
+function spendMove(state:FighterState) {
+  if(!state.move)throw Error('Move is already spent.');
+  if(state.coordination==='extra-move')state.coordination='spent';
+  else state.move=false;
+  state.alert=false;
 }
 
 function successes(dice: StrikeDie[]) { return dice.filter(die => settlementsTest(die.reroll ?? die.face!, die.modifier)); }
@@ -732,18 +1040,130 @@ function afterHit(battle: SettlementsBattle, attacks: Attack[], after: AfterAtta
 export function settlementsDiceNeeded(battle: SettlementsBattle): number {
   const pending = battle.pending;
   if (!pending) return battle.phase === 'initiative' ? 2 : battle.phase === 'morale'||battle.phase==='fire' ? 1 : 0;
+  if(pending.kind==='deviceAttack')return pending.count;
   if (pending.kind === 'hit') return pending.attacks.reduce((count, attack) => count + attack.dice.filter(die => die.face === undefined).length + attack.defence.length, 0);
   if (pending.kind === 'charge') return battle.actorId&&ability(unitOf(battle,battle.actorId),'V2-519')?2:1;
   if (pending.kind === 'grappleEscape') return 2;
   if (pending.kind === 'collision' || pending.kind === 'bash') return 1;
   if (pending.kind === 'fall') return Math.ceil(pending.height/3);
+  if (pending.kind === 'machinery') return pending.hazards.reduce((total,hazard)=>total+machineryDiceCount(battle,pending,hazard),0);
+  if (pending.kind === 'retraction') return pending.escaped===null?pending.plan.riders.filter(rider=>rider.canRoll).length:0;
   if (pending.kind === 'areaInjury') return pending.targetIds.length * (pending.piercing ? 2 : 1);
-  if (pending.kind === 'injury') return pending.attacks.flatMap(hits).reduce((count, die) => count + injuryDice(weapon(battle,die.weaponId)), 0);
+  if (pending.kind === 'injury') return pending.attacks.reduce((count,attack)=>
+    count+hits(attack).reduce((total,die)=>total+attackInjuryDice(battle,attack,die),0),0);
   return pending.kind === 'reroll' ? pending.eligible.length : 0;
+}
+
+function machineryDiceCount(battle:SettlementsBattle,pending:MachineryDecision,hazard:MachineryHazard) {
+  if (pending.stage==='escape') return Number(hazard.kind==='crush'&&!hazard.noEscape&&conscious(stateOf(battle,hazard.actorId)));
+  if (hazard.kind==='fall') return hazard.height>12 ? 0 : Math.ceil(hazard.height/3);
+  return Number(!pending.escaped.includes(hazard.actorId));
+}
+
+function applyConveyor(battle:SettlementsBattle, plan:ReturnType<typeof planConveyor>) {
+  battle.setup.board=plan.board;
+  for (const rider of [...plan.positions,...plan.hazards]) {
+    const unit=unitOf(battle,rider.actorId),state=stateOf(battle,rider.actorId);
+    unit.position=rider.destination;state.moved=true;state.alert=false;
+    if ('kind'in rider&&rider.kind==='fall') state.hidden=false;
+  }
+  for (const rider of [...plan.positions,...plan.hazards]) revealHidden(battle,unitOf(battle,rider.actorId));
+  if (plan.hazards.length) {
+    const canEscape=plan.hazards.some(hazard=>hazard.kind==='crush'&&conscious(stateOf(battle,hazard.actorId)));
+    battle.pending={kind:'machinery',ownerId:CONVEYOR,stage:canEscape?'escape':'injury',hazards:plan.hazards,escaped:[]};
+  }
+  return `runs ${plan.distance}″ with ${plan.positions.length+plan.hazards.length} fighters, ${plan.lootCount} loot and ${plan.scatterCount} scatter on`;
+}
+
+function retractWithRiders(battle:SettlementsBattle,pending:RetractionDecision,exits:Record<string,string>) {
+  const {plan,escaped}=pending;
+  const falling=plan.riders.filter(rider=>!escaped?.includes(rider.fall.actorId)).map(rider=>rider.fall);
+  const positions=new Map(falling.map(fall=>[fall.actorId,fall.destination]));
+  for(const id of escaped??[]){
+    const rider=plan.riders.find(rider=>rider.fall.actorId===id)!;
+    const exit=plan.exits.find(exit=>exit.id===exits[id]&&rider.exitIds.includes(exit.id));
+    if(!exit)throw Error('Choose a legal marked end for every successful escape.');
+    positions.set(id,exit.position);
+  }
+  const config=retractedSpatial(battle,plan.featureId);
+  const setup={...battle.setup,units:battle.setup.units.map(unit=>({...unit,position:positions.get(unit.id)??unit.position}))};
+  for(const [id,position] of positions)if(positionErrors(setup,config,id,position).length)throw Error('Choose separate unoccupied escape positions.');
+  battle.setup.spatial=config;
+  for(const [id,position] of positions){
+    const unit=unitOf(battle,id),state=stateOf(battle,id);
+    unit.position=position;state.moved=true;state.hidden=false;state.alert=false;
+    if(escaped?.includes(id))event(battle,`${fighterName(unit)} reaches ${plan.exits.find(exit=>exit.id===exits[id])!.name}.`,[plan.ownerId]);
+  }
+  battle.pending=falling.length?{kind:'machinery',ownerId:plan.ownerId,stage:'injury',hazards:falling,escaped:[]}:null;
+}
+
+function startRetraction(battle:SettlementsBattle,plan:RetractionPlan) {
+  const pending:RetractionDecision={kind:'retraction',plan,escaped:null};
+  if(plan.riders.some(rider=>rider.canRoll))battle.pending=pending;
+  else retractWithRiders(battle,pending,{});
+  return 'starts retracting';
+}
+
+function applyMachine(battle:SettlementsBattle,plan:MachinePlan) {
+  battle.setup.board=plan.board;
+  battle.terrainActive[plan.id]=plan.active;
+  for(const hazard of plan.hazards){
+    const unit=unitOf(battle,hazard.actorId),state=stateOf(battle,hazard.actorId);
+    unit.position=hazard.destination;
+    state.moved=true;
+    state.alert=false;
+    state.hidden=false;
+    revealHidden(battle,unit);
+  }
+  if(plan.hazards.length){
+    const canEscape=plan.hazards.some(hazard=>!hazard.noEscape&&conscious(stateOf(battle,hazard.actorId)));
+    battle.pending={kind:'machinery',ownerId:plan.ownerId,stage:canEscape?'escape':'injury',hazards:plan.hazards,escaped:[]};
+  }
+  return plan.description;
+}
+
+function resolveMachinery(battle:SettlementsBattle,pending:MachineryDecision,dice?:number[]) {
+  const faces=roll(battle,Array(settlementsDiceNeeded(battle)).fill(20),dice);
+  let index=0;
+  if (pending.stage==='escape') {
+    for (const hazard of pending.hazards.filter(hazard=>machineryDiceCount(battle,pending,hazard)>0)) {
+      const unit=unitOf(battle,hazard.actorId),face=faces[index++];
+      const escapes=settlementsTest(face,statCheck(battle,unit,'agi'));
+      if(escapes)pending.escaped.push(unit.id);
+      event(battle,`${fighterName(unit)} ${escapes?'escapes':'fails to escape'} Crush.`,[pending.ownerId,'V2-176'],[face]);
+    }
+    pending.stage='injury';
+    if(settlementsDiceNeeded(battle)>0)return;
+  }
+
+  index=0;
+  for (const hazard of pending.hazards) if(hazard.kind==='fall') receiveHits(battle,unitOf(battle,hazard.actorId),1,0);
+  for (const hazard of pending.hazards) {
+    const unit=unitOf(battle,hazard.actorId), state=stateOf(battle,hazard.actorId);
+    const count=machineryDiceCount(battle,pending,hazard), injury=faces.slice(index,index+count);
+    index+=count;
+    if(hazard.kind==='fall'&&hazard.height>12){
+      state.health='out-of-action';unit.position=null;
+      event(battle,`${fighterName(unit)} goes Out of Action after a ${hazard.height.toFixed(1)}″ fall.`,[pending.ownerId,'V2-084']);
+      continue;
+    }
+    const wounds=injury.filter(face=>settlementsTest(face,hazard.kind==='crush'?4:0)).length;
+    receiveHits(battle,unit,0,wounds,true);
+    pinned(battle,unit.id);
+    const outcome=hazard.kind==='fall'?`falls ${hazard.height.toFixed(1)}″`:pending.escaped.includes(unit.id)?'clears the machinery':'takes a Crush Injury roll';
+    event(battle,`${fighterName(unit)} ${outcome} and loses ${wounds} Wounds.`,[pending.ownerId,hazard.kind==='fall'?'V2-084':'V2-176','V2-114'],injury);
+  }
+  battle.pending=null;
+  if(!checkElimination(battle)&&battle.actorId&&!conscious(stateOf(battle,battle.actorId)))nextActivation(battle);
 }
 
 function injuryDice(profile: WeaponProfile) {
   return profile.id===INCAPACITATE.id||tag(profile,'V2-583') ? 0 : tag(profile,'V2-238') ? 2 : 1;
+}
+
+function attackInjuryDice(battle:SettlementsBattle,attack:Attack,die:StrikeDie) {
+  if(!attack.area)return injuryDice(weapon(battle,die.weaponId));
+  return attack.area.effect==='injury'?(attack.area.piercing?2:1):0;
 }
 
 export function settlementsAreaOptions(battle: SettlementsBattle, actorId: string) {
@@ -752,13 +1172,16 @@ export function settlementsAreaOptions(battle: SettlementsBattle, actorId: strin
   for (const instance of state.weapons) {
     const profile = weapon(battle,instance.ownerId);
     const limited = tag(profile,'V2-586');
-    if (instance.loaded && (tag(profile,'V2-247') || tag(profile,'V2-515')) && (!limited || instance.uses < (limited.value ?? 0))) options.push({id:instance.id,name:profile.name});
+    if (instance.loaded && (!state.plannedRangedId||state.plannedRangedId===instance.id) &&
+      (tag(profile,'V2-247') || tag(profile,'V2-515')) && (!limited || instance.uses < (limited.value ?? 0))) options.push({id:instance.id,name:profile.name});
   }
   return options;
 }
 
-function resolveArea(battle: SettlementsBattle, actor: DeployedUnit, state: FighterState, command: Extract<SettlementsCommand,{type:'area'}>) {
-  if (!actor.position || state.attacked || engaged(battle,actor) || !settlementsAreaOptions(battle,actor.id).some(option => option.id === command.itemId)) throw Error('Choose a loaded area weapon or an available grenade while unengaged.');
+function resolveArea(battle:SettlementsBattle,actor:DeployedUnit,state:FighterState,command:AreaDeclaration,replies?:Attack[]) {
+  if(!actor.position||!state.core||state.health!=='standing'||!settlementsAttackAvailable(state)||engaged(battle,actor)||
+    !settlementsAreaOptions(battle,actor.id).some(option=>option.id===command.itemId))
+    throw Error('Choose a loaded area weapon or grenade with Core available while standing and unengaged.');
   const supply = AREA_EQUIPMENT[command.itemId as keyof typeof AREA_EQUIPMENT];
   const equip = supply ? null : equipped(battle,actor,command.itemId);
   const profile = equip?.profile;
@@ -769,13 +1192,20 @@ function resolveArea(battle: SettlementsBattle, actor: DeployedUnit, state: Figh
   if (![point.x,point.y,point.z].every(Number.isFinite) || point.x < 0 || point.y < 0 || point.x > board.width || point.y > board.depth || point.z < 0 || distance <= EPS || distance - actor.baseDiameter/2 > range + EPS ||
       !forward(actor,{ ...actor, position:point })) throw Error('Choose a point in the forward arc and within range.');
   const origin = { ...actor.position, z:actor.position.z + actor.silhouette / 2 };
-  if (!template && (point.z !== 0 || !terrainRay(battle,origin,{...point,z:point.z+.05}) || smokeOnLine(battle.smoke,origin,point).blocked)) throw Error('This guided blast procedure requires a visible ground-level impact point.');
+  if (!template && (!terrainRay(battle,origin,{...point,z:point.z+.05}) || smokeOnLine(battle.smoke,origin,point).blocked)) throw Error('Choose a visible impact point.');
   const diameter = supply?.diameter ?? (profile && tag(profile,'V2-247')?.value) ?? 3;
-  if (blastTargets(battle,point,diameter).some(unit => unit.teamId !== actor.teamId && battle.fighters[unit.id].alert && !battle.fighters[unit.id].reacted) && !supply) {
-    throw Error('Area Return Fire eligibility needs a table ruling. Resolve this case manually.');
+  if(!replies&&command.targetId){
+    const target=unitOf(battle,command.targetId);
+    if(!target.position||span(target.position,point)>EPS)throw Error('Use the declared target’s position as the aim point.');
+    const candidates=reactionChoices(battle,actor,target.id);
+    if(candidates.length){
+      battle.pending={kind:'reaction',triggeringId:actor.id,candidates,then:'exchange',attacks:[],area:command};
+      event(battle,`${fighterName(actor)} declares an area attack against ${fighterName(target)}.`,['V2-248','V2-065']);
+      return;
+    }
   }
   spendCore(state);
-  state.attacked = true; state.hidden = false;
+  recordAttack(state); state.hidden = false;
   if (supply) state.supplies[command.itemId]--;
   if (equip?.instance) {
     equip.instance.uses++;
@@ -804,15 +1234,41 @@ function resolveArea(battle: SettlementsBattle, actor: DeployedUnit, state: Figh
     const edge = { x:origin.x + (point.x-origin.x)/horizontal*actor.baseDiameter/2, y:origin.y + (point.y-origin.y)/horizontal*actor.baseDiameter/2, z:origin.z };
     targets = templateTargets(battle,actor.id,edge,point);
   } else targets = blastTargets(battle,center,diameter);
+  const effect=supply?.effect??'injury';
+  if(effect!=='smoke')targets=screenAreaTargets(battle,targets);
   event(battle,`${fighterName(actor)} uses ${supply?.name ?? profile?.name}. Affected: ${targets.map(fighterName).join(', ') || 'none'}.`,['V2-248',owner],faces);
-  if (supply?.effect === 'smoke') battle.smoke.push({ id:`smoke-${battle.events.length}`, x:center.x, y:center.y, diameter, expires:battle.round });
-  else if (supply?.effect === 'stun') targets.filter(unit => unit.teamId !== actor.teamId).forEach(unit => stun(battle,unit.id));
-  else if (supply?.effect === 'gas') targets.filter(unit => !ability(unit,'V2-264')).forEach(unit => pinned(battle,unit.id));
-  else if (supply?.effect === 'fire') targets.forEach(unit=>{
-    const target=stateOf(battle,unit.id);
-    if(target.fire===null){target.fire=0;target.alert=false;runFromFire(battle,unit);}
-  });
-  else if (targets.length) battle.pending = { kind:'areaInjury', ownerId:owner, targetIds:targets.map(unit => unit.id), damage:profile?.damage ?? 1, piercing:!!(profile && tag(profile,'V2-238')) };
+  const damage=profile?.damage??1,piercing=!!(profile&&tag(profile,'V2-238'));
+  if(effect==='smoke'){
+    battle.smoke.push({id:`smoke-${battle.events.length}`,x:center.x,y:center.y,diameter,expires:battle.round});
+    if(replies?.length)battle.pending={kind:'hit',attacks:replies};
+  }else if(replies?.length){
+    const impacts:Attack[]=targets.map(target=>({actorId:actor.id,targetId:target.id,kind:'shoot',defence:[],cancel:[],
+      area:{ownerId:owner,effect,piercing},dice:[{weaponId:AREA_IMPACT.id,modifier:0,damage,face:20}]}));
+    battle.pending={kind:'hit',attacks:[...replies,...impacts]};
+  }else if(effect!=='injury')targets.forEach(unit=>applyAreaCondition(battle,actor,unit,effect));
+  else if(targets.length)battle.pending={kind:'areaInjury',ownerId:owner,targetIds:targets.map(unit=>unit.id),damage,piercing};
+}
+
+function screenAreaTargets(battle:SettlementsBattle,targets:DeployedUnit[]) {
+  const affected=new Map<string,DeployedUnit>();
+  for(const target of targets){
+    const holding=stateOf(battle,target.id).holding;
+    const captive=holding?unitOf(battle,holding):null;
+    if(captive?.position){
+      affected.set(captive.id,captive);
+      event(battle,`${fighterName(target)} shields against the area attack with ${fighterName(captive)}.`,['V2-308','V2-248']);
+    }else affected.set(target.id,target);
+  }
+  return [...affected.values()];
+}
+
+function applyAreaCondition(battle:SettlementsBattle,actor:DeployedUnit,unit:DeployedUnit,effect:'stun'|'gas'|'fire'){
+  if(effect==='stun'&&unit.teamId!==actor.teamId)stun(battle,unit.id);
+  if(effect==='gas'&&!ability(unit,'V2-264'))pinned(battle,unit.id);
+  const state=stateOf(battle,unit.id);
+  if(effect==='fire'&&state.fire===null){
+    state.fire=0;state.alert=false;runFromFire(battle,unit);
+  }
 }
 
 function runFromFire(battle:SettlementsBattle,unit:DeployedUnit,direction?:number){
@@ -843,6 +1299,77 @@ function usableControl(battle:SettlementsBattle, device:BattleDevice) {
   const operator=unitOf(battle,device.operatorId);
   const card=battle.pack.cards.find(card=>card.id===device.ownerId)!;
   return operator.position&&span(operator.position,device.position)-operator.baseDiameter/2<=Number(card.profile.control_range??0)+EPS;
+}
+
+export function settlementsDeviceTargets(battle:SettlementsBattle,actorId:string){
+  const actor=unitOf(battle,actorId);
+  return battle.devices.filter(device=>device.teamId!==actor.teamId&&!device.concealed&&!['destroyed','disarmed'].includes(device.state)&&
+    device.ownerId!=='V2-545');
+}
+
+const DEVICE_WEAPON_KEYWORDS=new Set(['V2-234','V2-236','V2-238','V2-239','V2-240','V2-243','V2-244','V2-246','V2-456','V2-512','V2-573','V2-581','V2-586']);
+
+function attackDevice(battle:SettlementsBattle,actor:DeployedUnit,state:FighterState,command:Extract<SettlementsCommand,{type:'attackDevice'}>) {
+  const device=settlementsDeviceTargets(battle,actor.id).find(item=>item.id===command.deviceId);
+  if(!device||!actor.position||!settlementsAttackAvailable(state))throw Error('Choose a revealed enemy device and a remaining attack.');
+  const card=battle.pack.cards.find(card=>card.id===device.ownerId)!;
+  const target:DeployedUnit={...actor,id:device.id,position:device.position,baseDiameter:Math.max(.25,Number(card.profile.base_mm??0)/25.4),
+    baseShape:'circle',baseDepth:undefined,silhouette:device.state==='down'?.08:device.ownerId==='V2-547'?2:1};
+  const {profile}=equipped(battle,actor,command.weaponId);
+  const ranged=command.mode==='shoot', flying=isAerial(card)&&device.flight;
+  if(!settlementsWeapons(battle,actor.id,command.mode).some(item=>item.id===command.weaponId)||profile.range==='thrown'||
+    profile.keywords.some(keyword=>!DEVICE_WEAPON_KEYWORDS.has(keyword.id)))throw Error('Choose a supported direct weapon for a device attack.');
+  if(ranged&&engaged(battle,actor)||tag(profile,'V2-573')&&state.moved)throw Error('Use a legal attack while clear of engagement or after a stationary activation.');
+  const range=ranged?bonusRange(battle,actor,profile):tag(profile,'V2-512')?3:1;
+  if(!forward(actor,target)||gap(actor,target)>range+EPS||!ranged&&(flying||device.position.z!==actor.position.z))throw Error('The device is outside reach, range or forward arc.');
+  const smoke=smokeOnLine(ability(actor,'V2-264')?[]:battle.smoke,actor.position,device.position);
+  const setup={...battle.setup,units:[...battle.setup.units,target]};
+  const los=queryVisibility(setup,setup.spatial??defaultSpatialConfig(setup.board),actor.id,target.id,{range:240,origin:'base',target:'silhouette'});
+  const bodies=battle.setup.units.filter(unit=>unit.id!==actor.id&&stateOf(battle,unit.id).health==='standing');
+  const shields=battle.devices.filter(other=>other.id!==device.id&&other.ownerId==='V2-547'&&other.teamId!==actor.teamId&&other.state==='active')
+    .map(other=>({position:other.position,baseDiameter:40/25.4,silhouette:2}));
+  const screened=(ray:VisibilityRay)=>shields.some(body=>bodyBlocks(body,ray));
+  const clear=los.rays.filter(ray=>ray.clear&&!screened(ray)&&!bodies.some(body=>bodyBlocks(body,ray))).length;
+  if(!clear||smoke.blocked)throw Error('The device is obscured.');
+  const cover=ranged?Math.max(los.cover,smoke.cover||los.rays.some(screened)?.5:0,1-clear/los.rays.length):0;
+  const penalty=cover>=.5?4:cover>0?2:0;
+  const modifier=statCheck(battle,actor,ranged?'dex':tag(profile,'V2-234')?'agi':'str')-
+    Math.max(0,penalty-(tag(profile,'V2-239')?.value??0))+(state.aimed?2:0)-Number(flying)*2;
+  spendCore(state);recordAttack(state);reserveWeapon(battle,actor,command.weaponId);
+  state.aimed=false;
+  if(!tag(profile,'V2-240'))state.hidden=false;
+  if(tag(profile,'V2-573'))state.stationaryUsed=true;
+  battle.pending={kind:'deviceAttack',actorId:actor.id,deviceId:device.id,weaponId:profile.id,stage:'hit',count:Number(profile.dice),modifier};
+  event(battle,`${fighterName(actor)} attacks ${card.name}.`,['V2-202','V2-220',card.id,profile.id]);
+}
+
+function resolveDeviceAttack(battle:SettlementsBattle,pending:Extract<Pending,{kind:'deviceAttack'}>,dice?:number[]){
+  const device=battle.devices.find(item=>item.id===pending.deviceId)!;
+  const card=battle.pack.cards.find(card=>card.id===device.ownerId)!;
+  const profile=weapon(battle,pending.weaponId);
+  const faces=roll(battle,Array(pending.count).fill(20),dice);
+  if(pending.stage==='hit'){
+    let hits=faces.filter(face=>settlementsTest(face,pending.modifier)).length;
+    if(device.ownerId==='V2-547'&&device.state==='active'&&hits)hits--;
+    event(battle,`${card.name} takes ${hits} effective hits.`,['V2-202',card.id],faces);
+    if(hits){
+      if(isAerial(card)||['V2-212','V2-551'].includes(card.id))device.state='destroyed';
+      else if(Number(card.profile.wounds??0)>0){
+        battle.pending={...pending,stage:'injury',count:hits*injuryDice(profile),modifier:profile.damage-device.armour};
+        return;
+      }else device.state=device.state==='offline'||hits>1?'destroyed':'offline';
+    }
+  }else{
+    const pool=injuryDice(profile);
+    let wounds=0;
+    for(let i=0;i<faces.length;i+=pool)if(settlementsTest(Math.max(...faces.slice(i,i+pool)),pending.modifier))wounds++;
+    if(wounds){
+      device.wounds=Math.max(0,device.wounds-wounds);
+      if(!device.wounds)device.state=isDrone(card)&&device.state!=='down'?'down':'destroyed';
+    }
+    event(battle,`${card.name} loses ${wounds} Wounds and is ${device.state}.`,['V2-114','V2-202',card.id],faces);
+  }
+  battle.pending=null;
 }
 
 function runDevice(battle:SettlementsBattle, unit:DeployedUnit, state:FighterState, command:Extract<SettlementsCommand,{type:'device'|'drone'}>) {
@@ -941,7 +1468,7 @@ function triggerMine(battle:SettlementsBattle,device:BattleDevice,unit:DeployedU
     const travel=Math.min(12,Math.max(0,length-1-unit.baseDiameter/2))/(length||1);
     center={x:center.x+(point.x-center.x)*travel,y:center.y+(point.y-center.y)*travel,z:center.z};
   }
-  const targets=blastTargets(battle,center,3);
+  const targets=screenAreaTargets(battle,blastTargets(battle,center,3));
   for(const member of battle.devices.filter(member=>member.ownerId===device.ownerId&&member.operatorId===device.operatorId))member.state='destroyed';
   if(targets.length)battle.pending={kind:'areaInjury',ownerId:device.ownerId,targetIds:targets.map(target=>target.id),damage:seeker?2:1,piercing:false};
   event(battle,`${seeker?'Seeker mine':'Live decoy token'} detonates. Affected: ${targets.map(fighterName).join(', ')||'none'}.`,['V2-202',device.ownerId]);
@@ -1019,44 +1546,56 @@ export function settlementsMovePreview(battle: SettlementsBattle, mode: Extract<
       }
       preview.cost=Math.max(preview.cost,checked.cost);
     }
-    const enemy = enemies(battle, unit).filter(other=>other.id!==state.holding);
-    const existing = new Set(enemy.filter(other => gap(other, unit) <= 1 + EPS).map(other => other.id));
+    const opponents=enemies(battle,unit).map(other=>({other,reach:engagementReach(battle,unit,other)}))
+      .filter(({reach})=>reach>0);
+    const inReach=(point:UnitPosition,other:DeployedUnit,reach:number)=>point.z===other.position?.z&&
+      gap({...unit,position:point},other)<=reach;
+    const existing=new Set(opponents.filter(({other,reach})=>inReach(unit.position!,other,reach+EPS)).map(({other})=>other.id));
     for (const [index, point] of preview.path.entries()) {
       const from = preview.path[Math.max(0, index - 1)], samples = Math.max(1, Math.ceil(span(from, point) * 8));
       for (let sample = 1; sample <= samples; sample++) {
         const t = sample / samples;
         const current = { x: from.x + (point.x - from.x) * t, y: from.y + (point.y - from.y) * t, z: from.z + (point.z - from.z) * t };
-        if (enemy.some(other => !existing.has(other.id) && gap({ ...unit, position: current }, other) < 1 - EPS)) return { ...preview, legal: false, errors: ['Only a Charge may enter engagement.'] };
+        if (opponents.some(({other,reach})=>!existing.has(other.id)&&inReach(current,other,reach-EPS)))
+          return {...preview,legal:false,errors:['Only a Charge may enter engagement.']};
       }
     }
-    if (currentlyEngaged && !enemy.some(other => existing.has(other.id) && gap({ ...unit, position: destination }, other) <= 1 + EPS)) return { ...preview, legal: false, errors: ['Use Disengage to leave the engagement.'] };
+    if (currentlyEngaged&&!opponents.some(({other,reach})=>existing.has(other.id)&&inReach(destination,other,reach+EPS)))
+      return { ...preview, legal: false, errors: [state.entangledBy?'The Whip keeps its target Entangled within reach.':'Use Disengage to leave the engagement.'] };
   }
   return preview;
 }
 
-function displaceFromWeapon(battle:SettlementsBattle, actor:DeployedUnit,target:DeployedUnit,profile:WeaponProfile){
+export const STRUCTURE_COLLISION_DAMAGE=4;
+
+function displaceFromWeapon(battle:SettlementsBattle, actor:DeployedUnit,target:DeployedUnit,profile:WeaponProfile,after:AfterAttack){
   const trait=tag(profile,'V2-513')??tag(profile,'V2-568');
   if(!trait)return;
-  displaceDirectly(battle,actor,target,trait.value??0,trait.id);
+  displaceDirectly(battle,actor,target,trait.value??0,trait.id,after);
   event(battle,`${fighterName(target)} resolves ${trait.label}.`,[trait.id,'V2-089']);
 }
 
-function displaceDirectly(battle:SettlementsBattle, actor:DeployedUnit,target:DeployedUnit,range:number,ownerId:string){
+function displaceDirectly(battle:SettlementsBattle, actor:DeployedUnit,target:DeployedUnit,range:number,ownerId:string,after:AfterAttack={}){
   if(!actor.position||!target.position)return;
   const from={...target.position},position=actor.position;
   const distance=Math.hypot(from.x-position.x,from.y-position.y);
   if(!distance)return;
   const pull=ownerId==='V2-568';
+  const weaponDisplacement=pull||ownerId==='V2-513';
   const count=Math.max(1,Math.ceil(range*16)),board=battle.setup.board;
   const config=battle.setup.spatial??defaultSpatialConfig(board);
   const path=[from];
   for(let index=1;index<=count;index++){
     const length=index*range/count*(pull?-1:1);
     const point={x:from.x+(from.x-position.x)/distance*length,y:from.y+(from.y-position.y)/distance*length,z:from.z};
-    if(pull&&gap(actor,{...target,position:point})<=EPS)break;
     if(point.x<=0||point.y<=0||point.x>=board.width||point.y>=board.depth)break;
-    const other=battle.setup.units.find(unit=>unit.id!==target.id&&unit.position&&stateOf(battle,unit.id).health!=='down'&&gap(unit,{...target,position:point})<=EPS);
-    if(other){pinned(battle,target.id);pinned(battle,other.id);break;}
+    const other=battle.setup.units.find(unit=>unit.id!==target.id&&unit.position&&
+      (weaponDisplacement||stateOf(battle,unit.id).health!=='down')&&gap(unit,{...target,position:point})<=EPS);
+    if(other){
+      pinned(battle,target.id);pinned(battle,other.id);
+      if(weaponDisplacement)event(battle,`${fighterName(target)} collides with ${fighterName(other)}. Both are Pinned if conscious. The collision causes no Injury.`,[ownerId,'V2-117']);
+      break;
+    }
     const issue=positionErrors(battle.setup,config,target.id,point);
     if(issue.length){
       if(issue.some(reason=>reason.includes('surface'))&&point.z>0){
@@ -1067,7 +1606,7 @@ function displaceDirectly(battle:SettlementsBattle, actor:DeployedUnit,target:De
         }
       } else if(issue.some(reason=>reason.includes('blocked'))){
         if(ownerId==='V2-106'||ownerId==='V2-308')pinned(battle,target.id);
-        else battle.pending={kind:'collision',actorId:target.id,ownerId};
+        else battle.pending={kind:'collision',actorId:target.id,ownerId,...after};
       }
       break;
     }
@@ -1139,11 +1678,14 @@ export function startSettlementsBattle(source: BattleSetup, pack: RulesPack, fix
       ordered: false, pivoted: false, stunned: false, chemStats:[],chemDoses:0,usedSkills:[],droneTurn:'ready',carrying:null,carriedBy:null,holding:null,heldBy:null,entangledBy:null,moved:false,stationaryUsed:false,fire:null,fireMiss:false,poison:null,brace:false,auras:[],toughness:false,taunt:0,weapons,supplies };
     return [unit.id, state];
   }));
-  const battle: SettlementsBattle = { schema: 'nexus.settlements_battle', version: 1, pack: structuredClone(pack), fixture, diagnostic:variant!=='baseline',variant,attemptId: crypto.randomUUID(), start: structuredClone(setup), setup,
+  const battle: SettlementsBattle = { schema: 'nexus.settlements_battle', version: 1, pack: structuredClone(pack), fixture,
+    diagnostic:variant!=='baseline'||fixture===WORKSHOP_CONTROL||fixture===WORKSHOP_BREAKTHROUGH,variant,attemptId: crypto.randomUUID(), start: structuredClone(setup), setup,
     round: 1, roundLimit, phase: 'initiative', firstChoice: null, firstTeam: null, actorId: null, turn: null, moraleQueue: [],
     fighters, scores: Object.fromEntries(setup.teamIds.map(id => [id, 0])), terrainActive: {},terrainPower:{}, frozenTerminals: [], tableDecisions: 0, smoke: [], deeds:[], withdrawal:null,marks:[],devices:[],loot:[],weaponTokens:[],fireQueue:[],
     winner: null, result: '', pending: null, seed, rng: seed, events: [] };
+  for(const unit of setup.units)if(ability(unit,'V2-524'))stateOf(battle,unit.id).plannedRangedId=settlementsRangedChoices(battle,unit.id)[0]?.id;
   if (fixture === 'f02-reaction') battle.fighters[setup.units[1].id].alert = true;
+  if(fixture==='area-return-fire')for(const unit of setup.units.slice(1))battle.fighters[unit.id].alert=true;
   if (fixture === 'f03-recovery') {
     const patient = setup.units[1];
     patient.stats.wounds = 0;
@@ -1156,6 +1698,39 @@ export function startSettlementsBattle(source: BattleSetup, pack: RulesPack, fix
 export function settlementsCommand(previous: SettlementsBattle, command: SettlementsCommand): SettlementsBattle {
   if (previous.phase === 'finished') throw Error('The battle has finished.');
   const battle = { ...structuredClone({ ...previous, pack: null, start: null }), pack: previous.pack, start: previous.start };
+  refreshEntanglements(battle);
+  if(battle.forcedBreak&&!battle.eyesPeeled){
+    if(command.type!=='forcedBreak')throw Error('Resolve the immediate Break test first.');
+    const {actorId,after}=battle.forcedBreak,unit=unitOf(battle,actorId),state=stateOf(battle,actorId);
+    const [face]=roll(battle,[20],command.dice),modifier=unit.stats.nrv-state.stress;
+    const pass=settlementsTest(face,modifier);
+    if(pass){state.stress=0;state.morale=null;}
+    else{
+      state.morale=state.stress<=2?'broken':state.stress<=4?'bolting':'bugging-out';
+      endGrapple(battle,unit.id);
+      state.alert=false;
+      if(state.morale==='broken')pinned(battle,unit.id);
+    }
+    event(battle,`${fighterName(unit)} ${pass?'passes':'fails'} the immediate Break test (${face} + ${modifier}).`,['V2-537','V2-139'],[face]);
+    delete battle.forcedBreak;
+    afterExchange(battle,after);
+    return battle;
+  }
+  if(battle.eyesPeeled){
+    if(command.type!=='eyesAlert')throw Error('Choose an ALERT recipient for Eyes Peeled first.');
+    const {awards}=battle.eyesPeeled;
+    const recipients=settlementsEyesRecipients(battle);
+    const recipient=recipients.find(unit=>unit.id===command.recipientId);
+    if(!recipient)throw Error('Select the shooter or a visible conscious friendly within 12 inches who can hold ALERT.');
+    stateOf(battle,recipient.id).alert=true;
+    event(battle,`${fighterName(recipient)} gains ALERT from Eyes Peeled.`,['V2-523','V2-065']);
+    awards.shift();
+    if(!awards.length){
+      delete battle.eyesPeeled;
+      nextActivation(battle);
+    }
+    return battle;
+  }
   if (command.type === 'adjudicate') {
     if (battle.pending) throw Error('Resolve the current reaction, roll or decision before recording a table ruling.');
     const rule = battle.pack.cards.find(card => card.id === command.cardId);
@@ -1164,8 +1739,7 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
     if (command.cost !== 'none') {
       const actor = activator(battle, true).state;
       if (command.cost !== 'core') {
-        if (!actor.move) throw Error('Move is already spent.');
-        actor.move = false;
+        spendMove(actor);
       }
       if (command.cost !== 'move') spendCore(actor, true);
       actor.alert = false;
@@ -1221,7 +1795,10 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       }
       if (change.pin) pinned(battle, target.id);
       if (change.hidden !== undefined) state.hidden = change.hidden;
-      if (change.alert !== undefined) state.alert = change.alert;
+      if (change.alert !== undefined) {
+        if(change.alert&&(state.holding||state.heldBy))throw Error('Fighters in a Grapple cannot hold ALERT.');
+        state.alert = change.alert;
+      }
       if (change.poison&&!state.poison&&target.position) advancePoison(battle,target);
       if (change.remove) { target.position = null; state.health = 'out-of-action'; }
     }
@@ -1234,6 +1811,101 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
   }
   const pending = battle.pending;
   if (pending) {
+    if(pending.kind==='areaRoll'){
+      if(command.type!=='areaRoll')throw Error('Resolve the declared area attack first.');
+      const actor=unitOf(battle,pending.actorId);
+      battle.pending=null;
+      resolveArea(battle,actor,stateOf(battle,actor.id),{...pending.declaration,dice:command.dice??pending.declaration.dice},pending.attacks);
+      return battle;
+    }
+    if(pending.kind==='shadows'){
+      if(command.type!=='shadows')throw Error('Resolve or pass the Return to the Shadows opportunity.');
+      const actor=unitOf(battle,pending.candidates.shift()!);
+      if(command.destination){
+        if(!command.observerId)throw Error('Choose the enemy reference for Heavy cover.');
+        retreatToShadows(battle,actor,unitOf(battle,command.observerId),command.destination);
+      }
+      if(!pending.candidates.length){
+        battle.pending=null;
+        afterExchange(battle,pending.after);
+      }
+      return battle;
+    }
+    if(pending.kind==='riposte'||pending.kind==='bladeFury'){
+      if(command.type!==pending.kind)throw Error('Resolve or pass the melee follow-up first.');
+      battle.pending=null;
+      if((command.type==='riposte'&&!command.weaponIds?.length)||(command.type==='bladeFury'&&!command.targetId)){
+        if(pending.kind==='riposte')offerShadows(battle,[pending.targetId,pending.actorId],pending.after);
+        else offerShadows(battle,[pending.actorId],pending.after);
+        afterExchange(battle,pending.after);
+        return battle;
+      }
+      const actor=unitOf(battle,pending.actorId),state=stateOf(battle,actor.id);
+      const ids=command.weaponIds??[];
+      if(pending.kind==='bladeFury'&&command.type==='bladeFury'){
+        if(!command.targetId||!pending.targets.includes(command.targetId)||!command.destination||!actor.position||
+          command.destination.z!==actor.position.z)throw Error('Choose the melee follow-up target and a supported endpoint on the same level.');
+        const target=unitOf(battle,command.targetId),distance=pending.step===1?6:3;
+        const path=measuredTravel(battle,actor,command.destination,distance);
+        if(!path.legal||path.warnings.length||entersMineZone(battle,actor,path.path))throw Error('Choose a clear route within the Blade Fury allowance.');
+        actor.position=command.destination;state.moved=true;
+        const plan=attackPlan(battle,actor,target,'fight',ids,command.defenceId);
+        state.hidden=false;
+        if(pending.step===1)state.usedSkills.push('V2-530');
+        ids.forEach(id=>reserveWeapon(battle,actor,id));
+        battle.pending={kind:'hit',attacks:[{...plan,furyStep:pending.step}],...pending.after};
+        event(battle,`${fighterName(actor)} attacks ${fighterName(target)} with Blade Fury.`,['V2-530']);
+        return battle;
+      }
+      if(pending.kind==='riposte'&&command.type==='riposte'){
+        const target=unitOf(battle,pending.targetId);
+        const plan=attackPlan(battle,actor,target,'fight',ids,command.defenceId);
+        ids.forEach(id=>reserveWeapon(battle,actor,id));
+        state.hidden=false;
+        battle.pending={kind:'hit',attacks:[{...plan,riposte:true}],...pending.after};
+        event(battle,`${fighterName(actor)} counters ${fighterName(target)} with Riposte.`,['V2-531']);
+      }
+      return battle;
+    }
+    if(pending.kind==='deviceAttack'){
+      if(command.type!=='deviceAttackDice')throw Error('Resolve the device attack dice first.');
+      resolveDeviceAttack(battle,pending,command.dice);
+      return battle;
+    }
+    if(pending.kind==='planningAhead'){
+      if(command.type!=='selectRanged')throw Error('Choose the active ranged weapon for Planning Ahead.');
+      const unit=unitOf(battle,pending.actorId);
+      const choice=settlementsRangedChoices(battle,unit.id).find(item=>item.id===command.weaponId);
+      if(!choice)throw Error('Choose a ranged weapon from this fighter’s loadout.');
+      stateOf(battle,unit.id).plannedRangedId=choice.id;
+      battle.pending=null;
+      event(battle,`${fighterName(unit)} readies ${choice.name} with Planning Ahead.`,['V2-524']);
+      startActivationActions(battle,unit);
+      return battle;
+    }
+    if(pending.kind==='retraction'){
+      if(pending.escaped===null){
+        if(command.type!=='retractionDice')throw Error('Resolve the retracting surface’s escape tests first.');
+        const riders=pending.plan.riders.filter(rider=>rider.canRoll);
+        const faces=roll(battle,Array(riders.length).fill(20),command.dice);
+        pending.escaped=riders.flatMap((rider,index)=>{
+          const unit=unitOf(battle,rider.fall.actorId),face=faces[index];
+          const pass=settlementsTest(face,statCheck(battle,unit,'agi'));
+          event(battle,`${fighterName(unit)} ${pass?'passes':'fails'} the retraction escape test.`,[pending.plan.ownerId,'V2-084'],[face]);
+          return pass?[unit.id]:[];
+        });
+        if(!pending.escaped.length)retractWithRiders(battle,pending,{});
+      }else{
+        if(command.type!=='retractionExits')throw Error('Choose the ends for the successful escape tests.');
+        retractWithRiders(battle,pending,command.exits);
+      }
+      return battle;
+    }
+    if(pending.kind==='machinery'){
+      if(command.type!=='machineryDice')throw Error('Resolve the pending machinery hazard first.');
+      resolveMachinery(battle,pending,command.dice);
+      return battle;
+    }
     if(pending.kind==='grappleEscape'){
       if(command.type!=='escapeGrapple')throw Error('Resolve the free activation-start Grapple escape.');
       const unit=unitOf(battle,pending.actorId),holder=unitOf(battle,pending.holderId);
@@ -1258,13 +1930,13 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       return battle;
     }
     if(pending.kind==='collision'){
-      if(command.type!=='collisionInjury'||!Number.isInteger(command.damage)||command.damage<0||command.damage>6)throw Error('Enter the table-agreed collision Damage from 0 to 6.');
+      if(command.type!=='collisionInjury')throw Error('Resolve the structure collision Injury roll.');
       const target=unitOf(battle,pending.actorId);
-      const [face]=roll(battle,[20],command.dice),wound=settlementsTest(face,command.damage-target.stats.armour);
-      receiveHits(battle,target,0,Number(wound),true);battle.tableDecisions++;
-      event(battle,`${fighterName(target)} takes a structure collision using table-agreed Damage ${command.damage}.`,[pending.ownerId,'V2-114'],[face]);
-      battle.pending=null;checkElimination(battle);
-      if(battle.actorId&&battle.phase!=='finished'&&!conscious(stateOf(battle,battle.actorId)))nextActivation(battle);
+      const [face]=roll(battle,[20],command.dice),wound=settlementsTest(face,STRUCTURE_COLLISION_DAMAGE-target.stats.armour);
+      receiveHits(battle,target,0,Number(wound),true);
+      event(battle,`${fighterName(target)} ${wound?'takes a Wound':'takes no Wound'} from the Damage +${STRUCTURE_COLLISION_DAMAGE} structure collision.`,[pending.ownerId,'V2-114'],[face]);
+      battle.pending=null;
+      afterExchange(battle,pending);
       return battle;
     }
     if(pending.kind==='fall'){
@@ -1283,15 +1955,20 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       if (command.type !== 'areaInjury') throw Error('Resolve the pending area Injury.');
       const faces = roll(battle,Array(settlementsDiceNeeded(battle)).fill(20),command.dice);
       const size = pending.piercing ? 2 : 1;
+      const actor=battle.actorId?unitOf(battle,battle.actorId):null;
+      const eligible=actor&&ability(actor,'V2-523')&&pending.ownerId!=='V2-501'&&
+        battle.pack.cards.find(card=>card.id===pending.ownerId)?.kind!=='Deployable';
+      const awards:{sourceId:string;defeatedId:string}[]=[];
       for(const id of new Set(pending.targetIds)){
         const unit=unitOf(battle,id), hitDice=pending.targetIds.flatMap((target,index)=>target===id?[faces.slice(index*size,(index+1)*size)]:[]);
         const wounds=hitDice.filter(dice=>settlementsTest(Math.max(...dice),pending.damage-unit.stats.armour)).length;
+        const wasUp=conscious(stateOf(battle,id));
         receiveHits(battle,unit,hitDice.length,wounds);
+        if(eligible&&actor.teamId!==unit.teamId&&wasUp&&stateOf(battle,id).health==='down')awards.push({sourceId:actor.id,defeatedId:id});
         event(battle,`${fighterName(unit)} loses ${wounds} Wounds from ${hitDice.length} hit${hitDice.length===1?'':'s'}.`,['V2-114','V2-248',pending.ownerId],hitDice.flat());
       }
       battle.pending = null;
-      checkElimination(battle);
-      if (battle.phase !== 'finished' && battle.actorId && !conscious(stateOf(battle,battle.actorId))) nextActivation(battle);
+      afterExchange(battle,{},awards);
       return battle;
     }
     if (pending.kind === 'charge' && command.type === 'chargeMove') {
@@ -1321,6 +1998,13 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       battle.pending = null;
       if (succeeds) {
         const attack = attackPlan(battle, actor, target, 'fight', pending.charge.weaponIds, pending.charge.defenceId);
+        const defender=stateOf(battle,target.id);
+        if(ability(target,'V2-537')&&!defender.usedSkills.includes('V2-537')){
+          attack.aboutToBreak=true;
+          defender.usedSkills.push('V2-537');
+          for(const die of attack.defence)die.modifier+=stressPenalty(battle,target)+defender.stress;
+          event(battle,`${fighterName(target)} reverses Stress for the Charge exchange.`,['V2-537']);
+        }
         attack.dice.splice(1, 0, { ...attack.dice[0] });
         for (const id of pending.charge.weaponIds) reserveWeapon(battle, actor, id);
         stateOf(battle, actor.id).aimed = false;
@@ -1329,41 +2013,72 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       event(battle, `${fighterName(actor)} rolls ${faces.join(' + ')} for Charge and ${succeeds ? 'reaches engagement' : 'stops short'}.`, ['V2-082',...(extreme?['V2-519']:[])], faces);
       return battle;
     }
-    if ((command.type === 'reaction' || command.type === 'dive') && pending.kind === 'reaction') {
+    if ((command.type === 'reaction' || command.type === 'dive'||command.type==='reactionMove') && pending.kind === 'reaction') {
       const candidate = pending.candidates.shift()!;
       const actor = unitOf(battle, candidate), trigger = unitOf(battle, pending.triggeringId);
+      const state=stateOf(battle,candidate);
       if (command.type === 'dive') {
-        if (pending.then !== 'exchange' && pending.then !== 'charge') throw Error('Dive requires an incoming shot or Charge.');
-        if(pending.attacks.length>1)throw Error('Dive against a multi-target Impale shot needs table adjudication.');
+        if (!settlementsHasAlert(battle,candidate)||pending.then !== 'exchange' && pending.then !== 'charge') throw Error('Dive requires ALERT and an incoming shot or Charge.');
         const preview = measuredTravel(battle, actor, command.destination, 3);
         if (!preview.legal || preview.warnings.length) throw Error([...preview.errors, ...preview.warnings].join(' '));
-        const state = stateOf(battle, actor.id);
-        const before = sight(battle, trigger, actor);
+        if(entersMineZone(battle,actor,preview.path)||command.destination.z!==actor.position?.z)throw Error('Use a same-level Dive route clear of armed mines.');
+        const penetrating=pending.attacks[0]?.dice.some(die=>tag(weapon(battle,die.weaponId),'V2-585'));
+        const before = sight(battle, trigger, actor,penetrating,stateOf(battle,trigger.id).holding??undefined);
         const [face] = roll(battle, [20], command.dice);
         const passed = settlementsTest(face,statCheck(battle,actor,'agi'));
-        if (passed) actor.position = command.destination;
+        if (passed){actor.position=command.destination;state.moved=true;revealHidden(battle,actor);}
         state.reacted = true; pinned(battle, actor.id);
-        const after = sight(battle, trigger, actor);
+        const after = sight(battle, trigger, actor,penetrating,stateOf(battle,trigger.id).holding??undefined);
         const penalty = (cover: number) => cover >= .5 ? 4 : cover > 0 ? 2 : 0;
         pending.attacks = pending.attacks.filter(attack => {
-          for (const die of attack.dice) die.modifier += penalty(before.cover) - penalty(after.cover) - (after.cover > 0 ? 2 : 0);
+          if(attack.actorId!==trigger.id||attack.targetId!==actor.id)return true;
+          for (const die of attack.dice){
+            const ignore=tag(weapon(battle,die.weaponId),'V2-239')?.value??0;
+            die.modifier+=Math.max(0,penalty(before.cover)-ignore)-Math.max(0,penalty(after.cover)-ignore)-(after.cover>0?2:0);
+          }
           return after.visible && attack.dice.every(die => {
-            const range = weapon(battle, die.weaponId).range;
-            return typeof range === 'number' && gap(trigger, actor) <= range + EPS;
+            const profile=weapon(battle,die.weaponId);
+            return profile.range!=='melee'&&gap(trigger,actor)<=bonusRange(battle,trigger,profile)+EPS;
           });
         });
         event(battle, `${fighterName(actor)} ${passed ? 'Dives' : 'fails to Dive'} and is Pinned.`, ['V2-065'], [face]);
+        if(pending.charge&&(!after.visible||gap(trigger,actor)>effectiveStat(battle,trigger,'move')+(ability(trigger,'V2-519')?12:6)+EPS)){
+          delete pending.charge;
+          event(battle,'The Dive leaves the declared Charge unreachable. Move and Core remain spent.',['V2-065','V2-082']);
+        }
+      } else if(command.type==='reactionMove'){
+        if(!settlementsHasAlert(battle,candidate)||!['begin','end'].includes(pending.then)||engaged(battle,actor)||state.stationaryUsed||state.holding||state.carrying)
+          throw Error('Use ALERT for a normal reaction Move while standing and unengaged.');
+        const preview=measuredTravel(battle,actor,command.destination,effectiveStat(battle,actor,'move'));
+        if(!preview.legal||preview.warnings.length||entersMineZone(battle,actor,preview.path)||enemies(battle,actor).some(enemy=>
+          enemy.position?.z===command.destination.z&&gap({...actor,position:command.destination},enemy)<1-EPS))
+          throw Error('Choose a clear reaction Move that ends outside engagement and avoids hazards.');
+        actor.position=command.destination;state.reacted=true;state.alert=false;state.moved=true;state.hidden=false;
+        revealHidden(battle,actor);
+        event(battle,`${fighterName(actor)} spends ALERT to Move ${preview.distance.toFixed(2)}″.`,['V2-061','V2-065','V2-078']);
       } else if (command.weaponId) {
-        const attack = attackPlan(battle, actor, trigger, 'shoot', [command.weaponId]);
-        if(pending.attacks.length>1||impaleTargets(battle,actor,trigger,equipped(battle,actor,command.weaponId).profile).length)throw Error('Multi-target Impale with a reaction requires table adjudication. You may pass or use a different weapon.');
-        const state = stateOf(battle, actor.id);
-        state.alert = false; state.reacted = true; state.aimed = false;
+        const [attack,...continuing] = shootingPlans(battle,actor,trigger,[command.weaponId],command.interceptionDie);
+        if(command.watchOut){
+          const helper=pending.then==='charge'?settlementsWatchOut(battle,candidate).find(unit=>unit.id===command.watchOut!.providerId):undefined;
+          if(!helper)throw Error('Choose a Watch Out provider with line of sight within 12 inches of the charged fighter.');
+          const support=stateOf(battle,helper.id);
+          if(command.watchOut.resource==='core')spendCore(support);
+          else {
+            if(command.watchOut.resource!=='alert'||!settlementsHasAlert(battle,helper.id))throw Error('The Watch Out provider needs available ALERT.');
+            support.alert=false;support.reacted=true;
+          }
+          event(battle,`${fighterName(helper)} spends ${command.watchOut.resource.toUpperCase()} to let ${fighterName(actor)} Shoot with Watch Out!.`,['V2-521','V2-065']);
+        }else{
+          if(!settlementsHasAlert(battle,candidate))throw Error('This fighter has no eligible ALERT. Choose Watch Out or pass.');
+          state.alert=false;state.reacted=true;
+          event(battle, `${fighterName(actor)} spends ALERT to ${pending.then === 'exchange' ? 'Return Fire' : 'Shoot'}.`, ['V2-061', 'V2-065']);
+        }
+        state.aimed = false;
         reserveWeapon(battle, actor, command.weaponId);
         throwInstance(battle,actor,command.weaponId,attack);
-        pending.attacks.push(attack);
-        event(battle, `${fighterName(actor)} spends ALERT to ${pending.then === 'exchange' ? 'Return Fire' : 'Shoot'}.`, ['V2-061', 'V2-065']);
+        pending.attacks.push(attack,...continuing);
       } else event(battle, `${fighterName(actor)} passes the reaction.`, ['V2-065']);
-      if (pending.candidates.length === 0) advanceReaction(battle, pending.then, pending.attacks, pending.charge);
+      if (pending.candidates.length === 0) advanceReaction(battle, pending.then, pending.attacks, pending.charge,pending.area);
       return battle;
     }
     if (pending.kind === 'reaction' || pending.kind === 'charge') throw Error('Resolve the pending reaction or Charge first.');
@@ -1407,17 +2122,29 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
         const target = unitOf(battle, attack.targetId), hit = hits(attack);
         const wasUp=conscious(stateOf(battle,target.id));
         const details = hit.map(die => {
-          const profile = weapon(battle, die.weaponId), dice = faces.slice(index, index + injuryDice(profile)); index += dice.length;
-          return { dice, profile, wounds: !!dice.length && settlementsTest(Math.max(...dice), (die.damage??profile.damage)+(die.injury??0)-target.stats.armour-defenseInjury(battle,target)) };
+          const profile=weapon(battle,die.weaponId),dice=faces.slice(index,index+attackInjuryDice(battle,attack,die));
+          index+=dice.length;
+          const defence=attack.area?0:defenseInjury(battle,target);
+          return {dice,profile,wounds:!!dice.length&&settlementsTest(Math.max(...dice),(die.damage??profile.damage)+(die.injury??0)-target.stats.armour-defence)};
         });
         return { attack, target, hit, details,wasUp };
       });
       // Determine both sides' rolls before changing either side's state.
       battle.pending = null;
+      const awards:EyesAward[]=[];
       for (const result of results) {
         const { attack, target, hit, details } = result;
         const actor = unitOf(battle,attack.actorId), defender=stateOf(battle,target.id);
         const wounds = details.filter(outcome => outcome.wounds).length;
+        const canEarnAlert=attack.kind==='shoot'&&conscious(defender)&&actor.teamId!==target.teamId&&ability(actor,'V2-523');
+        if(attack.area){
+          const {effect,ownerId}=attack.area;
+          if(effect==='injury')receiveHits(battle,target,hit.length,wounds);
+          else applyAreaCondition(battle,actor,target,effect);
+          if(canEarnAlert&&defender.health==='down')awards.push({sourceId:actor.id,defeatedId:target.id});
+          event(battle,`${fighterName(target)} resolves the ${effect} effect from the area attack.`,['V2-248',ownerId],details.flatMap(outcome=>outcome.dice));
+          continue;
+        }
         if(attack.dice[0]?.weaponId===INCAPACITATE.id){
           if(hit.length){receiveHits(battle,target,1,0);stun(battle,target.id);}
           event(battle,`${fighterName(actor)} ${hit.length?`Stuns ${fighterName(target)}`:`misses ${fighterName(target)}`} with Incapacitate.`,[INCAPACITATE.id,'V2-498']);
@@ -1430,6 +2157,11 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
         if (details.some(outcome => tag(outcome.profile,'V2-582'))) stun(battle,target.id);
         else if (!tough&&details.some(outcome => !outcome.wounds&&(tag(outcome.profile,'V2-242')||attack.kind==='shoot'&&ability(actor,'V2-522')))) pinned(battle, target.id);
         if(attack.selfStress)applyStress(battle,actor,attack.selfStress);
+        if(canEarnAlert&&defender.health==='down')awards.push({sourceId:actor.id,defeatedId:target.id});
+        if(attack.aboutToBreak){
+          defender.stress=Math.min(ability(target,'V2-538')?7:5,defender.stress+1);
+          if(conscious(defender))battle.forcedBreak={actorId:target.id,after};
+        }
         if(attack.thrown&&result.wasUp&&defender.health==='down'&&target.position&&actor.position){
           const length=Math.hypot(actor.position.x-target.position.x,actor.position.y-target.position.y)||1;
           const position={x:target.position.x+(actor.position.x-target.position.x)/length*target.baseDiameter/2,
@@ -1442,22 +2174,16 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       for(const result of results){
         if(result.details.some(outcome=>tag(outcome.profile,'V2-584')))stateOf(battle,result.target.id).entangledBy=result.attack.actorId;
         const forced=result.details.find(entry=>tag(entry.profile,'V2-513')||tag(entry.profile,'V2-568'));
-        if(forced&&!battle.pending)displaceFromWeapon(battle,unitOf(battle,result.attack.actorId),result.target,forced.profile);
+        if(forced&&!battle.pending)displaceFromWeapon(battle,unitOf(battle,result.attack.actorId),result.target,forced.profile,after);
         const cleave=result.details.find(entry=>entry.wounds&&tag(entry.profile,'V2-567'));
         if(cleave&&!battle.pending&&result.wasUp&&stateOf(battle,result.target.id).health==='down'){
           const actor=unitOf(battle,result.attack.actorId),item=stateOf(battle,actor.id).weapons.find(weapon=>weapon.ownerId===cleave.profile.id&&canAttackWith(cleave.profile,weapon));
           const targets=enemies(battle,actor).filter(enemy=>enemy.id!==result.target.id&&gap(actor,enemy)<=EPS&&sight(battle,actor,enemy).visible);
           if(item&&targets.length)battle.pending={kind:'cleave',actorId:actor.id,weapon:item.id,targets:targets.map(target=>target.id)};
         }
+        meleeFollowUp(battle,result.attack,result.wasUp&&stateOf(battle,result.target.id).health==='down',result.hit.length,after);
       }
-      checkElimination(battle);
-      if (battle.phase !== 'finished'&&!battle.pending) {
-        if (after.endActivation || (battle.actorId && !conscious(stateOf(battle, battle.actorId)))) nextActivation(battle);
-        else if (after.charge && battle.actorId) {
-          if (stateOf(battle, battle.actorId).health === 'standing') battle.pending = { kind: 'charge', charge: after.charge };
-          else event(battle, 'The reaction interrupted the Charge. Move and Core remain spent.', ['V2-065', 'V2-082']);
-        }
-      }
+      afterExchange(battle,after,awards);
       return battle;
     } else throw Error('Resolve the pending decision before taking another action.');
     return battle;
@@ -1478,22 +2204,15 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
     if (!activationCandidates(battle).length) endRound(battle);
   } else if (command.type === 'activate' && battle.phase === 'activation' && !battle.actorId) {
     if (!activationCandidates(battle).some(unit => unit.id === command.actorId)) throw Error('Choose a fighter who still has an activation on the active crew.');
-    const unit = unitOf(battle, command.actorId);
-    battle.actorId = unit.id;
-    const state = stateOf(battle, unit.id);
-    state.droneTurn='ready';
-    state.moved=false;state.stationaryUsed=false;
-    state.brace=false;state.toughness=false;
-    state.taunt=0;
-    for(const device of battle.devices.filter(device=>device.operatorId===unit.id&&device.ownerId==='V2-215'&&device.state==='active'))device.state='offline';
-    battle.marks = battle.marks.filter(mark=>mark.sourceId!==unit.id);
-    state.pivoted = false;
-    if(state.heldBy)battle.pending={kind:'grappleEscape',actorId:unit.id,holderId:state.heldBy};
-    else beginActivation(battle,unit);
+    activateFighter(battle,unitOf(battle,command.actorId));
   } else if (command.type === 'endActivation' && battle.phase === 'activation' && battle.actorId) {
     const unit = unitOf(battle, battle.actorId);
     if(stateOf(battle,unit.id).droneTurn==='acting')throw Error('Finish the drone before ending the paired activation.');
     revealHidden(battle, unit);
+    if(command.followId){
+      if(!settlementsFollowOptions(battle).some(candidate=>candidate.id===command.followId))throw Error('Choose a visible unactivated friendly within 6 inches for On Me.');
+      battle.followActivationId=command.followId;
+    }
     event(battle, `${fighterName(unit)} ends their activation.`, ['V2-055']);
     openReaction(battle, unit, 'end');
   } else if(command.type==='fire'&&battle.phase==='fire'){
@@ -1542,7 +2261,23 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
   } else {
     const { unit, state } = activator(battle, command.type === 'rally' || command.type === 'flight');
     if(command.type!=='drone'&&state.droneTurn==='acting')throw Error('Finish the drone activation first.');
-    if (command.type === 'move') {
+    if(command.type==='breakthroughExit'){
+      if(battle.fixture!==WORKSHOP_BREAKTHROUGH||!unit.position||unit.position.z!==0||Math.abs(unit.position.y-breakthroughEdge(battle,unit.id))>unit.baseDiameter+EPS||
+        state.holding||state.carrying||engaged(battle,unit))throw Error('Reach the enemy deployment edge on foot to extract.');
+      spendCore(state);
+      state.health='evacuated';unit.position=null;
+      battle.scores[unit.teamId]+=3;
+      event(battle,`${fighterName(unit)} extracts for 3 VP.`,['V2-354','V2-454']);
+      if(!checkElimination(battle))nextActivation(battle);
+    } else if(command.type==='attackDevice'){
+      attackDevice(battle,unit,state,command);
+    } else if(command.type==='convertMotivatedMove'){
+      if(!state.motivate||state.extraCore||state.health!=='standing')throw Error('Motivate lets a standing fighter convert Move to an available Core.');
+      spendMove(state);
+      if(state.core)state.extraCore=true;
+      else state.core=true;
+      event(battle,`${fighterName(unit)} converts Move to Core.`,['V2-342']);
+    } else if (command.type === 'move') {
       const preview = settlementsMovePreview(battle, command.mode, command.destination);
       if (!preview.legal) throw Error(preview.errors.join(' '));
       if (preview.warnings.length) throw Error('This route has a hazard requiring table adjudication.');
@@ -1551,9 +2286,9 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
         captive.position=path.at(-1)!;revealHidden(battle,captive);
         stepFieldDevices(battle,captive,path);
       }
-      unit.position = { ...command.destination }; state.move = false; state.alert = false;
+      unit.position = { ...command.destination }; spendMove(state);
       state.moved = true;
-      if (command.mode === 'sprint' && !ability(unit,'V2-331')) state.core = false;
+      if (command.mode === 'sprint' && !ability(unit,'V2-331')) spendCore(state);
       if (command.mode !== 'sneak') state.hidden = false;
       if(command.reloadId){
         const {instance,profile}=equipped(battle,unit,command.reloadId);
@@ -1573,16 +2308,26 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       event(battle, `${fighterName(unit)} faces ${command.facing}°.`, ['V2-074']);
     } else if (command.type === 'recover') {
       if (state.health !== 'pinned' || !state.move) throw Error('Recover uses Move to stand up from Pinned.');
-      state.move = false; state.health = 'standing'; state.alert = false;
+      spendMove(state); state.health = 'standing';
       event(battle, `${fighterName(unit)} stands up.`, ['V2-117']);
     } else if (command.type === 'aim' || command.type === 'alert' || command.type === 'hide') {
       if (engaged(battle, unit)) throw Error('The fighter must be unengaged.');
+      if(command.type==='alert'&&state.holding)throw Error('A grappler holding a captive cannot gain ALERT.');
       if (command.type === 'hide' && (battle.marks.some(mark=>mark.targetId===unit.id) || unit.position && lit(battle, unit.position) || enemies(battle, unit).some(other => sight(battle, other, unit).visible))) throw Error('An enemy has line of sight, the unit is Marked, or floodlights are active.');
       spendCore(state);
       if (command.type === 'aim') state.aimed = true;
       if (command.type === 'alert') state.alert = true;
       if (command.type === 'hide') state.hidden = true;
       event(battle, `${fighterName(unit)} uses ${command.type.toUpperCase()}.`, [command.type === 'aim' ? 'V2-099' : command.type === 'alert' ? 'V2-061' : 'V2-154']);
+    } else if(command.type==='deployBarricade'||command.type==='deployLadder'){
+      const owner=command.type==='deployBarricade'?FOLDING_BARRICADE:CLIMBING_GEAR;
+      const count=state.fieldTools?.[owner]??0;
+      if(!unit.position||engaged(battle,unit)||count>=(state.supplies[owner]??0))throw Error('Use an undeployed copy of this tool while unengaged.');
+      spendCore(state);
+      if(command.type==='deployBarricade')battle.setup={...battle.setup,...foldingBarricade(battle,unit,command.start,command.end)};
+      else battle.setup.spatial=climbingLink(battle,unit,command.destination);
+      (state.fieldTools??={})[owner]=count+1;
+      event(battle,`${fighterName(unit)} deploys ${battle.pack.cards.find(card=>card.id===owner)!.name}.`,[owner]);
     } else if(command.type==='traverse'){
       if(state.holding)throw Error('Release the captive before attempting guided vertical traversal.');
       if(!unit.position||!state.move||state.health!=='standing'||engaged(battle,unit))throw Error('Traversal requires Move and a standing unengaged fighter.');
@@ -1603,7 +2348,7 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       const modifier=statCheck(battle,unit,'agi');
       if(canScale&&!settlementsTest(faces[0],modifier))faces.push(...roll(battle,[20],command.dice?.slice(1).length?command.dice.slice(1):undefined));
       const pass=!test||settlementsTest(faces.at(-1)!,modifier);
-      state.move=false;state.alert=false;state.hidden=false;
+      spendMove(state);state.hidden=false;
       if(pass)unit.position=destination;
       else if(command.mode==='drop'||command.mode==='jump'||faces.at(-1)===1){
         const landing=command.mode==='drop'?destination:command.mode==='climb'?origin:{x:(origin.x+destination.x)/2,y:(origin.y+destination.y)/2,z:0};
@@ -1653,7 +2398,19 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       event(battle,`${fighterName(target)} gains +4 ${stat.toUpperCase()} for the battle.`,['V2-270',command.ownerId]);
     } else if (command.type === 'skill') {
       const id=command.skillId;
-      if(!ability(unit,id)||engaged(battle,unit)||!['V2-311','V2-316','V2-336','V2-340','V2-341','V2-343','V2-344','V2-516','V2-539'].includes(id))throw Error('Choose an equipped guided skill and an eligible user.');
+      if(!ability(unit,id)||engaged(battle,unit)||!['V2-311','V2-316','V2-336','V2-340','V2-341','V2-342','V2-343','V2-344','V2-516','V2-536','V2-539'].includes(id))throw Error('Choose an equipped guided skill and an eligible user.');
+      if(id==='V2-536'||id==='V2-342'){
+        const motivate=id==='V2-342',range=motivate?8:6;
+        const targets=command.targetIds.map(id=>unitOf(battle,id));
+        if(targets.length!==2||targets[0].id===targets[1].id||targets.some(target=>target.teamId!==unit.teamId||!target.position||
+          !conscious(stateOf(battle,target.id))||span(unit.position!,target.position)>range+EPS))throw Error(`Choose two distinct friendlies within ${range} inches.`);
+        spendCore(state);
+        const faces=motivate?roll(battle,[20],command.dice):undefined;
+        const pass=!faces||settlementsTest(faces[0],statCheck(battle,unit,'nrv'));
+        if(pass)for(const target of targets)stateOf(battle,target.id)[motivate?'motivateQueued':'coordinationQueued']=true;
+        event(battle,`${fighterName(unit)} ${pass?(motivate?'motivates':'coordinates'):'fails to motivate'} ${targets.map(fighterName).join(' and ')}.`,[id],faces);
+        return battle;
+      }
       if(['V2-311','V2-343','V2-344','V2-516','V2-539'].includes(id)){
         spendCore(state);
         if(id==='V2-311')state.brace=true;
@@ -1704,7 +2461,8 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       if(command.charge){
         const center=terrainPosition(battle.setup.board,door),north=door.side==='north'||door.side==='south';
         const side=(p:UnitPosition)=>north?p.y-center.y:p.x-center.x;
-        const targets=enemies(battle,unit,true).filter(enemy=>Math.abs(enemy.position!.z-center.z)<=EPS&&side(unit.position!)*side(enemy.position!)<0&&span(enemy.position!,center)-enemy.baseDiameter/2<=2+EPS);
+        const targets=screenAreaTargets(battle,enemies(battle,unit,true).filter(enemy=>Math.abs(enemy.position!.z-center.z)<=EPS&&
+          side(unit.position!)*side(enemy.position!)<0&&span(enemy.position!,center)-enemy.baseDiameter/2<=2+EPS));
         if(targets.length)battle.pending={kind:'areaInjury',ownerId:'V2-501',targetIds:targets.map(target=>target.id),damage:1,piercing:false};
       }
     } else if(command.type==='hatchTravel'){
@@ -1718,7 +2476,7 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       const config=battle.setup.spatial??defaultSpatialConfig(board);
       if(positionErrors(battle.setup,config,unit.id,destination).length||enemies(battle,unit).some(enemy=>gap({...unit,position:destination},enemy)<1-EPS))throw Error('The Service hatch exit is blocked or engaged.');
       if(entersMineZone(battle,unit,[destination,destination]))throw Error('An armed mine covers the hatch exit. Resolve the exit hazard at the table.');
-      unit.position={...destination};state.move=false;state.alert=false;state.hidden=false;state.moved=true;
+      unit.position={...destination};spendMove(state);state.hidden=false;state.moved=true;
       revealHidden(battle,unit);
       event(battle,`${fighterName(unit)} crosses ${hatch.name} at half speed.`,[SERVICE_HATCH,'V2-078']);
       stepFieldDevices(battle,unit,[destination,destination]);
@@ -1727,6 +2485,24 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       const board = battle.setup.board, feature = boardFeature(board, command.featureId);
       if (!feature?.rules || feature.rules.systemId !== 'settlements') throw Error('Choose a board object bound to a Settlements terrain card.');
       const id = feature.rules.cardId;
+      if(id===CONVEYOR&&!('parts'in feature))throw Error('Bind the conveyor to a rectangular platform.');
+      if(id===CRANE&&(!('w'in feature)||feature.type!=='poi'))throw Error('Bind the crane to a Point of Interest marker.');
+      if(id===COMPACTOR&&!('parts'in feature))throw Error('Bind the compactor to an enclosure.');
+      const machine=id===CRANE&&'w'in feature?planCrane(battle,feature,command.crane):
+        id===COMPACTOR&&'parts'in feature?planCompactor(battle,feature):null;
+      if(machine?.hazards.some(hazard=>{
+        const target=unitOf(battle,hazard.actorId);
+        return entersMineZone(battle,target,[target.position!,hazard.destination]);
+      }))throw Error('A Crush escape crosses an armed mine zone. Record the combined hazards at the table.');
+      const conveyor=id===CONVEYOR&&'parts'in feature?planConveyor(battle,feature,command.conveyor):null;
+      if(conveyor?.paths.some(path=>entersMineZone(battle,unitOf(battle,path.actorId),path.path)))throw Error('Conveyor riders cross an armed mine zone. Resolve their combined hazards at the table.');
+      const retraction=RETRACTABLE.has(id)&&'parts'in feature?planRetraction(battle,feature):null;
+      if(retraction?.riders.some(rider=>{
+        const unit=unitOf(battle,rider.fall.actorId),origin=unit.position!;
+        return [rider.fall.destination,...retraction.exits.filter(exit=>rider.exitIds.includes(exit.id)).map(exit=>exit.position)]
+          .some(destination=>entersMineZone(battle,unit,[origin,destination]));
+      }))throw Error('A retractable surface escape or fall crosses an armed mine zone. Resolve those hazards at the table.');
+      const operate=()=>machine?applyMachine(battle,machine):conveyor?applyConveyor(battle,conveyor):retraction?startRetraction(battle,retraction):operateTerrain(battle,feature,command.destination);
       if (command.terminalId) {
         const terminal = board.markers.find(marker => marker.id === command.terminalId && marker.type === 'terminal');
         if (!terminal || !terrainControls(board, terminal).some(linked => linked.id === feature.id)) throw Error('The terminal lacks a valid link to this feature.');
@@ -1742,19 +2518,26 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
           event(battle, `${fighterName(unit)} fails to hack ${terminal.name}${face === 1 ? '; terminal Frozen' : ''}.`, ['V2-165', id], [face]);
           return battle;
         }
-        const outcome = operateTerrain(battle, feature, command.destination);
+        const outcome = operate();
         event(battle, `${fighterName(unit)} ${outcome} ${feature.name} via ${terminal.name}.`, ['V2-165', id], [face]);
         deed(battle,unit.teamId,'V2-482');
       } else {
         const ends=id===SERVICE_HATCH&&'w'in feature?hatchEnds(board,feature):null;
         const atHatch=ends&&unit.position&&Math.min(span(unit.position,ends.start),span(unit.position,ends.end))<=unit.baseDiameter/2+.05;
-        if (!atHatch&&!inContact(board, unit, feature)) throw Error('Use the physical control in base contact.');
+        const onPlatform=(id===CONVEYOR||RETRACTABLE.has(id))&&'parts'in feature&&unit.position&&Math.abs(unit.position.z-feature.height)<EPS&&
+          inContact(board,{...unit,position:{...unit.position,z:0}},feature);
+        if (!atHatch&&!onPlatform&&!inContact(board, unit, feature)) throw Error('Use the physical control in base contact.');
         if(command.free){
           if(!ability(unit,'V2-339')||state.usedSkills.includes('V2-339')||state.health!=='standing')throw Error('Smart grants one free physical Interact per round.');
           state.usedSkills.push('V2-339');state.alert=false;
         }else spendCore(state);
-        const outcome = operateTerrain(battle, feature, command.destination);
-        event(battle, `${fighterName(unit)} ${outcome} ${feature.name}.`, ['V2-162', id,...(command.free?['V2-339']:[])]);
+        const faces=retraction||machine?.hazards.length||conveyor&&(conveyor.positions.length||conveyor.hazards.length)?roll(battle,[20],command.dice):undefined;
+        if(faces&&!settlementsTest(faces[0],statCheck(battle,unit,'int'))){
+          event(battle,`${fighterName(unit)} fails the INT test to operate ${feature.name}.`,['V2-162',id],faces);
+          return battle;
+        }
+        const outcome = operate();
+        event(battle, `${fighterName(unit)} ${outcome} ${feature.name}.`, ['V2-162', id,...(command.free?['V2-339']:[])],faces);
         deed(battle,unit.teamId,'V2-482');
       }
     } else if(command.type==='grapple'){
@@ -1765,7 +2548,7 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       spendCore(state);state.hidden=false;other.hidden=false;
       const faces=roll(battle,[20,20],command.dice);
       const pass=settlementsOpposed(faces[0],statCheck(battle,unit,'str'),faces[1],statCheck(battle,target,'str'));
-      if(pass){state.holding=target.id;other.heldBy=unit.id;}
+      if(pass){state.holding=target.id;other.heldBy=unit.id;state.alert=false;other.alert=false;}
       event(battle,`${fighterName(unit)} ${pass?'grapples':'fails to grapple'} ${fighterName(target)}.`,['V2-023','V2-308'],faces);
     } else if(command.type==='releaseGrapple'){
       if(!state.holding)throw Error('This fighter has no captive to release.');
@@ -1867,11 +2650,11 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       spendCore(state);
       const [face]=roll(battle,[20],command.dice),pass=settlementsTest(face,statCheck(battle,unit,'agi'));
       if(pass){unit.position=command.destination;state.hidden=false;}
-      else state.move=false;
+      else if(state.move)spendMove(state);
       event(battle,`${fighterName(unit)} ${pass?'disengages':'fails Disengage. Resolve the free enemy hit before moving using a table ruling'}.`,['V2-093'],[face]);
     } else if (command.type === 'charge') {
       const target = unitOf(battle, command.targetId);
-      if (!state.move || !state.core || state.health !== 'standing' || state.attacked || state.carrying || state.holding || engaged(battle, unit) ||
+      if (!state.move || !state.core || state.health !== 'standing' || !settlementsAttackAvailable(state) || state.carrying || state.holding || engaged(battle, unit) ||
         !enemies(battle, unit).some(enemy => enemy.id === target.id) || !sight(battle, unit, target).visible || gap(unit, target) > effectiveStat(battle,unit,'move')+(ability(unit,'V2-519')?12:6)+EPS ||
         target.position?.z !== unit.position?.z) throw Error('Charge requires a standing unengaged fighter with both actions and a visible enemy within MOVE + 6 on the same level.');
       const hands = command.weaponIds.map(id => equipped(battle, unit, id).profile);
@@ -1880,7 +2663,7 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
         (hands.length > 1 && hands.some(profile => profile.hands !== 1))) throw Error('Choose eligible melee weapons before declaring the Charge.');
       const defender = settlementsWeapons(battle, target.id, 'defend');
       if (defender.length > 1 && !defender.some(option => option.id === command.defenceId)) throw Error('Choose the defender’s weapon before the Charge.');
-      state.core = false; state.move = false; state.attacked = true; state.alert = false; state.hidden = false;
+      spendCore(state);spendMove(state);recordAttack(state);state.hidden = false;
       event(battle, `${fighterName(unit)} declares a Charge against ${fighterName(target)}.`, ['V2-082']);
       openReaction(battle, unit, 'charge', [], target.id, { targetId: target.id, weaponIds: command.weaponIds, defenceId: command.defenceId });
     } else if (command.type === 'flight') {
@@ -1888,44 +2671,44 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       if (engaged(battle, unit)) throw Error('Forced flight from engagement needs a table-resolved free exchange before moving.');
       const preview = measuredTravel(battle, unit, command.destination, unit.stats.move * 2);
       if (!preview.legal || preview.warnings.length) throw Error([...preview.errors, ...preview.warnings].join(' '));
-      const edge = (point: UnitPosition) => Math.min(point.x, point.y, battle.setup.board.width - point.x, battle.setup.board.depth - point.y);
+      const edge = (point: UnitPosition) => distanceToBoardEdge(battle,unit,point);
       if (state.morale === 'bugging-out' && edge(command.destination) >= edge(unit.position!) - EPS) throw Error('Choose a safe path towards a reachable board edge.');
       if (state.morale === 'bolting' && enemies(battle, unit).some(enemy => sight(battle, enemy, { ...unit, position: command.destination }).visible)) throw Error('Bolting must end outside enemy line of sight in this fixture.');
       unit.position = command.destination;
-      if (state.morale === 'bugging-out' && edge(command.destination) <= unit.baseDiameter / 2 + EPS) { state.health = 'withdrawn'; unit.position = null; }
+      if (state.morale === 'bugging-out' && edge(command.destination) <= EPS) { state.health = 'withdrawn'; unit.position = null; }
       state.move = false; state.core = false; state.alert = false; state.hidden = false;
       event(battle, `${fighterName(unit)} resolves forced flight${state.health === 'withdrawn' ? ' and leaves the board' : ''}.`, ['V2-139']);
       checkElimination(battle);
       if (battle.phase !== 'finished') nextActivation(battle);
     } else if(command.type==='shove'){
       const target=unitOf(battle,command.targetId);
-      if(state.attacked||!enemies(battle,unit).includes(target)||unit.position?.z!==target.position?.z||gap(unit,target)>1+EPS||
+      if(!settlementsAttackAvailable(state)||!enemies(battle,unit).includes(target)||unit.position?.z!==target.position?.z||gap(unit,target)>1+EPS||
         !(sight(battle,unit,target).visible||sight(battle,target,unit).visible))throw Error('Shove requires an engaged enemy and an unused attack.');
       if(stateOf(battle,target.id).heldBy||stateOf(battle,target.id).holding)throw Error('Shoving a grappled pair requires a table ruling.');
-      spendCore(state);state.attacked=true;state.hidden=false;
+      spendCore(state);recordAttack(state);state.hidden=false;
       const faces=roll(battle,[20,20],command.dice);
       const pass=settlementsOpposed(faces[0],statCheck(battle,unit,'str'),faces[1],statCheck(battle,target,'str'));
       event(battle,`${fighterName(unit)} ${pass?'shoves':'fails to shove'} ${fighterName(target)}.`,['V2-023','V2-106'],faces);
       if(pass)displaceDirectly(battle,unit,target,2,'V2-106');
       checkElimination(battle);
     } else if (command.type === 'attack') {
-      if (state.attacked) throw Error('The fighter has already attacked this activation.');
+      if (!settlementsAttackAvailable(state)) throw Error('The fighter has no attacks remaining this activation.');
       const target = unitOf(battle, command.targetId);
       const rage=command.rage??0,implode=command.implode??0;
       if(!Number.isInteger(rage)||rage<0||rage>3||rage>0&&(command.kind!=='fight'||!ability(unit,'V2-313'))||
         !Number.isInteger(implode)||implode<0||implode>Math.floor(state.stress/2)||implode>0&&(command.kind!=='fight'||!ability(unit,'V2-538')||state.usedSkills.includes('V2-538')))throw Error('This Rage or Implode choice is ineligible.');
       if(implode){state.stress-=implode;state.usedSkills.push('V2-538');}
-      const plan = attackPlan(battle, unit, target, command.kind, command.weaponIds, command.defenceId);
+      const attacks=command.kind==='shoot'?shootingPlans(battle,unit,target,command.weaponIds,command.interceptionDie):
+        [attackPlan(battle,unit,target,'fight',command.weaponIds,command.defenceId)];
+      const plan=attacks[0];
       const usingSkill=command.weaponIds[0]===INCAPACITATE.id;
-      const continuing = !usingSkill&&command.kind==='shoot'&&command.weaponIds.length===1?impaleTargets(battle,unit,target,equipped(battle,unit,command.weaponIds[0]).profile)
-        .map(other=>attackPlan(battle,unit,other,'shoot',command.weaponIds)):[];
       if(rage||implode){
         const primary=plan.dice[0].weaponId;
         for(const die of plan.dice){die.modifier+=implode;die.injury=(die.injury??0)+implode;if(die.weaponId===primary)die.damage=Math.min(6,weapon(battle,die.weaponId).damage+rage);}
         plan.selfStress=rage;
         event(battle,`${fighterName(unit)} commits Rage ${rage} and Implode ${implode}.`,[...(rage?['V2-313']:[]),...(implode?['V2-538']:[])]);
       }
-      spendCore(state); state.attacked = true; state.aimed = false;
+      spendCore(state); recordAttack(state); state.aimed = false;
       if (!plan.dice.every(die => tag(weapon(battle, die.weaponId), 'V2-240'))) {
         if(!usingSkill&&command.kind==='shoot'&&state.hidden&&ability(unit,'V2-326')&&!state.usedSkills.includes('V2-326'))state.usedSkills.push('V2-326');
         else state.hidden = false;
@@ -1934,7 +2717,7 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       if(!usingSkill&&command.kind==='shoot'&&command.weaponIds.length===1)throwInstance(battle,unit,command.weaponIds[0],plan);
       if(plan.dice.some(die=>tag(weapon(battle,die.weaponId),'V2-573')))state.stationaryUsed=true;
       event(battle, `${fighterName(unit)} declares ${usingSkill?'Incapacitate':command.kind} against ${fighterName(target)}.`, [command.kind === 'shoot' ? 'V2-097' : 'V2-106',...(usingSkill?[INCAPACITATE.id]:[])]);
-      if (command.kind === 'shoot') openReaction(battle, unit, 'exchange', [plan,...continuing], target.id);
+      if (command.kind === 'shoot') openReaction(battle, unit, 'exchange', attacks, target.id);
       else battle.pending = { kind: 'hit', attacks: [plan] };
     } else if (command.type === 'rally' || command.type === 'observe' || command.type === 'revive') {
       const target = unitOf(battle, command.targetId), other = stateOf(battle, target.id), same = target.id === unit.id;
@@ -1967,7 +2750,8 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
       const issuer = unitOf(battle, command.issuerId), target = unitOf(battle, command.targetId);
       const leader = stateOf(battle, issuer.id), other = stateOf(battle, target.id);
       if (issuer.teamId !== unit.teamId || target.teamId !== unit.teamId || issuer.id === target.id || !leader.orders ||
-        !conscious(leader) || leader.capturedBy || other.ordered || !conscious(other) || gap(issuer, target) > 12 + EPS || !sight(battle, issuer, target).visible) throw Error('Order needs a conscious issuer and a visible eligible ally within 12 inches.');
+        !conscious(leader) || leader.capturedBy || other.ordered || !conscious(other) || other.holding||other.heldBy||
+        gap(issuer, target) > 12 + EPS || !sight(battle, issuer, target).visible) throw Error('Order needs a conscious issuer and a visible eligible ally within 12 inches.');
       leader.orders--; other.ordered = true; other.alert = true;
       event(battle, `${fighterName(issuer)} gives ${fighterName(target)} ALERT.`, ['V2-485']);
     } else throw Error('This command is unavailable at the current boundary.');
@@ -2005,17 +2789,58 @@ export function parseSettlementsBattle(raw: string): SettlementsBattle {
       !state.supplies||Object.values(state.supplies).some(quantity=>!bounded(quantity,0,100))||state.weapons.some(weapon=>typeof weapon.id!=='string'||!pack.cards.some(card=>card.id===weapon.ownerId&&card.kind==='Weapon')))||
       saved.moraleQueue.some(item=>!ids.has(item.id)||typeof item.rally!=='boolean')||[saved.firstChoice,saved.firstTeam,saved.turn,saved.winner].some(team=>team!==null&&!teamIds.has(team)))throw Error('The save has invalid fighter status, weapon references or crew choices.');
   const pending=saved.pending;
-  if (pending && (!['hit','injury','reroll','bash','cancellation','reaction','charge','grappleEscape','areaInjury','fall','collision','cleave'].includes(pending.kind)||
+  const validEyesAwards=(awards:unknown)=>Array.isArray(awards)&&awards.every(award=>award&&ids.has(award.sourceId)&&ids.has(award.defeatedId)&&
+    ability(setup.units.find(unit=>unit.id===award.sourceId)!,'V2-523'));
+  if(saved.eyesPeeledQueued!==undefined&&!validEyesAwards(saved.eyesPeeledQueued)||
+    saved.eyesPeeled&&(!validEyesAwards(saved.eyesPeeled.awards)||!saved.eyesPeeled.awards.length||
+    (saved.eyesPeeled.after?saved.eyesPeeled.after.charge&&!ids.has(saved.eyesPeeled.after.charge.targetId):
+      saved.eyesPeeled.awards.some(award=>award.sourceId!==saved.actorId||!conscious(saved.fighters[award.sourceId])))))
+    throw Error('The save has an invalid Eyes Peeled decision.');
+  if(saved.forcedBreak&&(!ids.has(saved.forcedBreak.actorId)||!saved.forcedBreak.after||!conscious(saved.fighters[saved.forcedBreak.actorId])))
+    throw Error('The save has an invalid immediate Break test.');
+  const validAreaDeclaration=(value:AreaDeclaration)=>value?.type==='area'&&typeof value.itemId==='string'&&value.point&&
+    [value.point.x,value.point.y,value.point.z].every(Number.isFinite)&&!!value.targetId&&ids.has(value.targetId);
+  if (pending && (!['hit','injury','reroll','bash','cancellation','reaction','charge','grappleEscape','areaInjury','areaRoll','fall','retraction','machinery','collision','cleave','planningAhead','deviceAttack','riposte','bladeFury','shadows'].includes(pending.kind)||
     ('actorId'in pending&&!ids.has(pending.actorId))||('attacks'in pending&&(!Array.isArray(pending.attacks)||pending.attacks.some(attack=>!ids.has(attack.actorId)||!ids.has(attack.targetId)||!Array.isArray(attack.dice)||!Array.isArray(attack.defence)||!Array.isArray(attack.cancel))))||
-    pending.kind==='reaction'&&(!Array.isArray(pending.candidates)||!pending.candidates.length||pending.candidates.some(id=>!ids.has(id))||!ids.has(pending.triggeringId))||
+    pending.kind==='reaction'&&(!Array.isArray(pending.candidates)||!pending.candidates.length||pending.candidates.some(id=>!ids.has(id))||!ids.has(pending.triggeringId)||
+      pending.area&&(!validAreaDeclaration(pending.area)||pending.then!=='exchange'||pending.triggeringId!==saved.actorId||pending.area.targetId!==pending.candidates[0]))||
+    pending.kind==='areaRoll'&&(pending.actorId!==saved.actorId||!validAreaDeclaration(pending.declaration))||
     pending.kind==='areaInjury'&&(!Array.isArray(pending.targetIds)||pending.targetIds.some(id=>!ids.has(id)))||
+    pending.kind==='planningAhead'&&(saved.actorId!==pending.actorId||!ability(setup.units.find(unit=>unit.id===pending.actorId)!,'V2-524'))||
+    pending.kind==='riposte'&&(!ids.has(pending.targetId)||!pending.after||!ability(setup.units.find(unit=>unit.id===pending.actorId)!,'V2-531'))||
+    pending.kind==='shadows'&&(!Array.isArray(pending.candidates)||!pending.candidates.length||!pending.after||
+      pending.candidates.some(id=>!ids.has(id)||!ability(setup.units.find(unit=>unit.id===id)!,'V2-526')))||
+    pending.kind==='bladeFury'&&(!Array.isArray(pending.targets)||!pending.targets.length||pending.targets.some(id=>!ids.has(id))||![1,2].includes(pending.step)||
+      !pending.after||!ability(setup.units.find(unit=>unit.id===pending.actorId)!,'V2-530'))||
+    pending.kind==='deviceAttack'&&(saved.actorId!==pending.actorId||!Array.isArray(saved.devices)||!saved.devices.some(device=>device.id===pending.deviceId)||
+      pending.weaponId!==UNARMED&&!pack.cards.some(card=>card.id===pending.weaponId&&card.kind==='Weapon')||
+      !['hit','injury'].includes(pending.stage)||!bounded(pending.count,1,100)||!Number.isFinite(pending.modifier))||
+    pending.kind==='machinery'&&(!['escape','injury'].includes(pending.stage)||![CRANE,COMPACTOR,CONVEYOR].includes(pending.ownerId)&&!RETRACTABLE.has(pending.ownerId)||
+      !Array.isArray(pending.hazards)||!pending.hazards.length||new Set(pending.hazards.map(hazard=>hazard?.actorId)).size!==pending.hazards.length||
+      pending.hazards.some(hazard=>!hazard||!ids.has(hazard.actorId)||!['fall','crush'].includes(hazard.kind)||
+        hazard.kind==='fall'&&(!Number.isFinite(hazard.height)||hazard.height<=0||hazard.height>36)||
+        hazard.kind==='crush'&&hazard.noEscape!==undefined&&hazard.noEscape!==true||
+        !hazard.destination||![hazard.destination.x,hazard.destination.y,hazard.destination.z].every(Number.isFinite)||
+        !setup.units.some(unit=>unit.id===hazard.actorId&&unit.position&&span(unit.position,hazard.destination)<EPS))||
+      !Array.isArray(pending.escaped)||pending.escaped.some(id=>!pending.hazards.some(hazard=>hazard.kind==='crush'&&hazard.actorId===id)))||
     pending.kind==='charge'&&(!pending.charge||!ids.has(pending.charge.targetId))||
     pending.kind==='grappleEscape'&&(saved.actorId!==pending.actorId||saved.fighters[pending.actorId]?.heldBy!==pending.holderId||!ids.has(pending.holderId))))throw Error('The save has an invalid pending decision.');
   for(const state of Object.values(saved.fighters)){
     state.chemStats??=[];state.chemDoses??=0;state.usedSkills??=[];state.droneTurn??='ready';state.carrying??=null;state.carriedBy??=null;state.entangledBy??=null;state.moved??=false;state.stationaryUsed??=false;state.fire??=null;state.fireMiss??=false;state.poison??=null;state.brace??=false;state.auras??=[];state.toughness??=false;state.taunt??=0;
     if(state.poison&&(!bounded(state.poison.round,1,saved.round)||!bounded(state.poison.loss,2,32)||state.poison.loss%2))throw Error('The save has an invalid Poisoned condition.');
     state.holding??=null;state.heldBy??=null;
+    if(state.holding||state.heldBy)state.alert=false;
+    if(state.coordinationQueued!==undefined&&state.coordinationQueued!==true||
+      state.coordination!==undefined&&!['extra-move','spent'].includes(state.coordination))throw Error('The save has invalid Field Coordination actions.');
+    if(state.motivateQueued!==undefined&&state.motivateQueued!==true||state.extraCore!==undefined&&(state.extraCore!==true||!state.core||!state.motivate)||
+      state.motivate!==undefined&&!['active','repeated'].includes(state.motivate)||
+      state.plannedRangedId!==undefined&&typeof state.plannedRangedId!=='string')throw Error('The save has invalid Motivate or weapon choices.');
+    if(state.fieldTools&&Object.entries(state.fieldTools).some(([id,count])=>![FOLDING_BARRICADE,CLIMBING_GEAR].includes(id)||!bounded(count,1,100)))
+      throw Error('The save has invalid deployed tools.');
   }
+  if(saved.followActivationId!==undefined&&(!ids.has(saved.followActivationId)||!saved.actorId||
+    saved.followActivationId===saved.actorId||setup.units.find(unit=>unit.id===saved.followActivationId)?.teamId!==saved.turn))
+    throw Error('The save has an invalid On Me recipient.');
   for(const unit of setup.units){
     const state=saved.fighters[unit.id];
     if(state.heldBy&&(!ids.has(state.heldBy)||saved.fighters[state.heldBy].holding!==unit.id))throw Error('The save has inconsistent Grapple links.');
@@ -2025,9 +2850,25 @@ export function parseSettlementsBattle(raw: string): SettlementsBattle {
       state.heldBy||state.health!=='standing'||state.morale||!conscious(saved.fighters[captive.id])||
       unit.position?.z!==captive.position?.z||gap(unit,captive)>1+EPS)throw Error('The save has an invalid Grapple position or status.');
   }
+  if(pending?.kind==='retraction'){
+    const feature=boardFeature(setup.board,pending.plan?.featureId);
+    if(!feature||!('parts'in feature)||feature.rules?.systemId!=='settlements'||!RETRACTABLE.has(feature.rules.cardId))throw Error('The save has an invalid retractable surface.');
+    const plan=planRetraction({...saved,setup},feature);
+    if(!plan||pending.escaped!==null&&(!Array.isArray(pending.escaped)||!pending.escaped.length||
+      new Set(pending.escaped).size!==pending.escaped.length||pending.escaped.some(id=>!plan.riders.some(rider=>rider.canRoll&&rider.fall.actorId===id)))){
+      throw Error('The save has an invalid retraction decision.');
+    }
+    pending.plan=plan;
+  }
   if(saved.variant!==undefined&&!['baseline','full-offhand-atk'].includes(saved.variant))throw Error('Unrecognized Settlements variant.');
   saved.terrainPower??={};
   if(typeof saved.terrainPower!=='object'||Array.isArray(saved.terrainPower)||Object.entries(saved.terrainPower).some(([id,powered])=>
     typeof powered!=='boolean'||!boardFeature(setup.board,id)))throw Error('The save has invalid terrain power states.');
-  return { ...saved, setup, start, pack, variant:saved.variant??'baseline',diagnostic:saved.variant==='full-offhand-atk'||(saved.diagnostic??false),attemptId:saved.attemptId ?? setup.id, frozenTerminals: saved.frozenTerminals ?? [], terrainActive: saved.terrainActive ?? {}, tableDecisions: saved.tableDecisions ?? 0, smoke: saved.smoke ?? [], deeds:saved.deeds ?? [], withdrawal:saved.withdrawal ?? null,marks:saved.marks??[],devices:saved.devices??[],loot:saved.loot??[],weaponTokens:saved.weaponTokens??[],fireQueue:saved.fireQueue??[] };
+  const restored={ ...saved, setup, start, pack, variant:saved.variant??'baseline',diagnostic:saved.variant==='full-offhand-atk'||(saved.diagnostic??false),attemptId:saved.attemptId ?? setup.id, frozenTerminals: saved.frozenTerminals ?? [], terrainActive: saved.terrainActive ?? {}, tableDecisions: saved.tableDecisions ?? 0, smoke: saved.smoke ?? [], deeds:saved.deeds ?? [], withdrawal:saved.withdrawal ?? null,marks:saved.marks??[],devices:saved.devices??[],loot:saved.loot??[],weaponTokens:saved.weaponTokens??[],fireQueue:saved.fireQueue??[] } satisfies SettlementsBattle;
+  if(restored.eyesPeeled?.after){
+    const {after,awards}=restored.eyesPeeled;
+    delete restored.eyesPeeled;
+    afterExchange(restored,after,awards);
+  }
+  return restored;
 }

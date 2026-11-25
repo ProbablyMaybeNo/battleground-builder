@@ -87,7 +87,7 @@ export const ElementMesh = memo(function ElementMesh({ element: e, parent, selec
 export const MarkerMesh = memo(function MarkerMesh({ marker: m, selected, offset = [0,0] }: { marker: Marker; selected: boolean; offset?: number[] }) {
   const color = selected ? '#ffdf9a' : m.color;
   const zone = m.type === 'deployment';
-  return <group position={[m.x + m.w / 2 + offset[0], 0.08, m.y + m.d / 2 + offset[1]]}>
+  return <group position={[m.x + m.w / 2 + offset[0], (m.elevation ?? 0) + 0.08, m.y + m.d / 2 + offset[1]]}>
     {m.type==='objective'?<mesh rotation={[-Math.PI/2,0,0]} userData={{entityId:m.id}}><circleGeometry args={[m.w/2,64]}/><meshBasicMaterial color={color} transparent opacity={.22} side={THREE.DoubleSide}/><Edges color={color}/></mesh>:zone ? <mesh userData={{ entityId: m.id }}><boxGeometry args={[m.w, 0.03, m.d]} /><meshBasicMaterial color={color} transparent opacity={0.15} /><Edges color={color} /></mesh> : <>
       <mesh rotation={[-Math.PI / 2,0,0]} userData={{ entityId: m.id }}><ringGeometry args={[0.48,0.53,32]} /><meshBasicMaterial color={color} side={THREE.DoubleSide} /></mesh>
       <mesh position={[0, m.type === 'terminal' ? 0.65 : 0.4, 0]} rotation={[0,Math.PI / 4,0]} userData={{ entityId: m.id }}>

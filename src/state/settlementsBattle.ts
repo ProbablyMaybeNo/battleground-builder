@@ -9,6 +9,7 @@ import { HOLD_THE_BLOCK, holdTheBlockSetup, settlementsDrillSetup } from '../sim
 import type { RulesPack } from '../simulation/rulesPacks';
 import { setupFromTeams } from '../simulation/deployment';
 import { loadRoster } from '../simulation/settlementsRoster';
+import { deploymentWinner, rollDeployment, settlementsDeploymentZones } from '../simulation/settlementsDeployment';
 import type { ContentDocument } from '../simulation/content';
 import { useBattle } from './battle';
 import { useCombat } from './combat';
@@ -27,6 +28,8 @@ interface SettlementsState {
   drill: (pack: RulesPack, seed: number, fixture: string, variant?:SettlementsVariant) => void;
   prepareCampaign: (pack: RulesPack, library: ContentDocument, seed: number) => void;
   startPlaced: (pack: RulesPack) => void;
+  deploymentRoll: (dice?:number[]) => boolean;
+  deploymentZone: (id:string) => boolean;
   dispatch: (command: SettlementsCommand) => boolean;
   previewMove: (position: UnitPosition) => void;
   armMove: (mode: MoveMode | null) => void;
@@ -62,7 +65,8 @@ export const useSettlementsBattle = create<SettlementsState>((set, get) => ({
       const setup = library && board ? setupFromTeams(board,library,library.teams.map(team => team.id)) : holdTheBlockSetup(pack, board);
       if (board) {
         if (!board.markers.some(marker => marker.type === 'objective')) throw Error('Place at least one objective on this board before starting Hold the Block.');
-        setup.rulesPack = {id:pack.id, revision:pack.revision, sourceHash:pack.sourceHash,seed,fixture:'custom-board-control-r1'};
+        settlementsDeploymentZones(board);
+        setup.rulesPack = {id:pack.id, revision:pack.revision, sourceHash:pack.sourceHash,seed,fixture:'custom-board-control-r1',deployment:{rng:seed,rolls:[],order:[]}};
         useBattle.getState().resume(setup);
         if (!useBattle.getState().active) throw Error(useBattle.getState().message);
         set({ runtime: null, message: 'Deploy both crews on your board.', error: '' });
@@ -84,7 +88,8 @@ export const useSettlementsBattle = create<SettlementsState>((set, get) => ({
     const board = useEditor.getState().board;
     if (!board.markers.some(marker=>marker.type==='objective'))throw Error('Place at least one objective for the next control battle.');
     const setup = setupFromTeams(board,library,library.teams.map(team=>team.id));
-    setup.rulesPack = {id:pack.id,revision:pack.revision,sourceHash:pack.sourceHash,seed,fixture:'campaign-battle'};
+    settlementsDeploymentZones(board);
+    setup.rulesPack = {id:pack.id,revision:pack.revision,sourceHash:pack.sourceHash,seed,fixture:'campaign-battle',deployment:{rng:seed,rolls:[],order:[]}};
     useBattle.getState().resume(setup);
     if(!useBattle.getState().active)throw Error(useBattle.getState().message);
     set({runtime:null,message:'Campaign crews ready to deploy.',error:''});
@@ -95,9 +100,37 @@ export const useSettlementsBattle = create<SettlementsState>((set, get) => ({
     try {
       const {id,revision,sourceHash,fixture,seed}=setup.rulesPack;
       if (id!==pack.id||revision!==pack.revision||sourceHash!==pack.sourceHash) throw Error('Install the exact rules pack used for this deployment.');
-      const runtime = startSettlementsBattle(setup, pack, fixture??'custom-board-control-r1', seed??42);
+      const {deployment,...rulesPack}=setup.rulesPack;
+      if(deployment&&(!deployment.zoneId||deployment.order.length!==setup.units.length))throw Error('Finish both crews’ deployment first.');
+      const runtime = startSettlementsBattle({...setup,rulesPack}, pack, fixture??'custom-board-control-r1', seed??42);
+      if(deployment){
+        const zone=settlementsDeploymentZones(setup.board).find(option=>option.id===deployment.zoneId)!;
+        const winner=setup.content.teams.find(team=>team.id===setup.teamIds[deploymentWinner(deployment)!])!;
+        runtime.events.push({number:runtime.events.length+1,round:1,detail:`${winner.name} chooses ${zone.name}. Both crews deployed in order.`,
+          owners:['V2-044'],faces:deployment.rolls.flat()});
+      }
       open(runtime); set({ runtime, error: '', message: '' });
     } catch (error) { set({ error: (error as Error).message }); }
+  },
+  deploymentRoll(dice){
+    try{
+      const setup=useBattle.getState().setup,ref=setup?.rulesPack;
+      if(!setup||!ref?.deployment||useBattle.getState().interactionLocked)throw Error('Begin guided deployment first.');
+      useBattle.setState({setup:{...setup,rulesPack:{...ref,deployment:rollDeployment(ref.deployment,dice)}},placingId:null});
+      set({error:''});
+      return true;
+    }catch(error){set({error:(error as Error).message});return false;}
+  },
+  deploymentZone(id){
+    try{
+      const setup=useBattle.getState().setup,ref=setup?.rulesPack;
+      if(!setup||!ref?.deployment||ref.deployment.zoneId||deploymentWinner(ref.deployment)===null||
+        useBattle.getState().interactionLocked||!settlementsDeploymentZones(setup.board).some(zone=>zone.id===id))
+        throw Error('Roll for deployment before choosing a zone.');
+      useBattle.setState({setup:{...setup,rulesPack:{...ref,deployment:{...ref.deployment,zoneId:id}}},placingId:null});
+      set({error:''});
+      return true;
+    }catch(error){set({error:(error as Error).message});return false;}
   },
   dispatch(command) {
     const current = get().runtime;
@@ -105,7 +138,7 @@ export const useSettlementsBattle = create<SettlementsState>((set, get) => ({
     try {
       const runtime = settlementsCommand(current, command);
       display(runtime);
-      if (command.type === 'activate') useBattle.setState({ selectedId: command.actorId });
+      if (runtime.actorId && runtime.actorId!==current.actorId) useBattle.setState({ selectedId: runtime.actorId });
       if (get().moveMode) get().armMove(null);
       set({ runtime, error: '', message: '' });
       return true;

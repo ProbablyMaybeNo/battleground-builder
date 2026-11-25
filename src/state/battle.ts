@@ -113,7 +113,9 @@ export const useBattle = create<BattleState>((set, get) => ({
     if (!state.setup) { set({ message: 'Begin or load a deployment before removing a unit.' }); return; }
     if (!target) { set({ message: 'Select a placed unit first.' }); return; }
     try {
+    try{
       set({ setup: removeUnitPosition(state.setup, target), placingId: state.placingId === target ? null : state.placingId, message: 'Unit removed from the board.' });
+    }catch(error){set({message:(error as Error).message});}
     } catch (error) {
       set({ message: error instanceof Error ? error.message : 'Unable to remove unit.' });
     }

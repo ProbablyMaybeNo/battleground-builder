@@ -6,12 +6,18 @@ import { positionErrors } from './movement';
 import { footprintOverlapsStructure } from './footprint';
 
 type ObjectRecord = Structure | Element | Marker;
+export type MachineryHazard =
+  | { kind: 'fall'; actorId: string; destination: UnitPosition; height: number }
+  | { kind: 'crush'; actorId: string; destination: UnitPosition; noEscape?: true };
 const DOORS = new Set(['V2-181', 'V2-182']);
 export const MOVING_TERRAIN = new Set(['V2-183','V2-185','V2-188','V2-190']);
-const RETRACTABLE = new Set(['V2-184','V2-186']);
+export const RETRACTABLE = new Set(['V2-184','V2-186']);
 export const JUNCTION_BOX = 'V2-198';
 export const SERVICE_HATCH = 'V2-199';
-export const GUIDED_TERRAIN = new Set([...DOORS, ...MOVING_TERRAIN, ...RETRACTABLE, 'V2-191', 'V2-192', 'V2-197', JUNCTION_BOX, SERVICE_HATCH, 'V2-200']);
+export const CONVEYOR = 'V2-195';
+export const CRANE = 'V2-187';
+export const COMPACTOR = 'V2-196';
+export const GUIDED_TERRAIN = new Set([...DOORS, ...MOVING_TERRAIN, ...RETRACTABLE, 'V2-191', 'V2-192', CRANE, CONVEYOR, COMPACTOR, 'V2-197', JUNCTION_BOX, SERVICE_HATCH, 'V2-200']);
 
 export function boardFeature(board: Board, id: string) {
   return [...board.elements, ...board.structures, ...board.markers].find(object => object.id === id);
@@ -26,7 +32,7 @@ export function terrainPosition(board: Board, object: ObjectRecord): UnitPositio
     const parent = board.structures.find(item => item.id === object.parentId)!;
     return { x: parent.x + object.x, y: parent.y + object.y, z: elevation(board, parent) + (object.floor - 1) * parent.height / parent.floors };
   }
-  return { x: object.x + object.w / 2, y: object.y + object.d / 2, z: 0 };
+  return { x: object.x + object.w / 2, y: object.y + object.d / 2, z: object.elevation ?? 0 };
 }
 
 export function inContact(board: Board, unit: DeployedUnit, object: ObjectRecord) {
@@ -119,8 +125,10 @@ export function operateTerrain(battle: SettlementsBattle, object: ObjectRecord, 
   }
   if(RETRACTABLE.has(owner)){
     if(!('parts' in object)||object.type!=='platform')throw Error('Bind this cover or bridge to a platform.');
+    const area=bounds(object);
+    if(owner==='V2-186'&&Math.max(area.w,area.d)>3.001)throw Error('A pit or vat cover may span up to 3 inches.');
     const isOpen=spatial.states[object.id]?.enabled===false;
-    if(battle.setup.units.some(unit=>unit.position&&overlaps(unit,object)))throw Error('Resolve escape, Fall or Displace at the table before moving an occupied bridge or cover.');
+    if(battle.setup.units.some(unit=>unit.position&&overlaps(unit,object)&&(isOpen||Math.abs(unit.position.z-object.height)<.001)))throw Error('Resolve escape, Fall or Displace before moving an occupied bridge or cover.');
     spatial.states[object.id]={...spatial.states[object.id],enabled:isOpen};
     return isOpen?'extends':'retracts';
   }

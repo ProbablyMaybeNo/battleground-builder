@@ -1,5 +1,6 @@
 import CombatPanel from './CombatPanel';
-import SettlementsBattlePanel, { SettlementsControls } from './SettlementsBattlePanel';
+import SettlementsBattlePanel, { SettlementsControls, SettlementsDeploymentControls } from './SettlementsBattlePanel';
+import { guidedDeploymentTurn } from '../simulation/settlementsDeployment';
 import FormError from './FormError';
 import { useSettlementsBattle } from '../state/settlementsBattle';
 import { useRulesPacks } from '../state/rulesPacks';
@@ -190,10 +191,11 @@ export default function BattlePanel() {
     <div hidden={setupView!=='deploy'}>
 
     <p className="hint"><b>{battleName}</b> · {reserve ? 'Select a unit, arm placement, then click the board.' : 'Deployment complete. Review rules to start.'}</p>
+    {setup.rulesPack?.deployment&&<SettlementsDeploymentControls setup={setup}/>}
     <details className="mechanic-result" aria-label="Deployment readiness"><summary>Deployment readiness · {readiness.length ? `${readiness.length} to check` : 'Ready'}</summary>{readiness.length ? <ul>{readiness.map((issue,i)=><li className="hint" key={i}>{issue}</li>)}</ul> : <p className="hint">All models are placed and configured squad coherency checks pass.</p>}<p className="hint">Coherency uses connected squad members within the configured distance. This is a setup check; turn and combat rules come later.</p></details>
     <div className="section-label">ROSTER</div>
     <div className="entity-list deployment-roster">{units.length === 0 && <p className="hint">No units in this setup.</p>}{units.map(unit => <button key={unit.id} className={currentId === unit.id ? 'selected' : ''} onClick={() => selectUnit(unit.id)}><span className="color-dot" style={{ background: factionColor(unit) }}/><span>{setup.content.teams.find(team => team.id === unit.teamId)?.name ?? unit.teamId}<small>{unit.profileSnapshot.name}{squadName(unit) ? ` / ${squadName(unit)}` : ''} · {unit.position ? `Placed · ${unit.position.x}, ${unit.position.y}″` : 'Reserve'}</small></span><MapPin size={13}/></button>)}</div>
-    {current && <section className="mechanic-result" aria-label="Selected unit"><div className="section-label">SELECTED UNIT</div><h3>{current.profileSnapshot.name}</h3><Action className="primary full" onClick={() => { battle.arm(current.id); setMessage('Placement armed. Click the board to place this unit.'); }}><MapPin size={15}/>Arm placement</Action>{current.position && <Action className="full" onClick={() => { battle.removePosition(current.id); battle.select(current.id); }}><Undo2 size={14}/>Return to reserve</Action>}<details><summary>Facing, stats &amp; equipment</summary>
+    {current && <section className="mechanic-result" aria-label="Selected unit"><div className="section-label">SELECTED UNIT</div><h3>{current.profileSnapshot.name}</h3><Action className="primary full" disabled={!!setup.rulesPack?.deployment&&!current.position&&current.teamId!==guidedDeploymentTurn(setup)} onClick={() => { battle.arm(current.id); setMessage('Placement armed. Click the board to place this unit.'); }}><MapPin size={15}/>Arm placement</Action>{current.position && <Action className="full" disabled={!!setup.rulesPack?.deployment&&setup.rulesPack.deployment.order.at(-1)!==current.id} onClick={() => { battle.removePosition(current.id); battle.select(current.id); }}><Undo2 size={14}/>Return to reserve</Action>}<details><summary>Facing, stats &amp; equipment</summary>
       <div className="property-line"><span>Base</span><b>{current.baseShape==='rectangle' ? `${current.baseDiameter} × ${current.baseDepth ?? current.baseDiameter}″` : `Ø ${current.baseDiameter}″`}</b></div>
       {squadName(current)&&<div className="property-line"><span>Squad</span><b>{squadName(current)}</b></div>}
       <NumberField label="Live facing" value={current.facing??0} min={0} max={359} suffix="°" onChange={degrees=>battle.updateFacing(current.id,degrees)}/>
