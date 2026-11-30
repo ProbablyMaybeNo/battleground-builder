@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
+import {pythonCommand} from '../../server/simulationRuntime.mjs';
 import {emptyBoard,makeStructure,snapElement} from '../domain/model';
 import {simulationInput,restoreSimulationBoard} from './boardAdapter';
 import {defaultMechanic,mechanicSpec} from './mechanics';
@@ -17,7 +18,8 @@ export function fixture(){
  return b;
 }
 function request(operation:string,body:unknown){
- const run=spawnSync('py',['-3.13','simulation/bridge.py'],{input:JSON.stringify({operation,body}),encoding:'utf8'});
+ const {command,args}=pythonCommand();
+ const run=spawnSync(command,[...args,'simulation/bridge.py'],{input:JSON.stringify({operation,body}),encoding:'utf8'});
  expect(run.status,run.stderr).toBe(0);return JSON.parse(run.stdout);
 }
 describe('existing board simulation contract',()=>{
