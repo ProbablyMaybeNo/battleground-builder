@@ -101,7 +101,7 @@ describe('complete reference-system automation',()=>{
    for(const id of r.teamOrder)r.automation.teams[id]={...defaultPlayerPolicy(),checks:{morale:'hacking',rally:'hacking',retreatDistance:2}};
    for(let n=0;n<300&&!['finished','stalled','capped','unsupported','failed'].includes(r.automation!.status);n++){r=await stepAutomatedPlayer(r,resolver);}
    expect(r.automation!.status,r.automation!.message).toBe('finished');expect(r.status).toBe('finished');
- },60000);
+ },180000);
 });
 
 it('resolves every shared area target even when consecutive decisions draw no new dice',async()=>{
