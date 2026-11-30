@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { Action, NumberField, TextField } from './Controls';
 import { profileCost, profileStatBonuses, type ContentDocument, type EquipmentDefinition, type EquipmentKind, type StatDefinition, type UnitLoadoutEntry, type UnitProfile, type WeaponDefinition, type WeaponRangeBand, type WeaponTargetShape } from '../simulation/content';
+import { LIBRARY_VALIDATION_ERROR_ID } from './LibraryValidationMessage';
 import type { Mechanic } from '../simulation/mechanics';
 import { readRecords } from '../simulation/storage';
 
@@ -20,6 +21,7 @@ export function EquipmentEditor({
   onSelect,
   onRemove,
   onChange,
+  invalidFields,
 }: {
   editorOnly?: boolean;
   items: EquipmentDefinition[];
@@ -31,6 +33,7 @@ export function EquipmentEditor({
   onSelect: (id: string) => void;
   onRemove: () => void;
   onChange: (patch: Partial<EquipmentDefinition>) => void;
+  invalidFields?: ReadonlySet<string>;
 }) {
   const [mechanics, setMechanics] = useState<Mechanic[]>([]);
   const [mechanicError, setMechanicError] = useState('');
@@ -60,19 +63,19 @@ export function EquipmentEditor({
     <Action className="full" disabled={busy} onClick={onAdd}><Plus size={14} />New equipment</Action></>}
     {item && <><section className="authoring-columns"><div className="editor-section">
       <div className="section-label">EQUIPMENT / SAVED ITEM</div>
-      <TextField label="Item name" value={item.name} onChange={name => onChange({ name })} />
-      <NumberField label="Item point cost" value={item.cost} min={0} max={100000000} step={0.1} onChange={cost => onChange({ cost })} />
-      <label className="field"><span>Catalog kind</span><select aria-label="Catalog kind" value={item.kind} onChange={event => { const kind = event.target.value; if (isEquipmentKind(kind)) onChange({ kind, ...(kind === 'weapon' ? {} : { weapon: undefined }) }); }}>{KINDS.map(kind => <option key={kind} value={kind}>{kind}</option>)}</select></label>
+      <TextField label="Item name" value={item.name} invalid={invalidFields?.has('name')} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={name => onChange({ name })} />
+      <NumberField label="Item point cost" value={item.cost} min={0} max={100000000} step={0.1} invalid={invalidFields?.has('cost')} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={cost => onChange({ cost })} />
+      <label className={`field${invalidFields?.has('kind') ? ' field-invalid' : ''}`}><span>Catalog kind</span><select aria-label="Catalog kind" aria-invalid={invalidFields?.has('kind') || undefined} aria-errormessage={invalidFields?.has('kind') ? LIBRARY_VALIDATION_ERROR_ID : undefined} value={item.kind} onChange={event => { const kind = event.target.value; if (isEquipmentKind(kind)) onChange({ kind, ...(kind === 'weapon' ? {} : { weapon: undefined }) }); }}>{KINDS.map(kind => <option key={kind} value={kind}>{kind}</option>)}</select></label>
       <details><summary>Slots &amp; restrictions</summary><div className="field-grid">
-        <TextField label="Slot name" value={item.slot} onChange={slot => onChange({ slot })} />
-        <NumberField label="Slot cost" value={item.slotCost} min={0} max={1000000} step={0.1} onChange={slotCost => onChange({ slotCost })} />
+        <TextField label="Slot name" value={item.slot} invalid={invalidFields?.has('slot')} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={slot => onChange({ slot })} />
+        <NumberField label="Slot cost" value={item.slotCost} min={0} max={1000000} step={0.1} invalid={invalidFields?.has('slotCost')} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={slotCost => onChange({ slotCost })} />
       </div>
 
       <TextField label="Required unit tags" value={item.requiredTags.join(', ')} onChange={value => onChange({ requiredTags: splitTags(value) })} />
       <TextField label="Item tags" value={(item.tags ?? []).join(', ')} onChange={value => onChange({ tags: splitTags(value) })} />
       </details></div><div className="editor-section"><details><summary>Stat modifiers</summary><div className="field-grid">
       {stats.length === 0 && <p className="hint">Define a stat first. Modifiers will appear here.</p>}
-      {stats.map(stat => <NumberField key={stat.id} label={`${stat.name} modifier`} value={item.statModifiers[stat.id] ?? 0} min={-1000000} max={1000000} step={0.1} onChange={value => onChange({ statModifiers: { ...item.statModifiers, [stat.id]: value } })} />)}
+      {stats.map(stat => <NumberField key={stat.id} label={`${stat.name} modifier`} value={item.statModifiers[stat.id] ?? 0} min={-1000000} max={1000000} step={0.1} invalid={invalidFields?.has(`modifier:${stat.id}`)} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={value => onChange({ statModifiers: { ...item.statModifiers, [stat.id]: value } })} />)}
       </div></details><details><summary>Notes</summary><label className="field"><span>Notes</span><textarea aria-label="Equipment notes" value={item.notes} maxLength={1000} rows={3} onChange={event => onChange({ notes: event.target.value })} /></label>
       </details></div></section>
       {item.kind === 'weapon' && <WeaponEditor weapon={weapon} mechanics={mechanics} mechanicError={mechanicError} onConfigure={setWeaponEnabled} onChange={updateWeapon} onBandChange={updateBand} onAddBand={addBand} onRemoveBand={removeBand} />}
@@ -101,12 +104,14 @@ export function UnitLoadoutEditor({
   stats,
   content,
   onChange,
+  invalidFields,
 }: {
   unit: UnitProfile;
   equipment: EquipmentDefinition[];
   stats: StatDefinition[];
   content: ContentDocument;
   onChange: (patch: Partial<UnitProfile>) => void;
+  invalidFields?: ReadonlySet<string>;
 }) {
   const loadout = unit.loadout ?? [];
   const slots = unit.slots ?? {};
@@ -135,12 +140,12 @@ export function UnitLoadoutEditor({
   }
   return <>
     <div className="section-label">UNIT TAGS</div>
-    <TextField label="Unit tags" value={tags.join(', ')} onChange={value => onChange({ tags: splitTags(value) })} />
-    <NumberField label="Base point cost" value={unit.baseCost ?? 0} min={0} max={100000000} step={0.1} onChange={baseCost => onChange({ baseCost })} />
+    <TextField label="Unit tags" value={tags.join(', ')} invalid={invalidFields?.has('tags')} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={value => onChange({ tags: splitTags(value) })} />
+    <NumberField label="Base point cost" value={unit.baseCost ?? 0} min={0} max={100000000} step={0.1} invalid={invalidFields?.has('baseCost')} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={baseCost => onChange({ baseCost })} />
     <details><summary>Slot capacities ({Object.keys(slots).length})</summary>
     {Object.entries(slots).map(([name, capacity]) => <div key={name} style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: 8, alignItems: 'end', marginBottom: 8 }}>
-      <TextField label="Slot name" value={name} onChange={nextName => { if (!nextName || nextName === name || Object.prototype.hasOwnProperty.call(slots, nextName)) return; const next = { ...slots }; delete next[name]; next[nextName] = capacity; onChange({ slots: next }); }} />
-      <NumberField label={`${name} capacity`} value={capacity} min={0} max={1000000} step={0.1} onChange={nextCapacity => onChange({ slots: { ...slots, [name]: nextCapacity } })} />
+      <TextField label="Slot name" value={name} invalid={invalidFields?.has(`slots:${name}`)} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={nextName => { if (!nextName || nextName === name || Object.prototype.hasOwnProperty.call(slots, nextName)) return; const next = { ...slots }; delete next[name]; next[nextName] = capacity; onChange({ slots: next }); }} />
+      <NumberField label={`${name} capacity`} value={capacity} min={0} max={1000000} step={0.1} invalid={invalidFields?.has(`slots:${name}`)} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={nextCapacity => onChange({ slots: { ...slots, [name]: nextCapacity } })} />
       <button className="icon-button" aria-label={`Remove ${name} slot`} onClick={() => { const next = { ...slots }; delete next[name]; onChange({ slots: next }); }}><Trash2 size={15} /></button>
     </div>)}
     <Action className="full" disabled={false} onClick={addSlot}><Plus size={14} />Add slot capacity</Action>
@@ -151,7 +156,7 @@ export function UnitLoadoutEditor({
       return <div key={`${entry.equipmentId}-${index}`} className="roster-edit-row">
         <label className="field"><span>Item {index + 1}</span><select aria-label={`Loadout item ${index + 1}`} value={entry.equipmentId} onChange={event => updateLoadout(index, { equipmentId: event.target.value })}>{equipment.map(candidate => <option key={candidate.id} value={candidate.id}>{candidate.name} · {candidate.kind}</option>)}</select></label>
         <button className="icon-button" aria-label={`Remove ${selected?.name ?? 'item'} from loadout`} onClick={() => onChange({ loadout: loadout.filter((_, row) => row !== index) })}><Trash2 size={15} /></button>
-        <div className="roster-quantity"><NumberField label={`Quantity for item ${index + 1}`} value={entry.quantity} min={1} max={10000} onChange={quantity => updateLoadout(index, { quantity })} /></div>
+        <div className="roster-quantity"><NumberField label={`Quantity for item ${index + 1}`} value={entry.quantity} min={1} max={10000} invalid={invalidFields?.has(`loadout:${index}:quantity`)} errorId={LIBRARY_VALIDATION_ERROR_ID} onChange={quantity => updateLoadout(index, { quantity })} /></div>
         {selected && selected.requiredTags.length > 0 && <p className="hint" style={{ gridColumn: '1 / -1' }}>Requires tags: {selected.requiredTags.join(', ')}</p>}
       </div>;
     })}
