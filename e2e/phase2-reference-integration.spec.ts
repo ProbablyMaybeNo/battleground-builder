@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as const)test(`reference ${kind} resolves real Python checks and portable manual commands`,async({page},info)=>{
+for(const kind of ['summed-roll-over','success-pool'] as const)test(`reference ${kind} resolves real Python checks and portable manual commands`,async({page},info)=>{
  await page.goto('/');const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  const runtime=await page.evaluate(async kind=>{
  const {referenceBattle}=await import('/src/simulation/referenceBattles.ts');
@@ -13,9 +13,9 @@ for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as co
  for(let i=0;i<8&&r.teamOrder[r.turnIndex]!=='cyan';i++){await nextActivation();await act({type:'endTurn'});}
  await act({type:'reserveDeploy',unitId:r.setup.units[1].id,zoneId:'entry',position:{x:2,y:2,z:0}});
  if(r.rules.turnMode!=='team')await act({type:'activate',actorId:actor});
- await act({type:'hack',actorId:actor,terrainId:'demo-terminal',manualRolls:kind==='summed-roll-over'?[6,6]:kind==='success-pool'?[6,6,6,6,6]:[1]});if(!r.setup.spatial!.states['demo-door'].open)throw Error('Reference hack did not open door');
+ await act({type:'hack',actorId:actor,terrainId:'demo-terminal',manualRolls:kind==='summed-roll-over'?[6,6]:[6,6,6,6,6]});if(!r.setup.spatial!.states['demo-door'].open)throw Error('Reference hack did not open door');
  await act({type:'move',actorId:actor,destination:{x:6,y:7,z:0}});
- await act({type:'advancedMove',actorId:actor,ruleId:'jump',destination:{x:9,y:7,z:0},manualRolls:kind==='summed-roll-over'?[6,6]:kind==='success-pool'?[6,6,6,6,6]:[6,1]});
+ await act({type:'advancedMove',actorId:actor,ruleId:'jump',destination:{x:9,y:7,z:0},manualRolls:kind==='summed-roll-over'?[6,6]:[6,6,6,6,6]});
  for(let i=0;i<20&&r.milestone!.pendingInterrupt;i++){const window=r.milestone!.pendingInterrupt;await act({type:'interruptChoice',actorId:window.responders[window.index],choice:'pass'});}
  if(r.setup.units[0].stats.health!==2)throw Error('Reference hazard was not applied');
  if(kind!=='summed-roll-over'){

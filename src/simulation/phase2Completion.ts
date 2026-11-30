@@ -328,6 +328,7 @@ export function createPhase2Bundle(setup: BattleSetup, configuration: Phase2Conf
 export function serializePhase2Bundle(bundle: Phase2Bundle): string { const checked = parsePhase2Bundle(JSON.stringify(bundle)); return JSON.stringify(checked, null, 2); }
 export function parsePhase2Bundle(raw: string): Phase2Bundle {
  let value:unknown;try{value=JSON.parse(raw);}catch{throw Error('Phase 2 bundle is not valid JSON.');}
+ if(removedReferencePointer(value))throw Error(REMOVED_REFERENCE_BATTLE_MESSAGE);
  const bundle=value as Phase2Bundle;if(!bundle||bundle.schema!==PHASE2_BUNDLE_SCHEMA||bundle.version!==PHASE2_BUNDLE_VERSION||!bundle.setup||!bundle.package||!bundle.scenario)throw Error('Expected a version 1 Phase 2 bundle.');
  const setup=validateBattleSetup(bundle.setup),packageValue=validatePhase2Configuration(bundle.package,setup),scenario=packageValue.scenarios.find(s=>s.id===packageValue.activeScenarioId)!;
  const expectedFiles=['board','content','phase2-package','scenario',...(bundle.rules?['rules']:[]),...(bundle.system?['system']:[]),...(bundle.runtime?['battle-runtime']:[])];
@@ -345,9 +346,20 @@ export function parsePhase2Bundle(raw: string): Phase2Bundle {
 export const REFERENCE_SYSTEMS = {
   'summed-roll-over': {id: 'reference-summed-roll-over', name: 'Summed roll-over', checkMode: 'sum', target: 7, turnMode: 'team', resourceRule: 'team command pool', scenario: 'capture-and-hold'},
   'success-pool': {id: 'reference-success-pool', name: 'Success pool', checkMode: 'count_successes', target: 2, turnMode: 'alternating-unit', resourceRule: 'activation tokens', scenario: 'pickup-and-deliver'},
-  'opposed-roll-under': {id: 'reference-opposed-roll-under', name: 'Opposed roll-under', checkMode: 'opposed', target: 4, turnMode: 'initiative-unit', resourceRule: 'reaction reserve', scenario: 'extraction-and-contest'},
 } as const;
 export type ReferenceSystemKind=keyof typeof REFERENCE_SYSTEMS;
+export const REMOVED_REFERENCE_BATTLE_MESSAGE='The Opposed roll-under reference battle was removed. Load Summed roll-over or Success pool. A full saved or portable battle from that demo still opens.';
+const REMOVED_REFERENCE_TOKENS=new Set(['opposed-roll-under','reference-opposed-roll-under','Opposed roll-under']);
+/** A catalog pointer to the removed demo, rather than a frozen battle snapshot. */
+export function removedReferencePointer(value:unknown):boolean{
+ if(!value||typeof value!=='object'||Array.isArray(value))return false;
+ const record=value as Record<string,unknown>;
+ const tokens=[record.kind,record.referenceKind,record.reference,record.id,record.name];
+ if(!tokens.some(item=>typeof item==='string'&&REMOVED_REFERENCE_TOKENS.has(item)))return false;
+ if(record.schema==='nexus.battle'&&record.rules&&record.setup)return false;
+ if(record.schema==='nexus.phase2_bundle'&&record.setup&&record.package)return false;
+ return true;
+}
 export function referenceSystemContract(kind:ReferenceSystemKind){return {...REFERENCE_SYSTEMS[kind],supported:['manual dice','pending save/resume','linked terrain','reserves','objectives','event log','portable bundle'] as const,phase3Excluded:['automated players','headless batch simulation','replay analysis'] as const};}
 
 export const PHASE2_SUPPORTED_OPERATIONS = [

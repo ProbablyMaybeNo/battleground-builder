@@ -14,7 +14,7 @@ test('large recorded replay and comparison stay within release budgets',async({p
  });await writeFile(info.outputPath('replay-performance.json'),JSON.stringify(measurements,null,2));expect(measurements.loadMs).toBeLessThanOrEqual(5000);expect(measurements.seekP95Ms).toBeLessThanOrEqual(200);expect(measurements.analysisMs).toBeLessThanOrEqual(2000);if(measurements.heapGrowthBytes!==null)expect(measurements.heapGrowthBytes).toBeLessThanOrEqual(128*1024*1024);
 });
 
-for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as const)test(`release ${kind} real automated commands match manual execution and replay`,async({page},info)=>{
+for(const kind of ['summed-roll-over','success-pool'] as const)test(`release ${kind} real automated commands match manual execution and replay`,async({page},info)=>{
  test.setTimeout(240000);await page.goto('/');const result=await page.evaluate(async kind=>{
   const {referenceBattle}=await import('/src/simulation/referenceBattles.ts');const {createAutomation,defaultPlayerPolicy}=await import('/src/simulation/automationTypes.ts');const {createSimulationBatch,advanceSimulationRun}=await import('/src/simulation/simulationRuns.ts');const {executeBattleAction}=await import('/src/simulation/battleRuntime.ts');const {resolveBattleCheck}=await import('/src/simulation/battleCheck.ts');const {openReplay,replayState}=await import('/src/simulation/runReplay.ts');
   const source=referenceBattle(kind);source.automation=createAutomation(source);for(const id of source.teamOrder)source.automation.teams[id]={...defaultPlayerPolicy(),checks:{morale:'hacking',rally:'hacking',retreatDistance:2}};
