@@ -3763,8 +3763,11 @@ button:disabled { text-shadow: none; box-shadow: none; }
 .app.app .canvas-quick-tools button small { color: inherit; }
 .app.app :is(.tool-group button.active, .rail button.active, .segmented button.active, .camera-presets button.active, .library-categories > button[aria-pressed=true], .view-navigation > button[aria-pressed=true], .field-guide-switcher button.active, .catalog-pick[aria-pressed=true], .entity-list button.selected, .canvas-quick-tools button[aria-pressed=true], .action.primary, .save-button, .save-element-action, [data-tone][aria-pressed=true], .toggle.on) :is(span, small, div, b, strong, kbd, i, em) { color: inherit; }
 
+/* Focus on cyan-filled items: the cyan ring gets a black inner ring so it stays visible. */
+.app.app :is(.tool-group button.active, .rail button.active, .segmented button.active, .camera-presets button.active, .library-categories > button[aria-pressed=true], .view-navigation > button[aria-pressed=true], .canvas-quick-tools button[aria-pressed=true]):focus-visible { box-shadow: inset 0 0 0 2px var(--bg); }
+
 /* Disabled: no fade, dedicated tokens (a visible reason sits next to disabled primaries). */
-.app.app :is(button, .action):disabled { color: var(--disabled-text); border-color: var(--disabled-border); background: transparent; filter: none; }
+.app.app :is(button, .action, .tool-group button.active, .rail button.active, .segmented button.active, .camera-presets button.active, .entity-list button.selected, .catalog-pick[aria-pressed=true]):disabled { color: var(--disabled-text); border-color: var(--disabled-border); background: transparent; filter: none; }
 
 /* Field guide dialog: white headings and prose, cyan disclosure, one lime primary. */
 .field-guide-dialog-header p,.field-guide-dialog-body,.field-guide-dialog-body p,.field-guide-dialog-body li,.guide-card p,.guide-note p,.guide-lead,.guide-troubleshooting ol { color: var(--text); }
