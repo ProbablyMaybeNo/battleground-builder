@@ -11,6 +11,25 @@ const API_PREFIX = '/api/';
 const SIMULATION_PREFIX = '/api/simulation/';
 
 /**
+ * Distribution results have carried both `engineHash` and `enginehash`.
+ * Copy whichever spelling is present onto the other so a client that reads
+ * only one of them still sees the resolution fingerprint. If they disagree,
+ * `engineHash` is the one that stands.
+ * @param {unknown} body
+ */
+export function alignEngineIdentity(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return body;
+  const record = /** @type {Record<string, unknown>} */ (body);
+  const camel = record.engineHash;
+  const lower = record.enginehash;
+  const canonical = typeof camel === 'string' && camel ? camel : typeof lower === 'string' && lower ? lower : '';
+  if (!canonical) return body;
+  record.engineHash = canonical;
+  record.enginehash = canonical;
+  return record;
+}
+
+/**
  * @param {import('node:http').IncomingMessage} req
  * @param {boolean} trustProxy
  */
@@ -156,7 +175,7 @@ export function createSimulationApi(config, options = {}) {
         done(499, 'client-closed');
         return;
       }
-      send(res, result.status, result.body);
+      send(res, result.status, alignEngineIdentity(result.body));
       done(result.status);
     } finally {
       release();

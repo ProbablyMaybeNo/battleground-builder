@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from advanced_resolution import resolve_advanced
-from bridge import handle
+from bridge import advanced_hash, handle
 from sim_core.resolution import resolve
 
 
@@ -190,6 +190,22 @@ class AdvancedResolutionTests(unittest.TestCase):
         }]}
         result = resolve_advanced(spec, rng=random.Random(1), sandbox_state={"actor": {"power": 0}, "target": {}})
         self.assertEqual(result["audit"]["advanced"]["stateAfter"]["actor"]["power"], 5)
+
+    def test_distribution_engine_hash_alias_matches_the_check_fingerprint(self):
+        spec = numeric()
+        check = handle('check', {'input': input_snapshot(), 'spec': spec, 'seed': 3})
+        distribution = handle('distribution', {'input': input_snapshot(), 'spec': spec, 'seed': 3, 'trials': 4})
+        expected = hashlib.sha256((Path(__file__).parent / 'vendor/sim_core/resolution.py').read_bytes()).hexdigest()
+        self.assertEqual(check['engine']['source_hash'], expected)
+        self.assertEqual(distribution['engineHash'], expected)
+        self.assertEqual(distribution['enginehash'], distribution['engineHash'])
+
+    def test_advanced_distribution_alias_matches_the_advanced_fingerprint(self):
+        spec = numeric()
+        spec['advanced'] = {'faces': [4, 4]}
+        distribution = handle('distribution', {'input': input_snapshot(), 'spec': spec, 'seed': 3, 'trials': 2})
+        self.assertEqual(distribution['engineHash'], advanced_hash())
+        self.assertEqual(distribution['enginehash'], distribution['engineHash'])
 
     def test_legacy_hash_and_result_repeat_unchanged(self):
         spec = numeric()
