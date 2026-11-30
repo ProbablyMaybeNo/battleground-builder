@@ -22,11 +22,18 @@ export interface LibraryValidationNotice {
   collection: LibraryValidationCollection | null;
   /** True when this came from library validation, including a file that is not JSON. */
   validation: boolean;
+  /** Stat id when a saved unit value falls outside that stat's allowed range. */
+  dependentStatId?: string;
 }
 
 const EMPTY_NOTICE: LibraryValidationNotice = { message: '', detail: '', fields: [], collection: null, validation: false };
 
-export function libraryValidationNotice(error: unknown): LibraryValidationNotice {
+export interface ValidationNameSource {
+  profiles?: readonly { name?: string }[];
+  stats?: readonly { id: string; name?: string }[];
+}
+
+export function libraryValidationNotice(error: unknown, library?: ValidationNameSource): LibraryValidationNotice {
   const raw = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
   if (!raw) return EMPTY_NOTICE;
   if (raw === 'That file is not valid JSON.') {
@@ -35,23 +42,27 @@ export function libraryValidationNotice(error: unknown): LibraryValidationNotice
   const split = splitValidationMessage(raw);
   if (!split) return { message: raw, detail: '', fields: [], collection: null, validation: false };
   const located = locate(split.path, split.technical);
-  const message = friendlyMessage(split.path, split.technical);
+  const message = friendlyMessage(split.path, split.technical, library);
+  const dependent = split.path.match(/^\$\.profiles\[\d+\]\.stats\.([^.]+)$/);
   return {
     message,
     detail: raw === message ? '' : raw,
     fields: located.fields,
     collection: located.collection,
     validation: true,
+    ...(dependent && split.technical.startsWith('must be between ') ? { dependentStatId: dependent[1] } : {}),
   };
 }
 
 export function highlightedFieldKeys(
   kind: 'stats' | 'factions' | 'units' | 'teams' | 'equipment',
   notice: LibraryValidationNotice,
+  editingStatId?: string,
 ): ReadonlySet<string> {
   const collection = kind === 'units' ? 'profiles' : kind;
-  if (notice.collection !== collection) return new Set();
-  return new Set(notice.fields);
+  if (notice.collection === collection) return new Set(notice.fields);
+  if (kind === 'stats' && notice.dependentStatId && notice.dependentStatId === editingStatId) return new Set(['min', 'max']);
+  return new Set();
 }
 
 function splitValidationMessage(value: string): { path: string; technical: string } | null {
@@ -123,7 +134,7 @@ function teamFields(rest: string): string[] {
   return [];
 }
 
-function friendlyMessage(path: string, technical: string): string {
+function friendlyMessage(path: string, technical: string, library?: ValidationNameSource): string {
   if ((path.endsWith('.name') || path === '$.name') && technical === 'expected a non-empty string') return 'Name is required.';
   if (technical === 'min must be less than or equal to max') return 'Minimum must be less than or equal to maximum.';
   if (path === '$.schema' || technical === `expected "${GAME_LIBRARY_SCHEMA}"` || (path === '$' && technical === 'expected an object')) return 'This is not a Battleground Builder library.';
@@ -142,6 +153,14 @@ function friendlyMessage(path: string, technical: string): string {
   if (technical === 'must be greater than zero') return 'This value must be greater than zero.';
   if (technical === 'expected a six digit hex color') return 'Enter a six-digit hex color.';
   const between = technical.match(/^must be between (.+) and (.+)$/);
+  const profileStat = path.match(/^\$\.profiles\[(\d+)\]\.stats\.([^.]+)$/);
+  if (between && profileStat) {
+    const statId = profileStat[2];
+    const unitName = library?.profiles?.[Number(profileStat[1])]?.name?.trim();
+    const statName = library?.stats?.find(stat => stat.id === statId)?.name?.trim() || statId;
+    const subject = unitName ? `${unitName}'s ${statName}` : `A saved unit's ${statName}`;
+    return `${subject} must be between ${between[1]} and ${between[2]}.`;
+  }
   if (between) return `This value must be between ${between[1]} and ${between[2]}.`;
   const sentence = technical.charAt(0).toUpperCase() + technical.slice(1);
   return sentence.endsWith('.') ? sentence : `${sentence}.`;

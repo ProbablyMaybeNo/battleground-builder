@@ -112,6 +112,26 @@ describe('library validation copy', () => {
     expect(highlightedFieldKeys('units', missingNotice)).toEqual(new Set(['slots:weapon']));
   });
 
+  it('names the unit when a saved value falls outside a narrowed stat range', () => {
+    const library = fixture();
+    library.stats[0].max = 4;
+    library.profiles[0].stats.speed = 6;
+    let thrown: unknown;
+    try { validateContentDocument(library); } catch (error) { thrown = error; }
+    expect(thrown).toBeInstanceOf(ContentValidationError);
+    expect((thrown as ContentValidationError).path).toBe('$.profiles[0].stats.speed');
+    const notice = libraryValidationNotice(thrown, library);
+    expect(notice.message).toBe("Scout's Move must be between 0 and 4.");
+    expect(notice.message).not.toContain('$.');
+    expect(notice.detail).toBe('$.profiles[0].stats.speed: must be between 0 and 4');
+    expect(notice.dependentStatId).toBe('speed');
+    expect(notice.fields).toEqual(['stats:speed']);
+    expect(highlightedFieldKeys('units', notice)).toEqual(new Set(['stats:speed']));
+    expect(highlightedFieldKeys('stats', notice, 'speed')).toEqual(new Set(['min', 'max']));
+    expect(highlightedFieldKeys('stats', notice, 'toughness').size).toBe(0);
+    expect(libraryValidationNotice(thrown).message).toBe("A saved unit's speed must be between 0 and 4.");
+  });
+
   it('leaves an already friendly refusal unchanged and still accepts a legal library', () => {
     const refusal = libraryValidationNotice('This stat is used by a profile, equipment item, or weapon check. Remove those references first.');
     expect(refusal.message).toBe('This stat is used by a profile, equipment item, or weapon check. Remove those references first.');

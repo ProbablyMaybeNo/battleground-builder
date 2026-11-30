@@ -282,8 +282,13 @@ export default function ContentPanel() {
     finally { setBusy(false); }
   };
   const equipment = content.equipment ?? [];
-  const notice = libraryValidationNotice(error);
-  const invalidFields = editing ? highlightedFieldKeys(editing.kind, notice) : undefined;
+  const noticeLibrary = !editing ? content : editing.kind === 'stats'
+    ? { ...content, stats: editing.isNew ? [...content.stats, editing.draft] : content.stats.map(stat => stat.id === editing.draft.id ? editing.draft : stat) }
+    : editing.kind === 'units'
+      ? { ...content, profiles: editing.isNew ? [...content.profiles, editing.draft] : content.profiles.map(profile => profile.id === editing.id ? editing.draft : profile) }
+      : content;
+  const notice = libraryValidationNotice(error, noticeLibrary);
+  const invalidFields = editing ? highlightedFieldKeys(editing.kind, notice, editing.kind === 'stats' ? editing.draft.id : undefined) : undefined;
   const showValidationBanner = notice.validation && notice.message.length > 0;
   return <>
     {sessionStorage.getItem('bgb:return-to-mechanic')==='1'&&<div className="mechanic-return"><p className="hint">Your unfinished mechanic is ready to resume after you create a stat.</p><Action onClick={()=>useEditor.getState().setPanel('mechanics')}>Return to mechanic draft</Action></div>}
