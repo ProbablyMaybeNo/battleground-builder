@@ -12,6 +12,7 @@ import {
 } from './content';
 import { footprintBounds, footprintCoveredByRects, footprintDistance, footprintOverlaps, footprintOverlapsStructure, structureRects, type FootprintSpec } from './footprint';
 import { guidedDeploymentIssue, validateSettlementsDeployment, type SettlementsDeployment } from './settlementsDeployment';
+import { resolveProfileStats } from './statReferences';
 
 export const BATTLE_SETUP_SCHEMA = 'nexus.battle_setup' as const;
 export const BATTLE_SETUP_VERSION = 1 as const;
@@ -116,6 +117,29 @@ function validateRosterSummaries(content: ContentDocument, teamIds: string[]): v
   }
 }
 
+/** The battle's content copy carries each missing stat at its minimum. The library document is a different object and stays sparse. */
+function withResolvedProfiles(content: ContentDocument): ContentDocument {
+  return {
+    ...content,
+    profiles: content.profiles.map(profile => ({
+      ...profile,
+      stats: resolveProfileStats(profile.stats, content.stats),
+    })),
+  };
+}
+
+function snapshotStatsMatch(snapshotStats: Record<string, unknown>, profileStats: Record<string, number>, definitions: Map<string, { min: number }>): boolean {
+  for (const statId of Object.keys(snapshotStats)) {
+    if (!Object.prototype.hasOwnProperty.call(profileStats, statId) || snapshotStats[statId] !== profileStats[statId]) return false;
+  }
+  for (const statId of Object.keys(profileStats)) {
+    if (Object.prototype.hasOwnProperty.call(snapshotStats, statId)) continue;
+    const definition = definitions.get(statId);
+    if (!definition || profileStats[statId] !== definition.min) return false;
+  }
+  return true;
+}
+
 function validateUnit(value: unknown, index: number, content: ContentDocument, teams: Set<string>, profiles: Map<string, ContentDocument['profiles'][number]>): DeployedUnit {
   const path = `$.units[${index}]`;
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail(path, 'expected an object');
@@ -128,19 +152,25 @@ function validateUnit(value: unknown, index: number, content: ContentDocument, t
   const snapshot = source.profileSnapshot as Record<string, unknown>;
   if (!text(snapshot.id) || !text(snapshot.name) || snapshot.id !== profile.id || snapshot.name !== profile.name) fail(`${path}.profileSnapshot`, 'does not match its content profile');
   if (!validColor(snapshot.color) || !finite(snapshot.baseDiameter) || snapshot.baseDiameter <= 0 || !finite(snapshot.silhouette) || snapshot.silhouette <= 0) fail(`${path}.profileSnapshot`, 'has invalid appearance data');
+  const statDefinitions = new Map(content.stats.map(stat => [stat.id, stat]));
   const snapshotStats = snapshot.stats as Record<string, unknown>;
-  if (!snapshotStats || typeof snapshotStats !== 'object' || Array.isArray(snapshotStats) || Object.keys(snapshotStats).length !== Object.keys(profile.stats).length || Object.keys(profile.stats).some(statId => snapshotStats[statId] !== profile.stats[statId]) || snapshot.baseDiameter !== profile.baseDiameter || snapshot.silhouette !== profile.silhouette || snapshot.color !== profile.color) fail(`${path}.profileSnapshot`, 'does not match its content profile');
+  if (!snapshotStats || typeof snapshotStats !== 'object' || Array.isArray(snapshotStats) || !snapshotStatsMatch(snapshotStats, profile.stats, statDefinitions) || snapshot.baseDiameter !== profile.baseDiameter || snapshot.silhouette !== profile.silhouette || snapshot.color !== profile.color) fail(`${path}.profileSnapshot`, 'does not match its content profile');
   for (const field of ['factionId', 'baseShape', 'baseDepth', 'facing', 'tags', 'slots', 'loadout', 'baseCost'] as const) {
     if (!sameSnapshotField(snapshot[field], profile[field])) fail(`${path}.profileSnapshot.${field}`, 'does not match its content profile');
   }
   if (!source.stats || typeof source.stats !== 'object' || Array.isArray(source.stats)) fail(`${path}.stats`, 'expected an object');
   const stats: Record<string, number> = {};
-  const statDefinitions = new Map(content.stats.map(stat => [stat.id, stat]));
   for (const [statId, valueForStat] of Object.entries(source.stats)) {
     const definition = statDefinitions.get(statId);
     if (!definition) fail(`${path}.stats.${statId}`, 'references a missing stat');
     if (!finite(valueForStat) || valueForStat < definition.min || valueForStat > definition.max) fail(`${path}.stats.${statId}`, 'is outside the stat range');
     stats[statId] = valueForStat;
+  }
+  for (const [statId, profileValue] of Object.entries(profile.stats)) {
+    if (Object.hasOwn(stats, statId)) continue;
+    const definition = statDefinitions.get(statId);
+    if (!definition || profileValue !== definition.min) fail(`${path}.stats`, 'must contain every profile stat');
+    stats[statId] = profileValue;
   }
   if (Object.keys(stats).length !== Object.keys(profile.stats).length || Object.keys(profile.stats).some(statId => !Object.hasOwn(stats, statId))) fail(`${path}.stats`, 'must contain every profile stat');
   const sourceShape = source.baseShape;
@@ -188,7 +218,7 @@ export function validateBattleSetup(value: unknown): BattleSetup {
   if (source.version !== BATTLE_SETUP_VERSION) fail('$.version', `expected version ${BATTLE_SETUP_VERSION}`);
   if (!text(source.id)) fail('$.id', 'expected a non-empty string');
   const board = parseBoard(JSON.stringify(source.board));
-  const content = validateContentDocument(source.content);
+  const content = withResolvedProfiles(validateContentDocument(source.content));
   const rawTeamIds = source.teamIds;
   if (!Array.isArray(rawTeamIds) || rawTeamIds.length === 0) fail('$.teamIds', 'must contain at least one team');
   const teamIds = rawTeamIds.map((teamId, index) => {

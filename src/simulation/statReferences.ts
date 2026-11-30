@@ -3,6 +3,18 @@ import type {Mechanic} from './mechanics';
 
 export const STAT_IN_USE_MESSAGE = 'This stat is used by a profile, equipment item, or weapon check. Remove those references first.';
 
+/**
+ * Values a battle actually uses. Stored numbers win. A missing key is that stat's minimum,
+ * which is what the library already shows. This does not write the key back onto the library.
+ */
+export function resolveProfileStats(stored: Record<string, number>, definitions: readonly StatDefinition[]): Record<string, number> {
+ const resolved = { ...stored };
+ for (const definition of definitions) {
+  if (!Object.prototype.hasOwnProperty.call(resolved, definition.id)) resolved[definition.id] = definition.min;
+ }
+ return resolved;
+}
+
 /** Save a stat definition without copying its minimum onto existing profiles. */
 export function applySavedStat(content: ContentDocument, stat: StatDefinition, isNew: boolean): ContentDocument {
  return {

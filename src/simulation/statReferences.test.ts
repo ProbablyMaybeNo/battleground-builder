@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest';
 import {createDefaultLibrary, type EquipmentDefinition, type GameLibrary} from './content';
 import {parseContentJSON, validateContentDocument} from './contentStorage';
 import {defaultMechanic} from './mechanics';
-import {applySavedStat, STAT_IN_USE_MESSAGE, statUseRefusal} from './statReferences';
+import {applySavedStat, resolveProfileStats, STAT_IN_USE_MESSAGE, statUseRefusal} from './statReferences';
 
 const newStat = {id: 'grit', name: 'New stat', min: 0, max: 10};
 
@@ -50,6 +50,14 @@ describe('unused stat delete', () => {
   const removed = {...saved, stats: saved.stats.filter(stat => stat.id !== 'grit')};
   expect(removed.stats.map(stat => stat.id)).toEqual(['speed']);
   expect(removed.profiles[0].stats).toEqual({speed: 6});
+ });
+
+ it('resolves a missing stat to its minimum without writing that key onto the profile', () => {
+  const library = applySavedStat(libraryWithProfile(), {id: 'health', name: 'Health', min: 1, max: 10}, true);
+  const stored = library.profiles[0].stats;
+  expect(resolveProfileStats(stored, library.stats)).toEqual({speed: 6, health: 1});
+  expect(stored).toEqual({speed: 6});
+  expect(statUseRefusal(library, 'health')).toBeNull();
  });
 
  it('does not persist a missing stat as its minimum on save or import', () => {
