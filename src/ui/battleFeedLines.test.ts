@@ -125,4 +125,43 @@ describe('compact battle feed', () => {
     expect(plain.text).toContain('Manual dice: 4; score 4; success.');
     expect(plain.text).toContain('Hit for 1 damage (armor 0, penetration 0).');
   });
+
+  it('keeps checked milestone outcomes that the attack allowlist does not name', () => {
+    const check = plainCheck([6], 6, true, true);
+    const area = compactBattleFeedLines({
+      seq: 1, round: 1, teamId: 'cyan', action: 'authored', summary: 'authored resolved.', check,
+      details: [
+        'circle 3 inches / 1 affected',
+        'amber:unit:1 received 1 area damage (fixed damage, multiplier 1.00).',
+        'Amber Scout must resolve morale after damage.',
+        'Area resolution complete.',
+        'rules: 0 applied',
+        'Seeded dice: 6; score 6; success.',
+      ],
+    });
+    const areaText = area.join('\n');
+    expect(areaText).toContain('Success · Roll 6');
+    expect(areaText).toContain('amber:unit:1 received 1 area damage (fixed damage, multiplier 1.00).');
+    expect(areaText).toContain('Amber Scout must resolve morale after damage.');
+    expect(areaText).toContain('Area resolution complete.');
+    expect(areaText).not.toContain('rules: 0 applied');
+
+    const move = compactBattleFeedLines({
+      seq: 2, round: 1, teamId: 'cyan', action: 'advancedMove', summary: 'advancedMove resolved.',
+      check: plainCheck([1], 1, false, true),
+      details: [
+        'Climb check failed; Scout fell 2.00 inches and received 1 damage.',
+        'Scout must resolve morale after damage.',
+        'Climb failed under the authored failure policy for 2 AP; path 4.00 inches, ascent 1.00, descent 0.00.',
+        'rules: 0 applied',
+        'Seeded dice: 1; score 1; failure.',
+      ],
+    });
+    const moveText = move.join('\n');
+    expect(moveText).toContain('Failure · Roll 1');
+    expect(moveText).toContain('Climb check failed; Scout fell 2.00 inches and received 1 damage.');
+    expect(moveText).toContain('Scout must resolve morale after damage.');
+    expect(moveText).toContain('Climb failed under the authored failure policy for 2 AP; path 4.00 inches, ascent 1.00, descent 0.00.');
+    expect(moveText).not.toContain('rules: 0 applied');
+  });
 });

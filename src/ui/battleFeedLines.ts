@@ -2,8 +2,12 @@ import type {BattleEvent} from '../simulation/battleRuntimeTypes';
 
 const AP_SPEND = /spends .* AP/;
 const ACTOR_DICE = /^(Manual|Seeded) dice:/;
-const DAMAGE = /^Hit for \d+ damage\b|takes \d+ area damage\b/;
+const DAMAGE = /^Hit for \d+ damage\b|takes \d+ area damage\b|received \d+(?: area)? damage\b/;
 const STATUS = /^(The attack check failed\.|The shared area attack check failed\.|Hack check failed|Terminal hacked|Objective captured|Interaction |Moved |Dangerous terrain)/;
+/** Range and sight lines that precede an attack result. They are not the outcome. */
+const ATTACK_PREAMBLE = /^(Range |Distance |Target is |At least one |No sight |Range modifier |Target: )/;
+/** Follow-up sentences checked milestone actions emit after the roll. */
+const OUTCOME = /must resolve morale|already has a pending morale|Area resolution (?:complete|paused)|failed under the authored failure policy| completed for |: check (?:succeeded|failed|no roll required)\.|was eliminated|check failed\./;
 
 interface DefenderAudit {rolls?: number[]; kept?: number[]; score?: number}
 
@@ -19,10 +23,40 @@ function tieOwner(event: BattleEvent): 'attacker' | 'defender' | undefined {
   return ties === 'attacker' || ties === 'defender' ? ties : undefined;
 }
 
+function auditNoise(event: BattleEvent): Set<string> {
+  const noise = new Set<string>();
+  const audit = event.check?.result.audit as {
+    advanced?: {steps?: unknown; ruleResults?: unknown};
+    bindingContributions?: unknown;
+  } | undefined;
+  if (!audit) return noise;
+  const advanced = audit.advanced;
+  if (Array.isArray(advanced?.steps)) {
+    for (const step of advanced.steps) if (typeof step === 'string' && !step.startsWith('comparison:')) noise.add(step);
+  }
+  if (Array.isArray(advanced?.ruleResults)) {
+    for (const rule of advanced.ruleResults) {
+      if (!rule || typeof rule !== 'object') continue;
+      const row = rule as {name?: unknown; applied?: unknown; reason?: unknown};
+      if (typeof row.name === 'string') noise.add(`${row.name}: ${row.applied ? 'applied' : row.reason}.`);
+    }
+  }
+  if (Array.isArray(audit.bindingContributions)) {
+    for (const item of audit.bindingContributions) {
+      if (!item || typeof item !== 'object') continue;
+      const row = item as {statName?: unknown; base?: unknown; equipment?: unknown; amount?: unknown};
+      if (typeof row.statName === 'string') noise.add(`${row.statName}: base ${row.base}, equipment ${row.equipment}, contribution ${row.amount}.`);
+    }
+  }
+  return noise;
+}
+
 /**
  * Lines shown in the compact Battle feed. Opponent dice, the comparison, and
  * applied damage stay even when later audit lines (such as "rules: 0 applied")
- * would otherwise crowd them out of a trailing slice.
+ * would otherwise crowd them out of a trailing slice. Checked milestone
+ * outcomes (area damage, morale, resolution status, movement failure policy)
+ * stay as well; the check-audit trail does not.
  */
 export function compactBattleFeedLines(event: BattleEvent): string[] {
   const details = event.details.filter(detail => !AP_SPEND.test(detail));
@@ -51,5 +85,10 @@ export function compactBattleFeedLines(event: BattleEvent): string[] {
   for (const detail of details) if (DAMAGE.test(detail) && !lines.includes(detail)) lines.push(detail);
   const status = details.find(detail => STATUS.test(detail));
   if (status && !lines.includes(status)) lines.push(status);
+  const noise = auditNoise(event);
+  for (const detail of details) {
+    if (lines.includes(detail) || noise.has(detail) || ATTACK_PREAMBLE.test(detail)) continue;
+    if (OUTCOME.test(detail) || DAMAGE.test(detail)) lines.push(detail);
+  }
   return lines;
 }
