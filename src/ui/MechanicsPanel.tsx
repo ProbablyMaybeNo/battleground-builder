@@ -3,7 +3,7 @@ import {useBattle} from '../state/battle';
 import {readContent} from '../simulation/contentStorage';
 import {profileStatBonuses,type ContentDocument} from '../simulation/content';
 import {resolveStatBindings,type CheckContext,type StatSource} from '../simulation/statBindings';
-import {useEffect,useState,useMemo,useRef} from 'react';
+import {useCallback,useEffect,useState,useMemo,useRef} from 'react';
 import {Dices,Save,Download,RotateCcw} from 'lucide-react';
 import {useEditor} from '../state/editor';
 import {Action,NumberField,TextField,Toggle} from './Controls';
@@ -22,6 +22,7 @@ import {saveAccountItem} from '../account/cloudSaves';
 import {showLibraryStats} from './ContentPanel';
 import type {SavedItem} from '../account/cloudSaves';
 import {useRulesPacks} from '../state/rulesPacks';
+import {mechanicEditChangesEstimate} from './mechanicsEstimate';
 
 type MechanicDraft={mechanic:Mechanic;seed:number;distributionTrials:number;advancedEnabled:boolean};
 let pendingMechanicDraft:MechanicDraft|null=null;
@@ -51,13 +52,15 @@ export default function MechanicsPanel(){
  const checkContext:CheckContext={actor:sourceContext(actorId),target:sourceContext(targetId)};
  const [mechanic,setMechanic]=useState<Mechanic>(()=>returningDraft?.mechanic??defaultMechanic()),[seed,setSeed]=useState(returningDraft?.seed??42);
  const [advancedEnabled,setAdvancedEnabled]=useState(returningDraft?.advancedEnabled??false),[advancedInputValid,setAdvancedInputValid]=useState(true),[sandboxState,setSandboxState]=useState<SandboxState>({actor:{},target:{}}),[elapsedTicks,setElapsedTicks]=useState(0);
- const [distribution,setDistribution]=useState<DistributionResult|null>(null),[distributionTrials,setDistributionTrials]=useState(returningDraft?.distributionTrials??1000),[distributionExactRate,setDistributionExactRate]=useState<number|null>(null);
+ const [distribution,setDistribution]=useState<DistributionResult|null>(null),[distributionTrials,setDistributionTrials]=useState(returningDraft?.distributionTrials??1000),[distributionExactRate,setDistributionExactRate]=useState<number|null>(null),[distributionRule,setDistributionRule]=useState<string|null>(null);
+ const estimateEpoch=useRef(0),distributionRequest=useRef(0);
+ const invalidateEstimate=useCallback(()=>{estimateEpoch.current+=1;setDistribution(null);setDistributionExactRate(null);setDistributionRule(null);},[]);
  const [library,setLibrary]=useState<Mechanic[]>([]),[saved,setSaved]=useState<SavedRun|null>(null),[expandedMechanicId,setExpandedMechanicId]=useState<string|null>(null);
  const [dialog,setDialog]=useState<'new'|'edit'|'test'|null>(returningDraft?'edit':null),[draftAvailable,setDraftAvailable]=useState(Boolean(returningDraft));
  const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
  const [saveAttempt,setSaveAttempt]=useState(0);
- useEffect(()=>{if(packCheck){setMechanic(structuredClone(packCheck.mechanic));setAdvancedEnabled(Boolean(packCheck.mechanic.advanced));setAdvancedInputValid(true);setError('');setMessage('');setDistribution(null);setView('test');setDialog('test');}},[packCheck]);
- const change=(patch:Partial<Mechanic>)=>setMechanic(m=>({...m,...patch}));
+ useEffect(()=>{if(packCheck){setMechanic(structuredClone(packCheck.mechanic));setAdvancedEnabled(Boolean(packCheck.mechanic.advanced));setAdvancedInputValid(true);setError('');setMessage('');invalidateEstimate();setView('test');setDialog('test');}},[packCheck,invalidateEstimate]);
+ const change=(patch:Partial<Mechanic>)=>{setMechanic(m=>({...m,...patch}));if(mechanicEditChangesEstimate(patch))invalidateEstimate();};
  useEffect(()=>{if(returningDraft){pendingMechanicDraft=null;sessionStorage.removeItem('bgb:return-to-mechanic');}},[]);
  const createStatInLibrary=()=>{
   pendingMechanicDraft={mechanic:structuredClone(mechanic),seed,distributionTrials,advancedEnabled};
@@ -98,7 +101,18 @@ export default function MechanicsPanel(){
   setMechanic({...structuredClone(mechanic),id:crypto.randomUUID(),name});setAdvancedEnabled(hasOtherAdvancedOptions(mechanic));setAdvancedInputValid(true);setMessage("Independent mechanic copy created. Save it to keep this variant.");setError("");
  };
  const save=async()=>{setSaveAttempt(value=>value+1);setError('');setBusy(true);let onlineSaved=false;try{if(!mechanic.name.trim())throw new Error('Enter a mechanic name before saving.');if(!advancedInputValid)throw new Error('Fix the custom numeric faces before saving.');if(mechanic.advanced)validateAdvanced(mechanic.advanced,checkContent?.stats.map(stat=>stat.id));const resolved=resolveStatBindings(mechanic,checkContext);mechanicSpec(resolved.mechanic);if(accountConfigured){await saveAccountItem({itemType:'mechanic',name:mechanic.name,payload:mechanic as unknown as Record<string,unknown>});onlineSaved=true;}await saveRecord('mechanics',mechanic);setLibrary(await readRecords<Mechanic>('mechanics'));setMessage(accountConfigured?'Mechanic saved to your account and ready for Battle in this browser.':'Mechanic saved in this browser only.');setDraftAvailable(false);setDialog(null);}catch(e){const detail=(e as Error).message;setError(onlineSaved?`Saved to your account, but could not add it to this browser's Battle library: ${detail}`:detail);if(accountConfigured&&/subscription|sign in/i.test(detail))window.dispatchEvent(new CustomEvent('bgb:open-account',{detail}));}finally{setBusy(false);}};
- const runDistribution=async()=>{setBusy(true);setError('');setDistribution(null);setDistributionExactRate(null);try{const resolved=resolveStatBindings(mechanic,checkContext);const result=await simulationRequest<DistributionResult>('distribution',{input:simulationInput(board),spec:mechanicSpec(resolved.mechanic),seed,trials:Math.min(2000,Math.max(1,distributionTrials)),sandboxState,elapsedTicks});setDistribution(result);setDistributionExactRate(exactSingleDieSuccessRate(resolved.mechanic));}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
+ const runDistribution=async()=>{
+  const epoch=estimateEpoch.current,request=++distributionRequest.current;
+  const trials=Math.min(2000,Math.max(1,distributionTrials));
+  setBusy(true);setError('');setDistribution(null);setDistributionExactRate(null);setDistributionRule(null);
+  try{
+   const resolved=resolveStatBindings(mechanic,checkContext);
+   const result=await simulationRequest<DistributionResult>('distribution',{input:simulationInput(board),spec:mechanicSpec(resolved.mechanic),seed,trials,sandboxState,elapsedTicks});
+   if(estimateEpoch.current!==epoch||distributionRequest.current!==request)return;
+   setDistribution(result);setDistributionExactRate(exactSingleDieSuccessRate(resolved.mechanic));setDistributionRule(estimateRuleSnapshot(resolved.mechanic,seed,trials));
+  }catch(e){if(estimateEpoch.current===epoch&&distributionRequest.current===request)setError((e as Error).message);}
+  finally{if(distributionRequest.current===request)setBusy(false);}
+ };
  const verify=async()=>{setBusy(true);setError('');try{const result=await simulationRequest<{counts:{structures:number;elements:number;markers:number}}>('validate-board',{input:simulationInput(board)});setMessage(`Board connected: ${result.counts.structures} structures, ${result.counts.elements} elements, ${result.counts.markers} board objects.`);}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
  const roll=saved?.run.result;
  const attacker=(roll?.audit.attacker??roll?.audit) as {original?:number[];after_face_rerolls?:number[];explosion_bonus?:number[]}|undefined;
@@ -118,7 +132,7 @@ export default function MechanicsPanel(){
     <Action className="full" disabled={busy} onClick={verify}>Check current board</Action>
    </details>
    <div className="divider"/>
-   <div className="mechanics-section-heading"><div className="section-label">MECHANICS IN THIS BROWSER</div><Action className="section-action" disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setError('');setMessage('');setDistribution(null);setDraftAvailable(true);setView('definition');setDialog('new');}}><span aria-hidden="true">+</span> New mechanic</Action></div>
+   <div className="mechanics-section-heading"><div className="section-label">MECHANICS IN THIS BROWSER</div><Action className="section-action" disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setError('');setMessage('');invalidateEstimate();setDraftAvailable(true);setView('definition');setDialog('new');}}><span aria-hidden="true">+</span> New mechanic</Action></div>
    <p className="hint">These are available for Battle here. {accountConfigured?'Save a mechanic to your account to open it on another device.':'This local build keeps mechanics in this browser.'}</p>
    {library.length===0&&<div className="empty-state"><p className="hint">No mechanics yet. Create a check, test it, then use it in battle rules.</p><p className="quiet-note">Example: 2d6 + Strength ≥ 8</p></div>}
    <div className="mechanic-library-list">{library.map(item=><div className="mechanic-library-entry" key={item.id}>
@@ -126,7 +140,7 @@ export default function MechanicsPanel(){
     <button className="mechanic-library-toggle" aria-expanded={expandedMechanicId===item.id} onClick={()=>setExpandedMechanicId(expandedMechanicId===item.id?null:item.id)}>
      <strong>{item.name}</strong><small>{item.count}d{item.sides}{item.modifier>=0?` + ${item.modifier}`:` − ${Math.abs(item.modifier)}`} · {item.goal==='opposed'?'Head to head':item.mode==='count_successes'?`${item.target} successes`:`Target ${item.target}`}</small>
     </button>
-    <div className="button-pair"><Action onClick={()=>{setMechanic(structuredClone(item));setAdvancedEnabled(hasOtherAdvancedOptions(item));setAdvancedInputValid(true);setDistribution(null);setError('');setMessage('');setView('definition');setDialog('edit');}}>Edit</Action><Action onClick={()=>{setMechanic(structuredClone(item));setAdvancedEnabled(hasOtherAdvancedOptions(item));setAdvancedInputValid(true);setDistribution(null);setError('');setMessage('');setView('test');setDialog('test');}}>Test</Action></div>
+    <div className="button-pair"><Action onClick={()=>{setMechanic(structuredClone(item));setAdvancedEnabled(hasOtherAdvancedOptions(item));setAdvancedInputValid(true);invalidateEstimate();setError('');setMessage('');setView('definition');setDialog('edit');}}>Edit</Action><Action onClick={()=>{setMechanic(structuredClone(item));setAdvancedEnabled(hasOtherAdvancedOptions(item));setAdvancedInputValid(true);invalidateEstimate();setError('');setMessage('');setView('test');setDialog('test');}}>Test</Action></div>
     </div>
     {expandedMechanicId===item.id&&<div className="mechanic-library-detail" aria-label={`${item.name} details`}>
      <div className="property-line"><span>Dice</span><b>{item.count}d{item.sides}</b></div>
@@ -177,10 +191,10 @@ export default function MechanicsPanel(){
    <NumberField label="Opponent modifier" value={mechanic.defenderModifier} min={-1000} max={1000} onChange={defenderModifier=>change({defenderModifier})}/>
    <label className="field"><span>Ties go to</span><select value={mechanic.ties} onChange={e=>change({ties:e.target.value as Mechanic['ties']})}><option value="defender">Opponent</option><option value="attacker">Acting unit</option></select></label>
   </>:<NumberField label={mechanic.mode==='count_successes'?'Required successes':'Target number'} value={mechanic.target} min={mechanic.mode==='count_successes'?1:-1000000} max={mechanic.mode==='count_successes'?mechanic.count:1000000} onChange={target=>change({target})}/>}
-  </div><div className="mechanic-wide-section"><MechanicModifiersEditor modifiers={mechanic.advanced?.modifiers??[]} actorStats={actorStatNames} targetStats={targetStatNames} mode={mechanic.mode} opposed={mechanic.goal==='opposed'} sides={mechanic.sides} fixedBonus={mechanic.modifier} onFixedBonus={modifier=>change({modifier})} bindings={mechanic.bindings??[]} statDefinitions={checkContent?.stats??[]} statSources={sources} actorId={actorId} targetId={targetId} onActor={setActorChoice} onTarget={setTargetChoice} onBindingsChange={bindings=>change({bindings})} onCreateStat={createStatInLibrary} onChange={modifiers=>change({advanced:{...(mechanic.advanced??{}),modifiers:modifiers.length?modifiers:undefined}})} rerollOnes={mechanic.rerollOnes} explodeMax={mechanic.explodeMax} autoFailLowest={Boolean(mechanic.autoFailLowest)} autoPassHighest={Boolean(mechanic.autoPassHighest)} naturalRulesAvailable={naturalRulesAvailable} customFaces={Boolean(mechanic.advanced?.faces?.length)} onFaceRuleChange={change}/></div>
+  </div><div className="mechanic-wide-section"><MechanicModifiersEditor modifiers={mechanic.advanced?.modifiers??[]} actorStats={actorStatNames} targetStats={targetStatNames} mode={mechanic.mode} opposed={mechanic.goal==='opposed'} sides={mechanic.sides} fixedBonus={mechanic.modifier} onFixedBonus={modifier=>change({modifier})} bindings={mechanic.bindings??[]} statDefinitions={checkContent?.stats??[]} statSources={sources} actorId={actorId} targetId={targetId} onActor={id=>{setActorChoice(id);invalidateEstimate();}} onTarget={id=>{setTargetChoice(id);invalidateEstimate();}} onBindingsChange={bindings=>change({bindings})} onCreateStat={createStatInLibrary} onChange={modifiers=>change({advanced:{...(mechanic.advanced??{}),modifiers:modifiers.length?modifiers:undefined}})} rerollOnes={mechanic.rerollOnes} explodeMax={mechanic.explodeMax} autoFailLowest={Boolean(mechanic.autoFailLowest)} autoPassHighest={Boolean(mechanic.autoPassHighest)} naturalRulesAvailable={naturalRulesAvailable} customFaces={Boolean(mechanic.advanced?.faces?.length)} onFaceRuleChange={change}/></div>
   <details className="advanced-mechanics-options mechanic-wide-section"><summary><span>Other advanced options</span><small>Custom faces, criticals, outcome rules and sandbox state</small></summary>
    <Toggle label="Show advanced controls" detail="Custom dice, critical rules, outcomes, and sandbox state." checked={advancedEnabled} onChange={()=>{setAdvancedEnabled(!advancedEnabled);setAdvancedInputValid(true);}} />
-   {advancedEnabled&&<AdvancedMechanicsEditor advanced={mechanic.advanced??{}} statNames={statNames} actorStatNames={actorStatNames} targetStatNames={targetStatNames} sandboxState={sandboxState} elapsedTicks={elapsedTicks} opposed={mechanic.goal==='opposed'} mode={mechanic.mode} onChange={advanced=>change({advanced,...(advanced.faces?.length?{autoFailLowest:false,autoPassHighest:false}:{})})} onSandboxChange={setSandboxState} onElapsedTicksChange={setElapsedTicks} onValidityChange={setAdvancedInputValid} onLoadReference={reference=>{setMechanic({...structuredClone(reference),id:crypto.randomUUID(),name:`${reference.name} copy`});setAdvancedEnabled(true);setAdvancedInputValid(true);setMessage('Independent reference mechanic copy loaded.');setError('');}} />}
+   {advancedEnabled&&<AdvancedMechanicsEditor advanced={mechanic.advanced??{}} statNames={statNames} actorStatNames={actorStatNames} targetStatNames={targetStatNames} sandboxState={sandboxState} elapsedTicks={elapsedTicks} opposed={mechanic.goal==='opposed'} mode={mechanic.mode} onChange={advanced=>change({advanced,...(advanced.faces?.length?{autoFailLowest:false,autoPassHighest:false}:{})})} onSandboxChange={next=>{setSandboxState(next);invalidateEstimate();}} onElapsedTicksChange={ticks=>{setElapsedTicks(ticks);invalidateEstimate();}} onValidityChange={setAdvancedInputValid} onLoadReference={reference=>{setMechanic({...structuredClone(reference),id:crypto.randomUUID(),name:`${reference.name} copy`});setAdvancedEnabled(true);setAdvancedInputValid(true);setMessage('Independent reference mechanic copy loaded.');setError('');invalidateEstimate();}} />}
    </details>
     </div><div hidden={view!=='test'}>
    <p className="hint">{ruleSummary}. A single roll is one example; the chance estimate repeats this rule many times.</p>
@@ -201,10 +215,10 @@ export default function MechanicsPanel(){
    </details>
    <div className="button-pair"><Action className="mechanic-result-icon-action" ariaLabel="Repeat saved test" title="Repeat saved test" disabled={busy} onClick={()=>test(saved)}><RotateCcw size={18}/></Action><Action className="mechanic-result-icon-action" ariaLabel="Export test run" title="Export test run" onClick={()=>downloadRun(saved)}><Download size={18}/></Action><AccountSaveAction compactIconOnly itemType="check_run" name={`${saved.mechanic.name} · test ${saved.run.seed}`} payload={saved as unknown as Record<string,unknown>}/></div>
   </section>}
-   {distribution&&<section className="mechanic-result" aria-label="Dice distribution"><div className="section-label">ESTIMATED ODDS</div><DistributionView result={distribution} exactSuccessRate={distributionExactRate}/></section>}
-   <details className="mechanic-test-settings"><summary>Test settings · seed and sample size</summary><NumberField label="Random seed" value={seed} min={0} max={2147483647} onChange={setSeed}/><p className="hint">The same seed and settings reproduce the same sample. Changing it does not change the underlying odds.</p><NumberField label="Distribution trials" value={distributionTrials} min={1} max={2000} onChange={setDistributionTrials}/><p className="hint">More trials make the estimate steadier. One roll can pass or fail, but cannot measure the long-run chance.</p></details>
+   {distribution&&<section className="mechanic-result" aria-label="Dice distribution"><div className="section-label">ESTIMATED ODDS</div>{distributionRule&&<p className="hint">Computed for {distributionRule}.</p>}<DistributionView result={distribution} exactSuccessRate={distributionExactRate}/></section>}
+   <details className="mechanic-test-settings"><summary>Test settings · seed and sample size</summary><NumberField label="Random seed" value={seed} min={0} max={2147483647} onChange={value=>{setSeed(value);invalidateEstimate();}}/><p className="hint">The same seed and settings reproduce the same sample. Changing it does not change the underlying odds.</p><NumberField label="Distribution trials" value={distributionTrials} min={1} max={2000} onChange={value=>{setDistributionTrials(value);invalidateEstimate();}}/><p className="hint">More trials make the estimate steadier. One roll can pass or fail, but cannot measure the long-run chance.</p></details>
   <p className="hint">Checks use saved profiles or live units and their equipment bonuses.</p>
-   </div><div className="authoring-actions">{message&&<p className="hint" role="status">{message}</p>}<FormError message={error} attempt={saveAttempt}/>  <div className="button-pair"><Action disabled={busy||!advancedInputValid} onClick={save}><Save size={14}/>{accountConfigured?'Save mechanic to account':'Save mechanic in this browser'}</Action><Action disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setSandboxState({actor:Object.fromEntries(actorStatNames.map(stat=>[stat.id,stat.value])),target:Object.fromEntries(targetStatNames.map(stat=>[stat.id,stat.value]))});setElapsedTicks(0);setDistribution(null);}}>New mechanic</Action></div>
+   </div><div className="authoring-actions">{message&&<p className="hint" role="status">{message}</p>}<FormError message={error} attempt={saveAttempt}/>  <div className="button-pair"><Action disabled={busy||!advancedInputValid} onClick={save}><Save size={14}/>{accountConfigured?'Save mechanic to account':'Save mechanic in this browser'}</Action><Action disabled={busy} onClick={()=>{const fresh=defaultMechanic();setMechanic(fresh);setAdvancedEnabled(false);setAdvancedInputValid(true);setSandboxState({actor:Object.fromEntries(actorStatNames.map(stat=>[stat.id,stat.value])),target:Object.fromEntries(targetStatNames.map(stat=>[stat.id,stat.value]))});setElapsedTicks(0);invalidateEstimate();}}>New mechanic</Action></div>
   <Action className="full" disabled={busy} onClick={duplicate}>Duplicate mechanic</Action>
 </div></AuthoringDialog>}
  </>;
@@ -236,6 +250,11 @@ function exactSingleDieSuccessRate(mechanic:Mechanic):number|null {
   if(passed)successes+=1;
  }
  return successes/mechanic.sides;
+}
+
+function estimateRuleSnapshot(mechanic:Mechanic,seed:number,trials:number):string{
+ const mode=mechanic.mode==='keep_highest'?'keep highest · ':mechanic.mode==='keep_lowest'?'keep lowest · ':'';
+ return `${mode}${describeMechanic(mechanic)} · seed ${seed} · ${trials} runs`;
 }
 
 function describeMechanic(mechanic:Mechanic):string{
