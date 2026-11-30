@@ -6,16 +6,10 @@ const emptyContent = (): ContentDocument => createDefaultLibrary();
 export const createEmptyContent = emptyContent;
 
 export function validateContentDocument(value: unknown): ContentDocument {
-  const checked = validateDomainContentDocument(value);
-  // Keep every profile complete when a stat is added in an older or hand-authored file.
-  // The value is persisted on the next save, so the editor never displays an untracked fallback.
-  return {
-    ...checked,
-    profiles: checked.profiles.map(profile => ({
-      ...profile,
-      stats: Object.fromEntries(checked.stats.map(stat => [stat.id, profile.stats[stat.id] ?? stat.min])),
-    })),
-  };
+  // A missing profile stat stays missing. The library shows that stat's minimum until
+  // a designer saves a value. Persisting the minimum here would look like a use and
+  // block deleting a stat nobody assigned.
+  return validateDomainContentDocument(value);
 }
 
 function database(): Promise<IDBDatabase> {
