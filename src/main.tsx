@@ -1,3 +1,6 @@
+import './ui/tokens.css';
+import './ui/tokens-scene.css';
+import './ui/components.css';
 import './account/sessionBootstrap';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
@@ -6,10 +9,10 @@ import AccountAccess from './account/AccountAccess';
 import { accountConfigured, supabase } from './account/supabase';
 import { requiresWorkspaceAccount } from './account/accessPolicy';
 import '@fontsource/jetbrains-mono/latin-400.css';
-import '@fontsource/jetbrains-mono/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
 import './ui/styles.css';
-import './ui/interface.css';
-import './ui/density.css';
 import './account/account.css';
 import { useRulesPacks } from './state/rulesPacks';
 

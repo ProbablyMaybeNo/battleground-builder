@@ -1,0 +1,72 @@
+/* Board overlay colours, frozen at 2f60b4d.
+   The 3D board, its HTML labels (rulers, axis, dimensions, markers, unit names, measurements, marquee)
+   and the camera cube keep their current colours (Ross, 2026-11-30). These are NOT chrome tokens:
+   do not reuse them for UI, and do not recolour them to the chrome palette. */
+@layer tokens {
+:root{
+  --scene-dimension-label-background:#0b181dee;
+  --scene-dimension-label-border:#477076;
+  --scene-dimension-label-box-shadow:#0003;
+  --scene-marker-label-background:#16201cdd;
+  --scene-marker-label-border:#ccba76;
+  --scene-marker-label-color:#ece3b6;
+  --scene-tiny-diamond-border:#dcac7d;
+  --scene-marquee-border:#b0d9be;
+  --scene-marquee-background:#b0d9be21;
+  --scene-marquee-background-2:#06191e;
+  --scene-marquee-border-2:#94c4ff;
+  --scene-dimension-label-background-2:#030b0eef;
+  --scene-dimension-label-box-shadow-2:#94c4ff22;
+  --scene-dimension-label-color:#b0d9be;
+  --scene-scene-label-border:#e3ca72;
+  --scene-scene-label-color:#f6e7ad;
+  --scene-dimension-label-color-2:#fff;
+  --scene-marker-label-border-2:#8e8654;
+  --scene-marker-label-color-2:#dddfa7;
+  --scene-axis-label-text-shadow:#94c4ff40;
+  --scene-dimension-label-border-2:#94c4ff;
+  --scene-dimension-label-background-3:#1c0b07f2;
+  --scene-dimension-label-box-shadow-3:#ff514530;
+  --scene-marquee-background-3:#94c4ff12;
+  --scene-marquee-background-4:#111409;
+  --scene-marquee-color:#f9eaa6;
+  --scene-scene-label-text-shadow:#94c4ffaa;
+  --scene-scene-label-text-shadow-2:#94c4ff55;
+  --scene-dimension-label-box-shadow-4:#94c4ff75;
+  --scene-dimension-label-box-shadow-5:#94c4ff35;
+  --scene-dimension-label-box-shadow-6:#ff535370;
+  --scene-dimension-label-box-shadow-7:#ff535330;
+  --scene-dimension-label-text-shadow:#ff535388;
+  --scene-axis-label-color:#fff;
+  --scene-axis-label-text-shadow-2:#94c4ff90;
+  --scene-inspector-leader-stroke:#94c4ff;
+  --scene-inspector-leader-filter:#94c4ff99;
+  --scene-inspector-leader-fill:#15180a;
+  --scene-measurement-color:#d8fbc6;
+  --scene-measurement-background:#030b0ed9;
+  --scene-dimension-label-border-3:#ff5353;
+  --scene-dimension-label-background-4:#ff535312;
+  --scene-dimension-label-background-5:#170b06;
+  --scene-dimension-label-color-3:#ffc09c;
+  --scene-unit-name-color:#fff;
+  --scene-unit-name-background:#020607dd;
+  --scene-unit-name-border-left:#94c4ff;
+  --scene-orientation-cube-color:#dcfff0;
+  --scene-orientation-cube-background:#000;
+  --scene-orientation-cube-outline:#aaffb4;
+  --scene-orientation-cube-fill:#285a59;
+  --scene-orientation-cube-stroke:#b3eac8;
+  --scene-orientation-cube-fill-2:#173c3e;
+  --scene-orientation-cube-fill-3:#85cf86;
+  --scene-orientation-cube-fill-4:#fff;
+  --scene-cube-actions-border:#72958a;
+  --scene-cube-actions-background:#000;
+  --scene-cube-actions-color:#fff;
+  --scene-battle-scene-label-background:rgba(3,12,15,.92);
+  --scene-battle-scene-label-color:#ffbc89;
+  --scene-cube-home-color:#82baff;
+  --scene-cube-home-border:#82baff;
+  --scene-cube-home-background:#000;
+  --scene-cube-home-hover:#101a28;
+}
+}

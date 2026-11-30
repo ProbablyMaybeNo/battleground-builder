@@ -23,6 +23,6 @@ export function returnToBoardEditor(){
 
 export default function BattleExit(){
  const locked=useBattle(s=>s.interactionLocked),busy=useCombat(s=>s.busy);
- return <div className="battle-exit-bar"><button type="button" className="action full" data-tone="negative" disabled={busy} onClick={returnToBoardEditor}><ArrowLeft size={15}/>Back to board editor</button>
+ return <div className="battle-exit-bar"><button type="button" className="action full" disabled={busy} onClick={returnToBoardEditor}><ArrowLeft size={15}/>Back to board editor</button>
  {locked&&<p className="hint">Leaving pauses the battle.</p>}</div>;
 }
