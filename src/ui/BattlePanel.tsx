@@ -10,7 +10,7 @@ import SpatialPanel from './SpatialPanel';
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { Download, MapPin, Play, RotateCcw, Save, Undo2, Upload, Users } from 'lucide-react';
 import { useEditor } from '../state/editor';
-import { useBattle } from '../state/battle';
+import { deploymentSetupHint, panelPlacementStatus, useBattle } from '../state/battle';
 import { Action, NumberField, TextField } from './Controls';
 import AccountSaveAction from '../account/AccountSaveAction';
 import type {SavedItem} from '../account/cloudSaves';
@@ -111,9 +111,9 @@ export default function BattlePanel() {
   const currentId = battle.selectedId;
   const current = units.find(unit => unit.id === currentId) ?? null;
   const placed = units.filter(unit => unit.position !== null).length;
-  const reserve = units.length - placed;
   const teams = library?.teams ?? [];
   const readiness = useMemo(() => active && setup ? deploymentReadiness(setup) : [], [active, setup]);
+  const shownMessage = panelPlacementStatus(message, battle.message, readiness);
   const rosterErrors = library ? teams.filter(t => teamIds.includes(t.id)).flatMap(t => rosterSummary(library,t).errors.map(e => `${t.name}: ${e}`)) : [];
   const squadName = (unit: typeof units[number]) => setup?.content.teams.find(t => t.id === unit.teamId)?.squads?.find(s => s.id === unit.squadId)?.name;
   const factionColor = (unit: typeof units[number]) => setup?.content.factions?.find(f => f.id === unit.profileSnapshot.factionId)?.color ?? unit.color;
@@ -129,7 +129,7 @@ export default function BattlePanel() {
       resetEditorForBattle();
       battle.begin(next.board, next.content, next.teamIds);
       const result = useBattle.getState();
-      if (result.active&&result.setup){sessionNames.set(result.setup.id,battleName);setMessage('Setup ready. Select a unit, then arm placement on the board.');}
+      if (result.active&&result.setup) sessionNames.set(result.setup.id,battleName);
       else setError(result.message);
     } catch (reason) { setError((reason as Error).message); }
   };
@@ -190,12 +190,12 @@ export default function BattlePanel() {
     <nav ref={viewNavigation} className="view-navigation" aria-label="Battle setup views"><button aria-pressed={setupView==='deploy'} onClick={()=>setSetupView('deploy')}>Deploy · {placed}/{units.length}</button><button aria-pressed={setupView==='rules'} onClick={()=>setSetupView('rules')}>Rules &amp; play</button></nav>
     <div hidden={setupView!=='deploy'}>
 
-    <p className="hint"><b>{battleName}</b> · {reserve ? 'Select a unit, arm placement, then click the board.' : 'Deployment complete. Review rules to start.'}</p>
+    <p className="hint"><b>{battleName}</b> · {deploymentSetupHint(readiness)}</p>
     {setup.rulesPack?.deployment&&<SettlementsDeploymentControls setup={setup}/>}
     <details className="mechanic-result" aria-label="Deployment readiness"><summary>Deployment readiness · {readiness.length ? `${readiness.length} to check` : 'Ready'}</summary>{readiness.length ? <ul>{readiness.map((issue,i)=><li className="hint" key={i}>{issue}</li>)}</ul> : <p className="hint">All models are placed and configured squad coherency checks pass.</p>}<p className="hint">Coherency uses connected squad members within the configured distance. This is a setup check; turn and combat rules come later.</p></details>
     <div className="section-label">ROSTER</div>
     <div className="entity-list deployment-roster">{units.length === 0 && <p className="hint">No units in this setup.</p>}{units.map(unit => <button key={unit.id} className={currentId === unit.id ? 'selected' : ''} onClick={() => selectUnit(unit.id)}><span className="color-dot" style={{ background: factionColor(unit) }}/><span>{setup.content.teams.find(team => team.id === unit.teamId)?.name ?? unit.teamId}<small>{unit.profileSnapshot.name}{squadName(unit) ? ` / ${squadName(unit)}` : ''} · {unit.position ? `Placed · ${unit.position.x}, ${unit.position.y}″` : 'Reserve'}</small></span><MapPin size={13}/></button>)}</div>
-    {current && <section className="mechanic-result" aria-label="Selected unit"><div className="section-label">SELECTED UNIT</div><h3>{current.profileSnapshot.name}</h3><Action className="primary full" disabled={!!setup.rulesPack?.deployment&&!current.position&&current.teamId!==guidedDeploymentTurn(setup)} onClick={() => { battle.arm(current.id); setMessage('Placement armed. Click the board to place this unit.'); }}><MapPin size={15}/>Arm placement</Action>{current.position && <Action className="full" disabled={!!setup.rulesPack?.deployment&&setup.rulesPack.deployment.order.at(-1)!==current.id} onClick={() => { battle.removePosition(current.id); battle.select(current.id); }}><Undo2 size={14}/>Return to reserve</Action>}<details><summary>Facing, stats &amp; equipment</summary>
+    {current && <section className="mechanic-result" aria-label="Selected unit"><div className="section-label">SELECTED UNIT</div><h3>{current.profileSnapshot.name}</h3><Action className="primary full" disabled={!!setup.rulesPack?.deployment&&!current.position&&current.teamId!==guidedDeploymentTurn(setup)} onClick={() => { battle.arm(current.id); setMessage(''); }}><MapPin size={15}/>Arm placement</Action>{current.position && <Action className="full" disabled={!!setup.rulesPack?.deployment&&setup.rulesPack.deployment.order.at(-1)!==current.id} onClick={() => { battle.removePosition(current.id); battle.select(current.id); }}><Undo2 size={14}/>Return to reserve</Action>}<details><summary>Facing, stats &amp; equipment</summary>
       <div className="property-line"><span>Base</span><b>{current.baseShape==='rectangle' ? `${current.baseDiameter} × ${current.baseDepth ?? current.baseDiameter}″` : `Ø ${current.baseDiameter}″`}</b></div>
       {squadName(current)&&<div className="property-line"><span>Squad</span><b>{squadName(current)}</b></div>}
       <NumberField label="Live facing" value={current.facing??0} min={0} max={359} suffix="°" onChange={degrees=>battle.updateFacing(current.id,degrees)}/>
@@ -209,7 +209,7 @@ export default function BattlePanel() {
     <details><summary>Advanced movement and terrain checks</summary><SpatialPanel/></details>
     </div><details><summary>Setup files</summary><div className="button-pair"><Action onClick={save}><Save size={14}/>Keep setup in session</Action><AccountSaveAction itemType="battle" label="Save battle setup to account" name={battleName.trim()||'Untitled battle'} payload={{...clone(setup),name:battleName.trim()||'Untitled battle'}}/><Action onClick={() => exportSetup(setup, battleName)}><Download size={14}/>Export</Action></div></details>
 
-    {message && <p className="hint" role="status">{message}</p>}<p className="hint">{battle.message}</p>{error && <p className="hazard-note" role="alert">{error}</p>}
+    {shownMessage && <p className="hint" role="status">{shownMessage}</p>}<p className="hint">{battle.message}</p>{error && <p className="hazard-note" role="alert">{error}</p>}
   </>;
 
   return <>
@@ -228,6 +228,6 @@ export default function BattlePanel() {
     {savedSetups.length > 0 ? <><label className="field"><span>Session setup</span><select aria-label="Session setup" value={savedId} onChange={event => setSavedId(event.target.value)}><option value="">Choose a setup</option>{savedSetups.map(record => <option key={record.id} value={record.id}>{record.name}</option>)}</select></label><Action className="full" disabled={!savedId || busy} onClick={() => { const record = savedSetups.find(item => item.id === savedId); if (record) restore(record); }}><Save size={14}/>Restore session setup</Action></> : <p className="hint">Session setups appear here after you keep a deployment in this session.</p>}
     <div className="button-pair"><Action onClick={() => { const record = savedSetups.find(item => item.id === savedId); if (record) exportSetup(record, record.name); }} disabled={!savedId}><Download size={14}/>Export</Action><Action onClick={() => importInput.current?.click()}><Upload size={14}/>Import</Action></div>
     <input ref={importInput} className="sr-only" type="file" accept=".json,application/json" aria-label="Import battle setup" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }}/>
-    </details>{message && <p className="hint" role="status">{message}</p>}{error && <p className="hazard-note" role="alert">{error}</p>}
+    </details>{shownMessage && <p className="hint" role="status">{shownMessage}</p>}{error && <p className="hazard-note" role="alert">{error}</p>}
   </>;
 }
