@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {useCombat} from '../state/combat';
 import {useBattle} from '../state/battle';
 import {objectiveOwner,teamColor,useBattleVisuals} from '../state/battleVisuals';
+import {compactBattleFeedLines} from './battleFeedLines';
 import './battleFeed.css';
 
 export default function BattleFeed(){
@@ -18,8 +19,8 @@ export default function BattleFeed(){
       <ol aria-label="Recent battle actions" tabIndex={0}>{runtime.events.slice(-5).reverse().map(event=>{
         const action=event.action,actor=typeof action!=='string'&&'actorId' in action?runtime.setup.units.find(unit=>unit.id===action.actorId):undefined;
         const target=typeof action!=='string'&&'targetId' in action?runtime.setup.units.find(unit=>unit.id===action.targetId):undefined;
-        const important=event.details.filter(detail=>!/spends .* AP/.test(detail));
-        return <li key={event.seq}><strong>R{event.round} · {actor?`${actor.profileSnapshot.name} · `:''}{event.summary}{target?` → ${target.profileSnapshot.name}`:''}</strong>{event.check&&<span>{event.check.result.success?'Success':'Failure'} · Roll {event.check.result.score}</span>}{important.slice(-2).map((detail,i)=><span key={i}>{detail}</span>)}</li>;
+        const lines=compactBattleFeedLines(event);
+        return <li key={event.seq}><strong>R{event.round} · {actor?`${actor.profileSnapshot.name} · `:''}{event.summary}{target?` → ${target.profileSnapshot.name}`:''}</strong>{lines.map((detail,i)=><span key={i}>{detail}</span>)}</li>;
       })}</ol>
       <label className="battle-feed-motion"><input type="checkbox" checked={animate} onChange={event=>setAnimate(event.target.checked)}/> Animate movement</label>
     </div>}

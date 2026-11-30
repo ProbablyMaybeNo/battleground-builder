@@ -20,7 +20,7 @@ import type { BattleAction, BattleCheckRequest, BattleCheckResolver, BattleRules
 import { activationCandidates, activationGroup, canUnitAct, hasLivingUncompleted, initiativeQueue } from './battleActivations';
 import { actionBudget, actionCost, actionCostKey, canAffordResources, resourceCostsFor, type BattleResourceCostKey } from './battleActionEconomy';
 import {advanceMilestoneBoundary,createMilestoneBattleState,executeMilestoneBattleAction,milestoneLegacyActionCost,milestoneStatValue,milestoneTemplateAvailability,reconcileMilestoneResources,validateMilestoneBattleState} from './milestoneRuntime';
-import {createPhase2Runtime,defaultPhase2Configuration,updateObjectiveState,validatePhase2Runtime} from './phase2Completion';
+import {createPhase2Runtime,defaultPhase2Configuration,REMOVED_REFERENCE_BATTLE_MESSAGE,removedReferencePointer,updateObjectiveState,validatePhase2Runtime} from './phase2Completion';
 
 import {advanceReserveBoundary, applyScenarioStartingState, deployScenarioReserve, scenarioReadiness, scenarioReset, pendingScenarioChoice} from './scenarioRuntime';
 
@@ -332,6 +332,7 @@ export function startBattle(setup: BattleSetup, rules: BattleRules, seed: number
 }
 
 export function validateBattleRuntime(value: unknown): BattleRuntime {
+  if (removedReferencePointer(value)) throw new Error(REMOVED_REFERENCE_BATTLE_MESSAGE);
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid battle runtime.');
   const candidate = value as BattleRuntime;
   if (candidate.schema !== 'nexus.battle' || candidate.version !== 1) throw new Error('Unsupported battle runtime schema.');

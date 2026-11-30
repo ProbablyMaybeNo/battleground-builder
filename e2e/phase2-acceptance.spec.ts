@@ -20,9 +20,9 @@ const objectiveSetup = () => {
   return setup;
 };
 
-function authoredPackage(kind: 'summed-roll-over' | 'success-pool' | 'opposed-roll-under', setup: ReturnType<typeof battleExample>) {
+function authoredPackage(kind: 'summed-roll-over' | 'success-pool', setup: ReturnType<typeof battleExample>) {
   const refs = referenceMechanics();
-  const [attack, hacking] = kind === 'summed-roll-over' ? [refs[0], refs[0]] : kind === 'success-pool' ? [refs[1], refs[1]] : [refs[2], refs[3]];
+  const [attack, hacking] = kind === 'summed-roll-over' ? [refs[0], refs[0]] : [refs[1], refs[1]];
   const packageValue = defaultMilestoneConfiguration(setup, structuredClone(attack), structuredClone(hacking));
   packageValue.name = `Phase 2 ${kind}`;
   packageValue.system.name = packageValue.name;
@@ -54,10 +54,10 @@ async function importPackageThroughAuthoring(page: Page, value: unknown) {
   await expect(dialog).toHaveCount(0);
 }
 
-test('authors and plays the three reference systems through the Phase 2 browser matrix', async ({ page }) => {
+test('authors and plays the reference systems through the Phase 2 browser matrix', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  for (const kind of ['summed-roll-over', 'success-pool', 'opposed-roll-under'] as const) {
+  for (const kind of ['summed-roll-over', 'success-pool'] as const) {
     const setup = objectiveSetup();
     await importSetup(page, setup);
     await importPackageThroughAuthoring(page, authoredPackage(kind, setup));

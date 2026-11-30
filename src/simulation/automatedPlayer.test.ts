@@ -96,7 +96,7 @@ describe('automated decision bindings and routes',()=>{
 });
 
 describe('complete reference-system automation',()=>{
- it.each(['summed-roll-over','success-pool','opposed-roll-under'] as const)('finishes %s with its authored victory rules',async kind=>{
+ it.each(['summed-roll-over','success-pool'] as const)('finishes %s with its authored victory rules',async kind=>{
    let r=referenceBattle(kind);r.automation=createAutomation(r);r.automation.maxSteps=300;
    for(const id of r.teamOrder)r.automation.teams[id]={...defaultPlayerPolicy(),checks:{morale:'hacking',rally:'hacking',retreatDistance:2}};
    for(let n=0;n<300&&!['finished','stalled','capped','unsupported','failed'].includes(r.automation!.status);n++){r=await stepAutomatedPlayer(r,resolver);}
