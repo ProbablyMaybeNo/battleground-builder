@@ -3730,7 +3730,7 @@ button:disabled { text-shadow: none; box-shadow: none; }
 .app.app :is(p,.hint,.quiet-note,.field > span,.toggle-row small,.property-line,.key-list,.key-list dd,.key-list dt,.entity-list small,.slider-field span,.slider-field b,.preview-note b,.status-notice,.terminal-readouts,.statusbar) { color: var(--text); }
 .app.app :is(button,summary,a,.text-button,.list-toggle,.back-link) { color: var(--text); }
 .app.app :is(a,.text-button,.list-toggle,.back-link) { color: var(--nav-border); }
-.app.app details > summary { color: var(--nav-border); }
+.app.app :is(details[open], details:not([open])) > summary { color: var(--nav-border); }
 .app.app .expert-json summary { color: var(--main-border); }
 .app.app .brand { color: var(--text); }
 .app.app .toggle-row { color: var(--text); }
