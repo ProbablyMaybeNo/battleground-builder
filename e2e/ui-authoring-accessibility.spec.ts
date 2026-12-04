@@ -40,6 +40,8 @@ test('Library dialogs retain drafts, isolate shortcuts and wrap focus at a narro
     await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused();
     await trigger.click();await expect(dialog.getByLabel(label,{exact:true})).toHaveValue(`Draft ${kind}`);await page.keyboard.press('Escape');
   }
+  // The Build tool only renders on Board: return there to confirm B inside the dialogs never entered Build.
+  await page.getByRole('tab',{name:'Board',exact:true}).click();
   await expect(page.getByTitle('Build (B)',{exact:true})).toHaveAttribute('aria-pressed','false');
 });
 
