@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import {expect,test} from '@playwright/test';
+import {openData} from '../panels';
 
 /**
  * Accessibility of the deployed artifact.
@@ -25,7 +26,7 @@ test('the workspace has no automatically detectable violations',async({page})=>{
 
 test('the data and backup panel is accessible',async({page})=>{
  await page.goto('/');
- await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
+ await openData(page);
  await expect(page.getByText('Working changes are in this browser session.')).toBeVisible();
  const {violations}=await scan(page).analyze();
  expect(violations.map(v=>`${v.id} (${v.nodes.length}): ${v.help}`)).toEqual([]);
@@ -33,8 +34,8 @@ test('the data and backup panel is accessible',async({page})=>{
 
 test('the field guide is accessible and closes on Escape',async({page})=>{
  await page.goto('/');
- await page.getByRole('button',{name:'Toggle Field guide'}).click();
- const guide=page.locator('.field-guide-dialog');
+ await page.getByRole('button',{name:'Help',exact:true}).click();
+ const guide=page.locator('.help-drawer');
  await expect(guide).toBeVisible();
 
  const {violations}=await scan(page).analyze();

@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {openData} from './panels';
 
 test('guest can explore while account controls explain that cloud saves need setup',async({page})=>{
   await page.goto('/');
@@ -43,7 +44,7 @@ test('board and complete-workspace save attempts show the subscription offer to 
   await page.getByRole('button',{name:'Save board',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Support Battleground Builder and keep your work'})).toBeVisible();
   await page.getByRole('button',{name:'Close account'}).click();
-  await page.getByRole('button',{name:'Toggle Data panel'}).click();
+  await openData(page);
   await page.getByRole('button',{name:'Save Everything to account'}).click();
   await expect(page.getByRole('heading',{name:'Support Battleground Builder and keep your work'})).toBeVisible();
 });

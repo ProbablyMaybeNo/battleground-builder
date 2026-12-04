@@ -9,7 +9,7 @@ for(const direction of ['highest','lowest'] as const)test(`initiative ${directio
  setup.units.forEach((u,i)=>{u.stats.move=[9,3,6,3][i];});
  writeFileSync('verification/batch7-example-setup.json',JSON.stringify(setup,null,2));
  p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
- await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'initiative.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await p.getByLabel('Turn structure',{exact:true}).selectOption('initiative-unit');
  await expect(p.getByRole('button',{name:'Start battle',exact:true})).toBeDisabled();
@@ -32,7 +32,7 @@ for(const direction of ['highest','lowest'] as const)test(`initiative ${directio
  await p.getByRole('button',{name:'Activate unit',exact:true}).click();
  const activated=await save();expect(activated.activation?.unitIds).toEqual([order[0]]);expect(activated.actions[order[0]]).toBe(2);
  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
- await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+ await p.reload();await p.getByRole('tab',{name:'Battle',exact:true}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
  await p.getByRole('button',{name:'Resume',exact:true}).click();await p.getByRole('button',{name:'End activation',exact:true}).click();
  for(const id of order.slice(1)){
   await p.getByLabel('Active unit',{exact:true}).selectOption(id);await p.getByRole('button',{name:'Activate unit',exact:true}).click();await p.getByRole('button',{name:'End activation',exact:true}).click();

@@ -9,7 +9,7 @@ test('duplicates equipped units, teams and equipment without sharing editable da
     sessionStorage.setItem('nexus.board.draft.v1', JSON.stringify(value));
   }, board);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Toggle Library panel' }).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
 
   const fill = async (label: string, value: string) => {
     const field = page.getByRole('dialog').getByLabel(label, { exact: true });
@@ -84,7 +84,7 @@ test('duplicates equipped units, teams and equipment without sharing editable da
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
 
   await page.reload();
-  await page.getByRole('button', { name: 'Toggle Library panel' }).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Equipment/}).click();if(await page.getByRole('button',{name:'Rifle Copy Edited',exact:true}).getAttribute('aria-pressed')!=='true')await page.getByRole('button',{name:'Rifle Copy Edited',exact:true}).click();await page.getByRole('button',{name:'Edit Rifle Copy Edited',exact:true}).click();
   await page.getByRole('dialog').locator('summary').filter({hasText:'Notes'}).click();await expect(saved('Equipment notes')).toHaveValue('clone-only notes');
   await page.getByRole('button', { name: 'Close', exact: true }).click();

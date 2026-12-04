@@ -36,7 +36,7 @@ export default function SavedItemsList({types,otherKind,title='Saved to account'
     if(!ok)return;
     useEditor.getState().select(ids);
    } else if(full.itemType==='other'&&!Array.isArray(full.payload)&&full.payload.kind==='mechanic_modifier'){
-    useEditor.getState().setPanel('mechanics');setMessage('Open a mechanic and select this under My saved modifiers.');return;
+    useEditor.getState().setWorkspace('mechanics');setMessage('Open a mechanic and select this under My saved modifiers.');return;
    } else window.dispatchEvent(new CustomEvent('bgb:restore-account-item',{detail:full}));
    setMessage(`Loaded “${item.name}” into this session.`);
   }catch(error){setMessage((error as Error).message);}finally{setBusy(false);}

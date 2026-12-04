@@ -5,7 +5,8 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 34px;
+  min-height: 44px;
+  min-width: 44px;
   max-width: 190px;
   padding: 6px 10px;
   border: 1px solid var(--secondary);
@@ -31,6 +32,7 @@
 .account-dialog :is(p, .account-muted, input) { font-family: var(--prose); }
 .account-dialog button:disabled { color: var(--disabled-text); border-color: var(--disabled-border); background: transparent; opacity: 1; filter: none; cursor: not-allowed; }
 .account-dialog :is(:focus-visible, input:focus) { outline: 2px solid var(--focus-ring); outline-offset: 2px; box-shadow: none; }
+.account-dialog .ui-tab[aria-selected=true]:focus-visible { box-shadow: inset 0 0 0 2px var(--bg); }
 .account-checking { display: grid; min-height: 100dvh; place-items: center; color: var(--text); background: var(--bg); font: 14px/1.5 var(--mono, monospace); }
 .account-header {
   display: flex;

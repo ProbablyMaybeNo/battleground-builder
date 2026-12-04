@@ -3,7 +3,7 @@ import {sampleBoard} from '../src/domain/model';
 test('custom stats, units and teams save and reload without changing the board',async({page:p})=>{
  const board=sampleBoard(),errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
- await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
+ await p.goto('/');await p.getByRole('tab',{name:'Library',exact:true}).click();
  const fill=async(label:string,value:string)=>{const field=p.getByRole('dialog').getByLabel(label,{exact:true});if(!(await field.isVisible()))await p.getByRole('dialog').getByText('Token appearance',{exact:true}).click();await field.fill(value);await field.press('Tab');};
  const saveDraft=async()=>{await p.getByRole('button',{name:'Save',exact:true}).click();};
  const openFiles=async()=>{const details=p.locator('details').filter({hasText:'Library files'});if(await details.locator('summary').count())await details.locator('summary').click();};
@@ -12,7 +12,7 @@ test('custom stats, units and teams save and reload without changing the board',
  await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Teams/}).click();await p.getByRole('button',{name:'New Team',exact:true}).click();await fill('Team name','Blue team');await p.getByRole('button',{name:'Add unit profile',exact:true}).click();await fill('Quantity','3');await saveDraft();
  await openFiles();await p.getByRole('button',{name:'Keep library in session',exact:true}).click();await expect(p.getByText('Added to this session’s library. Subscribe to save it online.',{exact:true})).toBeVisible();
  const download=p.waitForEvent('download');await p.getByRole('button',{name:'Export JSON',exact:true}).click();expect((await download).suggestedFilename()).toMatch(/json$/);
- await p.reload();await p.getByRole('button',{name:'Toggle Library panel'}).click();await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Stats/}).click();await p.getByRole('button',{name:'Edit Agility',exact:true}).click();await expect(p.getByLabel('Stat name')).toHaveValue('Agility');
+ await p.reload();await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Stats/}).click();await p.getByRole('button',{name:'Edit Agility',exact:true}).click();await expect(p.getByLabel('Stat name')).toHaveValue('Agility');
  await fill('Stat name','Reflex');await saveDraft();await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();if(await p.getByRole('button',{name:'Scout',exact:true}).getAttribute('aria-pressed')!=='true')await p.getByRole('button',{name:'Scout',exact:true}).click();await p.getByRole('button',{name:'Edit Scout',exact:true}).click();await expect(p.getByRole('dialog').getByLabel('Reflex',{exact:true})).toHaveValue('0');await expect(p.getByLabel('Profile name')).toHaveValue('Scout');await p.getByRole('button',{name:'Close',exact:true}).click();
  await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Teams/}).click();if(await p.getByRole('button',{name:'Blue team',exact:true}).getAttribute('aria-pressed')!=='true')await p.getByRole('button',{name:'Blue team',exact:true}).click();await p.getByRole('button',{name:'Edit Blue team',exact:true}).click();await expect(p.getByLabel('Team name')).toHaveValue('Blue team');await expect(p.getByLabel('Quantity')).toHaveValue('3');await p.getByRole('button',{name:'Close',exact:true}).click();
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
@@ -26,7 +26,7 @@ test('custom stats, units and teams save and reload without changing the board',
  await p.getByLabel('Base shape').selectOption('rectangle');
  await p.getByLabel('Base depth').fill('2');await p.getByLabel('Base depth').press('Tab');
  await p.getByLabel('Base shape').selectOption('circle');await saveDraft();
- await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await p.getByRole('button',{name:'Begin setup',exact:true}).click();
  await expect(p.getByRole('button',{name:'Deploy \u00b7 0/3',exact:true})).toBeVisible();
  await p.getByRole('button',{name:'Blue team Scout \u00b7 Reserve',exact:true}).first().click();
@@ -34,7 +34,7 @@ test('custom stats, units and teams save and reload without changing the board',
  expect(errors).toEqual([]);
 });
 test('closed draft can be resumed and invalid save/import preserves saved library',async({page:p})=>{
- await p.goto('/');await p.getByRole('button',{name:'Toggle Library panel'}).click();
+ await p.goto('/');await p.getByRole('tab',{name:'Library',exact:true}).click();
  await p.getByRole('button',{name:'New Stat',exact:true}).click();await p.getByLabel('Stat name').fill('Quick edit');
  await p.getByRole('button',{name:'Close New Stat',exact:true}).click();
  await expect(p.getByRole('button',{name:'Quick edit',exact:true})).toHaveCount(0);
@@ -43,5 +43,5 @@ test('closed draft can be resumed and invalid save/import preserves saved librar
  await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Stats/}).click();await p.getByRole('button',{name:'Edit Quick edit',exact:true}).click();await p.getByLabel('Stat name').fill('');await p.getByLabel('Stat name').press('Tab');await p.getByRole('button',{name:'Save',exact:true}).click();await expect(p.getByRole('dialog').getByRole('alert')).toBeVisible();
  await p.getByRole('button',{name:'Close',exact:true}).click();await expect(p.getByRole('button',{name:'Quick edit',exact:true})).toBeVisible();
  await p.getByLabel('Import content JSON').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"version":999}')});await expect(p.getByRole('alert')).toBeVisible();
- await p.reload();await p.getByRole('button',{name:'Toggle Library panel'}).click();await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Stats/}).click();await p.getByRole('button',{name:'Edit Quick edit',exact:true}).click();await expect(p.getByLabel('Stat name')).toHaveValue('Quick edit');
+ await p.reload();await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Stats/}).click();await p.getByRole('button',{name:'Edit Quick edit',exact:true}).click();await expect(p.getByLabel('Stat name')).toHaveValue('Quick edit');
 });

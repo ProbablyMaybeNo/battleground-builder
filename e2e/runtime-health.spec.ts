@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide} from './panels';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
 
 for (const width of [1440, 1024]) {
   test(`panel navigation and demo recovery have no browser errors at ${width}`, async ({ page }, testInfo) => {
@@ -16,21 +16,23 @@ for (const width of [1440, 1024]) {
     await expect(page.locator('canvas')).toBeVisible();
 
     for (const name of SIDE_PANELS) {
-      await page.getByRole('button', {name: `Toggle ${name} panel`, exact: true}).click();
+      await panelToggle(page,name).click();
       await expect(page.locator('.side-panel .panel-content')).toBeVisible();
     }
-    // The Field Guide is a modal dialog, not a side panel.
+    // The Field Guide is the Help drawer, not a side panel.
     await openFieldGuide(page);
     await closeFieldGuide(page);
-    await page.getByRole('button', {name: 'Toggle Battle panel', exact: true}).click();
+    await page.getByRole('tab',{name:'Battle',exact:true}).click();
 
     await page.getByText('Demos and saved battles',{exact:true}).click();
     await page.getByRole('button', { name: 'Run demo battle', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Combat controls', exact: true })).toBeVisible();
+    await page.getByRole('tab',{name:'Board',exact:true}).click();
     await expect(page.getByRole('button', { name: /^Build(?: B)?$/, exact: true })).toBeDisabled();
+    await page.getByRole('tab',{name:'Battle',exact:true}).click();
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await page.reload();
-    await page.getByRole('button', { name: 'Toggle Battle panel', exact: true }).click();
+    await page.getByRole('tab',{name:'Battle',exact:true}).click();
     await page.getByText('Demos and saved battles',{exact:true}).click();
     await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Combat controls', exact: true })).toBeVisible();

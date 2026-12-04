@@ -5,7 +5,7 @@ import type { BattleRuntime } from '../src/simulation/battleRuntimeTypes';
 
 async function importExample(page: Page, name = 'batch-11-18.json') {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByLabel('Import battle setup', { exact: true }).setInputFiles({
     name,
     mimeType: 'application/json',
@@ -140,7 +140,7 @@ test('plays authored support and hacking, inspects resources, and reloads equipm
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   const paused = await saveRuntime(page);
   await page.reload();
-  await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
   expect(await saveRuntime(page)).toEqual(paused);
   expect(pending.milestone?.sequence?.currentStepId).toBeTruthy();

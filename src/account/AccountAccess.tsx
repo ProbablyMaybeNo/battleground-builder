@@ -4,6 +4,8 @@ import { Cloud, Download, LogIn, LogOut, UserRound, X } from 'lucide-react';
 import { accountConfigMessage, accountConfigured, googleAuthConfigured, supabase } from './supabase';
 import { clearAccountEntitlement, refreshAccountEntitlement, useEntitlement } from './subscription';
 import { openStripePortal, startStripeCheckout } from './billing';
+import DataPanel from '../ui/DataPanel';
+import { Tab, tabListKeys } from '../ui/components';
 
 type Mode = 'sign-in' | 'sign-up' | 'reset' | 'update-password';
 
@@ -11,6 +13,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
   const entitlement = useEntitlement();
   const [open, setOpen] = useState(required);
   const [savePrompt, setSavePrompt] = useState(false);
+  const [view, setView] = useState<'account' | 'data'>('account');
   const [mode, setMode] = useState<Mode>('sign-in');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -58,6 +61,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
     }
     const openAccount = (event: Event) => {
       const detail=(event as CustomEvent<string>).detail;
+      setView('account');
       setOpen(true);
       setSavePrompt(Boolean(detail)&&entitlement.state!=='active');
       if(detail)setMessage(detail);
@@ -67,13 +71,16 @@ export default function AccountAccess({ required = false }: { required?: boolean
       const target=event.target;
       if(!(target instanceof Element)||!target.closest('a[download]')||!accountConfigured||entitlement.state==='active')return;
       event.preventDefault();event.stopPropagation();
+      setView('account');
       setOpen(true);
       setSavePrompt(true);
       setMessage('Free sessions cannot create persistent downloads. Subscribe to keep this work in your account.');
     };
     document.addEventListener('click', interceptExport, true);
+    const openData = () => { setMessage(''); setSavePrompt(false); setView('data'); setOpen(true); };
     window.addEventListener('bgb:open-account',openAccount);
-    return () => { document.removeEventListener('click',interceptExport,true);window.removeEventListener('bgb:open-account',openAccount); };
+    window.addEventListener('bgb:open-data',openData);
+    return () => { document.removeEventListener('click',interceptExport,true);window.removeEventListener('bgb:open-account',openAccount);window.removeEventListener('bgb:open-data',openData); };
   }, [userEmail,entitlement.state]);
 
   useEffect(() => {
@@ -210,11 +217,17 @@ export default function AccountAccess({ required = false }: { required?: boolean
   }
 
   const label = userEmail ? userEmail.split('@')[0] : 'Account';
-  const launcher = topbar && createPortal(<button className="account-button" onClick={() => { setMessage(''); setSavePrompt(false); setOpen(true); }} aria-label={userEmail ? `Account: ${userEmail}` : 'Sign in or create an account'}><UserRound size={15}/><span>{label}</span></button>, topbar);
+  const launcher = topbar && createPortal(<button className="account-button" onClick={() => { setMessage(''); setSavePrompt(false); setView('account'); setOpen(true); }} aria-label={userEmail ? `Account: ${userEmail}` : 'Sign in or create an account'}><UserRound size={15}/><span>{label}</span></button>, topbar);
+  // Data & backups belongs to the workspace, so it is not offered on the sign-in wall.
+  const data = !required && view === 'data';
   const dialogPortal = createPortal(<>
-    <dialog ref={dialog} className="account-dialog" aria-labelledby="account-title" onCancel={event => { event.preventDefault(); if (!required) setOpen(false); }} onClose={() => setOpen(false)} onPointerDown={event => event.stopPropagation()}>
-      <header className="account-header"><div><span className="account-kicker">BATTLEGROUND BUILDER</span><h2 id="account-title">{userEmail ? 'Your account' : mode === 'sign-up' ? 'Create your account' : mode === 'reset' ? 'Reset password' : mode === 'update-password' ? 'Choose a new password' : 'Sign in'}</h2></div>{!required && <button className="icon-button" aria-label="Close account" onClick={() => setOpen(false)}><X size={20}/></button>}</header>
-      <div className="account-content">
+    <dialog ref={dialog} className="account-dialog" aria-labelledby="account-title" onCancel={event => { /* A dismissed file picker inside Data & backups bubbles its own cancel event. */ if (event.target !== event.currentTarget) return; event.preventDefault(); if (!required) setOpen(false); }} onClose={event => { if (event.target === event.currentTarget) setOpen(false); }} onPointerDown={event => event.stopPropagation()}>
+      <header className="account-header"><div><span className="account-kicker">BATTLEGROUND BUILDER</span><h2 id="account-title">{data ? 'Data & backups' : userEmail ? 'Your account' : mode === 'sign-up' ? 'Create your account' : mode === 'reset' ? 'Reset password' : mode === 'update-password' ? 'Choose a new password' : 'Sign in'}</h2></div>{!required && <button className="icon-button" aria-label="Close account" onClick={() => setOpen(false)}><X size={20}/></button>}</header>
+      {!required && <div className="account-tabs" role="tablist" aria-label="Account sections" onKeyDown={tabListKeys}>
+        <Tab selected={!data} onClick={() => setView('account')}>Account</Tab>
+        <Tab selected={data} onClick={() => setView('data')}>Data &amp; backups</Tab>
+      </div>}
+      {data ? <div className="account-content account-data" role="tabpanel" aria-label="Data and backups">{open && <DataPanel/>}</div> : <div className="account-content">
         {savePrompt && <section className="account-save-prompt" aria-labelledby="save-prompt-title">
           <h3 id="save-prompt-title"><Cloud size={17}/> Support Battleground Builder and keep your work</h3>
           <p>Subscribe to save your work online and support Battleground Builder’s development. Free work is temporary; it will not be available in a new session.</p>
@@ -246,7 +259,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
             <form className="account-form" onSubmit={event=>void changePassword(event)}><label>Set or change password<input type="password" autoComplete="new-password" minLength={12} required value={newPassword} onChange={event=>setNewPassword(event.target.value)} placeholder="At least 12 characters"/></label><button className="action" disabled={busy||newPassword.length<12}>Update password</button></form>
             <p className="account-muted">Email changes may require confirmation. Google sign-in continues to work if it is linked to this account.</p>
           </section>
-          <p className="account-muted">Your saved boards are in Board, saved structures in Structures, and full workspace backups in Data.</p>
+          <p className="account-muted">Your saved boards are in Board, saved structures in Structures, and full workspace backups in Data &amp; backups.</p>
           <button className="text-button account-signout" onClick={() => void signOut()} disabled={busy}><LogOut size={15}/>Sign out</button>
           <button className="text-button account-delete" onClick={() => void deleteAccount()} disabled={busy}>Delete account and all cloud saves</button>
         </> : <>
@@ -266,7 +279,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
         {installPrompt && <button className="action account-install" onClick={() => void installApp()}><Download size={15}/>Install Battleground Builder</button>}
         {!installPrompt && <p className="account-install-hint">Installing the app does not make session work persistent. Only an active subscription saves your work online.</p>}
         {message && <p className="account-message" role="status">{message}</p>}
-      </div>
+      </div>}
     </dialog>
   </>, document.body);
   return <Fragment>{launcher}{dialogPortal}</Fragment>;

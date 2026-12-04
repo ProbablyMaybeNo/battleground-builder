@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {emptyBoard,makeStructure,snapElement} from '../src/domain/model';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide} from './panels';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
 for(const width of [1440,1024])test(`final panel review at ${width}`,async({page:p})=>{
  await p.setViewportSize({width,height:800});const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  const b=emptyBoard();b.name='Terminal typography and panel review';const a=makeStructure(b,'building',{x:6,y:8,w:6,d:8});a.id='review-a';a.name='Communications and Operations Headquarters';a.floors=12;a.height=36;b.structures.push(a);const c=makeStructure(b,'building',{x:20,y:18,w:6,d:8});c.id='review-b';b.structures.push(c);
@@ -9,7 +9,7 @@ for(const width of [1440,1024])test(`final panel review at ${width}`,async({page
  expect(await p.evaluate(()=>[...document.fonts].filter(f=>f.family==='JetBrains Mono').map(f=>f.status))).toEqual(['loaded','loaded']);
  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
  for(const name of ['Board','Structures','Objects','Camera']){
-  await p.getByRole('button',{name:`Toggle ${name} panel`,exact:true}).click();await shot(name.toLowerCase().replace(' ','-'));
+  await panelToggle(p,name).click();await shot(name.toLowerCase().replace(' ','-'));
   const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
   if(name==='Camera'){await p.getByRole('switch',{name:/Selection guides/}).scrollIntoViewIfNeeded();await shot('display-controls');}
  }

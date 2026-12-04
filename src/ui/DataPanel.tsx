@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {Cloud,Download,Upload,HardDrive,RefreshCw,Trash2} from 'lucide-react';
-import {Action} from './Controls';
+import {Button,Field,InlineMessage} from './components';
 import FormError from './FormError';
 import {describeLocalData,downloadWorkspaceBackup,parseWorkspaceBackup,restoreWorkspaceBackup,type BackupSummary} from '../simulation/fullBackup';
 import {BUILD_ID,fetchServerBuild,type ServerBuild} from '../simulation/buildCheck';
@@ -72,7 +72,7 @@ export default function DataPanel(){
    }
    // A failed restore is never reported as a success, however partial.
    if(report.outcome==='rolled-back')throw Error(`Restore failed and nothing was changed — ${report.rollback?.detail??'your previous data was kept.'} Reason: ${report.failures[0]}`);
-   throw Error(`Restore failed and could not be fully undone. ${report.rollback?.detail??''} Reason: ${report.failures[0]}. Do not close this tab: download a backup now if the Data panel still lists your work.`);
+   throw Error(`Restore failed and could not be fully undone. ${report.rollback?.detail??''} Reason: ${report.failures[0]}. Do not close this tab: download a backup now if Data & backups still lists your work.`);
   });
  };
 
@@ -94,26 +94,26 @@ export default function DataPanel(){
      {state.quotaBytes!==null&&<div><dt>Browser allowance</dt><dd>{megabytes(state.usedBytes)} of {megabytes(state.quotaBytes)} used</dd></div>}
     </dl>
    :<p className="hint">Reading local storage…</p>}
-  <Action className="full" disabled={busy} onClick={()=>void refresh()}><RefreshCw size={14}/>Recheck stored data</Action>
+  <Button className="full" disabled={busy} onClick={()=>void refresh()}><RefreshCw size={14}/>Recheck stored data</Button>
 
   <div className="divider"/>
   <div className="section-label">KEEP THIS WORK</div>
-  {accountConfigured&&entitlement.state==='active'&&<label className="field"><span>Workspace save name</span><input value={workspaceName} maxLength={160} onChange={event=>setWorkspaceName(event.target.value)}/></label>}
-  {accountConfigured&&<Action className="primary full" onClick={saveEverything}><Cloud size={15}/>Save Everything to account</Action>}
-  {(!accountConfigured||entitlement.state==='active')&&<Action className="full" disabled={busy} onClick={()=>void downloadBackup()}><Download size={15}/>Download full backup</Action>}
+  {accountConfigured&&entitlement.state==='active'&&<Field label="Workspace save name" value={workspaceName} maxLength={160} onChange={event=>setWorkspaceName(event.target.value)}/>}
+  {accountConfigured&&<Button variant="primary" className="full" onClick={saveEverything}><Cloud size={15}/>Save Everything to account</Button>}
+  {(!accountConfigured||entitlement.state==='active')&&<Button className="full" disabled={busy} onClick={()=>void downloadBackup()}><Download size={15}/>Download full backup</Button>}
   <p className="hint">Save Everything captures the current board, custom library, mechanics, battle records, and simulation data online. A subscription is required.</p>
-  {entitlement.state==='active'&&<section className="saved-items-panel" aria-label="Complete workspace saves"><div className="saved-items-heading"><span className="section-label">COMPLETE WORKSPACE SAVES</span><button className="icon-button" aria-label="Refresh workspace saves" onClick={()=>void refreshWorkspaces()}><RefreshCw size={14}/></button></div>{workspaces.length?<div className="saved-items-list">{workspaces.map(save=><div className="saved-items-row" key={save.id}><span><b>{save.name}</b><small>{new Date(save.createdAt).toLocaleDateString()} · {save.summary.records} records</small></span><Action disabled={busy} onClick={()=>loadWorkspace(save)}>Restore</Action><button className="icon-button" aria-label={`Delete workspace ${save.name}`} disabled={busy} onClick={()=>removeWorkspace(save)}><Trash2 size={14}/></button></div>)}</div>:<p className="hint">No complete workspace saves yet.</p>}</section>}
+  {entitlement.state==='active'&&<section className="saved-items-panel" aria-label="Complete workspace saves"><div className="saved-items-heading"><span className="section-label">COMPLETE WORKSPACE SAVES</span><Button variant="tertiary" aria-label="Refresh workspace saves" onClick={()=>void refreshWorkspaces()}><RefreshCw size={14}/></Button></div>{workspaces.length?<div className="saved-items-list">{workspaces.map(save=><div className="saved-items-row" key={save.id}><span><b>{save.name}</b><small>{new Date(save.createdAt).toLocaleDateString()} · {save.summary.records} records</small></span><Button disabled={busy} onClick={()=>loadWorkspace(save)}>Restore</Button><Button variant="danger" aria-label={`Delete workspace ${save.name}`} disabled={busy} onClick={()=>removeWorkspace(save)}><Trash2 size={14}/></Button></div>)}</div>:<p className="hint">No complete workspace saves yet.</p>}</section>}
 
   <div className="divider"/>
   <div className="section-label">RESTORE</div>
   {pending===null
-   ?<Action className="full" disabled={busy} onClick={()=>file.current?.click()}><Upload size={15}/>Restore from backup file</Action>
+   ?<Button className="full" disabled={busy} onClick={()=>file.current?.click()}><Upload size={15}/>Restore from backup file</Button>
    :<div className="confirm-block" role="alertdialog" aria-label="Confirm restore">
      <p><b>Restoring replaces everything currently in this browser</b> — including boards and records this backup does not contain. Download a backup first if the current work matters.</p>
      <p className="hint">If it fails part-way, your current data is put back and nothing is changed.</p>
      <div className="button-pair">
-      <Action tone="negative" disabled={busy} onClick={confirmRestore}>Replace my data</Action>
-      <Action disabled={busy} onClick={()=>{setPending(null);setNotice('Restore cancelled. Nothing was changed.');}}>Cancel</Action>
+      <Button variant="danger" disabled={busy} onClick={confirmRestore}>Replace my data</Button>
+      <Button disabled={busy} onClick={()=>{setPending(null);setNotice('Restore cancelled. Nothing was changed.');}}>Cancel</Button>
      </div>
     </div>}
   <input ref={file} type="file" accept=".json,application/json" className="sr-only" aria-label="Choose a backup file"
@@ -138,13 +138,13 @@ export default function DataPanel(){
   </dl>
   <p className="hint">Quote the version when reporting a problem. It identifies the exact build without needing any of your project files.</p>
   <div className="button-pair">
-   <Action onClick={()=>window.open('/licenses.txt','_blank','noopener')}>Third-party licences</Action>
+   <Button onClick={()=>window.open('/licenses.txt','_blank','noopener')}>Third-party licences</Button>
    {SUPPORT_CONTACT
-    ?<Action onClick={()=>window.open(SUPPORT_CONTACT,'_blank','noopener')}>Report a problem</Action>
-    :<Action onClick={()=>void navigator.clipboard?.writeText(`Battleground Builder ${BUILD_ID} · engine ${server?.engineHash?.slice(0,12)??'unknown'}`).then(()=>setNotice('Build details copied.'),()=>setError('Could not copy to the clipboard.'))}>Copy build details</Action>}
+    ?<Button onClick={()=>window.open(SUPPORT_CONTACT,'_blank','noopener')}>Report a problem</Button>
+    :<Button onClick={()=>void navigator.clipboard?.writeText(`Battleground Builder ${BUILD_ID} · engine ${server?.engineHash?.slice(0,12)??'unknown'}`).then(()=>setNotice('Build details copied.'),()=>setError('Could not copy to the clipboard.'))}>Copy build details</Button>}
   </div>
 
   <FormError message={error}/>
-  {notice&&<p className="quiet-note" role="status">{notice}</p>}
+  {notice&&<InlineMessage tone="info">{notice}</InlineMessage>}
  </>;
 }

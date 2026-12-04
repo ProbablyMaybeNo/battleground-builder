@@ -2,7 +2,7 @@ import {expect,test} from '@playwright/test';
 
 test('modifier starters are visible in Definition and test results lead the Test view',async({page})=>{
  await page.goto('/');
- await page.getByRole('button',{name:'Toggle Mechanics panel'}).click();
+ await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
  await page.getByRole('button',{name:'New mechanic',exact:true}).click();
  await expect(page.getByRole('region',{name:'Modifiers'})).toBeVisible();
  const modifiers=page.getByRole('region',{name:'Modifiers'});
@@ -32,7 +32,7 @@ test('modifier starters are visible in Definition and test results lead the Test
 
 test('Library stat handoff preserves an unfinished mechanic',async({page})=>{
  await page.goto('/');
- await page.getByRole('button',{name:'Toggle Mechanics panel'}).click();
+ await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
  await page.getByRole('button',{name:'New mechanic',exact:true}).click();
  await page.getByLabel('Mechanic name').fill('Cover check draft');
  await page.getByLabel('Modifier type').selectOption('blank');
