@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {bridgeRequest as request} from './bridgeTestRequest';
+import {bridgeRequest as request} from '../testing/bridgeRequest';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {emptyBoard} from '../domain/model';

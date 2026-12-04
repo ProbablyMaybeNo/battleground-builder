@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {bridgeRequest as request} from './bridgeTestRequest';
+import {bridgeRequest as request} from '../testing/bridgeRequest';
 import {emptyBoard,makeStructure,snapElement} from '../domain/model';
 import {simulationInput,restoreSimulationBoard} from './boardAdapter';
 import {defaultMechanic,mechanicSpec} from './mechanics';
