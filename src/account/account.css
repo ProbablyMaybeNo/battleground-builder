@@ -27,6 +27,10 @@
   background: var(--surface-raised);
 }
 .account-dialog::backdrop { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+/* The dialog is a body-level portal, outside .app: repeat the prose, disabled and focus token rules here. */
+.account-dialog :is(p, .account-muted, input) { font-family: var(--prose); }
+.account-dialog button:disabled { color: var(--disabled-text); border-color: var(--disabled-border); background: transparent; opacity: 1; filter: none; cursor: not-allowed; }
+.account-dialog :is(:focus-visible, input:focus) { outline: 2px solid var(--focus-ring); outline-offset: 2px; box-shadow: none; }
 .account-checking { display: grid; min-height: 100dvh; place-items: center; color: var(--text); background: var(--bg); font: 14px/1.5 var(--mono, monospace); }
 .account-header {
   display: flex;
