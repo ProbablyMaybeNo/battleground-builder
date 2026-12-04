@@ -49,7 +49,7 @@ async function seedIsolatedLibrary(page: Page, document = stressLibrary()) {
     };
   }), document);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Toggle Library panel', exact: true }).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();
   await expect(page.locator('#library-units')).toContainText('120');
 }

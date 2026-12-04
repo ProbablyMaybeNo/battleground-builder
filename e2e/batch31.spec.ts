@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 
 for(const width of [1024,1440])test(`automated objective, policy persistence and human ownership at ${width}`,async({page},info)=>{
   await page.setViewportSize({width,height:900});const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  await page.goto('/');await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.goto('/');await page.getByRole('tab',{name:'Battle',exact:true}).click();
   const fixture=await readFile('verification/phase2-first-battle.json');
   await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'battle.json',mimeType:'application/json',buffer:fixture});
   await page.getByText('Automated players',{exact:true}).click();
@@ -24,7 +24,7 @@ for(const width of [1024,1440])test(`automated objective, policy persistence and
   await page.getByRole('button',{name:'Save',exact:true}).click();
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!));
   expect(saved.automation.steps).toBe(1);expect(saved.checkIndex).toBe(0);
-  await page.reload();await page.getByRole('button',{name:'Toggle Battle panel'}).click();await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button',{name:'Load saved battle',exact:true}).click();
+  await page.reload();await page.getByRole('tab',{name:'Battle',exact:true}).click();await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button',{name:'Load saved battle',exact:true}).click();
   await page.getByText('Automated players',{exact:true}).click();await expect(controls.getByRole('status')).toContainText('paused');await expect(controls.getByLabel('cyan control',{exact:true})).toHaveValue('automated');
   await controls.getByLabel('Automation speed',{exact:true}).selectOption('50');await controls.getByRole('button',{name:'Run automation',exact:true}).click();
   await expect(controls.getByRole('status')).toContainText('finished');await expect(page.getByText('Winner: Cyan',{exact:true})).toBeVisible();

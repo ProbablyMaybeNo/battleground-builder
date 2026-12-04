@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {openData} from './panels';
 
 test('subscribed account keeps account settings separate from board and workspace saves',async({page})=>{
   test.skip(!process.env.VITE_SUPABASE_URL,'Set dummy VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to run the mocked provider flow.');
@@ -99,7 +100,7 @@ test('subscribed account keeps account settings separate from board and workspac
   expect((storedStructure?.payload as Record<string,unknown>).kind).toBe('structure');
   await page.getByRole('region',{name:'Saved structures'}).getByRole('button',{name:'Load'}).click();
   await expect(page.getByRole('button',{name:/On board 8/})).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Data panel'}).click();
+  await openData(page);
   await page.getByRole('button',{name:'Save Everything to account'}).click();
   await expect(page.getByRole('status').filter({hasText:'Everything in this session was saved'})).toBeVisible();
   expect(uploadedWorkspacePath).toContain(`/storage/v1/object/account-workspaces/${userId}/`);

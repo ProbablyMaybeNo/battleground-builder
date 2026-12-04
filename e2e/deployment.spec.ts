@@ -17,15 +17,15 @@ test('teams deploy on the existing board and save independent live values',async
  library.teams=[{id:'blue',name:'Blue team',units:[{profileId:'scout',quantity:2}]},{id:'red',name:'Red team',units:[{profileId:'scout',quantity:1}]}];
  await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
- await p.getByRole('button',{name:'Toggle Library panel'}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
+ await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
  await expect(p.getByText('Validated and imported content library.')).toBeVisible();
- await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();
- await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();
+ await p.getByRole('tab',{name:'Battle',exact:true}).click();
  // Remaining selectors follow the setup panel's accessible labels.
  await expect(p.getByRole('button',{name:/Blue team/})).toHaveAttribute('aria-pressed','true');await expect(p.getByRole('button',{name:/Red team/})).toHaveAttribute('aria-pressed','true');
  await p.getByLabel('Battle name').fill('Designer trial');await p.getByLabel('Battle name').press('Tab');
  await p.getByRole('button',{name:'Begin setup',exact:true}).click();
- await expect(p.getByRole('button',{name:'Build B',exact:true})).toBeDisabled();
+ await p.getByRole('tab',{name:'Board',exact:true}).click();await expect(p.getByRole('button',{name:'Build B',exact:true})).toBeDisabled(); await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await p.getByRole('button',{name:/Scout/}).first().click();await p.getByRole('button',{name:'Arm placement',exact:true}).click();
  const blocked=await boardPoint(p,8.5,10.5);await p.mouse.move(blocked.x,blocked.y);await expect(p.getByTestId('unit-placement-preview')).not.toContainText('CLICK TO DEPLOY');
  const free=await boardPoint(p,18.5,18.5);await p.mouse.move(free.x,free.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('CLICK TO DEPLOY');await p.mouse.click(free.x,free.y);
@@ -44,11 +44,11 @@ test('teams deploy on the existing board and save independent live values',async
  const download=p.waitForEvent('download');await p.getByRole('button',{name:'Export',exact:true}).click();expect((await download).suggestedFilename()).toMatch(/json$/);
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
  await p.getByRole('button',{name:'Back to board editor',exact:true}).click();await expect(p.getByRole('button',{name:'Build B',exact:true})).toBeEnabled();
- await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByRole('button',{name:'Resume current setup',exact:true}).click();
+ await p.reload();await p.getByRole('tab',{name:'Battle',exact:true}).click();await p.getByRole('button',{name:'Resume current setup',exact:true}).click();
  await expect(p.getByRole('button',{name:/Scout/})).toHaveCount(3);await expect(p.getByText('Designer trial',{exact:true})).toBeVisible();
  await p.getByRole('button',{name:/Scout/}).first().click();await expect(p.getByLabel('Speed',{exact:true})).toHaveValue('9');
  await p.getByRole('button',{name:'Reset to isometric view',exact:true}).click();await p.screenshot({path:'verification/deployment-iso.png'});
- await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();
+ await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();
  const select=await boardPoint(p,18.5,18.5);await p.mouse.click(select.x,select.y);await expect(p.getByLabel('Speed',{exact:true})).toHaveValue('9');
  await p.screenshot({path:'verification/deployment-top.png'});
  await p.getByRole('button',{name:'Back to board editor',exact:true}).click();

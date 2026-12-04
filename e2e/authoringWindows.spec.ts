@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 test('authoring window isolates board input, retains a closed draft and saves to the browser',async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto('/');await p.getByRole('button',{name:'Toggle Mechanics panel'}).click();
+ await p.goto('/');await p.getByRole('tab',{name:'Mechanics',exact:true}).click();
  await p.getByRole('button',{name:'New mechanic',exact:true}).click();const dialog=p.getByRole('dialog');
  await expect(dialog).toBeVisible();await p.getByLabel('Mechanic name').fill('Window workflow');await p.getByLabel('Mechanic name').press('Tab');
  await p.getByRole('button',{name:'Close New mechanic'}).focus();await p.keyboard.press('b');

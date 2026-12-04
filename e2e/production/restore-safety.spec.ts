@@ -2,6 +2,7 @@ import {expect,test,type Page} from '@playwright/test';
 import {mkdtempSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {openData,showBoardPanel} from '../panels';
 
 /**
  * Regression tests for the partial-restore defect.
@@ -68,16 +69,16 @@ async function readMarker(page:Page,database:string){
 }
 
 async function saveBoard(page:Page,name:string){
- await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await showBoardPanel(page);
  await page.getByLabel('Board name').fill(name);
  await page.getByRole('button',{name:'Save board'}).click();
  await expect(page.locator('.status-notice')).toContainText(/saved in this browser/i);
 }
 
-/** The rail button toggles, so clicking it twice closes the panel. */
+/** Data tools live in the Account dialog; opening it again while it is up is not possible. */
 async function openDataPanel(page:Page){
  if(await page.getByRole('button',{name:'Download full backup'}).isVisible())return;
- await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
+ await openData(page);
  await expect(page.getByRole('button',{name:'Download full backup'})).toBeVisible();
 }
 
@@ -142,7 +143,7 @@ test('a successful restore reports what it replaced and applies both halves',asy
  await seedRecord(page,'nexus.content.v1','ORIGINAL-RECORD');
 
  await attemptRestore(page,file);
- await expect(page.locator('.side-panel [role="status"]')).toContainText(/Restored/i,{timeout:20000});
+ await expect(page.locator('.account-data [role="status"]')).toContainText(/Restored/i,{timeout:20000});
 
  expect(await savedBoardName(page)).toBe(BACKED_UP);
  expect(await readMarker(page,'nexus.content.v1')).toBe('FROM-BACKUP');
@@ -158,7 +159,7 @@ test('"replace everything" removes a database the backup does not contain',async
  expect(await readMarker(page,'nexus.content.v1')).toBe('CREATED-AFTER-BACKUP');
 
  await attemptRestore(page,file);
- await expect(page.locator('.side-panel [role="status"]')).toContainText(/Restored/i,{timeout:20000});
+ await expect(page.locator('.account-data [role="status"]')).toContainText(/Restored/i,{timeout:20000});
 
  // The wording promises a replacement, so the surplus store must be gone.
  expect(await readMarker(page,'nexus.content.v1'),'a store absent from the backup must not survive a replace').toBeNull();
@@ -194,7 +195,7 @@ test('a backup describing a store that does not exist locally still restores',as
  expect(await readMarker(page,'nexus.content.v1')).toBeNull();
 
  await attemptRestore(page,file);
- await expect(page.locator('.side-panel [role="status"]')).toContainText(/Restored/i,{timeout:20000});
+ await expect(page.locator('.account-data [role="status"]')).toContainText(/Restored/i,{timeout:20000});
  expect(await readMarker(page,'nexus.content.v1')).toBe('FROM-BACKUP');
 });
 

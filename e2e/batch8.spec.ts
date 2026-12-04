@@ -3,7 +3,7 @@ import {battleExample} from '../src/simulation/battleExample';
 import type {BattleRuntime} from '../src/simulation/battleRuntimeTypes';
 for(const exitName of ['Back to board editor','Return to board editing'])test(`reaction survives ${exitName} and saved reload`,async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
- await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('tab',{name:'Battle',exact:true}).click();
  const setup=battleExample();
  await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'reactions.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await p.getByRole('button',{name:'Configure reactions',exact:true}).click();
@@ -20,9 +20,9 @@ for(const exitName of ['Back to board editor','Return to board editing'])test(`r
  const region=p.getByRole('region',{name:'Pending reaction'});await expect(region).toBeInViewport();
  await expect(p.getByRole('button',{name:'End turn',exact:true})).toBeDisabled();
  const pending=await save();expect(pending.reaction?.eligible).toEqual([enemy.id]);
- if(exitName==='Return to board editing')await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ if(exitName==='Return to board editing')await p.getByRole('tab',{name:'Board',exact:true}).click();
  const exit=p.getByRole('button',{name:exitName,exact:true});if(exitName==='Back to board editor')await expect(exit).toBeInViewport();await exit.click();
- await expect(exit).toHaveCount(0);await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await expect(exit).toHaveCount(0);await p.getByRole('tab',{name:'Battle',exact:true}).click();
  // Leaving a live battle clears the in-memory runtime by design (D3/D4), so the
  // route back is the saved battle. What matters for the gate is that the pending
  // reaction survives the round trip, not which control reopens it.
@@ -30,7 +30,7 @@ for(const exitName of ['Back to board editor','Return to board editing'])test(`r
  await p.getByRole('button',{name:'Load saved battle',exact:true}).click();
  await p.getByRole('button',{name:'Resume',exact:true}).click();await expect(region).toBeVisible();
  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();
- await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
+ await p.reload();await p.getByRole('tab',{name:'Battle',exact:true}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);
  await p.getByRole('button',{name:'Resume',exact:true}).click();
  await p.getByText('Reaction manual dice',{exact:true}).click();await p.getByLabel('Reaction rolls',{exact:true}).fill('6');
  await p.screenshot({path:'verification/batch8-reaction.png'});
@@ -40,13 +40,13 @@ for(const exitName of ['Back to board editor','Return to board editing'])test(`r
 });
 
 test('deployment return button exits directly and preserves setup for resume',async({page:p})=>{
- await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.goto('/');await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'setup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  const floating=p.getByRole('button',{name:'Return to board editing',exact:true});await expect(floating).toHaveCount(0);
- await p.getByRole('button',{name:'Toggle Battle panel'}).click();await expect(floating).toBeInViewport();
+ await p.getByRole('tab',{name:'Board',exact:true}).click();await expect(floating).toBeInViewport();
  await p.screenshot({path:'verification/board-floating-exit.png'});await floating.click();
  await expect(p.getByTitle('Select (V)',{exact:true})).toBeEnabled();
- await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await p.getByRole('button',{name:'Resume current setup',exact:true}).click();
  await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await expect(p.getByRole('button',{name:'Start battle',exact:true})).toBeVisible();
@@ -59,7 +59,7 @@ test('deployment return button exits directly and preserves setup for resume',as
  */
 test('leaving a live battle without saving keeps it, and says where it went',async({page:p})=>{
  await p.goto('/');
- await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'unsaved.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
  if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  await p.getByRole('button',{name:'Start battle',exact:true}).click();
@@ -74,7 +74,7 @@ test('leaving a live battle without saving keeps it, and says where it went',asy
  await expect(p.locator('.status-notice')).toContainText(/Saved battle ready/i);
 
  // And it must actually load back.
- await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await p.getByText('Demos and saved battles',{exact:true}).click();
  await p.getByRole('button',{name:'Load saved battle',exact:true}).click();
  await expect(p.getByRole('button',{name:'Resume',exact:true})).toBeVisible();

@@ -2,6 +2,7 @@ import {expect,test} from '@playwright/test';
 import {mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {openData,showBoardPanel} from '../panels';
 
 /**
  * The combined backup is the only thing standing between a user and total loss
@@ -27,7 +28,7 @@ async function storedKeys(page:import('@playwright/test').Page){
 }
 
 async function loadBrowserSave(page:import('@playwright/test').Page){
- await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await showBoardPanel(page);
  const files=page.getByText('Board files',{exact:true});
  if(!await page.getByRole('button',{name:'Load browser save'}).isVisible())await files.click();
  await page.getByRole('button',{name:'Load browser save'}).click();
@@ -53,7 +54,7 @@ test('a full backup restores boards and stored records after site data is cleare
  const before=await storedKeys(page);
  expect(before.length,'the app should have written at least one storage key').toBeGreaterThan(0);
 
- await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
+ await openData(page);
  await expect(page.getByText('Working changes are in this browser session.')).toBeVisible();
 
  const download=await Promise.all([
@@ -76,12 +77,12 @@ test('a full backup restores boards and stored records after site data is cleare
  await expect(page.getByLabel('Board name')).not.toHaveValue(BOARD_NAME);
 
  // Restore from the downloaded file.
- await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
+ await openData(page);
  await page.getByRole('button',{name:'Restore from backup file'}).click();
  await page.getByLabel('Choose a backup file').setInputFiles(file);
  await expect(page.getByRole('alertdialog',{name:'Confirm restore'})).toBeVisible();
  await page.getByRole('button',{name:'Replace my data'}).click();
- await expect(page.locator('.side-panel [role="status"]')).toContainText(/Restored/i,{timeout:15000});
+ await expect(page.locator('.account-data [role="status"]')).toContainText(/Restored/i,{timeout:15000});
 
  await page.reload();
  await loadBrowserSave(page);
@@ -108,7 +109,7 @@ test('an unreadable backup file is refused without changing anything',async({pag
  const junk=join(mkdtempSync(join(tmpdir(),'bgb-junk-')),'not-a-backup.json');
  writeFileSync(junk,'{"schema":"some.other.app","version":1}');
 
- await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
+ await openData(page);
  await page.getByRole('button',{name:'Restore from backup file'}).click();
  await page.getByLabel('Choose a backup file').setInputFiles(junk);
 
@@ -126,7 +127,7 @@ test('cancelling a restore leaves current work untouched',async({page})=>{
  await page.getByLabel('Board name').fill('Untouched board');
  await page.getByRole('button',{name:'Save board'}).click();
 
- await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
+ await openData(page);
  const download=await Promise.all([
   page.waitForEvent('download'),
   page.getByRole('button',{name:'Download full backup'}).click(),
@@ -137,7 +138,7 @@ test('cancelling a restore leaves current work untouched',async({page})=>{
  await page.getByRole('button',{name:'Restore from backup file'}).click();
  await page.getByLabel('Choose a backup file').setInputFiles(file);
  await page.getByRole('button',{name:'Cancel'}).click();
- await expect(page.locator('.side-panel [role="status"]')).toContainText(/cancelled/i);
+ await expect(page.locator('.account-data [role="status"]')).toContainText(/cancelled/i);
 
  await loadBrowserSave(page);
  await expect(page.getByLabel('Board name')).toHaveValue('Untouched board');

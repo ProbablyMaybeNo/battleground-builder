@@ -19,7 +19,7 @@ for (const width of [1440, 1024]) test(`objective pickup, move, drop, reload and
   Object.assign(rules, { healthStatId: 'health', actionsPerUnit: 10, moveAllowance: 30, objectivePoints: 100, phase2: configuration });
   const runtime = startBattle(setup, rules, 42);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByLabel('Import battle', { exact: true }).setInputFiles({ name: 'courier-battle.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(runtime)) });
   await page.getByLabel('Active unit', { exact: true }).selectOption(setup.units[0].id);
   const objective = page.getByRole('region', { name: 'Objective Relay objective', exact: true });
@@ -49,7 +49,7 @@ for (const width of [1440, 1024]) test(`objective pickup, move, drop, reload and
   expect(saved.phase2.objectives['demo-objective'].droppedPosition).toEqual({ x: 7, y: 5, z: 0 });
   expect(saved.setup.board).toEqual(setup.board);
   await page.reload();
-  await page.getByRole('button', { name: 'Toggle Battle panel' }).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
   await page.getByLabel('Active unit', { exact: true }).selectOption(setup.units[0].id);
   await expect(objective).toContainText('Dropped at 7, 5, height 0');

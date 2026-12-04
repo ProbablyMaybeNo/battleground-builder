@@ -3,6 +3,7 @@ import {mkdtempSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {openData} from './panels';
 
 /**
  * Data-compat proof for the UI redesign. `fixtures/profile-2f60b4d.json` is a full backup
@@ -14,12 +15,12 @@ const FIXTURE=fileURLToPath(new URL('./fixtures/profile-2f60b4d.json',import.met
 const fixture=JSON.parse(readFileSync(FIXTURE,'utf8'));
 
 async function restore(page:Page,file:string){
- await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
+ await openData(page);
  await page.getByRole('button',{name:'Restore from backup file'}).click();
  await page.getByLabel('Choose a backup file').setInputFiles(file);
  await expect(page.getByRole('alertdialog',{name:'Confirm restore'})).toBeVisible();
  await page.getByRole('button',{name:'Replace my data'}).click();
- await expect(page.locator('.side-panel [role="status"]')).toContainText(/Restored/i,{timeout:15000});
+ await expect(page.locator('.account-data [role="status"]')).toContainText(/Restored/i,{timeout:15000});
 }
 
 async function exportBackup(page:Page){
@@ -60,19 +61,17 @@ test('the 2f60b4d profile restores, round-trips and loads in every workspace',as
  await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
 
  // Library: stored entries and the installed rules pack.
- await page.getByRole('button',{name:'Toggle Library panel',exact:true}).click();
+ await page.getByRole('tab',{name:'Library',exact:true}).click();
  await expect(page.getByRole('button',{name:'Edit Health',exact:true})).toBeVisible();
  await page.locator('summary').filter({hasText:'Game systems'}).click();
  await expect(page.locator('.side-panel').getByText(/Settlements · r\d+/).first()).toBeVisible();
- await page.getByRole('button',{name:'Toggle Library panel',exact:true}).click();
 
  // Mechanics: saved checks are listed.
- await page.getByRole('button',{name:'Toggle Mechanics panel',exact:true}).click();
+ await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
  await expect(page.getByText('My check',{exact:true})).toBeVisible();
- await page.getByRole('button',{name:'Toggle Mechanics panel',exact:true}).click();
 
  // Battle: the kept setup and the running battle are offered.
- await page.getByRole('button',{name:'Toggle Battle panel',exact:true}).click();
+ await page.getByRole('tab',{name:'Battle',exact:true}).click();
  await expect(page.locator('.side-panel .panel-content')).toBeVisible();
  await expect(page.getByRole('button',{name:/Resume/}).first()).toBeVisible();
  await page.getByText('Demos and saved battles',{exact:true}).click();

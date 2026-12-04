@@ -1,4 +1,5 @@
 import {expect,test} from '@playwright/test';
+import {openData} from '../panels';
 
 /**
  * End-to-end cover for the readiness bypass, against the real container.
@@ -42,8 +43,8 @@ test('the served page and the API report the same release',async({page,request})
  const version=await request.get('/api/version').then(r=>r.json());
 
  // The identifier the running tab carries, baked in at build time.
- await page.getByRole('button',{name:'Toggle Data panel',exact:true}).click();
- const shown=await page.locator('.side-panel dd code').first().innerText();
+ await openData(page);
+ const shown=await page.locator('.account-data dd code').first().innerText();
 
  expect(shown,'a stale-tab prompt would fire forever if these disagreed').toBe(version.buildId);
  expect(version.commit).not.toBe('unknown');
