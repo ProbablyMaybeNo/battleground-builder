@@ -37,6 +37,8 @@ export function installWorkspaceRouting(store: Store, target: Window = window): 
     const next = resolveWorkspace(hash);
     if (!parseHash(hash)) replace(next);
     if (next === store.getState().workspace) return;
+    // Leaving would unmount an open authoring dialog and its draft, so stay: put this workspace back on top.
+    if (target.document.querySelector('dialog.authoring-dialog:modal')) { target.history.pushState(null, '', url(current)); return; }
     // Fields commit their draft on blur, so blur before history navigation swaps the page out.
     const focused = target.document.activeElement;
     if (focused instanceof HTMLElement && focused.matches('input,textarea,select')) focused.blur();

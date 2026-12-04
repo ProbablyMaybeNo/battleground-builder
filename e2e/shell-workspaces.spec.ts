@@ -69,6 +69,46 @@ test('Back commits a focused draft, and tab arrows never move the selection',asy
  expect((await positions()).at).toBe(before.at);
 });
 
+test('Back is held while an authoring dialog is open, so its typed draft survives',async({page})=>{
+ await page.goto('/');
+ const dialog=page.getByRole('dialog');
+ // Press Back with the field still focused and uncommitted, then check nothing moved or was lost.
+ const backIsHeld=async(workspace:string,label:string,value:string)=>{
+  const field=dialog.getByLabel(label,{exact:true});
+  await field.fill(value);
+  await page.goBack();await expectWorkspace(page,workspace);
+  await expect(field).toHaveValue(value);await expect(field).toBeFocused();
+ };
+ await tab(page,'Mechanics').click();
+ await page.getByRole('button',{name:'New mechanic',exact:true}).click();
+ await dialog.getByLabel('Mechanic name').fill('Mech draft');
+ await backIsHeld('Mechanics','Target number','5');
+ // A second Back is held too.
+ await page.goBack();await expectWorkspace(page,'Mechanics');
+ await expect(dialog.getByLabel('Mechanic name')).toHaveValue('Mech draft');
+ await dialog.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();await expect(dialog).toHaveCount(0);
+ const saved=page.locator('.mechanic-library-row').filter({hasText:'Mech draft'});
+ await expect(saved).toContainText('Target 5');
+ await saved.getByRole('button',{name:'Edit',exact:true}).click();
+ await backIsHeld('Mechanics','Mechanic name','Mech edit draft');
+ await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+ // With the dialog closed, Back and Forward navigate again.
+ await page.goBack();await expectWorkspace(page,'Board');
+ await page.goForward();await expectWorkspace(page,'Mechanics');
+ await tab(page,'Library').click();
+ for(const [category,kind,label] of [['Stats','Stat','Stat name'],['Factions','Faction','Faction name'],['Units','Unit','Profile name'],['Teams','Team','Team name'],['Equipment','equipment','Item name']]){
+  await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp(`^${category}`)}).click();
+  await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();
+  await backIsHeld('Library',label,`Kept ${kind}`);
+  await dialog.getByRole('button',{name:'Save',exact:true}).click();await expect(dialog).toHaveCount(0);
+  const row=page.getByRole('button',{name:`Edit Kept ${kind}`,exact:true});
+  await row.click();
+  await backIsHeld('Library',label,`Edited ${kind}`);
+  await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+ }
+ await page.goBack();await expectWorkspace(page,'Mechanics');
+});
+
 test('a reload restores the last workspace from bgb.ui.last-workspace.v1',async({page})=>{
  await page.goto('/');
  await tab(page,'Mechanics').click();
