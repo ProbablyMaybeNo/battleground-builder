@@ -26,13 +26,15 @@
   .ui-button:focus-visible, .ui-tab:focus-visible, .ui-switch:focus-visible, .ui-list-row:focus-visible, .ui-checkbox input:focus-visible,
   .ui-field :is(input, select):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-  .ui-tab { padding: 0 12px; border: 0; background: transparent; color: var(--text); white-space: nowrap; }
+  /* No colour transition: text and fill swap light for dark, so any in-between frame loses contrast. */
+  .ui-tab { padding: 0 12px; border: 0; background: transparent; color: var(--text); white-space: nowrap; transition: none; }
   .ui-tab:hover:not([aria-selected=true]) { background: var(--hover-bg); }
   .ui-tab[aria-selected=true], .app.app .ui-tab[aria-selected=true] { background: var(--nav-selected-bg); color: var(--nav-selected-text); }
   .ui-tab[aria-selected=true]:focus-visible { box-shadow: inset 0 0 0 2px var(--bg); }
   .ui-hotkey { align-self: flex-start; margin-top: 8px; color: var(--secondary-text); font: 700 12px/12px var(--mono); }
   .ui-tab .ui-hotkey { margin-right: -4px; margin-top: 10px; }
-  .ui-tab[aria-selected=true] .ui-hotkey { color: inherit; }
+  /* The secondary tint falls below 4.5:1 on the hover fill, so a hovered tab's digit takes the label colour. */
+  .ui-tab[aria-selected=true] .ui-hotkey, .ui-tab:hover .ui-hotkey { color: inherit; }
 
   .ui-field { display: grid; gap: 8px; margin-bottom: 16px; }
   .ui-field label { font: 14px/20px var(--mono); color: var(--text); }
