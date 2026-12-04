@@ -17,6 +17,16 @@ import {join} from 'node:path';
 const ORIGINAL='ORIGINAL board that must survive';
 const BACKED_UP='BACKED UP board from the file';
 
+/*
+ * Fault injection sits underneath the app's session-only storage wrapper, which
+ * opens every database as `__bgb_session_<tab id>__<name>`. The hooks below
+ * strip that prefix before matching, and count each fault they inject so a test
+ * cannot go on without one actually having happened.
+ */
+async function injectedFaults(page:Page){
+ return page.evaluate(()=>(window as unknown as {injectedFaults?:number}).injectedFaults??0);
+}
+
 /** Fail IndexedDB writes for one database, leaving reads working. */
 async function breakDatabaseWrites(page:Page,target:string){
  await page.addInitScript(name=>{
@@ -24,10 +34,12 @@ async function breakDatabaseWrites(page:Page,target:string){
   // A restore opens with an explicit version; a backup read does not. Failing
   // only the versioned open simulates "this database cannot be written".
   indexedDB.open=((dbName:string,version?:number)=>{
-   if(dbName===name&&version!==undefined){
+   if(dbName.replace(/^__bgb_session_.+?__/,'')===name&&version!==undefined){
     const request=open(dbName);
     setTimeout(()=>{
      Object.defineProperty(request,'error',{value:new DOMException('simulated write failure','UnknownError'),configurable:true});
+     const state=window as unknown as {injectedFaults?:number};
+     state.injectedFaults=(state.injectedFaults??0)+1;
      request.onerror?.(new Event('error'));
     },0);
     return request;
@@ -126,6 +138,7 @@ test('a database failure during restore leaves the existing workspace untouched'
 
  // The restore must report failure, not a partial success.
  await expect(page.getByRole('alert')).toContainText(/nothing was changed|could not be fully undone/i,{timeout:20000});
+ expect(await injectedFaults(page),'the simulated write failure must have fired').toBeGreaterThan(0);
 
  // And the original workspace must still be here, on both halves of storage.
  expect(await savedBoardName(page),'boards must not be replaced by a failed restore').toBe(ORIGINAL);
@@ -212,13 +225,19 @@ test('an interrupted restore does not leave a half-replaced workspace',async({pa
   const open=indexedDB.open.bind(indexedDB);
   indexedDB.open=((name:string,version?:number)=>{
    const request=version===undefined?open(name):open(name,version);
-   if(name==='nexus.content.v1'&&version!==undefined){
+   if(name.replace(/^__bgb_session_.+?__/,'')==='nexus.content.v1'&&version!==undefined){
     request.addEventListener('success',()=>{
      const db=request.result;
      const transaction=db.transaction.bind(db);
      db.transaction=((stores:string|string[],mode?:IDBTransactionMode)=>{
       const tx=transaction(stores as string,mode);
-      if(mode==='readwrite')setTimeout(()=>{try{tx.abort();}catch{/* already settled */}},0);
+      if(mode==='readwrite')setTimeout(()=>{
+       try{
+        tx.abort();
+        const state=window as unknown as {injectedFaults?:number};
+        state.injectedFaults=(state.injectedFaults??0)+1;
+       }catch{/* already settled */}
+      },0);
       return tx;
      }) as typeof db.transaction;
     });
@@ -230,6 +249,7 @@ test('an interrupted restore does not leave a half-replaced workspace',async({pa
 
  await attemptRestore(page,file);
  await expect(page.getByRole('alert')).toContainText(/nothing was changed|could not be fully undone/i,{timeout:20000});
+ expect(await injectedFaults(page),'the simulated interruption must have fired').toBeGreaterThan(0);
 
  expect(await savedBoardName(page),'an interrupted restore must not replace boards').toBe(ORIGINAL);
 });

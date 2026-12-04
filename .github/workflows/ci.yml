@@ -45,7 +45,7 @@ jobs:
         run: npm run test:server
 
       - name: Python tests
-        run: python -m pytest simulation -q
+        run: pip install pytest==9.2.0 --quiet && python -m pytest simulation -q
 
       - name: Validate the hosting blueprint
         run: pip install pyyaml --quiet && python scripts/validate_blueprint.py
