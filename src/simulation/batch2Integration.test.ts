@@ -1,11 +1,10 @@
 import {describe,it,expect} from 'vitest';
-import {spawnSync} from 'node:child_process';
+import {bridgeRequest as request} from './bridgeTestRequest';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {emptyBoard} from '../domain/model';
 import {simulationInput} from './boardAdapter';
 import {defaultMechanic,mechanicSpec} from './mechanics';
-function request(operation:string,body:unknown){const process=spawnSync('py',['-3.13','simulation/bridge.py'],{input:JSON.stringify({operation,body}),encoding:'utf8'});expect(process.status,process.stderr).toBe(0);return JSON.parse(process.stdout);}
 const input=simulationInput(emptyBoard());
 describe('Batch 2 bridge acceptance',()=>{
  it('preserves the legacy engine hash and numeric command',()=>{

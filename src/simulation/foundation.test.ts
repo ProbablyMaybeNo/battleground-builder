@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {spawnSync} from 'node:child_process';
+import {bridgeRequest as request} from './bridgeTestRequest';
 import {emptyBoard,makeStructure,snapElement} from '../domain/model';
 import {simulationInput,restoreSimulationBoard} from './boardAdapter';
 import {defaultMechanic,mechanicSpec} from './mechanics';
@@ -15,10 +15,6 @@ export function fixture(){
  b.elements.push({id:'door',name:'Door',type:'doorway',parentId:building.id,x:3,y:2,side:'north',floor:1,width:1,placement:'interior',wallId:'wall'});
  b.markers.push({id:'objective',name:'Control',type:'objective',x:40,y:10,w:3,d:3,color:'#ff9867',notes:''});
  return b;
-}
-function request(operation:string,body:unknown){
- const run=spawnSync('py',['-3.13','simulation/bridge.py'],{input:JSON.stringify({operation,body}),encoding:'utf8'});
- expect(run.status,run.stderr).toBe(0);return JSON.parse(run.stdout);
 }
 describe('existing board simulation contract',()=>{
  it('preserves joined footprints, circular terrain, attachments and platform elevation without mutation',()=>{
