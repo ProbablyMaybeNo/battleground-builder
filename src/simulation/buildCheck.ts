@@ -3,6 +3,16 @@ declare const __BUILD_ID__:string;
 export const BUILD_ID=typeof __BUILD_ID__==='string'?__BUILD_ID__:'development';
 
 export interface ServerBuild {buildId?:string;version?:string;commit?:string;engineHash?:string;simulationEnabled?:boolean}
+
+/** Engine line in About this build. A missing hash stays an em dash. */
+export function displayedEngineId(server:ServerBuild|null|undefined){
+ return server?.engineHash?.slice(0,12)??'—';
+}
+
+/** Copy build details. Same id About shows; a missing hash is the word "unknown". */
+export function buildDetailsText(buildId:string,server:ServerBuild|null|undefined){
+ return `Battleground Builder ${buildId} · engine ${server?.engineHash?.slice(0,12)??'unknown'}`;
+}
 export type BuildState={status:'current'|'unknown'}|{status:'stale';server:ServerBuild}|{status:'simulations-off'};
 
 /**

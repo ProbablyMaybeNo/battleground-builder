@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {after, before, describe, it} from 'node:test';
 import {loadConfig} from './config.mjs';
-import {createSimulationApi} from './simulationApi.mjs';
+import {alignEngineIdentity, createSimulationApi} from './simulationApi.mjs';
 import {sampleCheck, sampleDistribution, sampleInput} from './sampleRequest.mjs';
 
 /** @param {Partial<ReturnType<typeof loadConfig>>} [overrides] */
@@ -88,6 +88,16 @@ describe('simulation API contract', () => {
     assert.equal(response.body.successes + (50 - response.body.successes), 50);
   });
 
+  it('reports the check fingerprint under both engine hash spellings', async () => {
+    const check = await post(ctx.base, 'check', sampleCheck());
+    const distribution = await post(ctx.base, 'distribution', sampleDistribution(5));
+    assert.equal(check.status, 200);
+    assert.equal(distribution.status, 200);
+    assert.match(check.body.engine.source_hash, /^[0-9a-f]{64}$/);
+    assert.equal(distribution.body.engineHash, check.body.engine.source_hash);
+    assert.equal(distribution.body.enginehash, distribution.body.engineHash);
+  });
+
   it('rejects a non-POST method with 405 and an Allow header', async () => {
     const response = await fetch(`${ctx.base}/api/simulation/check`);
     assert.equal(response.status, 405);
@@ -141,6 +151,35 @@ describe('simulation API contract', () => {
     assert.equal(body.buildId, 'test');
     assert.equal(body.simulationEnabled, true);
     assert.ok(!('basicAuthPassword' in body));
+  });
+});
+
+describe('engine hash alias', () => {
+  const hash = 'a'.repeat(64);
+  const other = 'b'.repeat(64);
+
+  it('copies a lowercase enginehash onto engineHash', () => {
+    const body = /** @type {{engineHash?:string, enginehash?:string}} */ (alignEngineIdentity({enginehash: hash, trials: 1}));
+    assert.equal(body.engineHash, hash);
+    assert.equal(body.enginehash, hash);
+  });
+
+  it('copies engineHash onto the lowercase alias', () => {
+    const body = /** @type {{enginehash?:string}} */ (alignEngineIdentity({engineHash: hash}));
+    assert.equal(body.enginehash, hash);
+  });
+
+  it('keeps the two spellings equal when they disagree, preferring engineHash', () => {
+    const body = /** @type {{engineHash?:string, enginehash?:string}} */ (alignEngineIdentity({engineHash: hash, enginehash: other}));
+    assert.equal(body.engineHash, hash);
+    assert.equal(body.enginehash, hash);
+  });
+
+  it('does not invent an engine id for a body that has none', () => {
+    const body = {error: 'nope'};
+    assert.equal(alignEngineIdentity(body), body);
+    assert.equal('engineHash' in body, false);
+    assert.equal('enginehash' in body, false);
   });
 });
 

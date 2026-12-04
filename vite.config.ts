@@ -25,7 +25,7 @@ export default defineConfig(({ mode }) => {
       __BUILD_ID__: JSON.stringify(build.buildId),
       __SUPPORT_CONTACT__: JSON.stringify(process.env.SUPPORT_CONTACT),
     },
-    plugins: [react(), simulationBridge()],
+    plugins: [react(), simulationBridge(engine)],
     server: { host: '127.0.0.1', port: 5173, strictPort: true },
     build: {
       chunkSizeWarningLimit: 1200,

@@ -98,7 +98,7 @@ def handle(operation,body):
                 successes += int(legacy.success); total += legacy.score; histogram[str(legacy.score)] += 1
             result={'trials':trials,'successes':successes,'criticalCount':0,'meanScore':total/trials,
                     'histogram':dict(sorted(histogram.items())),'successRate':successes/trials}
-        return {'enginehash':engine_hash,'engineHash':engine_hash,'board_hash':digest,**result}
+        return {'board_hash':digest,**result,'engineHash':engine_hash,'enginehash':engine_hash}
     if operation!='check':raise ValueError('Unknown simulation operation.')
     seed=body.get('seed')
     if type(seed) is not int or not 0<=seed<=2**31-1:raise ValueError('Seed must be a whole number from 0 to 2147483647.')
