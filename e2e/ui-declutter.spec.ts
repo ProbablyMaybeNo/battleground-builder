@@ -4,24 +4,46 @@ import {SIDE_PANELS,closeFieldGuide,openFieldGuide} from './panels';
 test('interface uses the loaded font, black surfaces and consistent action semantics',async({page})=>{
   await page.goto('/');await page.evaluate(()=>document.fonts.ready);
   expect(await page.evaluate(()=>document.fonts.check('400 14px "JetBrains Mono"'))).toBe(true);
-  const green='rgb(128, 255, 0)',red='rgb(255, 98, 98)',blue='rgb(130, 186, 255)';
-  await expect(page.locator('.save-button')).toHaveCSS('color',green);
+  // Chrome tokens (src/ui/tokens.css): lime primary with black text, red only for destructive actions, cyan tertiary.
+  const lime='rgb(201, 255, 0)',black='rgb(0, 0, 0)',white='rgb(255, 255, 255)',red='rgb(255, 31, 53)',cyan='rgb(0, 236, 255)',green='rgb(0, 255, 113)',control='rgb(110, 110, 110)';
+  await expect(page.locator('.save-button')).toHaveCSS('color',black);
+  await expect(page.locator('.save-button')).toHaveCSS('background-color',lime);
   await page.getByRole('button',{name:'Toggle Board panel'}).click();
   await expect(page.locator('.side-panel')).toHaveCSS('background-color','rgb(0, 0, 0)');
   await expect(page.getByRole('button',{name:'Clear board',exact:true})).toHaveCSS('color',red);
   await page.getByText('New board · dimensions',{exact:true}).click();
-  await expect(page.getByRole('button',{name:'Create blank board',exact:true})).toHaveCSS('color',green);
-  await expect(page.getByRole('button',{name:'Close Board settings',exact:true})).toHaveCSS('color',red);
-  await expect(page.getByText('Board files',{exact:true})).toHaveCSS('color',blue);
+  await expect(page.getByRole('button',{name:'Create blank board',exact:true})).toHaveCSS('background-color',lime);
+  await expect(page.getByRole('button',{name:'Close Board settings',exact:true})).toHaveCSS('color',white);
+  await expect(page.getByText('Board files',{exact:true})).toHaveCSS('color',cyan);
   await page.getByRole('button',{name:'Toggle Camera panel'}).click();
   const toggle=page.getByRole('switch',{name:/Selection guides/});
-  await expect(toggle.locator('.toggle')).toHaveCSS('border-top-color',red);
+  await expect(toggle.locator('.toggle')).toHaveCSS('border-top-color',control);
   await toggle.click();await expect(toggle).toHaveAttribute('aria-checked','true');
   await expect(toggle.locator('.toggle')).toHaveCSS('border-top-color',green);
   for(const panel of ['Board','Structures','Objects','Mechanics','Library','Battle']){
     await page.getByRole('button',{name:`Toggle ${panel} panel`,exact:true}).click();
-    const wrong=await page.locator('.app').evaluate(app=>Array.from(app.querySelectorAll('*')).filter(el=>el.getClientRects().length&&Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent?.trim())).filter(el=>!getComputedStyle(el).fontFamily.startsWith('"JetBrains Mono"')).map(el=>el.textContent?.slice(0,80)));
+    const wrong=await page.locator('.app').evaluate(app=>Array.from(app.querySelectorAll('*')).filter(el=>el.getClientRects().length&&Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent?.trim())).filter(el=>!/^"(JetBrains Mono|IBM Plex Sans)"/.test(getComputedStyle(el).fontFamily)).map(el=>el.textContent?.slice(0,80)));
     expect(wrong,panel).toEqual([]);
+  }
+});
+
+test('error messages are outlined in the danger colour',async({page})=>{
+  await page.goto('/');await page.getByRole('button',{name:'Toggle Mechanics panel',exact:true}).click();
+  await page.getByRole('button',{name:/new mechanic/i}).first().click();
+  const dialog=page.getByRole('dialog');await dialog.getByLabel(/mechanic name|^name/i).first().fill('');
+  await dialog.getByRole('button',{name:/save mechanic in this browser/i}).click();
+  const error=dialog.locator('.hazard-note[role=alert]');
+  for(const side of ['top','left'])await expect(error).toHaveCSS(`border-${side}-color`,'rgb(255, 31, 53)');
+  await expect(error).toHaveCSS('border-left-width','3px');
+});
+
+test('structure icons turn black on lime selected rows',async({page})=>{
+  await page.goto('/');await page.getByRole('button',{name:'Toggle Structures panel',exact:true}).click();
+  const types=page.locator('.side-panel .catalog-pick');
+  await expect(types).toHaveCount(11);
+  for(const row of await types.all()){
+    await row.click();await expect(row).toHaveAttribute('aria-pressed','true');
+    await expect(row.locator('svg')).toHaveCSS('stroke','rgb(0, 0, 0)');
   }
 });
 

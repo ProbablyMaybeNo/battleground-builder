@@ -1,0 +1,11 @@
+/* Component layer: reads only var(--…) from tokens.css. Layout and page-specific rules live in styles.css
+   (a later layer), shared components arrive with M1b. */
+@layer components {
+  :root {
+    --divider: var(--disabled-border);   /* decorative separators inside panels */
+    --prose: "IBM Plex Sans", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--text); }
+  ::selection { background: var(--nav-selected-bg); color: var(--nav-selected-text); }
+}

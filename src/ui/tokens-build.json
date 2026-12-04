@@ -1,0 +1,22 @@
+{
+  "bg": "#000000",
+  "text": "#FFFFFF",
+  "main-border": "#C9FF00",
+  "main-title": "#FFFFFF",
+  "main-selected-bg": "#C9FF00",
+  "main-selected-text": "#000000",
+  "nav-border": "#00ECFF",
+  "nav-title": "#FFFFFF",
+  "nav-selected-bg": "#00ECFF",
+  "nav-selected-text": "#000000",
+  "mode-normal": "#C9FF00",
+  "mode-insert": "#00ECFF",
+  "secondary": "#7D40FF",
+  "secondary-text": "#9466FF",
+  "status-danger": "#FF1F35",
+  "status-p2": "#FFA400",
+  "status-progress": "#FFF687",
+  "status-success": "#00FF71",
+  "status-pending": "#949494",
+  "focus-ring": "#00ECFF"
+}

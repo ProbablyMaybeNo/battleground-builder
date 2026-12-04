@@ -1,13 +1,15 @@
-.battle-feed { position:absolute; right:16px; bottom:92px; z-index:7; width:min(310px,calc(100% - 100px)); border:1px solid #416c72; background:rgba(3,12,15,.94); color:#dcfff0; font:12px/1.45 'JetBrains Mono',monospace; }
-.battle-feed-heading { display:flex; justify-content:space-between; width:100%; padding:10px; border:0; background:transparent; color:#7dbbff; text-align:left; cursor:pointer; }
-.battle-feed-state,.battle-feed-objectives { margin:0; padding:6px 10px; border-top:1px solid #27474b; }
+@layer layout.base {
+.battle-feed { position:absolute; right:16px; bottom:92px; z-index:7; width:min(310px,calc(100% - 100px)); border:1px solid var(--divider); background:color-mix(in srgb, var(--bg) 94%, transparent); color:var(--text); font:12px/1.45 'JetBrains Mono',monospace; }
+.battle-feed-heading { display:flex; justify-content:space-between; width:100%; padding:10px; border:0; background:transparent; color:var(--nav-border); text-align:left; cursor:pointer; }
+.battle-feed-state,.battle-feed-objectives { margin:0; padding:6px 10px; border-top:1px solid var(--divider); }
 .battle-feed-objectives p { margin:0; overflow-wrap:anywhere; }
 .battle-feed ol { max-height:190px; overflow:auto; margin:0; padding:0 10px; list-style:none; overscroll-behavior:contain; }
-.battle-feed li { padding:8px 0; border-top:1px solid #27474b; }
-.battle-feed li span { display:block; color:#afc1c4; }
+.battle-feed li { padding:8px 0; border-top:1px solid var(--divider); }
+.battle-feed li span { display:block; color:var(--status-pending); }
 .battle-feed li strong { font-weight:500; }
-.battle-scene-label { display:block; max-width:190px; padding:4px 7px; border:1px solid currentColor; background:rgba(3,12,15,.92); color:#ffbc89; font:11px/1.4 'JetBrains Mono',monospace; text-align:center; overflow-wrap:anywhere; }
-.battle-feed-motion { display:flex; gap:8px; align-items:center; padding:8px 10px; border-top:1px solid #27474b; }
-.battle-feed button:focus-visible,.battle-feed ol:focus-visible { outline:2px solid #aaffb4; outline-offset:2px; }
+.battle-scene-label { display:block; max-width:190px; padding:4px 7px; border:1px solid currentColor; background:var(--scene-battle-scene-label-background); color:var(--scene-battle-scene-label-color); font:11px/1.4 'JetBrains Mono',monospace; text-align:center; overflow-wrap:anywhere; }
+.battle-feed-motion { display:flex; gap:8px; align-items:center; padding:8px 10px; border-top:1px solid var(--divider); }
+.battle-feed button:focus-visible,.battle-feed ol:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
 @media(max-width:1000px) { .has-panel .battle-feed { bottom:78px; width:230px; } .battle-feed ol { max-height:110px; } }
 @media(max-width:760px) { .has-panel .battle-feed { display:none; } .battle-feed { bottom:78px; width:240px; } }
+}
