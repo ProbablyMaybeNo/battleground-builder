@@ -96,12 +96,14 @@ describe('automated decision bindings and routes',()=>{
 });
 
 describe('complete reference-system automation',()=>{
+ // A time limit, not a performance bar: summed-roll-over is CPU-bound and takes
+ // about 50-57 s on its own on a CI runner, so 60 s failed intermittently.
  it.each(['summed-roll-over','success-pool','opposed-roll-under'] as const)('finishes %s with its authored victory rules',async kind=>{
    let r=referenceBattle(kind);r.automation=createAutomation(r);r.automation.maxSteps=300;
    for(const id of r.teamOrder)r.automation.teams[id]={...defaultPlayerPolicy(),checks:{morale:'hacking',rally:'hacking',retreatDistance:2}};
    for(let n=0;n<300&&!['finished','stalled','capped','unsupported','failed'].includes(r.automation!.status);n++){r=await stepAutomatedPlayer(r,resolver);}
    expect(r.automation!.status,r.automation!.message).toBe('finished');expect(r.status).toBe('finished');
- },60000);
+ },180000);
 });
 
 it('resolves every shared area target even when consecutive decisions draw no new dice',async()=>{
