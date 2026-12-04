@@ -1,6 +1,7 @@
 /* Cascade order for the whole app. Later layers win; no rule needs an importance flag.
-   tokens → components → layout (styles.css: base, then overrides) → account. */
-@layer tokens, components, layout, account;
+   tokens → components → layout (styles.css: base, then overrides) → shared (components.css: shared
+   components and the app shell) → account. */
+@layer tokens, components, layout, shared, account;
 @layer layout.base, layout.overrides;
 
 @layer tokens {
