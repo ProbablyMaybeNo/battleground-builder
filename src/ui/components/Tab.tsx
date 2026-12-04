@@ -17,6 +17,8 @@ export function tabListKeys(event: React.KeyboardEvent<HTMLElement>) {
   const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
   if (next === undefined) return;
   event.preventDefault();
+  // Handled here: window-level board shortcuts must not also act on the same key.
+  event.stopPropagation();
   const tab = tabs[(next + tabs.length) % tabs.length];
   tab.focus();
   tab.click();

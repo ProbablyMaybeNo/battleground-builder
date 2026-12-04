@@ -50,6 +50,25 @@ test('the hash follows the workspace and Back and Forward work',async({page})=>{
  await page.evaluate(()=>{location.hash='attic';});await expectWorkspace(page,'Battle');
 });
 
+test('Back commits a focused draft, and tab arrows never move the selection',async({page})=>{
+ await page.goto('/');
+ await tab(page,'Library').click();await tab(page,'Board').click();
+ await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await page.getByLabel('Board name').fill('Committed by Back');
+ await page.goBack();await expectWorkspace(page,'Library');
+ await page.goForward();await expectWorkspace(page,'Board');
+ await expect(page.locator('.project-title')).toHaveText('Committed by Back');
+ await page.keyboard.press('Control+a');
+ const positions=()=>page.evaluate(async()=>{const {useEditor}=await import('/src/state/editor.ts');const s=useEditor.getState();return {selected:s.selected.length,at:JSON.stringify([s.board.structures,s.board.markers])};});
+ const before=await positions();
+ expect(before.selected).toBeGreaterThan(0);
+ await tab(page,'Library').click();
+ await page.evaluate(async()=>{const {useEditor}=await import('/src/state/editor.ts');useEditor.getState().select([useEditor.getState().board.structures[0].id]);});
+ await tab(page,'Library').focus();
+ await page.keyboard.press('ArrowLeft');await expectWorkspace(page,'Board');
+ expect((await positions()).at).toBe(before.at);
+});
+
 test('a reload restores the last workspace from bgb.ui.last-workspace.v1',async({page})=>{
  await page.goto('/');
  await tab(page,'Mechanics').click();

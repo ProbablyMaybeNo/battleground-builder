@@ -36,7 +36,11 @@ export function installWorkspaceRouting(store: Store, target: Window = window): 
     if (isForeignHash(hash)) return;
     const next = resolveWorkspace(hash);
     if (!parseHash(hash)) replace(next);
-    if (next !== store.getState().workspace) store.getState().setWorkspace(next);
+    if (next === store.getState().workspace) return;
+    // Fields commit their draft on blur, so blur before history navigation swaps the page out.
+    const focused = target.document.activeElement;
+    if (focused instanceof HTMLElement && focused.matches('input,textarea,select')) focused.blur();
+    store.getState().setWorkspace(next);
   };
   target.addEventListener('hashchange', follow);
   target.addEventListener('popstate', follow);
