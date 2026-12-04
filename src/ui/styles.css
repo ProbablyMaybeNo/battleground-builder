@@ -3426,6 +3426,8 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 /* Selection: navigation (rail, tabs, segmented choices, presets) fills cyan; working lists fill lime. Text turns black. */
 .app.app :is(.tool-group button.active,.rail button.active,.segmented button.active,.camera-presets button.active) { border-color:var(--nav-selected-bg); background:var(--nav-selected-bg); }
 .app.app :is(.catalog-pick[aria-pressed=true],.entity-list button.selected) { border-color:var(--main-selected-bg); background:var(--main-selected-bg); }
+/* Structure icons carry the user's colour inline; on the lime fill they stroke in the selected-text token instead. */
+.app.app :is(.catalog-pick[aria-pressed=true],.entity-list button.selected):not(:disabled) > svg { stroke:var(--main-selected-text); }
 .app.app .rail button.active { border-left:3px solid var(--nav-selected-bg); }
 .app.app button:disabled { opacity:1; cursor:not-allowed; border-color:var(--disabled-border); background-color:transparent; }
 .app.app .toggle-row { border:0; text-align:left; }

@@ -37,6 +37,16 @@ test('error messages are outlined in the danger colour',async({page})=>{
   await expect(error).toHaveCSS('border-left-width','3px');
 });
 
+test('structure icons turn black on lime selected rows',async({page})=>{
+  await page.goto('/');await page.getByRole('button',{name:'Toggle Structures panel',exact:true}).click();
+  const types=page.locator('.side-panel .catalog-pick');
+  await expect(types).toHaveCount(11);
+  for(const row of await types.all()){
+    await row.click();await expect(row).toHaveAttribute('aria-pressed','true');
+    await expect(row.locator('svg')).toHaveCSS('stroke','rgb(0, 0, 0)');
+  }
+});
+
 test('secondary tools stay discoverable while main tasks remain concise',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Toggle Board panel'}).click();
