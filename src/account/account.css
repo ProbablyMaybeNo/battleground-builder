@@ -43,6 +43,7 @@
 .account-muted { display: block; color: var(--status-pending); font-size: 12px; line-height: 1.5; }
 .account-notice,.account-message { padding: 10px 12px; border: 1px solid var(--control-border); color: var(--text); overflow-wrap: anywhere; }
 .account-message { border-color: var(--status-success); color: var(--text); }
+.account-dialog [role="alert"] { padding: 10px; border: 1px solid var(--status-danger); border-left-width: 3px; }
 .account-save-prompt { display: grid; gap: 10px; padding: 15px; border: 1px solid var(--status-p2); background: linear-gradient(135deg, var(--hover-bg), var(--bg)); }
 .account-save-prompt h3 { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--status-p2); font-size: 16px; }
 .account-save-prompt p { margin: 0; line-height: 1.55; }

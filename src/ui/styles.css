@@ -3492,7 +3492,9 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 .app.app .battle-progress li { font-size:11px; color:var(--text); }
 .app.app .battle-progress [aria-current=step] { color:var(--nav-border); }
 .app.app .battle-progress p { font-size:12px; }
-.app.app .hazard-note { background:var(--bg); color:var(--text); border:1px solid var(--status-p2); border-left:3px solid var(--status-p2); padding:10px; }
+.app.app :is(.hazard-note,[role="alert"]) { background:var(--bg); color:var(--text); border:1px solid var(--status-danger); border-left:3px solid var(--status-danger); padding:10px; }
+/* Pending-state notices are not errors: amber, never red. */
+.app.app .hazard-note.hazard-note--warning { border-color:var(--status-p2); }
 .app.app .authoring-dialog::backdrop { background:color-mix(in srgb, var(--bg) 80%, transparent); }
 
 

@@ -27,6 +27,16 @@ test('interface uses the loaded font, black surfaces and consistent action seman
   }
 });
 
+test('error messages are outlined in the danger colour',async({page})=>{
+  await page.goto('/');await page.getByRole('button',{name:'Toggle Mechanics panel',exact:true}).click();
+  await page.getByRole('button',{name:/new mechanic/i}).first().click();
+  const dialog=page.getByRole('dialog');await dialog.getByLabel(/mechanic name|^name/i).first().fill('');
+  await dialog.getByRole('button',{name:/save mechanic in this browser/i}).click();
+  const error=dialog.locator('.hazard-note[role=alert]');
+  for(const side of ['top','left'])await expect(error).toHaveCSS(`border-${side}-color`,'rgb(255, 31, 53)');
+  await expect(error).toHaveCSS('border-left-width','3px');
+});
+
 test('secondary tools stay discoverable while main tasks remain concise',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Toggle Board panel'}).click();
