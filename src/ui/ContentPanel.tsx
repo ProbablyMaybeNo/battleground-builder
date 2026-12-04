@@ -282,7 +282,7 @@ export default function ContentPanel() {
   };
   const equipment = content.equipment ?? [];
   return <>
-    {sessionStorage.getItem('bgb:return-to-mechanic')==='1'&&<div className="mechanic-return"><p className="hint">Your unfinished mechanic is ready to resume after you create a stat.</p><Action onClick={()=>useEditor.getState().setPanel('mechanics')}>Return to mechanic draft</Action></div>}
+    {sessionStorage.getItem('bgb:return-to-mechanic')==='1'&&<div className="mechanic-return"><p className="hint">Your unfinished mechanic is ready to resume after you create a stat.</p><Action onClick={()=>useEditor.getState().setWorkspace('mechanics')}>Return to mechanic draft</Action></div>}
     <PackInstaller/>
     <RulesPackSections area="library"/>
     <TextField label="Search library" value={librarySearch} onChange={value => { libraryUiState.search = value; libraryUiState.queries[category] = value; setLibrarySearch(value); }} />

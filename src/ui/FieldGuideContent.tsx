@@ -1,10 +1,23 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react';
-import {ArrowRight, BookOpen, ChevronRight, Compass, Hammer, Keyboard, Save, Swords, Users, X} from 'lucide-react';
-import {useEditor, type Panel} from '../state/editor';
+import {type ReactNode} from 'react';
+import {ArrowRight, ChevronRight, Compass, Hammer, Keyboard, Save, Swords, Users} from 'lucide-react';
+import {useEditor} from '../state/editor';
+import {openDataAndBackups} from './shell/navigate';
 import {Action} from './Controls';
 import {saveBoardFromWorkspace} from '../account/boardSave';
 
-type GuideView = 'guide'|'start';
+export type GuideView = 'guide'|'start';
+type Target = 'board'|'structures'|'objects'|'content'|'mechanics'|'battle'|'data';
+
+/** Opening a linked page closes Help and keeps the current board. */
+function go(target:Target,mode?:'select'|'build'|'place'|'element'){
+ const editor=useEditor.getState();
+ editor.setHelpOpen(false);
+ if(target==='data'){openDataAndBackups();return;}
+ if(mode)useEditor.setState({mode});
+ if(target==='content')editor.setWorkspace('library');
+ else if(target==='mechanics'||target==='battle')editor.setWorkspace(target);
+ else useEditor.setState({workspace:'board',panel:target});
+}
 
 function GuideCard({title,children,tone='info',action}:{title:string;children:ReactNode;tone?:'info'|'positive'|'caution'|'system';action?:ReactNode}){
  return <article className={`guide-card guide-${tone}`}><div><h3>{title}</h3><p>{children}</p></div>{action}</article>;
@@ -14,12 +27,8 @@ function GuideNote({title,children,tone='info'}:{title:string;children:ReactNode
  return <section className={`guide-note guide-${tone}`}><h3>{title}</h3><p>{children}</p></section>;
 }
 
-export default function FieldGuideModal(){
- const [view,setView]=useState<GuideView>('guide');
- const dialog=useRef<HTMLElement>(null);
- const go=(panel:Panel,mode?:'select'|'build'|'place'|'element')=>useEditor.setState({panel,...(mode?{mode}:{})});
- useEffect(()=>{dialog.current?.focus();const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')useEditor.setState({panel:null});};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[]);
-
+/** The Field guide copy, shown by the Help drawer. */
+export default function FieldGuideContent({view}:{view:GuideView}){
  const start=<>
   <p className="guide-lead"><b>Build a board, prepare a battle, and test your ideas.</b> Battleground Builder has three layers: the board editor, the game library, and Battle. You can stop after any layer and return later.</p>
   <div className="guide-grid">
@@ -54,7 +63,5 @@ export default function FieldGuideModal(){
   <details><summary><Keyboard size={16}/>Shortcuts, terms, and troubleshooting</summary><div className="guide-shortcuts"><h3>Shortcuts</h3><dl className="key-list"><div><dt>Select / Build / Place</dt><dd><kbd>V</kbd> selects, <kbd>B</kbd> builds structures, and <kbd>P</kbd> places board objects.</dd></div><div><dt>Rotate preview</dt><dd><kbd>R</kbd> rotates an attached or interior preview before committing it.</dd></div><div><dt>Undo / Redo</dt><dd><kbd>Ctrl/⌘ Z</kbd> reverses the latest edit; <kbd>Ctrl/⌘ Shift Z</kbd> restores it.</dd></div><div><dt>Copy / Paste / Duplicate</dt><dd><kbd>Ctrl/⌘ C</kbd> and <kbd>V</kbd> copy and paste supported selections; <kbd>D</kbd> duplicates the current item when available.</dd></div><div><dt>Select all / Delete / Cancel</dt><dd><kbd>Ctrl/⌘ A</kbd> selects all compatible items, <kbd>Delete</kbd> removes the selection, and <kbd>Esc</kbd> cancels a preview or clears the active operation.</dd></div></dl></div><div className="guide-term-grid"><GuideNote title="AP · Action points" tone="system">The action resource a unit spends to perform actions. In a mechanic or battle result, AP changes the options available to that unit; it is not the same as movement distance or health.</GuideNote><GuideNote title="LOS · Line of sight" tone="system">Whether one unit can see another through the board geometry. Buildings, walls, height, and terrain can affect a check. Use the board layout and the battle result together when diagnosing a visibility rule.</GuideNote><GuideNote title="ISO · Isometric" tone="info">The default three-quarter camera view. It changes how you look at the board, not the board coordinates or saved geometry.</GuideNote><GuideNote title="Reserve" tone="info">Units in the team roster that have not yet been placed on the board. A setup can be incomplete while units remain in reserve, and deployment moves them into the battle state.</GuideNote><GuideNote title="Objective / marker" tone="info">An objective is a gameplay marker with a configurable diameter. Other markers use a grid cell; deployment zones are areas. They do not create physical cover by themselves.</GuideNote><GuideNote title="Mechanic / rule binding" tone="info">A mechanic is a reusable check definition. Binding it to a battle rule is what makes that check participate in the configured game flow.</GuideNote></div><div className="guide-troubleshooting"><h3>Troubleshooting checklist</h3><ol><li><b>The board looks empty:</b> click Reset view, confirm the correct board dimensions, and check that the selected panel is not hiding the item list.</li><li><b>The wrong tool acts:</b> press Esc, read the mode strip, then explicitly choose Select, Build, or Place.</li><li><b>A structure will not place:</b> check board boundaries, overlap, the selected structure type, and whether the footprint was drawn with right-drag.</li><li><b>An object will not place:</b> check that Place mode is active, choose the marker again, and click a legal cell; deployment zones require a drag.</li><li><b>A unit will not deploy:</b> verify reserve status, deployment-zone membership, occupancy, terrain restrictions, and coherency warnings.</li><li><b>A save appears missing:</b> Save board stores an online copy for subscribers. Load browser save restores only a temporary session checkpoint; check your account for online saves.</li><li><b>A mechanic result is surprising:</b> test the mechanic in Mechanics first, inspect dice distribution and explained steps, then verify the battle binding and inputs.</li><li><b>The guide or panel is in the way:</b> press Esc, click Close Field guide, or use Back to workspace. Opening a linked panel closes the modal and preserves the current board.</li></ol></div></details>
  </div>;
 
- return <div className="field-guide-modal" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)useEditor.setState({panel:null});}}><section ref={dialog} id="workspace-panel-help" tabIndex={-1} className="field-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="field-guide-title"><header className="field-guide-dialog-header"><div className="field-guide-mark"><BookOpen size={25}/></div><div><span className="eyebrow">FIELD GUIDE</span><h2 id="field-guide-title">Build your first board</h2><p>Reference help for the editor, library, and battle workspace.</p></div><button className="icon-button" aria-label="Close Field guide" onClick={()=>useEditor.setState({panel:null})}><X size={18}/></button></header><nav className="field-guide-switcher" aria-label="Field Guide views"><button className={view==='guide'?'active':''} aria-pressed={view==='guide'} onClick={()=>setView('guide')}>Guide reference</button><button className={view==='start'?'active':''} aria-pressed={view==='start'} onClick={()=>setView('start')}>Start here</button></nav><main className="field-guide-dialog-body">{view==='guide'?guide:start}</main><footer className="field-guide-dialog-footer"><span>{view==='guide'?'Use the sections as a reference while you work.':'A short exercise to learn the editor loop.'}</span><button className="action" onClick={()=>useEditor.setState({panel:null})}>Back to workspace</button></footer></section></div>;
+ return view==='guide'?guide:start;
 }
-
-

@@ -18,7 +18,7 @@ export function returnToBoardEditor(){
   useCombat.getState().clearEditorBackup();
   useEditor.getState().notify('Battle paused. Resume to continue deployment.');
  }
- useSpatial.getState().clear();useEditor.setState({panel:null});
+ useSpatial.getState().clear();useEditor.setState({workspace:'board',panel:null});
 }
 
 export default function BattleExit(){
