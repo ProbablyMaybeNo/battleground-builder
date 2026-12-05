@@ -1,8 +1,13 @@
-/** Workspace-level hashes (`#board #library #mechanics #battle`) with browser Back and Forward. */
+/**
+ * Hashes (`#board #library #mechanics #battle`, plus `#library/<category>/<id>`) with browser Back and Forward.
+ */
 import { isWorkspace, readPref, writePref, type Workspace } from './uiPrefs';
+import { libraryPath, parseLibraryHash, useLibraryNav, type LibraryLocation } from './libraryNav';
+import { holdForLeave } from './leaveGuard';
 
 export function parseHash(hash: string): Workspace | null {
   const value = hash.replace(/^#/, '');
+  if (value.startsWith('library/')) return 'library';
   return isWorkspace(value) ? value : null;
 }
 
@@ -16,35 +21,75 @@ interface Store {
   getState: () => { workspace: Workspace; setWorkspace: (workspace: Workspace) => void };
   subscribe: (listener: () => void) => () => void;
 }
+interface Library {
+  getState: () => LibraryLocation & { replace: boolean; show: (category: LibraryLocation['category'], entryId?: string | null, replace?: boolean) => void };
+  subscribe: (listener: () => void) => () => void;
+}
 
-export function installWorkspaceRouting(store: Store, target: Window = window): () => void {
-  const url = (workspace: Workspace) => `${target.location.pathname}${target.location.search}#${workspace}`;
-  const replace = (workspace: Workspace) => target.history.replaceState(target.history.state, '', url(workspace));
-  let current = store.getState().workspace;
-  if (!isForeignHash(target.location.hash) && parseHash(target.location.hash) !== current) replace(current);
-  writePref('last-workspace', current);
+export function installWorkspaceRouting(store: Store, target: Window = window, library: Library = useLibraryNav): () => void {
+  const hashFor = (workspace: Workspace) => `#${workspace === 'library' ? libraryPath(library.getState()) : workspace}`;
+  const url = (hash: string) => `${target.location.pathname}${target.location.search}${hash}`;
+  // Each entry carries its position, so a held Back or Forward can be undone and later replayed.
+  const positionOf = (): number | undefined => (target.history.state as { bgbIndex?: number } | null)?.bgbIndex;
+  let position = positionOf() ?? 0;
+  let current = hashFor(store.getState().workspace);
+  const stateWith = (index: number) => ({ ...(target.history.state as object | null), bgbIndex: index });
+  const replace = (hash: string) => target.history.replaceState(stateWith(position), '', url(hash));
+  const push = (hash: string) => { position += 1; target.history.pushState({ bgbIndex: position }, '', url(hash)); };
+  if (!isForeignHash(target.location.hash)) replace(current);
+  writePref('last-workspace', store.getState().workspace);
 
-  const unsubscribe = store.subscribe(() => {
-    const next = store.getState().workspace;
+  let following = false;
+  const sync = () => {
+    if (following) return;
+    writePref('last-workspace', store.getState().workspace);
+    const next = hashFor(store.getState().workspace);
     if (next === current) return;
     current = next;
-    writePref('last-workspace', next);
-    if (parseHash(target.location.hash) !== next) target.history.pushState(null, '', url(next));
-  });
+    if (target.location.hash === next) return;
+    if (library.getState().replace && next.startsWith('#library')) replace(next); else push(next);
+  };
+  const unsubscribeStore = store.subscribe(sync), unsubscribeLibrary = library.subscribe(sync);
+
+  /** True while a history step that undoes a held navigation is on its way. */
+  let holding = false;
   const follow = () => {
     const { hash } = target.location;
     if (isForeignHash(hash)) return;
-    const next = resolveWorkspace(hash);
-    if (!parseHash(hash)) replace(next);
-    if (next === store.getState().workspace) return;
-    // Leaving would unmount an open authoring dialog and its draft, so stay: put this workspace back on top.
-    if (target.document.querySelector('dialog.authoring-dialog:modal')) { target.history.pushState(null, '', url(current)); return; }
+    if (holding) {
+      if (hash !== current) return;
+      holding = false;
+      position = positionOf() ?? position;
+      return;
+    }
+    const workspace = resolveWorkspace(hash);
+    const location = parseLibraryHash(hash);
+    const wanted = workspace === 'library' ? `#${libraryPath(location)}` : `#${workspace}`;
+    const arrived = positionOf();
+    if (wanted === current) {
+      position = arrived ?? position;
+      if (hash !== wanted) replace(wanted);
+      return;
+    }
+    // Leaving would unmount an open authoring dialog and its draft, so stay: put this page back on top.
+    if (target.document.querySelector('dialog.authoring-dialog:modal')) { position = arrived ?? position + 1; push(current); return; }
+    // An entry made by typing a hash has no position yet; it sits just after the current one.
+    const delta = (arrived ?? position + 1) - position;
+    if (delta !== 0 && holdForLeave(() => target.history.go(delta))) { holding = true; target.history.go(-delta); return; }
     // Fields commit their draft on blur, so blur before history navigation swaps the page out.
     const focused = target.document.activeElement;
     if (focused instanceof HTMLElement && focused.matches('input,textarea,select')) focused.blur();
-    store.getState().setWorkspace(next);
+    following = true;
+    try {
+      position = arrived ?? position + 1;
+      if (workspace === 'library') library.getState().show(location.category, location.entryId, true);
+      store.getState().setWorkspace(workspace);
+    } finally { following = false; }
+    current = hashFor(workspace);
+    writePref('last-workspace', workspace);
+    if (target.location.hash !== current || arrived === undefined) replace(current);
   };
   target.addEventListener('hashchange', follow);
   target.addEventListener('popstate', follow);
-  return () => { unsubscribe(); target.removeEventListener('hashchange', follow); target.removeEventListener('popstate', follow); };
+  return () => { unsubscribeStore(); unsubscribeLibrary(); target.removeEventListener('hashchange', follow); target.removeEventListener('popstate', follow); };
 }

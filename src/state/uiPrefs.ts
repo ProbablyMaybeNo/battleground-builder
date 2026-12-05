@@ -21,6 +21,8 @@ const prefs = {
   'side-panel': pref<boolean>(false, isBoolean),
   'advanced': pref<boolean>(false, isBoolean),
   'help-open': pref<boolean>(false, isBoolean),
+  /** true = the Library getting-started strip is hidden. */
+  'library-checklist': pref<boolean>(false, isBoolean),
   'welcome-dismissed': pref<boolean>(false, isBoolean),
 };
 type Prefs = typeof prefs;
