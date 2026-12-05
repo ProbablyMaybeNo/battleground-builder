@@ -30,6 +30,19 @@ const status=(id:string,name:string,patch:Partial<StatusDefinition>):StatusDefin
 
 function mechanics(attack:Mechanic,hacking:Mechanic){return [{id:'attack',version:1,name:'Attack check',value:structuredClone(attack)},{id:'hacking',version:1,name:'Hacking check',value:structuredClone(hacking)}];}
 
+/** The command and squad pools a battle starts with, and the rules that refill them. */
+export function starterPools(setup:BattleSetup):{pools:SharedPoolDefinition[];recovery:RecoveryRule[]}{
+ const pools:SharedPoolDefinition[]=setup.teamIds.map(teamId=>({id:`command:${teamId}`,name:`${setup.content.teams.find(t=>t.id===teamId)?.name??teamId} command`,scope:'team',ownerId:teamId,initial:3,capacity:5,spendPolicy:'owner_members'}));
+ for(const team of setup.content.teams.filter(t=>setup.teamIds.includes(t.id)))for(const squad of team.squads??[])pools.push({id:`squad:${squad.id}`,name:`${squad.name} supply`,scope:'squad',ownerId:squad.id,initial:2,capacity:3,spendPolicy:'owner_members'});
+ const recovery:RecoveryRule[]=pools.flatMap(pool=>[
+  {id:`round:${pool.id}`,target:{kind:'shared' as const,poolId:pool.id},amount:1,cap:pool.capacity,boundary:'round_start' as const,usesPerBattle:99,cooldownBoundaries:0},
+  {id:`team:${pool.id}`,target:{kind:'shared' as const,poolId:pool.id},amount:1,cap:pool.capacity,boundary:'team_turn_start' as const,usesPerBattle:99,cooldownBoundaries:0},
+  {id:`activation:${pool.id}`,target:{kind:'shared' as const,poolId:pool.id},amount:1,cap:pool.capacity,boundary:'activation_start' as const,usesPerBattle:99,cooldownBoundaries:1},
+  {id:`rest:${pool.id}`,target:{kind:'shared' as const,poolId:pool.id},amount:2,cap:pool.capacity,boundary:'rest' as const,usesPerBattle:3,cooldownBoundaries:1},
+ ]);
+ return {pools,recovery};
+}
+
 export function defaultMilestoneConfiguration(setup:BattleSetup,attack:Mechanic,hacking:Mechanic):MilestoneConfiguration{
  const healthId=setup.content.stats.find(stat=>/health|hp|wound/i.test(stat.id+' '+stat.name))?.id??setup.content.stats[0]?.id;
  const armorId=setup.content.stats.find(stat=>/armor|armour/i.test(stat.id+' '+stat.name))?.id;
@@ -58,14 +71,7 @@ export function defaultMilestoneConfiguration(setup:BattleSetup,attack:Mechanic,
   {schema:'nexus.resolution_sequence_definition',version:1,id:'attack-defense-injury',name:'Attack, defense and injury',entryStepId:'attack',maxTransitions:8,steps:[{id:'attack',name:'Attack',manualDiceCount:1,next:{success:'defense',critical:'injury',failure:null,tie:null},bindings:[{source:'margin',key:'attack-margin'}]},{id:'defense',name:'Defense or armor',manualDiceCount:1,next:{success:null,critical:null,failure:'injury',tie:null},bindings:[{source:'score',key:'defense-score'}]},{id:'injury',name:'Injury',manualDiceCount:1,next:{success:null,critical:null,failure:null,tie:null},bindings:[{source:'damage',key:'damage'}],damage:{source:'rolled',armor:'target-stat',penetration:{kind:'value',key:'attack-margin'}}}]},
   {schema:'nexus.resolution_sequence_definition',version:1,id:'morale-rally',name:'Morale and rally',entryStepId:'morale',maxTransitions:4,steps:[{id:'morale',name:'Morale',manualDiceCount:1,next:{success:null,critical:null,failure:'rally',tie:'rally'}},{id:'rally',name:'Rally',manualDiceCount:1,next:{success:null,critical:null,failure:null,tie:null}}]},
  ];
- const pools:SharedPoolDefinition[]=setup.teamIds.map(teamId=>({id:`command:${teamId}`,name:`${setup.content.teams.find(t=>t.id===teamId)?.name??teamId} command`,scope:'team',ownerId:teamId,initial:3,capacity:5,spendPolicy:'owner_members'}));
- for(const team of setup.content.teams.filter(t=>setup.teamIds.includes(t.id)))for(const squad of team.squads??[])pools.push({id:`squad:${squad.id}`,name:`${squad.name} supply`,scope:'squad',ownerId:squad.id,initial:2,capacity:3,spendPolicy:'owner_members'});
- const recovery:RecoveryRule[]=pools.flatMap(pool=>[
-  {id:`round:${pool.id}`,target:{kind:'shared' as const,poolId:pool.id},amount:1,cap:pool.capacity,boundary:'round_start' as const,usesPerBattle:99,cooldownBoundaries:0},
-  {id:`team:${pool.id}`,target:{kind:'shared' as const,poolId:pool.id},amount:1,cap:pool.capacity,boundary:'team_turn_start' as const,usesPerBattle:99,cooldownBoundaries:0},
-  {id:`activation:${pool.id}`,target:{kind:'shared' as const,poolId:pool.id},amount:1,cap:pool.capacity,boundary:'activation_start' as const,usesPerBattle:99,cooldownBoundaries:1},
-  {id:`rest:${pool.id}`,target:{kind:'shared' as const,poolId:pool.id},amount:2,cap:pool.capacity,boundary:'rest' as const,usesPerBattle:3,cooldownBoundaries:1},
- ]);
+ const {pools,recovery}=starterPools(setup);
  const equipment:EquipmentTemplate[]=[{schema:'nexus.equipment_template',version:1,id:'service-rifle',name:'Service rifle',kind:'weapon',mode:'active',requiredTags:[],effects:[{target:'target',operation:'add',key:'health',value:-1}],useCosts:[{source:'action_points',id:'ap',amount:1}],usesPerRound:6,ammunition:{magazineCapacity:3,reserveCapacity:9,initialMagazine:3,initialReserve:6,perUse:1,reloadAmount:3,reloadCosts:[{source:'action_points',id:'ap',amount:1}]},selection:{group:'weapon',mustBeEquipped:false,switchPolicy:'costed',switchCosts:[{source:'action_points',id:'ap',amount:1}],switchesPerActivation:2}},...reusableEquipmentTemplates()];
  const movement:AdvancedMovementRule[]=['climb','jump','flight','disengage'].map(mode=>({id:mode,name:mode[0].toUpperCase()+mode.slice(1),mode:mode as AdvancedMovementRule['mode'],maxDistance:mode==='flight'?12:6,maxAscent:mode==='flight'?8:mode==='climb'?6:3,maxDescent:mode==='flight'?8:6,costPerInch:1,clearance:.1,requiresCheck:mode==='jump'||mode==='climb',...((mode==='jump'||mode==='climb')?{checkRef:ref('mechanic','attack')}:{}) ,allowWhileEngaged:mode==='disengage',engagementRange:1.5,canHover:mode==='flight',offBoard:'forbid',failure:mode==='climb'?'fall':'stay',fallDamagePerInch:1}));
  const interrupts:InterruptRule[]=[{id:'overwatch',name:'Overwatch',point:'movement-path',actionId:'attack-template',optional:true,priority:10,maxDepth:1,allowChaining:false,triggerTags:['move'],responderTags:[],cost:1,payment:'reserve-then-spend',invalidOriginal:'refund'},{id:'counter-shot',name:'Counter-shot',point:'before-resolution',actionId:'attack-template',optional:true,priority:20,maxDepth:1,allowChaining:false,triggerTags:['attack'],responderTags:[],cost:1,payment:'spend-on-resolution',invalidOriginal:'spend'}];
