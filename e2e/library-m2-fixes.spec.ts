@@ -30,6 +30,7 @@ test('M2-02: Escape in a dirty editor shows a prompt that stays, and repeated Es
    await page.keyboard.press('Escape');
    await expect(prompt(page)).toHaveCount(0);
    await expect(name).toHaveValue(`${entry} draft`);
+   await expect(from==='field'?name:librarySave(page)).toBeFocused();
   }
   await name.focus();
   for(let press=0;press<6;press++){await page.keyboard.press('Escape');await expect(name).toHaveValue(`${entry} draft`);}

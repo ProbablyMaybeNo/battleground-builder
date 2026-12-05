@@ -245,9 +245,9 @@ export default function ContentPanel() {
     onKeyDown={event => {
       if (event.key !== 'Escape' || (event.target as HTMLElement).closest('dialog')) return;
       event.stopPropagation();
-      // Closing a dirty editor opens the prompt. Left alone, this same key press would then cancel it.
-      if (dirtyRef.current) event.preventDefault();
-      close();
+      // A dirty editor asks first. Left alone, this same key press would then cancel the prompt. Asking
+      // before `close` blurs the field also lets the prompt hand focus back to it.
+      if (holdForLeave(close)) event.preventDefault(); else close();
     }}>
     <header className="lib-header">
       <span className="ui-hotkey" aria-hidden="true">{workspaceHotkey.library}</span>
