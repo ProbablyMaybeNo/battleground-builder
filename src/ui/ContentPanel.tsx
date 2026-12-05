@@ -309,7 +309,7 @@ export default function ContentPanel() {
             <div className="lib-scroll">
               <div className="lib-columns">
                 <div className="lib-editor" key={active.entry.id}>
-                  {active.kind === 'stats' && <StatEditor stat={active.entry as StatDefinition} isNew={!active.original} onChange={change} />}
+                  {active.kind === 'stats' && <StatEditor stat={active.entry as StatDefinition} saved={content.stats.find(stat => stat.id === active.entry.id)} isNew={!active.original} onChange={change} />}
                   {active.kind === 'factions' && <FactionEditor faction={active.entry as FactionDefinition} isNew={!active.original} onChange={change} />}
                   {active.kind === 'equipment' && <EquipmentForm item={active.entry as EquipmentDefinition} stats={content.stats} isNew={!active.original} onChange={change} />}
                   {active.kind === 'units' && <UnitForm unit={active.entry as UnitProfile} content={content} isNew={!active.original} onChange={change} />}

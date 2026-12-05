@@ -44,3 +44,28 @@ test('M2-02: Escape in a dirty editor shows a prompt that stays, and repeated Es
   await expect(page.getByRole('group',{name:`${list} in this library`}).getByRole('button',{name:entry,exact:true})).toBeVisible();
  }
 });
+
+test('M2-03: narrowing a stat range below a used value says what changed and still blocks Save',async({page})=>{
+ await openExamples(page);
+ await category(page,'Units').click();await libraryEdit(page,'Alpha Scout');
+ await page.getByLabel('Health',{exact:true}).fill('15');await librarySave(page).click();
+ await expect(button(page,'Edit Alpha Scout')).toBeVisible();
+ await category(page,'Stats').click();await libraryEdit(page,'Health');
+ const maximum=page.getByLabel('Maximum',{exact:true});
+ await maximum.fill('15');await librarySave(page).click();
+ await button(page,'Edit Health').click();
+ await maximum.fill('6');await maximum.blur();
+ const note=library(page).locator('.lib-clamped');
+ await expect(note).toHaveText('! Changed from 15 to 6.');
+ await expect(maximum).toHaveAccessibleDescription(/Changed from 15 to 6\..*Alpha Scout has 15, which is outside this range\./);
+ await expect(library(page).getByText('✗ Alpha Scout has 15, which is outside this range. Change that unit first.')).toBeVisible();
+ await librarySave(page).click();
+ await expect(library(page).getByText(/1 problem to fix/)).toBeVisible();
+ await expect(maximum).toBeFocused();
+ await maximum.fill('15');
+ await expect(note).toHaveCount(0);
+ // Raising the minimum past a used value is noted on that field.
+ const minimum=page.getByLabel('Minimum',{exact:true});
+ await minimum.fill('5');await minimum.blur();
+ await expect(note).toHaveText('! Changed from 0 to 5.');
+});

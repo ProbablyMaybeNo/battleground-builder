@@ -20,7 +20,7 @@ export function TextInput({ field, label, value, onChange, help, autoFocus = fal
  * A number that keeps what is being typed. Leaving the field with a value outside the allowed range
  * changes it to the nearest allowed value and says so under the field.
  */
-export function NumberInput({ field, label, value, onChange, min, max, step = 1, suffix, help }: { field?: string; label: string; value: number; onChange: (value: number) => void; min?: number; max?: number; step?: number; suffix?: string; help?: ReactNode }) {
+export function NumberInput({ field, label, value, onChange, min, max, step = 1, suffix, help, changedFrom }: { field?: string; label: string; value: number; onChange: (value: number) => void; min?: number; max?: number; step?: number; suffix?: string; help?: ReactNode; changedFrom?: number }) {
   const error = useFieldError(field);
   const show = (n: number) => Number.isFinite(n) ? String(n) : '';
   const [text, setText] = useState(show(value));
@@ -38,7 +38,9 @@ export function NumberInput({ field, label, value, onChange, min, max, step = 1,
     emit(allowed);
   };
   const key = useId();
-  const detail = note ? <><span className="lib-clamped" role="status"><span aria-hidden="true">! </span>{note}</span></> : help;
+  // `changedFrom` is the saved value; it is noted while the new one is blocked by a problem.
+  const change = note || (error && changedFrom !== undefined ? `Changed from ${changedFrom} to ${value}.` : '');
+  const detail = change ? <><span className="lib-clamped" role="status"><span aria-hidden="true">! </span>{change}</span></> : help;
   return <FieldShell id={key} label={suffix ? `${label} (${suffix})` : label} help={detail} error={error}>
     <input id={key} aria-label={label} type="number" inputMode="decimal" min={min} max={max} step={step === 1 ? 1 : 'any'} value={text} data-field={field}
       onChange={event => { const raw = event.target.value; setText(raw); setNote(''); emit(raw.trim() === '' ? Number.NaN : Number(raw)); }}
