@@ -245,9 +245,37 @@ jobs:
         env:
           PLAYWRIGHT_DEV_SERVER: "1"
 
-      # Temporary: report the rest of the battle specs without gating.
-      - name: Remaining battle specs (report only)
+      - uses: actions/upload-artifact@v4
         if: always()
+        with:
+          name: battle-browser
+          path: |
+            verification/m4
+            test-results
+          if-no-files-found: ignore
+          retention-days: 30
+
+  battle-report:
+    name: Remaining battle specs (report only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chrome
+
+      # Temporary: reports the rest of the battle specs without gating.
+      - name: Remaining battle specs (report only)
         continue-on-error: true
         timeout-minutes: 30
         run: >
@@ -265,9 +293,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: battle-browser
-          path: |
-            verification/m4
-            test-results
+          name: battle-report
+          path: test-results
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
