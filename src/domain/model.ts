@@ -4,12 +4,18 @@ export type ElementKind = 'access' | 'doorway' | 'window' | 'wall';
 export type Side = 'north' | 'east' | 'south' | 'west';
 export interface Rect { x: number; y: number; w: number; d: number }
 export interface RulesBinding { systemId: string; cardId: string; parameters?: Record<string, string | number | boolean> }
-export interface Structure { id: string; name: string; type: StructureKind; x: number; y: number; parts: Rect[]; floors: number; height: number; color?: string; opacity: number; rules?: RulesBinding; rulesLinks?: string[] }
+export interface Structure { id: string; name: string; type: StructureKind; x: number; y: number; parts: Rect[]; floors: number; height: number; color?: string; opacity: number; rules?: RulesBinding; rulesLinks?: string[]; symbol?: string }
 export interface Element { id: string; name: string; type: ElementKind; parentId: string; x: number; y: number; side: Side; floor: number; width: number; placement?: 'edge' | 'interior'; wallId?: string; autoLength?: boolean; rules?: RulesBinding }
-export interface Marker extends Rect { id: string; name: string; type: MarkerKind; color: string; notes: string; rules?: RulesBinding; rulesLinks?: string[]; elevation?: number }
+export interface Marker extends Rect { id: string; name: string; type: MarkerKind; color: string; notes: string; rules?: RulesBinding; rulesLinks?: string[]; elevation?: number; symbol?: string }
 export interface TypeStyle { name: string; color: string; height: number }
 export interface Board { version: 1; name: string; width: number; depth: number; grid: { visible: boolean; snap: boolean }; appearance: 'teal' | 'slate'; types: Record<StructureKind, TypeStyle>; structures: Structure[]; elements: Element[]; markers: Marker[] }
 export const FLOOR_HEIGHT = 3;
+/** Letters shown for non-unit things that have no symbol of their own. */
+export const DEFAULT_STRUCTURE_SYMBOL = 'S';
+export const DEFAULT_MARKER_SYMBOL = 'O';
+export const MAX_SYMBOL_LENGTH = 2;
+/** Trimmed to at most two characters; empty means "use the default". */
+export const normalizeSymbol = (value: string): string | undefined => Array.from(value.trim()).slice(0, MAX_SYMBOL_LENGTH).join('') || undefined;
 export const usesStoreys = (type: StructureKind) => type === 'building' || type === 'ruins';
 export const uid = () => crypto.randomUUID();
 export const kinds: StructureKind[] = ['building', 'ruins', 'scatter', 'obstacle', 'road', 'water', 'woods', 'platform', 'wall', 'barrier', 'container'];
