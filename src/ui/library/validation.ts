@@ -181,7 +181,7 @@ export function validateDraft(content: ContentDocument, kind: EntryKind, draft: 
       if (squad.coherency !== null) needNumber(add, `squads[${index}].coherency`, squad.coherency, zeroOrMore, 'Must be 0 or more.');
     });
     team.units.forEach((entry, index) => {
-      needNumber(add, `units[${index}].quantity`, entry.quantity, whole(0, 10000), 'Enter a whole number from 0 to 10000.');
+      needNumber(add, `units[${index}].quantity`, entry.quantity, whole(0, 10000), 'Enter a whole number from 1 to 10000.');
       if (entry.number === undefined) return;
       if (!whole(1, MAX_UNIT_NUMBER)(entry.number)) add(`units[${index}].number`, `Use a whole number from 1 to ${MAX_UNIT_NUMBER}.`);
       else {

@@ -10,6 +10,16 @@ const failure = (change: (library: ContentDocument) => void) => {
   throw Error('expected the library to be invalid');
 };
 
+describe('roster quantity', () => {
+  it.each([1.5, -1, 10001, Number.NaN])('M2-04: %s is explained with the range the field enforces', quantity => {
+    const library = testLibrary();
+    const team = structuredClone(library.teams[0]);
+    team.units[0].quantity = quantity;
+    const issue = validateDraft(library, 'teams', team).find(found => found.key === 'units[0].quantity');
+    expect(issue?.message).toBe(Number.isNaN(quantity) ? 'Enter a number.' : 'Enter a whole number from 1 to 10000.');
+  });
+});
+
 describe('content paths become field labels', () => {
   it.each([
     ['name', 'Name'], ['min', 'Minimum'], ['stats.example.stat.health', 'Health'], ['statModifiers.example.stat.armor', 'Armor modifier'],

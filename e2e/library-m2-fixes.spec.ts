@@ -69,3 +69,15 @@ test('M2-03: narrowing a stat range below a used value says what changed and sti
  await minimum.fill('5');await minimum.blur();
  await expect(note).toHaveText('! Changed from 0 to 5.');
 });
+
+test('M2-04: both roster quantity messages give the range 1 to 10000',async({page})=>{
+ await openExamples(page);
+ await category(page,'Teams').click();await libraryEdit(page,'Team Alpha');
+ const quantity=page.getByLabel('Quantity 1',{exact:true});
+ await quantity.fill('1.5');await librarySave(page).click();
+ await expect(library(page).getByText('✗ Enter a whole number from 1 to 10000.')).toBeVisible();
+ await quantity.fill('0');await quantity.blur();
+ await expect(quantity).toHaveValue('1');
+ await expect(library(page).getByText('Changed from 0 to 1. Allowed range is 1 to 10000.')).toBeVisible();
+ await expect(library(page)).not.toContainText('0 to 10000');
+});
