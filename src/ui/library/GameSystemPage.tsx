@@ -11,8 +11,9 @@ import { Button, InlineMessage, Switch } from '../components';
 import { defaultBattleRules } from '../../simulation/battleRuntime';
 import type { BattleRules } from '../../simulation/battleRuntimeTypes';
 import type { ContentDocument } from '../../simulation/content';
-import { applyGameSystem, changedRules, defaultPackage, readGameSystem, writeGameSystem, type GameSystem } from '../../simulation/gameSystem';
+import { applyGameSystem, changedRules, defaultPackage, readGameSystem, withAuthoredPackage, writeGameSystem, type GameSystem } from '../../simulation/gameSystem';
 import { parseMilestoneConfiguration, type MilestoneConfiguration } from '../../simulation/milestoneDefinitions';
+import { useBattle } from '../../state/battle';
 import { useEditor } from '../../state/editor';
 import { NumberInput, Section, SelectInput } from './fields';
 import { stripPaths } from './validation';
@@ -28,20 +29,28 @@ function legacyPackage(): MilestoneConfiguration | null {
 
 export default function GameSystemPage({ content, advanced, onAdvanced }: { content: ContentDocument; advanced: boolean; onAdvanced: (value: boolean) => void }) {
   const board = useEditor(state => state.board);
+  const deployed = useBattle(state => state.setup);
   const [system, setSystem] = useState<GameSystem>(readGameSystem);
-  const [authoring, setAuthoring] = useState(false);
+  // The package the open editor started from, so Save can tell whether anything changed.
+  const [authoring, setAuthoring] = useState<MilestoneConfiguration | null>(null);
   const [saved, setSaved] = useState('');
+  const [unchanged, setUnchanged] = useState(false);
   const [error, setError] = useState('');
   const base = defaultBattleRules({ schema: 'nexus.battle_setup', version: 1, id: 'library.game-system', board, content, teamIds: [], units: [] });
   const rules = applyGameSystem(base, system, content);
   const stats = content.stats;
   let pack: MilestoneConfiguration | null = system.package ?? legacyPackage();
   let packProblem = '';
-  if (!pack) { try { pack = defaultPackage(content, board); } catch (reason) { packProblem = stripPaths((reason as Error).message); } }
+  if (!pack) { try { pack = defaultPackage(content, board, deployed); } catch (reason) { packProblem = stripPaths((reason as Error).message); } }
 
   const store = (next: GameSystem) => {
-    try { writeGameSystem(next); setSystem(next); setSaved('Game system saved in this browser. New battles start with these rules.'); setError(''); }
+    try { writeGameSystem(next); setSystem(next); setUnchanged(false); setSaved('Game system saved in this browser. New battles start with these rules.'); setError(''); }
     catch { setError('The game system could not be saved. Export a backup to keep your work.'); }
+  };
+  const savePackage = (opened: MilestoneConfiguration, next: MilestoneConfiguration) => {
+    const updated = withAuthoredPackage(system, opened, next);
+    if (updated === system) { setSaved(''); setError(''); setUnchanged(true); return; }
+    store(updated);
   };
   const save = (next: BattleRules) => store({ ...system, rules: changedRules(system.rules, rules, next) });
   const statSelect = (key: 'healthStatId' | 'armorStatId' | 'movementStatId', label: string, none: string) =>
@@ -53,6 +62,7 @@ export default function GameSystemPage({ content, advanced, onAdvanced }: { cont
     <p className="lib-help">These are the rules every new battle starts with. Choose the attack and hacking checks, objective and seed in Battle.</p>
     {saved && <InlineMessage tone="success" word="Saved">{saved}</InlineMessage>}
     {error && <InlineMessage tone="error">{error}</InlineMessage>}
+    {unchanged && <InlineMessage>Nothing was changed, so nothing new was saved.</InlineMessage>}
     <Section title="Stat mapping">
       {!rules.healthStatId && <InlineMessage tone="warning">A battle needs a health stat. Create one in Stats, then choose it here.</InlineMessage>}
       <div className="lib-triple">
@@ -81,8 +91,8 @@ export default function GameSystemPage({ content, advanced, onAdvanced }: { cont
     <Section title="Actions & effects">
       <dl className="lib-properties"><div><dt>Package</dt><dd>{pack?.name ?? 'Not available'}</dd></div><div><dt>Definitions</dt><dd>{pack ? `${pack.system.actions.length} actions / ${pack.system.statuses.length} statuses` : '—'}</dd></div></dl>
       {packProblem && <InlineMessage tone="warning">{packProblem}</InlineMessage>}
-      <Button disabled={!pack} onClick={() => setAuthoring(true)}>Author actions, effects and advanced rules</Button>
-      {authoring && pack && <MilestoneAuthoring value={pack} onChange={next => store({ ...system, package: next })} onClose={() => setAuthoring(false)} />}
+      <Button disabled={!pack} onClick={() => { setUnchanged(false); setAuthoring(pack); }}>Author actions, effects and advanced rules</Button>
+      {authoring && <MilestoneAuthoring value={authoring} note="The package you save here applies to all new battles." onChange={next => savePackage(authoring, next)} onClose={() => setAuthoring(null)} />}
     </Section>
     <Section title="Rules packs">
       <PackInstaller />

@@ -3,7 +3,9 @@ import { defaultBattleRules } from './battleRuntime';
 import { setupFromTeams } from './deployment';
 import { sampleBoard } from '../domain/model';
 import { testLibrary } from './testContent';
-import { applyGameSystem, changedRules, defaultPackage, packageForSetup, parseGameSystem } from './gameSystem';
+import { applyGameSystem, changedRules, defaultPackage, packageForSetup, parseGameSystem, withAuthoredPackage, type GameSystem } from './gameSystem';
+import { battleExample } from './battleExample';
+import type { MilestoneConfiguration } from './milestoneDefinitions';
 
 const library = testLibrary();
 const setup = () => setupFromTeams(sampleBoard(), library, library.teams.map(team => team.id));
@@ -29,5 +31,32 @@ describe('game system', () => {
     const pack = defaultPackage(library, sampleBoard());
     const adapted = packageForSetup(pack, setup());
     expect(adapted.system.stats.map(stat => stat.id)).toEqual(library.stats.map(stat => stat.id));
+  });
+
+  /** What the editor hands back from "Save system". */
+  const editorSave = (pack: MilestoneConfiguration): MilestoneConfiguration => ({ ...structuredClone(pack), revision: pack.revision + 1, system: { ...structuredClone(pack.system), revision: pack.system.revision + 1, name: pack.name } });
+
+  it('opens the editor with the starter pools of the battle being set up', () => {
+    const deployed = battleExample();
+    const pack = defaultPackage(library, sampleBoard(), deployed);
+    expect(pack.pools.map(pool => pool.name)).toEqual(['Cyan command', 'Amber command']);
+    expect(pack.recovery).toHaveLength(8);
+  });
+
+  it('stores nothing for a Save without edits, so the next battle keeps its own starter rules', () => {
+    const empty: GameSystem = { version: 1, rules: {} };
+    for (const deployed of [battleExample(), null]) {
+      const opened = defaultPackage(library, sampleBoard(), deployed);
+      expect(withAuthoredPackage(empty, opened, editorSave(opened))).toBe(empty);
+    }
+    const stored: GameSystem = { ...empty, package: defaultPackage(library, sampleBoard(), battleExample()) };
+    expect(withAuthoredPackage(stored, stored.package!, editorSave(stored.package!))).toBe(stored);
+  });
+
+  it('stores an edited package with its pools', () => {
+    const opened = defaultPackage(library, sampleBoard(), battleExample());
+    const edited = editorSave(opened);
+    edited.pools[0].name = 'Shared command';
+    expect(withAuthoredPackage({ version: 1, rules: {} }, opened, edited).package?.pools.map(pool => pool.name)).toEqual(['Shared command', 'Amber command']);
   });
 });

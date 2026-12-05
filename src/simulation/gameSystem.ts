@@ -75,11 +75,28 @@ export function changedRules(stored: GameRules, before: BattleRules, after: Batt
 
 const standIn = (content: ContentDocument, board: Board): BattleSetup => ({ schema: 'nexus.battle_setup', version: 1, id: 'library.game-system', board, content, teamIds: [], units: [] });
 
-/** The actions and effects package shown in the Library before the user has saved one. */
-export function defaultPackage(content: ContentDocument, board: Board): MilestoneConfiguration {
-  const setup = standIn(content, board);
+/**
+ * The actions and effects package shown in the Library before the user has saved one. With a battle
+ * set up, this is the starter Battle itself would build, including that setup's team and squad pools.
+ */
+export function defaultPackage(content: ContentDocument, board: Board, deployed?: BattleSetup | null): MilestoneConfiguration {
+  const setup = deployed ?? standIn(content, board);
   const rules = defaultBattleRules(setup);
   return defaultMilestoneConfiguration(setup, rules.attack, rules.hacking);
+}
+
+/** What the editor's Save would make of a package, minus the counters it bumps on every Save. */
+function authored(pack: MilestoneConfiguration): string {
+  const next = validateMilestoneConfiguration(pack);
+  return JSON.stringify({ ...next, revision: 0, system: { ...next.system, revision: 0, name: next.name } });
+}
+
+/**
+ * Store a package saved from the editor. Saving without changing anything stores nothing, so the next
+ * battle keeps whatever it would otherwise have had. Returns `system` itself in that case.
+ */
+export function withAuthoredPackage(system: GameSystem, opened: MilestoneConfiguration, saved: MilestoneConfiguration): GameSystem {
+  return authored(opened) === authored(saved) ? system : { ...system, package: saved };
 }
 
 /** Point a saved package at the stats and content of the battle being set up. Throws if it no longer fits. */
