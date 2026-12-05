@@ -242,7 +242,13 @@ export default function ContentPanel() {
   </div>;
 
   return <aside ref={root} id="workspace-panel-content" aria-label="Game library" className="side-panel panel workspace-content lib"
-    onKeyDown={event => { if (event.key === 'Escape' && !(event.target as HTMLElement).closest('dialog')) { event.stopPropagation(); close(); } }}>
+    onKeyDown={event => {
+      if (event.key !== 'Escape' || (event.target as HTMLElement).closest('dialog')) return;
+      event.stopPropagation();
+      // Closing a dirty editor opens the prompt. Left alone, this same key press would then cancel it.
+      if (dirtyRef.current) event.preventDefault();
+      close();
+    }}>
     <header className="lib-header">
       <span className="ui-hotkey" aria-hidden="true">{workspaceHotkey.library}</span>
       <div className="lib-title"><h2>Library</h2><p>{content.name}</p></div>
