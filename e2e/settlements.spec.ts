@@ -1,4 +1,4 @@
-import {openRulesPacks} from './panels';
+import {openRulesPacks,setupStep} from './panels';
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { batch1Library } from './batch1Fixture';
@@ -86,7 +86,7 @@ test('runs paired diagnostics and installs a second game system side by side', a
   await page.reload();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByRole('button',{name:'Resume current setup'}).click();
-  await page.getByRole('button',{name:'Review rules'}).click();
+  await setupStep(page,'Review & start').click();
   await expect(page.getByRole('button',{name:'Start Crosscheck battle'})).toBeVisible();
 });
 

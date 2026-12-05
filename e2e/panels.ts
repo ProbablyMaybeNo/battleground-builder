@@ -81,11 +81,50 @@ export async function openGameSystem(page: Page, content?: unknown) {
   await page.getByRole('navigation', {name: 'Library categories'}).getByRole('button', {name: 'Game system', exact: true}).click();
 }
 
-/** Back to the Battle setup's Rules & play view, which reads the game system afresh. */
+const battleTab = (page: Page) => page.getByRole('tab', {name: 'Battle', exact: true});
+
+/** A step in the open setup's step list. */
+export const setupStep = (page: Page, name: 'Teams' | 'Deploy' | 'Rules' | 'Review & start') =>
+  page.getByRole('navigation', {name: 'Setup steps'}).getByRole('button', {name: new RegExp(`^${name}`)});
+
+/** Back to the open setup's Rules step, which reads the game system afresh. */
 export async function returnToBattleRules(page: Page) {
-  await page.getByRole('tab', {name: 'Battle', exact: true}).click();
-  const rules = page.getByRole('button', {name: 'Rules & play'});
-  if (await rules.isVisible()) await rules.click();
+  await battleTab(page).click();
+  await setupStep(page, 'Rules').click();
+}
+
+/** Back to the open setup's Review & start step, where Start battle lives. */
+export async function returnToBattleReview(page: Page) {
+  await battleTab(page).click();
+  await setupStep(page, 'Review & start').click();
+}
+
+export type LoadTab = 'demos' | 'saved' | 'files' | 'batches' | 'experiments';
+
+/** Battle → Load or simulate, on one of its tabs. */
+export async function openLoad(page: Page, tab: LoadTab) {
+  await battleTab(page).click();
+  await page.evaluate(value => { location.hash = `battle/load/${value}`; }, tab);
+  await expect(page.locator(`#load-tab-${tab}`)).toHaveAttribute('aria-selected', 'true');
+}
+
+/** A battle or setup file input: the live battle's own file list has one, otherwise the Load page. */
+export async function battleInput(page: Page, label: 'Import battle' | 'Import battle setup') {
+  const input = page.getByLabel(label, {exact: true});
+  if (!await input.count()) await openLoad(page, 'files');
+  return input;
+}
+
+export async function loadSavedBattle(page: Page) {
+  await openLoad(page, 'saved');
+  await page.getByRole('button', {name: 'Load saved battle', exact: true}).click();
+}
+
+/** Leave an open setup for the board editor. The setup stays resumable. */
+export async function leaveSetup(page: Page) {
+  const exit = page.getByRole('button', {name: 'Back to board editor', exact: true});
+  if (!await exit.isVisible()) await page.getByText('Setup files', {exact: true}).click();
+  await exit.click();
 }
 
 export async function openRulesPacks(page: Page) {

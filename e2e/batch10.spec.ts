@@ -1,4 +1,4 @@
-import {openGameSystem,returnToBattleRules} from './panels';
+import {openGameSystem,battleInput,loadSavedBattle,returnToBattleReview} from './panels';
 import {test,expect} from '@playwright/test';
 import {battleExample} from '../src/simulation/battleExample';
 import type {BattleRuntime} from '../src/simulation/battleRuntimeTypes';
@@ -6,17 +6,17 @@ for(const width of [1440,1024])test(`round recovery authors and resumes once at 
  await p.setViewportSize({width,height:900});const setup=battleExample(),errors:string[]=[];
  setup.content.stats.push({id:'energy',name:'Energy',min:0,max:20});setup.content.profiles.forEach(u=>u.stats.energy=1);setup.units.forEach(u=>{u.stats.energy=1;u.profileSnapshot.stats.energy=1;});
  p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.getByRole('tab',{name:'Battle',exact:true}).click();
- await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'recovery.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();await openGameSystem(p,setup.content);
+ await (await battleInput(p,'Import battle setup')).setInputFiles({name:'recovery.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});await openGameSystem(p,setup.content);
  await p.getByRole('button',{name:'Configure resource recovery',exact:true}).click();const dialog=p.getByRole('dialog',{name:'Resource recovery'});await expect(dialog).toBeVisible();expect((await dialog.boundingBox())!.width).toBeGreaterThan(700);
  await expect(p.getByRole('switch',{name:'Recover Health',exact:true})).toHaveCount(0);
  await p.getByRole('switch',{name:'Recover Energy',exact:true}).click();await p.getByLabel('Energy recovery amount',{exact:true}).fill('2');await p.getByLabel('Energy recovery cap',{exact:true}).fill('4');await p.getByLabel('Energy recovery cap',{exact:true}).press('Tab');
  await expect(p.getByLabel('Energy recovery amount',{exact:true})).toHaveValue('2');await expect(p.getByLabel('Energy recovery cap',{exact:true})).toHaveValue('4');await p.screenshot({path:`verification/batch10-editor-${width}.png`});
- await p.getByRole('button',{name:'Save recovery',exact:true}).click();await returnToBattleRules(p);await p.getByRole('button',{name:'Start battle',exact:true}).click();
+ await p.getByRole('button',{name:'Save recovery',exact:true}).click();await returnToBattleReview(p);await p.getByRole('button',{name:'Start battle',exact:true}).click();
  const save=async()=>{await p.getByRole('button',{name:'Save',exact:true}).click();return p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!) as BattleRuntime);};
  expect((await save()).setup.units.map(u=>u.stats.energy)).toEqual([1,1,1,1]);
  await p.getByRole('button',{name:'End turn',exact:true}).click();expect((await save()).setup.units.map(u=>u.stats.energy)).toEqual([1,1,1,1]);
  await p.getByRole('button',{name:'End turn',exact:true}).click();const round2=await save();expect(round2.round).toBe(2);expect(round2.setup.units.map(u=>u.stats.energy)).toEqual([3,3,3,3]);
- await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();await p.reload();await p.getByRole('tab',{name:'Battle',exact:true}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);await p.getByRole('button',{name:'Resume',exact:true}).click();expect((await save()).setup.units.map(u=>u.stats.energy)).toEqual([3,3,3,3]);
+ await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();await p.reload();await p.getByRole('tab',{name:'Battle',exact:true}).click();await loadSavedBattle(p);expect(await save()).toEqual(paused);await p.getByRole('button',{name:'Resume',exact:true}).click();expect((await save()).setup.units.map(u=>u.stats.energy)).toEqual([3,3,3,3]);
  await p.getByRole('button',{name:'End turn',exact:true}).click();await p.getByRole('button',{name:'End turn',exact:true}).click();expect((await save()).setup.units.map(u=>u.stats.energy)).toEqual([4,4,4,4]);
  await p.getByRole('region',{name:'Unit resources'}).scrollIntoViewIfNeeded();await p.screenshot({path:`verification/batch10-live-${width}.png`});expect(errors).toEqual([]);
 });

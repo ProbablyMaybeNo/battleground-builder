@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {mkdirSync} from 'node:fs';
 import {battleExample} from '../src/simulation/battleExample';
 import {testLibrary} from '../src/simulation/testContent';
-import {checkResult,liveResult,mechanicRow,mechanicSave,newMechanic,returnToBattleRules,saveMechanic,SAVED_MECHANIC} from './panels';
+import {checkResult,liveResult,mechanicRow,mechanicSave,newMechanic,returnToBattleRules,saveMechanic,SAVED_MECHANIC,battleInput,setupStep} from './panels';
 
 const SHOTS='verification/m3';
 const SIZES=[{width:1440,height:900},{width:1280,height:800}];
@@ -199,7 +199,7 @@ test('Use as attack check preselects it in Battle and counts as a dependant',asy
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/');
  await page.getByRole('tab',{name:'Battle',exact:true}).click();
- await page.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'relay.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
+ await (await battleInput(page,'Import battle setup')).setInputFiles({name:'relay.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
  await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
  const id=await create(page,'Chosen strike');
  await button(page,'Use as attack check…').click();
@@ -207,7 +207,6 @@ test('Use as attack check preselects it in Battle and counts as a dependant',asy
  await expect(page.locator('.app')).toHaveAttribute('data-workspace','battle');
  await returnToBattleRules(page);
  await expect(page.getByText('Attack check chosen in Mechanics: Chosen strike')).toBeVisible();
- await page.getByText('Checks and objective',{exact:true}).click();
  await expect(page.getByLabel('Attack mechanic',{exact:true})).toHaveValue(id);
 
  await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
@@ -241,10 +240,8 @@ test('Board check has left Mechanics for the Board drawer and Battle readiness',
  await review(page,'board-check');
 
  await page.getByRole('tab',{name:'Battle',exact:true}).click();
- await page.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'relay.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
- const deploy=page.getByRole('button',{name:/^Deploy ·/});
- if(await deploy.isVisible())await deploy.click();
- await page.getByText(/^Deployment readiness ·/).click();
+ await (await battleInput(page,'Import battle setup')).setInputFiles({name:'relay.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});
+ await setupStep(page,'Review & start').click();
  await check.getByRole('button',{name:'Check board',exact:true}).click();
  await expect(check.getByRole('status')).toContainText('Board connected:');
  expect(errors).toEqual([]);

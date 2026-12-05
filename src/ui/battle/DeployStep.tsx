@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { MapPin, RotateCw, Undo2 } from 'lucide-react';
 import { rosterLook, unitNumbers } from '../../simulation/battleSetupFlow';
 import { profileCost, profileStatBonuses } from '../../simulation/content';
@@ -14,6 +15,9 @@ import UnitMark from './UnitMark';
 export default function DeployStep({ setup }: { setup: BattleSetup }) {
   const selectedId = useBattle(s => s.selectedId), placingId = useBattle(s => s.placingId);
   const autoAdvance = useBattleDraft(s => s.autoAdvance);
+  // The unit card floats over the board, so it closes as soon as a model is armed.
+  const [details, setDetails] = useState(false);
+  useEffect(() => { if (placingId) setDetails(false); }, [placingId]);
   const numbers = unitNumbers(setup);
   const current = setup.units.find(unit => unit.id === selectedId) ?? null;
   const guided = setup.rulesPack?.deployment;
@@ -54,7 +58,7 @@ export default function DeployStep({ setup }: { setup: BattleSetup }) {
           {placingId === current.id ? <Button onClick={() => useBattle.getState().arm(null)}>Stop placing</Button>
             : <Button disabled={!!guided && (!!current.position || !mayPlace(current))} onClick={() => useBattle.getState().arm(current.id)}><MapPin size={16} aria-hidden="true" />{current.position ? 'Move on board' : 'Place on board'}</Button>}
           {current.position && <Button disabled={!!guided && guided.order.at(-1) !== current.id} onClick={() => { useBattle.getState().removePosition(current.id); useBattle.getState().select(current.id); }}><Undo2 size={16} aria-hidden="true" />Return to reserve</Button>}
-          <details className="unit-details" key={current.id}>
+          <details className="unit-details" open={details} onToggle={event => setDetails(event.currentTarget.open)}>
             <summary>Facing, stats &amp; equipment</summary>
             <div className="unit-card">
               <div className="property-line"><span>Base</span><b>{current.baseShape === 'rectangle' ? `${current.baseDiameter} × ${current.baseDepth ?? current.baseDiameter}″` : `Ø ${current.baseDiameter}″`}</b></div>

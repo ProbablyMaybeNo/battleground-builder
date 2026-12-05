@@ -1,3 +1,4 @@
+import {battleInput} from './panels';
 import AxeBuilder from '@axe-core/playwright';
 import {test,expect,type Page} from '@playwright/test';
 import {battleExample} from '../src/simulation/battleExample';
@@ -36,7 +37,7 @@ test('large battle log is searchable, retains its position and keeps progress vi
   const setup=battleExample(),runtime=startBattle(setup,defaultBattleRules(setup),42);
   runtime.events=Array.from({length:600},(_,index)=>({...runtime.events[0],seq:index,summary:`Event ${String(index).padStart(3,'0')} ${'Long battle description '.repeat(8)}`,details:['Detailed action result '.repeat(12)]}));
   await page.setViewportSize({width:1024,height:600});await page.goto('/');
-  await page.getByRole('tab',{name:'Battle',exact:true}).click();await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'long-log.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();await (await battleInput(page,'Import battle')).setInputFiles({name:'long-log.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});
   await page.getByText('Full event log / 600',{exact:true}).click();
   const log=page.getByRole('region',{name:'Battle events',exact:true});await log.focus();await page.keyboard.press('End');
   await expect.poll(()=>log.evaluate(e=>e.scrollHeight-e.clientHeight-e.scrollTop)).toBeLessThan(1);

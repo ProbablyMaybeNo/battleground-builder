@@ -1,3 +1,4 @@
+import {leaveSetup} from './panels';
 import {test,expect,type Page} from '@playwright/test';
 import {emptyBoard,makeStructure} from '../src/domain/model';
 import {createDefaultLibrary} from '../src/simulation/content';
@@ -24,16 +25,16 @@ test('teams deploy on the existing board and save independent live values',async
  // Remaining selectors follow the setup panel's accessible labels.
  await expect(p.getByRole('button',{name:/Blue team/})).toHaveAttribute('aria-pressed','true');await expect(p.getByRole('button',{name:/Red team/})).toHaveAttribute('aria-pressed','true');
  await p.getByLabel('Battle name').fill('Designer trial');await p.getByLabel('Battle name').press('Tab');
- await p.getByRole('button',{name:'Begin setup',exact:true}).click();
+ await p.getByRole('button',{name:'Next: Deploy',exact:true}).click();
  await p.getByRole('tab',{name:'Board',exact:true}).click();await expect(p.getByRole('button',{name:'Build B',exact:true})).toBeDisabled(); await p.getByRole('tab',{name:'Battle',exact:true}).click();
- await p.getByRole('button',{name:/Scout/}).first().click();await p.getByRole('button',{name:'Arm placement',exact:true}).click();
+ await p.getByRole('switch',{name:'Place next automatically'}).click();await p.getByRole('button',{name:/Scout/}).first().click();
  const blocked=await boardPoint(p,8.5,10.5);await p.mouse.move(blocked.x,blocked.y);await expect(p.getByTestId('unit-placement-preview')).not.toContainText('CLICK TO DEPLOY');
  const free=await boardPoint(p,18.5,18.5);await p.mouse.move(free.x,free.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('CLICK TO DEPLOY');await p.mouse.click(free.x,free.y);
  await expect(p.getByTestId('selected-unit-label')).toContainText('Scout');
+ await p.getByRole('button',{name:/Scout/}).first().click();
  await p.locator('summary').filter({hasText:'Facing, stats & equipment'}).click();
  await p.getByLabel('Speed',{exact:true}).fill('9');await p.getByLabel('Speed',{exact:true}).press('Tab');
  await p.getByRole('button',{name:/Scout/}).nth(1).click();await expect(p.getByLabel('Speed',{exact:true})).toHaveValue('4');
- await p.getByRole('button',{name:'Arm placement',exact:true}).click();
  await p.mouse.move(free.x,free.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('overlap');
  const platform=await boardPoint(p,24.5,10.5);await p.mouse.move(platform.x,platform.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('CLICK TO DEPLOY');await p.mouse.click(platform.x,platform.y);
  await p.locator('summary').filter({hasText:'Setup files'}).click();
@@ -43,7 +44,7 @@ test('teams deploy on the existing board and save independent live values',async
  expect(saved.units[1].position).toEqual({x:24.5,y:10.5,z:1});
  const download=p.waitForEvent('download');await p.getByRole('button',{name:'Export',exact:true}).click();expect((await download).suggestedFilename()).toMatch(/json$/);
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
- await p.getByRole('button',{name:'Back to board editor',exact:true}).click();await expect(p.getByRole('button',{name:'Build B',exact:true})).toBeEnabled();
+ await leaveSetup(p);await expect(p.getByRole('button',{name:'Build B',exact:true})).toBeEnabled();
  await p.reload();await p.getByRole('tab',{name:'Battle',exact:true}).click();await p.getByRole('button',{name:'Resume current setup',exact:true}).click();
  await expect(p.getByRole('button',{name:/Scout/})).toHaveCount(3);await expect(p.getByText('Designer trial',{exact:true})).toBeVisible();
  await p.getByRole('button',{name:/Scout/}).first().click();await expect(p.getByLabel('Speed',{exact:true})).toHaveValue('9');
@@ -51,7 +52,7 @@ test('teams deploy on the existing board and save independent live values',async
  await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();
  const select=await boardPoint(p,18.5,18.5);await p.mouse.click(select.x,select.y);await expect(p.getByLabel('Speed',{exact:true})).toHaveValue('9');
  await p.screenshot({path:'verification/deployment-top.png'});
- await p.getByRole('button',{name:'Back to board editor',exact:true}).click();
+ await leaveSetup(p);
  await expect(p.getByRole('button',{name:'Build B',exact:true})).toBeEnabled();
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
  expect(await p.evaluate(()=>localStorage.getItem('nexus.battle.editor-backup.v1'))).toBeNull();
