@@ -66,6 +66,10 @@ test('list, definition and live result; the chance follows edits or is flagged o
  await expect(chance(page)).toContainText('85.0%',{timeout:1000});
  await page.getByLabel('Target number',{exact:true}).fill('15');
  await expect(chance(page)).toContainText('30.0%',{timeout:1000});
+ await page.getByLabel('Fixed bonus or penalty',{exact:true}).fill('2');
+ await expect(chance(page)).toContainText('40.0%',{timeout:1000});
+ await page.getByLabel('Fixed bonus or penalty',{exact:true}).fill('0');
+ await expect(chance(page)).toContainText('30.0%',{timeout:1000});
  await expect(liveResult(page).getByRole('img',{name:/^Chance of each score/})).toBeVisible();
 
  // One filled button, in a footer that stays on screen.

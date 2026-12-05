@@ -138,7 +138,8 @@ export default function MechanicsPanel(){
  const dependantsOf=(id:string)=>sources?mechanicDependants(id,{...sources,battleChecks:checks}):[];
  const dependants=record?dependantsOf(record.id):[];
 
- const change=(patch:Partial<Mechanic>)=>setDraft(current=>current?{...current,mechanic:{...current.mechanic,...patch}}:current);
+ // An edit retires the last "saved" or "test complete" note.
+ const change=(patch:Partial<Mechanic>)=>{setMessage('');setDraft(current=>current?{...current,mechanic:{...current.mechanic,...patch}}:current);};
 
  const test=async(repeat?:SavedRun)=>{
   if(!repeat&&!mechanic)return;
