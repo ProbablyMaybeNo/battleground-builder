@@ -37,7 +37,7 @@ test('all Library editors announce failed saves, keep drafts and recover without
   expect(await page.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'))).toBe(board);
 });
 
-test('Library editors retain drafts and isolate shortcuts at a narrow viewport',async({page})=>{
+test('Library dialogs retain drafts, isolate shortcuts and wrap focus at a narrow viewport',async({page})=>{
   await page.setViewportSize({width:600,height:600});await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
   for(const [kind,label,list] of KINDS){
@@ -50,34 +50,18 @@ test('Library editors retain drafts and isolate shortcuts at a narrow viewport',
     expect(await overflowing(page)).toEqual([]);
     await field.focus();await page.keyboard.press('Escape');
     const dialog=page.getByRole('dialog',{name:/^Save changes to /});await expect(dialog).toBeVisible();
-    await dialog.getByRole('button',{name:'Keep editing',exact:true}).focus();await page.keyboard.press('b');
+    const first=dialog.getByRole('button',{name:'Save',exact:true}),last=dialog.getByRole('button',{name:'Keep editing',exact:true});
+    const inside=()=>dialog.evaluate(e=>e.contains(document.activeElement));
+    await first.focus();await page.keyboard.press('Shift+Tab');expect(await inside()).toBe(true);await expect(last).toBeFocused();
+    await page.keyboard.press('Tab');expect(await inside()).toBe(true);await expect(first).toBeFocused();
+    for(const key of ['Tab','Tab','Tab','Shift+Tab','Shift+Tab','Shift+Tab']){await page.keyboard.press(key);expect(await inside()).toBe(true);}
+    await expect(first).toBeFocused();
+    await last.focus();await page.keyboard.press('b');
     expect(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
     await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(field).toHaveValue(`Draft ${kind}`);await expect(field).toBeFocused();
     await cancel.click();await expect(field).toHaveCount(0);await expect(trigger).toBeFocused();
   }
   // The Build tool only renders on Board: return there to confirm B inside the editors never entered Build.
-  await page.getByRole('tab',{name:'Board',exact:true}).click();
-  await expect(page.getByTitle('Build (B)',{exact:true})).toHaveAttribute('aria-pressed','false');
-});
-
-// Not yet rewritten, so this fails on M2: its focus-wrap assertion has no M2 equivalent. The inline
-// editor traps no focus, and the native unsaved-changes prompt lets Tab pass through <body> at either end.
-test('Library dialogs retain drafts, isolate shortcuts and wrap focus at a narrow viewport',async({page})=>{
-  await page.setViewportSize({width:600,height:600});await page.goto('/');
-  await page.getByRole('tab',{name:'Library',exact:true}).click();
-  for(const [kind,label] of [['Stat','Stat name'],['Faction','Faction name'],['Unit','Profile name'],['Team','Team name'],['equipment','Item name']]){
-    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
-    const trigger=page.getByRole('button',{name:`New ${kind}`,exact:true});await trigger.click();
-    const dialog=page.getByRole('dialog');const close=dialog.locator('.authoring-header button');
-    await dialog.getByLabel(label,{exact:true}).fill(`Draft ${kind}`);await dialog.getByLabel(label,{exact:true}).press('Tab');
-    await close.focus();await page.keyboard.press('Shift+Tab');expect(await dialog.evaluate(e=>e.contains(document.activeElement))).toBe(true);
-    await page.keyboard.press('Tab');await expect(close).toBeFocused();await page.keyboard.press('b');
-    expect(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
-    expect(await dialog.locator('.authoring-body').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
-    await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused();
-    await trigger.click();await expect(dialog.getByLabel(label,{exact:true})).toHaveValue(`Draft ${kind}`);await page.keyboard.press('Escape');
-  }
-  // The Build tool only renders on Board: return there to confirm B inside the dialogs never entered Build.
   await page.getByRole('tab',{name:'Board',exact:true}).click();
   await expect(page.getByTitle('Build (B)',{exact:true})).toHaveAttribute('aria-pressed','false');
 });
