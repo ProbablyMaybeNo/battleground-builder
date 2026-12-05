@@ -39,7 +39,7 @@ test('Library stat handoff preserves an unfinished mechanic',async({page})=>{
  await page.getByRole('button',{name:'Add modifier',exact:true}).click();
  await expect(page.getByRole('button',{name:'Add stat condition'})).toBeDisabled();
  await page.getByRole('button',{name:'Create a stat in Library'}).click();
- await expect(page.getByRole('heading',{name:'Game library'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Library',exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:/^Back to mechanic /})).toBeVisible();
  await page.getByRole('button',{name:'New stat',exact:true}).click();
  await page.getByLabel('Stat name').fill('Cover');

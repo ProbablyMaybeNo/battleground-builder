@@ -71,6 +71,22 @@ test('secondary tools stay discoverable while main tasks remain concise',async({
   await closeFieldGuide(page);
 });
 
+test('a long name in the Library editor survives resizing and Escape without widening the layout',async({page})=>{
+  await page.goto('/');await page.getByRole('tab',{name:'Library',exact:true}).click();
+  await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();await page.getByRole('button',{name:'New unit',exact:true}).click();
+  const name=page.getByLabel('Profile name',{exact:true});
+  const draft='Communications and reinforcement operations headquarters '.repeat(3);
+  await name.fill(draft);
+  for(const width of [1440,768,600]){
+    await page.setViewportSize({width,height:600});
+    await expect.poll(()=>page.locator('.side-panel :is(.lib-body, .lib-body .ui-panel, .lib-scroll, .lib-footer)').evaluateAll(nodes=>nodes.filter(node=>node.scrollWidth>node.clientWidth+1).map(node=>node.className))).toEqual([]);
+    await expect(name).toHaveValue(draft);
+  }
+  await name.press('Escape');await page.getByRole('dialog',{name:/^Save changes to /}).getByRole('button',{name:'Keep editing',exact:true}).click();await expect(name).toHaveValue(draft);
+});
+
+// Not yet rewritten, so this fails on M2: wrapping while editing has no M2 equivalent, because the
+// Library name field is now a single-line input.
 test('long names wrap while editing and resize without losing the draft',async({page})=>{
   await page.goto('/');await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();await page.getByRole('button',{name:'New Unit',exact:true}).click();

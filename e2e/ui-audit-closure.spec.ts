@@ -72,12 +72,17 @@ for(const clean of [true,false])test(`panels and authoring dialogs pass accessib
   violations.push(...guideResult.violations.map(v=>({panel:'Field guide',id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
   await closeFieldGuide(page);
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  for(const kind of ['Stat','Faction','Unit','Team','equipment']){
-    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
+  for(const kind of ['stat','faction','unit','team','equipment']){
+    await page.getByRole('tab',{name:'Library',exact:true}).click();
+    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'),'i')}).click();
     await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();
+    await expect(page.getByRole('button',{name:`Save ${kind}`,exact:true})).toBeVisible();
     const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-    violations.push(...result.violations.map(v=>({dialog:kind,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
+    violations.push(...result.violations.map(v=>({editor:kind,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
+    // Escape on the unsaved editor opens the prompt, which is the Library's dialog now.
     await page.keyboard.press('Escape');
+    const prompt=page.getByRole('dialog',{name:/^Save changes to /});await expect(prompt).toBeVisible();
+    await prompt.getByRole('button',{name:'Discard',exact:true}).click();await expect(prompt).toHaveCount(0);
   }
   expect(violations).toEqual([]);
 });
