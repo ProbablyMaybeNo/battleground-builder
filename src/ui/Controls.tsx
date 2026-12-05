@@ -9,7 +9,8 @@ export function NumberField({ label, value, onChange, min = 0, max = 120, step =
   const commit = () => { const n = Number(draft); if (!draft || !Number.isFinite(n)) { setDraft(String(value)); return; } const snapped = Math.max(min,Math.min(max,Math.round(n/step)*step)); const v = Number(snapped.toPrecision(12)); if (v !== value) onChange(v); setDraft(String(value)); };
   return <label className="field"><span>{label}</span><div className="number-wrap"><input aria-label={label} type="number" min={min} max={max} step={step} value={draft} onChange={e=>{const raw=e.target.value;setDraft(raw);const n=Number(raw);if(live&&raw!==''&&Number.isFinite(n)&&n>=min&&n<=max)onChange(Number((Math.round(n/step)*step).toPrecision(12)));}} onBlur={commit} onKeyDown={e=>{ if(e.key==='Enter') e.currentTarget.blur(); }} />{suffix && <small>{suffix}</small>}</div></label>;
 }
-export function TextField({label,value,onChange}:{label:string;value:string;onChange:(v:string)=>void}) {
+// `live` commits each keystroke. Library search uses it. Editors keep the default and commit on blur or Enter.
+export function TextField({label,value,onChange,live=false}:{label:string;value:string;onChange:(v:string)=>void;live?:boolean}) {
   const [v,setV]=useState(value);const area=useRef<HTMLTextAreaElement>(null);
   useEffect(()=>setV(value),[value]);
   useLayoutEffect(()=>{if(area.current){area.current.style.height='auto';area.current.style.height=`${area.current.scrollHeight+2}px`;}},[v]);
@@ -19,7 +20,7 @@ export function TextField({label,value,onChange}:{label:string;value:string;onCh
     const observer=new ResizeObserver(()=>{if(element.clientWidth===width)return;width=element.clientWidth;element.style.height='auto';element.style.height=`${element.scrollHeight+2}px`;});
     observer.observe(element);return()=>observer.disconnect();
   },[]);
-  const props={ 'aria-label':label,value:v,maxLength:200,onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>setV(e.target.value.replace(/[\r\n]+/g,' ')),onBlur:()=>{if(v!==value)onChange(v);},onKeyDown:(e:React.KeyboardEvent<HTMLInputElement|HTMLTextAreaElement>)=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}} };
+  const props={ 'aria-label':label,value:v,maxLength:200,onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>{const next=e.target.value.replace(/[\r\n]+/g,' ');setV(next);if(live&&next!==value)onChange(next);},onBlur:()=>{if(v!==value)onChange(v);},onKeyDown:(e:React.KeyboardEvent<HTMLInputElement|HTMLTextAreaElement>)=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}} };
   return <label className="field"><span>{label}</span>{/name$/i.test(label)?<textarea ref={area} className="name-field" rows={1} {...props}/>:<input {...props}/>}</label>;
 }
 export function PanelHeader({eyebrow,title,hotkey,onClose}:{eyebrow:string;title:string;hotkey?:number;onClose:()=>void}) { return <div className="panel-header">{hotkey!==undefined&&<span className="ui-hotkey" aria-hidden="true">{hotkey}</span>}<div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2></div><button className="icon-button" onClick={onClose} aria-label={`Close ${title}`}><X size={17}/></button></div>; }
