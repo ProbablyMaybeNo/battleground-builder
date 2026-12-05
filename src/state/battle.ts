@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import {
+  deploymentReadiness,
   loadBattleSetup,
   placeUnit,
   removeUnitPosition,
@@ -39,6 +40,38 @@ function unitExists(setup: BattleSetup | null, unitId: string): boolean {
   return !!setup?.units.some(unit => unit.id === unitId);
 }
 
+/** One armed sentence for the store, the panel, and the status bar. */
+export const PLACEMENT_ARMED_MESSAGE = 'Placement armed. Choose a clear point on the board.';
+
+const READY_CLAIM = /deployment ready|deployment complete|setup ready/i;
+
+export function placementStatusMessage(setup: BattleSetup | null, reason: 'begin' | 'cancel'): string {
+  const issues = setup ? deploymentReadiness(setup) : ['Place every model before starting the battle.'];
+  if (issues.length === 0) return 'Deployment ready. Review rules to start.';
+  return reason === 'cancel'
+    ? 'Placement cancelled. Select a unit to place.'
+    : 'Select a unit, then arm placement on the board.';
+}
+
+/** Banner under the battle name. Ready wording only when readiness is empty. */
+export function deploymentSetupHint(issues: readonly string[]): string {
+  if (issues.length === 0) return 'Deployment complete. Review rules to start.';
+  if (issues.some(issue => issue === 'Place every model before starting the battle.' || issue.includes('place every squad member'))) {
+    return 'Select a unit, arm placement, then click the board.';
+  }
+  return 'Resolve the deployment checks before starting.';
+}
+
+/**
+ * Panel-local status must not keep an armed prompt after cancel or a rejected
+ * click, and must not claim the deployment is ready while readiness issues remain.
+ */
+export function panelPlacementStatus(local: string, storeMessage: string, issues: readonly string[]): string {
+  if (!local || local === storeMessage || /placement armed/i.test(local)) return '';
+  if (issues.length > 0 && READY_CLAIM.test(local)) return '';
+  return local;
+}
+
 const initialSetup = loadBattleSetup();
 
 export const useBattle = create<BattleState>((set, get) => ({
@@ -53,7 +86,7 @@ export const useBattle = create<BattleState>((set, get) => ({
     if(get().interactionLocked){set({message:"Use battle actions while a battle is active."});return;}
     try {
       const setup = setupFromTeams(board, library, teamIds);
-      set({ active: true, setup, selectedId: null, placingId: null, message: 'Deployment ready. Select a unit to place.' });
+      set({ active: true, setup, selectedId: null, placingId: null, message: placementStatusMessage(setup, 'begin') });
     } catch (error) {
       set({ active: false, selectedId: null, placingId: null, message: error instanceof Error ? error.message : 'Unable to begin deployment.' });
     }
@@ -69,9 +102,13 @@ export const useBattle = create<BattleState>((set, get) => ({
   arm: unitId => {
     if(get().interactionLocked){set({message:"Use battle actions while a battle is active."});return;}
     const setup = get().setup;
-    if (unitId === null) { set({ placingId: null }); return; }
+    if (unitId === null) {
+      if (!get().placingId) return;
+      set({ placingId: null, message: placementStatusMessage(setup, 'cancel') });
+      return;
+    }
     if (!unitExists(setup, unitId)) { set({ message: `Unit "${unitId}" was not found.` }); return; }
-    set({ placingId: unitId, selectedId: unitId, message: 'Placement armed. Choose a clear point on the board.' });
+    set({ placingId: unitId, selectedId: unitId, message: PLACEMENT_ARMED_MESSAGE });
   },
 
   place: (x, y) => {
