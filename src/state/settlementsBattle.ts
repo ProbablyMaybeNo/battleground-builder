@@ -12,6 +12,7 @@ import { loadRoster } from '../simulation/settlementsRoster';
 import { deploymentWinner, rollDeployment, settlementsDeploymentZones } from '../simulation/settlementsDeployment';
 import type { ContentDocument } from '../simulation/content';
 import { useBattle } from './battle';
+import { BATTLE_HOME, useBattleNav } from './battleNav';
 import { useCombat } from './combat';
 import { useEditor } from './editor';
 import { useSpatial } from './spatial';
@@ -52,6 +53,7 @@ function open(runtime: SettlementsBattle) {
   useEditor.setState({ panel: 'battle', mode: 'select', selected: [], elementParent: null });
   useBattle.setState({ selectedId: runtime.actorId });
   useSpatial.getState().clear();
+  useBattleNav.getState().show(BATTLE_HOME);
   display(runtime);
 }
 

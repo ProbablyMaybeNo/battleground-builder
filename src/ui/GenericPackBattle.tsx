@@ -7,7 +7,7 @@ import type { Mechanic } from '../simulation/mechanics';
 import { useBattle } from '../state/battle';
 import { useCombat } from '../state/combat';
 import { useEditor } from '../state/editor';
-import { Action, NumberField } from './Controls';
+import { Action } from './Controls';
 import FormError from './FormError';
 
 export function GenericPackBattle({ releases }: {releases: RulesPack[]}) {
@@ -34,25 +34,18 @@ export function GenericPackBattle({ releases }: {releases: RulesPack[]}) {
   </details>;
 }
 
-export function StartPackBattle({ pack, setup, ready }: {pack: RulesPack; setup: BattleSetup; ready: boolean}) {
-  const [seed, setSeed] = useState(42);
-  const message = useCombat(state => state.message);
-  return <section className="mechanic-result"><h3>{pack.name} · Revision {pack.revision}</h3>
-    <NumberField label="Dice seed" value={seed} min={0} max={4294967295} onChange={setSeed}/>
-    <Action disabled={!ready} onClick={() => {
-      const rules = defaultBattleRules(setup);
-      const definition = pack.definition!;
-      const check = (id: string, fallback: Mechanic) => definition.mechanics.find(entry => entry.id === id)?.value as Mechanic | undefined ?? fallback;
-      rules.attack = check('attack', rules.attack); rules.hacking = check('hacking', rules.hacking);
-      if (pack.configuration) rules.milestone = pack.configuration;
-      else {
-        const defaults = defaultMilestoneConfiguration(setup, rules.attack, rules.hacking);
-        rules.milestone = { ...defaults, id: `${pack.id}-battle`, name: pack.name, revision: pack.revision, system: definition,
-          sequences: [], pools: [], recovery: [], equipment: [], interrupts: [], areas: {}, movement: [], forcedMovement: [], actionSharedCosts: {} };
-      }
-      rules.phase2 = rules.milestone.phase2;
-      useCombat.getState().start(rules, seed);
-    }}>Start {pack.name} battle</Action>
-    <FormError message={message}/>
-  </section>;
+/** Start a deployment that belongs to a generic rules pack. Failures are reported through the combat message. */
+export function startPackBattle(pack: RulesPack, setup: BattleSetup, seed: number) {
+  const rules = defaultBattleRules(setup);
+  const definition = pack.definition!;
+  const check = (id: string, fallback: Mechanic) => definition.mechanics.find(entry => entry.id === id)?.value as Mechanic | undefined ?? fallback;
+  rules.attack = check('attack', rules.attack); rules.hacking = check('hacking', rules.hacking);
+  if (pack.configuration) rules.milestone = pack.configuration;
+  else {
+    const defaults = defaultMilestoneConfiguration(setup, rules.attack, rules.hacking);
+    rules.milestone = { ...defaults, id: `${pack.id}-battle`, name: pack.name, revision: pack.revision, system: definition,
+      sequences: [], pools: [], recovery: [], equipment: [], interrupts: [], areas: {}, movement: [], forcedMovement: [], actionSharedCosts: {} };
+  }
+  rules.phase2 = rules.milestone.phase2;
+  useCombat.getState().start(rules, seed);
 }

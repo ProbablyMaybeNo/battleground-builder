@@ -1,10 +1,11 @@
 import {lazy,Suspense} from 'react';
 const SimulationRunsPanel=lazy(()=>import('./SimulationRunsPanel'));
-import {useBattle} from '../state/battle';
 import WorkspacePanelFrame from './WorkspacePanelFrame';
 import BattleProgress from './BattleProgress';
 import BattleExit from './BattleExit';
 import BattlePanel from './BattlePanel';
+import BattlePage from './battle/BattlePage';
+import {useBattleLayout} from '../state/battleLayout';
 import ContentPanel from './ContentPanel';
 import MechanicsPanel from './MechanicsPanel';
 import DisplayControls from './DisplayControls';
@@ -47,10 +48,10 @@ function StructuresPanel() {
 function ObjectsPanel(){const [tab,setTab]=useState<'add'|'placed'>('add');const selected=useEditor(s=>s.selected);const diameter=useEditor(s=>s.objectiveDiameter);const b=useEditor(s=>s.board),type=useEditor(s=>s.markerType),mode=useEditor(s=>s.mode);return <><nav className="view-navigation" aria-label="Object views"><button aria-pressed={tab==='add'} onClick={()=>setTab('add')}>Add</button><button aria-pressed={tab==='placed'} onClick={()=>setTab('placed')}>On board {b.markers.length}</button></nav><div hidden={tab!=='add'}><p className="hint">Choose an object, then click to place. Drag for deployment zones.</p>{mode==='place'&&type==='objective'&&<NumberField label="Objective diameter" value={diameter} min={.25} max={Math.min(b.width,b.depth)} step={.25} suffix="IN" onChange={objectiveDiameter=>useEditor.setState({objectiveDiameter})}/>}<div className="catalog">{(Object.keys(markerNames) as MarkerKind[]).map(k=>{const Icon=objectIcons[k];return <button key={k} aria-pressed={mode==='place'&&type===k} className={`catalog-pick object-row ${mode==='place'&&type===k?'active':''}`} onClick={()=>{useEditor.getState().setMode('place');useEditor.setState({markerType:k});}}><Icon size={21}/><div>{markerNames[k]}<small>{k==='deployment'?'Drag an area':k==='objective'?`${diameter} inch circle`:'Single grid cell'}</small></div><span className="count">{b.markers.filter(m=>m.type===k).length.toString().padStart(2,'0')}</span></button>;})}</div></div><div hidden={tab!=='placed'}><div className="section-label">ON BOARD</div>{b.markers.length>0?<div className="entity-list">{b.markers.map(m=><button key={m.id} aria-pressed={selected.includes(m.id)} className={selected.includes(m.id)?'selected':''} onClick={()=>{useEditor.setState({mode:'select'});useEditor.getState().select([m.id]);}}><span className="color-dot" style={{background:m.color}}/><span>{m.name}</span><ArrowUpRight size={13}/></button>)}</div>:<p className="hint">No board objects yet. Choose Add to place the first one.</p>}</div></>;}
 function CameraPanel(){const view=useEditor(s=>s.cameraOrientation);return <><div className="camera-presets">{(['iso','top','low'] as const).map((v,i)=><button key={v} aria-pressed={view===v} className={view===v?'active':''} onClick={()=>useEditor.getState().setCameraView(v)}><span className={`view-icon view-${v}`}><i/></span>{['Isometric','Top down','Low angle'][i]}</button>)}</div><Action className="full" onClick={()=>useEditor.getState().resetCamera()}><RotateCcw size={15}/>Reset camera</Action><details><summary>Camera controls</summary><dl className="key-list"><div><dt>Orbit</dt><dd>Right drag</dd></div><div><dt>Pan</dt><dd>Middle drag</dd></div><div><dt>Zoom</dt><dd>Scroll wheel</dd></div><div><dt>In Build mode</dt><dd>Left drag to orbit</dd></div></dl><p className="hint">Build mode: right-drag draws; left-drag orbits.</p></details><DisplayControls/></>;}
 export default function Panels(){
- const workspace=useEditor(s=>s.workspace),panel=useEditor(s=>s.panel);const liveBattle=useBattle(s=>s.interactionLocked);
+ const workspace=useEditor(s=>s.workspace),panel=useEditor(s=>s.panel);const layout=useBattleLayout();
  if(workspace==='library')return <ContentPanel/>;
  if(workspace==='mechanics')return <MechanicsPanel/>;
- if(workspace==='battle')return <WorkspacePanelFrame key="battle" panel="battle" title={liveBattle?'Battle controls':'Battle setup'} header={<><BattleExit/><BattleProgress/></>}><BattlePanel/><Suspense fallback={<p>Opening saved simulations…</p>}><SimulationRunsPanel/></Suspense><SavedItemsList types={['battle','simulation_batch','experiment']} title="Saved battles and simulations"/></WorkspacePanelFrame>;
+ if(workspace==='battle')return layout==='live'?<WorkspacePanelFrame key="battle" panel="battle" title="Battle controls" header={<><BattleExit/><BattleProgress/></>}><BattlePanel/><Suspense fallback={<p>Opening saved simulations…</p>}><SimulationRunsPanel/></Suspense><SavedItemsList types={['battle','simulation_batch','experiment']} title="Saved battles and simulations"/></WorkspacePanelFrame>:<BattlePage/>;
  if(!panel||panel==='battle')return null;
  const names={board:'Board settings',structures:'Structures',objects:'Board objects',camera:'Camera'};
  return <WorkspacePanelFrame key={panel} panel={panel} title={names[panel]}>{panel==='board'?<BoardPanel/>:panel==='structures'?<><RulesPackSections area="structures"/><StructuresPanel/></>:panel==='objects'?<><RulesPackSections area="objects"/><ObjectsPanel/></>:<CameraPanel/>}</WorkspacePanelFrame>;
