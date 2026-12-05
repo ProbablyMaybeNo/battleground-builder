@@ -7,7 +7,7 @@ import {PanelHeader} from './Controls';
 const scrollPositions = new Map<string, number>();
 
 /** Panel ids that are a whole workspace rather than a board drawer. */
-const workspaces = {content: 'library', mechanics: 'mechanics', battle: 'battle'} as const;
+const workspaces = {content: 'library', battle: 'battle'} as const;
 
 export default function WorkspacePanelFrame({panel, title, header, children}: {
   panel: 'board' | 'structures' | 'objects' | 'camera' | keyof typeof workspaces; title: string; header?: ReactNode; children: ReactNode;
@@ -15,7 +15,7 @@ export default function WorkspacePanelFrame({panel, title, header, children}: {
   const root = useRef<HTMLElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const selection = useEditor(s => s.selected.length);
-  const workspace = panel === 'content' || panel === 'mechanics' || panel === 'battle' ? workspaces[panel] : null;
+  const workspace = panel === 'content' || panel === 'battle' ? workspaces[panel] : null;
   const returnFocus = () => document.querySelector<HTMLButtonElement>(workspace ? '[data-workspace-tab="board"]' : `[aria-controls="workspace-panel-${panel}"]`)?.focus({preventScroll:true});
   // Closing a drawer hides it; closing a workspace returns to the board.
   const dismiss = () => { if (workspace) goToWorkspace('board'); else useEditor.setState({panel:null}); };
@@ -57,7 +57,7 @@ export default function WorkspacePanelFrame({panel, title, header, children}: {
     }}>
     <PanelHeader eyebrow="WORKSPACE" title={title} hotkey={workspaceHotkey[workspace ?? 'board']} onClose={close}/>
     {header}
-    {selection > 0 && workspace !== 'library' && workspace !== 'mechanics' && <button className="selection-handoff action" onClick={() => {
+    {selection > 0 && workspace !== 'library' && <button className="selection-handoff action" onClick={() => {
       dismiss();
       requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.inspector .panel-header button')?.focus());
     }}>Edit selection · {selection} selected</button>}

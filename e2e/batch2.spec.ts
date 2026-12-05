@@ -1,7 +1,8 @@
 import {test,expect,type Page,type Locator} from '@playwright/test';
 import {batch1Library} from './batch1Fixture';
 import {sampleBoard} from '../src/domain/model';
-async function reveal(p:Page,locator:Locator){if(await locator.isVisible())return locator;const nav=p.getByRole('navigation',{name:'Mechanic views'});await nav.getByRole('button',{name:'Definition',exact:true}).click();if(await locator.isVisible())return locator;const summary=p.locator('details.advanced-mechanics-options > summary');if(await summary.isVisible()){const open=await summary.evaluate(el=>el.parentElement?.hasAttribute('open')??false);if(!open)await summary.click();if(await locator.isVisible())return locator;}await nav.getByRole('button',{name:'Test',exact:true}).click();return locator;}
+import {checkResult,mechanicRow,mechanicSave,saveMechanic} from './panels';
+async function reveal(p:Page,locator:Locator){if(await locator.isVisible())return locator;const summary=p.locator('details.advanced-mechanics-options > summary');if(await summary.isVisible()){const open=await summary.evaluate(el=>el.parentElement?.hasAttribute('open')??false);if(!open)await summary.click();}return locator;}
 
 
 test('Batch 2 authored critical rule is repeatable, saved, and isolated from the board',async({page:p})=>{
@@ -23,12 +24,12 @@ test('Batch 2 authored critical rule is repeatable, saved, and isolated from the
  await p.getByRole('button',{name:'Add effect',exact:true}).click();await (await reveal(p,p.getByLabel('Rule 1 effect 1 target'))).selectOption('target');await (await reveal(p,p.getByLabel('Rule 1 effect 1 operation'))).selectOption('status');await fill('Effect 1 status name','Marked');
  await (await reveal(p,p.getByLabel('Effect 1 unlimited duration'))).uncheck();await fill('Effect 1 duration','2');
  await p.locator('.advanced-editor > details > summary').filter({hasText:'Sandbox state'}).click();await fill('Actor Aim','2');await fill('Elapsed ticks','1');
- await p.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();await expect(p.getByText('Mechanic saved in this browser only.',{exact:true})).toBeVisible();
- await p.locator('.mechanic-library-row').filter({hasText:'Critical sandbox'}).getByRole('button',{name:'Test',exact:true}).click();await (await reveal(p,p.getByRole('button',{name:'Try one roll',exact:true}))).click();const result=p.getByRole('dialog').getByRole('region',{name:'Check result'});
+ await saveMechanic(p);
+ await p.getByRole('button',{name:'Try one roll',exact:true}).click();const result=checkResult(p);
  await expect(result).toContainText('SUCCESS · 12');await expect(result).toContainText('Spend and mark');await expect(result).toContainText('Applied');await expect(result).toContainText('Marked');
- const first=await result.innerText();await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Definition',exact:true}).click();await p.locator('details.advanced-mechanics-options > summary').click();await p.locator('.advanced-editor > details > summary').filter({hasText:'Sandbox state'}).click();await fill('Actor Aim','0');await fill('Elapsed ticks','20');await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Repeat saved test',exact:true}).click();await expect(p.locator('p[role=status]')).toContainText('original board and seed');expect(await result.innerText()).toBe(first);await p.getByRole('button',{name:'Close Test mechanic'}).click();
- await p.getByRole('button',{name:'Repeat saved test',exact:true}).click();await expect(p.getByText('Test complete · repeated with the original board and seed.')).toBeVisible();
- await p.reload();await p.getByRole('tab',{name:'Mechanics',exact:true}).click();await p.locator('.mechanic-library-row').filter({hasText:'Critical sandbox'}).getByRole('button',{name:'Edit',exact:true}).click();await reveal(p,p.getByLabel('Custom numeric faces (comma separated)'));await expect(p.getByLabel('Custom numeric faces (comma separated)')).toHaveValue('6, 6');
+ const first=await result.innerText();await fill('Actor Aim','0');await fill('Elapsed ticks','20');await p.getByRole('button',{name:'Repeat saved test',exact:true}).click();await expect(p.getByText('Test complete · repeated with the original board and seed.')).toBeVisible();expect(await result.innerText()).toBe(first);
+ // The sandbox is not part of the mechanic, so leaving it saved asks nothing.
+ await p.reload();await p.getByRole('tab',{name:'Mechanics',exact:true}).click();await expect(mechanicRow(p,'Critical sandbox')).toHaveAttribute('aria-pressed','true');await reveal(p,p.getByLabel('Custom numeric faces (comma separated)'));await expect(p.getByLabel('Custom numeric faces (comma separated)')).toHaveValue('6, 6');
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);expect(errors).toEqual([]);
  await p.setViewportSize({width:1024,height:800});await p.locator('.side-panel :is(.panel-content, .lib-body)').scrollIntoViewIfNeeded();expect(await p.locator('.side-panel :is(.panel-content, .lib-body)').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);await p.screenshot({path:'verification/batch2-rules.png'});
 });
@@ -47,13 +48,13 @@ test('Batch 2 source values and invalid opponent drafts recover correctly',async
  await expect(p.getByText('Library file checked and imported.')).toBeVisible();await p.getByRole('tab',{name:'Mechanics',exact:true}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
  await (await reveal(p,p.getByRole('switch',{name:/Show advanced controls/}))).check();await p.locator('.advanced-editor > details > summary').filter({hasText:'Sandbox state'}).click();
  await expect(p.getByLabel('Actor Aim',{exact:true})).toHaveValue('3');await expect(p.getByLabel('Target Aim',{exact:true})).toHaveValue('7');
- await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Definition',exact:true}).click();await p.getByRole('region',{name:'Modifiers'}).getByLabel('Modifier type').selectOption('unit_stat');await p.getByRole('region',{name:'Modifiers'}).getByRole('button',{name:'Add modifier'}).click();await (await reveal(p,p.getByLabel('Acting unit for check'))).selectOption('profile:crawler');await expect(await reveal(p,p.getByLabel('Actor Aim',{exact:true}))).toHaveValue('7');await p.getByRole('button',{name:'Remove unit stat modifier 1'}).click();
+ await p.getByRole('region',{name:'Modifiers'}).getByLabel('Modifier type').selectOption('unit_stat');await p.getByRole('region',{name:'Modifiers'}).getByRole('button',{name:'Add modifier'}).click();await (await reveal(p,p.getByLabel('Acting unit for check'))).selectOption('profile:crawler');await expect(await reveal(p,p.getByLabel('Actor Aim',{exact:true}))).toHaveValue('7');await p.getByRole('button',{name:'Remove unit stat modifier 1'}).click();
  await (await reveal(p,p.getByLabel('Goal',{exact:true}))).selectOption('opposed');await p.locator('.advanced-editor > details > summary').filter({hasText:'Advanced opponent dice'}).click();await (await reveal(p,p.getByLabel('Advanced opponent dice enabled',{exact:true}))).check();
  const opponent=p.locator('.advanced-editor > details').filter({has:p.locator('summary').filter({hasText:'Advanced opponent dice'})});
  await opponent.getByLabel('Custom numeric faces enabled',{exact:true}).check();const faces=opponent.getByLabel('Custom numeric faces (comma separated)');await faces.fill('bad, 6');await faces.press('Tab');
- await expect(p.getByRole('button',{name:'Save mechanic in this browser',exact:true})).toBeDisabled();
- await (await reveal(p,p.getByLabel('Advanced opponent dice enabled',{exact:true}))).uncheck();await expect(p.getByRole('button',{name:'Save mechanic in this browser',exact:true})).toBeEnabled();
+ await expect(mechanicSave(p)).toBeDisabled();
+ await (await reveal(p,p.getByLabel('Advanced opponent dice enabled',{exact:true}))).uncheck();await expect(mechanicSave(p)).toBeEnabled();
  await (await reveal(p,p.getByLabel('Advanced opponent dice enabled',{exact:true}))).check();await opponent.getByLabel('Custom numeric faces enabled',{exact:true}).check();await faces.fill('bad, 6');await faces.press('Tab');
- await (await reveal(p,p.getByLabel('Goal',{exact:true}))).selectOption('>=');await expect(p.getByRole('button',{name:'Save mechanic in this browser',exact:true})).toBeEnabled();
- await p.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();await expect(p.getByText('Mechanic saved in this browser only.',{exact:true})).toBeVisible();await p.locator('.mechanic-library-row').filter({hasText:'My check'}).getByRole('button',{name:'Test',exact:true}).click();await (await reveal(p,p.getByRole('button',{name:'Try one roll',exact:true}))).click();await expect(p.getByRole('dialog').getByRole('region',{name:'Check result'})).toBeVisible();await expect(p.getByRole('alert')).toHaveCount(0);
+ await (await reveal(p,p.getByLabel('Goal',{exact:true}))).selectOption('>=');await expect(mechanicSave(p)).toBeEnabled();
+ await saveMechanic(p);await p.getByRole('button',{name:'Try one roll',exact:true}).click();await expect(checkResult(p)).toBeVisible();await expect(p.getByRole('alert')).toHaveCount(0);
 });

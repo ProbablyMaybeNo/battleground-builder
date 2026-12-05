@@ -7,7 +7,7 @@ import { defaultBattleRules } from './battleRuntime';
 import type { BattleRules } from './battleRuntimeTypes';
 import type { ContentDocument } from './content';
 import type { BattleSetup } from './deployment';
-import { defaultMilestoneConfiguration, parseMilestoneConfiguration, validateMilestoneConfiguration, type MilestoneConfiguration } from './milestoneDefinitions';
+import { defaultMilestoneConfiguration, parseMilestoneConfiguration, starterPools, validateMilestoneConfiguration, type MilestoneConfiguration } from './milestoneDefinitions';
 import type { Board } from '../domain/model';
 
 export const GAME_SYSTEM_KEY = 'nexus.game-system.v1';
@@ -99,9 +99,25 @@ export function withAuthoredPackage(system: GameSystem, opened: MilestoneConfigu
   return authored(opened) === authored(saved) ? system : { ...system, package: saved };
 }
 
+/**
+ * An edited package holds only the pools it was seeded from. Add the starter pools, with their refill
+ * rules, for any team or squad in this battle that has none. Nothing the package defines is changed.
+ * A pool counts as present by its id, or by any pool with the same scope and owner.
+ */
+export function withStarterPools(pack: MilestoneConfiguration, setup?: BattleSetup | null): MilestoneConfiguration {
+  if (!setup) return pack;
+  const starter = starterPools(setup);
+  const missing = starter.pools.filter(pool => !pack.pools.some(own => own.id === pool.id || (own.scope === pool.scope && own.ownerId === pool.ownerId)));
+  if (!missing.length) return pack;
+  const added = new Set(missing.map(pool => pool.id));
+  const taken = new Set(pack.recovery.map(rule => rule.id));
+  const refills = starter.recovery.filter(rule => rule.target.kind === 'shared' && added.has(rule.target.poolId) && !taken.has(rule.id));
+  return { ...pack, pools: [...pack.pools, ...missing], recovery: [...pack.recovery, ...refills] };
+}
+
 /** Point a saved package at the stats and content of the battle being set up. Throws if it no longer fits. */
 export function packageForSetup(pack: MilestoneConfiguration, setup: BattleSetup): MilestoneConfiguration {
-  const next = structuredClone(pack);
+  const next = structuredClone(withStarterPools(pack, setup));
   next.system.stats = setup.content.stats.map(stat => ({ id: stat.id, version: 1, name: stat.name, value: structuredClone(stat) }));
   next.system.content = [{ id: setup.content.id, version: setup.content.version, name: setup.content.name, value: structuredClone(setup.content) }] as MilestoneConfiguration['system']['content'];
   return validateMilestoneConfiguration(next);

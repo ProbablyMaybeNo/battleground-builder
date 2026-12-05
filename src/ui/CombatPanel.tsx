@@ -28,6 +28,8 @@ import type { UnitPosition } from "../simulation/deployment";
 
 import MilestonePlay,{areaOutline} from './MilestonePlay';
 import Phase2BattleControls from './Phase2BattleControls';
+import {useBattleChecks} from "../state/battleChecks";
+import {CHECK_NAMES} from "../simulation/mechanicInsight";
 import {applyGameSystem,packageForSetup,readGameSystem,type GameSystem} from '../simulation/gameSystem';
 import {useLibraryNav} from '../state/libraryNav';
 import {useEditor} from '../state/editor';
@@ -131,6 +133,17 @@ export default function CombatPanel() {
     const first = setup.units.find((u) => u.position);
     if (runtime && battleActive && first && !selectedId) select(first.id);
   }, [setup, setupId, selectedId, select, runtime, battleActive]);
+  // "Use as attack check…" in Mechanics preselects the checks for the next battle.
+  const chosenChecks = useBattleChecks((s) => s.checks);
+  useEffect(() => {
+    if (!setup || setupId !== setup.id) return;
+    for (const slot of ["attack", "hacking"] as const) {
+      const picked = mechanics.find((m) => m.id === chosenChecks[slot]);
+      if (!picked) continue;
+      (slot === "attack" ? setAttackId : setHackId)(picked.id);
+      setRules((current) => current && { ...current, [slot]: picked });
+    }
+  }, [setup, setupId, mechanics, chosenChecks]);
   useEffect(() => {
     let live = true;
     readRecords<Mechanic>("mechanics")
@@ -355,6 +368,10 @@ export default function CombatPanel() {
         {!configured.healthStatId&&<p className="hint">Choose a health stat in Library → Game system before starting.</p>}
         {configured.turnMode==='initiative-unit'&&!stats.some(s=>s.id===configured.initiativeStatId)&&<p className="hint">Choose the initiative stat in Library → Game system before starting.</p>}
         {packageProblem&&<p className="hazard-note">{packageProblem}</p>}
+        {(["attack", "hacking"] as const).map((slot) => {
+          const picked = mechanics.find((m) => m.id === chosenChecks[slot]);
+          return picked && <p className="hint" key={slot}>{CHECK_NAMES[slot]} chosen in Mechanics: {picked.name}</p>;
+        })}
         <details>
           <summary>Checks and objective</summary>
           <Field label="Attack mechanic">
@@ -363,6 +380,7 @@ export default function CombatPanel() {
               value={attackId}
               onChange={(e) => {
                 setAttackId(e.target.value);
+                useBattleChecks.getState().clear("attack");
                 const m = mechanics.find((x) => x.id === e.target.value);
                 setRules({
                   ...configured,
@@ -384,6 +402,7 @@ export default function CombatPanel() {
               value={hackId}
               onChange={(e) => {
                 setHackId(e.target.value);
+                useBattleChecks.getState().clear("hacking");
                 const m = mechanics.find((x) => x.id === e.target.value);
                 setRules({
                   ...configured,
@@ -436,7 +455,7 @@ export default function CombatPanel() {
           <Action
             className="primary"
             disabled={busy || !setup.units.length || !configured.healthStatId || (configured.turnMode==='initiative-unit'&&!stats.some(s=>s.id===configured.initiativeStatId))}
-            onClick={() => combat.start({ ...configured, ...(milestoneConfig?{milestone:milestoneConfig,phase2:milestoneConfig.phase2}:{}) }, seed)}
+            onClick={() => { combat.start({ ...configured, ...(milestoneConfig?{milestone:milestoneConfig,phase2:milestoneConfig.phase2}:{}) }, seed); if (useCombat.getState().runtime) useBattleChecks.getState().clear(); }}
           >
             <Play size={14} />
             Start battle

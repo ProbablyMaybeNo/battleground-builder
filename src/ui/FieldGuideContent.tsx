@@ -17,7 +17,7 @@ function go(target:Target,mode?:'select'|'build'|'place'|'element'){
  if(mode)useEditor.setState({mode});
  if(target==='content')editor.setWorkspace('library');
  else if(target==='mechanics'||target==='battle')editor.setWorkspace(target);
- else{const open=()=>useEditor.setState({workspace:'board',panel:target});if(editor.workspace!=='library'||!holdForLeave(open))open();}
+ else{const open=()=>useEditor.setState({workspace:'board',panel:target});if((editor.workspace!=='library'&&editor.workspace!=='mechanics')||!holdForLeave(open))open();}
 }
 
 function GuideCard({title,children,tone='info',action}:{title:string;children:ReactNode;tone?:'info'|'positive'|'caution'|'system';action?:ReactNode}){

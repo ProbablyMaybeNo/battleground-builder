@@ -95,3 +95,20 @@ export async function openRulesPacks(page: Page) {
 
 /** Raw JSON fields in the game system editors show only with Advanced on. */
 export const turnAdvancedOn = (page: Page) => page.addInitScript(() => localStorage.setItem('bgb.ui.advanced.v1', 'true'));
+
+/** Mechanics: the sticky footer's save button, the list rows and the two panes. */
+export const mechanicSave = (page: Page) => page.getByRole('button', {name: /^Save mechanic( to account)?$/});
+export const mechanicRow = (page: Page, name: string) => page.getByRole('group', {name: 'Mechanics in this browser'}).getByRole('button', {name, exact: true});
+export const liveResult = (page: Page) => page.getByRole('region', {name: 'Live result'});
+export const checkResult = (page: Page) => page.getByRole('region', {name: 'Check result'});
+export const SAVED_MECHANIC = 'Mechanic saved in this browser only.';
+
+export async function newMechanic(page: Page) {
+  await page.getByRole('tab', {name: 'Mechanics', exact: true}).click();
+  await page.getByRole('button', {name: 'New mechanic', exact: true}).click();
+}
+
+export async function saveMechanic(page: Page) {
+  await mechanicSave(page).click();
+  await expect(page.getByText(SAVED_MECHANIC, {exact: true})).toBeVisible();
+}

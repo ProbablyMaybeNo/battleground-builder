@@ -179,3 +179,42 @@ jobs:
       - name: Stop the containers
         if: always()
         run: docker rm -f rc rc-protected || true
+
+  mechanics:
+    name: Mechanics browser tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chrome
+
+      - name: Mechanics and team-pool browser tests (dev server)
+        run: >
+          npx playwright test --project=app
+          e2e/mechanics-workspace.spec.ts e2e/team-pools.spec.ts e2e/mechanics.spec.ts e2e/mechanics-usability.spec.ts
+          e2e/authoringWindows.spec.ts e2e/statBindings.spec.ts e2e/batch2.spec.ts e2e/batch1Authoring.spec.ts
+          e2e/shell-workspaces.spec.ts e2e/ui-authoring-accessibility.spec.ts e2e/compat-profile.spec.ts
+          e2e/library-m2-fixes.spec.ts
+        env:
+          PLAYWRIGHT_DEV_SERVER: "1"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mechanics-browser
+          path: |
+            verification/m3
+            test-results
+          if-no-files-found: ignore
+          retention-days: 30

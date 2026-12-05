@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {createDefaultLibrary} from '../src/simulation/content';
 import {sampleBoard} from '../src/domain/model';
+import {checkResult,mechanicRow,saveMechanic} from './panels';
 test('stat checks include equipment and repeat original values after library edits',async({page:p})=>{
  const library=createDefaultLibrary(),board=sampleBoard();
  library.stats=[{id:'aim',name:'Aim',min:0,max:20}];
@@ -17,16 +18,17 @@ test('stat checks include equipment and repeat original values after library edi
  await modifiers.getByLabel('Modifier type').selectOption('unit_stat');
  await modifiers.getByRole('button',{name:'Add modifier',exact:true}).click();
  await expect(modifiers.getByLabel('Acting unit for check')).toBeVisible();
- await p.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();
- await p.locator('.mechanic-library-row').filter({hasText:'My check'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Try one roll',exact:true}).click();
- const result=p.getByRole('dialog').getByRole('region',{name:'Check result'});
+ await saveMechanic(p);
+ await p.getByRole('button',{name:'Try one roll',exact:true}).click();
+ const result=checkResult(p);
  await expect(result).toContainText('(3 base + 2 equipment) × 1 = 5');
  await expect(result.locator('.property-line').filter({hasText:'Modifier'})).toContainText('4');
- await p.getByRole('button',{name:'Close Test mechanic'}).click();await p.getByRole('tab',{name:'Library',exact:true}).click();library.equipment[0].statModifiers.aim=7;await upload();
+ await p.getByRole('tab',{name:'Library',exact:true}).click();library.equipment[0].statModifiers.aim=7;await upload();
  await p.getByRole('tab',{name:'Mechanics',exact:true}).click();
+ await expect(mechanicRow(p,'My check')).toBeVisible();
  await p.getByRole('button',{name:'Repeat saved test',exact:true}).click();
- await expect(p.locator('p[role=status]')).toContainText('original board and seed');await expect(p.getByRole('region',{name:'Check result'})).toContainText('(3 base + 2 equipment) × 1 = 5');
- const updated=p.locator('.mechanic-library-row').filter({hasText:'My check'});await updated.getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Try one roll',exact:true}).click();const updatedResult=p.getByRole('dialog').getByRole('region',{name:'Check result'});await expect(updatedResult).toContainText('(3 base + 7 equipment) × 1 = 10');
+ await expect(p.getByText(/original board and seed/)).toBeVisible();await expect(result).toContainText('(3 base + 2 equipment) × 1 = 5');
+ await p.getByRole('button',{name:'Try one roll',exact:true}).click();const updatedResult=result;await expect(updatedResult).toContainText('(3 base + 7 equipment) × 1 = 10');
  await p.setViewportSize({width:1024,height:800});await updatedResult.scrollIntoViewIfNeeded();
  expect(await p.locator('.side-panel :is(.panel-content, .lib-body)').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
  await p.screenshot({path:'verification/stat-bindings.png'});

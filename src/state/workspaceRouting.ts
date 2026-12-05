@@ -1,13 +1,15 @@
 /**
- * Hashes (`#board #library #mechanics #battle`, plus `#library/<category>/<id>`) with browser Back and Forward.
+ * Hashes (`#board #library #mechanics #battle`, plus `#library/<category>/<id>` and `#mechanics/<id>`) with browser Back and Forward.
  */
 import { isWorkspace, readPref, writePref, type Workspace } from './uiPrefs';
 import { libraryPath, parseLibraryHash, useLibraryNav, type LibraryLocation } from './libraryNav';
+import { mechanicsPath, parseMechanicsHash, useMechanicsNav, type MechanicsNav } from './mechanicsNav';
 import { holdForLeave } from './leaveGuard';
 
 export function parseHash(hash: string): Workspace | null {
   const value = hash.replace(/^#/, '');
   if (value.startsWith('library/')) return 'library';
+  if (value.startsWith('mechanics/')) return 'mechanics';
   return isWorkspace(value) ? value : null;
 }
 
@@ -26,8 +28,10 @@ interface Library {
   subscribe: (listener: () => void) => () => void;
 }
 
-export function installWorkspaceRouting(store: Store, target: Window = window, library: Library = useLibraryNav): () => void {
-  const hashFor = (workspace: Workspace) => `#${workspace === 'library' ? libraryPath(library.getState()) : workspace}`;
+interface Mechanics { getState: () => MechanicsNav; subscribe: (listener: () => void) => () => void }
+
+export function installWorkspaceRouting(store: Store, target: Window = window, library: Library = useLibraryNav, mechanics: Mechanics = useMechanicsNav): () => void {
+  const hashFor = (workspace: Workspace) => `#${workspace === 'library' ? libraryPath(library.getState()) : workspace === 'mechanics' ? mechanicsPath(mechanics.getState()) : workspace}`;
   const url = (hash: string) => `${target.location.pathname}${target.location.search}${hash}`;
   // Each entry carries its position, so a held Back or Forward can be undone and later replayed.
   const positionOf = (): number | undefined => (target.history.state as { bgbIndex?: number } | null)?.bgbIndex;
@@ -47,9 +51,10 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
     if (next === current) return;
     current = next;
     if (target.location.hash === next) return;
-    if (library.getState().replace && next.startsWith('#library')) replace(next); else push(next);
+    const correction = next.startsWith('#library') ? library.getState().replace : next.startsWith('#mechanics') && mechanics.getState().replace;
+    if (correction) replace(next); else push(next);
   };
-  const unsubscribeStore = store.subscribe(sync), unsubscribeLibrary = library.subscribe(sync);
+  const unsubscribers = [store.subscribe(sync), library.subscribe(sync), mechanics.subscribe(sync)];
 
   /** True while a history step that undoes a held navigation is on its way. */
   let holding = false;
@@ -64,7 +69,8 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
     }
     const workspace = resolveWorkspace(hash);
     const location = parseLibraryHash(hash);
-    const wanted = workspace === 'library' ? `#${libraryPath(location)}` : `#${workspace}`;
+    const mechanicId = parseMechanicsHash(hash);
+    const wanted = workspace === 'library' ? `#${libraryPath(location)}` : workspace === 'mechanics' ? `#${mechanicsPath({ mechanicId })}` : `#${workspace}`;
     const arrived = positionOf();
     if (wanted === current) {
       position = arrived ?? position;
@@ -83,6 +89,7 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
     try {
       position = arrived ?? position + 1;
       if (workspace === 'library') library.getState().show(location.category, location.entryId, true);
+      if (workspace === 'mechanics') mechanics.getState().show(mechanicId, true);
       store.getState().setWorkspace(workspace);
     } finally { following = false; }
     current = hashFor(workspace);
@@ -91,5 +98,5 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
   };
   target.addEventListener('hashchange', follow);
   target.addEventListener('popstate', follow);
-  return () => { unsubscribeStore(); unsubscribeLibrary(); target.removeEventListener('hashchange', follow); target.removeEventListener('popstate', follow); };
+  return () => { unsubscribers.forEach(stop => stop()); target.removeEventListener('hashchange', follow); target.removeEventListener('popstate', follow); };
 }

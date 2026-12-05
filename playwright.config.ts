@@ -23,6 +23,8 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   workers: 1,
+  // CI has no dev server running, so it asks Playwright to start one.
+  ...(process.env.PLAYWRIGHT_DEV_SERVER ? { webServer: { command: 'npm run dev -- --host 127.0.0.1 --port 5173 --strictPort', url: 'http://127.0.0.1:5173', reuseExistingServer: false } } : {}),
   // Without this, adding projects would rename every stored screenshot to
   // include the project and silently orphan the existing visual baseline.
   snapshotPathTemplate: '{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}',

@@ -284,3 +284,73 @@
   /* The Library frame is not itself a box: only its panels are. */
   .app .side-panel.panel.workspace-content::before, .app .side-panel.panel.workspace-content::after { display: none; }
 }
+
+/* ── Mechanics workspace: the Library frame with a list, a definition and a live result. ── */
+@layer shared {
+  .app .side-panel.panel.workspace-mechanics { display: flex; flex-direction: column; gap: 12px; padding: 8px; border: 0; box-shadow: none; overflow: hidden; max-height: none; background: var(--bg); }
+  .app .side-panel.panel.workspace-mechanics::before, .app .side-panel.panel.workspace-mechanics::after { display: none; }
+  .mech-body, .lib-body.mech-body { grid-template-columns: 260px minmax(0, 1fr); }
+  .mech h4 { margin: 16px 0 8px; font: 700 16px/24px var(--mono); }
+  .mech-list .ui-field { margin: 8px 4px; }
+  .mech-list .ui-list-row { min-height: 52px; font: 16px/22px var(--mono); }
+  .mech-list .ui-list-row:hover:not([aria-pressed=true]):not(:disabled) { border-left-color: var(--nav-border); }
+  .mech .mech-list .ui-list-row[aria-pressed=true] { background: var(--nav-selected-bg); color: var(--nav-selected-text); }
+  .mech-list .ui-list-row-trailing small { font-size: 13px; }
+  .mech-packs { margin-bottom: 16px; }
+  .mech-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+  .mech-heading { display: grid; gap: 8px; flex-shrink: 0; max-height: 40%; overflow: auto; padding: 4px; }
+  .mech-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .mech-heading-row h3 { flex: 1; min-width: 160px; font: 700 19px/26px var(--mono); overflow-wrap: anywhere; }
+  .mech-sentence { padding-left: 12px; border-left: 2px solid var(--nav-border); font: 16px/24px var(--prose); overflow-wrap: anywhere; }
+  .mech-used { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .mech .mech-used h4 { margin: 0; font-size: 14px; }
+  .mech-used .lib-help { margin: 0; }
+  .mech-dependants { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+  .mech-dependants li { display: grid; justify-items: start; }
+  .mech-dependants small { font: 13px/18px var(--prose); }
+  .ui-dialog .mech-dependants { display: grid; gap: 12px; margin-top: 12px; }
+  .mech-panes { display: grid; flex: 1; min-height: 0; grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr); grid-template-rows: minmax(0, 1fr); gap: 12px; }
+  .mech-definition { max-width: 720px; }
+  .mech-definition > h4:first-child { margin-top: 0; }
+  .app .mech .mech-definition :is(.field input, .field select, .field textarea, .number-wrap), .app .mech .mech-pane :is(.number-wrap input, summary) { min-height: 44px; }
+  .app .mech .icon-button { min-width: 44px; min-height: 44px; }
+  .mech .board-check, .mech .mechanic-result { min-width: 0; }
+  .mech-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ui-switch-detail { color: var(--text); }
+  .app .mech .ui-switch-label small { font: 13px/18px var(--prose); }
+  /* The chance stays in view while the pane is scrolled to a roll or an estimate. */
+  .mech-chance { position: sticky; top: -4px; z-index: 1; padding: 4px 0; background: var(--bg); }
+  .mech-headline b { display: inline-block; margin-right: 8px; color: var(--status-success); font: 700 32px/40px var(--mono); }
+  .mech-headline span { font: 14px/20px var(--prose); }
+  .mech-stale { font: 700 16px/24px var(--mono); }
+  .mech-stale span { color: var(--status-p2); }
+  .mech .mech-chance .lib-help { margin: 4px 0 8px; }
+  .mech-block { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--divider); }
+  .mech-old-estimate { margin-top: 8px; }
+  .mech-histogram { margin: 8px 0; }
+  .mech-bars { display: flex; align-items: flex-end; gap: 2px; }
+  .mech-bar { display: grid; flex: 1; min-width: 0; justify-items: center; gap: 4px; }
+  .mech-bar small { font: 12px/16px var(--mono); white-space: nowrap; }
+  .mech-bar-column { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 96px; }
+  .mech-bar-column i { display: block; width: 100%; }
+  .mech-pass { background: var(--status-success); }
+  .mech-fail { background: repeating-linear-gradient(45deg, var(--control-border) 0 3px, var(--disabled-border) 3px 6px); }
+  .mech-histogram figcaption { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font: 13px/18px var(--mono); }
+  .mech-histogram figcaption span { display: inline-flex; align-items: center; gap: 6px; }
+  .mech-histogram figcaption i { width: 12px; height: 12px; }
+  .mech-status { flex-shrink: 0; }
+  .board-check { margin: 8px 0; }
+
+  @media (max-width: 1199px) {
+    .mech-body, .lib-body.mech-body { grid-template-columns: 220px minmax(0, 1fr); }
+    .mech-panes { grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr); }
+  }
+  @media (max-width: 999px) {
+    .app .side-panel.panel.workspace-mechanics { overflow: auto; }
+    .mech-body, .lib-body.mech-body { display: flex; }
+    .mech-heading { max-height: none; }
+    .mech-panes { display: flex; flex: none; flex-direction: column; }
+    .mech-main { flex: none; }
+    .mech .lib-footer { position: sticky; bottom: -8px; z-index: 2; background: var(--bg); padding-bottom: 8px; }
+  }
+}
