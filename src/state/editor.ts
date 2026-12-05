@@ -49,8 +49,8 @@ export const useEditor = create<Editor>((set, get) => ({
   // A drawer belongs to the board visit that opened it, so changing workspace closes it.
   setWorkspace: workspace => {
     if (get().workspace === workspace) return;
-    // Leaving the Library with unsaved changes asks first.
-    if (get().workspace === 'library' && holdForLeave(() => get().setWorkspace(workspace))) return;
+    // Leaving the Library or Mechanics with unsaved changes asks first.
+    if ((get().workspace === 'library' || get().workspace === 'mechanics') && holdForLeave(() => get().setWorkspace(workspace))) return;
     set({ workspace, panel: null });
   },
   setHelpOpen: helpOpen => { writePref('help-open', helpOpen); set({ helpOpen }); },
