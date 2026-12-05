@@ -2,6 +2,7 @@ import {type BoardClipboard,copySelection,pasteSelection} from '../domain/clipbo
 import { create } from 'zustand';
 import { readPref, writePref, type Workspace } from './uiPrefs';
 import { resolveWorkspace } from './workspaceRouting';
+import { holdForLeave } from './leaveGuard';
 export type { Workspace } from './uiPrefs';
 import { FLOOR_HEIGHT, usesStoreys, type Board, type Structure, type Rect, type ElementKind, type StructureKind, type MarkerKind, type Element, type Marker, uid, emptyBoard, sampleBoard, makeStructure, placementError, inside, bounds, joinStructures, joinError, area, markerColors, markerNames, snapElement, interiorElement, elementFits, type Side, reconcileWallAttachments, groundLayer } from '../domain/model';
 import { DRAFT_KEY, SAVE_KEY, parseBoard } from '../domain/persistence';
@@ -46,7 +47,12 @@ export function movedBoard(b: Board, ids: string[], dx: number, dy: number): Boa
 export const useEditor = create<Editor>((set, get) => ({
   workspace: typeof window === 'undefined' ? 'board' : resolveWorkspace(window.location.hash), helpOpen: readPref('help-open'),
   // A drawer belongs to the board visit that opened it, so changing workspace closes it.
-  setWorkspace: workspace => { if (get().workspace !== workspace) set({ workspace, panel: null }); },
+  setWorkspace: workspace => {
+    if (get().workspace === workspace) return;
+    // Leaving the Library with unsaved changes asks first.
+    if (get().workspace === 'library' && holdForLeave(() => get().setWorkspace(workspace))) return;
+    set({ workspace, panel: null });
+  },
   setHelpOpen: helpOpen => { writePref('help-open', helpOpen); set({ helpOpen }); },
   clipboard:null,
   copy:()=>{const s=get(),clipboard=copySelection(s.board,s.selected);if(clipboard)set({clipboard,notice:'Selection copied. Ctrl+V pastes nearby.'});else s.notify('Select structures or board objects to copy.');},

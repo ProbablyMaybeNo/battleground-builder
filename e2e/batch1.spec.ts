@@ -1,3 +1,4 @@
+import {libraryMenu} from './panels';
 import {test,expect,type Page} from '@playwright/test';
 import {emptyBoard,makeStructure} from '../src/domain/model';
 import {batch1Library} from './batch1Fixture';
@@ -7,8 +8,8 @@ test('Batch 1 forces retain weapons, squads, shapes and independent live facing 
  const library=batch1Library(),errors:string[]=[];p.on('pageerror',e=>{errors.push(e.message);console.log('Browser error:',e.message);});
  await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
  await p.goto('/');await p.getByRole('tab',{name:'Library',exact:true}).click();
- await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Validated and imported content library.')).toBeVisible();
- await p.locator('details').filter({hasText:'Library files'}).locator('summary').click();const libraryDownload=p.waitForEvent('download');await p.getByRole('button',{name:'Export JSON',exact:true}).click();await (await libraryDownload).saveAs('verification/batch1-example-library.json');
+ await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();
+ const libraryDownload=p.waitForEvent('download');await libraryMenu(p,'Export');await (await libraryDownload).saveAs('verification/batch1-example-library.json');
  await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await expect(p.getByRole('button',{name:/Blue team/})).toContainText('30 points');await expect(p.getByRole('button',{name:/Red team/})).toContainText('25 points');
  await p.getByRole('button',{name:'Begin setup',exact:true}).click();
@@ -29,7 +30,7 @@ test('Batch 1 forces retain weapons, squads, shapes and independent live facing 
 test('invalid roster budget and faction explain why deployment is blocked',async({page:p})=>{
  const library=batch1Library();library.teams[0].pointLimit=1;
  await p.goto('/');
- const upload=async()=>{await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Validated and imported content library.')).toBeVisible();await p.getByRole('tab',{name:'Battle',exact:true}).click();};
+ const upload=async()=>{await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();await p.getByRole('tab',{name:'Battle',exact:true}).click();};
  await upload();await expect(p.getByRole('button',{name:'Begin setup',exact:true})).toBeDisabled();await expect(p.getByLabel('Roster issues')).toContainText(/limit/i);
  library.teams[0].pointLimit=40;library.teams[0].factionId='ember';await upload();await expect(p.getByRole('button',{name:'Begin setup',exact:true})).toBeDisabled();await expect(p.getByLabel('Roster issues')).toContainText(/faction/i);
  library.teams[0].factionId='azure';await upload();await expect(p.getByRole('button',{name:'Begin setup',exact:true})).toBeEnabled();

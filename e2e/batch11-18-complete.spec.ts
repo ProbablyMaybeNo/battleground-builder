@@ -1,3 +1,4 @@
+import {openGameSystem,turnAdvancedOn} from './panels';
 import { test, expect, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { battleExample } from '../src/simulation/battleExample';
@@ -21,10 +22,24 @@ async function saveRuntime(page: Page) {
 test('authors, duplicates, exports and persists the complete advanced package', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
+  await turnAdvancedOn(page);
   await importExample(page);
+  await openGameSystem(page, battleExample().content);
   await page.getByRole('button', { name: 'Author actions, effects and advanced rules' }).click();
   const dialog = page.getByRole('dialog', { name: 'Game system and advanced rules' });
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByText('The package you save here applies to all new battles.', { exact: true })).toBeVisible();
+
+  // The Library editor offers the deployed setup's starter pools, and a Save without edits stores nothing.
+  await dialog.getByRole('button', { name: 'resources', exact: true }).click();
+  await expect(dialog.getByLabel('Pool name')).toHaveValue('Cyan command');
+  await expect(dialog.getByLabel('Definition', { exact: true }).first().locator('option')).toHaveText(['Cyan command', 'Amber command']);
+  await dialog.getByRole('button', { name: 'Save system', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByText('Nothing was changed, so nothing new was saved.')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('nexus.game-system.v1'))).toBeNull();
+  await page.getByRole('button', { name: 'Author actions, effects and advanced rules' }).click();
+  await dialog.getByRole('button', { name: 'system', exact: true }).click();
 
   const packageId = () => dialog.locator('.property-line').filter({ hasText: 'Package ID' }).locator('b');
   const firstId = await packageId().innerText();
@@ -76,11 +91,13 @@ test('authors, duplicates, exports and persists the complete advanced package', 
   await dialog.getByRole('button', { name: 'Save system', exact: true }).click();
   await expect(dialog).toHaveCount(0);
 
-  const savedConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.manual-mechanics.v1')!));
+  const savedConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.game-system.v1')!).package);
   expect(savedConfig.name).toMatch(/acceptance package copy$/);
   expect(savedConfig.revision).toBeGreaterThanOrEqual(2);
   expect(savedConfig.sequences[0].maxTransitions).toBe(9);
   expect(savedConfig.pools[0].name).toBe('Shared command');
+  expect(savedConfig.pools.map((pool: { name: string }) => pool.name)).toEqual(['Shared command', 'Amber command']);
+  expect(savedConfig.recovery).toHaveLength(8);
   expect(savedConfig.interrupts[0].priority).toBe(21);
   expect(savedConfig.areas['suppressive-fire'].size).toBe(4);
   expect(savedConfig.movement[0].maxDistance).toBe(13);

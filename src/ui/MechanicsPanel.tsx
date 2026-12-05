@@ -62,7 +62,7 @@ export default function MechanicsPanel(){
  const createStatInLibrary=()=>{
   pendingMechanicDraft={mechanic:structuredClone(mechanic),seed,distributionTrials,advancedEnabled};
   sessionStorage.setItem('bgb:return-to-mechanic','1');
-  showLibraryStats();
+  showLibraryStats(mechanic.name);
   useEditor.getState().setWorkspace('library');
  };
  const actorSource=sources.find(source=>source.id===actorId),targetSource=sources.find(source=>source.id===targetId);

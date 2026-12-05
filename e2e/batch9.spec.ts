@@ -1,3 +1,4 @@
+import {openGameSystem,returnToBattleRules} from './panels';
 import {test,expect} from '@playwright/test';
 import {battleExample} from '../src/simulation/battleExample';
 import type {BattleRuntime} from '../src/simulation/battleRuntimeTypes';
@@ -6,13 +7,13 @@ for(const width of [1440,1024])test(`resource authoring, spending and reload at 
  setup.content.stats.push({id:'energy',name:'Energy',min:0,max:20});
  setup.content.profiles.forEach(u=>u.stats.energy=3);setup.units.forEach(u=>{u.stats.energy=3;u.profileSnapshot.stats.energy=3;});
  p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.getByRole('tab',{name:'Battle',exact:true}).click();
- await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'resources.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'resources.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();await openGameSystem(p,setup.content);
  await p.getByRole('button',{name:'Configure resource costs',exact:true}).click();
  const dialog=p.getByRole('dialog',{name:'Resource costs'});await expect(dialog).toBeVisible();expect((await dialog.boundingBox())!.width).toBeGreaterThan(700);
  await expect(dialog.getByLabel('Health cost',{exact:true})).toHaveCount(0);
  await p.getByLabel('Energy cost',{exact:true}).fill('2');await p.getByLabel('Energy cost',{exact:true}).press('Tab');await expect(p.getByLabel('Energy cost',{exact:true})).toHaveValue('2');
  await p.screenshot({path:`verification/batch9-editor-${width}.png`});await p.getByRole('button',{name:'Save resource costs',exact:true}).click();
- await p.getByRole('button',{name:'Start battle',exact:true}).click();
+ await returnToBattleRules(p);await p.getByRole('button',{name:'Start battle',exact:true}).click();
  const save=async()=>{await p.getByRole('button',{name:'Save',exact:true}).click();return p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!) as BattleRuntime);};
  const initial=await save(),actor=initial.setup.units.find(u=>u.teamId===initial.teamOrder[0])!,target=initial.setup.units.find(u=>u.teamId!==actor.teamId)!;
  await p.getByLabel('Active unit',{exact:true}).selectOption(actor.id);await p.getByLabel('Target',{exact:true}).selectOption(target.id);

@@ -1,3 +1,4 @@
+import {openGameSystem,returnToBattleRules,turnAdvancedOn} from './panels';
 import {defaultBattleRules,startBattle} from '../src/simulation/battleRuntime';
 import { test, expect, type Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -32,12 +33,14 @@ function authoredPackage(kind: 'summed-roll-over' | 'success-pool' | 'opposed-ro
 }
 
 async function importSetup(page: Page, setup: ReturnType<typeof battleExample>) {
+  await turnAdvancedOn(page);
   await page.goto('/');
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByLabel('Import battle setup', { exact: true }).setInputFiles({ name: 'phase2-setup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(setup)) });if(await page.getByRole('button',{name:'Review rules',exact:true}).isVisible())await page.getByRole('button',{name:'Review rules',exact:true}).click();
 }
 
 async function importPackageThroughAuthoring(page: Page, value: unknown) {
+  await openGameSystem(page);
   await page.getByRole('button', { name: 'Author actions, effects and advanced rules' }).click();
   const dialog = page.getByRole('dialog', { name: 'Game system and advanced rules' });
   await expect(dialog).toBeVisible();
@@ -52,6 +55,8 @@ async function importPackageThroughAuthoring(page: Page, value: unknown) {
   await expect(dialog.getByRole('status')).toContainText('Package imported and validated.');
   await dialog.getByRole('button', { name: 'Save system', exact: true }).click();
   await expect(dialog).toHaveCount(0);
+  await returnToBattleRules(page);
+  await expect(dialog).toHaveCount(0);
 }
 
 test('authors and plays the three reference systems through the Phase 2 browser matrix', async ({ page }) => {
@@ -61,7 +66,7 @@ test('authors and plays the three reference systems through the Phase 2 browser 
     const setup = objectiveSetup();
     await importSetup(page, setup);
     await importPackageThroughAuthoring(page, authoredPackage(kind, setup));
-    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.manual-mechanics.v1')!));
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.game-system.v1')!).package);
     expect(saved.name).toBe(`Phase 2 ${kind}`);
     expect(saved.phase2.objectives[0].kind).toBe('capture');
     await page.getByLabel('Seed', { exact: true }).fill('42');

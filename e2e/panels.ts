@@ -18,7 +18,7 @@ export function panelToggle(page: Page, name: string) {
 
 export async function openSidePanel(page: Page, name: string) {
   await panelToggle(page, name).click();
-  await expect(page.locator('.side-panel .panel-content')).toBeVisible();
+  await expect(page.locator('.side-panel :is(.panel-content, .lib-body)')).toBeVisible();
 }
 
 export const GUIDE_DIALOG = '.help-drawer';
@@ -56,3 +56,42 @@ export async function showBoardPanel(page: Page) {
   const toggle = page.getByRole('button', {name: 'Toggle Board panel', exact: true});
   if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
 }
+
+/** The Library's own save button: "Save stat", "Save unit" and so on. */
+export const librarySave = (page: Page) => page.getByRole('button', {name: /^Save (stat|faction|equipment|unit|team)$/});
+
+/** Select a row in the current Library category, then open its inline editor. */
+export async function libraryEdit(page: Page, name: string) {
+  await page.getByRole('group', {name: / in this library$/}).getByRole('button', {name, exact: true}).click();
+  await page.getByRole('button', {name: `Edit ${name}`, exact: true}).click();
+}
+
+export async function libraryMenu(page: Page, item: string) {
+  await page.getByRole('button', {name: 'Library ⋯', exact: true}).click();
+  await page.getByRole('group', {name: 'Library menu'}).getByRole('button', {name: item, exact: true}).click();
+}
+
+/** Library → Game system. Pass a setup's content when the rules must offer that setup's stats. */
+export async function openGameSystem(page: Page, content?: unknown) {
+  await page.getByRole('tab', {name: 'Library', exact: true}).click();
+  if (content) {
+    await page.getByLabel('Import content JSON').setInputFiles({name: 'content.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(content))});
+    await expect(page.getByText('Library file checked and imported.')).toBeVisible();
+  }
+  await page.getByRole('navigation', {name: 'Library categories'}).getByRole('button', {name: 'Game system', exact: true}).click();
+}
+
+/** Back to the Battle setup's Rules & play view, which reads the game system afresh. */
+export async function returnToBattleRules(page: Page) {
+  await page.getByRole('tab', {name: 'Battle', exact: true}).click();
+  const rules = page.getByRole('button', {name: 'Rules & play'});
+  if (await rules.isVisible()) await rules.click();
+}
+
+export async function openRulesPacks(page: Page) {
+  await openGameSystem(page);
+  await page.getByText('Game systems', {exact: true}).click();
+}
+
+/** Raw JSON fields in the game system editors show only with Advanced on. */
+export const turnAdvancedOn = (page: Page) => page.addInitScript(() => localStorage.setItem('bgb.ui.advanced.v1', 'true'));

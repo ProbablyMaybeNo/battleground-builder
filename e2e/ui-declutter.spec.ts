@@ -71,18 +71,18 @@ test('secondary tools stay discoverable while main tasks remain concise',async({
   await closeFieldGuide(page);
 });
 
-test('long names wrap while editing and resize without losing the draft',async({page})=>{
+test('a long name in the Library editor survives resizing and Escape without widening the layout',async({page})=>{
   await page.goto('/');await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();await page.getByRole('button',{name:'New Unit',exact:true}).click();
-  const name=page.getByRole('dialog').getByLabel('Profile name',{exact:true});
+  await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();await page.getByRole('button',{name:'New unit',exact:true}).click();
+  const name=page.getByLabel('Profile name',{exact:true});
   const draft='Communications and reinforcement operations headquarters '.repeat(3);
   await name.fill(draft);
   for(const width of [1440,768,600]){
     await page.setViewportSize({width,height:600});
-    await expect.poll(()=>name.evaluate(e=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1)).toBe(true);
+    await expect.poll(()=>page.locator('.side-panel :is(.lib-body, .lib-body .ui-panel, .lib-scroll, .lib-footer)').evaluateAll(nodes=>nodes.filter(node=>node.scrollWidth>node.clientWidth+1).map(node=>node.className))).toEqual([]);
     await expect(name).toHaveValue(draft);
   }
-  await page.keyboard.press('Escape');await page.getByRole('button',{name:'New Unit',exact:true}).click();await expect(name).toHaveValue(draft);
+  await name.press('Escape');await page.getByRole('dialog',{name:/^Save changes to /}).getByRole('button',{name:'Keep editing',exact:true}).click();await expect(name).toHaveValue(draft);
 });
 
 for(const width of [1440,1024,768])test(`control labels fit without horizontal clipping at ${width}`,async({page})=>{

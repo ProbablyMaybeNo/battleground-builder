@@ -10,7 +10,7 @@ test('panel keyboard order, Escape, disclosure and scroll position survive navig
   await expect(page.getByRole('button',{name:'Close Camera',exact:true})).toBeFocused();
   await page.keyboard.press('Tab');await expect(page.getByRole('button',{name:'Isometric',exact:true})).toBeFocused();
   await page.getByText('Guides',{exact:true}).click();
-  const region=page.locator('.side-panel .panel-content');
+  const region=page.locator('.side-panel :is(.panel-content, .lib-body)');
   await region.evaluate(e=>e.scrollTop=e.scrollHeight);
   const scroll=await region.evaluate(e=>e.scrollTop);
   await page.getByRole('button',{name:'Toggle Objects panel'}).click();
@@ -51,7 +51,7 @@ test('many structures retain readable names, selection and list position',async(
   await page.setViewportSize({width:1024,height:600});await page.goto('/');
   await page.getByRole('button',{name:'Toggle Structures panel'}).click();await page.getByRole('button',{name:/On board/}).click();
   const last=page.getByRole('button',{name:/Structure 099/});await last.click();await expect(last).toHaveAttribute('aria-pressed','true');
-  const content=page.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+  const content=page.locator('.side-panel :is(.panel-content, .lib-body)');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
   const position=await content.evaluate(e=>e.scrollTop);
   await page.getByRole('button',{name:'Toggle Camera panel'}).click();await page.getByRole('button',{name:'Toggle Structures panel'}).click();
   await expect.poll(()=>content.evaluate(e=>e.scrollTop)).toBe(position);await expect(last).toHaveAttribute('aria-pressed','true');
@@ -72,12 +72,17 @@ for(const clean of [true,false])test(`panels and authoring dialogs pass accessib
   violations.push(...guideResult.violations.map(v=>({panel:'Field guide',id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
   await closeFieldGuide(page);
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  for(const kind of ['Stat','Faction','Unit','Team','equipment']){
-    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
+  for(const kind of ['stat','faction','unit','team','equipment']){
+    await page.getByRole('tab',{name:'Library',exact:true}).click();
+    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'),'i')}).click();
     await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();
+    await expect(page.getByRole('button',{name:`Save ${kind}`,exact:true})).toBeVisible();
     const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-    violations.push(...result.violations.map(v=>({dialog:kind,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
+    violations.push(...result.violations.map(v=>({editor:kind,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
+    // Escape on the unsaved editor opens the prompt, which is the Library's dialog now.
     await page.keyboard.press('Escape');
+    const prompt=page.getByRole('dialog',{name:/^Save changes to /});await expect(prompt).toBeVisible();
+    await prompt.getByRole('button',{name:'Discard',exact:true}).click();await expect(prompt).toHaveCount(0);
   }
   expect(violations).toEqual([]);
 });

@@ -1,4 +1,4 @@
-import { type Board, emptyBoard, kinds, markerNames, placementError, exteriorEdges, elementFits, wallAttachmentFits, groundLayer } from './model';
+import { type Board, emptyBoard, kinds, markerNames, placementError, exteriorEdges, elementFits, wallAttachmentFits, groundLayer, MAX_SYMBOL_LENGTH } from './model';
 const number = (v: unknown, min: number, max: number, integer = false): v is number => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max && (!integer || Number.isInteger(v));
 const text = (v: unknown, max = 200): v is string => typeof v === 'string' && v.length <= max;
 const color = (v: unknown) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
@@ -32,6 +32,7 @@ export function parseBoard(raw: string): Board {
         (text(value, 200) || typeof value === 'boolean' || typeof value === 'number' && Number.isFinite(value))), 'rules profile parameters.');
     }
   }
+  for (const entity of [...b.structures, ...b.markers]) assert(entity.symbol === undefined || (text(entity.symbol, 16) && entity.symbol.trim().length > 0 && Array.from(entity.symbol).length <= MAX_SYMBOL_LENGTH), 'symbol (1–2 characters).');
   for (const s of b.structures) {
     assert(kinds.includes(s.type) && number(s.x, 0, b.width) && number(s.y, 0, b.depth) && number(s.floors, 1, 12, true) && number(s.height, 0.25, 36) && number(s.opacity, 0.1, 1) && (s.color === undefined || color(s.color)), 'structure properties.');
     assert(s.type !== 'building' || s.height === s.floors * 3, 'building height must equal floors × 3 inches.');

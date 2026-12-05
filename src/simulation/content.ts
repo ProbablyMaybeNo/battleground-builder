@@ -10,6 +10,7 @@ export const GAME_LIBRARY_SCHEMA = 'nexus.game_library' as const;
 export const GAME_LIBRARY_VERSION = 1 as const;
 export const MAX_CONTENT_ENTRIES = 10_000 as const;
 export const MAX_TEAM_UNITS = 10_000 as const;
+export const MAX_UNIT_NUMBER = 99 as const;
 
 export interface StatDefinition {
  id: string;
@@ -104,6 +105,8 @@ export interface TeamUnit {
  profileId: string;
  quantity: number;
  squadId?: string;
+ /** Roster number (1–99) of this entry's first model. Unset means automatic; see rosterIdentity.ts. */
+ number?: number;
 }
 
 export interface Team {
@@ -113,6 +116,8 @@ export interface Team {
  factionId?: string;
  pointLimit?: number;
  squads?: SquadDefinition[];
+ /** Roster colour (six digit hex). Unset means the preset swatch for the roster's position. */
+ color?: string;
 }
 
 export interface ContentDocument {
@@ -533,6 +538,8 @@ function parseTeam(value: unknown, path: string, seen: Set<string>, profiles: Ma
    return squad;
   });
  }
+ const color = object.color === undefined ? undefined : parseColor(object.color, `${path}.color`);
+ const numbers = new Set<number>();
  let totalQuantity = 0;
  const units = arrayAt(object.units, `${path}.units`).map((unit, index) => {
   const memberPath = `${path}.units[${index}]`;
@@ -545,9 +552,15 @@ function parseTeam(value: unknown, path: string, seen: Set<string>, profiles: Ma
   if (totalQuantity > MAX_TEAM_UNITS) fail('invalid_value', `${path}.units`, `total quantity cannot exceed ${MAX_TEAM_UNITS}`);
   const squadId = memberObject.squadId === undefined ? undefined : requiredString(memberObject.squadId, `${memberPath}.squadId`);
   if (squadId !== undefined && !squadMap.has(squadId)) fail('invalid_reference', `${memberPath}.squadId`, `references missing squad "${squadId}" in this team`);
-  return {profileId, quantity, ...(squadId === undefined ? {} : {squadId})};
+  const number = memberObject.number === undefined ? undefined : integerAtLeast(memberObject.number, 1, `${memberPath}.number`);
+  if (number !== undefined) {
+   if (number > MAX_UNIT_NUMBER) fail('invalid_range', `${memberPath}.number`, `must be between 1 and ${MAX_UNIT_NUMBER}`);
+   if (numbers.has(number)) fail('invalid_value', `${memberPath}.number`, `unit number ${number} is already used in this roster`);
+   numbers.add(number);
+  }
+  return {profileId, quantity, ...(squadId === undefined ? {} : {squadId}), ...(number === undefined ? {} : {number})};
  });
- return {id, name, units, ...(factionId === undefined ? {} : {factionId}), ...(pointLimit === undefined ? {} : {pointLimit}), ...(squads === undefined ? {} : {squads})};
+ return {id, name, units, ...(factionId === undefined ? {} : {factionId}), ...(pointLimit === undefined ? {} : {pointLimit}), ...(squads === undefined ? {} : {squads}), ...(color === undefined ? {} : {color})};
 }
 
 /** Return a new, empty library ready for custom game content. */

@@ -62,7 +62,9 @@ test('the 2f60b4d profile restores, round-trips and loads in every workspace',as
 
  // Library: stored entries and the installed rules pack.
  await page.getByRole('tab',{name:'Library',exact:true}).click();
+ await page.getByRole('group',{name:'Stats in this library'}).getByRole('button',{name:'Health',exact:true}).click();
  await expect(page.getByRole('button',{name:'Edit Health',exact:true})).toBeVisible();
+ await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:'Game system',exact:true}).click();
  await page.locator('summary').filter({hasText:'Game systems'}).click();
  await expect(page.locator('.side-panel').getByText(/Settlements · r\d+/).first()).toBeVisible();
 

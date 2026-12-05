@@ -24,7 +24,7 @@ test('leaves the workspace interactive and closes from its own controls',async({
  await page.goto('/');
  await openFieldGuide(page);
  await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
- await expect(page.locator('.side-panel .panel-content')).toBeVisible();
+ await expect(page.locator('.side-panel :is(.panel-content, .lib-body)')).toBeVisible();
  await expect(page.locator(GUIDE_DIALOG)).toBeVisible();
  await page.getByRole('button',{name:'Close Field guide',exact:true}).click();
  await expect(page.locator(GUIDE_DIALOG)).toHaveCount(0);

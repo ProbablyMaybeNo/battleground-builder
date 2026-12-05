@@ -1,272 +1,212 @@
-import FormError from './FormError';
+/** The Library workspace: build-order navigation, a searchable list, and a detail pane that reads and edits in place. */
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Copy, Download, Pencil, Plus, Save, Trash2, Upload, X } from 'lucide-react';
+import AccountSaveAction from '../account/AccountSaveAction';
 import SavedItemsList from '../account/SavedItemsList';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Copy, Download, Pencil, Plus, Save, Trash2, Upload } from 'lucide-react';
-import { Action, NumberField, TextField } from './Controls';
-import { EquipmentEditor, UnitLoadoutEditor } from './EquipmentEditor';
-import AuthoringDialog from './AuthoringDialog';
-import {
-  downloadContent,
-  createEmptyContent,
-  parseContentJSON,
-  readContent,
-  saveContent,
-  type ContentDocument,
-  type StatDefinition,
-  type Team,
-  type UnitProfile,
-} from '../simulation/contentStorage';
-import { rosterSummary, type EquipmentDefinition, type FactionDefinition } from '../simulation/content';
-import { addTestLibrary, addTestBoard } from '../simulation/testContent';
+import type { SavedItem, SavedItemType } from '../account/cloudSaves';
+import { accountConfigured } from '../account/supabase';
+import { useEntitlement } from '../account/subscription';
+import { createEmptyContent, downloadContent, parseContentJSON, readContent, type ContentDocument } from '../simulation/contentStorage';
 import { referenceMechanics, type Mechanic } from '../simulation/mechanics';
 import { readRecords, saveRecord } from '../simulation/storage';
-import { useEditor } from '../state/editor';
+import { addTestBoard, addTestLibrary } from '../simulation/testContent';
+import type { EquipmentDefinition, FactionDefinition, StatDefinition, Team, UnitProfile } from '../simulation/content';
+import { rosterColor } from '../simulation/rosterIdentity';
 import { useBattle } from '../state/battle';
-import AccountSaveAction from '../account/AccountSaveAction';
-import type {SavedItem} from '../account/cloudSaves';
-import { PackInstaller, RulesPackSections } from './RulesPackSections';
+import { useEditor } from '../state/editor';
+import { holdForLeave, setLeaveGuard } from '../state/leaveGuard';
+import { useLibraryNav, type LibraryCategory } from '../state/libraryNav';
+import { readPref, writePref } from '../state/uiPrefs';
+import { Button, Dialog, Field, InlineMessage, ListRow, Panel, Switch } from './components';
+import { goToWorkspace, workspaceHotkey } from './shell/navigate';
+import { BUILD_ORDER, CATEGORY_NAMES, Checklist } from './library/Checklist';
+import { contentRevision, contentSince, pendingContent, queueDraftSave } from './library/contentDraft';
+import { DetailView } from './library/DetailView';
+import { duplicateEntry, newEntry, removeEntry, rowMeta } from './library/entries';
+import { EquipmentForm } from './library/EquipmentForm';
+import { IssuesContext } from './library/fields';
+import GameSystemPage from './library/GameSystemPage';
+import { LibraryMenu } from './library/LibraryMenu';
+import { FactionEditor, StatEditor } from './library/StatFactionEditors';
+import { Summary } from './library/Summary';
+import { TeamForm } from './library/TeamForm';
+import { TEACHING } from './library/teaching';
+import { UnitForm } from './library/UnitForm';
+import { entriesOf, plainError, stripPaths, THING, validateDraft, withEntry, type Entry, type EntryKind } from './library/validation';
 
-type ContentTab = 'stats' | 'factions' | 'units' | 'teams' | 'equipment';
-type BaseShape = 'circle' | 'rectangle';
-type Faction = FactionDefinition;
-type AuthoringUnit = UnitProfile;
-type AuthoringTeam = Team;
-type AuthoringContent = ContentDocument;
+/** `at` is the entry id the editor belongs to in the URL; a new entry has none yet. */
+interface Draft { kind: EntryKind; at: string | null; entry: Entry; original: Entry | null }
 
-const id = (prefix: string) => `${prefix}-${crypto.randomUUID()}`;
-const newStat = (): StatDefinition => ({ id: id('stat'), name: 'New stat', min: 0, max: 10 });
-const newFaction = (): Faction => ({ id: id('faction'), name: 'New faction', color: '#68e8ee' });
-const newUnit = (): AuthoringUnit => ({ id: id('unit'), name: 'New unit profile', stats: {}, baseDiameter: 1, silhouette: 1, color: '#68e8ee', tags: [], slots: {}, loadout: [], baseCost: 0, baseShape: 'circle', facing: 0 });
-const newTeam = (): AuthoringTeam => ({ id: id('team'), name: 'New team', units: [], squads: [] });
-const newEquipment = (): EquipmentDefinition => ({ id: id('equipment'), name: 'New equipment', kind: 'equipment', slot: '', slotCost: 0, cost: 0, requiredTags: [], statModifiers: {}, notes: '' });
-const MAX_TEMPLATE_NAME_LENGTH = 200;
+const searchQueries: Partial<Record<EntryKind, string>> = {};
+const ITEM_TYPE = { stats: 'stat', factions: 'faction', equipment: 'equipment', units: 'unit', teams: 'team' } as const satisfies Record<EntryKind, SavedItemType>;
+const isDirty = (draft: Draft | null) => Boolean(draft && (!draft.original || JSON.stringify(draft.entry) !== JSON.stringify(draft.original)));
 
-function copyName(name: string, existingNames: Iterable<string>): string {
-  const names = new Set(existingNames);
-  const makeCandidate = (suffix: string) => `${name.slice(0, MAX_TEMPLATE_NAME_LENGTH - suffix.length)}${suffix}`;
-  let candidate = makeCandidate(' Copy');
-  let copyNumber = 2;
-  while (names.has(candidate)) {
-    const suffix = ` Copy ${copyNumber}`;
-    candidate = makeCandidate(suffix);
-    copyNumber += 1;
-  }
-  return candidate;
-}
-
-// Drafts live outside the panel so closing the sidebar cannot cancel the final edit.
-// Writes are serialized and always re-check the latest revision before completing.
-let sessionDraft: ContentDocument | null = null;
-let draftRevision = 0;
-let persistedRevision = 0;
-let draftSavePromise: Promise<void> | null = null;
-let draftError = '';
-let activeLibraryCategory = 'Stats';
-export function showLibraryStats(){activeLibraryCategory='Stats';}
-const libraryUiState: { search: string; collapsed: Record<string, boolean>; queries: Record<string, string> } = { search: '', collapsed: {}, queries: {} };
-
-function queueDraftSave(value: ContentDocument): Promise<void> {
-  sessionDraft = structuredClone(value);
-  draftRevision += 1;
-  draftError = '';
-  if (!draftSavePromise) {
-    draftSavePromise = (async () => {
-      while (persistedRevision < draftRevision && sessionDraft) {
-        const revision = draftRevision;
-        const target = structuredClone(sessionDraft);
-        try { await saveContent(target); }
-        catch (reason) {
-          draftError = (reason as Error).message;
-          // If a newer edit arrived while this write was failing, try that latest draft once.
-          if (revision !== draftRevision) continue;
-          throw reason;
-        }
-        persistedRevision = revision;
-      }
-    })().finally(() => { draftSavePromise = null; });
-  }
-  return draftSavePromise;
-}
+/** Used by Mechanics when it sends the user here to create a stat. */
+export function showLibraryStats(mechanicName = '') { useLibraryNav.setState({ category: 'stats', entryId: null, returnMechanic: mechanicName, replace: false }); }
 
 export default function ContentPanel() {
   const battleActive = useBattle(state => state.active);
-  const [content, setContent] = useState<AuthoringContent>(() => createEmptyContent() as AuthoringContent);
-  const contentRef=useRef(content);contentRef.current=content;
-  const [selected, setSelected] = useState<Record<ContentTab, string>>({ stats: '', factions: '', units: '', teams: '', equipment: '' });
-  const [busy, setBusy] = useState(true);
-  const [unsaved, setUnsaved] = useState(() => Boolean(sessionDraft && persistedRevision < draftRevision));
+  const location = useLibraryNav(state => state.category), entryId = useLibraryNav(state => state.entryId), returnMechanic = useLibraryNav(state => state.returnMechanic);
+  const category: LibraryCategory = location ?? 'stats';
+  const kind = category === 'game-system' ? null : category;
+  const [content, setContent] = useState<ContentDocument>(() => createEmptyContent());
+  const contentRef = useRef(content); contentRef.current = content;
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const [error, setError] = useState(draftError);
-  const [saveAttempt,setSaveAttempt]=useState(0);
-  const [editing, setEditing] = useState<{ kind: ContentTab; id: string; isNew: boolean; draft: any } | null>(null);
-  const [closedDrafts, setClosedDrafts] = useState<Record<string, any>>({});
-  const [category, setCategory] = useState(activeLibraryCategory);
-  const [librarySearch, setLibrarySearch] = useState(libraryUiState.search);
+  const [error, setError] = useState('');
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [pending, setPending] = useState<{ proceed: () => void } | null>(null);
+  const [deleting, setDeleting] = useState<{ kind: EntryKind; entry: Entry } | null>(null);
+  const [query, setQuery] = useState(kind ? searchQueries[kind] ?? '' : '');
+  const [advanced, setAdvanced] = useState(() => readPref('advanced'));
+  const [checklistHidden, setChecklistHidden] = useState(() => readPref('library-checklist'));
+  const [showSaved, setShowSaved] = useState(false);
+  const entitlement = useEntitlement();
   const importInput = useRef<HTMLInputElement>(null);
-  const mounted = useRef(false);
+  const root = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    mounted.current = true;
-    return () => { mounted.current = false; };
-  }, []);
+  const active = draft && draft.kind === kind && draft.at === entryId ? draft : null;
+  const dirty = isDirty(active);
+  const dirtyRef = useRef(dirty); dirtyRef.current = dirty;
+  const entries = kind ? entriesOf(content, kind) : [];
+  const selected = kind && entryId ? entries.find(entry => entry.id === entryId) ?? null : null;
+  const issues = active ? validateDraft(content, active.kind, active.entry) : [];
 
-  useEffect(()=>{
-    const restore=(event:Event)=>{
-      const item=(event as CustomEvent<SavedItem>).detail;
-      const kindByType={stat:'stats',faction:'factions',unit:'units',team:'teams',equipment:'equipment'} as const;
-      const kind=kindByType[item?.itemType as keyof typeof kindByType];
-      if(!kind||!item.payload||Array.isArray(item.payload))return;
-      const entry=item.payload as {id?:string;name?:string};
-      if(typeof entry.id!=='string'||typeof entry.name!=='string')return;
-      const key={stats:'stats',factions:'factions',units:'profiles',teams:'teams',equipment:'equipment'}[kind] as 'stats'|'factions'|'profiles'|'teams'|'equipment';
-      const current=contentRef.current,next={...structuredClone(current),[key]:[...(current[key] as unknown[]??[]).filter(value=>(value as {id?:string}).id!==entry.id),entry]} as AuthoringContent;
-      try{parseContentJSON(JSON.stringify(next));sessionDraft=next;setUnsaved(true);void queueDraftSave(next);contentRef.current=next;setContent(next);select(kind as ContentTab,entry.id);setCategory(({stats:'Stats',factions:'Factions',units:'Units',teams:'Teams',equipment:'Equipment'} as const)[kind]);setMessage(`Loaded ${item.name} into this session’s library.`);}
-      catch(reason){setError((reason as Error).message);}
-    };
-    window.addEventListener('bgb:restore-account-item',restore);
-    return()=>window.removeEventListener('bgb:restore-account-item',restore);
-  },[]);
-
-  useEffect(() => {
-    let active = true;
-    const loadRevision = draftRevision;
-    readContent().then(value => {
-      if (!active) return;
-      // A draft may have been edited while the read was in flight. It wins over the stale database read.
-      const loaded = sessionDraft && draftRevision >= loadRevision ? structuredClone(sessionDraft) : value;
-      setContent(loaded as AuthoringContent);
-      setUnsaved(Boolean(sessionDraft && persistedRevision < draftRevision));
-      const authored = loaded as AuthoringContent;
-      setSelected({ stats: authored.stats[0]?.id ?? '', factions: authored.factions?.[0]?.id ?? '', units: authored.profiles[0]?.id ?? '', teams: authored.teams[0]?.id ?? '', equipment: authored.equipment?.[0]?.id ?? '' });
-    }).catch(reason => { if (active) setError((reason as Error).message); }).finally(() => { if (active) setBusy(false); });
-    return () => { active = false; };
-  }, []);
-
-  const persistDraft = (next: ContentDocument) => {
-    setUnsaved(true);
-    setError('');
-    void queueDraftSave(next).then(() => {
-      if (mounted.current) {
-        setError('');
-        if (persistedRevision === draftRevision) setUnsaved(false);
-      }
-    }).catch(reason => { if (mounted.current) setError((reason as Error).message); });
+  const focusSoon = (selector: string) => requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(selector)?.focus());
+  /** Every move inside the Library goes through here, so unsaved changes are asked about first. */
+  const go = (next: LibraryCategory, id: string | null = null, after?: () => void) => {
+    const run = () => { setDraft(null); setError(''); setMessage(''); useLibraryNav.getState().show(next, id); after?.(); };
+    if (!holdForLeave(run)) run();
   };
+  const whenClean = (run: () => void) => { const proceed = () => { setDraft(null); run(); }; if (!holdForLeave(proceed)) run(); };
 
-  const select = (kind: ContentTab, value: string) => setSelected(current => ({ ...current, [kind]: value }));
-  const save = async (next: AuthoringContent = content, success = 'Added to this session’s library. Subscribe to save it online.') => {
-    setSaveAttempt(value=>value+1);
+  useEffect(() => setLeaveGuard(proceed => {
+    if (!dirtyRef.current) return false;
+    setPending({ proceed });
+    return true;
+  }), []);
+  useEffect(() => {
+    setDraft(current => current && current.kind === kind && current.at === entryId ? current : null);
+    setQuery(kind ? searchQueries[kind] ?? '' : '');
+  }, [kind, entryId]);
+  // An unknown or deleted id falls back to the category list.
+  useEffect(() => { if (!loading && !loadError && kind && entryId && !selected) useLibraryNav.getState().show(kind, null, true); }, [loading, loadError, kind, entryId, selected]);
+
+  useEffect(() => {
+    let live = true;
+    const revision = contentRevision();
+    const queued = pendingContent();
+    readContent().then(value => {
+      if (!live) return;
+      // A write made while this read was in flight wins over the stale database read.
+      const next = queued ?? contentSince(revision) ?? value;
+      contentRef.current = next; setContent(next); setLoading(false);
+    }).catch(reason => { if (live) { setLoadError(stripPaths((reason as Error).message)); setLoading(false); } });
+    return () => { live = false; };
+  }, []);
+
+  const persist = async (next: ContentDocument, success: string): Promise<boolean> => {
     setBusy(true); setError(''); setMessage('');
     try {
-      parseContentJSON(JSON.stringify(next));
-      await queueDraftSave(next);
-      setContent(structuredClone(next)); setUnsaved(false); setMessage(success);
-    }
-    catch (reason) { setError((reason as Error).message); return false; }
+      const checked = parseContentJSON(JSON.stringify(next));
+      await queueDraftSave(checked);
+      contentRef.current = checked; setContent(checked); setMessage(success);
+      return true;
+    } catch (reason) { setError(plainError(reason, next)); return false; }
     finally { setBusy(false); }
-    return true;
   };
-  const add = (kind: ContentTab) => {
-    const entry = kind === 'stats' ? newStat() : kind === 'factions' ? newFaction() : kind === 'units' ? { ...newUnit(), stats: Object.fromEntries(content.stats.map(stat => [stat.id, stat.min])) } : kind === 'teams' ? newTeam() : newEquipment();
-    const draftKey = `new:${kind}`;
-    const draft = closedDrafts[draftKey] ?? entry;
-    setEditing({ kind, id: draft.id, isNew: true, draft });
-    setError(''); setMessage('');
-  };
-  const openEditor = (kind: ContentTab, entryId: string) => {
-    const source = kind === 'stats' ? content.stats.find(entry => entry.id === entryId) : kind === 'factions' ? (content.factions ?? []).find(entry => entry.id === entryId) : kind === 'units' ? content.profiles.find(entry => entry.id === entryId) : kind === 'teams' ? content.teams.find(entry => entry.id === entryId) : (content.equipment ?? []).find(entry => entry.id === entryId);
-    if (source) { select(kind, entryId); setEditing({ kind, id: entryId, isNew: false, draft: closedDrafts[`${kind}:${entryId}`] ?? structuredClone(source) }); }
-  };
-  const updateEditing = (patch: any) => setEditing(current => current ? { ...current, draft: { ...current.draft, ...patch } } : current);
-  const saveEditing = async () => {
-    if (!editing) return;
-    const entry = editing.draft;
-    let next = content;
-    if (editing.kind === 'stats') next = { ...content, stats: editing.isNew ? [...content.stats, entry] : content.stats.map(item => item.id === entry.id ? entry : item), profiles: editing.isNew ? content.profiles.map(profile => ({ ...profile, stats: { ...profile.stats, [entry.id]: entry.min } })) : content.profiles };
-    else if (editing.kind === 'factions') next = { ...content, factions: editing.isNew ? [...(content.factions ?? []), entry] : (content.factions ?? []).map(item => item.id === entry.id ? entry : item) };
-    else if (editing.kind === 'units') next = { ...content, profiles: editing.isNew ? [...content.profiles, entry] : content.profiles.map(item => item.id === entry.id ? entry : item) };
-    else if (editing.kind === 'teams') next = { ...content, teams: editing.isNew ? [...content.teams, entry] : content.teams.map(item => item.id === entry.id ? entry : item) };
-    else next = { ...content, equipment: editing.isNew ? [...(content.equipment ?? []), entry] : (content.equipment ?? []).map(item => item.id === entry.id ? entry : item) };
-    const saved = await save(next);
-    if (saved) { select(editing.kind, entry.id); setClosedDrafts(current => { const next = { ...current }; delete next[editing.isNew ? `new:${editing.kind}` : `${editing.kind}:${editing.id}`]; return next; }); setEditing(null); }
-  };
-  const remove = (kind: ContentTab, entryId: string) => {
-    let next = content;
-    if (kind === 'stats') {
-      const usedByCheck = content.equipment?.some(item => {
-        const check=item.weapon?.check;
-        return check?.bindings?.some(binding=>binding.statId===entryId)||check?.advanced?.rules?.some(rule=>
-          rule.conditions.some(condition=>(condition.source==='actor'||condition.source==='target')&&condition.key===entryId)||
-          rule.costs.some(cost=>cost.key===entryId)||rule.effects.some(effect=>effect.operation!=='status'&&effect.key===entryId));
-      });
-      if (content.profiles.some(profile => Object.prototype.hasOwnProperty.call(profile.stats, entryId)) || content.equipment?.some(item => Object.prototype.hasOwnProperty.call(item.statModifiers, entryId)) || usedByCheck) { setError('This stat is used by a profile, equipment item, or weapon check. Remove those references first.'); return; }
-      next = { ...content, stats: content.stats.filter(entry => entry.id !== entryId) };
-    } else if (kind === 'factions') {
-      if (content.profiles.some(profile => profile.factionId === entryId) || content.teams.some(team => team.factionId === entryId)) { setError('This faction is used by a unit or team. Remove those references first.'); return; }
-      next = { ...content, factions: (content.factions ?? []).filter(entry => entry.id !== entryId) };
-    } else if (kind === 'units') {
-      if (content.teams.some(team => team.units.some(member => member.profileId === entryId))) { setError('This unit profile is used by a team. Remove it from the team first.'); return; }
-      next = { ...content, profiles: content.profiles.filter(entry => entry.id !== entryId) };
-    } else if (kind === 'teams') next = { ...content, teams: content.teams.filter(entry => entry.id !== entryId) };
-    else {
-      if (content.profiles.some(profile => profile.loadout?.some(entry => entry.equipmentId === entryId))) { setError('This equipment is used by a unit profile. Remove it from the loadout first.'); return; }
-      next = { ...content, equipment: (content.equipment ?? []).filter(entry => entry.id !== entryId) };
-    }
-    const collection = kind === 'stats' ? next.stats : kind === 'factions' ? (next.factions ?? []) : kind === 'units' ? next.profiles : kind === 'teams' ? next.teams : (next.equipment ?? []);
-    setContent(next); persistDraft(next); select(kind, collection[0]?.id ?? ''); setMessage('Template removed.');
-  };
-  const duplicate = (kind: Exclude<ContentTab, 'stats' | 'factions'>) => {
-    if (busy) return;
-    if (kind === 'units') {
-      const source = content.profiles.find(entry => entry.id === selected.units);
-      if (!source) return;
-      const clone = structuredClone(source);
-      clone.id = id('unit');
-      clone.name = copyName(source.name, content.profiles.map(entry => entry.name));
-      const next = { ...content, profiles: [...content.profiles, clone] };
-      setContent(next); persistDraft(next); select(kind, clone.id); setEditing({ kind, id: clone.id, isNew: false, draft: clone }); setMessage('Unit template duplicated.');
+
+  const startNew = (next: EntryKind) => go(next, null, () => setDraft({ kind: next, at: null, entry: newEntry(contentRef.current, next), original: null }));
+  const startEdit = (entry: Entry) => { if (!kind) return; setError(''); setMessage(''); setDraft({ kind, at: entry.id, entry: structuredClone(entry), original: structuredClone(entry) }); focusSoon('[data-field="name"]'); };
+  const change = (patch: object) => setDraft(current => current ? { ...current, entry: { ...current.entry, ...patch } as Entry } : current);
+  const cancel = () => { const wasNew = !active?.original; setDraft(null); setError(''); focusSoon(wasNew ? '.lib-new' : '.lib-edit'); };
+
+  /** `leaving` is set when the save answers the prompt: the pending navigation decides where to go next. */
+  const save = async (leaving?: () => void) => {
+    if (!active) return;
+    const problems = validateDraft(contentRef.current, active.kind, active.entry);
+    if (problems.length) {
+      setError('');
+      const first = problems.find(issue => issue.key)?.key;
+      focusSoon(first ? `[data-field="${CSS.escape(first)}"]` : '.lib-footer-problems');
       return;
     }
-    if (kind === 'teams') {
-      const source = content.teams.find(entry => entry.id === selected.teams);
-      if (!source) return;
-      const clone = structuredClone(source) as AuthoringTeam;
-      clone.id = id('team');
-      clone.name = copyName(source.name, content.teams.map(entry => entry.name));
-      const squadIdMap = new Map((clone.squads ?? []).map(squad => [squad.id, id('squad')]));
-      clone.squads = clone.squads?.map(squad => ({ ...squad, id: squadIdMap.get(squad.id) ?? id('squad') }));
-      clone.units = clone.units.map(member => ({ ...member, squadId: member.squadId ? squadIdMap.get(member.squadId) : undefined }));
-      const next = { ...content, teams: [...content.teams, clone] };
-      setContent(next); persistDraft(next); select(kind, clone.id); setEditing({ kind, id: clone.id, isNew: false, draft: clone }); setMessage('Team template duplicated.');
-      return;
-    }
-    const source = (content.equipment ?? []).find(entry => entry.id === selected.equipment);
-    if (!source) return;
-    const clone = structuredClone(source);
-    clone.id = id('equipment');
-    clone.name = copyName(source.name, (content.equipment ?? []).map(entry => entry.name));
-    const next = { ...content, equipment: [...(content.equipment ?? []), clone] };
-    setContent(next); persistDraft(next); select(kind, clone.id); setEditing({ kind, id: clone.id, isNew: false, draft: clone }); setMessage('Equipment template duplicated.');
+    const entry = structuredClone(active.entry);
+    if (!await persist(withEntry(contentRef.current, active.kind, entry), `${entry.name} saved in this browser.`)) return;
+    dirtyRef.current = false;
+    setDraft(null);
+    if (leaving) { leaving(); return; }
+    useLibraryNav.getState().show(active.kind, entry.id);
+    focusSoon('.lib-edit');
   };
+  const duplicate = async (entry: Entry) => {
+    if (!kind || busy) return;
+    const { next, copy } = duplicateEntry(contentRef.current, kind, entry);
+    if (!await persist(next, `${copy.name} created.`)) return;
+    useLibraryNav.getState().show(kind, copy.id);
+    setDraft({ kind, at: copy.id, entry: structuredClone(copy), original: structuredClone(copy) });
+    focusSoon('[data-field="name"]');
+  };
+  const askDelete = (entry: Entry) => {
+    if (!kind) return;
+    const plan = removeEntry(contentRef.current, kind, entry.id);
+    if ('reason' in plan) { setMessage(''); setError(plan.reason); return; }
+    setDeleting({ kind, entry });
+  };
+  const confirmDelete = async () => {
+    if (!deleting) return;
+    const { kind: from, entry } = deleting;
+    setDeleting(null);
+    const plan = removeEntry(contentRef.current, from, entry.id);
+    if ('reason' in plan) { setError(plan.reason); return; }
+    if (await persist(plan.next, `${entry.name} deleted.`)) { useLibraryNav.getState().show(from, null, true); focusSoon('.lib-new'); }
+  };
+
+  useEffect(() => {
+    const restore = (event: Event) => {
+      const item = (event as CustomEvent<SavedItem>).detail;
+      const kinds = { stat: 'stats', faction: 'factions', unit: 'units', team: 'teams', equipment: 'equipment' } as const;
+      const from = kinds[item?.itemType as keyof typeof kinds];
+      if (!item || Array.isArray(item.payload) || !item.payload) return;
+      if (item.itemType === 'content_library') {
+        whenClean(() => { void persist(item.payload as unknown as ContentDocument, `Loaded ${item.name} into this browser’s library.`); });
+        return;
+      }
+      if (!from) return;
+      const entry = item.payload as unknown as Entry;
+      if (typeof entry.id !== 'string' || typeof entry.name !== 'string') return;
+      whenClean(() => { void persist(withEntry(contentRef.current, from, entry), `Loaded ${item.name} into this browser’s library.`).then(ok => { if (ok) useLibraryNav.getState().show(from, entry.id); }); });
+    };
+    window.addEventListener('bgb:restore-account-item', restore);
+    return () => window.removeEventListener('bgb:restore-account-item', restore);
+  }, []);
 
   const importFile = async (file: File) => {
     setBusy(true); setError(''); setMessage('');
+    let raw = '';
     try {
-      const imported = parseContentJSON(await file.text());
+      raw = await file.text();
+      const imported = parseContentJSON(raw);
       await queueDraftSave(imported);
-      const authored = imported as AuthoringContent;
-      setContent(authored); setUnsaved(false); setSelected({ stats: authored.stats[0]?.id ?? '', factions: authored.factions?.[0]?.id ?? '', units: authored.profiles[0]?.id ?? '', teams: authored.teams[0]?.id ?? '', equipment: authored.equipment?.[0]?.id ?? '' });
-      setMessage('Validated and imported content library.');
-    } catch (reason) { setError((reason as Error).message); }
-    finally { setBusy(false); if (importInput.current) importInput.current.value = ''; }
+      contentRef.current = imported; setContent(imported); setDraft(null); setMessage('Library file checked and imported.');
+      if (kind) useLibraryNav.getState().show(kind, null, true);
+    } catch (reason) {
+      let source = contentRef.current;
+      try { source = { ...createEmptyContent(), ...JSON.parse(raw) as ContentDocument }; } catch { /* not JSON: the message already says so */ }
+      let text: string;
+      try { text = plainError(reason, source); } catch { text = stripPaths((reason as Error).message); }
+      setError(`Import failed. ${text}`);
+    } finally { setBusy(false); if (importInput.current) importInput.current.value = ''; }
   };
 
   const addExamples = async () => {
     setBusy(true); setError(''); setMessage('');
     try {
-      const next = addTestLibrary(content);
+      const next = addTestLibrary(contentRef.current);
       await queueDraftSave(next);
-      setContent(next); setUnsaved(false);
+      contentRef.current = next; setContent(next);
       const saved = await readRecords<Mechanic>('mechanics');
       for (const mechanic of referenceMechanics()) {
         if (!saved.some(item => item.id === mechanic.id)) await saveRecord('mechanics', mechanic);
@@ -276,101 +216,153 @@ export default function ContentPanel() {
       if (JSON.stringify(board) !== JSON.stringify(editor.board) && !editor.commit(() => board, 'Test board examples added. Undo available.')) {
         throw Error(`Library and checks added. Board examples could not be saved: ${useEditor.getState().notice}`);
       }
-      setMessage('Test content ready: Team Alpha, Team Bravo, library entries, checks and board objects.');
-    } catch (reason) { setError((reason as Error).message); }
+      setMessage('Example content ready: Team Alpha, Team Bravo, library entries, checks and board objects.');
+    } catch (reason) { setError(plainError(reason, contentRef.current)); }
     finally { setBusy(false); }
   };
-  const equipment = content.equipment ?? [];
-  return <>
-    {sessionStorage.getItem('bgb:return-to-mechanic')==='1'&&<div className="mechanic-return"><p className="hint">Your unfinished mechanic is ready to resume after you create a stat.</p><Action onClick={()=>useEditor.getState().setWorkspace('mechanics')}>Return to mechanic draft</Action></div>}
-    <PackInstaller/>
-    <RulesPackSections area="library"/>
-    <TextField label="Search library" value={librarySearch} onChange={value => { libraryUiState.search = value; libraryUiState.queries[category] = value; setLibrarySearch(value); }} />
-    <nav className="library-categories" aria-label="Library categories">{[['Units', content.profiles.length], ['Teams', content.teams.length], ['Equipment', equipment.length], ['Stats', content.stats.length], ['Factions', (content.factions ?? []).length]].map(([name, count]) => <button type="button" key={name} aria-pressed={category === name} onClick={() => { activeLibraryCategory = String(name); setCategory(String(name)); const query = libraryUiState.queries[String(name)] ?? ''; setLibrarySearch(query); libraryUiState.search = query; }}>{name} <small>{count}</small></button>)}</nav>
-    <div className="content-overview" aria-label="Content library overview">
-      <LibrarySection hidden={category !== "Stats"} label="Stats" filterText={librarySearch} entries={content.stats} selected={selected.stats} busy={busy} onAdd={() => add('stats')} onSelect={value => select('stats', value)} onEdit={value => openEditor('stats', value)} onRemove={value => remove('stats', value)} renderDetails={entry => <div className="property-line"><span>Allowed range</span><b>{entry.min} to {entry.max}</b></div>} />
-      <LibrarySection hidden={category !== "Factions"} label="Factions" filterText={librarySearch} entries={content.factions ?? []} selected={selected.factions} busy={busy} onAdd={() => add('factions')} onSelect={value => select('factions', value)} onEdit={value => openEditor('factions', value)} onRemove={value => remove('factions', value)} renderDetails={entry => <div className="property-line"><span>Faction color</span><b style={{ color: entry.color }}>{entry.color}</b></div>} />
-      <LibrarySection hidden={category !== "Units"} label="Units" filterText={librarySearch} entries={content.profiles} selected={selected.units} busy={busy} onAdd={() => add('units')} onSelect={value => select('units', value)} onEdit={value => openEditor('units', value)} onRemove={value => remove('units', value)} onDuplicate={() => duplicate('units')} renderDetails={entry => <><div className="property-line"><span>Base cost</span><b>{entry.baseCost ?? 0} pts</b></div>{content.stats.map(stat => <div className="property-line" key={stat.id}><span>{stat.name}</span><b>{entry.stats[stat.id] ?? stat.min}</b></div>)}</>} />
-      <LibrarySection hidden={category !== "Teams"} label="Teams" filterText={librarySearch} entries={content.teams} selected={selected.teams} busy={busy} onAdd={() => add('teams')} onSelect={value => select('teams', value)} onEdit={value => openEditor('teams', value)} onRemove={value => remove('teams', value)} onDuplicate={() => duplicate('teams')} renderDetails={entry => <><div className="property-line"><span>Roster entries</span><b>{entry.units.length}</b></div>{entry.units.map((member: any, index: number) => <div className="property-line" key={`${member.profileId}-${index}`}><span>{content.profiles.find(profile => profile.id === member.profileId)?.name ?? 'Unknown profile'}</span><b>×{member.quantity}</b></div>)}</>} />
-      <LibrarySection hidden={category !== "Equipment"} label="Equipment" filterText={librarySearch} entries={equipment} selected={selected.equipment} busy={busy} onAdd={() => add('equipment')} onSelect={value => select('equipment', value)} onEdit={value => openEditor('equipment', value)} onRemove={value => remove('equipment', value)} onDuplicate={() => duplicate('equipment')} renderDetails={entry => <><div className="property-line"><span>Type</span><b>{entry.kind}</b></div>{Object.entries(entry.statModifiers ?? {}).map(([statId, value]) => <div className="property-line" key={statId}><span>{content.stats.find(stat => stat.id === statId)?.name ?? statId}</span><b>{Number(value) >= 0 ? '+' : ''}{String(value)}</b></div>)}</>} />
-    </div>
-    <details className="library-files"><summary>Library files</summary>
-    <div className="button-pair">
-      <Action disabled={busy} onClick={() => save()}><Save size={14} />Keep library in session</Action>
-      <AccountSaveAction itemType="content_library" name="Content library" payload={content as unknown as Record<string,unknown>} label="Save library to account" />
-      <Action disabled={busy} onClick={() => { try { downloadContent(content); setMessage('Content library exported.'); setError(''); } catch (reason) { setError((reason as Error).message); } }}><Download size={14} />Export JSON</Action>
-    </div>
-    <Action className="full" disabled={busy} onClick={() => importInput.current?.click()}><Upload size={14} />Import JSON</Action>
-    <input ref={importInput} className="sr-only" type="file" accept="application/json,.json" aria-label="Import content JSON" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
-    </details>
-    <details><summary>Test content</summary>
-      <p className="hint">Two teams, library examples, saved checks and board objects. Adds missing examples; keeps existing content.</p>
-      <Action disabled={busy || battleActive} onClick={() => void addExamples()}>Add test content</Action>
-      {battleActive && <p className="hint">Return to board editing to add examples.</p>}
-    </details>
-    {editing && <AuthoringDialog compact={editing.kind === 'stats' || editing.kind === 'factions'} title={`${editing.isNew ? 'New' : 'Edit'} ${editing.kind === 'stats' ? 'Stat' : editing.kind === 'factions' ? 'Faction' : editing.kind === 'units' ? 'Unit' : editing.kind === 'teams' ? 'Team' : 'Equipment'}`} onClose={() => { setClosedDrafts(current => ({ ...current, [editing.isNew ? `new:${editing.kind}` : `${editing.kind}:${editing.id}`]: editing.draft })); setEditing(null); }}><div className="authoring-form">{editing.kind === 'stats' && <StatsEditor showList={false} stats={content.stats} selected={editing.id} stat={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onChange={updateEditing} />}{editing.kind === 'factions' && <FactionsEditor showList={false} factions={content.factions ?? []} selected={editing.id} faction={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onChange={updateEditing} />}{editing.kind === 'units' && <UnitsEditor showList={false} content={{ ...content, profiles: editing.isNew ? [...content.profiles, editing.draft] : content.profiles.map(item => item.id === editing.id ? editing.draft : item) }} units={content.profiles} factions={content.factions ?? []} equipment={equipment} stats={content.stats} selected={editing.id} unit={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onDuplicate={() => {}} onChange={updateEditing} />}{editing.kind === 'teams' && <TeamsEditor showList={false} content={{ ...content, teams: editing.isNew ? [...content.teams, editing.draft] : content.teams.map(item => item.id === editing.id ? editing.draft : item) }} factions={content.factions ?? []} teams={content.teams} units={content.profiles} selected={editing.id} team={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onDuplicate={() => {}} onChange={updateEditing} />}{editing.kind === 'equipment' && <EquipmentEditor editorOnly items={equipment} stats={content.stats} selected={editing.id} item={editing.draft} busy={busy} onAdd={() => {}} onSelect={() => {}} onRemove={() => {}} onChange={updateEditing} />}<div className="button-pair"><Action onClick={() => void saveEditing()} disabled={busy}>Save</Action><Action onClick={() => { setClosedDrafts(current => ({ ...current, [editing.isNew ? `new:${editing.kind}` : `${editing.kind}:${editing.id}`]: editing.draft })); setEditing(null); }}>Close</Action><FormError message={error} attempt={saveAttempt}/></div></div></AuthoringDialog>}
-    {unsaved && <p className="hint" role="status">{draftError || error ? 'Changes not saved—fix the highlighted error.' : 'Saving changes locally…'}</p>}
-    {message && <p className="hint" role="status">{message}</p>}
-    {!editing && error && <p className="hazard-note" role="alert">{error}</p>}
-    <p className="hint">Use saved teams in Battle.</p>
-    <SavedItemsList types={{Units:['unit'],Teams:['team'],Equipment:['equipment'],Stats:['stat'],Factions:['faction']}[category] as ('unit'|'team'|'equipment'|'stat'|'faction')[]} title={`Saved ${category.toLowerCase()}`}/>
-    <SavedItemsList types={['content_library']} title="Saved libraries"/>
+  const examples = () => whenClean(() => { void addExamples(); });
+
+  const setAdvancedPref = (value: boolean) => { writePref('advanced', value); setAdvanced(value); };
+  const hideChecklist = (hidden: boolean) => { writePref('library-checklist', hidden); setChecklistHidden(hidden); };
+  const close = () => { goToWorkspace('board'); if (useEditor.getState().workspace === 'board') document.querySelector<HTMLButtonElement>('[data-workspace-tab="board"]')?.focus({ preventScroll: true }); };
+  const blockedExamples = battleActive ? 'Return to board editing to add examples.' : '';
+  const search = query.trim().toLocaleLowerCase();
+  const visible = entries.filter(entry => entry.name.toLocaleLowerCase().includes(search));
+  const thing = kind ? THING[kind] : '';
+  const shown = active?.entry ?? selected;
+  const heading = active ? `${active.original ? 'Edit' : 'New'} ${thing}` : CATEGORY_NAMES[category];
+
+  const status = <>
+    {message && <InlineMessage tone="success">{message}</InlineMessage>}
+    {error && <InlineMessage tone="error">{error}</InlineMessage>}
   </>;
-}
+  const advancedRow = (entry: Entry) => <div className="lib-advanced">
+    <Switch label="Advanced" checked={advanced} onChange={setAdvancedPref} />
+    {advanced && <label className="lib-textarea"><span>Raw data (JSON)</span><textarea aria-label="Raw data (JSON)" readOnly rows={8} value={JSON.stringify(entry, null, 2)} /></label>}
+  </div>;
 
-function LibrarySection({ hidden, label, entries, filterText = '', selected, busy, onAdd, onSelect, onEdit, onRemove, onDuplicate, renderDetails }: { hidden?: boolean; label: string; entries: Array<{ id: string; name: string }>; filterText?: string; selected: string; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onEdit: (id: string) => void; onRemove: (id: string) => void; onDuplicate?: () => void; renderDetails: (entry: any) => ReactNode }) {
-  const visibleEntries = entries.filter(entry => entry.name.toLocaleLowerCase().includes(filterText.trim().toLocaleLowerCase()));
-  const simple = label === 'Stats' || label === 'Factions';
-  const current = visibleEntries.find(entry => entry.id === selected);
-  const summary = (entry: any) => label === 'Stats' ? `${entry.min}–${entry.max}` : label === 'Factions' ? entry.color : label === 'Units' ? `${entry.baseCost ?? 0} pts` : label === 'Teams' ? `${entry.units.reduce((n: number, unit: any) => n + unit.quantity, 0)} models` : entry.kind;
-  return <section hidden={hidden} className="library-section dense-library" aria-labelledby={`library-${label.toLowerCase()}`}>
-    <div className="catalog-head" id={`library-${label.toLowerCase()}`}><h3>{label} <small>{entries.length}</small></h3><button className="icon-button" type="button" data-tone="positive" aria-label={`New ${label === 'Equipment' ? 'equipment' : label.slice(0, -1)}`} title={`Add ${label.toLowerCase()}`} disabled={busy} onClick={onAdd}><Plus size={16} /></button></div>
-    <div className="entity-list" role="group" aria-label={`${label} in this library`}>
-      {visibleEntries.length === 0 && <p className="hint" role="status">{entries.length ? 'No matches. Clear the search to see all items.' : `No ${label.toLowerCase()} yet. Use + to add one.`}</p>}
-      {visibleEntries.map(entry => <div className={`compact-library-row ${entry.id === selected && !simple ? 'active' : ''}`} key={entry.id}>
-        <button className="compact-library-name" type="button" aria-label={entry.name} aria-pressed={simple ? undefined : entry.id === selected} onClick={() => simple ? onEdit(entry.id) : onSelect(entry.id === selected ? '' : entry.id)}>{entry.name}</button>
-        <span className="compact-library-summary">{summary(entry)}</span>
-        <AccountSaveAction compactIconOnly itemType={{Stats:'stat',Factions:'faction',Units:'unit',Teams:'team',Equipment:'equipment'}[label] as 'stat'|'faction'|'unit'|'team'|'equipment'} name={entry.name} payload={entry as unknown as Record<string,unknown>}/>
-        <button className="icon-button" type="button" title={`Edit ${entry.name}`} aria-label={`Edit ${entry.name}`} disabled={busy} onClick={() => onEdit(entry.id)}><Pencil size={15}/></button>
-        <button className="icon-button" type="button" data-tone="negative" title={`Delete ${entry.name}`} aria-label={`Delete ${entry.name}`} disabled={busy} onClick={() => onRemove(entry.id)}><Trash2 size={15}/></button>
-      </div>)}
+  return <aside ref={root} id="workspace-panel-content" aria-label="Game library" className="side-panel panel workspace-content lib"
+    onKeyDown={event => {
+      if (event.key !== 'Escape' || (event.target as HTMLElement).closest('dialog')) return;
+      event.stopPropagation();
+      // A dirty editor asks first. Left alone, this same key press would then cancel the prompt. Asking
+      // before `close` blurs the field also lets the prompt hand focus back to it.
+      if (holdForLeave(close)) event.preventDefault(); else close();
+    }}>
+    <header className="lib-header">
+      <span className="ui-hotkey" aria-hidden="true">{workspaceHotkey.library}</span>
+      <div className="lib-title"><h2>Library</h2><p>{content.name}</p></div>
+      {sessionStorage.getItem('bgb:return-to-mechanic') === '1' && <Button variant="tertiary" className="lib-breadcrumb" onClick={() => goToWorkspace('mechanics')}><ArrowLeft size={16} aria-hidden="true" />Back to mechanic {returnMechanic || 'draft'}</Button>}
+      {checklistHidden && <Button variant="tertiary" onClick={() => hideChecklist(false)}>Show getting started</Button>}
+      <LibraryMenu>{closeMenu => <>
+        <Button disabled={busy || loading} onClick={() => { closeMenu(); whenClean(() => importInput.current?.click()); }}><Upload size={14} aria-hidden="true" />Import</Button>
+        <Button disabled={busy || loading} onClick={() => { closeMenu(); try { downloadContent(contentRef.current); setMessage('Library exported.'); setError(''); } catch (reason) { setError(plainError(reason, contentRef.current)); } }}><Download size={14} aria-hidden="true" />Export</Button>
+        <AccountSaveAction itemType="content_library" name="Content library" payload={content as unknown as Record<string, unknown>} label="Save to account" />
+        <Button disabled={busy || loading} onClick={() => { closeMenu(); void persist(contentRef.current, 'Library saved in this browser.'); }}><Save size={14} aria-hidden="true" />Save in this browser</Button>
+        <Button aria-pressed={showSaved} onClick={() => { closeMenu(); setShowSaved(value => !value); }}>Saved libraries</Button>
+        <Button disabled={busy || loading || battleActive} onClick={() => { closeMenu(); examples(); }}>Add example content</Button>
+        {blockedExamples && <p className="lib-help">{blockedExamples}</p>}
+      </>}</LibraryMenu>
+      <Button variant="tertiary" className="lib-close" aria-label="Close Game library" onClick={close}><X size={18} aria-hidden="true" /></Button>
+      <input ref={importInput} className="sr-only" type="file" tabIndex={-1} accept="application/json,.json" aria-label="Import content JSON" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
+    </header>
+    {showSaved && <div className="lib-saved">
+      {accountConfigured && entitlement.state === 'active' ? <SavedItemsList types={['content_library']} title="Saved libraries" /> : <InlineMessage>Libraries saved to your account appear here when you are signed in with a subscription.</InlineMessage>}
+      <Button variant="tertiary" onClick={() => setShowSaved(false)}>Close saved libraries</Button>
+    </div>}
+    {!checklistHidden && !loading && <Checklist content={content} onOpen={next => go(next)} onHide={() => hideChecklist(true)} />}
+    <div className={`lib-body ${kind ? '' : 'lib-body-system'}`}>
+      <Panel title="Build order" variant="nav" className="lib-nav">
+        <nav aria-label="Library categories">
+          {BUILD_ORDER.map(name => <button type="button" key={name} aria-pressed={category === name} onClick={() => { if (category !== name || entryId || active) go(name); else useLibraryNav.getState().show(name); }}>{CATEGORY_NAMES[name]} <small>{loading ? '…' : entriesOf(content, name).length}</small></button>)}
+          <hr />
+          <button type="button" aria-pressed={category === 'game-system'} onClick={() => go('game-system')}>Game system</button>
+        </nav>
+      </Panel>
+      {!kind ? <Panel title="Game system" className="lib-detail">
+        <div className="lib-scroll">{loading ? <p role="status">Loading library…</p> : loadError ? <InlineMessage tone="error">{loadError}</InlineMessage> : <>
+          {status}
+          {content.stats.length === 0 && <div className="lib-empty">
+            <p>The game system says how battles work: which stat is health, whose turn it is and what actions exist.</p>
+            <p>It reads your stats, so create those first.</p>
+            <Button variant="primary" onClick={() => startNew('stats')}>Create your first stat</Button>
+            <Button variant="tertiary" disabled={busy || battleActive} onClick={examples}>Add example content</Button>
+          </div>}
+          <GameSystemPage content={content} advanced={advanced} onAdvanced={setAdvancedPref} />
+        </>}</div>
+      </Panel> : <>
+        <Panel title={CATEGORY_NAMES[kind]} count={loading ? '' : entries.length} className="lib-list">
+          <Button className="lib-new full" disabled={loading || busy || Boolean(loadError)} onClick={() => startNew(kind)}><Plus size={14} aria-hidden="true" />New {thing}</Button>
+          <Field label="Search library" type="search" placeholder={`Search ${CATEGORY_NAMES[kind].toLowerCase()}`} value={query} onChange={event => { searchQueries[kind] = event.target.value; setQuery(event.target.value); }} />
+          <div className="lib-scroll">
+            <div role="group" aria-label={`${CATEGORY_NAMES[kind]} in this library`}>
+              {loading ? <p role="status">Loading library…</p> : visible.length === 0 ? <p className="lib-help" role="status">{entries.length ? 'No matches. Clear the search to see all items.' : `No ${CATEGORY_NAMES[kind].toLowerCase()} yet.`}</p> :
+                visible.map(entry => <ListRow key={entry.id} aria-label={entry.name} title={entry.name} meta={rowMeta(content, kind, entry)} selected={entry.id === (active?.at ?? entryId)}
+                  trailing={kind === 'teams' ? <i className="lib-dot" style={{ background: rosterColor(entry as Team, entries.indexOf(entry)) }} aria-hidden="true" /> : kind === 'factions' ? <i className="lib-dot" style={{ background: (entry as FactionDefinition).color }} aria-hidden="true" /> : undefined}
+                  onClick={() => { if (entry.id !== entryId || (active && !active.original)) go(kind, entry.id); }} />)}
+            </div>
+            <SavedItemsList types={[ITEM_TYPE[kind]]} title={`Saved ${CATEGORY_NAMES[kind].toLowerCase()}`} />
+          </div>
+        </Panel>
+        <Panel title={heading} className="lib-detail">
+          {loading ? <p role="status">Loading library…</p> : loadError ? <InlineMessage tone="error">{loadError}</InlineMessage> : active ? <IssuesContext.Provider value={issues}>
+            <div className="lib-scroll">
+              <div className="lib-columns">
+                <div className="lib-editor" key={active.entry.id}>
+                  {active.kind === 'stats' && <StatEditor stat={active.entry as StatDefinition} saved={content.stats.find(stat => stat.id === active.entry.id)} isNew={!active.original} onChange={change} />}
+                  {active.kind === 'factions' && <FactionEditor faction={active.entry as FactionDefinition} isNew={!active.original} onChange={change} />}
+                  {active.kind === 'equipment' && <EquipmentForm item={active.entry as EquipmentDefinition} stats={content.stats} isNew={!active.original} onChange={change} />}
+                  {active.kind === 'units' && <UnitForm unit={active.entry as UnitProfile} content={content} isNew={!active.original} onChange={change} />}
+                  {active.kind === 'teams' && <TeamForm team={active.entry as Team} content={content} isNew={!active.original} onChange={change} />}
+                </div>
+                <Summary content={content} kind={active.kind} entry={active.entry} />
+              </div>
+              {advancedRow(active.entry)}
+            </div>
+            <footer className="lib-footer">
+              <div className="lib-footer-status">
+                {dirty && <p className="lib-unsaved" role="status"><span aria-hidden="true">! </span>Unsaved changes</p>}
+                {issues.length > 0 && <p className="lib-footer-problems" role="status" tabIndex={-1}><span aria-hidden="true">✗ </span>{issues.length === 1 ? '1 problem to fix' : `${issues.length} problems to fix`}. {issues[0].label}: {issues[0].message}</p>}
+                {error && <InlineMessage tone="error">{error}</InlineMessage>}
+              </div>
+              <Button onClick={cancel}>Cancel</Button>
+              <Button variant="primary" disabled={busy} onClick={() => void save()}>Save {thing}</Button>
+            </footer>
+          </IssuesContext.Provider> : <div className="lib-scroll">
+            {status}
+            {selected ? <>
+              <div className="lib-detail-header">
+                <h3>{selected.name}</h3>
+                <Button className="lib-edit" aria-label={`Edit ${selected.name}`} disabled={busy} onClick={() => startEdit(selected)}><Pencil size={14} aria-hidden="true" />Edit</Button>
+                <Button aria-label={`Duplicate ${selected.name}`} disabled={busy} onClick={() => void duplicate(selected)}><Copy size={14} aria-hidden="true" />Duplicate</Button>
+                <Button variant="danger" aria-label={`Delete ${selected.name}`} disabled={busy} onClick={() => askDelete(selected)}><Trash2 size={14} aria-hidden="true" />Delete</Button>
+                <AccountSaveAction itemType={ITEM_TYPE[kind]} name={selected.name} payload={selected as unknown as Record<string, unknown>} />
+              </div>
+              <div className="lib-columns">
+                <div className="lib-editor" role="region" aria-label={`${selected.name} details`}><DetailView content={content} kind={kind} entry={selected} /></div>
+                <Summary content={content} kind={kind} entry={selected} />
+              </div>
+              {advancedRow(selected)}
+            </> : entries.length === 0 ? <div className="lib-empty">
+              <h3>No {CATEGORY_NAMES[kind].toLowerCase()} yet</h3>
+              <p>{TEACHING[kind].what}</p>
+              <p>{TEACHING[kind].why}</p>
+              <Button variant="primary" onClick={() => startNew(kind)}>Create your first {thing}</Button>
+              <Button variant="tertiary" disabled={busy || battleActive} onClick={examples}>Add example content</Button>
+              {blockedExamples && <p className="lib-help">{blockedExamples}</p>}
+            </div> : <p className="lib-help">Select an entry in the list to see it, or create a new {thing}.</p>}
+          </div>}
+        </Panel>
+      </>}
     </div>
-    {!simple && current && <section className="library-preview" role="region" aria-label={`${current.name} details`}><h4>{current.name}</h4>{renderDetails(current)}{onDuplicate && <Action disabled={busy} onClick={onDuplicate}><Copy size={14}/>Duplicate</Action>}</section>}
-  </section>;
-}
-
-function TemplateList({ label, entries, selected, onAdd, onSelect, onRemove, onDuplicate, busy }: { label: string; entries: Array<{ id: string; name: string; info?: string }>; selected: string; onAdd: () => void; onSelect: (id: string) => void; onRemove: () => void; onDuplicate?: () => void; busy: boolean }) {
-  if (!onAdd) return null;
-  return <>
-    <div className="catalog-head">Saved {label}</div>
-    <div className="entity-list" aria-label={`Saved ${label}`}>
-      {entries.length === 0 && <p className="hint">No saved {label.toLowerCase()} yet.</p>}
-      {entries.map(entry => <div className={`catalog-row ${entry.id === selected ? 'active' : ''}`} key={entry.id}><button className="catalog-pick" aria-label={entry.name} onClick={() => onSelect(entry.id)} aria-pressed={entry.id === selected}><span>{entry.name}</span>{entry.info && <small>{entry.info}</small>}</button><button className="catalog-edit" onClick={() => onSelect(entry.id)}>Edit</button>{entry.id === selected && <button className="icon-button" aria-label={`Delete ${entry.name}`} disabled={busy} onClick={onRemove}><Trash2 size={15} /></button>}</div>)}
-    </div>
-    <Action className="full" disabled={busy} onClick={onAdd}><Plus size={14} />New {label === 'Equipment' ? 'equipment' : label.slice(0, -1)}</Action>
-    {onDuplicate && <Action className="full" disabled={busy || !selected} onClick={onDuplicate}><Copy size={14} />Duplicate {label === 'Equipment' ? 'equipment' : label.slice(0, -1)}</Action>}
-  </>;
-}
-
-function StatsEditor({ showList = true, stats, selected, stat, busy, onAdd, onSelect, onRemove, onChange }: { showList?: boolean; stats: StatDefinition[]; selected: string; stat?: StatDefinition; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onRemove: () => void; onChange: (patch: Partial<StatDefinition>) => void }) {
-  
-  return <>{showList && <TemplateList label="Stats" entries={stats} selected={selected} onAdd={onAdd} onSelect={onSelect} onRemove={onRemove} busy={busy} />}{stat && <section className="mechanic-result"><div className="section-label">STAT DEFINITION</div><TextField label="Stat name" value={stat.name} onChange={name => onChange({ name })} /><div className="field-grid"><NumberField label="Minimum" value={stat.min} min={-1000000} max={1000000} onChange={min => onChange({ min })} /><NumberField label="Maximum" value={stat.max} min={-1000000} max={1000000} onChange={max => onChange({ max })} /></div><p className="hint">Renaming a stat keeps existing unit values connected.</p></section>}</>;
-}
-
-function FactionsEditor({ showList = true, factions, selected, faction, busy, onAdd, onSelect, onRemove, onChange }: { showList?: boolean; factions: Faction[]; selected: string; faction?: Faction; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onRemove: () => void; onChange: (patch: Partial<Faction>) => void }) {
-  
-  return <>{showList && <TemplateList label="Factions" entries={factions} selected={selected} onAdd={onAdd} onSelect={onSelect} onRemove={onRemove} busy={busy} />}{faction && <section className="mechanic-result"><div className="section-label">FACTION / SAVED TEMPLATE</div><TextField label="Faction name" value={faction.name} onChange={name => onChange({ name })} /><label className="field"><span>Faction color</span><input aria-label="Faction color" type="color" value={faction.color} onChange={event => onChange({ color: event.target.value })} /></label><p className="hint">Profiles and teams can reference this faction. A referenced faction cannot be deleted.</p></section>}</>;
-}
-
-function UnitsEditor({ showList = true, content, units, factions, equipment, stats, selected, unit, busy, onAdd, onSelect, onRemove, onDuplicate, onChange }: { showList?: boolean; content: AuthoringContent; units: AuthoringUnit[]; factions: Faction[]; equipment: EquipmentDefinition[]; stats: StatDefinition[]; selected: string; unit?: AuthoringUnit; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onRemove: () => void; onDuplicate: () => void; onChange: (patch: Partial<AuthoringUnit>) => void }) {
-  
-  return <>{showList && <TemplateList label="Units" entries={units} selected={selected} onAdd={onAdd} onSelect={onSelect} onRemove={onRemove} onDuplicate={onDuplicate} busy={busy} />}{unit && <section className="authoring-columns"><div className="editor-section"><div className="section-label">UNIT PROFILE / SAVED TEMPLATE</div><TextField label="Profile name" value={unit.name} onChange={name => onChange({ name })} />{factions.length > 0 && <label className="field"><span>Faction</span><select aria-label="Unit faction" value={unit.factionId ?? ''} onChange={event => onChange({ factionId: event.target.value || undefined })}><option value="">No faction</option>{factions.map(faction => <option key={faction.id} value={faction.id}>{faction.name}</option>)}</select></label>}{stats.length === 0 ? <p className="hint">Define a stat first. Unit values will appear here.</p> : <><div className="section-label">STAT VALUES</div><div className="field-grid">{stats.map(stat => <NumberField key={stat.id} label={stat.name} value={unit.stats[stat.id]} min={stat.min} max={stat.max} onChange={value => onChange({ stats: { ...unit.stats, [stat.id]: value } })} />)}</div></>}<details><summary>Token appearance</summary><label className="field"><span>Base shape</span><select aria-label="Base shape" value={unit.baseShape ?? 'circle'} onChange={event => onChange({ baseShape: event.target.value as BaseShape, baseDepth: event.target.value === 'rectangle' ? unit.baseDepth ?? unit.baseDiameter : undefined })}><option value="circle">Circle</option><option value="rectangle">Rectangle</option></select></label><div className="field-grid"><NumberField label={unit.baseShape === 'rectangle' ? 'Base width' : 'Base diameter'} value={unit.baseDiameter} min={0.1} max={120} step={0.1} suffix="in" onChange={baseDiameter => onChange({ baseDiameter })} />{unit.baseShape === 'rectangle' && <NumberField label="Base depth" value={unit.baseDepth ?? unit.baseDiameter} min={0.1} max={120} step={0.1} suffix="in" onChange={baseDepth => onChange({ baseDepth })} />}</div><NumberField label="Silhouette height" value={unit.silhouette} min={0.1} max={120} step={0.1} suffix="in" onChange={silhouette => onChange({ silhouette })} /><NumberField label="Facing" value={unit.facing ?? 0} min={0} max={359} step={1} suffix="°" onChange={facing => onChange({ facing: facing % 360 })} /><label className="field"><span>Token color</span><input aria-label="Token color" type="color" value={unit.color} onChange={event => onChange({ color: event.target.value })} /></label></details></div><div className="editor-section"><UnitLoadoutEditor unit={unit} equipment={equipment} stats={stats} content={content} onChange={onChange} /><p className="hint">Circle bases use the diameter. Rectangle bases use width and depth. Token color is used when no faction color is available. Facing is saved in degrees.</p></div></section>}</>;
-}
-
-function TeamsEditor({ showList = true, content, factions, teams, units, selected, team, busy, onAdd, onSelect, onRemove, onDuplicate, onChange }: { showList?: boolean; content: AuthoringContent; factions: Faction[]; teams: AuthoringTeam[]; units: AuthoringUnit[]; selected: string; team?: AuthoringTeam; busy: boolean; onAdd: () => void; onSelect: (id: string) => void; onRemove: () => void; onDuplicate: () => void; onChange: (patch: Partial<AuthoringTeam>) => void }) {
-  
-  const addMember = () => { if (units[0]) onChange({ units: [...(team?.units ?? []), { profileId: units[0].id, quantity: 1 }] }); };
-  const addSquad = () => { if (team) onChange({ squads: [...(team.squads ?? []), { id: id('squad'), name: `Squad ${(team.squads?.length ?? 0) + 1}`, coherency: null }] }); };
-  const summary = team ? rosterSummary(content, team) : null;
-  return <>{showList && <TemplateList label="Teams" entries={teams} selected={selected} onAdd={onAdd} onSelect={onSelect} onRemove={onRemove} onDuplicate={onDuplicate} busy={busy} />}{team && <section className="authoring-columns"><div className="editor-section"><div className="section-label">TEAM / SAVED TEMPLATE</div><TextField label="Team name" value={team.name} onChange={name => onChange({ name })} />{factions.length > 0 && <label className="field"><span>Faction</span><select aria-label="Team faction" value={team.factionId ?? ''} onChange={event => onChange({ factionId: event.target.value || undefined })}><option value="">No faction</option>{factions.map(faction => <option key={faction.id} value={faction.id}>{faction.name}</option>)}</select></label>}<label className="toggle-row"><span>Point limit enabled</span><input aria-label="Point limit enabled" type="checkbox" checked={team.pointLimit !== undefined} onChange={event => onChange({ pointLimit: event.target.checked ? (team.pointLimit ?? 0) : undefined })} /></label>{team.pointLimit !== undefined && <NumberField label="Point limit" value={team.pointLimit} min={0} max={100000000} step={1} onChange={pointLimit => onChange({ pointLimit })} />}<details><summary>Squads &amp; coherency ({team.squads?.length ?? 0})</summary>{(team.squads ?? []).map((squad, index) => <div key={squad.id} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, alignItems: 'end', marginBottom: 8 }}><TextField label={`Squad ${index + 1} name`} value={squad.name} onChange={name => onChange({ squads: (team.squads ?? []).map(entry => entry.id === squad.id ? { ...entry, name } : entry) })} /><button className="icon-button" aria-label={`Remove ${squad.name}`} disabled={team.units.some(member => member.squadId === squad.id)} title={team.units.some(member => member.squadId === squad.id) ? 'Unassign roster rows before removing this squad' : undefined} onClick={() => onChange({ squads: (team.squads ?? []).filter(entry => entry.id !== squad.id) })}><Trash2 size={15} /></button><NumberField label={`Squad ${index + 1} coherency`} value={squad.coherency ?? 0} min={0} max={120} step={0.1} suffix="in" onChange={coherency => onChange({ squads: (team.squads ?? []).map(entry => entry.id === squad.id ? { ...entry, coherency } : entry) })} /></div>)}<Action className="full" disabled={busy} onClick={addSquad}><Plus size={14} />Add squad</Action></details></div><div className="editor-section"><div className="section-label">UNIT PROFILES / ROSTER</div>{team.units.length === 0 && <p className="hint">{units.length ? 'Add profiles to define this team roster.' : 'Create a unit profile in the Library first, then return here to add it to this team.'}</p>}{team.units.map((member, index) => { const profile = units.find(unit => unit.id === member.profileId); return <div key={`${member.profileId}-${index}`} className="roster-edit-row"><label className="field"><span>Profile {index + 1}</span><select aria-label={`Team profile ${index + 1}`} value={member.profileId} onChange={event => onChange({ units: team.units.map((entry, i) => i === index ? { ...entry, profileId: event.target.value } : entry) })}>{units.map(unit => <option key={unit.id} value={unit.id}>{unit.name}</option>)}</select></label><button className="icon-button" aria-label={`Remove ${profile?.name ?? 'profile'} from team`} onClick={() => onChange({ units: team.units.filter((_, i) => i !== index) })}><Trash2 size={15} /></button><div className="roster-quantity"><NumberField label={team.units.length === 1 ? 'Quantity' : `Quantity ${index + 1}`} value={member.quantity} min={1} max={10000} onChange={quantity => onChange({ units: team.units.map((entry, i) => i === index ? { ...entry, quantity } : entry) })} /></div>{(team.squads ?? []).length > 0 && <label className="field" style={{ gridColumn: '1 / -1' }}><span>Squad assignment</span><select aria-label={`Squad assignment ${index + 1}`} value={member.squadId ?? ''} onChange={event => onChange({ units: team.units.map((entry, i) => i === index ? { ...entry, squadId: event.target.value || undefined } : entry) })}><option value="">Unassigned</option>{(team.squads ?? []).map(squad => <option key={squad.id} value={squad.id}>{squad.name}</option>)}</select></label>}</div>; })}<Action className="full" disabled={busy || units.length === 0} onClick={addMember}><Plus size={14} />Add unit profile</Action>{summary && <section className="mechanic-result" aria-label="Roster summary"><div className="section-label">ROSTER SUMMARY</div><div className="property-line"><span>Models</span><b>{summary.modelCount}</b></div><div className="property-line"><span>Points</span><b>{summary.points}</b></div>{team.pointLimit !== undefined && <div className="property-line"><span>Budget</span><b>{team.pointLimit}</b></div>}{summary.errors.map(error => <p className="hazard-note" key={error}>{error}</p>)}</section>}<p className="hint">Coherency is a readiness diagnostic. The first member of a squad can still be placed independently.</p></div></section>}</>;
+    <Dialog open={Boolean(pending)} title={`Save changes to ${shown?.name.trim() || `this ${thing}`}?`} onClose={() => setPending(null)} footer={<>
+      <Button variant="primary" disabled={busy} onClick={() => { const next = pending; setPending(null); if (next) void save(next.proceed); }}>Save</Button>
+      <Button variant="danger" onClick={() => { const next = pending; setPending(null); dirtyRef.current = false; setDraft(null); setError(''); next?.proceed(); }}>Discard</Button>
+      <Button onClick={() => setPending(null)}>Keep editing</Button>
+    </>}><p>You have unsaved changes.</p></Dialog>
+    <Dialog open={Boolean(deleting)} title={`Delete ${deleting?.entry.name ?? ''}?`} onClose={() => setDeleting(null)} footer={<>
+      <Button variant="danger" className="lib-danger-fill" onClick={() => void confirmDelete()}>Delete {deleting ? THING[deleting.kind] : ''}</Button>
+      <Button onClick={() => setDeleting(null)}>Keep it</Button>
+    </>}><p>This removes it from the library in this browser. It cannot be undone.</p></Dialog>
+  </aside>;
 }

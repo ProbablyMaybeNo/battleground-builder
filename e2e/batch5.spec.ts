@@ -1,3 +1,4 @@
+import {openGameSystem,returnToBattleRules} from './panels';
 import {test,expect} from '@playwright/test';
 import type {BattleRuntime} from '../src/simulation/battleRuntimeTypes';
 import {battleExample} from '../src/simulation/battleExample';
@@ -6,7 +7,7 @@ import {startBattle,defaultBattleRules} from '../src/simulation/battleRuntime';
 test('authored battle uses its selected turn structure',async({page:p})=>{
  await p.goto('/');await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'setup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
- const mode=p.getByLabel('Turn structure',{exact:true});await expect(mode).toHaveCount(1);await mode.selectOption('alternating-unit');
+ await openGameSystem(p,battleExample().content);const mode=p.getByRole('combobox',{name:'Turn structure',exact:true});await expect(mode).toHaveCount(1);await mode.selectOption('alternating-unit');await returnToBattleRules(p);
  await p.getByRole('button',{name:'Start battle',exact:true}).click();await p.getByRole('button',{name:'Save',exact:true}).click();
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!) as BattleRuntime);
  expect(saved.rules.turnMode).toBe('alternating-unit');expect(saved.activation).toEqual({unitIds:[],completed:[]});expect(Object.values(saved.actions).every(v=>v===0)).toBe(true);
@@ -32,5 +33,5 @@ for(const mode of ['alternating-unit','alternating-squad'] as const)test(`${mode
  await activate(second[0].id);await p.getByRole('button',{name:'End activation',exact:true}).click();
  if(mode==='alternating-unit'){await activate(first[1].id);await p.getByRole('button',{name:'End activation',exact:true}).click();await activate(second[1].id);await p.getByRole('button',{name:'End activation',exact:true}).click();}
  const next=await save();expect(next.round).toBe(2);expect(next.activation?.completed).toEqual([]);expect(next.activation?.unitIds).toEqual([]);expect(next.setup.board).toEqual(initial.setup.board);
- await p.setViewportSize({width:1024,height:800});expect(await p.locator('.side-panel .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);await p.screenshot({path:`verification/batch5-${mode}.png`});expect(errors).toEqual([]);
+ await p.setViewportSize({width:1024,height:800});expect(await p.locator('.side-panel :is(.panel-content, .lib-body)').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);await p.screenshot({path:`verification/batch5-${mode}.png`});expect(errors).toEqual([]);
 });

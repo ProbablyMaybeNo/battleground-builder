@@ -1,6 +1,7 @@
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { loopIndex } from './Dialog';
 import { Button, Checkbox, Dialog, Field, InlineMessage, ListRow, Meter, Panel, Select, Switch, Tab, Toast } from './index';
 
 const html = renderToStaticMarkup;
@@ -37,5 +38,16 @@ describe('shared components', () => {
     expect(html(h(Toast, { tone: 'success', onDismiss: noop, children: 'Saved' }))).toContain('role="status"');
     expect(html(h(Dialog, { open: false, title: 'Sure?', onClose: noop, children: 'x' }))).toContain('<h2');
     expect(html(h(Meter, { label: 'Supply used', value: 7, max: 10 }))).toContain('aria-valuetext="7 / 10"');
+  });
+
+  it('dialogs loop Tab from the last control to the first and Shift+Tab back', () => {
+    expect(loopIndex(3, 2, false)).toBe(0);
+    expect(loopIndex(3, 0, true)).toBe(2);
+    expect(loopIndex(3, 1, false)).toBeNull();
+    expect(loopIndex(3, 1, true)).toBeNull();
+    expect(loopIndex(3, -1, false)).toBe(0);
+    expect(loopIndex(3, -1, true)).toBe(2);
+    expect(loopIndex(1, 0, false)).toBe(0);
+    expect(loopIndex(0, -1, false)).toBeNull();
   });
 });

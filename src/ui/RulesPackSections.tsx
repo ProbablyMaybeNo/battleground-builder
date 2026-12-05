@@ -7,6 +7,7 @@ import { useBattle } from '../state/battle';
 import { bounds, markerColors, uid, type RulesBinding } from '../domain/model';
 import { Action, NumberField } from './Controls';
 import FormError from './FormError';
+import { stripPaths } from './library/validation';
 import { COMPACTOR, CONVEYOR, CRANE, hatchEnds, JUNCTION_BOX, RETRACTABLE, SERVICE_HATCH, terrainControlLimits, terrainControls, terrainPosition } from '../simulation/settlementsTerrain';
 import { craneLinks } from '../simulation/settlementsMachines';
 import SettlementsCrewBuilder from './SettlementsCrewBuilder';
@@ -66,7 +67,7 @@ export function PackInstaller() {
       <Action onClick={() => downloadRulesPack(pack)}>Export pack</Action>
     </div>)}
     {message && <p role="status">{message}</p>}
-    <FormError message={error}/>
+    <FormError message={error&&stripPaths(error)}/>
   </details>;
 }
 

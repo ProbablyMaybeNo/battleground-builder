@@ -6,7 +6,8 @@ afterEach(() => vi.unstubAllGlobals());
 describe('workspace hashes', () => {
   it('accepts only workspace-level hashes', () => {
     expect(['#board', '#library', '#mechanics', '#battle'].map(parseHash)).toEqual(['board', 'library', 'mechanics', 'battle']);
-    for (const hash of ['', '#', '#data', '#library/units/1', '#Board']) expect(parseHash(hash)).toBeNull();
+    expect(['#library/units', '#library/units/1'].map(parseHash)).toEqual(['library', 'library']);
+    for (const hash of ['', '#', '#data', '#board/1', '#Board']) expect(parseHash(hash)).toBeNull();
   });
 
   it('falls back to the last workspace, then board', () => {

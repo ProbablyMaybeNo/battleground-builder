@@ -11,7 +11,8 @@ async function expectWorkspace(page:Page,name:string){
  const id=name.toLowerCase();
  await expect(tab(page,name)).toHaveAttribute('aria-selected','true');
  await expect(page.locator('.app')).toHaveAttribute('data-workspace',id);
- await expect(page).toHaveURL(new RegExp(`#${id}$`));
+ // The Library address may go on to name a category and entry.
+ await expect(page).toHaveURL(new RegExp(id==='library'?'#library(/[^#]*)?$':`#${id}$`));
  await expect(page.locator('.rail')).toHaveCount(id==='board'?1:0);
  await expect(page.getByRole('navigation',{name:'Editor tools'})).toHaveCount(id==='board'?1:0);
  await expect(page.getByRole('button',{name:/^Guest/})).toBeVisible();
@@ -95,17 +96,13 @@ test('Back is held while an authoring dialog is open, so its typed draft survive
  // With the dialog closed, Back and Forward navigate again.
  await page.goBack();await expectWorkspace(page,'Board');
  await page.goForward();await expectWorkspace(page,'Mechanics');
+ // The Library edits in place; the dialogs left there are the re-hosted game system editors.
  await tab(page,'Library').click();
- for(const [category,kind,label] of [['Stats','Stat','Stat name'],['Factions','Faction','Faction name'],['Units','Unit','Profile name'],['Teams','Team','Team name'],['Equipment','equipment','Item name']]){
-  await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp(`^${category}`)}).click();
-  await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();
-  await backIsHeld('Library',label,`Kept ${kind}`);
-  await dialog.getByRole('button',{name:'Save',exact:true}).click();await expect(dialog).toHaveCount(0);
-  const row=page.getByRole('button',{name:`Edit Kept ${kind}`,exact:true});
-  await row.click();
-  await backIsHeld('Library',label,`Edited ${kind}`);
-  await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
- }
+ await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:'Game system',exact:true}).click();
+ await page.getByRole('button',{name:'Configure reactions',exact:true}).click();
+ await backIsHeld('Library','Reactions per unit per round','3');
+ await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+ await page.goBack();await expect(page).toHaveURL(/#library$/);
  await page.goBack();await expectWorkspace(page,'Mechanics');
 });
 

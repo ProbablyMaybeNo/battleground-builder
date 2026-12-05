@@ -1,5 +1,5 @@
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
-export { Field } from './Field';
+export { Field, FieldShell, describedBy } from './Field';
 export { Select } from './Select';
 export { Switch } from './Switch';
 export { Checkbox } from './Checkbox';
