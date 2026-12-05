@@ -1,14 +1,10 @@
 import AutomatedPlayerControls from './AutomatedPlayerControls';
 import PortableBattleControls from './PortableBattleControls';
 import BattleEventLog from './BattleEventLog';
-import RecoveryEditor from './RecoveryEditor';
-import ResourceEditor from './ResourceEditor';
 
-import ReactionEditor from './ReactionEditor';
 import ReactionWindow from './ReactionWindow';
-import InitiativeEditor from './InitiativeEditor';
 import InitiativeQueue from './InitiativeQueue';
-import ActionEconomyEditor,{actionLabels} from './ActionEconomyEditor';
+import {actionLabels} from './ActionEconomyEditor';
 import {actionCost,canAffordAction,grantedBudget} from '../simulation/battleActionEconomy';
 import { useEffect, useRef, useState } from "react";
 import { Download, Flag, Pause, Play, Save, Upload } from "lucide-react";
@@ -30,9 +26,13 @@ import type {
 } from "../simulation/battleRuntimeTypes";
 import type { UnitPosition } from "../simulation/deployment";
 
-import MilestoneAuthoring from './MilestoneAuthoring';
 import MilestonePlay,{areaOutline} from './MilestonePlay';
 import Phase2BattleControls from './Phase2BattleControls';
+import {applyGameSystem,packageForSetup,readGameSystem,type GameSystem} from '../simulation/gameSystem';
+import {useLibraryNav} from '../state/libraryNav';
+import {useEditor} from '../state/editor';
+import type {BattleSetup} from '../simulation/deployment';
+import {stripPaths} from './library/validation';
 import {defaultMilestoneConfiguration,parseMilestoneConfiguration,type MilestoneConfiguration} from '../simulation/milestoneDefinitions';
 import {previewArea,type AreaRule} from '../simulation/areaEffects';
 import {defaultSpatialConfig} from '../simulation/spatialGeometry';
@@ -50,6 +50,16 @@ function Field({
       {children}
     </label>
   );
+}
+const openGameSystem=()=>{useLibraryNav.getState().show('game-system');useEditor.getState().setWorkspace('library');};
+/** The saved Library package wins; otherwise a package authored for this very setup before it moved; otherwise the starter. */
+function battlePackage(setup:BattleSetup,system:GameSystem,rules:BattleRules):{config:MilestoneConfiguration;problem:string}{
+  const starter=()=>defaultMilestoneConfiguration(setup,rules.attack,rules.hacking);
+  try{
+    if(system.package)return{config:packageForSetup(system.package,setup),problem:''};
+    const saved=localStorage.getItem('nexus.manual-mechanics.v1'),savedFor=localStorage.getItem('nexus.manual-mechanics.setup');
+    return{config:saved&&savedFor===setup.id?parseMilestoneConfiguration(saved):starter(),problem:''};
+  }catch(error){return{config:starter(),problem:`The saved actions and effects package does not fit this setup, so the starter package is used. ${stripPaths((error as Error).message)}`};}
 }
 function clone<T>(value: T): T {
   return structuredClone(value);
@@ -94,7 +104,6 @@ export default function CombatPanel() {
       y: 1,
       z: 0,
     }),
-    [roundLimit, setRoundLimit] = useState(6),
     [mechanics, setMechanics] = useState<Mechanic[]>([]),
     [attackId, setAttackId] = useState(""),
     [hackId, setHackId] = useState(""),
@@ -105,16 +114,16 @@ export default function CombatPanel() {
 
     [milestoneConfig,setMilestoneConfig]=useState<MilestoneConfiguration|null>(null),
 
-    [milestoneEditor,setMilestoneEditor]=useState(false),
+    [packageProblem,setPackageProblem]=useState(""),
     fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!setup) return;
     if (setupId !== setup.id) {
-      const defaults=defaultBattleRules(setup);
+      const system=readGameSystem(),defaults=applyGameSystem(defaultBattleRules(setup),system,setup.content);
 
       setRules(defaults);
-
-      try{const saved=localStorage.getItem('nexus.manual-mechanics.v1'),savedFor=localStorage.getItem('nexus.manual-mechanics.setup');setMilestoneConfig(saved&&savedFor===setup.id?parseMilestoneConfiguration(saved):defaultMilestoneConfiguration(setup,defaults.attack,defaults.hacking));}catch{setMilestoneConfig(defaultMilestoneConfiguration(setup,defaults.attack,defaults.hacking));}
+      const prepared=battlePackage(setup,system,defaults);
+      setMilestoneConfig(prepared.config);setPackageProblem(prepared.problem);
       setSetupId(setup.id);
       setAttackId("");
       setHackId("");
@@ -333,7 +342,7 @@ export default function CombatPanel() {
           )}
         </section>
       );
-    const configured = rules ?? defaultBattleRules(setup),
+    const configured = rules ?? applyGameSystem(defaultBattleRules(setup),readGameSystem(),setup.content),
       stats = setup.content.stats;
     return (
       <section
@@ -341,153 +350,11 @@ export default function CombatPanel() {
         aria-label="Battle start"
       >
         <div className="section-label">BATTLE CONFIGURATION</div>
-        <div className="field-grid">
-          <Field label="Health stat">
-            <select
-              aria-label="Health stat"
-              value={configured.healthStatId}
-              onChange={(e) =>
-                setRules({ ...configured, healthStatId: e.target.value })
-              }
-            >
-              <option value="">Choose health stat</option>
-              {stats.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Armor stat">
-            <select
-              aria-label="Armor stat"
-              value={configured.armorStatId ?? ""}
-              onChange={(e) =>
-                setRules({ ...configured, armorStatId: e.target.value || null })
-              }
-            >
-              <option value="">No armor stat</option>
-              {stats.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Movement stat">
-            <select
-              aria-label="Movement stat"
-              value={configured.movementStatId ?? ""}
-              onChange={(e) =>
-                setRules({
-                  ...configured,
-                  movementStatId: e.target.value || null,
-                })
-              }
-            >
-              <option value="">No movement stat</option>
-              {stats.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Turn structure">
-            <select
-              aria-label="Turn structure"
-              value={configured.turnMode ?? "team"}
-              onChange={(e) =>
-                setRules({
-                  ...configured,
-                  turnMode: e.target.value as NonNullable<
-                    BattleRules["turnMode"]
-                  >,
-                })
-              }
-            >
-              <option value="team">Whole team</option>
-              <option value="alternating-unit">Alternating units</option>
-              <option value="alternating-squad">Alternating squads</option>
-              <option value="initiative-unit">Initiative units</option>
-            </select>
-          </Field>
-          {configured.turnMode==='initiative-unit'&&<InitiativeEditor key={`initiative:${setup.id}`} rules={configured} stats={stats} onSave={setRules}/>}
-          <ReactionEditor rules={configured} onSave={setRules}/>
-          <RecoveryEditor key={`recovery:${setup.id}`} rules={configured} stats={setup.content.stats} onSave={setRules}/>
-          <ResourceEditor key={`resources:${setup.id}`} rules={configured} stats={setup.content.stats} onSave={setRules}/>
-          <ActionEconomyEditor key={`economy:${setup.id}`} rules={configured} stats={setup.content.stats} onSave={setRules}/>
-
-          <div className="section-label">GAME SYSTEM PACKAGE</div>
-
-          <div className="property-line"><span>System</span><b>{milestoneConfig?.name??'Loading'}</b></div>
-
-          <div className="property-line"><span>Definitions</span><b>{milestoneConfig?`${milestoneConfig.system.actions.length} actions / ${milestoneConfig.system.statuses.length} statuses`:'—'}</b></div>
-
-          <Action className="full" disabled={!milestoneConfig} onClick={()=>setMilestoneEditor(true)}>Author actions, effects and advanced rules</Action>
-
-          {milestoneEditor&&milestoneConfig&&<MilestoneAuthoring value={milestoneConfig} onChange={next=>{setMilestoneConfig(next);localStorage.setItem('nexus.manual-mechanics.v1',JSON.stringify(next));localStorage.setItem('nexus.manual-mechanics.setup',setup?.id??'');setRules(current=>current?{...current,milestone:next,phase2:next.phase2}:current);}} onClose={()=>setMilestoneEditor(false)}/>}
-          <NumberField
-            label="Move allowance"
-            value={configured.moveAllowance}
-            min={0}
-            max={1000}
-            step={0.25}
-            onChange={(v) => setRules({ ...configured, moveAllowance: v })}
-          />
-          <NumberField
-            label="Ranged range"
-            value={configured.rangedRange}
-            min={0}
-            max={1000}
-            step={0.25}
-            onChange={(v) => setRules({ ...configured, rangedRange: v })}
-          />
-          <NumberField
-            label="Melee range"
-            value={configured.meleeRange}
-            min={0}
-            max={100}
-            step={0.25}
-            onChange={(v) => setRules({ ...configured, meleeRange: v })}
-          />
-          <NumberField
-            label="Interaction range"
-            value={configured.interactionRange}
-            min={0}
-            max={1000}
-            step={0.25}
-            onChange={(v) => setRules({ ...configured, interactionRange: v })}
-          />
-          <NumberField
-            label="Damage"
-            value={configured.damage}
-            min={0}
-            max={1000}
-            onChange={(v) => setRules({ ...configured, damage: v })}
-          />
-          <NumberField
-            label="Dangerous terrain damage"
-            value={configured.dangerousDamage ?? 0}
-            min={0}
-            max={1000}
-            onChange={(v) => setRules({ ...configured, dangerousDamage: v })}
-          />
-          <NumberField
-            label="Penetration"
-            value={configured.penetration}
-            min={0}
-            max={1000}
-            onChange={(v) => setRules({ ...configured, penetration: v })}
-          />
-          <NumberField
-            label="Round limit"
-            value={roundLimit}
-            min={1}
-            max={1000}
-            onChange={setRoundLimit}
-          />
-        </div>
+        <p className="hint">Game system rules live in Library → Game system.</p>
+        <Action className="full" onClick={openGameSystem}>Open Library → Game system</Action>
+        {!configured.healthStatId&&<p className="hint">Choose a health stat in Library → Game system before starting.</p>}
+        {configured.turnMode==='initiative-unit'&&!stats.some(s=>s.id===configured.initiativeStatId)&&<p className="hint">Choose the initiative stat in Library → Game system before starting.</p>}
+        {packageProblem&&<p className="hazard-note">{packageProblem}</p>}
         <details>
           <summary>Checks and objective</summary>
           <Field label="Attack mechanic">
@@ -569,7 +436,7 @@ export default function CombatPanel() {
           <Action
             className="primary"
             disabled={busy || !setup.units.length || !configured.healthStatId || (configured.turnMode==='initiative-unit'&&!stats.some(s=>s.id===configured.initiativeStatId))}
-            onClick={() => combat.start({ ...configured, roundLimit, ...(milestoneConfig?{milestone:milestoneConfig,phase2:milestoneConfig.phase2}:{}) }, seed)}
+            onClick={() => combat.start({ ...configured, ...(milestoneConfig?{milestone:milestoneConfig,phase2:milestoneConfig.phase2}:{}) }, seed)}
           >
             <Play size={14} />
             Start battle

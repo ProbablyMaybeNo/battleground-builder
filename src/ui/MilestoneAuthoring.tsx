@@ -15,6 +15,9 @@ import type {AdvancedMovementRule} from '../simulation/advancedMovement';
 import type {AuthoredForcedMovementRule} from '../simulation/milestoneDefinitions';
 import type {Phase2Configuration} from '../simulation/phase2Completion';
 
+import {readPref} from '../state/uiPrefs';
+import {stripPaths} from './library/validation';
+
 const clone=<T,>(value:T):T=>structuredClone(value);
 const csv=(value:string)=>value.split(',').map(x=>x.trim()).filter(Boolean);
 const uid=(prefix:string)=>prefix+'-'+crypto.randomUUID().slice(0,8);
@@ -23,16 +26,19 @@ function Select({label,value,onChange,children}:{label:string;value:string;onCha
 function List({label,values,onChange}:{label:string;values:string[];onChange:(values:string[])=>void}){return <TextField label={label} value={values.join(', ')} onChange={value=>onChange(csv(value))}/>;}
 function Multi({label,values,options,onChange}:{label:string;values:string[];options:string[];onChange:(values:string[])=>void}){return <div className="field"><span>{label}</span><div className="button-pair">{options.map(option=><button type="button" key={option} className="action" aria-pressed={values.includes(option)} data-tone={values.includes(option)?'positive':'negative'} onClick={()=>onChange(values.includes(option)?values.filter(x=>x!==option):[...values,option])}>{option}</button>)}</div></div>;}
 function JsonField<T>({label,value,onChange}:{label:string;value:T;onChange:(value:T)=>void}){
+ // Raw data stays out of sight until the Library's Advanced switch is on.
+ const [advanced]=useState(()=>readPref('advanced'));
  const [raw,setRaw]=useState(()=>JSON.stringify(value,null,2)??''),[error,setError]=useState('');
  const lastValue=useRef(JSON.stringify(value));
  useEffect(()=>{const next=JSON.stringify(value);if(next!==lastValue.current){lastValue.current=next;setRaw(JSON.stringify(value,null,2)??'');setError('');}},[value]);
+ if(!advanced)return <p className="hint">{label.replace(' (structured JSON)','')}: turn on Advanced in Library → Game system to edit the raw data.</p>;
  return <details className="expert-json"><summary>{label} · Expert JSON</summary><label className="field"><span>{label}</span><textarea aria-label={label} rows={6} value={raw} aria-invalid={Boolean(error)} onChange={event=>{const next=event.target.value;setRaw(next);try{const parsed=JSON.parse(next) as T;lastValue.current=JSON.stringify(parsed);onChange(parsed);setError('');}catch{setError('Invalid JSON. Last valid value is retained.');}}}/></label>{error&&<p role="alert" className="hazard-note">{error}</p>}</details>;
 }
 const options={targets:['self','ally','enemy','terrain','objective'],scopes:['action','activation','team-turn','round','battle'],boundaries:['after-action','end-activation','end-team-turn','end-round'],modes:['climb','jump','flight','disengage']};
 
 export default function MilestoneAuthoring({value,onChange,onClose}:{value:MilestoneConfiguration;onChange:(value:MilestoneConfiguration)=>void;onClose:()=>void}){
  const [draft,setDraft]=useState(()=>clone(value)),[tab,setTab]=useState<'system'|'actions'|'statuses'|'sequences'|'resources'|'equipment'|'interrupts'|'areas'|'movement'|'phase2'>('system'),[resourceView,setResourceView]=useState<'pools'|'recovery'>('pools'),[movementView,setMovementView]=useState<'movement'|'forced'>('movement'),[selected,setSelected]=useState(''),[message,setMessage]=useState('');const input=useRef<HTMLInputElement>(null);
- const save=()=>{try{const next={...draft,revision:draft.revision+1,system:{...draft.system,revision:draft.system.revision+1,name:draft.name}};onChange(clone(validateMilestoneConfiguration(next)));onClose();}catch(error){setMessage('Cannot save: '+(error instanceof Error?error.message:'The package is invalid.'));}};
+ const save=()=>{try{const next={...draft,revision:draft.revision+1,system:{...draft.system,revision:draft.system.revision+1,name:draft.name}};onChange(clone(validateMilestoneConfiguration(next)));onClose();}catch(error){setMessage('Cannot save: '+(error instanceof Error?stripPaths(error.message):'The package is invalid.'));}};
  const setSystem=(patch:Partial<typeof draft.system>)=>setDraft(d=>({...d,system:{...d.system,...patch}}));
  const setAction=(id:string,patch:Partial<ActionDefinition>)=>setDraft(d=>({...d,system:{...d.system,actions:d.system.actions.map(x=>x.id===id?{...x,...patch}:x)}}));
  const setStatus=(id:string,patch:Partial<StatusDefinition>)=>setDraft(d=>({...d,system:{...d.system,statuses:d.system.statuses.map(x=>x.id===id?{...x,...patch}:x)}}));
