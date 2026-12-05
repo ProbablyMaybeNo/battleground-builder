@@ -13,6 +13,8 @@ import {
   type BattleSetup,
 } from './deployment';
 import { createDefaultLibrary, type GameLibrary } from './content';
+import { defaultBattleRules, startBattle } from './battleRuntime';
+import { statUseRefusal } from './statReferences';
 
 function fixture(): { board: ReturnType<typeof emptyBoard>; library: GameLibrary } {
   const board = emptyBoard(32, 32);
@@ -179,6 +181,29 @@ describe('deployment foundation', () => {
     let setup = setupFromTeams(board, library, ['red']);
     const id = setup.units[0].id;
     expect(() => placeUnit(setup, id, 10, 8.5)).toThrow(/blocked geometry/);
+  });
+
+  it('deploys an unstored stat at its minimum and leaves the library profile sparse', () => {
+    const { board, library } = fixture();
+    library.stats.push({ id: 'health', name: 'Health', min: 0, max: 10 }, { id: 'grit', name: 'Grit', min: 2, max: 10 });
+    library.profiles[0].stats = { move: 4, health: 3 };
+    library.teams.push({ id: 'red', name: 'Red', units: [{ profileId: 'scout', quantity: 1 }] });
+    const libraryBefore = JSON.stringify(library);
+    let setup = setupFromTeams(board, library, ['blue', 'red']);
+    expect(JSON.stringify(library)).toBe(libraryBefore);
+    expect(library.profiles[0].stats).toEqual({ move: 4, health: 3 });
+    expect(statUseRefusal(library, 'grit')).toBeNull();
+    expect(setup.content.profiles[0].stats).toEqual({ move: 4, health: 3, grit: 2 });
+    expect(setup.units.every(unit => unit.stats.grit === 2 && unit.profileSnapshot.stats.grit === 2)).toBe(true);
+    for (const [index, unit] of setup.units.entries()) setup = placeUnit(setup, unit.id, 2 + index * 4, 16);
+    const rules = defaultBattleRules(setup);
+    rules.turnMode = 'initiative-unit';
+    rules.initiativeStatId = 'grit';
+    const runtime = startBattle(setup, rules, 1);
+    expect(runtime.setup.units.every(unit => unit.stats.grit === 2 && unit.stats.health === 3)).toBe(true);
+    const droppedStoredStat = structuredClone(setup);
+    delete droppedStoredStat.units[0].profileSnapshot.stats.move;
+    expect(() => parseBattleSetup(JSON.stringify(droppedStoredStat))).toThrow(/profileSnapshot/);
   });
 
   it('reports squad reserves and disconnected coherency by squad name', () => {
