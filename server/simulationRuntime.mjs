@@ -28,10 +28,7 @@ const running = new Set();
 /**
  * Resolve the interpreter. NEXUS_PYTHON stays the documented override so existing
  * local setups keep working; containers set it to the image's absolute path.
- * Windows keeps the py launcher (`py -3.13`). Every other platform uses `python3`.
- * The Vitest bridge tests (src/testing/bridgeRequest.ts) import this function so
- * they cannot drift onto a Windows-only launcher.
- * @param {NodeJS.ProcessEnv} [env]
+ * @param {NodeJS.ProcessEnv} env
  */
 export function pythonCommand(env = process.env) {
   if (env.NEXUS_PYTHON) return {command: env.NEXUS_PYTHON, args: /** @type {string[]} */ ([])};
