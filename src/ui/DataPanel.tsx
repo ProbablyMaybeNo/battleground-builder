@@ -72,7 +72,7 @@ export default function DataPanel(){
    }
    // A failed restore is never reported as a success, however partial.
    if(report.outcome==='rolled-back')throw Error(`Restore failed and nothing was changed — ${report.rollback?.detail??'your previous data was kept.'} Reason: ${report.failures[0]}`);
-   throw Error(`Restore failed and could not be fully undone. ${report.rollback?.detail??''} Reason: ${report.failures[0]}. Do not close this tab: download a backup now if Data & backups still lists your work.`);
+   throw Error(`Restore failed and could not be fully undone, so some of your data may not have been restored. ${report.rollback?.detail??''} Reason: ${report.failures[0]}. Do not close this tab: download a backup now if Data & backups still lists your work.`);
   });
  };
 
@@ -110,7 +110,7 @@ export default function DataPanel(){
    ?<Button className="full" disabled={busy} onClick={()=>file.current?.click()}><Upload size={15}/>Restore from backup file</Button>
    :<div className="confirm-block" role="alertdialog" aria-label="Confirm restore">
      <p><b>Restoring replaces everything currently in this browser</b> — including boards and records this backup does not contain. Download a backup first if the current work matters.</p>
-     <p className="hint">If it fails part-way, your current data is put back and nothing is changed.</p>
+     <p className="hint">If it fails part-way, your current data is put back. If that cannot be confirmed, you will be told.</p>
      <div className="button-pair">
       <Button variant="danger" disabled={busy} onClick={confirmRestore}>Replace my data</Button>
       <Button disabled={busy} onClick={()=>{setPending(null);setNotice('Restore cancelled. Nothing was changed.');}}>Cancel</Button>
