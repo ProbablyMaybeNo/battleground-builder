@@ -176,12 +176,20 @@ async function restoreDatabase(name:string,dump:DatabaseDump):Promise<number>{
   const tx=db.transaction(present,'readwrite');
   const done=finished(tx,`Restore of "${name}" was interrupted. Nothing in it was changed.`);
   let written=0;
-  for(const store of present){
-   const object=tx.objectStore(store);
-   object.clear();
-   const {keys,values,keyPath}=dump.stores[store];
-   // An in-line keyPath rejects an explicit key, so pass one only when needed.
-   for(let i=0;i<values.length;i++){keyPath===null?object.put(values[i],keys[i]):object.put(values[i]);written++;}
+  try{
+   for(const store of present){
+    const object=tx.objectStore(store);
+    object.clear();
+    const {keys,values,keyPath}=dump.stores[store];
+    // An in-line keyPath rejects an explicit key, so pass one only when needed.
+    for(let i=0;i<values.length;i++){keyPath===null?object.put(values[i],keys[i]):object.put(values[i]);written++;}
+   }
+  }catch(error){
+   // A put that throws leaves the transaction live, and it would go on to
+   // commit the clear on its own. Abort so the old records survive.
+   done.catch(()=>{});
+   tx.abort();
+   throw error;
   }
   await done;
   return written;
@@ -190,7 +198,7 @@ async function restoreDatabase(name:string,dump:DatabaseDump):Promise<number>{
 
 export type RestoreOutcome='restored'|'rolled-back'|'partial';
 export interface RestoreReport {
- /** restored: everything applied. rolled-back: nothing changed. partial: the undo also failed. */
+ /** restored: everything applied. rolled-back: verified unchanged. partial: the undo failed or could not be verified. */
  outcome:RestoreOutcome;
  localKeys:number;databases:number;records:number;
  /** Databases held here but absent from the backup, removed so "replace" is true. */
@@ -203,19 +211,65 @@ function deleteDatabase(name:string):Promise<void>{
  return new Promise(resolve=>{const request=indexedDB.deleteDatabase(name);request.onsuccess=()=>resolve();request.onerror=()=>resolve();request.onblocked=()=>resolve();});
 }
 
-/** Put the named databases back from a snapshot. Used only to undo a failed restore. */
+/** Structural equality for stored values. A type it cannot compare counts as different. */
+function sameValue(a:unknown,b:unknown):boolean{
+ if(Object.is(a,b))return true;
+ if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;
+ const kind=Object.prototype.toString.call(a);
+ if(kind!==Object.prototype.toString.call(b))return false;
+ if(a instanceof Date)return Object.is(a.getTime(),(b as Date).getTime());
+ if(a instanceof ArrayBuffer)return sameValue(new Uint8Array(a),new Uint8Array(b as ArrayBuffer));
+ if(a instanceof Map||a instanceof Set)return sameValue([...a],[...(b as Map<unknown,unknown>|Set<unknown>)]);
+ if(!Array.isArray(a)&&!ArrayBuffer.isView(a)&&kind!=='[object Object]')return false;
+ const keys=Object.keys(a);
+ return keys.length===Object.keys(b).length&&(a as {length?:number}).length===(b as {length?:number}).length
+  &&keys.every(key=>Object.hasOwn(b,key)&&sameValue((a as Record<string,unknown>)[key],(b as Record<string,unknown>)[key]));
+}
+
+/** Whether a database now holds exactly what the snapshot recorded, or is absent if it recorded none. */
+async function matchesSnapshot(name:string,expected:DatabaseDump|undefined):Promise<boolean>{
+ const actual=await dumpDatabase(name);
+ if(!expected||!actual)return !expected&&!actual;
+ return sameValue(actual,expected);
+}
+
+/**
+ * Put the named databases back from a snapshot. Used only to undo a failed
+ * restore. Success is claimed only for what reads back identical to the snapshot.
+ */
 async function restoreDatabases(snapshot:WorkspaceBackup,names:string[]):Promise<{ok:boolean;detail:string}>{
  const problems:string[]=[];
  for(const name of new Set(names)){
   const dump=snapshot.databases[name];
   try{
+   // An aborted write left this one alone; rewriting it would only risk it.
+   if(await matchesSnapshot(name,dump))continue;
    if(dump)await restoreDatabase(name,dump);
    else await deleteDatabase(name);
+   if(!await matchesSnapshot(name,dump))problems.push(`${name}: it does not match the copy taken before the restore.`);
   }catch(error){problems.push(`${name}: ${(error as Error).message}`);}
  }
  return problems.length
-  ?{ok:false,detail:`Your previous data could not be fully put back: ${problems[0]}`}
+  ?{ok:false,detail:`Your previous data could not be fully put back: ${problems.join('; ')}`}
   :{ok:true,detail:'Your previous data was put back unchanged.'};
+}
+
+/** Put saved settings back, trying every key, then check what is actually there. */
+function restoreLocal(previous:Record<string,string>):boolean{
+ try{
+  for(let i=localStorage.length-1;i>=0;i--){
+   const key=localStorage.key(i);
+   if(key?.startsWith(LOCAL_PREFIX)&&!Object.hasOwn(previous,key))localStorage.removeItem(key);
+  }
+ }catch{/* the check below reports whatever is left over */}
+ for(const [key,value] of Object.entries(previous)){
+  try{if(localStorage.getItem(key)!==value)localStorage.setItem(key,value);}catch{/* checked below */}
+ }
+ try{
+  const present:string[]=[];
+  for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(LOCAL_PREFIX))present.push(key);}
+  return present.length===Object.keys(previous).length&&Object.entries(previous).every(([key,value])=>localStorage.getItem(key)===value);
+ }catch{return false;}
 }
 
 /**
@@ -229,8 +283,10 @@ async function restoreDatabases(snapshot:WorkspaceBackup,names:string[]):Promise
  *   2. Databases are written before localStorage is touched at all. Database
  *      work is where quota, version and "another tab has it open" failures
  *      happen.
- *   3. If any of that fails, the databases are put back from the rollback point
- *      and localStorage is never touched, so the workspace is left as it was.
+ *   3. Each database is written in one transaction, so a failed write leaves it
+ *      as it was. Databases already written are put back from the rollback
+ *      point, localStorage is never touched, and the result is read back before
+ *      it is reported as rolled back.
  *   4. Only once every database is in place is localStorage replaced.
  *
  * `outcome` says which of those happened, so the caller can tell the user what
@@ -251,7 +307,8 @@ export async function restoreWorkspaceBackup(backup:WorkspaceBackup):Promise<Res
 
  for(const [name,dump] of Object.entries(backup.databases)){
   try{records+=await restoreDatabase(name,dump);databases++;written.push(name);}
-  catch(error){failures.push(`${name}: ${(error as Error).message}`);break;}
+  // The failing database is checked too: it may have been created or upgraded.
+  catch(error){failures.push(`${name}: ${(error as Error).message}`);written.push(name);break;}
  }
  if(!failures.length){
   for(const name of surplus){
@@ -267,27 +324,21 @@ export async function restoreWorkspaceBackup(backup:WorkspaceBackup):Promise<Res
 
  let localKeys=0;
  if(typeof localStorage!=='undefined'){
-  const previous:Array<[string,string]>=[];
-  for(let i=localStorage.length-1;i>=0;i--){
-   const key=localStorage.key(i);
-   if(!key?.startsWith(LOCAL_PREFIX))continue;
-   const value=localStorage.getItem(key);
-   if(value!==null)previous.push([key,value]);
-   localStorage.removeItem(key);
-  }
   try{
+   for(let i=localStorage.length-1;i>=0;i--){
+    const key=localStorage.key(i);
+    if(key?.startsWith(LOCAL_PREFIX))localStorage.removeItem(key);
+   }
    for(const [key,value] of Object.entries(backup.local)){localStorage.setItem(key,value);localKeys++;}
   }catch(error){
    // Storage filled part-way through. Put back what was there and undo the
    // databases, so the user keeps the workspace they started with.
    failures.push(`browser storage rejected a saved setting: ${(error as Error).message}`);
-   for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key?.startsWith(LOCAL_PREFIX))localStorage.removeItem(key);}
-   let restoredLocal=true;
-   try{for(const [key,value] of previous)localStorage.setItem(key,value);}catch{restoredLocal=false;}
+   const localOk=restoreLocal(snapshot.local);
    const rollback=await restoreDatabases(snapshot,[...written,...removedDatabases]);
-   const ok=rollback.ok&&restoredLocal;
+   const ok=rollback.ok&&localOk;
    return {outcome:ok?'rolled-back':'partial',localKeys:0,databases:0,records:0,removedDatabases:[],failures,
-    rollback:{ok,detail:restoredLocal?rollback.detail:'Saved settings could not be put back.'}};
+    rollback:{ok,detail:localOk?rollback.detail:`Saved settings could not be put back.${rollback.ok?'':` ${rollback.detail}`}`}};
   }
  }
 
