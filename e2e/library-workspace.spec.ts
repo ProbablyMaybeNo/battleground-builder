@@ -190,7 +190,7 @@ test('game system rules are edited in the Library and Battle links there',async(
  await expect(page.getByRole('combobox',{name:'Turn structure'})).toHaveValue('alternating-unit');
  await expect(library(page)).toContainText('1 per unit / round');
  await tab(page,'Battle').click();
- await button(page,'Next: Deploy').click();
+ await page.getByRole('button',{name:/^New battle/}).click();await button(page,'Next: Deploy').click();
  await setupStep(page,'Rules').click();
  await expect(page.getByRole('region',{name:'Game system'})).toContainText('from game system');
  await expect(page.getByLabel('Move allowance',{exact:true})).toHaveCount(0);

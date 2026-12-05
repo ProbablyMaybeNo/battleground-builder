@@ -38,8 +38,8 @@ export default function SetupPage({ step }: { step: SetupStep }) {
     readContent().then(value => { if (live) setLibrary(value); }).catch(reason => { if (live) setError((reason as Error).message); });
     return () => { live = false; };
   }, []);
-  // A step with nothing to show falls back to Teams without adding a history entry.
-  useEffect(() => { if (!setup && step !== 'teams') useBattleNav.getState().show({ view: 'setup', step: 'teams' }, true); }, [setup, step]);
+  // A later step with nothing open (a reload or a stale link) falls back to Battle home, which offers Resume.
+  useEffect(() => { if (!setup && step !== 'teams') useBattleNav.getState().show({ view: 'home' }, true); }, [setup, step]);
   useEffect(() => { setError(''); setNotice(''); heading.current?.closest('.battle-page')?.querySelector('.panel-content')?.scrollTo(0, 0); }, [step]);
 
   const shown: SetupStep = setup ? step : 'teams';

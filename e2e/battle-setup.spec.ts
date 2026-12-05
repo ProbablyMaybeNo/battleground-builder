@@ -148,7 +148,7 @@ test('steps keep their list, link back, hold no load controls, and Review explai
   await setupStep(page,name).click();
   await expect(steps(page)).toBeVisible();
   await expect(setupStep(page,name)).toHaveAttribute('aria-current','step');
-  await expect(foreign).toHaveCount(0);
+  expect(await foreign.evaluateAll(nodes=>nodes.map(node=>node.outerHTML.slice(0,200)))).toEqual([]);
  }
  await page.setViewportSize({width:1280,height:800});
  const start=button(page,'Start battle');
@@ -226,7 +226,7 @@ test('every load and simulate feature is on the Load or simulate page',async({pa
  await tab('Saved battles & setups').click();
  for(const name of ['Load saved battle','Save portable battle','Load portable battle','Recover previous portable save','Recover previous quick save','Restore session setup'])await expect(button(page,name)).toBeVisible();
  await tab('Import / export').click();
- for(const name of ['Import battle','Import setup file','Import Settlements battle file','Export session setup','Export current setup','Export portable battle','Export scenario template'])await expect(button(page,name)).toBeVisible();
+ for(const name of ['Import battle','Import setup file','Import Settlements battle file','Export session setup','Export current setup','Export portable battle','Export scenario template'])await expect(button(page,name).first()).toBeVisible();
  await review(page,'load-files');
  await tab('Simulation batches').click();
  await expect(page.getByRole('region',{name:'Simulation batches',exact:true})).toBeVisible();

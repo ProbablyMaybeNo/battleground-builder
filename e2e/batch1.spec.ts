@@ -1,4 +1,4 @@
-import {libraryMenu,leaveSetup} from './panels';
+import {libraryMenu,leaveSetup,newBattle} from './panels';
 import {test,expect,type Page} from '@playwright/test';
 import {emptyBoard,makeStructure} from '../src/domain/model';
 import {batch1Library} from './batch1Fixture';
@@ -10,7 +10,7 @@ test('Batch 1 forces retain weapons, squads, shapes and independent live facing 
  await p.goto('/');await p.getByRole('tab',{name:'Library',exact:true}).click();
  await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();
  const libraryDownload=p.waitForEvent('download');await libraryMenu(p,'Export');await (await libraryDownload).saveAs('verification/batch1-example-library.json');
- await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('tab',{name:'Battle',exact:true}).click();
+ await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await newBattle(p);
  await expect(p.getByRole('button',{name:/Blue team/})).toContainText('30 points');await expect(p.getByRole('button',{name:/Red team/})).toContainText('25 points');
  await p.getByRole('button',{name:'Next: Deploy',exact:true}).click();
  await p.getByRole('switch',{name:'Place next automatically'}).click();const place=async(name:RegExp,index:number,x:number,y:number)=>{await p.getByRole('button',{name}).nth(index).click();const q=await boardPoint(p,x,y);await p.mouse.move(q.x,q.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('CLICK TO DEPLOY');await p.mouse.click(q.x,q.y);};
@@ -31,7 +31,7 @@ test('invalid roster budget and faction explain why deployment is blocked',async
  const library=batch1Library();library.teams[0].pointLimit=1;
  await p.goto('/');
  const upload=async()=>{await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();await p.getByRole('tab',{name:'Battle',exact:true}).click();};
- await upload();await expect(p.getByRole('button',{name:'Next: Deploy',exact:true})).toBeDisabled();await expect(p.getByLabel('Roster issues')).toContainText(/limit/i);
+ await upload();await p.getByRole('button',{name:/^New battle/}).click();await expect(p.getByRole('button',{name:'Next: Deploy',exact:true})).toBeDisabled();await expect(p.getByLabel('Roster issues')).toContainText(/limit/i);
  library.teams[0].pointLimit=40;library.teams[0].factionId='ember';await upload();await expect(p.getByRole('button',{name:'Next: Deploy',exact:true})).toBeDisabled();await expect(p.getByLabel('Roster issues')).toContainText(/faction/i);
  library.teams[0].factionId='azure';await upload();await expect(p.getByRole('button',{name:'Next: Deploy',exact:true})).toBeEnabled();
 });

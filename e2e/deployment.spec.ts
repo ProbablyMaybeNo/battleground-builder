@@ -1,4 +1,4 @@
-import {leaveSetup} from './panels';
+import {leaveSetup,newBattle} from './panels';
 import {test,expect,type Page} from '@playwright/test';
 import {emptyBoard,makeStructure} from '../src/domain/model';
 import {createDefaultLibrary} from '../src/simulation/content';
@@ -21,7 +21,7 @@ test('teams deploy on the existing board and save independent live values',async
  await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
  await expect(p.getByText('Library file checked and imported.')).toBeVisible();
  await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();
- await p.getByRole('tab',{name:'Battle',exact:true}).click();
+ await newBattle(p);
  // Remaining selectors follow the setup panel's accessible labels.
  await expect(p.getByRole('button',{name:/Blue team/})).toHaveAttribute('aria-pressed','true');await expect(p.getByRole('button',{name:/Red team/})).toHaveAttribute('aria-pressed','true');
  await p.getByLabel('Battle name').fill('Designer trial');await p.getByLabel('Battle name').press('Tab');

@@ -83,6 +83,12 @@ export async function openGameSystem(page: Page, content?: unknown) {
 
 const battleTab = (page: Page) => page.getByRole('tab', {name: 'Battle', exact: true});
 
+/** Battle home → New battle, which opens the Teams step. */
+export async function newBattle(page: Page) {
+  await battleTab(page).click();
+  await page.getByRole('button', {name: /^New battle/}).click();
+}
+
 /** A step in the open setup's step list. */
 export const setupStep = (page: Page, name: 'Teams' | 'Deploy' | 'Rules' | 'Review & start') =>
   page.getByRole('navigation', {name: 'Setup steps'}).getByRole('button', {name: new RegExp(`^${name}`)});
