@@ -30,9 +30,9 @@ test('interface uses the loaded font, black surfaces and consistent action seman
 test('error messages are outlined in the danger colour',async({page})=>{
   await page.goto('/');await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
   await page.getByRole('button',{name:/new mechanic/i}).first().click();
-  const dialog=page.getByRole('dialog');await dialog.getByLabel(/mechanic name|^name/i).first().fill('');
-  await dialog.getByRole('button',{name:/save mechanic in this browser/i}).click();
-  const error=dialog.locator('.hazard-note[role=alert]');
+  const editor=page.getByRole('complementary',{name:'Mechanics lab'});await editor.getByLabel('Mechanic name',{exact:true}).fill('');
+  await editor.getByRole('button',{name:'Save mechanic',exact:true}).click();
+  const error=editor.locator('.hazard-note[role=alert]');
   for(const side of ['top','left'])await expect(error).toHaveCSS(`border-${side}-color`,'rgb(255, 31, 53)');
   await expect(error).toHaveCSS('border-left-width','3px');
 });

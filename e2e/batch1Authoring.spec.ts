@@ -1,4 +1,4 @@
-import {libraryMenu} from './panels';
+import {libraryMenu,newMechanic,saveMechanic} from './panels';
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {batch1Library} from './batch1Fixture';
@@ -7,7 +7,7 @@ test('Batch 1 authoring captures weapons and preserves faction, shape, squad and
  const fill=async(label:string,value:string)=>{await p.getByLabel(label,{exact:true}).fill(value);await p.getByLabel(label,{exact:true}).press('Tab');};
  const save=async()=>{await p.getByRole('button',{name:/^Save (stat|faction|equipment|unit|team)$/}).click();await expect(p.getByRole('button',{name:'Cancel',exact:true})).toHaveCount(0);};
  const edit=async(name:string)=>{await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(name==='Scout'?'Units':name==='Carbine'?'Equipment':'Teams'))}).click();if(await p.getByRole('button',{name,exact:true}).getAttribute('aria-pressed')!=='true')await p.getByRole('button',{name,exact:true}).click();await p.getByRole('button',{name:`Edit ${name}`,exact:true}).click();};
- await p.getByRole('tab',{name:'Mechanics',exact:true}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();await fill('Mechanic name','Authored attack');await p.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();await expect(p.getByText('Mechanic saved in this browser only.',{exact:true})).toBeVisible();
+ await newMechanic(p);await fill('Mechanic name','Authored attack');await saveMechanic(p);
  await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(batch1Library()))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();
  await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Factions/}).click();await p.getByRole('button',{name:'New faction',exact:true}).click();await fill('Faction name','Verdant');await save();
  await edit('Scout');await p.getByLabel('Unit faction').selectOption({label:'Verdant'});await p.getByLabel('Base shape').selectOption('rectangle');await fill('Base width','2');await fill('Base depth','1.5');await fill('Silhouette height','2.5');await fill('Facing','45');await save();

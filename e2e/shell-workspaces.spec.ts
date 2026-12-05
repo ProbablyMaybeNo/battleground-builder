@@ -11,8 +11,8 @@ async function expectWorkspace(page:Page,name:string){
  const id=name.toLowerCase();
  await expect(tab(page,name)).toHaveAttribute('aria-selected','true');
  await expect(page.locator('.app')).toHaveAttribute('data-workspace',id);
- // The Library address may go on to name a category and entry.
- await expect(page).toHaveURL(new RegExp(id==='library'?'#library(/[^#]*)?$':`#${id}$`));
+ // The Library and Mechanics addresses may go on to name an entry.
+ await expect(page).toHaveURL(new RegExp(id==='library'||id==='mechanics'?`#${id}(/[^#]*)?$`:`#${id}$`));
  await expect(page.locator('.rail')).toHaveCount(id==='board'?1:0);
  await expect(page.getByRole('navigation',{name:'Editor tools'})).toHaveCount(id==='board'?1:0);
  await expect(page.getByRole('button',{name:/^Guest/})).toBeVisible();
@@ -80,20 +80,16 @@ test('Back is held while an authoring dialog is open, so its typed draft survive
   await page.goBack();await expectWorkspace(page,workspace);
   await expect(field).toHaveValue(value);await expect(field).toBeFocused();
  };
+ // Mechanics edits in place: Back from an unsaved draft asks first.
  await tab(page,'Mechanics').click();
  await page.getByRole('button',{name:'New mechanic',exact:true}).click();
- await dialog.getByLabel('Mechanic name').fill('Mech draft');
- await backIsHeld('Mechanics','Target number','5');
- // A second Back is held too.
- await page.goBack();await expectWorkspace(page,'Mechanics');
- await expect(dialog.getByLabel('Mechanic name')).toHaveValue('Mech draft');
- await dialog.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();await expect(dialog).toHaveCount(0);
- const saved=page.locator('.mechanic-library-row').filter({hasText:'Mech draft'});
- await expect(saved).toContainText('Target 5');
- await saved.getByRole('button',{name:'Edit',exact:true}).click();
- await backIsHeld('Mechanics','Mechanic name','Mech edit draft');
- await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
- // With the dialog closed, Back and Forward navigate again.
+ await page.getByLabel('Mechanic name',{exact:true}).fill('Mech draft');
+ await page.goBack();
+ const prompt=page.getByRole('dialog',{name:'Save changes to Mech draft?'});
+ await expect(prompt).toBeVisible();await prompt.getByRole('button',{name:'Keep editing',exact:true}).click();
+ await expectWorkspace(page,'Mechanics');await expect(page.getByLabel('Mechanic name',{exact:true})).toHaveValue('Mech draft');
+ await page.getByRole('button',{name:'Save mechanic',exact:true}).click();await expect(page.getByText('Mechanic saved in this browser only.',{exact:true})).toBeVisible();
+ // With nothing unsaved, Back and Forward navigate again.
  await page.goBack();await expectWorkspace(page,'Board');
  await page.goForward();await expectWorkspace(page,'Mechanics');
  // The Library edits in place; the dialogs left there are the re-hosted game system editors.

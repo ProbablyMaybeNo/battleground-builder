@@ -29,7 +29,7 @@ import {stripPaths} from './library/validation';
 import {DefinitionForm} from './mechanics/DefinitionForm';
 import {readDependencySources} from './mechanics/dependencies';
 import {LiveResult,type Estimate} from './mechanics/LiveResult';
-import {exactSingleDieSuccessRate} from './mechanics/results';
+import {CheckResultCard,exactSingleDieSuccessRate} from './mechanics/results';
 import {RulesPackSections} from './RulesPackSections';
 import {goToWorkspace,workspaceHotkey} from './shell/navigate';
 
@@ -310,7 +310,7 @@ export default function MechanicsPanel(){
        {active&&mechanic?<LiveResult resolved={resolved} problem={problem} using={usingStats} signature={signature} estimate={estimate?.session===active.session?estimate:null}
          saved={saved} busy={busy} blocked={!advancedInputValid} seed={seed} onSeed={setSeed} trials={trials} onTrials={setTrials}
          onRoll={()=>void test()} onRepeat={run=>void test(run)} onEstimate={()=>void runEstimate()}/>
-       :<><p className="lib-help">Select a mechanic to see its chance.</p>{saved&&<p className="lib-help">The latest test run is kept with its mechanic: open one to repeat or export it.</p>}</>}
+       :<><p className="lib-help">Select a mechanic to see its chance.</p>{saved&&<><h4>Latest test run</h4><CheckResultCard saved={saved} busy={busy} onRepeat={()=>void test(saved)}/></>}</>}
       </div>
      </Panel>
     </div>

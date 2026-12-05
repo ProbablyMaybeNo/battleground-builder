@@ -5,6 +5,8 @@ import { sampleBoard } from '../domain/model';
 import { testLibrary } from './testContent';
 import { applyGameSystem, changedRules, defaultPackage, packageForSetup, parseGameSystem, withAuthoredPackage, withStarterPools, type GameSystem } from './gameSystem';
 import { battleExample } from './battleExample';
+import { startBattle } from './battleRuntime';
+import { secondBattle } from '../testing/secondBattle';
 import type { MilestoneConfiguration } from './milestoneDefinitions';
 
 const library = testLibrary();
@@ -100,5 +102,13 @@ describe('game system', () => {
     const edited = editedForA(), before = structuredClone(edited);
     expect(withStarterPools(edited, null)).toBe(edited);
     expect(withStarterPools(edited, undefined)).toEqual(before);
+  });
+
+  it('starts battle B with the merged package', () => {
+    const next = secondBattle();
+    const rules = defaultBattleRules(next);
+    rules.milestone = packageForSetup(editedForA(), next);
+    const runtime = startBattle(next, rules, 42);
+    expect(Object.keys(runtime.milestone!.resources.pools)).toEqual(['command:cyan', 'command:amber', 'command:violet', 'command:olive']);
   });
 });

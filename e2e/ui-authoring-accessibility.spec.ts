@@ -68,8 +68,9 @@ test('Library dialogs retain drafts, isolate shortcuts and wrap focus at a narro
 
 test('Mechanics failed saves announce the error and retain the editable draft',async({page})=>{
   await page.goto('/');await page.getByRole('tab',{name:'Mechanics',exact:true}).click();await page.getByRole('button',{name:'New mechanic',exact:true}).click();
-  const dialog=page.getByRole('dialog');await dialog.getByLabel('Mechanic name').fill('');await dialog.getByLabel('Mechanic name').press('Tab');
-  await dialog.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();await expect(dialog.getByRole('alert')).toBeFocused();
-  await dialog.getByLabel('Mechanic name').fill('Verified mechanic');await dialog.getByLabel('Mechanic name').press('Tab');
-  await dialog.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();await expect(dialog).toHaveCount(0);
+  const name=page.getByLabel('Mechanic name',{exact:true});await name.fill('');
+  const save=page.getByRole('button',{name:'Save mechanic',exact:true});
+  await save.click();await expect(page.getByRole('alert')).toBeFocused();await expect(name).toHaveValue('');
+  await name.fill('Verified mechanic');await save.click();
+  await expect(page.getByText('Mechanic saved in this browser only.',{exact:true})).toBeVisible();await expect(page.getByRole('alert')).toHaveCount(0);
 });

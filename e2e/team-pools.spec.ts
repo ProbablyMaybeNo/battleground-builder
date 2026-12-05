@@ -3,23 +3,14 @@ import {battleExample} from '../src/simulation/battleExample';
 import type {BattleRuntime} from '../src/simulation/battleRuntimeTypes';
 import {sampleBoard} from '../src/domain/model';
 import {defaultPackage} from '../src/simulation/gameSystem';
-
-/** The same stats and board as the relay example, with different teams. */
-function secondBattle(){
- const setup=battleExample();
- setup.id='team-pools-b';
- const rename:Record<string,string>={cyan:'violet',amber:'olive'};
- setup.content.teams=setup.content.teams.map(team=>({...team,id:rename[team.id],name:rename[team.id]==='violet'?'Violet':'Olive'}));
- setup.teamIds=setup.teamIds.map(id=>rename[id]);
- setup.units=setup.units.map(unit=>({...unit,teamId:rename[unit.teamId]}));
- return setup;
-}
+import {secondBattle} from '../src/testing/secondBattle';
 
 test('a game system edited from one setup still gives the next battle its own team pools',async({page})=>{
  const first=battleExample();
  const edited=defaultPackage(first.content,sampleBoard(),first);
  edited.pools[0].name='Shared command';
- await page.addInitScript(value=>localStorage.setItem('nexus.game-system.v1',value),JSON.stringify({version:1,rules:{},package:edited}));
+ // The app keeps `nexus.*` keys per tab, in session storage.
+ await page.addInitScript(value=>sessionStorage.setItem('nexus.game-system.v1',value),JSON.stringify({version:1,rules:{},package:edited}));
  await page.goto('/');
  await page.getByRole('tab',{name:'Battle',exact:true}).click();
  await page.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'second.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(secondBattle()))});
