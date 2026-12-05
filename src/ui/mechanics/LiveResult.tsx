@@ -42,12 +42,12 @@ export function LiveResult({resolved,problem,using,signature,estimate,saved,busy
    :odds.status==='exact'?<>
     <p className="mech-headline"><b>{percent(odds.chance)}</b> <span>exact chance to succeed{updating?' · ○ updating':''}</span></p>
     {using&&<p className="lib-help">{using}</p>}
-    <Histogram scores={odds.scores}/>
    </>
    :odds.status==='invalid'?<InlineMessage tone="warning" word="Chance unavailable">{odds.reason}</InlineMessage>
    :current?<><p className="mech-headline"><b>≈ {percent(estimate!.result.successRate)}</b> <span>estimated chance, from {estimate!.result.trials} runs</span></p><p className="lib-help">{odds.reason}</p></>
    :<><p className="mech-stale"><span aria-hidden="true">! </span>Out of date · Re-estimate</p><p className="lib-help">{odds.reason}</p>{reestimate}</>}
   </div>
+  {!problem&&odds?.status==='exact'&&<Histogram scores={odds.scores}/>}
   <section className="mech-block">
    <h4>Try one roll</h4>
    <p className="lib-help">One seeded, explained outcome on the current board.</p>

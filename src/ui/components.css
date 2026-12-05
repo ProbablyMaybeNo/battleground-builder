@@ -318,6 +318,8 @@
   .mech-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .ui-switch-detail { color: var(--text); }
   .app .mech .ui-switch-label small { font: 13px/18px var(--prose); }
+  /* The chance stays in view while the pane is scrolled to a roll or an estimate. */
+  .mech-chance { position: sticky; top: -4px; z-index: 1; padding: 4px 0; background: var(--bg); }
   .mech-headline b { display: inline-block; margin-right: 8px; color: var(--status-success); font: 700 32px/40px var(--mono); }
   .mech-headline span { font: 14px/20px var(--prose); }
   .mech-stale { font: 700 16px/24px var(--mono); }

@@ -66,7 +66,7 @@ test('list, definition and live result; the chance follows edits or is flagged o
  await expect(chance(page)).toContainText('85.0%',{timeout:1000});
  await page.getByLabel('Target number',{exact:true}).fill('15');
  await expect(chance(page)).toContainText('30.0%',{timeout:1000});
- await expect(chance(page).getByRole('img',{name:/^Chance of each score/})).toBeVisible();
+ await expect(liveResult(page).getByRole('img',{name:/^Chance of each score/})).toBeVisible();
 
  // One filled button, in a footer that stays on screen.
  const primary=workspace(page).locator('.ui-button-primary:visible');
@@ -82,6 +82,8 @@ test('list, definition and live result; the chance follows edits or is flagged o
  await page.getByRole('button',{name:'Estimate success chance',exact:true}).click();
  await expect(page.getByRole('status',{name:'Dice distribution result'})).toBeVisible();
  await expect(liveResult(page).getByText('Out of date · Re-estimate')).toHaveCount(0);
+ // The chance is still on screen after the pane has scrolled down to the estimate.
+ await expect(chance(page).getByText('30.0%')).toBeInViewport();
  await review(page,'mechanics-filled');
  // An edit flags the earlier estimate.
  await page.getByLabel('Target number',{exact:true}).fill('11');
