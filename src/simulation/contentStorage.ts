@@ -58,11 +58,21 @@ export async function saveContent(document: ContentDocument): Promise<ContentDoc
   } finally { db.close(); }
 }
 
+/** Same 5 MB ceiling as board files, battle setups, and game-system packages. */
+export const MAX_CONTENT_LIBRARY_BYTES = 5_000_000;
+export const CONTENT_LIBRARY_TOO_LARGE = 'Choose a library file under 5 MB.';
+
 export function parseContentJSON(raw: string): ContentDocument {
   let value: unknown;
   try { value = JSON.parse(raw); }
   catch { throw new Error('That file is not valid JSON.'); }
   return validateContentDocument(value);
+}
+
+/** Read a library file, refusing anything over the 5 MB gate before the bytes are read or parsed. */
+export async function readContentLibraryFile(file: { size: number; text(): Promise<string> }): Promise<ContentDocument> {
+  if (file.size > MAX_CONTENT_LIBRARY_BYTES) throw new Error(CONTENT_LIBRARY_TOO_LARGE);
+  return parseContentJSON(await file.text());
 }
 
 export function downloadContent(value: ContentDocument): void {

@@ -9,6 +9,7 @@ import {
   downloadContent,
   createEmptyContent,
   parseContentJSON,
+  readContentLibraryFile,
   readContent,
   saveContent,
   type ContentDocument,
@@ -252,7 +253,7 @@ export default function ContentPanel() {
   const importFile = async (file: File) => {
     setBusy(true); setError(''); setMessage('');
     try {
-      const imported = parseContentJSON(await file.text());
+      const imported = await readContentLibraryFile(file);
       await queueDraftSave(imported);
       const authored = imported as AuthoringContent;
       setContent(authored); setUnsaved(false); setSelected({ stats: authored.stats[0]?.id ?? '', factions: authored.factions?.[0]?.id ?? '', units: authored.profiles[0]?.id ?? '', teams: authored.teams[0]?.id ?? '', equipment: authored.equipment?.[0]?.id ?? '' });

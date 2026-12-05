@@ -2761,7 +2761,9 @@ export function settlementsCommand(previous: SettlementsBattle, command: Settlem
 
 export function parseSettlementsBattle(raw: string): SettlementsBattle {
   if (new TextEncoder().encode(raw).length > 8_000_000) throw Error('Choose a Settlements battle under 8 MB.');
-  const saved = JSON.parse(raw) as SettlementsBattle;
+  let saved: SettlementsBattle;
+  try { saved = JSON.parse(raw) as SettlementsBattle; }
+  catch { throw Error('That file is not valid JSON.'); }
   if (saved?.schema !== 'nexus.settlements_battle' || saved.version !== 1) throw Error('Expected a Settlements battle version 1.');
   const pack = parseRulesPack(JSON.stringify(saved.pack));
   if(!saved.fighters||!Array.isArray(saved.setup?.units))throw Error('The save has invalid fighters or setup data.');
