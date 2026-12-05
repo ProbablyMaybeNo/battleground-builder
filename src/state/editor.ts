@@ -1,14 +1,19 @@
 import {type BoardClipboard,copySelection,pasteSelection} from '../domain/clipboard';
 import { create } from 'zustand';
+import { readPref, writePref, type Workspace } from './uiPrefs';
+import { resolveWorkspace } from './workspaceRouting';
+export type { Workspace } from './uiPrefs';
 import { FLOOR_HEIGHT, usesStoreys, type Board, type Structure, type Rect, type ElementKind, type StructureKind, type MarkerKind, type Element, type Marker, uid, emptyBoard, sampleBoard, makeStructure, placementError, inside, bounds, joinStructures, joinError, area, markerColors, markerNames, snapElement, interiorElement, elementFits, type Side, reconcileWallAttachments, groundLayer } from '../domain/model';
 import { DRAFT_KEY, SAVE_KEY, parseBoard } from '../domain/persistence';
 import {rotatedBoard} from '../domain/rotation';
 import { buildingPresetRectAt, createBuildingPresetPlan, type BuildingPresetId } from '../domain/buildingPresets';
 import { suggestedStructureElements } from '../domain/structureElements';
 export type Mode = 'select' | 'build' | 'place' | 'element';
-export type Panel = 'board' | 'structures' | 'objects' | 'camera' | 'mechanics' | 'content' | 'battle' | 'data' | 'help' | null;
+/** Board drawers. `'battle'` is a request to open the Battle workspace (the 3D scene sets it); it is converted at once. */
+export type Panel = 'board' | 'structures' | 'objects' | 'camera' | 'battle' | null;
 export type CameraView = 'iso' | 'top' | 'bottom' | 'front' | 'back' | 'left' | 'right' | 'corner-ne' | 'corner-nw' | 'corner-se' | 'corner-sw' | 'low';
 interface Editor {
+  workspace: Workspace; setWorkspace: (workspace: Workspace) => void; helpOpen: boolean; setHelpOpen: (open: boolean) => void;
   clipboard:BoardClipboard|null; copy:()=>void; cut:()=>void; paste:()=>void;
   board: Board; selected: string[]; mode: Mode; panel: Panel; buildType: StructureKind; buildPresetId: BuildingPresetId | null; buildPresetStories: number; markerType: MarkerKind; elementType: ElementKind; elementParent: string | null; elementFloor: number; elementPlacement: 'edge' | 'interior'; elementSide: Side; elementWidth: number; objectiveDiameter:number;
   past: Board[]; future: Board[]; notice: string; revision: number; cameraView: CameraView; cameraOrientation: CameraView | 'custom'; cameraReset: number; cameraFit: number; resetCamera: () => void; cursor: { x: number; y: number } | null; storageOk: boolean;
@@ -39,6 +44,10 @@ export function movedBoard(b: Board, ids: string[], dx: number, dy: number): Boa
   return { ...b, structures: b.structures.map(s => ss.find(x => x.id === s.id) ?? s), markers };
 }
 export const useEditor = create<Editor>((set, get) => ({
+  workspace: typeof window === 'undefined' ? 'board' : resolveWorkspace(window.location.hash), helpOpen: readPref('help-open'),
+  // A drawer belongs to the board visit that opened it, so changing workspace closes it.
+  setWorkspace: workspace => { if (get().workspace !== workspace) set({ workspace, panel: null }); },
+  setHelpOpen: helpOpen => { writePref('help-open', helpOpen); set({ helpOpen }); },
   clipboard:null,
   copy:()=>{const s=get(),clipboard=copySelection(s.board,s.selected);if(clipboard)set({clipboard,notice:'Selection copied. Ctrl+V pastes nearby.'});else s.notify('Select structures or board objects to copy.');},
   cut:()=>{const s=get(),clipboard=copySelection(s.board,s.selected,true);if(!clipboard){s.notify('Select structures or board objects to cut.');return;}const ids=[...clipboard.structures,...clipboard.markers].map(o=>o.id);if(s.commit(b=>({...b,structures:b.structures.filter(o=>!ids.includes(o.id)),elements:b.elements.filter(e=>!ids.includes(e.parentId)),markers:b.markers.filter(o=>!ids.includes(o.id))}),'Selection cut. Ctrl+V pastes; Undo restores it.'))set({clipboard,selected:[],mode:'select',elementParent:null});},
@@ -89,6 +98,13 @@ export const useEditor = create<Editor>((set, get) => ({
   load: board => { get().commit(() => board, 'Board loaded'); set(s => ({ selected: [], mode: 'select', cameraView: 'iso', cameraReset: s.cameraReset + 1, cameraFit: s.cameraFit + 1 })); },
   save: () => { try { const board = get().board; const result = persist(board); if (!result.ok) { set({ storageOk: false, notice: persistFailure(result, 'Save failed') }); return; } localStorage.setItem(SAVE_KEY, JSON.stringify(board)); set({ notice: 'Board saved in this browser. Export JSON for a portable copy.', storageOk: true }); } catch { set({ storageOk: false, notice: 'Browser save unavailable. Export JSON to keep your board.' }); } },
 }));
+
+// `setMode`, `setPanel` and direct `setState({panel})` calls keep working from any workspace.
+useEditor.subscribe((state, previous) => {
+  if (state.panel === previous.panel || !state.panel) return;
+  if (state.panel === 'battle') useEditor.setState({ panel: null, workspace: 'battle' });
+  else if (state.workspace !== 'board') useEditor.setState({ workspace: 'board' });
+});
 
 if (typeof window !== 'undefined') window.addEventListener('storage', event => {
   if (event.key === DRAFT_KEY && event.newValue !== draftSnapshot) useEditor.setState({ storageOk: false, notice: conflictNotice });

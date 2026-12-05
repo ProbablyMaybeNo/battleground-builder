@@ -4,7 +4,7 @@ test('equipment authoring, unit loadouts and referenced deletion protection pers
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Toggle Library panel' }).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
 
   const fill = async (label: string, value: string) => {
     const field = page.getByRole('dialog').getByLabel(label, { exact: true });
@@ -56,7 +56,7 @@ test('equipment authoring, unit loadouts and referenced deletion protection pers
   await expect(page.getByRole('button', { name: /Rifle/ }).first()).toBeVisible();
 
   await page.reload();
-  await page.getByRole('button', { name: 'Toggle Library panel' }).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();if(await page.getByRole('button',{name:'Soldier',exact:true}).getAttribute('aria-pressed')!=='true')await page.getByRole('button',{name:'Soldier',exact:true}).click();await page.getByRole('button',{name:'Edit Soldier',exact:true}).click();
   await expect(page.getByLabel('Profile name', { exact: true })).toHaveValue('Soldier');
   await expect(page.getByLabel('Quantity for item 1', { exact: true })).toHaveValue('2');

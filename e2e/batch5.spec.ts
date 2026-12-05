@@ -4,7 +4,7 @@ import {battleExample} from '../src/simulation/battleExample';
 import {startBattle,defaultBattleRules} from '../src/simulation/battleRuntime';
 
 test('authored battle uses its selected turn structure',async({page:p})=>{
- await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ await p.goto('/');await p.getByRole('tab',{name:'Battle',exact:true}).click();
  await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'setup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(battleExample()))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
  const mode=p.getByLabel('Turn structure',{exact:true});await expect(mode).toHaveCount(1);await mode.selectOption('alternating-unit');
  await p.getByRole('button',{name:'Start battle',exact:true}).click();await p.getByRole('button',{name:'Save',exact:true}).click();
@@ -13,7 +13,7 @@ test('authored battle uses its selected turn structure',async({page:p})=>{
 });
 
 for(const mode of ['alternating-unit','alternating-squad'] as const)test(`${mode} selection, action lock, round transition and exact resume`,async({page:p})=>{
- const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.getByRole('button',{name:'Toggle Battle panel'}).click();
+ const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');await p.getByRole('tab',{name:'Battle',exact:true}).click();
  // This regression relies on the original two-model squads, not the user-facing showcase.
  const setup=battleExample();
  if(mode==='alternating-squad')for(const team of setup.content.teams){team.squads=[{id:`${team.id}-patrol`,name:'Patrol',coherency:null}];for(const member of team.units)member.squadId=`${team.id}-patrol`;for(const unit of setup.units.filter(u=>u.teamId===team.id))unit.squadId=`${team.id}-patrol`;}
@@ -27,7 +27,7 @@ for(const mode of ['alternating-unit','alternating-squad'] as const)test(`${mode
  if(mode==='alternating-unit'){await p.getByLabel('Active unit',{exact:true}).selectOption(first[1].id);await expect(p.getByRole('button',{name:'Preview move',exact:true})).toBeDisabled();await p.getByLabel('Active unit',{exact:true}).selectOption(first[0].id);}
  await p.getByLabel('Target',{exact:true}).selectOption(second[0].id);await p.locator('summary').filter({hasText:'Manual dice entry'}).click();await p.getByRole('textbox',{name:'Rolls',exact:true}).fill('6');await p.getByRole('textbox',{name:'Rolls',exact:true}).press('Tab');await p.getByRole('button',{name:'Ranged attack',exact:true}).click();
  await p.getByRole('button',{name:'Pause',exact:true}).click();const paused=await save();expect(paused.actions[first[0].id]).toBe(1);expect(paused.setup.units.find(u=>u.id===second[0].id)?.stats.health).toBe(2);
- await p.reload();await p.getByRole('button',{name:'Toggle Battle panel'}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);await p.getByRole('button',{name:'Resume',exact:true}).click();
+ await p.reload();await p.getByRole('tab',{name:'Battle',exact:true}).click();await p.getByText('Demos and saved battles',{exact:true}).click();await p.getByRole('button',{name:'Load saved battle',exact:true}).click();expect(await save()).toEqual(paused);await p.getByRole('button',{name:'Resume',exact:true}).click();
  await p.getByRole('button',{name:'End activation',exact:true}).click();const ended=await save();expect(ended.teamOrder[ended.turnIndex]).toBe(secondTeam);expect(ended.activation?.completed).toContain(first[0].id);
  await activate(second[0].id);await p.getByRole('button',{name:'End activation',exact:true}).click();
  if(mode==='alternating-unit'){await activate(first[1].id);await p.getByRole('button',{name:'End activation',exact:true}).click();await activate(second[1].id);await p.getByRole('button',{name:'End activation',exact:true}).click();}

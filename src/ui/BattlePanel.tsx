@@ -31,7 +31,7 @@ const SAVED_SETUPS_KEY = 'nexus.battle.setups.v1';
 const sessionNames=new Map<string,string>();
 
 function BattleSetupGuide({hasLibrary,hasTeams}:{hasLibrary:boolean;hasTeams:boolean}) {
-  const openLibrary = () => useEditor.getState().setPanel('content');
+  const openLibrary = () => useEditor.getState().setWorkspace('library');
   if(hasTeams)return null;
   return <section className="battle-setup-guide" aria-label="Battle setup sequence">
     <p className="hint">{hasLibrary?'Create a team in your library to begin.':'Create a unit profile and team in your library to begin.'}</p>

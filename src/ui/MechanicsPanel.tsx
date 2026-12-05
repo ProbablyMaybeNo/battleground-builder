@@ -63,7 +63,7 @@ export default function MechanicsPanel(){
   pendingMechanicDraft={mechanic:structuredClone(mechanic),seed,distributionTrials,advancedEnabled};
   sessionStorage.setItem('bgb:return-to-mechanic','1');
   showLibraryStats();
-  useEditor.getState().setPanel('content');
+  useEditor.getState().setWorkspace('library');
  };
  const actorSource=sources.find(source=>source.id===actorId),targetSource=sources.find(source=>source.id===targetId);
  const actorStatNames=useMemo(()=>checkContent?.stats.map(stat=>({id:stat.id,name:stat.name,value:actorSource?.stats[stat.id]??stat.min}))??[],[checkContent,actorSource]);
@@ -134,7 +134,7 @@ export default function MechanicsPanel(){
      <div className="property-line"><span>Goal</span><b>{item.goal==='opposed'?'Head to head':`${item.goal} ${item.target}`}</b></div>
      <div className="property-line"><span>Unit stat modifiers</span><b>{item.bindings?.length ? `${item.bindings.length} applied` : 'None'}</b></div>
      <div className="property-line"><span>Advanced rules</span><b>{item.advanced ? 'Configured' : 'None'}</b></div>
-     <p className="hint">Use in Battle: choose this mechanic as an Attack or Hacking check under Rules &amp; play → Checks and objective.</p><Action onClick={()=>useEditor.getState().setPanel('battle')}>Open Battle setup</Action>
+     <p className="hint">Use in Battle: choose this mechanic as an Attack or Hacking check under Rules &amp; play → Checks and objective.</p><Action onClick={()=>useEditor.getState().setWorkspace('battle')}>Open Battle setup</Action>
      {accountConfigured&&<AccountSaveAction label="Save another copy to account" itemType="mechanic" name={item.name} payload={item as unknown as Record<string,unknown>}/>}
     </div>}
    </div>)}</div>

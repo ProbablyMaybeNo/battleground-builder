@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide} from './panels';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
 
 test('interface uses the loaded font, black surfaces and consistent action semantics',async({page})=>{
   await page.goto('/');await page.evaluate(()=>document.fonts.ready);
@@ -21,14 +21,14 @@ test('interface uses the loaded font, black surfaces and consistent action seman
   await toggle.click();await expect(toggle).toHaveAttribute('aria-checked','true');
   await expect(toggle.locator('.toggle')).toHaveCSS('border-top-color',green);
   for(const panel of ['Board','Structures','Objects','Mechanics','Library','Battle']){
-    await page.getByRole('button',{name:`Toggle ${panel} panel`,exact:true}).click();
+    await panelToggle(page,panel).click();
     const wrong=await page.locator('.app').evaluate(app=>Array.from(app.querySelectorAll('*')).filter(el=>el.getClientRects().length&&Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent?.trim())).filter(el=>!/^"(JetBrains Mono|IBM Plex Sans)"/.test(getComputedStyle(el).fontFamily)).map(el=>el.textContent?.slice(0,80)));
     expect(wrong,panel).toEqual([]);
   }
 });
 
 test('error messages are outlined in the danger colour',async({page})=>{
-  await page.goto('/');await page.getByRole('button',{name:'Toggle Mechanics panel',exact:true}).click();
+  await page.goto('/');await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
   await page.getByRole('button',{name:/new mechanic/i}).first().click();
   const dialog=page.getByRole('dialog');await dialog.getByLabel(/mechanic name|^name/i).first().fill('');
   await dialog.getByRole('button',{name:/save mechanic in this browser/i}).click();
@@ -52,17 +52,17 @@ test('secondary tools stay discoverable while main tasks remain concise',async({
   await page.getByRole('button',{name:'Toggle Board panel'}).click();
   await expect(page.getByRole('button',{name:'Load browser save',exact:true})).toBeHidden();
   await page.getByText('Board files',{exact:true}).click();await expect(page.getByRole('button',{name:'Load browser save',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await expect(page.getByRole('button',{name:'Open game library',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Run demo battle',exact:true})).toBeHidden();
   await page.getByText('Demos and saved battles',{exact:true}).click();await expect(page.getByRole('button',{name:'Run demo battle',exact:true})).toBeVisible();
-  // The Guide is a modal now, and its content is split into a reference view
+  // The Guide is a Help drawer, and its content is split into a reference view
   // and a getting-started view rather than a "Keyboard & camera" disclosure.
   // The point of this check is unchanged: the shortcut reference is reachable
   // without hunting for it.
   const guide=await openFieldGuide(page);
+  await guide.getByRole('tab',{name:'Guide reference',exact:true}).click();
   await expect(guide.locator('details[open]')).toHaveCount(1);
-  await guide.getByRole('button',{name:'Guide reference',exact:true}).click();
   await guide.getByText('Shortcuts, terms, and troubleshooting',{exact:true}).click();
   const shortcuts=guide.locator('.guide-shortcuts');
   await shortcuts.scrollIntoViewIfNeeded();
@@ -72,7 +72,7 @@ test('secondary tools stay discoverable while main tasks remain concise',async({
 });
 
 test('long names wrap while editing and resize without losing the draft',async({page})=>{
-  await page.goto('/');await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.goto('/');await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();await page.getByRole('button',{name:'New Unit',exact:true}).click();
   const name=page.getByRole('dialog').getByLabel('Profile name',{exact:true});
   const draft='Communications and reinforcement operations headquarters '.repeat(3);
@@ -89,7 +89,7 @@ for(const width of [1440,1024,768])test(`control labels fit without horizontal c
   await page.setViewportSize({width,height:600});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   for(const panel of SIDE_PANELS){
-    await page.getByRole('button',{name:`Toggle ${panel} panel`,exact:true}).click();
+    await panelToggle(page,panel).click();
     const clipped=await page.locator('.app').evaluate(app=>{
       const failures:string[]=[];
       for(const el of app.querySelectorAll('button,summary')){

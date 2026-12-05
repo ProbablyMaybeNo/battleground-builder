@@ -1,42 +1,58 @@
 import {expect,type Page} from '@playwright/test';
 
 /**
- * Shared helpers for the workspace panels.
- *
- * The Field Guide used to be a side panel and became a modal dialog in
- * `621a0ce`. Several suites still walked it as though it were a panel and
- * asserted `.side-panel .panel-content`, which a dialog is not, and then tried
- * to click the rail while a modal backdrop covered it.
- *
- * The modal is the intended design, so these helpers separate the two: the rail
- * panels are walked as panels, and the Guide is opened, asserted and dismissed
- * as the dialog it is.
+ * Shared helpers for the shell: board drawers open from the rail, the other workspaces from the top-bar
+ * tabs, the Field guide from the Help button, and data tools from Account → Data & backups.
  */
 
-/** Panels that render inside the side rail. The Field Guide is deliberately not one. */
+/** Everything that shows a `.side-panel`: the four board drawers, then the other three workspaces. */
 export const SIDE_PANELS = ['Board', 'Structures', 'Objects', 'Camera', 'Mechanics', 'Library', 'Battle'] as const;
+const WORKSPACE_TABS: readonly string[] = ['Mechanics', 'Library', 'Battle'];
 
-export const GUIDE_DIALOG = '.field-guide-dialog';
-export const GUIDE_BACKDROP = '.field-guide-modal';
+/** The control that opens a panel: a workspace tab or a rail button. Rail buttons exist only in Board. */
+export function panelToggle(page: Page, name: string) {
+  return WORKSPACE_TABS.includes(name)
+    ? page.getByRole('tab', {name, exact: true})
+    : page.getByRole('button', {name: `Toggle ${name} panel`, exact: true});
+}
 
 export async function openSidePanel(page: Page, name: string) {
-  await page.getByRole('button', {name: `Toggle ${name} panel`, exact: true}).click();
+  await panelToggle(page, name).click();
   await expect(page.locator('.side-panel .panel-content')).toBeVisible();
 }
 
-/** Open the Guide and return its dialog. */
+export const GUIDE_DIALOG = '.help-drawer';
+
+/** Open the Help drawer and return it. */
 export async function openFieldGuide(page: Page) {
-  await page.getByRole('button', {name: 'Toggle Field guide', exact: true}).click();
+  await page.getByRole('button', {name: 'Help', exact: true}).click();
   const dialog = page.locator(GUIDE_DIALOG);
   await expect(dialog).toBeVisible();
   return dialog;
 }
 
-/**
- * Dismiss the Guide. Necessary before touching the rail again: the backdrop
- * covers the viewport, which is what a modal is supposed to do.
- */
 export async function closeFieldGuide(page: Page) {
   await page.keyboard.press('Escape');
   await expect(page.locator(GUIDE_DIALOG)).toHaveCount(0);
+}
+
+export const DATA_PAGE = '.account-dialog .account-data';
+
+/** Account → Data & backups. It is a modal dialog: close it before using the workspace again. */
+export async function openData(page: Page) {
+  await page.locator('.account-button').click();
+  await page.getByRole('tab', {name: 'Data & backups', exact: true}).click();
+  await expect(page.locator(DATA_PAGE)).toBeVisible();
+}
+
+export async function closeData(page: Page) {
+  await page.getByRole('button', {name: 'Close account', exact: true}).click();
+  await expect(page.locator(DATA_PAGE)).toBeHidden();
+}
+
+/** Show the Board drawer, leaving the Data dialog first. The rail button toggles, so only click it when closed. */
+export async function showBoardPanel(page: Page) {
+  if (await page.locator(DATA_PAGE).isVisible()) await closeData(page);
+  const toggle = page.getByRole('button', {name: 'Toggle Board panel', exact: true});
+  if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
 }

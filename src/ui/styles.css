@@ -2976,7 +2976,6 @@ button:disabled {
 .app .panel-content { scrollbar-gutter:stable; }
 
 /* Field Guide: a task-based workspace guide with progressive disclosure. */
-.workspace-help { width:min(620px, calc(100vw - 112px)); }
 .field-guide { display:flex; flex-direction:column; gap:12px; min-height:100%; }
 .field-guide-hero { display:flex; gap:12px; align-items:flex-start; padding:14px; border:1px solid color-mix(in srgb, var(--nav-border) 40%, transparent); background:color-mix(in srgb, var(--nav-border) 4%, transparent); }
 .field-guide-mark { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; color:var(--nav-border); border:1px solid var(--nav-border); }
@@ -3018,16 +3017,6 @@ button:disabled {
 .guide-footer,.field-guide-footer { display:flex; flex-wrap:wrap; gap:7px; padding-top:8px; border-top:1px solid var(--divider); margin-top:auto; }
 .field-guide-footer .action { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:34px; }
 .field-guide-footer .action:last-child { margin-left:auto; }
-.field-guide-modal { position:fixed; inset:0; z-index:30; display:grid; place-items:center; padding:28px; background:color-mix(in srgb, var(--bg) 80%, transparent); }
-.field-guide-dialog { display:flex; flex-direction:column; width:min(900px,100%); max-height:min(820px,calc(100vh - 56px)); outline:none; border:1px solid color-mix(in srgb, var(--nav-border) 53%, transparent); background:var(--bg); color:var(--text); }
-.field-guide-dialog-header { display:flex; align-items:flex-start; gap:13px; padding:18px; border-bottom:1px solid var(--divider); background:var(--surface-raised); }
-.field-guide-dialog-header h2 { margin:3px 0 4px; color:var(--secondary-text); font-size:24px; }
-.field-guide-dialog-header p { margin:0; color:var(--text); font-size:12px; line-height:1.5; }
-.field-guide-dialog-header .icon-button { margin-left:auto; flex:0 0 auto; }
-.field-guide-switcher { display:flex; gap:7px; padding:12px 18px 0; border-bottom:1px solid var(--divider); background:var(--surface-raised); }
-.field-guide-switcher button { padding:9px 13px; border:1px solid var(--divider); border-bottom:0; color:var(--text); background:var(--surface-raised); font:12px var(--mono); cursor:pointer; }
-.field-guide-switcher button.active { color:var(--secondary-text); border-color:var(--secondary-text); background:var(--hover-bg); }
-.field-guide-dialog-body { overflow:auto; padding:18px; }
 .field-guide-details { display:flex; flex-direction:column; gap:8px; }
 .field-guide-details details { margin:0; border:1px solid var(--divider); background:var(--surface-raised); }
 .field-guide-details details[open] { border-color:color-mix(in srgb, var(--nav-border) 53%, transparent); }
@@ -3036,20 +3025,11 @@ button:disabled {
 .field-guide-details details > :not(summary) { margin-left:14px; margin-right:14px; }
 .field-guide-details details > .guide-grid { margin-bottom:14px; }
 .field-guide-details .key-list { margin-bottom:14px; }
-.field-guide-dialog-footer { display:flex; align-items:center; gap:12px; padding:11px 18px; border-top:1px solid var(--divider); color:var(--nav-border); font-size:11px; }
-.field-guide-dialog-footer .action { margin-left:auto; }
 
 @media(max-width:680px) {
- .workspace-help { width:calc(100vw - 80px); }
  .field-guide-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
  .guide-grid { grid-template-columns:1fr; }
  .field-guide-footer .action:last-child { margin-left:0; flex:1 0 100%; }
- .field-guide-modal { padding:10px; }
- .field-guide-dialog { max-height:calc(100vh - 20px); }
- .field-guide-dialog-header { padding:13px; }
- .field-guide-dialog-body { padding:12px; }
- .field-guide-dialog-footer { align-items:stretch; flex-direction:column; }
- .field-guide-dialog-footer .action { margin-left:0; }
 }
 .app .section-label { letter-spacing:.08em; }
 .app .section-label + .hint { margin-top:4px; }
@@ -3326,7 +3306,6 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 }
 .app .workspace-structures .catalog-head > span { white-space:nowrap; font-size:14px; letter-spacing:0; }
 
-.field-guide-dialog .button-pair { margin-bottom:12px; padding-bottom:2px; }
 .guide-note { margin:12px 14px; padding:11px 12px; border:1px solid var(--divider); border-left:3px solid var(--nav-border); background:var(--surface-raised); }
 .guide-note h3,.guide-shortcuts h3,.guide-troubleshooting h3 { margin:0 0 6px; color:var(--secondary-text); font-size:13px; }
 .guide-note p { margin:0; color:var(--text); font-size:12px; line-height:1.6; }
@@ -3340,12 +3319,8 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 @media (max-width:760px) { .guide-term-grid { grid-template-columns:1fr; } }
 
 /* Field Guide readability pass: neutral surfaces, one heading accent, and green actions. */
-.field-guide-dialog { color:var(--text); }
-.field-guide-dialog-header,.field-guide-switcher { background:transparent; }
 
 
-.field-guide-switcher button { border-color:var(--text); }
-.field-guide-switcher button.active,.field-guide-switcher button:hover { border-color:var(--text); }
 
 
 
@@ -3760,12 +3735,12 @@ button:disabled { text-shadow: none; box-shadow: none; }
 .app.app .action.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--main-selected-bg) 92%, var(--text)); }
 
 /* Selection. Navigation = cyan fill, working lists = lime fill; black text on both. */
-.app.app :is(.tool-group button.active, .rail button.active, .segmented button.active, .camera-presets button.active, .library-categories > button[aria-pressed=true], .view-navigation > button[aria-pressed=true], .field-guide-switcher button.active) { color: var(--nav-selected-text); }
+.app.app :is(.tool-group button.active, .rail button.active, .segmented button.active, .camera-presets button.active, .library-categories > button[aria-pressed=true], .view-navigation > button[aria-pressed=true]) { color: var(--nav-selected-text); }
 .app.app :is(.catalog-pick[aria-pressed=true], .entity-list button.selected) { color: var(--main-selected-text); }
 .app.app .canvas-quick-tools button[aria-pressed=true] { color: var(--nav-selected-text); background: var(--nav-selected-bg); border-color: var(--nav-selected-bg); }
 .app.app .canvas-quick-tools button[aria-pressed=false] { color: var(--text); }
 .app.app .canvas-quick-tools button small { color: inherit; }
-.app.app :is(.tool-group button.active, .rail button.active, .segmented button.active, .camera-presets button.active, .library-categories > button[aria-pressed=true], .view-navigation > button[aria-pressed=true], .field-guide-switcher button.active, .catalog-pick[aria-pressed=true], .entity-list button.selected, .canvas-quick-tools button[aria-pressed=true], .action.primary, .save-button, .save-element-action, [data-tone][aria-pressed=true], .toggle.on) :is(span, small, div, b, strong, kbd, i, em) { color: inherit; }
+.app.app :is(.tool-group button.active, .rail button.active, .segmented button.active, .camera-presets button.active, .library-categories > button[aria-pressed=true], .view-navigation > button[aria-pressed=true], .catalog-pick[aria-pressed=true], .entity-list button.selected, .canvas-quick-tools button[aria-pressed=true], .action.primary, .save-button, .save-element-action, [data-tone][aria-pressed=true], .toggle.on) :is(span, small, div, b, strong, kbd, i, em) { color: inherit; }
 
 /* Focus on cyan-filled items: the cyan ring gets a black inner ring so it stays visible. */
 .app.app :is(.tool-group button.active, .rail button.active, .segmented button.active, .camera-presets button.active, .library-categories > button[aria-pressed=true], .view-navigation > button[aria-pressed=true], .canvas-quick-tools button[aria-pressed=true]):focus-visible { box-shadow: inset 0 0 0 2px var(--bg); }
@@ -3774,22 +3749,12 @@ button:disabled { text-shadow: none; box-shadow: none; }
 .app.app :is(button, .action, .tool-group button.active, .rail button.active, .segmented button.active, .camera-presets button.active, .entity-list button.selected, .catalog-pick[aria-pressed=true]):disabled { color: var(--disabled-text); border-color: var(--disabled-border); background: transparent; filter: none; }
 
 /* Field guide dialog: white headings and prose, cyan disclosure, one lime primary. */
-.field-guide-dialog-header p,.field-guide-dialog-body,.field-guide-dialog-body p,.field-guide-dialog-body li,.guide-card p,.guide-note p,.guide-lead,.guide-troubleshooting ol { color: var(--text); }
-.field-guide-switcher button { color: var(--text); background: transparent; }
-.field-guide-switcher button.active,.field-guide-switcher button:hover { color: var(--text); background: transparent; }
 .field-guide-details details,.guide-card,.guide-exercise,.guide-tip,.guide-order,.guide-reference,.guide-note,.guide-shortcuts,.guide-troubleshooting { background: transparent; border-color: var(--divider); }
 .field-guide-details details[open] { border-color: var(--control-border); }
 .guide-card,.guide-note { border-left-width: 1px; border-left-color: var(--divider); }
 .guide-positive,.guide-caution,.guide-system,.guide-info { border-left-color: var(--divider); background: transparent; }
 .app.app .field-guide :is(.field-guide-hero h3,.field-guide-title h2,.guide-lead b,.guide-exercise .section-label),
-.app.app .field-guide-dialog :is(.field-guide-dialog-header h2,.guide-card h3,.guide-note h3,.guide-shortcuts h3,.guide-troubleshooting h3,.guide-exercise .section-label,.guide-lead b,.guide-positive h3,.guide-caution h3,.guide-system h3,.guide-info h3) { color: var(--text); }
-.app.app .field-guide-dialog :is(.field-guide-dialog-header p,.field-guide-dialog-body,.field-guide-dialog-body p,.field-guide-dialog-body li,.guide-card p,.guide-note p,.guide-lead,.guide-troubleshooting ol) { color: var(--text); }
-.app.app .field-guide-dialog .field-guide-details summary { color: var(--nav-border); background: transparent; }
-.app.app .field-guide-dialog .field-guide-switcher button { color: var(--text); background: transparent; border-color: var(--control-border); }
-.app.app .field-guide-dialog .field-guide-switcher button.active { color: var(--nav-selected-text); background: var(--nav-selected-bg); border-color: var(--nav-selected-bg); }
-.app.app .field-guide-dialog .action { color: var(--text); border-color: var(--control-border); background: transparent; }
-.app.app .field-guide-dialog { border-color: var(--main-border); }
-.app.app :is(.field-guide, .field-guide-dialog) :is(.open-board-action, .guide-open-action) { color: var(--text); border-color: var(--control-border); background: transparent; }
+.app.app :is(.field-guide, .help-drawer) :is(.open-board-action, .guide-open-action) { color: var(--text); border-color: var(--control-border); background: transparent; }
 
 /* Camera cube Home button keeps its 2f60b4d colours (board chrome is out of scope). */
 .app.app .cube-actions button { color: var(--scene-cube-home-color); border-color: var(--scene-cube-home-border); background-color: var(--scene-cube-home-background); }

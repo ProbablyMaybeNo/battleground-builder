@@ -95,8 +95,8 @@ test('reduced motion and high DPR retain projection scale without a settling ani
 });
 
 test('live battle tokens remain pickable and cube gestures leave saved board data untouched',async({page})=>{
-  await page.getByRole('button',{name:'Toggle Battle panel',exact:true}).click();await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button',{name:'Run demo battle',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Build B',exact:true})).toBeDisabled();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button',{name:'Run demo battle',exact:true}).click();
+  await page.getByRole('tab',{name:'Board',exact:true}).click();await expect(page.getByRole('button',{name:'Build B',exact:true})).toBeDisabled(); await page.getByRole('tab',{name:'Battle',exact:true}).click();
   const before=await page.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));
   await page.getByRole('button',{name:'Close Battle controls',exact:true}).click();await view(page,'Top');
   const tokens=await page.evaluate(async()=>{const {_roots}=await import('/node_modules/.vite/deps/@react-three_fiber.js');const root=_roots.get(document.querySelector('canvas')).store.getState(),points:number[][]=[];root.scene.traverse((o:any)=>{if(o.userData.battleUnitId)points.push(o.position.toArray());});return points;});expect(tokens.length).toBeGreaterThan(0);

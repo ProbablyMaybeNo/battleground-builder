@@ -5,7 +5,7 @@ import { emptyBoard, makeStructure } from '../src/domain/model';
 
 test('installs the Settlements sections and restores a guided battle', async ({page}) => {
   await page.goto('/');
-  await page.getByRole('button', {name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems', {exact:true}).click();
   await page.getByRole('button', {name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
@@ -14,11 +14,11 @@ test('installs the Settlements sections and restores a guided battle', async ({p
   await page.getByLabel('Search Settlements').press('Tab');
   await page.getByLabel('Profile', {exact:true}).selectOption('V2-575');
   await expect(page.getByRole('heading',{name:'Harpoon gun'})).toBeVisible();
-  await page.getByRole('button', {name:'Toggle Mechanics panel'}).click();
+  await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
   await expect(page.getByText('Settlements · Rules & mechanics · 79', {exact:true})).toBeVisible();
-  await page.getByRole('button', {name:'Toggle Objects panel'}).click();
+  await page.getByRole('tab',{name:'Board',exact:true}).click();await page.getByRole('button', {name:'Toggle Objects panel'}).click();
   await expect(page.getByText('Settlements · Board profiles · 28', {exact:true})).toBeVisible();
-  await page.getByRole('button', {name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest', {exact:true}).click();
   await page.getByRole('button', {name:'Play Hold the Block'}).click();
   await page.getByLabel('Manual dice (2)').fill('18 4');
@@ -36,7 +36,7 @@ test('installs the Settlements sections and restores a guided battle', async ({p
   await page.getByRole('button',{name:'Record ruling'}).click();
   await page.getByRole('button', {name:'Back to board editor'}).click();
   await page.reload();
-  await page.getByRole('button', {name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest', {exact:true}).click();
   await page.getByRole('button', {name:'Resume Settlements save'}).click();
   await expect(page.getByText(/Move available · Core spent/)).toBeVisible();
@@ -48,7 +48,7 @@ test('installs the Settlements sections and restores a guided battle', async ({p
 
 test('runs paired diagnostics and installs a second game system side by side', async ({page}) => {
   await page.goto('/');
-  await page.getByRole('button', {name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems', {exact:true}).click();
   await page.getByRole('button', {name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
@@ -61,7 +61,7 @@ test('runs paired diagnostics and installs a second game system side by side', a
   await expect(page.getByText('Crosscheck revision 1 installed.')).toBeVisible();
   await expect(page.getByText('Settlements · Catalogue · 197',{exact:true})).toBeVisible();
   await expect(page.getByText('Crosscheck · Catalogue · 1',{exact:true})).toBeVisible();
-  await page.getByRole('button', {name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await expect(page.getByText('Crosscheck · Battle setup',{exact:true})).toBeVisible();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByText('Repeatable experiments',{exact:true}).click();
@@ -83,7 +83,7 @@ test('runs paired diagnostics and installs a second game system side by side', a
   await page.getByText('Setup files',{exact:true}).click();
   await page.getByRole('button',{name:'Keep setup in session',exact:true}).click();
   await page.reload();
-  await page.getByRole('button', {name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByRole('button',{name:'Resume current setup'}).click();
   await page.getByRole('button',{name:'Review rules'}).click();
   await expect(page.getByRole('button',{name:'Start Crosscheck battle'})).toBeVisible();
@@ -91,11 +91,11 @@ test('runs paired diagnostics and installs a second game system side by side', a
 
 test('runs the Grapple drill and restores its free escape roll', async ({page}) => {
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems',{exact:true}).click();
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('grapple-throw');
   await page.getByRole('button',{name:'Start mechanic test'}).click();
@@ -113,7 +113,7 @@ test('runs the Grapple drill and restores its free escape roll', async ({page}) 
   await expect(page.getByRole('heading',{name:'Escape Grapple'})).toBeVisible();
   await page.getByRole('button',{name:'Back to board editor'}).click();
   await page.reload();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('button',{name:'Resume Settlements save'}).click();
   await page.getByLabel('Manual dice (2)').fill('20 1');
@@ -123,11 +123,11 @@ test('runs the Grapple drill and restores its free escape roll', async ({page}) 
 
 test('opens the Service hatch, then crosses using the remaining Move', async ({page}) => {
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems',{exact:true}).click();
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('service-hatch');
   await page.getByRole('button',{name:'Start mechanic test'}).click();
@@ -146,11 +146,11 @@ test('opens the Service hatch, then crosses using the remaining Move', async ({p
 for(const [fixture,weapon] of [['push-collision','Magnum'],['pull-collision','Harpoon gun']] as const){
   test(`${weapon} uses fixed Damage +4 for a structure collision`,async ({page})=>{
     await page.goto('/');
-    await page.getByRole('button',{name:'Toggle Library panel'}).click();
+    await page.getByRole('tab',{name:'Library',exact:true}).click();
     await page.getByText('Game systems',{exact:true}).click();
     await page.getByRole('button',{name:'Use Settlements'}).click();
     await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
-    await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+    await page.getByRole('tab',{name:'Battle',exact:true}).click();
     await page.getByText('Settlements · Guided playtest',{exact:true}).click();
     await page.getByRole('combobox',{name:'Mechanic test'}).selectOption(fixture);
     await page.getByRole('button',{name:'Start mechanic test'}).click();
@@ -176,11 +176,11 @@ for(const [fixture,weapon] of [['push-collision','Magnum'],['pull-collision','Ha
 
 test('offers Return Fire only to the declared Blast target before the area roll',async ({page})=>{
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems',{exact:true}).click();
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('area-return-fire');
   await page.getByRole('button',{name:'Start mechanic test'}).click();
@@ -208,11 +208,11 @@ test('offers Return Fire only to the declared Blast target before the area roll'
 
 test('operates the conveyor and restores its pending Fall Injury rolls', async ({page}) => {
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems',{exact:true}).click();
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('conveyor');
   await page.getByRole('button',{name:'Start mechanic test'}).click();
@@ -227,7 +227,7 @@ test('operates the conveyor and restores its pending Fall Injury rolls', async (
   await expect(page.getByRole('heading',{name:'Machinery Injury'})).toBeVisible();
   await page.getByRole('button',{name:'Back to board editor'}).click();
   await page.reload();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('button',{name:'Resume Settlements save'}).click();
   await page.getByLabel('Manual dice (2)').fill('13 12');
@@ -238,11 +238,11 @@ test('operates the conveyor and restores its pending Fall Injury rolls', async (
 
 test('resumes a compacting enclosure at the saved Crush decision',async ({page})=>{
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems',{exact:true}).click();
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('compactor');
   await page.getByRole('button',{name:'Start mechanic test'}).click();
@@ -258,7 +258,7 @@ test('resumes a compacting enclosure at the saved Crush decision',async ({page})
   await expect(page.getByRole('heading',{name:'Crush escape',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Back to board editor'}).click();
   await page.reload();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('button',{name:'Resume Settlements save'}).click();
   await page.getByRole('textbox',{name:'Manual dice (1)',exact:true}).fill('1');
@@ -272,11 +272,11 @@ test('resumes a compacting enclosure at the saved Crush decision',async ({page})
 
 test('collects, moves and drops cargo in three separate crane interactions',async ({page})=>{
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems',{exact:true}).click();
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('cargo-crane');
   await page.getByRole('button',{name:'Start mechanic test'}).click();
@@ -324,11 +324,11 @@ test('saves deployment after a tie, a reroll and the winning crew’s zone choic
     }
   },board);
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems',{exact:true}).click();
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('button',{name:'Deploy on current board',exact:true}).click();
   const order=page.getByRole('region',{name:'Settlements deployment order'});
@@ -342,7 +342,7 @@ test('saves deployment after a tie, a reroll and the winning crew’s zone choic
   await page.getByText('Setup files',{exact:true}).click();
   await page.getByRole('button',{name:'Keep setup in session',exact:true}).click();
   await page.reload();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByRole('button',{name:'Resume current setup'}).click();
   await expect(order.getByText('South Watch places the next fighter.')).toBeVisible();
 });
@@ -354,12 +354,12 @@ test('binds conveyor settings to a platform and restores them on reload', async 
     if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(value));
   },board);
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems',{exact:true}).click();
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   const openProfile=async()=>{
-    await page.getByRole('button',{name:'Toggle Structures panel'}).click();
+    await page.getByRole('tab',{name:'Board',exact:true}).click();await page.getByRole('button',{name:'Toggle Structures panel'}).click();
     await page.getByText(/Settlements · Terrain profiles/).click();
     await page.getByRole('combobox',{name:'Profile',exact:true}).selectOption('V2-195');
     await page.getByRole('combobox',{name:'Board object',exact:true}).selectOption('test-platform');
@@ -379,11 +379,11 @@ test('binds conveyor settings to a platform and restores them on reload', async 
 
 test('chooses a marked escape end after operating an occupied bridge', async ({page}) => {
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   await page.getByText('Game systems',{exact:true}).click();
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
-  await page.getByRole('button',{name:'Toggle Battle panel'}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Settlements · Guided playtest',{exact:true}).click();
   await page.getByRole('combobox',{name:'Mechanic test'}).selectOption('retractable-bridge');
   await page.getByRole('button',{name:'Start mechanic test'}).click();

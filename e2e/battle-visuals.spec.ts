@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 test('movement interpolates, target expires, ownership and feed follow live state',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/');
- await page.getByRole('button',{name:'Toggle Battle panel',exact:true}).click();
+ await page.getByRole('tab',{name:'Battle',exact:true}).click();
  await page.getByText('Demos and saved battles',{exact:true}).click();
  await page.getByRole('button',{name:'Run demo battle',exact:true}).click();
  const samples=await page.evaluate(async()=>{

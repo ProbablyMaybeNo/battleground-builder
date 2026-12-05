@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {emptyBoard,makeStructure} from '../src/domain/model';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide} from './panels';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
 
 test('panel keyboard order, Escape, disclosure and scroll position survive navigation',async({page})=>{
   await page.setViewportSize({width:1024,height:600});await page.goto('/');
@@ -41,7 +41,7 @@ test('empty board guidance and compact information expose direct next actions',a
   await page.keyboard.press('Escape');await expect(page.locator('.board-information')).not.toHaveAttribute('open');
   await page.getByRole('button',{name:'Set board',exact:true}).click();await expect(page.getByLabel('Board name',{exact:true})).toBeVisible();
   // The Guide opens as a modal dialog, not a complementary landmark.
-  await page.getByRole('button',{name:'Open Field Guide',exact:true}).click();await expect(page.locator('.field-guide-dialog')).toBeVisible();
+  await page.getByRole('button',{name:'Open Field Guide',exact:true}).click();await expect(page.locator('.help-drawer')).toBeVisible();
 });
 
 test('many structures retain readable names, selection and list position',async({page})=>{
@@ -63,7 +63,7 @@ for(const clean of [true,false])test(`panels and authoring dialogs pass accessib
   await page.goto('/');
   const violations:unknown[]=[];
   for(const name of SIDE_PANELS){
-    await page.getByRole('button',{name:`Toggle ${name} panel`,exact:true}).click();
+    await panelToggle(page,name).click();
     const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     violations.push(...result.violations.map(v=>({panel:name,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
   }
@@ -71,7 +71,7 @@ for(const clean of [true,false])test(`panels and authoring dialogs pass accessib
   const guideResult=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   violations.push(...guideResult.violations.map(v=>({panel:'Field guide',id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
   await closeFieldGuide(page);
-  await page.getByRole('button',{name:'Toggle Library panel'}).click();
+  await page.getByRole('tab',{name:'Library',exact:true}).click();
   for(const kind of ['Stat','Faction','Unit','Team','equipment']){
     await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'))}).click();
     await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();

@@ -1,7 +1,8 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {panelToggle} from './panels';
 
-const openPanel=async(page:any,name:string)=>page.getByRole('button',{name:`Toggle ${name} panel`,exact:true}).click();
+const openPanel=async(page:any,name:string)=>panelToggle(page,name).click();
 const seed=async(page:any)=>{await page.goto('/');await openPanel(page,'Library');await page.locator('summary').filter({hasText:'Test content'}).click();await page.getByRole('button',{name:'Add test content',exact:true}).click();await expect(page.getByRole('button',{name:'Edit Health',exact:true})).toBeVisible();await page.locator('summary').filter({hasText:'Test content'}).click();};
 
 test('compact library preserves CRUD, search, draft focus and responsive readability',async({page})=>{

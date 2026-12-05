@@ -9,7 +9,7 @@ test('showcase demo steps, runs with real simulation checks, and restores the ed
     const {useEditor} = await import('/src/state/editor.ts');
     return structuredClone(useEditor.getState().board);
   });
-  await page.getByRole('button', {name:'Toggle Battle panel', exact:true}).click();
+  await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByText('Demos and saved battles', {exact:true}).click();
   await page.getByRole('button', {name:'Run demo battle', exact:true}).click();
   const controls = page.getByRole('region', {name:'Automated players', exact:true});
