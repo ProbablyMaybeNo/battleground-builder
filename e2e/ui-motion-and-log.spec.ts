@@ -47,7 +47,7 @@ test('large battle log is searchable, retains its position and keeps progress vi
   await page.getByRole('searchbox',{name:'Search event log'}).fill('no such event');await expect(log).toContainText('No events match');
   const progress=page.getByLabel('Battle progress',{exact:true});await expect(progress).toContainText('Battle in progress');
   const bounds=(await progress.boundingBox())!;expect(bounds.y).toBeGreaterThan(0);expect(bounds.y+bounds.height).toBeLessThan(600);
-  expect(await page.locator('.side-panel .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+  expect(await page.locator('.side-panel :is(.panel-content, .lib-body)').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
   expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations).toEqual([]);
   await page.screenshot({path:'verification/ux-closure-battle-log.png',animations:'disabled'});
 });

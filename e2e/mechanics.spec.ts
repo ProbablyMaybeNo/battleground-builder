@@ -25,7 +25,7 @@ test('pool and opposed controls remain usable at compact desktop width',async({p
  await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Definition',exact:true}).click();await p.getByLabel('Combine dice').selectOption('sum');await p.getByLabel('Goal',{exact:true}).selectOption('opposed');
  await p.getByLabel('Fixed bonus or penalty',{exact:true}).fill('100');await p.getByLabel('Fixed bonus or penalty',{exact:true}).press('Tab');
  await p.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Try one roll',exact:true}).click();await expect(p.getByRole('region',{name:'Check result'})).toContainText('Opponent score');
- expect(await p.locator('.side-panel .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+ expect(await p.locator('.side-panel :is(.panel-content, .lib-body)').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
  await p.getByRole('region',{name:'Check result'}).scrollIntoViewIfNeeded();await p.screenshot({path:'verification/mechanics-1024.png'});
 });
 

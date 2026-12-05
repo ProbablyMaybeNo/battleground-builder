@@ -10,7 +10,7 @@ for(const width of [1440,1024])test(`final panel review at ${width}`,async({page
  const shot=async(name:string)=>{await expect(p.locator('html')).toHaveJSProperty('scrollWidth',width);await expect(p).toHaveScreenshot(`${width}-${name}.png`,{animations:'disabled',maxDiffPixelRatio:0.025});};
  for(const name of ['Board','Structures','Objects','Camera']){
   await panelToggle(p,name).click();await shot(name.toLowerCase().replace(' ','-'));
-  const content=p.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+  const content=p.locator('.side-panel :is(.panel-content, .lib-body)');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
   if(name==='Camera'){await p.getByRole('switch',{name:/Selection guides/}).scrollIntoViewIfNeeded();await shot('display-controls');}
  }
  const guide=await openFieldGuide(p);await shot('field-guide');

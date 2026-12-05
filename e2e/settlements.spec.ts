@@ -1,3 +1,4 @@
+import {openRulesPacks} from './panels';
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { batch1Library } from './batch1Fixture';
@@ -6,7 +7,7 @@ import { emptyBoard, makeStructure } from '../src/domain/model';
 test('installs the Settlements sections and restores a guided battle', async ({page}) => {
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems', {exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button', {name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   await page.getByText('Settlements · Catalogue · 197', {exact:true}).click();
@@ -49,7 +50,7 @@ test('installs the Settlements sections and restores a guided battle', async ({p
 test('runs paired diagnostics and installs a second game system side by side', async ({page}) => {
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems', {exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button', {name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   const other = {schema:'nexus.rules_pack',version:1,revision:1,id:'crosscheck',name:'Crosscheck',runtime:'generic',sourceHash:'0'.repeat(64),
@@ -92,7 +93,7 @@ test('runs paired diagnostics and installs a second game system side by side', a
 test('runs the Grapple drill and restores its free escape roll', async ({page}) => {
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems',{exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
@@ -124,7 +125,7 @@ test('runs the Grapple drill and restores its free escape roll', async ({page}) 
 test('opens the Service hatch, then crosses using the remaining Move', async ({page}) => {
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems',{exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
@@ -147,7 +148,7 @@ for(const [fixture,weapon] of [['push-collision','Magnum'],['pull-collision','Ha
   test(`${weapon} uses fixed Damage +4 for a structure collision`,async ({page})=>{
     await page.goto('/');
     await page.getByRole('tab',{name:'Library',exact:true}).click();
-    await page.getByText('Game systems',{exact:true}).click();
+    await openRulesPacks(page);
     await page.getByRole('button',{name:'Use Settlements'}).click();
     await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
     await page.getByRole('tab',{name:'Battle',exact:true}).click();
@@ -177,7 +178,7 @@ for(const [fixture,weapon] of [['push-collision','Magnum'],['pull-collision','Ha
 test('offers Return Fire only to the declared Blast target before the area roll',async ({page})=>{
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems',{exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
@@ -209,7 +210,7 @@ test('offers Return Fire only to the declared Blast target before the area roll'
 test('operates the conveyor and restores its pending Fall Injury rolls', async ({page}) => {
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems',{exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
@@ -239,7 +240,7 @@ test('operates the conveyor and restores its pending Fall Injury rolls', async (
 test('resumes a compacting enclosure at the saved Crush decision',async ({page})=>{
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems',{exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
@@ -273,7 +274,7 @@ test('resumes a compacting enclosure at the saved Crush decision',async ({page})
 test('collects, moves and drops cargo in three separate crane interactions',async ({page})=>{
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems',{exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
@@ -325,7 +326,7 @@ test('saves deployment after a tie, a reroll and the winning crew’s zone choic
   },board);
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems',{exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
@@ -355,7 +356,7 @@ test('binds conveyor settings to a platform and restores them on reload', async 
   },board);
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems',{exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   const openProfile=async()=>{
@@ -380,7 +381,7 @@ test('binds conveyor settings to a platform and restores them on reload', async 
 test('chooses a marked escape end after operating an occupied bridge', async ({page}) => {
   await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
-  await page.getByText('Game systems',{exact:true}).click();
+  await openRulesPacks(page);
   await page.getByRole('button',{name:'Use Settlements'}).click();
   await expect(page.getByText('Settlements revision 1 installed.')).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();

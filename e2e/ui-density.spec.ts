@@ -1,9 +1,10 @@
+import {libraryMenu,openGameSystem,returnToBattleRules} from './panels';
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {panelToggle} from './panels';
 
 const openPanel=async(page:any,name:string)=>panelToggle(page,name).click();
-const seed=async(page:any)=>{await page.goto('/');await openPanel(page,'Library');await page.locator('summary').filter({hasText:'Test content'}).click();await page.getByRole('button',{name:'Add test content',exact:true}).click();await expect(page.getByRole('button',{name:'Edit Health',exact:true})).toBeVisible();await page.locator('summary').filter({hasText:'Test content'}).click();};
+const seed=async(page:any)=>{await page.goto('/');await openPanel(page,'Library');await libraryMenu(page,'Add example content');await page.getByRole('group',{name:'Stats in this library'}).getByRole('button',{name:'Health',exact:true}).click();await expect(page.getByRole('button',{name:'Edit Health',exact:true})).toBeVisible();await page.locator('summary').filter({hasText:'Test content'}).click();};
 
 test('compact library preserves CRUD, search, draft focus and responsive readability',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -32,9 +33,9 @@ test('compact library preserves CRUD, search, draft focus and responsive readabi
 test('separate mechanic and battle views keep drafts and distinct rule editor identities',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  await seed(page);await openPanel(page,'Mechanics');await page.getByRole('button',{name:'New mechanic',exact:true}).click();await page.getByLabel('Mechanic name',{exact:true}).fill('View draft');await page.locator('details.advanced-mechanics-options > summary').click();await page.getByRole('switch',{name:/Show advanced controls/}).check();await page.getByRole('navigation',{name:'Mechanic views'}).getByRole('button',{name:'Test',exact:true}).click();await page.locator('.mechanic-test-settings > summary').click();await page.getByLabel('Random seed').fill('27');await page.getByRole('button',{name:'Definition',exact:true}).click();await expect(page.getByLabel('Mechanic name')).toHaveValue('View draft');await page.getByRole('button',{name:'Save mechanic in this browser',exact:true}).click();
- await openPanel(page,'Battle');await page.getByRole('button',{name:'Begin setup',exact:true}).click();await page.getByRole('button',{name:'Review rules',exact:true}).click();
- await page.getByLabel('Turn structure',{exact:true}).selectOption('initiative-unit');await expect(page.getByRole('button',{name:'Configure initiative',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Configure action economy',exact:true})).toBeVisible();
+ await openPanel(page,'Battle');await page.getByRole('button',{name:'Begin setup',exact:true}).click();await page.getByRole('button',{name:'Review rules',exact:true}).click();await openGameSystem(page);
+ await page.getByRole('combobox',{name:'Turn structure',exact:true}).selectOption('initiative-unit');await expect(page.getByRole('button',{name:'Configure initiative',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Configure action economy',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Author actions, effects and advanced rules',exact:true}).click();
  await page.getByRole('button',{name:'resources',exact:true}).click();await page.getByRole('button',{name:'Recovery',exact:true}).click();await page.getByRole('button',{name:'movement',exact:true}).click();await page.getByRole('button',{name:'Forced movement',exact:true}).click();
- await page.keyboard.press('Escape');await page.getByRole('button',{name:'Back to board editor',exact:true}).click();expect(errors).toEqual([]);
+ await page.keyboard.press('Escape');await returnToBattleRules(page);await page.getByRole('button',{name:'Back to board editor',exact:true}).click();expect(errors).toEqual([]);
 });

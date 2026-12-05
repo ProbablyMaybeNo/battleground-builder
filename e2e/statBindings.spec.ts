@@ -9,7 +9,7 @@ test('stat checks include equipment and repeat original values after library edi
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(b=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),board);
  await p.goto('/');await p.getByRole('tab',{name:'Library',exact:true}).click();
- const upload=async()=>{await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Validated and imported content library.',{exact:true})).toBeVisible();};
+ const upload=async()=>{await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Library file checked and imported.',{exact:true})).toBeVisible();};
  await upload();await p.getByRole('tab',{name:'Mechanics',exact:true}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
  await p.getByLabel('Fixed bonus or penalty',{exact:true}).fill('-1');await p.getByLabel('Fixed bonus or penalty',{exact:true}).press('Tab');
  const modifiers=p.getByRole('region',{name:'Modifiers'});
@@ -28,7 +28,7 @@ test('stat checks include equipment and repeat original values after library edi
  await expect(p.locator('p[role=status]')).toContainText('original board and seed');await expect(p.getByRole('region',{name:'Check result'})).toContainText('(3 base + 2 equipment) × 1 = 5');
  const updated=p.locator('.mechanic-library-row').filter({hasText:'My check'});await updated.getByRole('button',{name:'Test',exact:true}).click();await p.getByRole('button',{name:'Try one roll',exact:true}).click();const updatedResult=p.getByRole('dialog').getByRole('region',{name:'Check result'});await expect(updatedResult).toContainText('(3 base + 7 equipment) × 1 = 10');
  await p.setViewportSize({width:1024,height:800});await updatedResult.scrollIntoViewIfNeeded();
- expect(await p.locator('.side-panel .panel-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+ expect(await p.locator('.side-panel :is(.panel-content, .lib-body)').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
  await p.screenshot({path:'verification/stat-bindings.png'});
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);expect(errors).toEqual([]);
 });

@@ -10,7 +10,7 @@ test('panel keyboard order, Escape, disclosure and scroll position survive navig
   await expect(page.getByRole('button',{name:'Close Camera',exact:true})).toBeFocused();
   await page.keyboard.press('Tab');await expect(page.getByRole('button',{name:'Isometric',exact:true})).toBeFocused();
   await page.getByText('Guides',{exact:true}).click();
-  const region=page.locator('.side-panel .panel-content');
+  const region=page.locator('.side-panel :is(.panel-content, .lib-body)');
   await region.evaluate(e=>e.scrollTop=e.scrollHeight);
   const scroll=await region.evaluate(e=>e.scrollTop);
   await page.getByRole('button',{name:'Toggle Objects panel'}).click();
@@ -51,7 +51,7 @@ test('many structures retain readable names, selection and list position',async(
   await page.setViewportSize({width:1024,height:600});await page.goto('/');
   await page.getByRole('button',{name:'Toggle Structures panel'}).click();await page.getByRole('button',{name:/On board/}).click();
   const last=page.getByRole('button',{name:/Structure 099/});await last.click();await expect(last).toHaveAttribute('aria-pressed','true');
-  const content=page.locator('.side-panel .panel-content');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+  const content=page.locator('.side-panel :is(.panel-content, .lib-body)');expect(await content.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
   const position=await content.evaluate(e=>e.scrollTop);
   await page.getByRole('button',{name:'Toggle Camera panel'}).click();await page.getByRole('button',{name:'Toggle Structures panel'}).click();
   await expect.poll(()=>content.evaluate(e=>e.scrollTop)).toBe(position);await expect(last).toHaveAttribute('aria-pressed','true');

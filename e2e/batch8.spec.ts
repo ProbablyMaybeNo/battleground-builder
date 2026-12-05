@@ -1,3 +1,4 @@
+import {openGameSystem,returnToBattleRules} from './panels';
 import {test,expect} from '@playwright/test';
 import {battleExample} from '../src/simulation/battleExample';
 import type {BattleRuntime} from '../src/simulation/battleRuntimeTypes';
@@ -5,13 +6,13 @@ for(const exitName of ['Back to board editor','Return to board editing'])test(`r
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
  await p.getByRole('tab',{name:'Battle',exact:true}).click();
  const setup=battleExample();
- await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'reactions.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();
+ await p.getByLabel('Import battle setup',{exact:true}).setInputFiles({name:'reactions.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(setup))});if(await p.getByRole('button',{name:'Review rules',exact:true}).isVisible())await p.getByRole('button',{name:'Review rules',exact:true}).click();await openGameSystem(p,setup.content);
  await p.getByRole('button',{name:'Configure reactions',exact:true}).click();
  const dialog=p.getByRole('dialog',{name:'Reaction rules'});await expect(dialog).toBeVisible();
  expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(500);
  await p.getByText('After being attacked',{exact:true}).click();await p.getByText('After enemy movement',{exact:true}).click();
  await p.getByRole('button',{name:'Save reactions',exact:true}).click();
- await p.getByRole('button',{name:'Start battle',exact:true}).click();
+ await returnToBattleRules(p);await p.getByRole('button',{name:'Start battle',exact:true}).click();
  const save=async()=>{await p.getByRole('button',{name:'Save',exact:true}).click();return p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.runtime.v1')!) as BattleRuntime);};
  const initial=await save(),first=initial.setup.units.find(u=>u.teamId===initial.teamOrder[0])!,enemy=initial.setup.units.find(u=>u.teamId!==first.teamId)!;
  await p.getByLabel('Active unit',{exact:true}).selectOption(first.id);await p.getByLabel('Target',{exact:true}).selectOption(enemy.id);

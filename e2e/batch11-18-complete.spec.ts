@@ -1,3 +1,4 @@
+import {openGameSystem,turnAdvancedOn} from './panels';
 import { test, expect, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { battleExample } from '../src/simulation/battleExample';
@@ -21,7 +22,9 @@ async function saveRuntime(page: Page) {
 test('authors, duplicates, exports and persists the complete advanced package', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
+  await turnAdvancedOn(page);
   await importExample(page);
+  await openGameSystem(page, battleExample().content);
   await page.getByRole('button', { name: 'Author actions, effects and advanced rules' }).click();
   const dialog = page.getByRole('dialog', { name: 'Game system and advanced rules' });
   await expect(dialog).toBeVisible();
@@ -76,7 +79,7 @@ test('authors, duplicates, exports and persists the complete advanced package', 
   await dialog.getByRole('button', { name: 'Save system', exact: true }).click();
   await expect(dialog).toHaveCount(0);
 
-  const savedConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.manual-mechanics.v1')!));
+  const savedConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('nexus.game-system.v1')!).package);
   expect(savedConfig.name).toMatch(/acceptance package copy$/);
   expect(savedConfig.revision).toBeGreaterThanOrEqual(2);
   expect(savedConfig.sequences[0].maxTransitions).toBe(9);

@@ -17,7 +17,7 @@ for (const width of [1440, 1024]) {
 
     for (const name of SIDE_PANELS) {
       await panelToggle(page,name).click();
-      await expect(page.locator('.side-panel .panel-content')).toBeVisible();
+      await expect(page.locator('.side-panel :is(.panel-content, .lib-body)')).toBeVisible();
     }
     // The Field Guide is the Help drawer, not a side panel.
     await openFieldGuide(page);
