@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Action, NumberField } from './Controls';
+import { NumberField } from './Controls';
+import { Button, Checkbox } from './components';
 import { referenceMechanics, type Comparison, type Mechanic } from '../simulation/mechanics';
 import type { AdvancedCheck, FaceEffect, SandboxState } from '../simulation/advancedTypes';
 import RuleEditor from './RuleEditor';
@@ -38,17 +39,17 @@ export default function AdvancedMechanicsEditor({ advanced, statNames, actorStat
     </details>
     {opposed && <details className="mechanic-result">
       <summary><span>Advanced opponent dice</span><small>Independent opposing pool</small></summary>
-      <label className="field"><span>Advanced opponent dice enabled</span><input aria-label="Advanced opponent dice enabled" type="checkbox" checked={Boolean(advanced.defender)} onChange={event => { if (!event.target.checked) setDefenderFacesValid(true); patch({ defender: event.target.checked ? (advanced.defender ?? { mode: 'sum' }) : undefined }); }} /></label>
+      <Checkbox label="Advanced opponent dice enabled" checked={Boolean(advanced.defender)} onChange={event => { if (!event.target.checked) setDefenderFacesValid(true); patch({ defender: event.target.checked ? (advanced.defender ?? { mode: 'sum' }) : undefined }); }} />
       {advanced.defender && <DiceEffectsEditor value={advanced.defender} onChange={next => patch({ defender: { ...advanced.defender!, ...next } })} onFacesValidityChange={setDefenderFacesValid} />}
     </details>}
     <details className="mechanic-result">
       <summary><span>Critical classification</span><small>Natural, total, or margin</small></summary>
-      <label className="field"><span>Critical enabled</span><input aria-label="Critical enabled" type="checkbox" checked={Boolean(advanced.critical)} onChange={event => patch({ critical: event.target.checked ? { basis: 'natural', op: '>=', value: 6 } : undefined })} /></label>
+      <Checkbox label="Critical enabled" checked={Boolean(advanced.critical)} onChange={event => patch({ critical: event.target.checked ? { basis: 'natural', op: '>=', value: 6 } : undefined })} />
       {advanced.critical && <><label className="field"><span>Critical basis</span><select aria-label="Critical basis" value={advanced.critical.basis} onChange={event => patch({ critical: { ...advanced.critical!, basis: event.target.value as NonNullable<AdvancedCheck['critical']>['basis'] } })}><option value="natural">Natural</option><option value="total">Total</option><option value="margin">Margin</option></select></label><div className="field-grid"><label className="field"><span>Critical operator</span><select aria-label="Critical operator" value={advanced.critical.op} onChange={event => patch({ critical: { ...advanced.critical!, op: event.target.value as Comparison } })}>{OPS.map(op => <option key={op} value={op}>{op}</option>)}</select></label><NumberField label="Critical value" value={advanced.critical.value} min={-1000000} max={1000000} onChange={value => patch({ critical: { ...advanced.critical!, value } })} /></div></>}
     </details>
     {mode === 'count_successes' && <details className="mechanic-result">
       <summary><span>Pool cancellation</span><small>Remove one success per matching face, up to the cancellation count</small></summary>
-      <label className="field"><span>Cancellation enabled</span><input aria-label="Cancellation enabled" type="checkbox" checked={Boolean(advanced.cancellation)} onChange={event => patch({ cancellation: event.target.checked ? { face: 1, count: 1 } : undefined })} /></label>
+      <Checkbox label="Cancellation enabled" checked={Boolean(advanced.cancellation)} onChange={event => patch({ cancellation: event.target.checked ? { face: 1, count: 1 } : undefined })} />
       {advanced.cancellation && <div className="field-grid"><NumberField label="Cancellation face" value={advanced.cancellation.face} min={-1000000} max={1000000} step={0.1} onChange={face => patch({ cancellation: { ...advanced.cancellation!, face } })} /><NumberField label="Cancellation count" value={advanced.cancellation.count} min={1} max={20} onChange={count => patch({ cancellation: { ...advanced.cancellation!, count } })} /></div>}
      </details>}
      <details className="mechanic-result">
@@ -61,7 +62,7 @@ export default function AdvancedMechanicsEditor({ advanced, statNames, actorStat
       <NumberField label="Elapsed ticks" value={elapsedTicks} min={0} max={1000} onChange={onElapsedTicksChange} />
       <p className="hint">Sandbox values are used for rule checks and effects. They never modify profiles, saved content, or live units.</p>
     </details>
-    {references.length > 0 && <details className="mechanic-result"><summary><span>Reference examples</span><small>Load a new independent copy</small></summary>{references.map(reference => <Action className="full" key={reference.id} onClick={() => onLoadReference?.(structuredClone(reference))}>Load {reference.name}</Action>)}</details>}
+    {references.length > 0 && <details className="mechanic-result"><summary><span>Reference examples</span><small>Load a new independent copy</small></summary>{references.map(reference => <Button className="full" key={reference.id} onClick={() => onLoadReference?.(structuredClone(reference))}>Load {reference.name}</Button>)}</details>}
   </section>;
 }
 
@@ -75,16 +76,16 @@ type DiceConfig = { faces?: number[]; reroll?: FaceEffect; explode?: FaceEffect;
   const enabledExplode = Boolean(value.explode);
   const effect = (key: 'reroll' | 'explode', fallback: FaceEffect): FaceEffect => value[key] ?? fallback;
   return <>
-    <label className="field"><span>Custom numeric faces enabled</span><input aria-label="Custom numeric faces enabled" type="checkbox" checked={enabledFaces} onChange={event => onChange({ faces: event.target.checked ? [1, 2, 3, 4, 5, 6] : undefined })} /></label>
+    <Checkbox label="Custom numeric faces enabled" checked={enabledFaces} onChange={event => onChange({ faces: event.target.checked ? [1, 2, 3, 4, 5, 6] : undefined })} />
     {enabledFaces && <label className="field"><span>Custom numeric faces (comma separated)</span><input aria-label="Custom numeric faces (comma separated)" value={facesDraft} onChange={event => setFacesDraft(event.target.value)} onBlur={() => { const entries = facesDraft.split(',').map(entry => entry.trim()); const faces = entries.map(entry => Number(entry)); if (entries.some(entry => entry === '' || !Number.isFinite(Number(entry))) || faces.length < 2) { setFacesError('Enter at least two finite numeric faces separated by commas.'); onFacesValidityChange?.(false); return; } setFacesError(''); onFacesValidityChange?.(true); onChange({ faces }); }} /></label>}{facesError && <p className="hazard-note">{facesError}</p>}
     {'mode' in value && <label className="field"><span>Combine opponent dice</span><select aria-label="Combine opponent dice" value={value.mode ?? 'sum'} onChange={event => onChange({ mode: event.target.value as 'sum' | 'keep_highest' | 'keep_lowest' | 'count_successes' })}><option value="sum">Add results</option><option value="keep_highest">Highest die</option><option value="keep_lowest">Lowest die</option><option value="count_successes">Count successes</option></select></label>}
-    <label className="field"><span>Advanced reroll enabled</span><input aria-label="Advanced reroll enabled" type="checkbox" checked={enabledReroll} onChange={event => onChange({ reroll: event.target.checked ? { op: '==', value: 1, limit: 1 } : undefined })} /></label>
+    <Checkbox label="Advanced reroll enabled" checked={enabledReroll} onChange={event => onChange({ reroll: event.target.checked ? { op: '==', value: 1, limit: 1 } : undefined })} />
     {enabledReroll && <FaceEffectEditor label="Reroll" value={effect('reroll', { op: '==', value: 1, limit: 1 })} onChange={reroll => onChange({ reroll })} />}
-    <label className="field"><span>Advanced explode enabled</span><input aria-label="Advanced explode enabled" type="checkbox" checked={enabledExplode} onChange={event => onChange({ explode: event.target.checked ? { op: '==', value: 6, limit: 1 } : undefined })} /></label>
+    <Checkbox label="Advanced explode enabled" checked={enabledExplode} onChange={event => onChange({ explode: event.target.checked ? { op: '==', value: 6, limit: 1 } : undefined })} />
     {enabledExplode && <FaceEffectEditor label="Explode" value={effect('explode', { op: '==', value: 6, limit: 1 })} onChange={explode => onChange({ explode })} />}
     {'mode' in value && value.mode === 'count_successes' && <NumberField label="Opponent pool threshold" value={value.poolThreshold ?? 4} min={-1000000} max={1000000} step={0.1} onChange={poolThreshold => onChange({ poolThreshold })} />}
     <label className="field"><span>Keep/drop mode</span><select aria-label="Keep/drop mode" value={value.selection?.mode ?? ''} onChange={event => onChange({ selection: event.target.value ? { mode: event.target.value as NonNullable<AdvancedCheck['selection']>['mode'], count: value.selection?.count ?? 1 } : undefined })}><option value="">Keep all</option><option value="keep_highest">Keep highest</option><option value="keep_lowest">Keep lowest</option><option value="drop_highest">Drop highest</option><option value="drop_lowest">Drop lowest</option></select></label>{value.selection && <NumberField label="Keep/drop count" value={value.selection.count} min={1} max={200} onChange={count => onChange({ selection: { ...value.selection!, count } })} />}
-    {'mode' in value && value.mode === 'count_successes' && <><label className="field"><span>Opponent cancellation enabled</span><input aria-label="Opponent cancellation enabled" type="checkbox" checked={Boolean(value.cancellation)} onChange={event => onChange({ cancellation: event.target.checked ? { face: 1, count: 1 } : undefined })} /></label>{value.cancellation && <div className="field-grid"><NumberField label="Opponent cancellation face" value={value.cancellation.face} min={-1000000} max={1000000} step={0.1} onChange={face => onChange({ cancellation: { ...value.cancellation!, face } })} /><NumberField label="Opponent cancellation count" value={value.cancellation.count} min={1} max={20} onChange={count => onChange({ cancellation: { ...value.cancellation!, count } })} /></div>}</>}
+    {'mode' in value && value.mode === 'count_successes' && <><Checkbox label="Opponent cancellation enabled" checked={Boolean(value.cancellation)} onChange={event => onChange({ cancellation: event.target.checked ? { face: 1, count: 1 } : undefined })} />{value.cancellation && <div className="field-grid"><NumberField label="Opponent cancellation face" value={value.cancellation.face} min={-1000000} max={1000000} step={0.1} onChange={face => onChange({ cancellation: { ...value.cancellation!, face } })} /><NumberField label="Opponent cancellation count" value={value.cancellation.count} min={1} max={20} onChange={count => onChange({ cancellation: { ...value.cancellation!, count } })} /></div>}</>}
   </>;
 }
 

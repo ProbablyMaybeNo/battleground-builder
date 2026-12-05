@@ -8,6 +8,7 @@ import BattlePanel from './BattlePanel';
 import ContentPanel from './ContentPanel';
 import MechanicsPanel from './MechanicsPanel';
 import DisplayControls from './DisplayControls';
+import BoardCheck from './BoardCheck';
 import { useEffect, useRef, useState } from 'react';
 import { Trees, Waves, Route, Shapes, Mountain, Castle, Box, BrickWall, Columns3, Layers3, Package, Crosshair, Monitor, MapPin, Gem, Scan, Plus, ArrowUpRight, Download, Upload, FolderOpen, RotateCcw, Trash2 } from 'lucide-react';
 import { useEditor } from '../state/editor';
@@ -26,6 +27,7 @@ export function BoardPanel() {
   return <><TextField label="Board name" value={b.name} onChange={name=>commit(b=>({...b,name}))}/><details><summary>New board · dimensions</summary><div className="field-grid"><NumberField label="Width" value={width} min={4} onChange={setWidth} suffix="IN"/><NumberField label="Depth" value={depth} min={4} onChange={setDepth} suffix="IN"/></div><div className="quiet-note">{width*depth} cells · 1 × 1 inch grid</div><Action className="primary full" onClick={()=>useEditor.getState().newBoard(width,depth)}><Plus size={15}/>Create blank board</Action><p className="hint">Replaces this board. Undo restores it.</p></details>
     <Action className="danger full" disabled={!b.structures.length&&!b.elements.length&&!b.markers.length} onClick={()=>useEditor.getState().clearBoard()}><Trash2 size={15}/>Clear board</Action><p className="hint">Removes objects; keeps settings. Undo available.</p>
     <div className="divider"/><Toggle label="Grid" detail="One square equals one inch" checked={b.grid.visible} onChange={()=>commit(b=>({...b,grid:{...b.grid,visible:!b.grid.visible}}))}/><Toggle label="Snap to grid" detail="Off enables ¼-inch placement" checked={b.grid.snap} onChange={()=>commit(b=>({...b,grid:{...b.grid,snap:!b.grid.snap}}))}/>
+    <BoardCheck board={b}/>
     <label className="field"><span>Board surface</span><select value={b.appearance} onChange={e=>commit(b=>({...b,appearance:e.target.value as 'teal'|'slate'}))}><option value="teal">Deep teal</option><option value="slate">Graphite</option></select></label>
     <details><summary>Board files</summary><Action className="full" onClick={()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw Error('No saved board yet. Use Save in the toolbar first.');useEditor.getState().load(parseBoard(raw));}catch(e){useEditor.getState().notify((e as Error).message);}}}><FolderOpen size={15}/>Load browser save</Action>
     <div className="button-pair"><Action onClick={()=>exportBoard(b)}><Download size={14}/>Export JSON</Action><Action onClick={()=>input.current?.click()}><Upload size={14}/>Import JSON</Action></div>
@@ -47,7 +49,7 @@ function CameraPanel(){const view=useEditor(s=>s.cameraOrientation);return <><di
 export default function Panels(){
  const workspace=useEditor(s=>s.workspace),panel=useEditor(s=>s.panel);const liveBattle=useBattle(s=>s.interactionLocked);
  if(workspace==='library')return <ContentPanel/>;
- if(workspace==='mechanics')return <WorkspacePanelFrame key="mechanics" panel="mechanics" title="Mechanics lab"><RulesPackSections area="mechanics"/><MechanicsPanel/></WorkspacePanelFrame>;
+ if(workspace==='mechanics')return <MechanicsPanel/>;
  if(workspace==='battle')return <WorkspacePanelFrame key="battle" panel="battle" title={liveBattle?'Battle controls':'Battle setup'} header={<><BattleExit/><BattleProgress/></>}><BattlePanel/><Suspense fallback={<p>Opening saved simulations…</p>}><SimulationRunsPanel/></Suspense><SavedItemsList types={['battle','simulation_batch','experiment']} title="Saved battles and simulations"/></WorkspacePanelFrame>;
  if(!panel||panel==='battle')return null;
  const names={board:'Board settings',structures:'Structures',objects:'Board objects',camera:'Camera'};
