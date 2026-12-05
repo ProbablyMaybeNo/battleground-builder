@@ -209,12 +209,6 @@ jobs:
         env:
           PLAYWRIGHT_DEV_SERVER: "1"
 
-      - name: Report only - other specs that touch Mechanics
-        continue-on-error: true
-        run: npx playwright test --project=app --output=test-results-other e2e/settlements.spec.ts e2e/ui-declutter.spec.ts e2e/ui-density.spec.ts e2e/ui-workspace-chrome.spec.ts
-        env:
-          PLAYWRIGHT_DEV_SERVER: "1"
-
       - uses: actions/upload-artifact@v4
         if: always()
         with:
