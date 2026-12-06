@@ -116,7 +116,8 @@
   .readiness li[data-ready] .readiness-state { color: var(--status-success); }
   .summary-teams li { display: flex; align-items: center; gap: 8px; font: 14px/20px var(--mono); }
   .battle-page .rule-summary { margin-bottom: 0; }
-  .setup-columns .setup-panel[aria-label=Summary] .rule-summary { grid-template-columns: 1fr; }
+  .setup-columns .setup-panel[aria-label=Summary] .rule-summary,
+  .setup-columns .setup-panel[aria-label="Game system"] .rule-summary { grid-template-columns: 1fr; }
 
   .home-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
   .app.app .home-card { display: grid; justify-items: start; gap: 8px; min-height: 140px; padding: 20px; border: 1px solid var(--main-border); border-radius: 6px; background: var(--bg); color: var(--text); text-align: left; }
