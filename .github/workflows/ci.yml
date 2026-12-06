@@ -308,11 +308,8 @@ jobs:
 
       - run: npx playwright install --with-deps chrome
 
-      - name: Generate Linux visual baselines
-        run: npx playwright test --project=app e2e/m6-visual.spec.ts --update-snapshots=all
-
       - name: Workspace accessibility, onboarding and visual checks
-        run: npx playwright test --project=app e2e/m6-.*\.spec\.ts --reporter=line,html
+        run: npx playwright test --project=app 'e2e/m6-.*\.spec\.ts' --update-snapshots=none --reporter=line,html
         env:
           PLAYWRIGHT_HTML_OPEN: never
 
