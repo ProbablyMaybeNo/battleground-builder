@@ -45,7 +45,7 @@
   .app .battle-page .setup-panel { display: block; margin: 0 0 12px; padding: 12px 16px; min-width: 0; }
   .setup-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .setup-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .setup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .setup-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; }
   .setup-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; }
 
   .team-cards { display: grid; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
