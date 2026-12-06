@@ -255,8 +255,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-  battle-report:
-    name: Remaining battle specs (report only)
+  # Temporary (M4): non-gating comparison of the battle specs on this branch and on main.
+  battle-report-head:
+    name: Battle specs report (head, ${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -278,8 +279,7 @@ jobs:
 
       - run: npx playwright install --with-deps chrome
 
-      # Temporary: reports the rest of the battle specs without gating.
-      - name: Remaining battle specs (report only)
+      - name: Battle specs (report only)
         continue-on-error: true
         timeout-minutes: 30
         run: >
@@ -294,10 +294,43 @@ jobs:
         env:
           PLAYWRIGHT_DEV_SERVER: "1"
 
-      - uses: actions/upload-artifact@v4
-        if: always()
+  # Temporary (M4): non-gating comparison of the battle specs on this branch and on main.
+  battle-report-main:
+    name: Battle specs report (main, ${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
         with:
-          name: battle-report-${{ matrix.shard }}
-          path: test-results
-          if-no-files-found: ignore
-          retention-days: 7
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chrome
+
+      - name: Battle specs (report only)
+        continue-on-error: true
+        timeout-minutes: 30
+        run: >
+          npx playwright test --project=app --timeout=60000 --reporter=list --shard=${{ matrix.shard }}/3
+          e2e/batch1.spec.ts e2e/batch3.spec.ts e2e/batch4.spec.ts e2e/batch5.spec.ts e2e/batch6.spec.ts e2e/batch7.spec.ts
+          e2e/batch8.spec.ts e2e/batch9.spec.ts e2e/batch10.spec.ts e2e/batch11-18.spec.ts e2e/batch11-18-board.spec.ts
+          e2e/batch11-18-complete.spec.ts e2e/batch25.spec.ts e2e/batch26.spec.ts e2e/batch27.spec.ts e2e/batch28-30.spec.ts
+          e2e/batch31.spec.ts e2e/batch32-33.spec.ts e2e/batch34-36.spec.ts e2e/settlements.spec.ts e2e/showcase-battle.spec.ts
+          e2e/battle-visuals.spec.ts e2e/phase2-acceptance.spec.ts e2e/phase3-examples.spec.ts e2e/phase3-restore.spec.ts
+          e2e/runtime-health.spec.ts e2e/content.spec.ts e2e/camera-navigation.spec.ts e2e/ui-motion-and-log.spec.ts
+          e2e/library-workspace.spec.ts e2e/ui-density.spec.ts e2e/ui-declutter.spec.ts
+        env:
+          PLAYWRIGHT_DEV_SERVER: "1"
