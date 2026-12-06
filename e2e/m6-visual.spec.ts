@@ -7,7 +7,7 @@ async function snapshot(page: Page, name: string) {
   // WebGL pixels vary with the renderer, and the version includes the commit being tested.
   // The chrome, labels and any overlap on top of the canvas remain in the comparison.
   await expect(page).toHaveScreenshot(`${name}.png`, {
-    mask: [page.locator('.board-canvas canvas'), page.locator('.status-version')],
+    style: '.board-canvas canvas, .status-version { visibility: hidden; }',
     animations: 'disabled',
   });
 }

@@ -136,4 +136,10 @@
     .app.battle-on-board .board-layer { top: 120px; }
     .app.app.battle-on-board .mode-strip { display: none; }
   }
+
+  @media (960px <= width < 1280px) {
+    .app .battle-page .deploy-roster-strip { flex-wrap: nowrap; overflow: auto; }
+    .deploy-roster-strip .deploy-team { flex: none; }
+    .deploy-roster-strip .deploy-chips { flex-wrap: nowrap; }
+  }
 }

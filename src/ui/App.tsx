@@ -33,10 +33,10 @@ function WorkspaceOverlay(){const workspace=useEditor(s=>s.workspace);const busy
 export default function App(){
   const battle=useBattle(s=>s.active);const display=useDisplay();
   const [welcome, setWelcome] = useState(() => !readPref('welcome-dismissed'));
-  const dismissWelcome = useCallback(() => setWelcome(open => {
-    if (open) writePref('welcome-dismissed', true);
-    return false;
-  }), []);
+  const dismissWelcome = useCallback(() => {
+    if (!readPref('welcome-dismissed')) writePref('welcome-dismissed', true);
+    setWelcome(false);
+  }, []);
   const chooseWorkspace = (next: Workspace) => {
     dismissWelcome();
     goToWorkspace(next);

@@ -433,7 +433,7 @@ function ActivationControls({ battle }: {battle: SettlementsBattle}) {
         <Action disabled={!mayCore} onClick={()=>action({type:'throwFighter',dice:faces,direction:state.carrying?throwDirection:undefined})}>Resolve Throw</Action>
       </>}
     </details>}
-    {area.length > 0 && <details><summary>Blast, smoke and templates</summary>
+    {area.length > 0 && <details><summary>Blast, smoke and effect areas</summary>
       <Pick label="Area item" value={areaItem} onChange={setAreaItem} options={area}/>
       {areaItem && <><label className="field"><span>Manual hit and scatter dice</span><input value={dice} onChange={e => setDice(e.target.value)} placeholder="d20, optional d6 on a miss"/></label>
         <Pick label="Declared area target (optional)" value={areaTargetId} onChange={setAreaTargetId} options={enemy}/>

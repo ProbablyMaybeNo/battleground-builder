@@ -18,7 +18,7 @@ import { useEditor } from '../state/editor';
 import { holdForLeave, setLeaveGuard } from '../state/leaveGuard';
 import { useLibraryNav, type LibraryCategory } from '../state/libraryNav';
 import { readPref, writePref } from '../state/uiPrefs';
-import { Button, Dialog, Field, InlineMessage, ListRow, Panel, Switch } from './components';
+import { Button, Dialog, Field, InlineMessage, ListRow, Panel, Select, Switch } from './components';
 import { goToWorkspace, workspaceHotkey } from './shell/navigate';
 import { BUILD_ORDER, CATEGORY_NAMES, Checklist } from './library/Checklist';
 import { contentRevision, contentSince, pendingContent, queueDraftSave } from './library/contentDraft';
@@ -121,7 +121,10 @@ export default function ContentPanel() {
     finally { setBusy(false); }
   };
 
-  const startNew = (next: EntryKind) => go(next, null, () => setDraft({ kind: next, at: null, entry: newEntry(contentRef.current, next), original: null }));
+  const startNew = (next: EntryKind) => go(next, null, () => {
+    setDraft({ kind: next, at: null, entry: newEntry(contentRef.current, next), original: null });
+    focusSoon('[data-field="name"]');
+  });
   const announceFirstSave = () => {
     if (email || readPref('library-save-notice')) return;
     writePref('library-save-notice', true);
@@ -284,7 +287,13 @@ export default function ContentPanel() {
       <Button variant="tertiary" onClick={() => setShowSaved(false)}>Close saved libraries</Button>
     </div>}
     {!checklistHidden && !loading && <Checklist content={content} onOpen={next => go(next)} onHide={() => hideChecklist(true)} />}
-    <div className={`lib-body ${kind ? '' : 'lib-body-system'}`}>
+    <div className="lib-category-picker">
+      <Select label="Library category" value={category} onChange={event => go(event.target.value as LibraryCategory)}>
+        {BUILD_ORDER.map(name => <option key={name} value={name}>{CATEGORY_NAMES[name]}{!loading && ` (${entriesOf(content, name).length})`}</option>)}
+        <option value="game-system">Game system</option>
+      </Select>
+    </div>
+    <div className={`lib-body ${kind ? '' : 'lib-body-system'}`} data-detail-open={Boolean(shown) || undefined}>
       <Panel title="Build order" variant="nav" className="lib-nav">
         <nav aria-label="Library categories">
           {BUILD_ORDER.map(name => <button type="button" key={name} aria-pressed={category === name} onClick={() => { if (category !== name || entryId || active) go(name); else useLibraryNav.getState().show(name); }}>{CATEGORY_NAMES[name]} <small>{loading ? '…' : entriesOf(content, name).length}</small></button>)}
@@ -312,12 +321,15 @@ export default function ContentPanel() {
               {loading ? <p role="status">Loading library…</p> : visible.length === 0 ? <p className="lib-help" role="status">{entries.length ? 'No matches. Clear the search to see all items.' : `No ${CATEGORY_NAMES[kind].toLowerCase()} yet.`}</p> :
                 visible.map(entry => <ListRow key={entry.id} aria-label={entry.name} title={entry.name} meta={rowMeta(content, kind, entry)} selected={entry.id === (active?.at ?? entryId)}
                   trailing={kind === 'teams' ? <i className="lib-dot" style={{ background: rosterColor(entry as Team, entries.indexOf(entry)) }} aria-hidden="true" /> : kind === 'factions' ? <i className="lib-dot" style={{ background: (entry as FactionDefinition).color }} aria-hidden="true" /> : undefined}
-                  onClick={() => { if (entry.id !== entryId || (active && !active.original)) go(kind, entry.id); }} />)}
+                  onClick={() => { if (entry.id !== entryId || (active && !active.original)) go(kind, entry.id, () => {
+                    if (window.matchMedia('(max-width: 959px)').matches) focusSoon('.lib-back-to-list');
+                  }); }} />)}
             </div>
             <SavedItemsList types={[ITEM_TYPE[kind]]} title={`Saved ${CATEGORY_NAMES[kind].toLowerCase()}`} />
           </div>
         </Panel>
         <Panel title={heading} className="lib-detail">
+          {shown && <Button variant="tertiary" className="lib-back-to-list" onClick={() => go(kind, null, () => focusSoon('.lib-new'))}><ArrowLeft size={16} aria-hidden="true" />Back to {CATEGORY_NAMES[kind].toLowerCase()}</Button>}
           {loading ? <p role="status">Loading library…</p> : loadError ? <InlineMessage tone="error">{loadError}</InlineMessage> : active ? <IssuesContext.Provider value={issues}>
             <div className="lib-scroll">
               <div className="lib-columns">

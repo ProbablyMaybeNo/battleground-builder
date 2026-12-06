@@ -38,7 +38,7 @@ test('teams deploy on the existing board and save independent live values',async
  await p.mouse.move(free.x,free.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('overlap');
  const platform=await boardPoint(p,24.5,10.5);await p.mouse.move(platform.x,platform.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('CLICK TO DEPLOY');await p.mouse.click(platform.x,platform.y);
  await p.locator('summary').filter({hasText:'Setup files'}).click();
- await p.getByRole('button',{name:'Keep setup in session',exact:true}).click();
+ await p.getByRole('button',{name:'Save setup in this tab',exact:true}).click();
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.setup.v1')!));
  expect(saved.units[0].stats.speed).toBe(9);expect(saved.units[1].stats.speed).toBe(4);expect(saved.content.profiles[0].stats.speed).toBe(4);
  expect(saved.units[1].position).toEqual({x:24.5,y:10.5,z:1});

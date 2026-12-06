@@ -272,7 +272,7 @@
   .lib-editors .economy-summary { margin: 0 0 8px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--divider); }
   .lib .ui-button.lib-danger-fill, .ui-dialog .ui-button.lib-danger-fill { border-color: var(--danger-fill); background: var(--danger-fill); color: var(--on-danger); }
 
-  @media (max-width: 999px) {
+  @media (max-width: 959px) {
     .app .side-panel.panel.workspace-content { overflow: auto; }
     .lib-body, .lib-body-system { display: flex; flex: none; flex-direction: column; }
     .lib .ui-panel, .lib-scroll { flex: none; overflow: visible; }
@@ -319,7 +319,7 @@
   .ui-switch-detail { color: var(--text); }
   .app .mech .ui-switch-label small { font: 13px/18px var(--prose); }
   /* The chance stays in view while the pane is scrolled to a roll or an estimate. */
-  .mech-chance { position: sticky; top: -4px; z-index: 1; padding: 4px 0; background: var(--bg); }
+  .mech-chance { padding: 4px 0; background: var(--bg); }
   .mech-headline b { display: inline-block; margin-right: 8px; color: var(--status-success); font: 700 32px/40px var(--mono); }
   .mech-headline span { font: 14px/20px var(--prose); }
   .mech-stale { font: 700 16px/24px var(--mono); }
@@ -341,17 +341,18 @@
   .mech-status { flex-shrink: 0; }
   .board-check { margin: 8px 0; }
 
-  @media (max-width: 1199px) {
-    .mech-body, .lib-body.mech-body { grid-template-columns: 220px minmax(0, 1fr); }
-    .mech-panes { grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr); }
+  @media (max-width: 1279px) {
+    .mech-body, .lib-body.mech-body { grid-template-columns: clamp(200px, 22vw, 260px) minmax(0, 1fr); }
+    .mech-panes { display: flex; flex-direction: column; overflow: auto; padding: 2px; scroll-padding: 8px; }
+    .mech .mech-pane { flex: none; }
+    .mech-panes .lib-scroll { overflow: visible; }
   }
-  @media (max-width: 999px) {
+  @media (max-width: 959px) {
     .app .side-panel.panel.workspace-mechanics { overflow: auto; }
     .mech-body, .lib-body.mech-body { display: flex; }
     .mech-heading { max-height: none; }
-    .mech-panes { display: flex; flex: none; flex-direction: column; }
-    .mech-main { flex: none; }
-    .mech .lib-footer { position: sticky; bottom: -8px; z-index: 2; background: var(--bg); padding-bottom: 8px; }
+    .mech-main, .mech-panes { flex: none; }
+    .mech-panes { overflow: visible; }
   }
 }
 
@@ -404,4 +405,41 @@
   .lib-save-notice .ui-message { margin: 0; }
   .workspace-notices:not(:empty) { justify-content: end; padding: 0 12px; }
   .ui-toast { position: static; max-width: 100%; }
+}
+
+
+@layer shared {
+  .lib-category-picker, .lib .lib-back-to-list { display: none; }
+  @media (max-width: 1279px) {
+    .lib-category-picker { display: block; }
+    .lib-category-picker .ui-field { display: flex; align-items: center; margin: 0; }
+    .lib-category-picker select { max-width: 280px; }
+    .lib-category-picker label { white-space: nowrap; }
+    .lib .lib-nav { display: none; }
+    .lib-body:not(.mech-body) { grid-template-columns: clamp(210px, 26vw, 270px) minmax(0, 1fr); }
+    .lib-body.lib-body-system { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 959px) {
+    .lib-body[data-detail-open] > .lib-list { display: none; }
+    .lib .lib-back-to-list { display: inline-flex; align-self: flex-start; margin-bottom: 8px; }
+  }
+
+  .ui-button, .app .action, .app summary { word-break: normal; overflow-wrap: normal; }
+  .ui-button { min-width: 44px; }
+  .app :is(button, select, input, textarea, summary, a, [tabindex]):focus-visible { scroll-margin: 6px; }
+  .ui-field :is(input, select):hover:not(:disabled):not([readonly]) { background: var(--hover-bg); }
+  .ui-field input[readonly] { background: transparent; }
+  .ui-field :is(input, select):disabled { background: transparent; }
+  .ui-field :is(input, select)[aria-invalid=true] { border-bottom-color: var(--status-danger); }
+  .ui-switch-track { flex: none; }
+  .ui-dialog { max-height: calc(100dvh - 48px); overflow: auto; scroll-padding: 12px; }
+  .app .ui-dialog button { min-width: 44px; min-height: 44px; }
+  .lib-save-notice .ui-message-glyph { color: var(--status-success); }
+  @media (prefers-reduced-motion: reduce) {
+    .app, .app *, .app *::before, .app *::after {
+      animation-duration: 0s;
+      transition-duration: 0s;
+      scroll-behavior: auto;
+    }
+  }
 }

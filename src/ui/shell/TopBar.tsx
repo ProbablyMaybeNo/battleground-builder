@@ -30,7 +30,7 @@ function BoardTools() {
       <button className="icon-button" aria-label="Undo" title="Undo (Ctrl/⌘ Z)" disabled={battle || !past} onClick={() => useEditor.getState().undo()}><Undo2 size={17} /></button>
       <button className="icon-button" aria-label="Redo" title="Redo (Ctrl/⌘ Shift Z)" disabled={battle || !future} onClick={() => useEditor.getState().redo()}><Redo2 size={17} /></button>
     </div>
-    <button className="save-button" onClick={() => void saveBoardFromWorkspace()} title={accountConfigured ? 'Save board to account (Ctrl/⌘ S)' : 'Session board checkpoint (Ctrl/⌘ S)'}>
+    <button className="save-button" onClick={() => void saveBoardFromWorkspace()} title={accountConfigured ? 'Save board to account (Ctrl/⌘ S)' : 'Save board in this tab (Ctrl/⌘ S)'}>
       <Save size={15} aria-hidden="true" /><span>Save board</span>{!accountConfigured && <i className={storageOk ? 'saved-dot' : 'warning-dot'} />}
     </button>
   </>;

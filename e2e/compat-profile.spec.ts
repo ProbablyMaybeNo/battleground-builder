@@ -77,6 +77,6 @@ test('the 2f60b4d profile restores, round-trips and loads in every workspace',as
  await expect(page.locator('.side-panel .panel-content')).toBeVisible();
  await expect(page.getByRole('button',{name:/Resume/}).first()).toBeVisible();
  await openLoad(page,'saved');
- await expect(page.getByLabel('Session setup',{exact:true})).toContainText('Compat fixture setup');
+ await expect(page.getByLabel('Saved setup in this tab',{exact:true})).toContainText('Compat fixture setup');
  expect(errors).toEqual([]);
 });

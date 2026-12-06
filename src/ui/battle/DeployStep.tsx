@@ -6,10 +6,36 @@ import type { BattleSetup, DeployedUnit } from '../../simulation/deployment';
 import { guidedDeploymentTurn } from '../../simulation/settlementsDeployment';
 import { useBattle } from '../../state/battle';
 import { useBattleDraft } from '../../state/battleDraft';
-import { Button, Switch } from '../components';
+import { Button, Dialog, Field, InlineMessage, Switch } from '../components';
 import { NumberField } from '../Controls';
 import { SettlementsDeploymentControls } from '../SettlementsBattlePanel';
 import UnitMark from './UnitMark';
+
+function DeployCoordinates({ setup, placingId }: { setup: BattleSetup; placingId: string }) {
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState('');
+  const unit = setup.units.find(candidate => candidate.id === placingId);
+  const close = () => { setOpen(false); setError(''); };
+  return <>
+    <Button onClick={() => setOpen(true)}>Enter coordinates</Button>
+    <Dialog open={open} title="Place at coordinates" onClose={close}>
+      <p>Enter a clear point on the board for {unit?.profileSnapshot.name ?? 'the selected model'}.</p>
+      <form onSubmit={event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        useBattle.getState().place(Number(data.get('x')), Number(data.get('y')));
+        const result = useBattle.getState();
+        if (result.setup === setup) setError(result.message);
+        else { setError(''); if (!result.placingId) close(); }
+      }}>
+        <Field label="Board X" name="x" type="number" min={0} max={setup.board.width} step="any" required autoFocus />
+        <Field label="Board Y" name="y" type="number" min={0} max={setup.board.depth} step="any" required />
+        {error && <InlineMessage tone="error">{error}</InlineMessage>}
+        <footer><Button type="submit" variant="primary">Place unit</Button><Button onClick={close}>Cancel</Button></footer>
+      </form>
+    </Dialog>
+  </>;
+}
 
 /** The docked roster strip. The board stays above it. */
 export default function DeployStep({ setup }: { setup: BattleSetup }) {
@@ -57,6 +83,7 @@ export default function DeployStep({ setup }: { setup: BattleSetup }) {
           <Button aria-label="Rotate unit 90°" onClick={() => useBattle.getState().updateFacing(current.id, ((current.facing ?? 0) + 90) % 360)}><RotateCw size={16} aria-hidden="true" />90°</Button>
           {placingId === current.id ? <Button onClick={() => useBattle.getState().arm(null)}>Stop placing</Button>
             : <Button disabled={!!guided && (!!current.position || !mayPlace(current))} onClick={() => useBattle.getState().arm(current.id)}><MapPin size={16} aria-hidden="true" />{current.position ? 'Move on board' : 'Place on board'}</Button>}
+          {placingId && <DeployCoordinates setup={setup} placingId={placingId} />}
           {current.position && <Button disabled={!!guided && guided.order.at(-1) !== current.id} onClick={() => { useBattle.getState().removePosition(current.id); useBattle.getState().select(current.id); }}><Undo2 size={16} aria-hidden="true" />Return to reserve</Button>}
           <details className="unit-details" open={details} onToggle={event => setDetails(event.currentTarget.open)}>
             <summary>Facing, stats &amp; equipment</summary>

@@ -32,7 +32,7 @@ export default defineConfig({
   ...(process.env.PLAYWRIGHT_DEV_SERVER ? { webServer: { command: 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort', url: devURL, reuseExistingServer: false } } : {}),
   // Without this, adding projects would rename every stored screenshot to
   // include the project and silently orphan the existing visual baseline.
-  snapshotPathTemplate: '{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}',
+  snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}',
   projects: [
     { name: 'app', testIgnore: '**/production/**' },
     { name: 'production', testMatch: '**/production/**' },

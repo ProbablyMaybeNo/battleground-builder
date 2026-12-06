@@ -18,7 +18,7 @@ test('Batch 1 forces retain weapons, squads, shapes and independent live facing 
  await p.getByText('Facing, stats & equipment',{exact:true}).click();await p.getByRole('button',{name:'Rotate unit 90°',exact:true}).click();await expect(p.getByLabel('Live facing')).toHaveValue('90');
  await expect(p.locator('#battle-footer-reason')).toContainText('All 3 models placed');
  await p.getByRole('button',{name:/Scout/}).first().click();await p.getByLabel('Aim',{exact:true}).fill('8');await p.getByLabel('Aim',{exact:true}).press('Tab');
- await p.getByText('Setup files',{exact:true}).click();await p.getByRole('button',{name:'Keep setup in session',exact:true}).click();
+ await p.getByText('Setup files',{exact:true}).click();await p.getByRole('button',{name:'Save setup in this tab',exact:true}).click();
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.setup.v1')!));
  expect(saved.content.equipment[0].weapon).toEqual(library.equipment![0].weapon);expect(saved.units[0].squadId).toBe('patrol');expect(saved.units[0].stats.aim).toBe(8);expect(saved.units[1].stats.aim).toBe(3);expect(saved.content.profiles[0].stats.aim).toBe(3);expect(saved.units[2].facing).toBe(90);expect(saved.units[2].profileSnapshot.facing).toBe(0);expect(saved.units[2].position.z).toBe(1);
  const setupDownload=p.waitForEvent('download');await p.getByRole('button',{name:'Export',exact:true}).click();await (await setupDownload).saveAs('verification/batch1-example-setup.json');

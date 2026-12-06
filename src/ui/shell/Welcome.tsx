@@ -31,7 +31,7 @@ export default function Welcome({ onChoose, onDismiss }: { onChoose: (workspace:
     const combat = useCombat.getState();
     combat.demo();
     if (useCombat.getState().runtime) onChoose('battle');
-    else setError(combat.message || 'The demo could not start. Try opening it from Battle.');
+    else setError(useCombat.getState().message || 'The demo could not start. Try opening it from Battle.');
   };
 
   return <section className="welcome" aria-labelledby="welcome-title" onKeyDown={event => {

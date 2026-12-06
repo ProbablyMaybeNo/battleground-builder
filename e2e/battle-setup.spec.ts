@@ -197,7 +197,7 @@ test('a kept setup resumes on the right step after reload and is listed with the
  await page.getByLabel('Battle name').fill('Kept trial');
  await button(page,'Next: Deploy').click();
  await page.getByText('Setup files',{exact:true}).click();
- await button(page,'Keep setup in session').click();
+ await button(page,'Save setup in this tab').click();
  await leaveSetup(page);
  await page.reload();
  await battleTab(page).click();
@@ -205,9 +205,9 @@ test('a kept setup resumes on the right step after reload and is listed with the
  await button(page,'Resume current setup').click();
  await expect(page).toHaveURL(/#battle\/setup\/deploy$/);
  await openLoad(page,'saved');
- await expect(page.getByLabel('Session setup',{exact:true})).toContainText('Kept trial');
- await page.getByLabel('Session setup',{exact:true}).selectOption({label:'Kept trial'});
- await button(page,'Restore session setup').click();
+ await expect(page.getByLabel('Saved setup in this tab',{exact:true})).toContainText('Kept trial');
+ await page.getByLabel('Saved setup in this tab',{exact:true}).selectOption({label:'Kept trial'});
+ await button(page,'Restore saved setup').click();
  await expect(page).toHaveURL(/#battle\/setup\/deploy$/);
  // A step link with nothing open falls back to Battle home.
  await leaveSetup(page);await page.reload();
@@ -224,9 +224,9 @@ test('every load and simulate feature is on the Load or simulate page',async({pa
  await expect(button(page,/^Load /)).toHaveCount(3);
  await review(page,'load-demos');
  await tab('Saved battles & setups').click();
- for(const name of ['Load saved battle','Save portable battle','Load portable battle','Recover previous portable save','Recover previous quick save','Restore session setup'])await expect(button(page,name)).toBeVisible();
+ for(const name of ['Load saved battle','Save portable battle','Load portable battle','Recover previous portable save','Recover previous quick save','Restore saved setup'])await expect(button(page,name)).toBeVisible();
  await tab('Import / export').click();
- for(const name of ['Import battle','Import setup file','Import Settlements battle file','Export session setup','Export current setup','Export portable battle','Export scenario template'])await expect(button(page,name).first()).toBeVisible();
+ for(const name of ['Import battle','Import setup file','Import Settlements battle file','Export saved setup','Export current setup','Export portable battle','Export scenario starting state'])await expect(button(page,name).first()).toBeVisible();
  await review(page,'load-files');
  await tab('Simulation batches').click();
  await expect(page.getByRole('region',{name:'Simulation batches',exact:true})).toBeVisible();

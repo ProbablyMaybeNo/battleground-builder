@@ -23,7 +23,7 @@ test('game setup opens the Library checklist and a successful save shows the one
   await page.getByRole('button', { name: 'Set up a game', exact: true }).click();
   await expect(page.getByText('Getting started', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'New stat', exact: true }).click();
-  const name = page.getByRole('textbox', { name: 'Name', exact: true });
+  const name = page.getByRole('textbox', { name: 'Stat name', exact: true });
   await name.fill('Health');
   await page.getByRole('button', { name: 'Save stat', exact: true }).click();
   const notice = page.getByText('Your library is kept in this tab.', { exact: false });

@@ -170,3 +170,58 @@
 @media (prefers-reduced-motion: reduce) {
   .hud-team.flash { animation: none; outline: none; }
 }
+
+
+/* Reserve a column for open content on wide screens. At narrower widths the
+   controls stay in an icon rail and open their content beside it. */
+.live-hud[data-side-open=false] { grid-template-columns: minmax(0, 1fr) 54px; }
+.live-hud[data-side-open] .hud-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  padding: 0;
+}
+.hud-side-nav {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+}
+.hud-side-nav .hud-tabs { position: static; flex: 1; flex-wrap: wrap; padding: 0; }
+.hud-side-nav .ui-tab { gap: 4px; padding: 0 6px; }
+.hud-side-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scroll-padding: 8px;
+  padding: 8px 12px 12px;
+  background: var(--bg);
+}
+.hud-side-content[hidden] { display: none; }
+.live-hud[data-side-open=false] .hud-side-nav, .live-hud[data-side-open=false] .hud-tabs { flex-direction: column; }
+.live-hud[data-side-open=false] .hud-tab-label { display: none; }
+.app .hud-menu > summary { color: var(--text); }
+
+@media (max-width: 1279px) {
+  .live-hud[data-side-open] { grid-template-columns: minmax(0, 1fr) 54px; }
+  .live-hud[data-side-open] .hud-side-nav, .live-hud[data-side-open] .hud-tabs { flex-direction: column; }
+  .live-hud[data-side-open] .hud-tab-label { display: none; }
+  .hud-side-content {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    width: min(380px, 55vw);
+    border-left: 1px solid var(--nav-border);
+  }
+  /* Keep the camera controls in the rail's layout rather than underneath it. */
+  .app.battle-on-live:has(.live-hud[data-side-open]) .orientation-cube { margin-right: 54px; }
+}
+@media (max-width: 959px) {
+  .hud-card .ui-meter { display: none; }
+  .hud-card { width: fit-content; }
+}
