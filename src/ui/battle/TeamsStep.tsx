@@ -37,7 +37,7 @@ export default function TeamsStep({ library, selected, onSelect, packSetup }: {
           <UnitMark look={look} label={team.name.trim().charAt(0).toUpperCase()} />
           <span className="team-card-text"><b>{team.name}</b><small>{rosterLine(content, team)}</small></span>
           <span className="team-card-state">{included ? 'Selected' : 'Not selected'}</span>
-          <span className="team-card-points"><b>{models} {models === 1 ? 'model' : 'models'}</b><small>{summary.points}{team.pointLimit !== undefined ? ` / ${team.pointLimit}` : ''} points</small></span>
+          <span className="team-card-points"><b>{models} {models === 1 ? 'model' : 'models'}</b><small>{summary.points} points{team.pointLimit !== undefined ? ` / ${team.pointLimit}` : ''}</small></span>
         </button>
         {!packSetup && team.pointLimit !== undefined && team.pointLimit > 0 && <Meter label={`${team.name} points used`} value={summary.points} max={team.pointLimit} />}
         {!packSetup && <Button variant="tertiary" aria-label="Edit roster" aria-description={team.name} onClick={() => openTeams(team.id)}><Pencil size={16} aria-hidden="true" />Edit</Button>}

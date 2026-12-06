@@ -258,6 +258,10 @@ jobs:
   battle-report:
     name: Remaining battle specs (report only)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
 
@@ -279,7 +283,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 30
         run: >
-          npx playwright test --project=app --timeout=60000
+          npx playwright test --project=app --timeout=60000 --reporter=list --shard=${{ matrix.shard }}/3
           e2e/batch1.spec.ts e2e/batch3.spec.ts e2e/batch4.spec.ts e2e/batch5.spec.ts e2e/batch6.spec.ts e2e/batch7.spec.ts
           e2e/batch8.spec.ts e2e/batch9.spec.ts e2e/batch10.spec.ts e2e/batch11-18.spec.ts e2e/batch11-18-board.spec.ts
           e2e/batch11-18-complete.spec.ts e2e/batch25.spec.ts e2e/batch26.spec.ts e2e/batch27.spec.ts e2e/batch28-30.spec.ts
@@ -293,7 +297,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: battle-report
+          name: battle-report-${{ matrix.shard }}
           path: test-results
           if-no-files-found: ignore
           retention-days: 7
