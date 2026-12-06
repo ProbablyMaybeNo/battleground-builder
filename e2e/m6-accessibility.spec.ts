@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { writeFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { openLoad } from './panels';
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
@@ -12,9 +12,25 @@ async function audit(page: Page, state: string) {
     id, impact, nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
   }));
   const path = test.info().outputPath(`axe-${state}.json`);
-  await writeFile(path, JSON.stringify({ state, violations, passedRules: result.passes.map(rule => rule.id) }, null, 2));
+  await writeFile(path, JSON.stringify({
+    state, violations, passedRules: result.passes.map(rule => rule.id),
+    needsReview: result.incomplete.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })),
+  }, null, 2));
   await test.info().attach(`axe-${state}`, { path, contentType: 'application/json' });
   expect(violations.filter(({ impact, id }) => impact === 'serious' || impact === 'critical' || id === 'color-contrast'), state).toEqual([]);
+}
+
+function solidContrast(locator: Locator) {
+  return locator.evaluate(node => {
+    const luminance = (colour: string) => {
+      const channels = colour.match(/[\d.]+/g)!.slice(0, 3).map(channel => Number(channel) / 255);
+      const [r, g, b] = channels.map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const style = getComputedStyle(node);
+    const foreground = luminance(style.color), background = luminance(style.backgroundColor);
+    return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+  });
 }
 
 test('axe on Board with its drawer', async ({ page }) => {
@@ -34,8 +50,11 @@ test('axe on Library with a new stat and the discard dialog', async ({ page }) =
   await expect(name).toHaveAttribute('aria-invalid', 'true');
   await audit(page, 'library-error');
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog', { name: /Save changes/ })).toBeVisible();
+  const dialog = page.getByRole('dialog', { name: /Save changes/ });
+  await expect(dialog).toBeVisible();
   await audit(page, 'discard');
+  const discard = dialog.getByRole('button', { name: 'Discard', exact: true });
+  await expect.poll(() => solidContrast(discard)).toBeGreaterThanOrEqual(4.5);
 });
 
 test('axe on Mechanics with definition and live result', async ({ page }) => {
