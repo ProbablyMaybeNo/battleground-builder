@@ -14,7 +14,8 @@ export function tabListKeys(event: React.KeyboardEvent<HTMLElement>) {
   const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
   const index = tabs.indexOf(event.target as HTMLButtonElement);
   if (index < 0) return;
-  const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+  const vertical = event.currentTarget.getAttribute('aria-orientation') === 'vertical';
+  const next = { [vertical ? 'ArrowDown' : 'ArrowRight']: index + 1, [vertical ? 'ArrowUp' : 'ArrowLeft']: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
   if (next === undefined) return;
   event.preventDefault();
   // Handled here: window-level board shortcuts must not also act on the same key.

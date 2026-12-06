@@ -8,7 +8,7 @@ test('Batch 1 forces retain weapons, squads, shapes and independent live facing 
  const library=batch1Library(),errors:string[]=[];p.on('pageerror',e=>{errors.push(e.message);console.log('Browser error:',e.message);});
  await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
  await p.goto('/');await p.getByRole('tab',{name:'Library',exact:true}).click();
- await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();
+ await p.getByLabel('Import library file').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();
  const libraryDownload=p.waitForEvent('download');await libraryMenu(p,'Export');await (await libraryDownload).saveAs('verification/batch1-example-library.json');
  await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await newBattle(p);
  await expect(p.getByRole('button',{name:/Blue team/})).toContainText(/30( \/ \d+)? points/);await expect(p.getByRole('button',{name:/Red team/})).toContainText(/25( \/ \d+)? points/);
@@ -18,7 +18,7 @@ test('Batch 1 forces retain weapons, squads, shapes and independent live facing 
  await p.getByText('Facing, stats & equipment',{exact:true}).click();await p.getByRole('button',{name:'Rotate unit 90°',exact:true}).click();await expect(p.getByLabel('Live facing')).toHaveValue('90');
  await expect(p.locator('#battle-footer-reason')).toContainText('All 3 models placed');
  await p.getByRole('button',{name:/Scout/}).first().click();await p.getByLabel('Aim',{exact:true}).fill('8');await p.getByLabel('Aim',{exact:true}).press('Tab');
- await p.getByText('Setup files',{exact:true}).click();await p.getByRole('button',{name:'Keep setup in session',exact:true}).click();
+ await p.getByText('Setup files',{exact:true}).click();await p.getByRole('button',{name:'Save setup in this tab',exact:true}).click();
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.setup.v1')!));
  expect(saved.content.equipment[0].weapon).toEqual(library.equipment![0].weapon);expect(saved.units[0].squadId).toBe('patrol');expect(saved.units[0].stats.aim).toBe(8);expect(saved.units[1].stats.aim).toBe(3);expect(saved.content.profiles[0].stats.aim).toBe(3);expect(saved.units[2].facing).toBe(90);expect(saved.units[2].profileSnapshot.facing).toBe(0);expect(saved.units[2].position.z).toBe(1);
  const setupDownload=p.waitForEvent('download');await p.getByRole('button',{name:'Export',exact:true}).click();await (await setupDownload).saveAs('verification/batch1-example-setup.json');
@@ -30,7 +30,7 @@ test('Batch 1 forces retain weapons, squads, shapes and independent live facing 
 test('invalid roster budget and faction explain why deployment is blocked',async({page:p})=>{
  const library=batch1Library();library.teams[0].pointLimit=1;
  await p.goto('/');
- const upload=async()=>{await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();await p.getByRole('tab',{name:'Battle',exact:true}).click();};
+ const upload=async()=>{await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import library file').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();await p.getByRole('tab',{name:'Battle',exact:true}).click();};
  await upload();await p.getByRole('button',{name:/^New battle/}).click();await expect(p.getByRole('button',{name:'Next: Deploy',exact:true})).toBeDisabled();await expect(p.getByLabel('Roster issues')).toContainText(/limit/i);
  library.teams[0].pointLimit=40;library.teams[0].factionId='ember';await upload();await expect(p.getByRole('button',{name:'Next: Deploy',exact:true})).toBeDisabled();await expect(p.getByLabel('Roster issues')).toContainText(/faction/i);
  library.teams[0].factionId='azure';await upload();await expect(p.getByRole('button',{name:'Next: Deploy',exact:true})).toBeEnabled();

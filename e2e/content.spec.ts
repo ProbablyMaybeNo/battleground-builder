@@ -36,6 +36,6 @@ test('invalid save and invalid import preserve the saved library',async({page:p}
  await p.getByRole('button',{name:'New stat',exact:true}).click();await p.getByLabel('Stat name').fill('Quick edit');await librarySave(p).click();
  await libraryEdit(p,'Quick edit');await p.getByLabel('Stat name').fill('');await librarySave(p).click();await expect(p.getByText('✗ Give this stat a name.')).toBeVisible();
  await p.getByRole('button',{name:'Cancel',exact:true}).click();await expect(p.getByRole('button',{name:'Quick edit',exact:true})).toBeVisible();
- await p.getByLabel('Import content JSON').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"version":999}')});await expect(p.getByRole('alert')).toBeVisible();
+ await p.getByLabel('Import library file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"version":999}')});await expect(p.getByRole('alert')).toBeVisible();
  await p.reload();await libraryEdit(p,'Quick edit');await expect(p.getByLabel('Stat name')).toHaveValue('Quick edit');
 });

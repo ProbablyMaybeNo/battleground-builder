@@ -111,7 +111,7 @@ export default function MechanicsPanel(){
  const statSources=useMemo(()=>{
   if(!checkContent)return [];
   const statNames=Object.fromEntries(checkContent.stats.map(s=>[s.id,s.name]));
-  const templates:StatSource[]=checkContent.profiles.map(p=>({id:'profile:'+p.id,name:'Template · '+p.name,stats:p.stats,bonuses:{},statNames}));
+  const templates:StatSource[]=checkContent.profiles.map(p=>({id:'profile:'+p.id,name:'Profile · '+p.name,stats:p.stats,bonuses:{},statNames}));
   const live:StatSource[]=battle?.units.map((u,i)=>({id:'unit:'+u.id,name:`Live · ${checkContent.teams.find(t=>t.id===u.teamId)?.name??'Team'} · ${u.profileSnapshot.name} ${i+1}`,stats:u.stats,bonuses:{},statNames}))??[];
   return [...live,...templates];
  },[checkContent,battle]);
@@ -154,7 +154,7 @@ export default function MechanicsPanel(){
    const run=await simulationRequest<CheckRun>('check',{input,spec:originalCommand?.spec??mechanicSpec(bound!.mechanic),seed:rollSeed,...(commandSandbox?{sandboxState:commandSandbox}:{}),...(commandTicks===undefined?{}:{elapsedTicks:commandTicks}),...(repeat?{expectedEngineHash:repeat.run.engine.source_hash}:{})});
    const result:SavedRun & {sandboxState?:SandboxState;elapsedTicks?:number}={id:crypto.randomUUID(),createdAt:new Date().toISOString(),mechanic:m,input,run,...(commandSandbox?{sandboxState:structuredClone(commandSandbox)}:{}),...(commandTicks===undefined?{}:{elapsedTicks:commandTicks}),...(repeat?.bindingAudit?{bindingAudit:repeat.bindingAudit}:bound?.contributions.length?{bindingAudit:{context:bound.context,contributions:bound.contributions}}:{})};
    setSaved(result);
-   try{await saveRecord('runs',result);setMessage(repeat?'Test complete · repeated with the original board and seed.':'Test complete · result kept in this browser session. Save it to your account separately to keep it online.');}
+   try{await saveRecord('runs',result);setMessage(repeat?'Test complete · repeated with the original board and seed.':'Test complete · result kept in this tab. Save it to your account separately to keep it online.');}
    catch(reason){setError((reason as Error).message);}
   }catch(reason){setError((reason as Error).message);}finally{setBusy(false);}
  };
@@ -252,6 +252,7 @@ export default function MechanicsPanel(){
   onKeyDown={event=>{
    if(event.key!=='Escape'||(event.target as HTMLElement).closest('dialog'))return;
    event.stopPropagation();
+   if(event.repeat)return;
    // A dirty editor asks first. Left alone, this same key press would then cancel the prompt.
    if(holdForLeave(close))event.preventDefault();else close();
   }}>
@@ -307,28 +308,27 @@ export default function MechanicsPanel(){
       </div>
      </Panel>
      <Panel title="Live result" className="mech-pane">
-      <div className="lib-scroll">
        {active&&mechanic?<LiveResult resolved={resolved} problem={problem} using={usingStats} signature={signature} estimate={estimate?.session===active.session?estimate:null}
          saved={saved} busy={busy} blocked={!advancedInputValid} seed={seed} onSeed={setSeed} trials={trials} onTrials={setTrials}
          onRoll={()=>void test()} onRepeat={run=>void test(run)} onEstimate={()=>void runEstimate()}/>
-       :<><p className="lib-help">Select a mechanic to see its chance.</p>{saved&&<><h4>Latest test run</h4><CheckResultCard saved={saved} busy={busy} onRepeat={()=>void test(saved)}/></>}</>}
-      </div>
+       :<div className="lib-scroll"><p className="lib-help">Select a mechanic to see its chance.</p>{saved&&<><h4>Latest test run</h4><CheckResultCard saved={saved} busy={busy} onRepeat={()=>void test(saved)}/></>}</div>}
      </Panel>
     </div>
     {active?<footer className="lib-footer">
      <div className="lib-footer-status">
       {dirty&&<p className="lib-unsaved" role="status"><span aria-hidden="true">! </span>Unsaved changes</p>}
+      {!advancedInputValid&&<p id="mechanic-save-reason">! Fix the highlighted fields before saving.</p>}
       {message&&<p className="lib-help" role="status">{message}</p>}
       <FormError message={error} attempt={saveAttempt}/>
      </div>
      <Button disabled={busy||(!dirty&&Boolean(active.original))} onClick={cancel}>Cancel</Button>
-     <Button variant="primary" disabled={busy||!advancedInputValid} onClick={()=>void save()}><Save size={14} aria-hidden="true"/>{saveLabel}</Button>
+     <Button variant="primary" disabled={busy||!advancedInputValid} aria-describedby={!advancedInputValid ? 'mechanic-save-reason' : undefined} onClick={()=>void save()}><Save size={14} aria-hidden="true"/>{saveLabel}</Button>
     </footer>:<div className="mech-status">{message&&<InlineMessage tone="success">{message}</InlineMessage>}{error&&<InlineMessage tone="error">{error}</InlineMessage>}</div>}
    </div>
   </div>
   <Dialog open={Boolean(pending)} title={`Save changes to ${mechanic?.name.trim()||'this mechanic'}?`} onClose={()=>setPending(null)} footer={<>
    <Button variant="primary" disabled={busy||!advancedInputValid} onClick={()=>{const next=pending;setPending(null);if(next)void save(next.proceed);}}>Save</Button>
-   <Button variant="danger" onClick={()=>{const next=pending;setPending(null);discard();next?.proceed();}}>Discard</Button>
+   <Button variant="danger" className="lib-danger-fill" onClick={()=>{const next=pending;setPending(null);discard();next?.proceed();}}>Discard</Button>
    <Button onClick={()=>setPending(null)}>Keep editing</Button>
   </>}><p>You have unsaved changes.</p></Dialog>
   <Dialog open={Boolean(deleting)} title={`Delete ${deleting?.name??''}?`} onClose={()=>setDeleting(null)} footer={<>

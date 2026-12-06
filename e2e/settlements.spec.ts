@@ -82,7 +82,7 @@ test('runs paired diagnostics and installs a second game system side by side', a
   await page.getByText('Crosscheck · Battle setup',{exact:true}).click();
   await page.getByRole('button',{name:'Deploy Crosscheck teams'}).click();
   await page.getByText('Setup files',{exact:true}).click();
-  await page.getByRole('button',{name:'Keep setup in session',exact:true}).click();
+  await page.getByRole('button',{name:'Save setup in this tab',exact:true}).click();
   await page.reload();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByRole('button',{name:'Resume current setup'}).click();
@@ -191,7 +191,7 @@ test('offers Return Fire only to the declared Blast target before the area roll'
   await page.getByRole('button',{name:'Activate Mara'}).click();
   const pass=page.getByRole('button',{name:'Pass reaction',exact:true});
   while(await pass.isVisible())await pass.click();
-  await page.getByText('Blast, smoke and templates',{exact:true}).click();
+  await page.getByText('Blast, smoke and effect areas',{exact:true}).click();
   await page.getByRole('combobox',{name:'Area item',exact:true}).selectOption('V2-259');
   await page.getByRole('combobox',{name:'Declared area target (optional)',exact:true}).selectOption({label:'Mara'});
   await page.getByRole('button',{name:'Declare area attack',exact:true}).click();
@@ -341,7 +341,7 @@ test('saves deployment after a tie, a reroll and the winning crew’s zone choic
   await order.getByRole('button',{name:'Choose North edge · 6″'}).click();
   await expect(order.getByText('South Watch places the next fighter.')).toBeVisible();
   await page.getByText('Setup files',{exact:true}).click();
-  await page.getByRole('button',{name:'Keep setup in session',exact:true}).click();
+  await page.getByRole('button',{name:'Save setup in this tab',exact:true}).click();
   await page.reload();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await page.getByRole('button',{name:'Resume current setup'}).click();

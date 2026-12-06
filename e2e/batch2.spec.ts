@@ -9,7 +9,7 @@ test('Batch 2 authored critical rule is repeatable, saved, and isolated from the
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));const board=sampleBoard();
  await p.addInitScript(b=>sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b)),board);
  await p.goto('/');await p.getByRole('tab',{name:'Library',exact:true}).click();
- await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(batch1Library()))});
+ await p.getByLabel('Import library file').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(batch1Library()))});
  await expect(p.getByText('Library file checked and imported.')).toBeVisible();
  await p.getByRole('tab',{name:'Mechanics',exact:true}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
  const fill=async(label:string,value:string)=>{await (await reveal(p,p.getByLabel(label,{exact:true}))).fill(value);await (await reveal(p,p.getByLabel(label,{exact:true}))).press('Tab');};
@@ -44,7 +44,7 @@ test('Batch 2 distributions and bounded explosion errors are visible',async({pag
 test('Batch 2 source values and invalid opponent drafts recover correctly',async({page:p})=>{
  const library=batch1Library();library.profiles[1].stats={aim:7};
  await p.goto('/');await p.getByRole('tab',{name:'Library',exact:true}).click();
- await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
+ await p.getByLabel('Import library file').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
  await expect(p.getByText('Library file checked and imported.')).toBeVisible();await p.getByRole('tab',{name:'Mechanics',exact:true}).click();await p.getByRole('button',{name:'New mechanic',exact:true}).click();
  await (await reveal(p,p.getByRole('switch',{name:/Show advanced controls/}))).check();await p.locator('.advanced-editor > details > summary').filter({hasText:'Sandbox state'}).click();
  await expect(p.getByLabel('Actor Aim',{exact:true})).toHaveValue('3');await expect(p.getByLabel('Target Aim',{exact:true})).toHaveValue('7');

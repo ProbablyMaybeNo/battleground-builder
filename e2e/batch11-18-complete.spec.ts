@@ -139,7 +139,7 @@ test('plays authored support and hacking, inspects resources, and reloads equipm
   expect(runtime.milestone!.equipment.instances[before.id].magazine).toBe(3);
 
   await page.getByLabel('Authored action', { exact: true }).selectOption('override');
-  await page.getByLabel('Authored action target', { exact: true }).selectOption('terrain:demo-terminal');
+  await page.getByLabel('Action target', { exact: true }).selectOption('terrain:demo-terminal');
   await page.getByRole('button', { name: 'Execute Override', exact: true }).click();
   runtime = await saveRuntime(page);
   expect(runtime.milestone?.logs.join(' ')).toMatch(/Override|hacking|action/i);

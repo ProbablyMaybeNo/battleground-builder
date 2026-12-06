@@ -11,11 +11,16 @@ import { defineConfig } from '@playwright/test';
  * only suite that says anything about the deployed artifact. Point it at the
  * container with PLAYWRIGHT_BASE_URL.
  */
+const devURL = 'http://127.0.0.1:4173';
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? (process.env.PLAYWRIGHT_DEV_SERVER ? devURL : 'http://127.0.0.1:5173');
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 120000,
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:5173',
+    baseURL,
+    // Existing regression specs start after onboarding. The Welcome specs use a fresh profile explicitly.
+    storageState: { cookies: [], origins: [{ origin: new URL(baseURL).origin, localStorage: [{ name: 'bgb.ui.welcome-dismissed.v1', value: 'true' }] }] },
     viewport: { width: 1440, height: 900 },
     channel: 'chrome',
     headless: true,
@@ -24,10 +29,10 @@ export default defineConfig({
   },
   workers: 1,
   // CI has no dev server running, so it asks Playwright to start one.
-  ...(process.env.PLAYWRIGHT_DEV_SERVER ? { webServer: { command: 'npm run dev -- --host 127.0.0.1 --port 5173 --strictPort', url: 'http://127.0.0.1:5173', reuseExistingServer: false } } : {}),
+  ...(process.env.PLAYWRIGHT_DEV_SERVER ? { webServer: { command: 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort', url: devURL, reuseExistingServer: false } } : {}),
   // Without this, adding projects would rename every stored screenshot to
   // include the project and silently orphan the existing visual baseline.
-  snapshotPathTemplate: '{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}',
+  snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}',
   projects: [
     { name: 'app', testIgnore: '**/production/**' },
     { name: 'production', testMatch: '**/production/**' },

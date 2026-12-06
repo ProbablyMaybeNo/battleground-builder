@@ -30,20 +30,21 @@ function BoardTools() {
       <button className="icon-button" aria-label="Undo" title="Undo (Ctrl/⌘ Z)" disabled={battle || !past} onClick={() => useEditor.getState().undo()}><Undo2 size={17} /></button>
       <button className="icon-button" aria-label="Redo" title="Redo (Ctrl/⌘ Shift Z)" disabled={battle || !future} onClick={() => useEditor.getState().redo()}><Redo2 size={17} /></button>
     </div>
-    <button className="save-button" onClick={() => void saveBoardFromWorkspace()} title={accountConfigured ? 'Save board to account (Ctrl/⌘ S)' : 'Session board checkpoint (Ctrl/⌘ S)'}>
+    <button className="save-button" onClick={() => void saveBoardFromWorkspace()} title={accountConfigured ? 'Save board to account (Ctrl/⌘ S)' : 'Save board in this tab (Ctrl/⌘ S)'}>
       <Save size={15} aria-hidden="true" /><span>Save board</span>{!accountConfigured && <i className={storageOk ? 'saved-dot' : 'warning-dot'} />}
     </button>
   </>;
 }
 
-export default function TopBar() {
+export default function TopBar({ welcome, onNavigate }: { welcome: boolean; onNavigate: () => void }) {
   const workspace = useEditor(s => s.workspace), helpOpen = useEditor(s => s.helpOpen);
+  const navigate = (id: typeof workspace) => { onNavigate(); goToWorkspace(id); };
   return <header className="topbar">
-    <a className="brand" href="#board" aria-label="Battleground Builder home" onClick={event => { event.preventDefault(); goToWorkspace('board'); }}><span className="brand-mark"><i /></span><div>BATTLEGROUND</div></a>
+    <a className="brand" href="#board" aria-label="Battleground Builder home" onClick={event => { event.preventDefault(); navigate('board'); }}><span className="brand-mark"><i /></span><div>BATTLEGROUND</div></a>
     <div className="workspace-tabs" role="tablist" aria-label="Workspaces" onKeyDown={tabListKeys}>
-      {WORKSPACES.map(id => <Tab key={id} data-workspace-tab={id} selected={workspace === id} hotkey={workspaceHotkey[id]} title={`${workspaceNames[id]} (Ctrl+${workspaceHotkey[id]})`} onClick={() => goToWorkspace(id)}>{workspaceNames[id]}</Tab>)}
+      {WORKSPACES.map(id => <Tab key={id} data-workspace-tab={id} selected={workspace === id} hotkey={workspaceHotkey[id]} title={`${workspaceNames[id]} (Ctrl+${workspaceHotkey[id]})`} onClick={() => navigate(id)}>{workspaceNames[id]}</Tab>)}
     </div>
-    <div className="topbar-space">{workspace === 'board' && <BoardTools />}</div>
+    <div className="topbar-space">{workspace === 'board' && !welcome && <BoardTools />}</div>
     <GuestChip />
     <Button variant="tertiary" className="help-button" aria-label="Help" title="Help and field guide" aria-expanded={helpOpen} aria-controls="workspace-panel-help" onClick={() => useEditor.getState().setHelpOpen(!helpOpen)}><CircleHelp size={20} aria-hidden="true" /></Button>
   </header>;

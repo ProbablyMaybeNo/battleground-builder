@@ -16,7 +16,7 @@
   overflow: hidden;
 }
 .account-button span { overflow: hidden; text-overflow: ellipsis; }
-.account-button:hover { border-color: var(--secondary-text); background: var(--hover-bg); }
+.account-button:hover { border-color: var(--secondary-text); background: var(--hover-bg); color: var(--text); }
 .account-dialog {
   width: min(560px, calc(100vw - 28px));
   max-height: min(780px, calc(100dvh - 28px));

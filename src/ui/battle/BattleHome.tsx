@@ -61,8 +61,8 @@ export default function BattleHome() {
     {resumable && <section className="ui-panel ui-panel-main setup-panel" aria-label="Resume">
       <h3>Resume</h3>
       {setup && <div className="resume-row"><p><b>{setupName(setup)}</b><small>Setup · {placed} of {setup.units.length} models placed</small></p><Button variant="primary" onClick={resume}><RotateCcw size={16} aria-hidden="true" />Resume current setup</Button></div>}
-      {savedBattle && <div className="resume-row"><p><b>Saved battle</b><small>{runtime ? `Round ${runtime.round} · ${runtime.status}` : 'Kept in this session'}</small></p><Button variant={setup ? 'secondary' : 'primary'} disabled={busy} onClick={resumeBattle}><RotateCcw size={16} aria-hidden="true" />Resume saved battle</Button></div>}
-      {savedSettlements && <div className="resume-row"><p><b>Settlements battle</b><small>Kept in this session</small></p><Button variant={setup || savedBattle ? 'secondary' : 'primary'} onClick={resumeSettlements}>Resume Settlements save</Button></div>}
+      {savedBattle && <div className="resume-row"><p><b>Saved battle</b><small>{runtime ? `Round ${runtime.round} · ${runtime.status}` : 'Kept in this tab'}</small></p><Button variant={setup ? 'secondary' : 'primary'} disabled={busy} onClick={resumeBattle}><RotateCcw size={16} aria-hidden="true" />Resume saved battle</Button></div>}
+      {savedSettlements && <div className="resume-row"><p><b>Settlements battle</b><small>Kept in this tab</small></p><Button variant={setup || savedBattle ? 'secondary' : 'primary'} onClick={resumeSettlements}>Resume Settlements save</Button></div>}
     </section>}
     {(settlements.length > 0 || systems.length > 0) && <section className="ui-panel ui-panel-main setup-panel" aria-label="Other game systems">
       <h3>Other game systems</h3>

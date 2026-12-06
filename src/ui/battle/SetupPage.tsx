@@ -117,7 +117,7 @@ export default function SetupPage({ step }: { step: SetupStep }) {
       <div className="setup-actions">
         <Button variant="tertiary" onClick={() => useBattleNav.getState().show({ view: 'home' })}>Battle home</Button>
         {setup && <details className="setup-menu"><summary>Setup files</summary><div>
-          <Button onClick={() => { try { keepSetup(setup); setNotice('Battle setup kept in this session. Save it to your account to use it later.'); } catch (reason) { setError((reason as Error).message); } }}><Save size={16} aria-hidden="true" />Keep setup in session</Button>
+          <Button onClick={() => { try { keepSetup(setup); setNotice('Battle setup saved in this tab. Save it to your account to use it later.'); } catch (reason) { setError((reason as Error).message); } }}><Save size={16} aria-hidden="true" />Save setup in this tab</Button>
           <AccountSaveAction itemType="battle" label="Save battle setup to account" name={name.trim() || 'Untitled battle'} payload={{ ...structuredClone(setup), name: name.trim() || 'Untitled battle' }} />
           <Button onClick={() => exportSetup(setup, name)}><Download size={16} aria-hidden="true" />Export</Button>
           <Button onClick={returnToBoardEditor}>Back to board editor</Button>
@@ -143,7 +143,7 @@ export default function SetupPage({ step }: { step: SetupStep }) {
       {footer.next}
     </footer>
     <Dialog open={replacing} title="Start deployment again?" onClose={() => setReplacing(false)} footer={<><Button variant="primary" onClick={begin}>Change teams</Button><Button onClick={() => { useBattleDraft.getState().patch({ teamIds: setup?.teamIds ?? null }); setReplacing(false); }}>Keep current teams</Button></>}>
-      <p>Changing teams starts a new deployment. {placed} placed {placed === 1 ? 'model' : 'models'}, per-battle stats and rule overrides will be cleared. A setup you kept in this session stays in the saved list.</p>
+      <p>Changing teams starts a new deployment. {placed} placed {placed === 1 ? 'model' : 'models'}, per-battle stats and rule overrides will be cleared. A setup saved in this tab stays in the saved list.</p>
     </Dialog>
     {error && shown === 'teams' && !library && <InlineMessage tone="error">{error}</InlineMessage>}
   </>;

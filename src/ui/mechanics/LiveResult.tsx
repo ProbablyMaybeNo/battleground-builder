@@ -47,6 +47,7 @@ export function LiveResult({resolved,problem,using,signature,estimate,saved,busy
    :current?<><p className="mech-headline"><b>≈ {percent(estimate!.result.successRate)}</b> <span>estimated chance, from {estimate!.result.trials} runs</span></p><p className="lib-help">{odds.reason}</p></>
    :<><p className="mech-stale"><span aria-hidden="true">! </span>Out of date · Re-estimate</p><p className="lib-help">{odds.reason}</p>{reestimate}</>}
   </div>
+  <div className="lib-scroll mech-result-scroll">
   {!problem&&odds?.status==='exact'&&<Histogram scores={odds.scores}/>}
   <section className="mech-block">
    <h4>Try one roll</h4>
@@ -62,6 +63,7 @@ export function LiveResult({resolved,problem,using,signature,estimate,saved,busy
    {estimate&&<section className="mechanic-result" aria-label="Dice distribution" data-stale={!current||undefined}><div className="section-label">ESTIMATED ODDS</div><DistributionView result={estimate.result} exactSuccessRate={estimate.exactRate}/></section>}
   </section>
   <details className="mechanic-test-settings"><summary>Test settings · seed and sample size</summary><NumberField label="Random seed" value={seed} min={0} max={2147483647} onChange={onSeed}/><p className="lib-help">The same seed and settings reproduce the same sample. Changing it does not change the underlying odds.</p><NumberField label="Distribution trials" value={trials} min={1} max={2000} onChange={onTrials}/><p className="lib-help">More trials make the estimate steadier. One roll can pass or fail, but cannot measure the long-run chance.</p></details>
+  </div>
  </>;
 }
 

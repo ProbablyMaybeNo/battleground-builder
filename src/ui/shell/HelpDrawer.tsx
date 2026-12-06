@@ -12,7 +12,7 @@ function close() {
 }
 
 /** Non-modal: the workspace behind it stays usable. Mounted only while open, so it always opens on "Start here". */
-function Drawer() {
+function Drawer({ onWelcome }: { onWelcome: () => void }) {
   const [view, setView] = useState<GuideView>('start');
   const drawer = useRef<HTMLElement>(null);
   // Take focus when someone opened it, not when it is restored on page load.
@@ -30,12 +30,13 @@ function Drawer() {
     <div className="help-drawer-body" role="tabpanel" tabIndex={0} aria-label="Field Guide content"><FieldGuideContent view={view} /></div>
     <footer className="help-drawer-footer">
       <span>{view === 'guide' ? 'Use the sections as a reference while you work.' : 'A short exercise to learn the editor loop.'}</span>
+      <Button variant="tertiary" onClick={onWelcome}>Welcome</Button>
       <Button onClick={close}>Back to workspace</Button>
     </footer>
   </section>;
 }
 
-export default function HelpDrawer() {
+export default function HelpDrawer({ onWelcome }: { onWelcome: () => void }) {
   const open = useEditor(s => s.helpOpen);
-  return open ? <Drawer /> : null;
+  return open ? <Drawer onWelcome={onWelcome} /> : null;
 }

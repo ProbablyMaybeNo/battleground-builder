@@ -1,8 +1,7 @@
-import {leaveSetup,returnToBattleReview} from './panels';
+import {openLibraryCategory} from './panels';
 import {test,expect,type Page} from '@playwright/test';
 
 const KINDS=[['stat','Stat name','Stats'],['faction','Faction name','Factions'],['unit','Profile name','Units'],['team','Team name','Teams'],['equipment','Item name','Equipment']];
-const openCategory=(page:Page,list:string)=>page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+list)}).click();
 /** The Library body and each of its scrolling panes stay within their own width. */
 const overflowing=(page:Page)=>page.locator('.side-panel :is(.lib-body, .lib-body .ui-panel, .lib-scroll, .lib-footer)').evaluateAll(nodes=>nodes.filter(node=>node.scrollWidth>node.clientWidth+1).map(node=>node.className));
 
@@ -11,7 +10,7 @@ test('all Library editors announce failed saves, keep drafts and recover without
   const board=await page.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));
   await page.getByRole('tab',{name:'Library',exact:true}).click();
   for(const [kind,label,list] of KINDS){
-    await openCategory(page,list);
+    await openLibraryCategory(page,list);
     const trigger=page.getByRole('button',{name:`New ${kind}`,exact:true});await trigger.click();
     const save=page.getByRole('button',{name:`Save ${kind}`,exact:true});
     const field=page.getByLabel(label,{exact:true});await field.fill('');await field.press('Tab');
@@ -33,6 +32,7 @@ test('all Library editors announce failed saves, keep drafts and recover without
     }
     await save.click();await expect(save).toHaveCount(0);
     await expect(page.getByRole('button',{name:`Edit Verified ${kind}`,exact:true})).toBeFocused();
+    await page.getByRole('button',{name:`Back to ${list.toLowerCase()}`,exact:true}).click();
     await expect(page.getByRole('button',{name:`Verified ${kind}`,exact:true})).toBeVisible();
   }
   expect(await page.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'))).toBe(board);
@@ -42,7 +42,7 @@ test('Library dialogs retain drafts, isolate shortcuts and wrap focus at a narro
   await page.setViewportSize({width:600,height:600});await page.goto('/');
   await page.getByRole('tab',{name:'Library',exact:true}).click();
   for(const [kind,label,list] of KINDS){
-    await openCategory(page,list);
+    await openLibraryCategory(page,list);
     const trigger=page.getByRole('button',{name:`New ${kind}`,exact:true});await trigger.click();
     const field=page.getByLabel(label,{exact:true});
     await field.fill(`Draft ${kind}`);await field.press('Tab');

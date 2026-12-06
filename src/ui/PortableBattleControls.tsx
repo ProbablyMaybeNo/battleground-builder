@@ -17,7 +17,7 @@ export function PortableSaveActions(){const combat=useCombat();return <>
 
 export function PortableExportActions(){const combat=useCombat();return <>
  <Action disabled={combat.busy||!combat.runtime?.phase2} onClick={()=>{try{const r=combat.runtime!;exportPhase2Bundle(createPhase2Bundle(r.setup,r.phase2!.configuration,r));}catch(e){fail(e);}}}>Export portable battle</Action>
- <Action disabled={combat.busy||!combat.runtime?.phase2?.resetSnapshot} onClick={()=>{try{const r=combat.runtime!,snapshot=r.phase2!.resetSnapshot!;exportPhase2Bundle(createPhase2Bundle(snapshot.setup,snapshot.rules.phase2!,undefined,snapshot.rules.milestone,snapshot.rules));}catch(e){fail(e);}}}>Export scenario template</Action>
+ <Action disabled={combat.busy||!combat.runtime?.phase2?.resetSnapshot} onClick={()=>{try{const r=combat.runtime!,snapshot=r.phase2!.resetSnapshot!;exportPhase2Bundle(createPhase2Bundle(snapshot.setup,snapshot.rules.phase2!,undefined,snapshot.rules.milestone,snapshot.rules));}catch(e){fail(e);}}}>Export scenario starting state</Action>
 </>;}
 
 export function ReferenceBattles(){

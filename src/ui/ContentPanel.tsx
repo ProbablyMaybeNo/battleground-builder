@@ -6,6 +6,7 @@ import SavedItemsList from '../account/SavedItemsList';
 import type { SavedItem, SavedItemType } from '../account/cloudSaves';
 import { accountConfigured } from '../account/supabase';
 import { useEntitlement } from '../account/subscription';
+import { useAccountEmail } from '../account/useAccountEmail';
 import { createEmptyContent, downloadContent, parseContentJSON, readContent, type ContentDocument } from '../simulation/contentStorage';
 import { referenceMechanics, type Mechanic } from '../simulation/mechanics';
 import { readRecords, saveRecord } from '../simulation/storage';
@@ -17,7 +18,7 @@ import { useEditor } from '../state/editor';
 import { holdForLeave, setLeaveGuard } from '../state/leaveGuard';
 import { useLibraryNav, type LibraryCategory } from '../state/libraryNav';
 import { readPref, writePref } from '../state/uiPrefs';
-import { Button, Dialog, Field, InlineMessage, ListRow, Panel, Switch } from './components';
+import { Button, Dialog, Field, InlineMessage, ListRow, Panel, Select, Switch } from './components';
 import { goToWorkspace, workspaceHotkey } from './shell/navigate';
 import { BUILD_ORDER, CATEGORY_NAMES, Checklist } from './library/Checklist';
 import { contentRevision, contentSince, pendingContent, queueDraftSave } from './library/contentDraft';
@@ -63,6 +64,7 @@ export default function ContentPanel() {
   const [advanced, setAdvanced] = useState(() => readPref('advanced'));
   const [checklistHidden, setChecklistHidden] = useState(() => readPref('library-checklist'));
   const [showSaved, setShowSaved] = useState(false);
+  const email = useAccountEmail();
   const entitlement = useEntitlement();
   const importInput = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLElement>(null);
@@ -118,7 +120,15 @@ export default function ContentPanel() {
     finally { setBusy(false); }
   };
 
-  const startNew = (next: EntryKind) => go(next, null, () => setDraft({ kind: next, at: null, entry: newEntry(contentRef.current, next), original: null }));
+  const startNew = (next: EntryKind) => go(next, null, () => {
+    setDraft({ kind: next, at: null, entry: newEntry(contentRef.current, next), original: null });
+    focusSoon('[data-field="name"]');
+  });
+  const announceFirstSave = () => {
+    if (email || readPref('library-save-notice')) return;
+    writePref('library-save-notice', true);
+    window.dispatchEvent(new Event('bgb:first-library-save'));
+  };
   const startEdit = (entry: Entry) => { if (!kind) return; setError(''); setMessage(''); setDraft({ kind, at: entry.id, entry: structuredClone(entry), original: structuredClone(entry) }); focusSoon('[data-field="name"]'); };
   const change = (patch: object) => setDraft(current => current ? { ...current, entry: { ...current.entry, ...patch } as Entry } : current);
   const cancel = () => { const wasNew = !active?.original; setDraft(null); setError(''); focusSoon(wasNew ? '.lib-new' : '.lib-edit'); };
@@ -135,6 +145,7 @@ export default function ContentPanel() {
     }
     const entry = structuredClone(active.entry);
     if (!await persist(withEntry(contentRef.current, active.kind, entry), `${entry.name} saved in this browser.`)) return;
+    announceFirstSave();
     dirtyRef.current = false;
     setDraft(null);
     if (leaving) { leaving(); return; }
@@ -245,6 +256,7 @@ export default function ContentPanel() {
     onKeyDown={event => {
       if (event.key !== 'Escape' || (event.target as HTMLElement).closest('dialog')) return;
       event.stopPropagation();
+      if (event.repeat) return;
       // A dirty editor asks first. Left alone, this same key press would then cancel the prompt. Asking
       // before `close` blurs the field also lets the prompt hand focus back to it.
       if (holdForLeave(close)) event.preventDefault(); else close();
@@ -258,20 +270,26 @@ export default function ContentPanel() {
         <Button disabled={busy || loading} onClick={() => { closeMenu(); whenClean(() => importInput.current?.click()); }}><Upload size={14} aria-hidden="true" />Import</Button>
         <Button disabled={busy || loading} onClick={() => { closeMenu(); try { downloadContent(contentRef.current); setMessage('Library exported.'); setError(''); } catch (reason) { setError(plainError(reason, contentRef.current)); } }}><Download size={14} aria-hidden="true" />Export</Button>
         <AccountSaveAction itemType="content_library" name="Content library" payload={content as unknown as Record<string, unknown>} label="Save to account" />
-        <Button disabled={busy || loading} onClick={() => { closeMenu(); void persist(contentRef.current, 'Library saved in this browser.'); }}><Save size={14} aria-hidden="true" />Save in this browser</Button>
+        <Button disabled={busy || loading} onClick={() => { closeMenu(); void persist(contentRef.current, 'Library saved in this browser.').then(ok => { if (ok) announceFirstSave(); }); }}><Save size={14} aria-hidden="true" />Save in this browser</Button>
         <Button aria-pressed={showSaved} onClick={() => { closeMenu(); setShowSaved(value => !value); }}>Saved libraries</Button>
         <Button disabled={busy || loading || battleActive} onClick={() => { closeMenu(); examples(); }}>Add example content</Button>
         {blockedExamples && <p className="lib-help">{blockedExamples}</p>}
       </>}</LibraryMenu>
       <Button variant="tertiary" className="lib-close" aria-label="Close Game library" onClick={close}><X size={18} aria-hidden="true" /></Button>
-      <input ref={importInput} className="sr-only" type="file" tabIndex={-1} accept="application/json,.json" aria-label="Import content JSON" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
+      <input ref={importInput} className="sr-only" type="file" tabIndex={-1} accept="application/json,.json" aria-label="Import library file" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
     </header>
     {showSaved && <div className="lib-saved">
       {accountConfigured && entitlement.state === 'active' ? <SavedItemsList types={['content_library']} title="Saved libraries" /> : <InlineMessage>Libraries saved to your account appear here when you are signed in with a subscription.</InlineMessage>}
       <Button variant="tertiary" onClick={() => setShowSaved(false)}>Close saved libraries</Button>
     </div>}
     {!checklistHidden && !loading && <Checklist content={content} onOpen={next => go(next)} onHide={() => hideChecklist(true)} />}
-    <div className={`lib-body ${kind ? '' : 'lib-body-system'}`}>
+    <div className="lib-category-picker">
+      <Select label="Library category" value={category} onChange={event => go(event.target.value as LibraryCategory)}>
+        {BUILD_ORDER.map(name => <option key={name} value={name}>{CATEGORY_NAMES[name]}{!loading && ` (${entriesOf(content, name).length})`}</option>)}
+        <option value="game-system">Game system</option>
+      </Select>
+    </div>
+    <div className={`lib-body ${kind ? '' : 'lib-body-system'}`} data-detail-open={Boolean(shown) || undefined}>
       <Panel title="Build order" variant="nav" className="lib-nav">
         <nav aria-label="Library categories">
           {BUILD_ORDER.map(name => <button type="button" key={name} aria-pressed={category === name} onClick={() => { if (category !== name || entryId || active) go(name); else useLibraryNav.getState().show(name); }}>{CATEGORY_NAMES[name]} <small>{loading ? '…' : entriesOf(content, name).length}</small></button>)}
@@ -299,12 +317,15 @@ export default function ContentPanel() {
               {loading ? <p role="status">Loading library…</p> : visible.length === 0 ? <p className="lib-help" role="status">{entries.length ? 'No matches. Clear the search to see all items.' : `No ${CATEGORY_NAMES[kind].toLowerCase()} yet.`}</p> :
                 visible.map(entry => <ListRow key={entry.id} aria-label={entry.name} title={entry.name} meta={rowMeta(content, kind, entry)} selected={entry.id === (active?.at ?? entryId)}
                   trailing={kind === 'teams' ? <i className="lib-dot" style={{ background: rosterColor(entry as Team, entries.indexOf(entry)) }} aria-hidden="true" /> : kind === 'factions' ? <i className="lib-dot" style={{ background: (entry as FactionDefinition).color }} aria-hidden="true" /> : undefined}
-                  onClick={() => { if (entry.id !== entryId || (active && !active.original)) go(kind, entry.id); }} />)}
+                  onClick={() => { if (entry.id !== entryId || (active && !active.original)) go(kind, entry.id, () => {
+                    if (window.matchMedia('(max-width: 959px)').matches) focusSoon('.lib-back-to-list');
+                  }); }} />)}
             </div>
             <SavedItemsList types={[ITEM_TYPE[kind]]} title={`Saved ${CATEGORY_NAMES[kind].toLowerCase()}`} />
           </div>
         </Panel>
         <Panel title={heading} className="lib-detail">
+          {shown && <Button variant="tertiary" className="lib-back-to-list" onClick={() => go(kind, null, () => focusSoon('.lib-new'))}><ArrowLeft size={16} aria-hidden="true" />Back to {CATEGORY_NAMES[kind].toLowerCase()}</Button>}
           {loading ? <p role="status">Loading library…</p> : loadError ? <InlineMessage tone="error">{loadError}</InlineMessage> : active ? <IssuesContext.Provider value={issues}>
             <div className="lib-scroll">
               <div className="lib-columns">
@@ -326,7 +347,7 @@ export default function ContentPanel() {
                 {error && <InlineMessage tone="error">{error}</InlineMessage>}
               </div>
               <Button onClick={cancel}>Cancel</Button>
-              <Button variant="primary" disabled={busy} onClick={() => void save()}>Save {thing}</Button>
+              <Button variant="primary" pending={busy} onClick={() => void save()}>Save {thing}</Button>
             </footer>
           </IssuesContext.Provider> : <div className="lib-scroll">
             {status}
@@ -357,7 +378,7 @@ export default function ContentPanel() {
     </div>
     <Dialog open={Boolean(pending)} title={`Save changes to ${shown?.name.trim() || `this ${thing}`}?`} onClose={() => setPending(null)} footer={<>
       <Button variant="primary" disabled={busy} onClick={() => { const next = pending; setPending(null); if (next) void save(next.proceed); }}>Save</Button>
-      <Button variant="danger" onClick={() => { const next = pending; setPending(null); dirtyRef.current = false; setDraft(null); setError(''); next?.proceed(); }}>Discard</Button>
+      <Button variant="danger" className="lib-danger-fill" onClick={() => { const next = pending; setPending(null); dirtyRef.current = false; setDraft(null); setError(''); next?.proceed(); }}>Discard</Button>
       <Button onClick={() => setPending(null)}>Keep editing</Button>
     </>}><p>You have unsaved changes.</p></Dialog>
     <Dialog open={Boolean(deleting)} title={`Delete ${deleting?.entry.name ?? ''}?`} onClose={() => setDeleting(null)} footer={<>

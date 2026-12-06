@@ -66,6 +66,18 @@ export async function libraryEdit(page: Page, name: string) {
   await page.getByRole('button', {name: `Edit ${name}`, exact: true}).click();
 }
 
+/** Library uses a native category picker when the sidebar would squeeze the editor. */
+export async function openLibraryCategory(page: Page, name: string) {
+  const category = new RegExp(`^${name}\\b`);
+  if ((page.viewportSize()?.width ?? 1440) < 1280) {
+    const picker = page.getByRole('combobox', { name: 'Library category' });
+    const value = await picker.getByRole('option', { name: category }).getAttribute('value');
+    await picker.selectOption(value!);
+  } else {
+    await page.getByRole('navigation', { name: 'Library categories' }).getByRole('button', { name: category }).click();
+  }
+}
+
 export async function libraryMenu(page: Page, item: string) {
   await page.getByRole('button', {name: 'Library ⋯', exact: true}).click();
   await page.getByRole('group', {name: 'Library menu'}).getByRole('button', {name: item, exact: true}).click();
@@ -75,10 +87,10 @@ export async function libraryMenu(page: Page, item: string) {
 export async function openGameSystem(page: Page, content?: unknown) {
   await page.getByRole('tab', {name: 'Library', exact: true}).click();
   if (content) {
-    await page.getByLabel('Import content JSON').setInputFiles({name: 'content.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(content))});
+    await page.getByLabel('Import library file').setInputFiles({name: 'content.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(content))});
     await expect(page.getByText('Library file checked and imported.')).toBeVisible();
   }
-  await page.getByRole('navigation', {name: 'Library categories'}).getByRole('button', {name: 'Game system', exact: true}).click();
+  await openLibraryCategory(page, 'Game system');
 }
 
 const battleTab = (page: Page) => page.getByRole('tab', {name: 'Battle', exact: true});

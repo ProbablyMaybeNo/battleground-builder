@@ -16,7 +16,7 @@ import { rosterLook, unitNumbers } from '../simulation/battleSetupFlow';
 
 import { useEffect, useRef, useState } from "react";
 
-import { Download, Pause, Play, Save } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, Download, Ellipsis, Flag, List, Pause, Play, Save, Users } from "lucide-react";
 import { Action, NumberField, TextField } from "./Controls";
 
 import { Button, Dialog, Meter, Tab, tabListKeys } from './components';
@@ -147,6 +147,22 @@ export default function CombatPanel() {
     [error, setError] = useState("");
   const [confirm, setConfirm] = useState<null | 'reset' | 'end'>(null);
   const [side, setSide] = useState<'log' | 'units' | 'objectives' | 'more'>('log');
+  const [sideOpen, setSideOpen] = useState<boolean | null>(null);
+  const [compactSide, setCompactSide] = useState(() => window.matchMedia('(max-width: 1279px)').matches);
+  const sideTabs = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 1279px)');
+    const sync = () => {
+      if (media.matches && document.activeElement?.closest('.hud-side-content')) {
+        sideTabs.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus();
+      }
+      setSideOpen(null);
+      setCompactSide(media.matches);
+    };
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+  const sideVisible = sideOpen ?? !compactSide;
   const [flash, setFlash] = useState(false);
   const seenTurn = useRef<string | null>(null);
   const reduced = useReducedMotion();
@@ -386,7 +402,15 @@ export default function CombatPanel() {
   const attackReason = blocked('ranged') || (!target ? 'Choose an enemy first.' : '');
   const rangedOff = !canAct || !target || !affordable('ranged') || (!!legacyAreaPreview && !legacyAreaPreview.legal);
   const reason = [moveReason ? `Move: ${moveReason}` : '', rangedOff && attackReason ? `Attack: ${attackReason}` : ''].filter(Boolean).join(' ');
-  const jump = (next: typeof side) => { setSide(next); document.getElementById(`hud-${next}`)?.scrollIntoView({ block: 'nearest' }); };
+  const jump = (next: typeof side, focus = false) => {
+    setSide(next);
+    setSideOpen(true);
+    requestAnimationFrame(() => {
+      const section = document.getElementById(`hud-${next}`);
+      section?.scrollIntoView({ block: 'nearest' });
+      if (focus) section?.focus({ preventScroll: true });
+    });
+  };
   const scenario = active.phase2?.configuration.scenarios.find(item => item.id === active.phase2?.scenarioId);
   const cue = last ? outcomeCue(show(last.summary)) : null;
   const runConfirm = () => {
@@ -397,7 +421,7 @@ export default function CombatPanel() {
     else combat.leave();
   };
   return (
-    <section className="live-hud" aria-label="Combat controls">
+    <section className="live-hud" aria-label="Combat controls" data-side-open={sideVisible}>
       <header className="hud-top">
         <BattleExit />
         <p className="hud-round">Round {active.round}</p>
@@ -420,15 +444,35 @@ export default function CombatPanel() {
         </details>
         <button type="button" className="action" onClick={() => goToWorkspace('board')}>Close Battle controls</button>
       </header>
-      <div className="hud-side">
-        <div className="hud-tabs" role="tablist" aria-label="Battle side tabs" onKeyDown={tabListKeys}>
-          {(['log', 'units', 'objectives', 'more'] as const).map(id => <Tab key={id} selected={side === id} onClick={() => jump(id)}>{id === 'log' ? 'Log' : id === 'units' ? 'Units' : id === 'objectives' ? 'Objectives' : 'More'}</Tab>)}
+      <div className="hud-side" onKeyDown={event => {
+        if (event.key === 'Escape' && sideVisible && compactSide && !event.defaultPrevented) {
+          event.stopPropagation();
+          sideTabs.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus();
+          setSideOpen(false);
+        }
+      }}>
+        <div className="hud-side-nav">
+          <Button variant="tertiary" aria-expanded={sideVisible} aria-controls="hud-side-content"
+            aria-label={sideVisible ? 'Collapse battle side panel' : 'Expand battle side panel'}
+            title={sideVisible ? 'Collapse battle side panel' : 'Expand battle side panel'}
+            onClick={() => setSideOpen(!sideVisible)}>
+            {sideVisible ? <ChevronsRight size={18} aria-hidden="true" /> : <ChevronsLeft size={18} aria-hidden="true" />}
+          </Button>
+          <div className="hud-tabs" ref={sideTabs} role="tablist" aria-label="Battle side tabs"
+            aria-orientation={compactSide || !sideVisible ? 'vertical' : 'horizontal'} onKeyDown={tabListKeys}>
+            {([{ id: 'log', label: 'Log', icon: List }, { id: 'units', label: 'Units', icon: Users },
+              { id: 'objectives', label: 'Objectives', icon: Flag }, { id: 'more', label: 'More', icon: Ellipsis }] as const).map(({ id, label, icon: Icon }) =>
+              <Tab key={id} selected={side === id} aria-label={label} aria-controls={`hud-${id}`} title={label} onClick={() => jump(id)}>
+                <Icon size={18} aria-hidden="true" /><span className="hud-tab-label">{label}</span>
+              </Tab>)}
+          </div>
         </div>
+        <div id="hud-side-content" className="hud-side-content" hidden={!sideVisible}>
         <div className="battle-progress" aria-label="Battle progress"><p role="status">{finished ? 'Battle finished' : active.status === 'paused' ? 'Battle paused' : 'Battle in progress'} / Round {active.round} / {currentTeam ? teamName(currentTeam) : 'No active team'}</p></div>
         {active.reaction && <ReactionWindow key={`${active.reaction.triggerActorId}:${active.reaction.index}:${active.checkIndex}`} runtime={active} busy={busy} onAction={action => { setError(''); void combat.dispatch(action); }} />}
         {finished && <p className="battle-outcome" role="status">{active.winner ? `Winner: ${teamName(active.winner)}` : 'Battle finished in a draw.'}</p>}
-        <div id="hud-log"><BattleFeed /></div>
-        <section id="hud-units" aria-label="Units">
+        <div id="hud-log" tabIndex={-1}><BattleFeed /></div>
+        <section id="hud-units" tabIndex={-1} aria-label="Units">
           <details className="live-status-details"><summary>Scores &amp; turn mode</summary>
             <div className="property-line"><span>Scores</span><b>{Object.entries(active.scores).map(([id, score]) => `${teamName(id)}: ${score}`).join(' / ')}</b></div>
             <div className="property-line"><span>MODE</span><b>{turnMode === 'team' ? 'WHOLE TEAM' : turnMode === 'alternating-unit' ? 'ALTERNATING UNITS' : turnMode === 'initiative-unit' ? 'INITIATIVE UNITS' : 'ALTERNATING SQUADS'}</b></div>
@@ -458,7 +502,7 @@ export default function CombatPanel() {
               <Field label="Target"><select aria-label="Target" value={target} onChange={event => setTarget(event.target.value)}><option value="">Choose enemy</option>{targets.map(unit => <option key={unit.id} value={unit.id}>{unit.profileSnapshot.name} #{units.indexOf(unit) + 1} / {teamName(unit.teamId)}</option>)}</select></Field>
               <Field label="Weapon"><select aria-label="Weapon" value={weapon} onChange={event => setWeapon(event.target.value)}><option value="">Default weapon</option>{weapons.map((item, index) => <option key={`${item.equipmentId}-${index}`} value={item.equipmentId}>{activeSetup?.content.equipment?.find(equipment => equipment.id === item.equipmentId)?.name} x {item.quantity}</option>)}</select></Field>
             </div>
-            {legacyAreaPreview && legacyAreaRule && <section className={legacyAreaPreview.legal ? 'preview-note' : 'hazard-note'} aria-label="Legacy area weapon preview"><b>{legacyAreaRule.shape.toUpperCase()} WEAPON TEMPLATE</b><p>{legacyAreaPreview.legal ? `Affected: ${legacyAreaPreview.targets.map(entry => active.setup.units.find(unit => unit.id === entry.unitId)?.profileSnapshot.name ?? entry.unitId).join(', ')}` : legacyAreaPreview.errors.join(' ')}</p><Action disabled={!legacyAreaPreview.legal} onClick={() => useSpatial.setState({ authoredArea: { outline: areaOutline(legacyAreaPreview, legacyAreaRule), targetIds: legacyAreaPreview.targets.map(entry => entry.unitId) }, preview: null, destination: null })}>Show weapon template on board</Action></section>}
+            {legacyAreaPreview && legacyAreaRule && <section className={legacyAreaPreview.legal ? 'preview-note' : 'hazard-note'} aria-label="Legacy area weapon preview"><b>{legacyAreaRule.shape.toUpperCase()} WEAPON AREA</b><p>{legacyAreaPreview.legal ? `Affected: ${legacyAreaPreview.targets.map(entry => active.setup.units.find(unit => unit.id === entry.unitId)?.profileSnapshot.name ?? entry.unitId).join(', ')}` : legacyAreaPreview.errors.join(' ')}</p><Action disabled={!legacyAreaPreview.legal} onClick={() => useSpatial.setState({ authoredArea: { outline: areaOutline(legacyAreaPreview, legacyAreaRule), targetIds: legacyAreaPreview.targets.map(entry => entry.unitId) }, preview: null, destination: null })}>Show weapon area on board</Action></section>}
             <details><summary>Manual dice entry</summary><TextField label="Rolls" value={manual} onChange={setManual} /><p className="hint">Blank uses the seeded resolver.</p></details>
             <details open><summary>Movement</summary>
               <div className="field-grid">{(['x', 'y', 'z'] as const).map(axis => <NumberField key={axis} label={`Destination ${axis.toUpperCase()}`} value={destination[axis]} min={0} max={300} step={0.25} onChange={value => setDestination({ ...destination, [axis]: value })} />)}</div>
@@ -467,7 +511,7 @@ export default function CombatPanel() {
             <p className="hint">{spatial.preview ? `${spatial.preview.legal ? 'Legal path' : 'Blocked path'} / cost ${spatial.preview.cost.toFixed(2)} / ${spatial.preview.errors.join(' ')}` : spatial.message}</p>
           </>}
         </section>
-        <section id="hud-objectives" aria-label="Objectives">
+        <section id="hud-objectives" tabIndex={-1} aria-label="Objectives">
           <details><summary>Terrain and objective</summary>
             <Field label="Terrain"><select aria-label="Terrain" value={terrain} onChange={event => { setTerrain(event.target.value); const item = interactables.find(entity => entity.id === event.target.value); setTerrainOp(item?.type === 'doorway' ? 'open' : 'use'); }}><option value="">Choose terrain</option>{interactables.map(entity => <option key={entity.id} value={entity.id}>{entity.name} / {entity.type}</option>)}</select></Field>
             {chosenEntity?.type === 'doorway' && <Field label="Door operation"><select aria-label="Door operation" value={terrainOp} onChange={event => setTerrainOp(event.target.value as typeof terrainOp)}>{(['open', 'close', 'unlock', 'lock'] as const).map(operation => <option key={operation} value={operation}>{operation}</option>)}</select></Field>}
@@ -480,11 +524,12 @@ export default function CombatPanel() {
           {active.milestone && current && <MilestonePlay runtime={active} actorId={actorId} targetId={target} destination={destination} busy={busy} dispatch={dispatch} />}
           {active.phase2 && <Phase2BattleControls runtime={active} actorId={actorId} busy={busy} dispatch={dispatch} />}
         </section>
-        <section id="hud-more" aria-label="More battle controls">
+        <section id="hud-more" tabIndex={-1} aria-label="More battle controls">
           <AutomatedPlayerControls />
           <details><summary>Battle files and examples</summary>{entry}</details>
         </section>
         {(message || error || finished) && <p className={error ? 'hazard-note' : 'hint'} role={error ? 'alert' : 'status'}>{error || message || (active.winner ? `Winner: ${active.winner}` : 'Battle finished in a draw.')}</p>}
+        </div>
       </div>
       <div className="hud-dock">
         {cue && last && <div className="hud-toast" role="status"><span aria-hidden="true">{cue.glyph}</span> <b>{cue.word}.</b> {show(last.summary)}</div>}
@@ -504,7 +549,7 @@ export default function CombatPanel() {
         <Action disabled={!canAct || !target || !affordable('ranged') || !!legacyAreaPreview && !legacyAreaPreview.legal} title={attackReason || undefined} onClick={() => dispatch({ type: 'attack', actorId, targetId: target, mode: 'ranged', weaponId: weapon || undefined, manualRolls: undefined })}>Ranged attack <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'ranged')} AP</small></Action>
         <Action disabled={!canAct || !target || !affordable('melee')} title={blocked('melee') || (!target ? 'Choose an enemy first.' : undefined)} onClick={() => dispatch({ type: 'attack', actorId, targetId: target, mode: 'melee', weaponId: weapon || undefined, manualRolls: undefined })}>Melee attack <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'melee')} AP</small></Action>
         {(active.rules.objectiveId || active.phase2) && <Action disabled={!canAct || !affordable('capture')} title={blocked('capture') || undefined} onClick={() => dispatch({ type: 'capture', actorId })}>Capture <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'capture')} AP</small></Action>}
-        <button type="button" className="action" onClick={() => jump('objectives')}>Actions</button>
+        <button type="button" className="action" onClick={() => jump('objectives', true)}>Actions</button>
         {reason && <p className="hud-reason" id="action-reason" data-testid="action-reason">{reason}</p>}
         <Action className="primary hud-end" disabled={busy || !!active.reaction || active.status !== 'playing' || (turnMode !== 'team' && !activationIds.length && activationCandidatesList.length > 0)} title={blocked() || undefined} onClick={() => dispatch({ type: 'endTurn' })}>{turnMode === 'team' ? 'End turn' : 'End activation'}</Action>
       </div>

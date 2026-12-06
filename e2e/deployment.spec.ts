@@ -18,7 +18,7 @@ test('teams deploy on the existing board and save independent live values',async
  library.teams=[{id:'blue',name:'Blue team',units:[{profileId:'scout',quantity:2}]},{id:'red',name:'Red team',units:[{profileId:'scout',quantity:1}]}];
  await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
- await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
+ await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import library file').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
  await expect(p.getByText('Library file checked and imported.')).toBeVisible();
  await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();
  await newBattle(p);
@@ -38,7 +38,7 @@ test('teams deploy on the existing board and save independent live values',async
  await p.mouse.move(free.x,free.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('overlap');
  const platform=await boardPoint(p,24.5,10.5);await p.mouse.move(platform.x,platform.y);await expect(p.getByTestId('unit-placement-preview')).toContainText('CLICK TO DEPLOY');await p.mouse.click(platform.x,platform.y);
  await p.locator('summary').filter({hasText:'Setup files'}).click();
- await p.getByRole('button',{name:'Keep setup in session',exact:true}).click();
+ await p.getByRole('button',{name:'Save setup in this tab',exact:true}).click();
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.battle.setup.v1')!));
  expect(saved.units[0].stats.speed).toBe(9);expect(saved.units[1].stats.speed).toBe(4);expect(saved.content.profiles[0].stats.speed).toBe(4);
  expect(saved.units[1].position).toEqual({x:24.5,y:10.5,z:1});

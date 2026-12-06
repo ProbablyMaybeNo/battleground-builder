@@ -59,8 +59,8 @@ export default function LoadPage({ tab }: { tab: LoadTab }) {
   };
 
   const setupPicker = saved.length > 0
-    ? <label className="field"><span>Session setup</span><select aria-label="Session setup" value={savedId} onChange={event => setSavedId(event.target.value)}><option value="">Choose a setup</option>{saved.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-    : <p className="setup-help">Session setups appear here after you keep a deployment in this session.</p>;
+    ? <label className="field"><span>Saved setup in this tab</span><select aria-label="Saved setup in this tab" value={savedId} onChange={event => setSavedId(event.target.value)}><option value="">Choose a setup</option>{saved.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+    : <p className="setup-help">Setups appear here after you save them in this tab.</p>;
 
   return <>
     <header className="setup-header">
@@ -82,9 +82,9 @@ export default function LoadPage({ tab }: { tab: LoadTab }) {
           <div className="setup-row"><PortableSaveActions /></div>
           {packs.length > 0 && <div className="setup-row"><SettlementsResume /></div>}
         </Block>
-        <Block title="Session setups">
+        <Block title="Saved setups">
           {setupPicker}
-          <Button disabled={!record} onClick={() => { if (record) attempt(() => restoreSetup(record)); }}>Restore session setup</Button>
+          <Button disabled={!record} onClick={() => { if (record) attempt(() => restoreSetup(record)); }}>Restore saved setup</Button>
         </Block>
         <SavedItemsList types={['battle']} title="Saved battles" />
       </>}
@@ -98,7 +98,7 @@ export default function LoadPage({ tab }: { tab: LoadTab }) {
         <Block title="Export">
           {setupPicker}
           <div className="setup-row">
-            <Button disabled={!record} onClick={() => { if (record) exportSetup(record, record.name); }}><Download size={16} aria-hidden="true" />Export session setup</Button>
+            <Button disabled={!record} onClick={() => { if (record) exportSetup(record, record.name); }}><Download size={16} aria-hidden="true" />Export saved setup</Button>
             <Button disabled={!setup} onClick={() => { if (setup) attempt(() => exportSetup(setup, setupName(setup))); }}><Download size={16} aria-hidden="true" />Export current setup</Button>
           </div>
           <div className="setup-row"><PortableExportActions /></div>

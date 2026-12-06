@@ -28,14 +28,23 @@ test('movement interpolates, target expires, ownership and feed follow live stat
  expect(samples.frames.some(x=>x>samples.before+0.05&&x<5.95),JSON.stringify(samples)).toBe(true);
  const feed=page.getByRole('complementary',{name:'Live battle feed'});
  await expect(feed).toContainText('move resolved');
- await page.evaluate(async()=>{
+ const cueSeen=await page.evaluate(async()=>{
   const {useCombat}=await import('/src/state/combat.ts');
   const {useBattleVisuals}=await import('/src/state/battleVisuals.ts');
+  const appeared=new Promise<boolean>(resolve=>{
+   const observer=new MutationObserver(()=>{
+    if(![...document.querySelectorAll('.battle-scene-label')].some(node=>node.textContent==='Target · Raider scout'))return;
+    observer.disconnect();clearTimeout(timer);resolve(true);
+   });
+   observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+   const timer=setTimeout(()=>{observer.disconnect();resolve(false);},4000);
+  });
   const runtime=structuredClone(useCombat.getState().runtime!);runtime.objectiveOwner='cyan';useCombat.setState({runtime});
   useBattleVisuals.setState({visual:{battleId:runtime.id,seq:99,started:performance.now(),target:{from:{x:6,y:10,z:0},to:{x:20,y:10,z:0},name:'Raider scout'}}});
+  return appeared;
  });
  await expect(feed).toContainText('Cyan Wardens');
- await expect(page.getByText('Target · Raider scout',{exact:true})).toBeVisible();
+ expect(cueSeen).toBe(true);
  await page.screenshot({path:info.outputPath('battle-effects.png')});
  await expect(page.getByText('Target · Raider scout',{exact:true})).toHaveCount(0,{timeout:4000});
  await page.getByRole('button',{name:/Battle feed · Round/}).click();
