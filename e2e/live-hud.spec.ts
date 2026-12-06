@@ -88,7 +88,8 @@ test('side tabs reach the log and the more pane, and teams differ without colour
   await expect(page.getByText('Automated players', { exact: true })).toBeVisible();
   await page.screenshot({ path: 'verification/m5/hud-more-1440x900.png', animations: 'disabled' });
   await page.getByRole('tab', { name: 'Log', exact: true }).click();
-  await expect(page.getByRole('region', { name: 'Battle events', exact: true })).toBeAttached();
+  await page.getByText(/Full event log/).click();
+  await expect(page.getByRole('region', { name: 'Battle events', exact: true })).toBeVisible();
   await page.screenshot({ path: 'verification/m5/hud-1440x900.png', animations: 'disabled' });
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.screenshot({ path: 'verification/m5/hud-1280x800.png', animations: 'disabled' });

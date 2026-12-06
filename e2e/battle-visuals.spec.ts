@@ -3,6 +3,7 @@ import {test,expect} from '@playwright/test';
 
 test('movement interpolates, target expires, ownership and feed follow live state',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto('/');
  await page.getByRole('tab',{name:'Battle',exact:true}).click();
  await openLoad(page,'demos');

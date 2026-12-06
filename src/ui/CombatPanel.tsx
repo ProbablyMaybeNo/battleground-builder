@@ -414,8 +414,8 @@ export default function CombatPanel() {
         <details className="hud-menu">
           <summary>Battle menu</summary>
           <div>
-            {!!scenario?.resettable && <Button variant="danger" disabled={busy || !active.phase2?.resetSnapshot} onClick={() => setConfirm('reset')}>✗ Reset scenario</Button>}
-            <Button variant="danger" disabled={busy} onClick={() => setConfirm('end')}>✗ End battle</Button>
+            {!!scenario?.resettable && <Button variant="danger" disabled={busy || !active.phase2?.resetSnapshot} onClick={() => setConfirm('reset')}><span aria-hidden="true">✗ </span>Reset scenario</Button>}
+            <Button variant="danger" disabled={busy} onClick={() => setConfirm('end')}><span aria-hidden="true">✗ </span>End battle</Button>
           </div>
         </details>
         <button type="button" className="action" onClick={() => goToWorkspace('board')}>Close Battle controls</button>
