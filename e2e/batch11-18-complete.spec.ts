@@ -1,4 +1,4 @@
-import {openGameSystem,turnAdvancedOn} from './panels';
+import {openGameSystem,turnAdvancedOn,battleInput,loadSavedBattle} from './panels';
 import { test, expect, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { battleExample } from '../src/simulation/battleExample';
@@ -7,11 +7,11 @@ import type { BattleRuntime } from '../src/simulation/battleRuntimeTypes';
 async function importExample(page: Page, name = 'batch-11-18.json') {
   await page.goto('/');
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await page.getByLabel('Import battle setup', { exact: true }).setInputFiles({
+  await (await battleInput(page,'Import battle setup')).setInputFiles({
     name,
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(battleExample())),
-  });if(await page.getByRole('button',{name:'Review rules',exact:true}).isVisible())await page.getByRole('button',{name:'Review rules',exact:true}).click();
+  });
 }
 
 async function saveRuntime(page: Page) {
@@ -158,7 +158,7 @@ test('plays authored support and hacking, inspects resources, and reloads equipm
   const paused = await saveRuntime(page);
   await page.reload();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
+  await loadSavedBattle(page);
   expect(await saveRuntime(page)).toEqual(paused);
   expect(pending.milestone?.sequence?.currentStepId).toBeTruthy();
   await page.getByRole('button', { name: 'Resume', exact: true }).click();

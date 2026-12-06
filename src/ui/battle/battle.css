@@ -1,0 +1,139 @@
+/* Battle home, the Load page and the setup steps. Reads only var(--…) from tokens.css. */
+@layer shared {
+  .app .side-panel.battle-page { position: absolute; inset: 0; width: auto; max-width: none; max-height: none; display: flex; flex-direction: column; padding: 0; margin: 0; border: 0; border-radius: 0; background: var(--bg); box-shadow: none; overflow: hidden; z-index: 21; animation: none; transform: none; }
+  .app .side-panel.battle-page::before, .app .side-panel.battle-page::after { display: none; }
+  .app .battle-page .panel-content { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px; margin: 0; }
+  .app .battle-page h2 { margin: 0; font: 700 19px/26px var(--mono); }
+  .app .battle-page h3 { margin: 0 0 8px; font: 700 16px/24px var(--mono); }
+  .app .battle-page h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font: 700 14px/20px var(--mono); }
+  .battle-page p { margin: 0; }
+  .battle-page small { display: block; font: 13px/18px var(--mono); }
+  .setup-help { font: 14px/20px var(--prose); color: var(--text); }
+  .battle-page .ui-field { gap: 4px; margin-bottom: 8px; }
+
+  .setup-header { display: flex; flex: none; align-items: center; gap: 16px; height: 76px; padding: 0 16px; border-bottom: 1px solid var(--divider); background: var(--bg); }
+  .setup-title { max-width: 220px; min-width: 0; }
+  .setup-title p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 14px/20px var(--prose); }
+  .setup-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .setup-steps { flex: 1; min-width: 0; }
+  .setup-steps ol { display: flex; gap: 4px; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--nav-border); border-radius: 6px; }
+  .setup-steps li { flex: 1; min-width: 0; }
+  .app.app .setup-steps button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 2px 8px; border: 0; border-radius: 3px; background: transparent; color: var(--text); text-align: left; }
+  .setup-steps button > span:last-child { min-width: 0; }
+  .setup-steps button b { display: block; font: 700 14px/20px var(--mono); }
+  .setup-steps button small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .step-glyph { flex: none; width: 20px; text-align: center; font: 700 14px/20px var(--mono); }
+  .setup-steps button[data-tone=done] .step-glyph { color: var(--status-success); }
+  .setup-steps button[data-tone=attention] .step-glyph { color: var(--status-p2); }
+  .app.app .setup-steps button:hover:not(:disabled):not([aria-current]) { background: var(--hover-bg); }
+  .app.app .setup-steps button[aria-current=step] { background: var(--nav-selected-bg); color: var(--nav-selected-text); }
+  .setup-steps button[aria-current=step] .step-glyph { color: inherit; }
+  .app.app .setup-steps button:disabled { color: var(--status-pending); opacity: 1; }
+  .battle-page button:focus-visible, .battle-page summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .setup-steps button[aria-current=step]:focus-visible { box-shadow: inset 0 0 0 2px var(--bg); }
+
+  .setup-menu { position: relative; }
+  .app .setup-menu > summary { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--control-border); border-radius: 3px; font: 700 14px/20px var(--mono); cursor: pointer; white-space: nowrap; }
+  .setup-menu > div { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; display: grid; gap: 8px; width: 280px; padding: 12px; border: 1px solid var(--main-border); border-radius: 6px; background: var(--surface-raised); }
+
+  .setup-footer { display: flex; flex: none; align-items: center; gap: 12px; height: 68px; padding: 0 16px; border-top: 1px solid var(--divider); background: var(--surface-raised); }
+  .setup-status { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 0 16px; min-width: 0; max-height: 66px; overflow: auto; font: 14px/20px var(--prose); }
+  .setup-status > p:first-child > span { color: var(--status-p2); font-weight: 700; }
+  .setup-status > p:first-child[data-ok] > span { color: var(--status-success); }
+  .setup-status .hazard-note { margin: 0; }
+
+  .app .battle-page .setup-panel { display: block; margin: 0 0 12px; padding: 12px 16px; min-width: 0; }
+  .setup-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .setup-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .setup-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; }
+  .setup-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+
+  .team-cards { display: grid; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+  .team-cards li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .app.app .team-card { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; min-height: 56px; padding: 8px 12px; border: 1px solid var(--control-border); border-radius: 3px; background: var(--field-bg); color: var(--text); text-align: left; }
+  .app.app .team-card[aria-pressed=true] { border-color: var(--main-selected-bg); background: var(--main-selected-bg); color: var(--main-selected-text); }
+  .app.app .team-card:disabled { opacity: 1; }
+  .team-check { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border: 2px solid currentColor; border-radius: 3px; font: 700 16px/16px var(--mono); }
+  .team-card-text { flex: 1; min-width: 160px; }
+  .team-card-text b { font: 700 16px/24px var(--mono); overflow-wrap: anywhere; }
+  .team-card-state { font: 700 14px/20px var(--mono); }
+  .team-card-points { min-width: 110px; text-align: right; }
+  .team-cards .ui-meter { flex-basis: 100%; order: 3; }
+  .setup-count { margin-bottom: 12px; font: 700 14px/20px var(--mono); }
+
+  .unit-mark { display: inline-grid; flex: none; place-items: center; padding: 2px; border: 2px solid var(--text); border-radius: 50%; background: var(--bg); }
+  .unit-mark i { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%; font: 700 12px/12px var(--mono); font-style: normal; }
+  .unit-ring-dashed { border-style: dashed; }
+  .unit-ring-double { border-width: 4px; border-style: double; }
+  .unit-ring-dotted { border-style: dotted; }
+
+  /* Deploy: the board shows through the middle; only the bars take pointer input. */
+  .app .side-panel.battle-page:is([data-layout=board], [data-layout=split]) { background: transparent; pointer-events: none; }
+  .battle-page:is([data-layout=board], [data-layout=split]) :is(.setup-header, .setup-footer, .deploy-dock, .deploy-order) { pointer-events: auto; }
+  .app .battle-page[data-layout=board] .panel-content { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; overflow: visible; }
+  .deploy-order { position: absolute; left: 8px; top: 8px; width: 320px; max-height: calc(100% - 260px); overflow: auto; background: var(--bg); }
+  .deploy-order .mechanic-result { margin: 0; }
+  .deploy-dock { display: flex; flex: none; flex-direction: column; gap: 4px; height: 244px; padding: 4px 8px; border-top: 1px solid var(--divider); background: var(--bg); }
+  .app .battle-page .deploy-roster-strip { display: flex; flex: 1; flex-wrap: wrap; align-content: flex-start; gap: 8px 24px; min-height: 0; margin: 0; padding: 8px 12px; overflow: auto; }
+  .deploy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .app.app .unit-chip { display: flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 2px 10px; border: 1px solid var(--control-border); border-radius: 3px; background: var(--field-bg); color: var(--text); text-align: left; }
+  .unit-chip b { display: block; font: 700 14px/20px var(--mono); }
+  .app.app .unit-chip[data-selected] { border-color: var(--main-border); border-width: 2px; }
+  .app.app .unit-chip[aria-pressed=true] { border-color: var(--main-selected-bg); background: var(--main-selected-bg); color: var(--main-selected-text); }
+  .deploy-selected { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 52px; }
+  .deploy-selected > p { min-width: 180px; font: 14px/20px var(--mono); }
+  .deploy-selected > .ui-switch { width: auto; margin-left: auto; }
+  .unit-details { position: relative; }
+  .app .unit-details > summary { display: flex; align-items: center; min-height: 44px; padding: 0 12px; cursor: pointer; font: 700 14px/20px var(--mono); }
+  .unit-card { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 5; width: 340px; max-height: 360px; overflow: auto; padding: 12px; border: 1px solid var(--main-border); border-radius: 6px; background: var(--surface-raised); }
+
+  .app.battle-on-board .board-layer, .app.battle-on-split .board-layer { position: absolute; top: 76px; right: 0; bottom: 312px; left: 0; }
+  .app.battle-on-split .board-layer { bottom: 68px; left: 560px; }
+  .app.battle-on-board .board-canvas, .app.battle-on-split .board-canvas { inset: 0; }
+  .app.battle-on-board .terminal-readouts, .app.battle-on-split .terminal-readouts, .app.battle-on-board .board-information, .app.battle-on-split .board-information, .app.battle-on-split .mode-strip { display: none; }
+  .app.app.battle-on-board .mode-strip { top: 84px; bottom: auto; left: auto; right: 12px; }
+  .app.app.battle-on-board .canvas-quick-tools { right: 12px; bottom: 324px; }
+  .app.app.battle-on-split .canvas-quick-tools { right: 12px; bottom: 80px; }
+  .app .battle-page[data-layout=split] .panel-content { width: 560px; background: var(--bg); pointer-events: auto; }
+  .battle-page[data-layout=split] .setup-columns { display: block; }
+
+  .rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+  .rule-row { display: flex; align-items: center; gap: 8px; min-height: 52px; border-bottom: 1px solid var(--divider); }
+  .rule-value { flex: 1; min-width: 0; }
+  .rule-value > span { display: inline-block; margin-right: 8px; font: 14px/20px var(--mono); }
+  .rule-value > b { font: 700 14px/20px var(--mono); overflow-wrap: anywhere; }
+  .rule-value > small { color: var(--status-pending); }
+  .rule-badge { display: inline-block; padding: 0 6px; border: 1px solid var(--secondary); border-radius: 3px; color: var(--text); font-style: normal; }
+  .app.app .rule-toggle { min-width: 84px; min-height: 44px; padding: 0 8px; border: 1px solid var(--control-border); border-radius: 3px; background: transparent; color: var(--text); font: 700 13px/18px var(--mono); }
+  .rule-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; margin: 8px 0 0; }
+  .rule-summary div { display: flex; justify-content: space-between; gap: 12px; min-width: 0; padding: 2px 0; font: 14px/20px var(--mono); }
+  .rule-summary dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-weight: 700; }
+
+  .readiness, .summary-teams { display: grid; gap: 4px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .readiness li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 36px; font: 15px/22px var(--prose); }
+  .readiness li > span:nth-child(2) { flex: 1; min-width: 200px; }
+  .readiness-state { min-width: 90px; color: var(--status-danger); font: 700 14px/20px var(--mono); }
+  .readiness li[data-ready] .readiness-state { color: var(--status-success); }
+  .summary-teams li { display: flex; align-items: center; gap: 8px; font: 14px/20px var(--mono); }
+  .battle-page .rule-summary { margin-bottom: 0; }
+  .setup-columns .setup-panel[aria-label=Summary] .rule-summary,
+  .setup-columns .setup-panel[aria-label="Game system"] .rule-summary { grid-template-columns: 1fr; }
+
+  .home-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .app.app .home-card { display: grid; justify-items: start; gap: 8px; min-height: 140px; padding: 20px; border: 1px solid var(--main-border); border-radius: 6px; background: var(--bg); color: var(--text); text-align: left; }
+  .app.app .home-card:hover:not([data-primary]) { background: var(--hover-bg); }
+  .app.app .home-card[data-primary] { background: var(--main-selected-bg); color: var(--main-selected-text); }
+  .home-card b { font: 700 23px/30px var(--mono); }
+  .home-card span { font: 16px/24px var(--prose); }
+  .resume-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  .load-tabs { display: flex; flex: 1; flex-wrap: wrap; gap: 4px; min-width: 0; }
+  .app .battle-page .battle-home, .app .battle-page .load-body { padding-inline: max(16px, calc((100% - 1040px) / 2)); }
+
+  @media (max-width: 1099px) {
+    .setup-header { height: auto; min-height: 76px; flex-wrap: wrap; gap: 8px; padding-block: 4px; }
+    .setup-steps { order: 3; flex-basis: 100%; }
+    .setup-columns, .rule-grid, .home-cards { grid-template-columns: minmax(0, 1fr); }
+    .app.battle-on-board .board-layer { top: 120px; }
+    .app.app.battle-on-board .mode-strip { display: none; }
+  }
+}

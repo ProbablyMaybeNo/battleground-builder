@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle,openLoad} from './panels';
 
 test('interface uses the loaded font, black surfaces and consistent action semantics',async({page})=>{
   await page.goto('/');await page.evaluate(()=>document.fonts.ready);
@@ -53,9 +53,9 @@ test('secondary tools stay discoverable while main tasks remain concise',async({
   await expect(page.getByRole('button',{name:'Load browser save',exact:true})).toBeHidden();
   await page.getByText('Board files',{exact:true}).click();await expect(page.getByRole('button',{name:'Load browser save',exact:true})).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Open game library',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'New battle'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Run demo battle',exact:true})).toBeHidden();
-  await page.getByText('Demos and saved battles',{exact:true}).click();await expect(page.getByRole('button',{name:'Run demo battle',exact:true})).toBeVisible();
+  await openLoad(page,'demos');await expect(page.getByRole('button',{name:'Run demo battle',exact:true})).toBeVisible();
   // The Guide is a Help drawer, and its content is split into a reference view
   // and a getting-started view rather than a "Keyboard & camera" disclosure.
   // The point of this check is unchanged: the shortcut reference is reachable

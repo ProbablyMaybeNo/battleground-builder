@@ -4,6 +4,7 @@ import {createPhase2Bundle,parsePhase2Bundle} from '../simulation/phase2Completi
 import {savePortableBattle,loadPortableBattle,MAX_PORTABLE_BYTES} from '../simulation/portableBattleStorage';
 import {create} from 'zustand';
 import {useBattle} from './battle';
+import {BATTLE_HOME,useBattleNav} from './battleNav';
 import {useEditor} from './editor';
 import {startBattle,executeBattleAction,validateBattleRuntime,defaultBattleRules} from '../simulation/battleRuntime';
 import {resolveBattleCheck} from '../simulation/battleCheck';
@@ -38,7 +39,7 @@ function display(runtime:BattleRuntime){
 function backupEditor(){if(!localStorage.getItem(BACKUP))localStorage.setItem(BACKUP,JSON.stringify(useEditor.getState().board));}
 function open(runtime:BattleRuntime){
  backupEditor();useEditor.getState().load(structuredClone(runtime.setup.board));
- useEditor.setState({panel:'battle',mode:'select',selected:[],elementParent:null});display(runtime);
+ useEditor.setState({panel:'battle',mode:'select',selected:[],elementParent:null});useBattleNav.getState().show(BATTLE_HOME);display(runtime);
 }
 function restoreEditorBackup(){try{if(useBattle.getState().active)return false;const raw=localStorage.getItem(BACKUP);if(!raw)return false;useEditor.getState().load(parseBoard(raw));localStorage.removeItem(BACKUP);return true;}catch{return false;}}
 export const useCombat=create<CombatState>((set,get)=>({
@@ -86,7 +87,7 @@ export const useCombat=create<CombatState>((set,get)=>({
   // gone while the notice claimed it was paused. Persist it first: "paused"
   // has to be true.
   const kept=get().save();
-  const where=kept?'Saved battle ready — load it from Demos and saved battles to resume.':'It could not be saved, so it has been lost.';
+  const where=kept?'Saved battle ready — resume it from Battle home.':'It could not be saved, so it has been lost.';
   useBattle.setState({active:false,interactionLocked:false,placingId:null,selectedId:null});
   try{const raw=localStorage.getItem(BACKUP);if(raw){const board:Board=parseBoard(raw);useEditor.getState().load(board);localStorage.removeItem(BACKUP);}}
   catch(e){set({runtime:null,reservePlacement:null,message:`Battle paused. ${where} Board backup could not be restored: ${(e as Error).message}`});return;}

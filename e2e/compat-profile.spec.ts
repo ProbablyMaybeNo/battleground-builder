@@ -3,7 +3,7 @@ import {mkdtempSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {openData} from './panels';
+import {openData,openLoad} from './panels';
 
 /**
  * Data-compat proof for the UI redesign. `fixtures/profile-2f60b4d.json` is a full backup
@@ -76,7 +76,7 @@ test('the 2f60b4d profile restores, round-trips and loads in every workspace',as
  await page.getByRole('tab',{name:'Battle',exact:true}).click();
  await expect(page.locator('.side-panel .panel-content')).toBeVisible();
  await expect(page.getByRole('button',{name:/Resume/}).first()).toBeVisible();
- await page.getByText('Demos and saved battles',{exact:true}).click();
- await expect(page.locator('.side-panel').getByText('Compat fixture setup').first()).toBeVisible();
+ await openLoad(page,'saved');
+ await expect(page.getByLabel('Session setup',{exact:true})).toContainText('Compat fixture setup');
  expect(errors).toEqual([]);
 });

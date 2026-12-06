@@ -1,3 +1,4 @@
+import {leaveSetup,returnToBattleReview} from './panels';
 import {test,expect,type Page} from '@playwright/test';
 
 const KINDS=[['stat','Stat name','Stats'],['faction','Faction name','Factions'],['unit','Profile name','Units'],['team','Team name','Teams'],['equipment','Item name','Equipment']];

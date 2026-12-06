@@ -1,3 +1,4 @@
+import {battleInput} from './panels';
 import {test,expect} from '@playwright/test';
 for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as const)test(`reference ${kind} resolves real Python checks and portable manual commands`,async({page},info)=>{
  await page.goto('/');const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
@@ -33,6 +34,6 @@ for(const kind of ['summed-roll-over','success-pool','opposed-roll-under'] as co
  return r;
  },kind);
  expect(runtime.status).toBe('finished');expect(runtime.winner).toBe('cyan');expect(runtime.phase2.reserves[runtime.setup.units[1].id].arrived).toBe(true);
- await page.getByRole('tab',{name:'Battle',exact:true}).click();await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'reference-result.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});
+ await page.getByRole('tab',{name:'Battle',exact:true}).click();await (await battleInput(page,'Import battle')).setInputFiles({name:'reference-result.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});
  await expect(page.getByRole('region',{name:'Scenario, terrain and objectives'})).toContainText('cyan wins');await page.screenshot({path:info.outputPath('reference-result.png')});expect(errors).toEqual([]);
 });

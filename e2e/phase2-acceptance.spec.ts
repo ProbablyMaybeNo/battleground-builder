@@ -1,4 +1,4 @@
-import {openGameSystem,returnToBattleRules,turnAdvancedOn} from './panels';
+import {openGameSystem,returnToBattleRules,turnAdvancedOn,battleInput,setupStep} from './panels';
 import {defaultBattleRules,startBattle} from '../src/simulation/battleRuntime';
 import { test, expect, type Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -36,7 +36,7 @@ async function importSetup(page: Page, setup: ReturnType<typeof battleExample>) 
   await turnAdvancedOn(page);
   await page.goto('/');
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await page.getByLabel('Import battle setup', { exact: true }).setInputFiles({ name: 'phase2-setup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(setup)) });if(await page.getByRole('button',{name:'Review rules',exact:true}).isVisible())await page.getByRole('button',{name:'Review rules',exact:true}).click();
+  await (await battleInput(page,'Import battle setup')).setInputFiles({ name: 'phase2-setup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(setup)) });
 }
 
 async function importPackageThroughAuthoring(page: Page, value: unknown) {
@@ -70,6 +70,7 @@ test('authors and plays the three reference systems through the Phase 2 browser 
     expect(saved.name).toBe(`Phase 2 ${kind}`);
     expect(saved.phase2.objectives[0].kind).toBe('capture');
     await page.getByLabel('Seed', { exact: true }).fill('42');
+    await setupStep(page, 'Review & start').click();
     await page.getByRole('button', { name: 'Start battle', exact: true }).click();
     const phase = page.getByRole('region', { name: 'Scenario, terrain and objectives' });
     await expect(phase).toBeVisible();
@@ -145,7 +146,7 @@ test('captures fresh 50-unit/25-structure and 100-unit/100-structure browser per
 
 test('sustained 50-unit manual movement keeps input work bounded and saves exact state',async({page},info)=>{
  test.setTimeout(120000);const setup=performanceSetup(25,25),rules=defaultBattleRules(setup);rules.actionsPerUnit=40;rules.phase2=defaultPhase2Configuration(setup);rules.phase2.victory.threshold=100;const runtime=startBattle(setup,rules,42);
- await page.goto('/');await page.getByRole('tab',{name:'Battle',exact:true}).click();await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'sustained.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});await page.getByLabel('Active unit',{exact:true}).selectOption(setup.units[0].id);
+ await page.goto('/');await page.getByRole('tab',{name:'Battle',exact:true}).click();await (await battleInput(page,'Import battle')).setInputFiles({name:'sustained.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});await page.getByLabel('Active unit',{exact:true}).selectOption(setup.units[0].id);
  await page.getByLabel('Destination Y',{exact:true}).fill('56');await page.getByLabel('Destination Y',{exact:true}).press('Tab');
  await page.evaluate(()=>{const timings:number[]=[],inputs:number[]=[];Object.assign(window,{phase2LongTasks:timings,phase3InputDurations:inputs});new PerformanceObserver(list=>inputs.push(...list.getEntries().map(e=>e.duration))).observe({type:'event',durationThreshold:16} as PerformanceObserverInit);new PerformanceObserver(list=>timings.push(...list.getEntries().map(e=>e.duration))).observe({type:'longtask'});});
  for(let index=0;index<20;index++){const x=page.getByLabel('Destination X',{exact:true});await x.fill(index%2?'56':'55');await x.press('Tab');await page.getByRole('button',{name:'Preview move',exact:true}).click();await page.getByRole('button',{name:'Commit move',exact:true}).click();}

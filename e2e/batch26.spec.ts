@@ -1,3 +1,4 @@
+import {battleInput,loadSavedBattle} from './panels';
 import {expect, test} from '@playwright/test';
 import {battleExample} from '../src/simulation/battleExample';
 import {defaultBattleRules, startBattle} from '../src/simulation/battleRuntime';
@@ -19,7 +20,7 @@ for(const width of [1440,1024]) test(`reserve preview, ownership, alternate entr
   await expect(page.locator('body')).not.toBeEmpty();
   await expect(page.locator('vite-error-overlay')).toHaveCount(0);
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'reserves.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(initial))});
+  await (await battleInput(page,'Import battle')).setInputFiles({name:'reserves.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(initial))});
   const reserve=page.getByRole('region',{name:'Reserve reinforcements',exact:true});
   await expect(reserve).toContainText('Entry zone is at capacity');
   const confirm=reserve.getByRole('button',{name:'Confirm reserve deployment',exact:true});
@@ -49,7 +50,7 @@ for(const width of [1440,1024]) test(`reserve preview, ownership, alternate entr
   expect(deployed.phase2.reserves[setup.units[1].id]).toMatchObject({arrived:true,undeployed:false});
   expect(deployed.setup.board).toEqual(setup.board);
   await page.reload();await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button',{name:'Load saved battle',exact:true}).click();
+  await loadSavedBattle(page);
   await expect(reserve.getByLabel('Reserve unit',{exact:true})).toHaveValue(setup.units[2].id);
   await page.getByRole('button',{name:'Pause',exact:true}).click();
   await page.getByRole('button',{name:'Reset scenario snapshot',exact:true}).click();
@@ -66,7 +67,7 @@ test('automatic blocked elimination and finished-battle reset are visible withou
   rules.phase2.scenarios[0].reserves=[{unitIds:[setup.units[1].id],teamId:'cyan',arrivalBoundary:'battle-start',entryZoneIds:['demo-objective'],capacity:1,blockedArrival:'eliminate'}];
   const runtime=startBattle(setup,rules,42);runtime.status='finished';
   await page.goto('/');await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await page.getByLabel('Import battle',{exact:true}).setInputFiles({name:'blocked.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});
+  await (await battleInput(page,'Import battle')).setInputFiles({name:'blocked.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(runtime))});
   await page.getByText(/Phase 2 event log/).click();
   await expect(page.getByText('Blocked reserve eliminated.',{exact:false})).toBeVisible();
   await page.getByRole('button',{name:'Reset scenario snapshot',exact:true}).click();

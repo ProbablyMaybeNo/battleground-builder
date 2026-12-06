@@ -1,41 +1,30 @@
 import AutomatedPlayerControls from './AutomatedPlayerControls';
 import PortableBattleControls from './PortableBattleControls';
+import { DemoBattle, ImportBattle, SavedBattleActions } from './battle/BattleFiles';
 import BattleEventLog from './BattleEventLog';
 
 import ReactionWindow from './ReactionWindow';
 import InitiativeQueue from './InitiativeQueue';
 import {actionLabels} from './ActionEconomyEditor';
 import {actionCost,canAffordAction,grantedBudget} from '../simulation/battleActionEconomy';
-import { useEffect, useRef, useState } from "react";
-import { Download, Flag, Pause, Play, Save, Upload } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Download, Pause, Play, Save } from "lucide-react";
 import { Action, NumberField, TextField } from "./Controls";
 import { useBattle } from "../state/battle";
 import { useCombat } from "../state/combat";
 import { useSpatial } from "../state/spatial";
-import { defaultBattleRules } from "../simulation/battleRuntime";
 import {
   activationCandidates,
   canUnitAct,
 } from "../simulation/battleActivations";
-import { type Mechanic } from "../simulation/mechanics";
-import { readRecords } from "../simulation/storage";
 import type {
   BattleAction,
-  BattleRules,
   BattleRuntime,
 } from "../simulation/battleRuntimeTypes";
 import type { UnitPosition } from "../simulation/deployment";
 
 import MilestonePlay,{areaOutline} from './MilestonePlay';
 import Phase2BattleControls from './Phase2BattleControls';
-import {useBattleChecks} from "../state/battleChecks";
-import {CHECK_NAMES} from "../simulation/mechanicInsight";
-import {applyGameSystem,packageForSetup,readGameSystem,type GameSystem} from '../simulation/gameSystem';
-import {useLibraryNav} from '../state/libraryNav';
-import {useEditor} from '../state/editor';
-import type {BattleSetup} from '../simulation/deployment';
-import {stripPaths} from './library/validation';
-import {defaultMilestoneConfiguration,parseMilestoneConfiguration,type MilestoneConfiguration} from '../simulation/milestoneDefinitions';
 import {previewArea,type AreaRule} from '../simulation/areaEffects';
 import {defaultSpatialConfig} from '../simulation/spatialGeometry';
 
@@ -53,16 +42,6 @@ function Field({
     </label>
   );
 }
-const openGameSystem=()=>{useLibraryNav.getState().show('game-system');useEditor.getState().setWorkspace('library');};
-/** The saved Library package wins; otherwise a package authored for this very setup before it moved; otherwise the starter. */
-function battlePackage(setup:BattleSetup,system:GameSystem,rules:BattleRules):{config:MilestoneConfiguration;problem:string}{
-  const starter=()=>defaultMilestoneConfiguration(setup,rules.attack,rules.hacking);
-  try{
-    if(system.package)return{config:packageForSetup(system.package,setup),problem:''};
-    const saved=localStorage.getItem('nexus.manual-mechanics.v1'),savedFor=localStorage.getItem('nexus.manual-mechanics.setup');
-    return{config:saved&&savedFor===setup.id?parseMilestoneConfiguration(saved):starter(),problem:''};
-  }catch(error){return{config:starter(),problem:`The saved actions and effects package does not fit this setup, so the starter package is used. ${stripPaths((error as Error).message)}`};}
-}
 function clone<T>(value: T): T {
   return structuredClone(value);
 }
@@ -78,83 +57,34 @@ function parseRolls(raw: string): number[] | undefined {
   return values;
 }
 
-export default function CombatPanel() {
-  const setup = useBattle((s) => s.setup),
-    battleActive = useBattle((s) => s.active),
-    locked = useBattle((s) => s.interactionLocked),
-    selectedId = useBattle((s) => s.selectedId),
-    select = useBattle((s) => s.select);
-  const spatial = useSpatial(),
-    runtime = useCombat((s) => s.runtime),
-    busy = useCombat((s) => s.busy),
-    message = useCombat((s) => s.message),
-    combat = useCombat();
-  const [rules, setRules] = useState<BattleRules | null>(() =>
-      setup ? defaultBattleRules(setup) : null,
-    ),
-    [setupId, setSetupId] = useState(""),
-    [seed, setSeed] = useState(1),
-    [manual, setManual] = useState(""),
-    [weapon, setWeapon] = useState(""),
-    [target, setTarget] = useState(""),
-    [terrain, setTerrain] = useState(""),
-    [terrainOp, setTerrainOp] = useState<
-      "open" | "close" | "unlock" | "lock" | "use"
-    >("use"),
-    [destination, setDestination] = useState<UnitPosition>({
-      x: 1,
-      y: 1,
-      z: 0,
-    }),
-    [mechanics, setMechanics] = useState<Mechanic[]>([]),
-    [attackId, setAttackId] = useState(""),
-    [hackId, setHackId] = useState(""),
-    [demoMode, setDemoMode] = useState<
-      "team" | "alternating-unit" | "alternating-squad"
-    >("team"),
-    [error, setError] = useState(""),
-
-    [milestoneConfig,setMilestoneConfig]=useState<MilestoneConfiguration|null>(null),
-
-    [packageProblem,setPackageProblem]=useState(""),
-    fileRef = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (!setup) return;
-    if (setupId !== setup.id) {
-      const system=readGameSystem(),defaults=applyGameSystem(defaultBattleRules(setup),system,setup.content);
-
-      setRules(defaults);
-      const prepared=battlePackage(setup,system,defaults);
-      setMilestoneConfig(prepared.config);setPackageProblem(prepared.problem);
-      setSetupId(setup.id);
-      setAttackId("");
-      setHackId("");
-    }
-    const first = setup.units.find((u) => u.position);
-    if (runtime && battleActive && first && !selectedId) select(first.id);
-  }, [setup, setupId, selectedId, select, runtime, battleActive]);
-  // "Use as attack check…" in Mechanics preselects the checks for the next battle.
-  const chosenChecks = useBattleChecks((s) => s.checks);
+export default function CombatPanel() {
+  const setup = useBattle((s) => s.setup),
+    battleActive = useBattle((s) => s.active),
+    locked = useBattle((s) => s.interactionLocked),
+    selectedId = useBattle((s) => s.selectedId),
+    select = useBattle((s) => s.select);
+  const spatial = useSpatial(),
+    runtime = useCombat((s) => s.runtime),
+    busy = useCombat((s) => s.busy),
+    message = useCombat((s) => s.message),
+    combat = useCombat();
+  const [manual, setManual] = useState(""),
+    [weapon, setWeapon] = useState(""),
+    [target, setTarget] = useState(""),
+    [terrain, setTerrain] = useState(""),
+    [terrainOp, setTerrainOp] = useState<
+      "open" | "close" | "unlock" | "lock" | "use"
+    >("use"),
+    [destination, setDestination] = useState<UnitPosition>({
+      x: 1,
+      y: 1,
+      z: 0,
+    }),
+    [error, setError] = useState("");
   useEffect(() => {
-    if (!setup || setupId !== setup.id) return;
-    for (const slot of ["attack", "hacking"] as const) {
-      const picked = mechanics.find((m) => m.id === chosenChecks[slot]);
-      if (!picked) continue;
-      (slot === "attack" ? setAttackId : setHackId)(picked.id);
-      setRules((current) => current && { ...current, [slot]: picked });
-    }
-  }, [setup, setupId, mechanics, chosenChecks]);
-  useEffect(() => {
-    let live = true;
-    readRecords<Mechanic>("mechanics")
-      .then((value) => {
-        if (live) setMechanics(value);
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
+    const first = setup?.units.find((u) => u.position);
+    if (runtime && battleActive && first && !selectedId) select(first.id);
+  }, [setup, selectedId, select, runtime, battleActive]);
   const active = (
       runtime && battleActive && locked ? runtime : null
     ) as BattleRuntime | null,
@@ -241,238 +171,15 @@ export default function CombatPanel() {
       setError(e instanceof Error ? e.message : "Invalid action input.");
     }
   };
-  const importBattle = async (file: File) => {
-    setError("");
-    try {
-      if (file.size > 50_000_000) throw Error("Choose a battle under 50 MB.");
-      if (!combat.importBattle(await file.text()))
-        throw Error("That battle file could not be loaded.");
-    } catch (e) {
-      setError(
-        e instanceof Error
-          ? e.message
-          : "That battle file could not be loaded.",
-      );
-    } finally {
-      if (fileRef.current) fileRef.current.value = "";
-    }
-  };
-  const entry = (
-    <><PortableBattleControls/>
-      <Action
-        className="full"
-        disabled={busy}
-        onClick={() => combat.loadSaved()}
-      >
-        <Save size={14} />
-        Load saved battle
-      </Action>
-      <div className="field-grid">
-        <Field label="Demo turn structure">
-          <select
-            aria-label="Demo turn structure"
-            value={demoMode}
-            onChange={(e) => setDemoMode(e.target.value as typeof demoMode)}
-          >
-            <option value="team">Whole team</option>
-            <option value="alternating-unit">Alternating units</option>
-            <option value="alternating-squad">Alternating squads</option>
-          </select>
-        </Field>
-        <Action disabled={busy} onClick={() => combat.demo(demoMode)}>
-          <Flag size={14} />
-          Run demo battle
-        </Action>
-      </div>
-      <Action
-        className="full"
-        disabled={busy}
-        onClick={() => fileRef.current?.click()}
-      >
-        <Upload size={14} />
-        Import battle
-      </Action>
-      <input
-        ref={fileRef}
-        className="sr-only"
-        type="file"
-        accept=".json,application/json"
-        aria-label="Import battle"
-        onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (f) void importBattle(f);
-        }}
-      />
-    </>
-  );
-
-  if (runtime && !battleActive)
-    return (
-      <section
-        className="mechanic-result combat-panel"
-        aria-label="Resume battle"
-      >
-        <div className="section-label">SAVED BATTLE READY</div>
-        <p className="hint">
-          Round {runtime.round} / {runtime.status} / seed {runtime.seed}
-        </p>
-        <Action
-          className="primary full"
-          disabled={busy}
-          onClick={() => combat.resume()}
-        >
-          <Play size={14} />
-          Resume battle
-        </Action>
-        {entry}
-        {(message || error) && (
-          <p
-            className={error ? "hazard-note" : "hint"}
-            role={error ? "alert" : "status"}
-          >
-            {error || message}
-          </p>
-        )}
-      </section>
-    );
-  if (!active) {
-    if (!setup)
-      return (
-        <section
-          className="mechanic-result combat-panel"
-          aria-label="Battle start"
-        >
-          <div className="section-label">BATTLE</div>
-          <p className="hint">Load, import, or run the demonstration battle.</p>
-          {entry}
-          {(message || error) && (
-            <p
-              className={error ? "hazard-note" : "hint"}
-              role={error ? "alert" : "status"}
-            >
-              {error || message}
-            </p>
-          )}
-        </section>
-      );
-    const configured = rules ?? applyGameSystem(defaultBattleRules(setup),readGameSystem(),setup.content),
-      stats = setup.content.stats;
-    return (
-      <section
-        className="mechanic-result combat-panel"
-        aria-label="Battle start"
-      >
-        <div className="section-label">BATTLE CONFIGURATION</div>
-        <p className="hint">Game system rules live in Library → Game system.</p>
-        <Action className="full" onClick={openGameSystem}>Open Library → Game system</Action>
-        {!configured.healthStatId&&<p className="hint">Choose a health stat in Library → Game system before starting.</p>}
-        {configured.turnMode==='initiative-unit'&&!stats.some(s=>s.id===configured.initiativeStatId)&&<p className="hint">Choose the initiative stat in Library → Game system before starting.</p>}
-        {packageProblem&&<p className="hazard-note">{packageProblem}</p>}
-        {(["attack", "hacking"] as const).map((slot) => {
-          const picked = mechanics.find((m) => m.id === chosenChecks[slot]);
-          return picked && <p className="hint" key={slot}>{CHECK_NAMES[slot]} chosen in Mechanics: {picked.name}</p>;
-        })}
-        <details>
-          <summary>Checks and objective</summary>
-          <Field label="Attack mechanic">
-            <select
-              aria-label="Attack mechanic"
-              value={attackId}
-              onChange={(e) => {
-                setAttackId(e.target.value);
-                useBattleChecks.getState().clear("attack");
-                const m = mechanics.find((x) => x.id === e.target.value);
-                setRules({
-                  ...configured,
-                  attack: m ?? defaultBattleRules(setup).attack,
-                });
-              }}
-            >
-              <option value="">Use default attack</option>
-              {mechanics.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Hacking mechanic">
-            <select
-              aria-label="Hacking mechanic"
-              value={hackId}
-              onChange={(e) => {
-                setHackId(e.target.value);
-                useBattleChecks.getState().clear("hacking");
-                const m = mechanics.find((x) => x.id === e.target.value);
-                setRules({
-                  ...configured,
-                  hacking: m ?? defaultBattleRules(setup).hacking,
-                });
-              }}
-            >
-              <option value="">Use default hack</option>
-              {mechanics.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Objective">
-            <select
-              aria-label="Objective"
-              value={configured.objectiveId ?? ""}
-              onChange={(e) =>
-                setRules({ ...configured, objectiveId: e.target.value || null })
-              }
-            >
-              <option value="">No objective selected</option>
-              {setup.board.markers
-                .filter((m) => m.type === "objective")
-                .map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.name}
-                  </option>
-                ))}
-            </select>
-          </Field>
-          <NumberField
-            label="Points to win"
-            value={configured.objectivePoints}
-            min={1}
-            max={1000}
-            onChange={(v) => setRules({ ...configured, objectivePoints: v })}
-          />
-        </details>
-        <NumberField
-          label="Seed"
-          value={seed}
-          min={0}
-          max={2147483647}
-          onChange={setSeed}
-        />
-        <div className="field-grid">
-          <Action
-            className="primary"
-            disabled={busy || !setup.units.length || !configured.healthStatId || (configured.turnMode==='initiative-unit'&&!stats.some(s=>s.id===configured.initiativeStatId))}
-            onClick={() => { combat.start({ ...configured, ...(milestoneConfig?{milestone:milestoneConfig,phase2:milestoneConfig.phase2}:{}) }, seed); if (useCombat.getState().runtime) useBattleChecks.getState().clear(); }}
-          >
-            <Play size={14} />
-            Start battle
-          </Action>
-          {entry}
-        </div>
-        {(message || error) && (
-          <p
-            className={error ? "hazard-note" : "hint"}
-            role={error ? "alert" : "status"}
-          >
-            {error || message}
-          </p>
-        )}
-      </section>
-    );
-  }
+  const entry = (
+    <>
+      <PortableBattleControls />
+      <SavedBattleActions />
+      <DemoBattle />
+      <ImportBattle onError={setError} />
+    </>
+  );
+  if (!active) return null;
   const last = active.events.at(-1),
     chosenEntity = interactables.find((e) => e.id === terrain),
     pauseOrResume =

@@ -10,6 +10,8 @@ import {
   validateBattleSetup,
   type BattleSetup,
 } from '../simulation/deployment';
+import { nextReserve } from '../simulation/battleSetupFlow';
+import { useBattleDraft } from './battleDraft';
 import type { Board } from '../domain/model';
 import type { GameLibrary } from '../simulation/content';
 
@@ -69,7 +71,7 @@ export const useBattle = create<BattleState>((set, get) => ({
   arm: unitId => {
     if(get().interactionLocked){set({message:"Use battle actions while a battle is active."});return;}
     const setup = get().setup;
-    if (unitId === null) { set({ placingId: null }); return; }
+    if (unitId === null) { if (get().placingId) set({ placingId: null, message: 'Placement off. Choose a model to place.' }); return; }
     if (!unitExists(setup, unitId)) { set({ message: `Unit "${unitId}" was not found.` }); return; }
     set({ placingId: unitId, selectedId: unitId, message: 'Placement armed. Choose a clear point on the board.' });
   },
@@ -81,7 +83,11 @@ export const useBattle = create<BattleState>((set, get) => ({
     if (!state.placingId) { set({ message: 'Select a unit and arm placement first.' }); return; }
     try {
       const setup = placeUnit(state.setup, state.placingId, x, y);
-      set({ setup, selectedId: state.placingId, placingId: null, message: 'Unit placed.' });
+      // Placement stays armed: move straight on to the next model waiting in reserve.
+      const next = useBattleDraft.getState().autoAdvance ? nextReserve(setup, state.placingId) : null;
+      const waiting = setup.units.filter(unit => !unit.position).length;
+      set({ setup, selectedId: next ?? state.placingId, placingId: next,
+        message: next ? `Unit placed. Placing ${setup.units.find(unit => unit.id === next)!.profileSnapshot.name} next · Esc stops.` : waiting ? 'Unit placed.' : 'Unit placed. Every model is on the board.' });
     } catch (error) {
       set({ message: error instanceof Error ? error.message : 'Unable to place unit.' });
     }

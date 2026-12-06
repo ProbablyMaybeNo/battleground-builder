@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle,loadSavedBattle,openLoad} from './panels';
 
 for (const width of [1440, 1024]) {
   test(`panel navigation and demo recovery have no browser errors at ${width}`, async ({ page }, testInfo) => {
@@ -24,7 +24,7 @@ for (const width of [1440, 1024]) {
     await closeFieldGuide(page);
     await page.getByRole('tab',{name:'Battle',exact:true}).click();
 
-    await page.getByText('Demos and saved battles',{exact:true}).click();
+    await openLoad(page,'demos');
     await page.getByRole('button', { name: 'Run demo battle', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Combat controls', exact: true })).toBeVisible();
     await page.getByRole('tab',{name:'Board',exact:true}).click();
@@ -33,8 +33,7 @@ for (const width of [1440, 1024]) {
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await page.reload();
     await page.getByRole('tab',{name:'Battle',exact:true}).click();
-    await page.getByText('Demos and saved battles',{exact:true}).click();
-    await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
+    await loadSavedBattle(page);
     await expect(page.getByRole('region', { name: 'Combat controls', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Back to board editor', exact: true }).click();
     await expect(page.getByRole('button', { name: /^Build(?: B)?$/, exact: true })).toBeEnabled();

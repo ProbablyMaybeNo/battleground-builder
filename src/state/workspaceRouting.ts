@@ -1,15 +1,17 @@
 /**
- * Hashes (`#board #library #mechanics #battle`, plus `#library/<category>/<id>` and `#mechanics/<id>`) with browser Back and Forward.
+ * Hashes (`#board #library #mechanics #battle`, plus `#library/<category>/<id>`, `#mechanics/<id>` and `#battle/<page>/<part>`) with browser Back and Forward.
  */
 import { isWorkspace, readPref, writePref, type Workspace } from './uiPrefs';
 import { libraryPath, parseLibraryHash, useLibraryNav, type LibraryLocation } from './libraryNav';
 import { mechanicsPath, parseMechanicsHash, useMechanicsNav, type MechanicsNav } from './mechanicsNav';
+import { battlePath, parseBattleHash, useBattleNav, type BattleNav } from './battleNav';
 import { holdForLeave } from './leaveGuard';
 
 export function parseHash(hash: string): Workspace | null {
   const value = hash.replace(/^#/, '');
   if (value.startsWith('library/')) return 'library';
   if (value.startsWith('mechanics/')) return 'mechanics';
+  if (value.startsWith('battle/')) return 'battle';
   return isWorkspace(value) ? value : null;
 }
 
@@ -29,9 +31,10 @@ interface Library {
 }
 
 interface Mechanics { getState: () => MechanicsNav; subscribe: (listener: () => void) => () => void }
+interface Battle { getState: () => BattleNav; subscribe: (listener: () => void) => () => void }
 
-export function installWorkspaceRouting(store: Store, target: Window = window, library: Library = useLibraryNav, mechanics: Mechanics = useMechanicsNav): () => void {
-  const hashFor = (workspace: Workspace) => `#${workspace === 'library' ? libraryPath(library.getState()) : workspace === 'mechanics' ? mechanicsPath(mechanics.getState()) : workspace}`;
+export function installWorkspaceRouting(store: Store, target: Window = window, library: Library = useLibraryNav, mechanics: Mechanics = useMechanicsNav, battle: Battle = useBattleNav): () => void {
+  const hashFor = (workspace: Workspace) => `#${workspace === 'library' ? libraryPath(library.getState()) : workspace === 'mechanics' ? mechanicsPath(mechanics.getState()) : workspace === 'battle' ? battlePath(battle.getState().location) : workspace}`;
   const url = (hash: string) => `${target.location.pathname}${target.location.search}${hash}`;
   // Each entry carries its position, so a held Back or Forward can be undone and later replayed.
   const positionOf = (): number | undefined => (target.history.state as { bgbIndex?: number } | null)?.bgbIndex;
@@ -49,12 +52,14 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
     writePref('last-workspace', store.getState().workspace);
     const next = hashFor(store.getState().workspace);
     if (next === current) return;
+    // Battle's flag only means something for a move within Battle; returning from elsewhere is a new entry.
+    const battleCorrection = next.startsWith('#battle') && current.startsWith('#battle') && battle.getState().replace;
     current = next;
     if (target.location.hash === next) return;
-    const correction = next.startsWith('#library') ? library.getState().replace : next.startsWith('#mechanics') && mechanics.getState().replace;
+    const correction = next.startsWith('#library') ? library.getState().replace : next.startsWith('#mechanics') ? mechanics.getState().replace : battleCorrection;
     if (correction) replace(next); else push(next);
   };
-  const unsubscribers = [store.subscribe(sync), library.subscribe(sync), mechanics.subscribe(sync)];
+  const unsubscribers = [store.subscribe(sync), library.subscribe(sync), mechanics.subscribe(sync), battle.subscribe(sync)];
 
   /** True while a history step that undoes a held navigation is on its way. */
   let holding = false;
@@ -70,7 +75,8 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
     const workspace = resolveWorkspace(hash);
     const location = parseLibraryHash(hash);
     const mechanicId = parseMechanicsHash(hash);
-    const wanted = workspace === 'library' ? `#${libraryPath(location)}` : workspace === 'mechanics' ? `#${mechanicsPath({ mechanicId })}` : `#${workspace}`;
+    const battleLocation = parseBattleHash(hash);
+    const wanted = workspace === 'library' ? `#${libraryPath(location)}` : workspace === 'mechanics' ? `#${mechanicsPath({ mechanicId })}` : workspace === 'battle' ? `#${battlePath(battleLocation)}` : `#${workspace}`;
     const arrived = positionOf();
     if (wanted === current) {
       position = arrived ?? position;
@@ -90,6 +96,7 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
       position = arrived ?? position + 1;
       if (workspace === 'library') library.getState().show(location.category, location.entryId, true);
       if (workspace === 'mechanics') mechanics.getState().show(mechanicId, true);
+      if (workspace === 'battle') battle.getState().show(battleLocation, true);
       store.getState().setWorkspace(workspace);
     } finally { following = false; }
     current = hashFor(workspace);

@@ -16,7 +16,7 @@ async function expectWorkspace(page:Page,name:string){
  await expect(page.locator('.rail')).toHaveCount(id==='board'?1:0);
  await expect(page.getByRole('navigation',{name:'Editor tools'})).toHaveCount(id==='board'?1:0);
  await expect(page.getByRole('button',{name:/^Guest/})).toBeVisible();
- if(id!=='board')await expect(page.locator(`.side-panel.workspace-${id==='library'?'content':id}`)).toBeVisible();
+ if(id!=='board')await expect(page.locator(id==='battle'?'.side-panel.battle-page':`.side-panel.workspace-${id==='library'?'content':id}`)).toBeVisible();
 }
 
 test('tabs and Ctrl+1–4 switch workspaces and the rail keeps only board tools',async({page})=>{

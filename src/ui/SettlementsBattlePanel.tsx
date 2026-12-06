@@ -12,7 +12,6 @@ import { useSpatial } from '../state/spatial';
 import { Action, NumberField } from './Controls';
 import FormError from './FormError';
 import { COMPACTOR, CONVEYOR, CRANE, GUIDED_TERRAIN, JUNCTION_BOX, MOVING_TERRAIN, RETRACTABLE, SERVICE_HATCH, terrainControls, terrainPosition } from '../simulation/settlementsTerrain';
-import SettlementsBatchPanel from './SettlementsBatchPanel';
 import SettlementsCampaignPanel from './SettlementsCampaignPanel';
 
 function useDice() {
@@ -20,36 +19,45 @@ function useDice() {
   return { dice, setDice, faces: dice.trim() ? dice.trim().split(/[\s,]+/).map(Number) : undefined };
 }
 
-export function SettlementsControls({ releases }: {releases: RulesPack[]}) {
-  const { begin, drill, restore, error } = useSettlementsBattle();
+/** Starting a Settlements playtest: offered on Battle home and inside a running Settlements battle's files. */
+export function SettlementsStart({ releases }: {releases: RulesPack[]}) {
+  const { begin, drill, error } = useSettlementsBattle();
   const board = useEditor(state => state.board);
   const [revision, setRevision] = useState<number>();
   const [seed, setSeed] = useState(42);
   const [fixture, setFixture] = useState<string>(SETTLEMENTS_DRILLS[0].id);
   const [offhand,setOffhand]=useState(false);
-  const input = useRef<HTMLInputElement>(null);
   const pack = releases.find(pack => pack.revision === revision) ?? releases[0];
   return <details>
     <summary>Settlements · Guided playtest</summary>
     <label className="field"><span>Rules revision</span><select value={pack.revision} onChange={e => setRevision(Number(e.target.value))}>{releases.map(release => <option key={release.revision}>{release.revision}</option>)}</select></label>
     <NumberField label="Dice seed" value={seed} min={0} max={4294967295} onChange={setSeed}/>
-    <Action className="primary full" onClick={() => begin(pack, seed)}>Play Hold the Block</Action>
+    <Action className="full" onClick={() => begin(pack, seed)}>Play Hold the Block</Action>
     <Action className="full" onClick={() => begin(pack, seed, board)}>Deploy on current board</Action>
     <Action className="full" onClick={() => begin(pack, seed, board, true)}>Deploy saved Settlements crews</Action>
     <p className="hint">{HOLD_THE_BLOCK_NOTE}</p>
     <label className="field"><span>Mechanic test</span><select value={fixture} onChange={e => setFixture(e.target.value)}>{SETTLEMENTS_DRILLS.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
     {fixture==='dual-swords'&&<label className="property-line"><span>Test full off-hand ATK variant</span><input type="checkbox" checked={offhand} onChange={e=>setOffhand(e.target.checked)}/></label>}
     <Action className="full" onClick={() => drill(pack,seed,fixture,fixture==='dual-swords'&&offhand?'full-offhand-atk':'baseline')}>Start mechanic test</Action>
-    <SettlementsBatchPanel key={pack.revision} pack={pack}/>
     <SettlementsCampaignPanel key={`campaign-${pack.revision}`} pack={pack} seed={seed}/>
-    <div className="button-pair"><Action onClick={() => restore()}>Resume Settlements save</Action><Action onClick={() => input.current?.click()}>Import battle file</Action></div>
-    <input ref={input} type="file" className="sr-only" aria-label="Settlements battle file" accept="application/json,.json" onChange={async e => {
-      const file = e.target.files?.[0]; e.target.value = '';
-      if (file) try { if (file.size > 8_000_000) throw Error('Choose a Settlements battle under 8 MB.'); restore(await file.text()); }
-      catch (error) { useSettlementsBattle.setState({ error: (error as Error).message }); }
-    }}/>
     <FormError message={error}/>
   </details>;
+}
+
+export function SettlementsResume() {
+  return <Action onClick={() => useSettlementsBattle.getState().restore()}>Resume Settlements save</Action>;
+}
+
+export function SettlementsImport() {
+  const input = useRef<HTMLInputElement>(null);
+  return <>
+    <Action onClick={() => input.current?.click()}>Import Settlements battle file</Action>
+    <input ref={input} type="file" className="sr-only" aria-label="Settlements battle file" accept="application/json,.json" onChange={async e => {
+      const file = e.target.files?.[0]; e.target.value = '';
+      if (file) try { if (file.size > 8_000_000) throw Error('Choose a Settlements battle under 8 MB.'); useSettlementsBattle.getState().restore(await file.text()); }
+      catch (error) { useSettlementsBattle.setState({ error: (error as Error).message }); }
+    }}/>
+  </>;
 }
 
 const label = (battle: SettlementsBattle, id: string | null) => battle.setup.content.teams.find(team => team.id === id)?.name ?? '';

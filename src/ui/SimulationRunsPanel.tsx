@@ -8,7 +8,8 @@ import {createSimulationBatch,summarizeRuns,type BatchManifest,type RunRecord} f
 import {listBatches,loadRecordedRun,importSimulationArchive,saveNewBatch,exportBatch} from '../simulation/runStorage';
 import AccountSaveAction from '../account/AccountSaveAction';
 import type {SavedItem} from '../account/cloudSaves';
-export default function SimulationRunsPanel(){
+/** `page` is the Load page's tab: opened already, and without the experiments that have their own tab. */
+export default function SimulationRunsPanel({page=false}:{page?:boolean}){
   const [replay,setReplay]=useState<string>();
   const runtime=useCombat(s=>s.runtime),busy=useCombat(s=>s.busy);
   const runner=useRunScheduler();
@@ -20,7 +21,7 @@ export default function SimulationRunsPanel(){
   const batch=batches.find(b=>b.id===selected),summary=summarizeRuns(runs);
   const create=async()=>{try{if(!runtime)throw Error('Start a battle and configure both teams first.');if(!seeds.trim()||seeds.split(',').some(s=>!s.trim()))throw Error('Enter comma-separated integer seeds.');const result=createSimulationBatch(runtime,{name,seeds:seeds.split(',').map(Number),concurrency,delayMs:delay,maxTimeMs:seconds*1000});await saveNewBatch(result.manifest,result.runs);setBatches(await listBatches());setSelected(result.manifest.id);setMessage('Batch saved. Start it when ready.');}catch(e){setMessage((e as Error).message);}};
   const download=async()=>{if(!batch)return;try{const raw=await exportBatch(batch.id);const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=`simulation-${batch.id}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){setMessage((e as Error).message);}};
-  return <><details className="simulation-runs"><summary>Simulation batches</summary><section aria-label="Simulation batches" className="milestone-play">
+  return <><details className="simulation-runs" open={page||undefined}><summary>Simulation batches</summary><section aria-label="Simulation batches" className="milestone-play">
     <p className="hint">Each seed starts a fresh copy of this battle’s frozen scenario and team policies. Runs save after every action and continue while you edit the board. Closing the app stops work; reopen and resume explicitly.</p>
     <details><summary>Create a batch</summary><fieldset disabled={!!runner.activeId} className="automation-fields">
       <label className="field">Name<input aria-label="Batch name" maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
@@ -38,5 +39,5 @@ export default function SimulationRunsPanel(){
       <ol>{runs.map(r=><li key={r.id} className="automation-decision"><details><summary>Seed {r.initial.seed} · {r.status} · {r.checkpoint.automation?.steps} actions</summary><p>{r.message}</p><Action onClick={()=>setReplay(r.id)}>Replay recorded battle</Action><p>Round {r.checkpoint.round} · Checks {r.checkpoint.checkIndex}</p><Action disabled={busy||!!runner.activeId} onClick={()=>useCombat.getState().importBattle(JSON.stringify(r.checkpoint))}>Open run on board</Action></details></li>)}</ol>
     </>}
     <p role="status">{message} {runner.message}</p>
-  </section>{replay&&<ReplayDialog runId={replay} onClose={()=>setReplay(undefined)}/>}</details><ExperimentPanel/></>;
+  </section>{replay&&<ReplayDialog runId={replay} onClose={()=>setReplay(undefined)}/>}</details>{!page&&<ExperimentPanel/>}</>;
 }

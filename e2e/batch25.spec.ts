@@ -1,3 +1,4 @@
+import {battleInput,loadSavedBattle} from './panels';
 import { expect, test } from '@playwright/test';
 import { battleExample } from '../src/simulation/battleExample';
 import { defaultBattleRules, startBattle } from '../src/simulation/battleRuntime';
@@ -20,7 +21,7 @@ for (const width of [1440, 1024]) test(`objective pickup, move, drop, reload and
   const runtime = startBattle(setup, rules, 42);
   await page.goto('/');
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await page.getByLabel('Import battle', { exact: true }).setInputFiles({ name: 'courier-battle.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(runtime)) });
+  await (await battleInput(page,'Import battle')).setInputFiles({ name: 'courier-battle.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(runtime)) });
   await page.getByLabel('Active unit', { exact: true }).selectOption(setup.units[0].id);
   const objective = page.getByRole('region', { name: 'Objective Relay objective', exact: true });
   await expect(objective).toContainText('Extraction zone');
@@ -50,7 +51,7 @@ for (const width of [1440, 1024]) test(`objective pickup, move, drop, reload and
   expect(saved.setup.board).toEqual(setup.board);
   await page.reload();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await page.getByText('Demos and saved battles',{exact:true}).click();await page.getByRole('button', { name: 'Load saved battle', exact: true }).click();
+  await loadSavedBattle(page);
   await page.getByLabel('Active unit', { exact: true }).selectOption(setup.units[0].id);
   await expect(objective).toContainText('Dropped at 7, 5, height 0');
   await objective.getByRole('button', { name: 'pickup objective', exact: true }).click();

@@ -1,3 +1,4 @@
+import {openLoad} from './panels';
 import {test, expect} from '@playwright/test';
 
 test('showcase demo steps, runs with real simulation checks, and restores the editor', async ({page}, info) => {
@@ -10,7 +11,7 @@ test('showcase demo steps, runs with real simulation checks, and restores the ed
     return structuredClone(useEditor.getState().board);
   });
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  await page.getByText('Demos and saved battles', {exact:true}).click();
+  await openLoad(page,'demos');
   await page.getByRole('button', {name:'Run demo battle', exact:true}).click();
   const controls = page.getByRole('region', {name:'Automated players', exact:true});
   await expect(controls).toBeVisible();
