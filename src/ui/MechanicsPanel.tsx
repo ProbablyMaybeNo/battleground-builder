@@ -308,12 +308,10 @@ export default function MechanicsPanel(){
       </div>
      </Panel>
      <Panel title="Live result" className="mech-pane">
-      <div className="lib-scroll">
        {active&&mechanic?<LiveResult resolved={resolved} problem={problem} using={usingStats} signature={signature} estimate={estimate?.session===active.session?estimate:null}
          saved={saved} busy={busy} blocked={!advancedInputValid} seed={seed} onSeed={setSeed} trials={trials} onTrials={setTrials}
          onRoll={()=>void test()} onRepeat={run=>void test(run)} onEstimate={()=>void runEstimate()}/>
-       :<><p className="lib-help">Select a mechanic to see its chance.</p>{saved&&<><h4>Latest test run</h4><CheckResultCard saved={saved} busy={busy} onRepeat={()=>void test(saved)}/></>}</>}
-      </div>
+       :<div className="lib-scroll"><p className="lib-help">Select a mechanic to see its chance.</p>{saved&&<><h4>Latest test run</h4><CheckResultCard saved={saved} busy={busy} onRepeat={()=>void test(saved)}/></>}</div>}
      </Panel>
     </div>
     {active?<footer className="lib-footer">

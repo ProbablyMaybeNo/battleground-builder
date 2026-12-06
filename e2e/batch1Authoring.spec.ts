@@ -1,4 +1,4 @@
-import {libraryMenu,newMechanic,saveMechanic} from './panels';
+import {libraryMenu,newMechanic,openLibraryCategory,saveMechanic} from './panels';
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {batch1Library} from './batch1Fixture';
@@ -6,10 +6,10 @@ test('Batch 1 authoring captures weapons and preserves faction, shape, squad and
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.setViewportSize({width:1024,height:800});await p.goto('/');
  const fill=async(label:string,value:string)=>{await p.getByLabel(label,{exact:true}).fill(value);await p.getByLabel(label,{exact:true}).press('Tab');};
  const save=async()=>{await p.getByRole('button',{name:/^Save (stat|faction|equipment|unit|team)$/}).click();await expect(p.getByRole('button',{name:'Cancel',exact:true})).toHaveCount(0);};
- const edit=async(name:string)=>{await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(name==='Scout'?'Units':name==='Carbine'?'Equipment':'Teams'))}).click();if(await p.getByRole('button',{name,exact:true}).getAttribute('aria-pressed')!=='true')await p.getByRole('button',{name,exact:true}).click();await p.getByRole('button',{name:`Edit ${name}`,exact:true}).click();};
+ const edit=async(name:string)=>{await openLibraryCategory(p,name==='Scout'?'Units':name==='Carbine'?'Equipment':'Teams');if(await p.getByRole('button',{name,exact:true}).getAttribute('aria-pressed')!=='true')await p.getByRole('button',{name,exact:true}).click();await p.getByRole('button',{name:`Edit ${name}`,exact:true}).click();};
  await newMechanic(p);await fill('Mechanic name','Authored attack');await saveMechanic(p);
  await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import library file').setInputFiles({name:'forces.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(batch1Library()))});await expect(p.getByText('Library file checked and imported.')).toBeVisible();
- await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Factions/}).click();await p.getByRole('button',{name:'New faction',exact:true}).click();await fill('Faction name','Verdant');await save();
+ await openLibraryCategory(p,'Factions');await p.getByRole('button',{name:'New faction',exact:true}).click();await fill('Faction name','Verdant');await save();
  await edit('Scout');await p.getByLabel('Unit faction').selectOption({label:'Verdant'});await p.getByLabel('Base shape').selectOption('rectangle');await fill('Base width','2');await fill('Base depth','1.5');await fill('Silhouette height','2.5');await fill('Facing','45');await save();
  await edit('Carbine');await expect(p.getByLabel('Saved attack check')).toContainText('Aim test');await p.getByLabel('Saved attack check').selectOption({label:'Authored attack'});await fill('Damage','4');await fill('Penetration','2');await fill('Ammunition','0');await p.getByLabel('Unlimited ammunition',{exact:true}).check();await p.getByLabel('Unlimited ammunition',{exact:true}).uncheck();await expect(p.getByLabel('Ammunition',{exact:true})).toHaveValue('0');
  await p.getByLabel('Target shape').selectOption('cone');await fill('Cone length','7');await fill('Cone angle','75');
