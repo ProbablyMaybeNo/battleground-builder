@@ -4,8 +4,8 @@ import DeploymentLayer from './DeploymentLayer';
 import {useBattle} from '../state/battle';
 import SelectionGuides from './SelectionGuides';
 import OrientationCube from './OrientationCube';
-import BattleFeed from '../ui/BattleFeed';
 import {CameraNavigation, type NavigationBridge} from './CameraNavigation';
+import {TurnFocus} from './TurnFocus';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, Html, Edges, Line } from '@react-three/drei';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -257,11 +257,12 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
     <Phosphor/>
     <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={false} minZoom={.1} maxZoom={100} maxPolarAngle={Math.PI} minPolarAngle={0} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
     <CameraNavigation controls={controls} bridge={bridge}/>
+    <TurnFocus controls={controls}/>
   </>;
 }
 export default function BoardScene() {
   const bridge=useMemo<NavigationBridge>(()=>({}),[]);
-  return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge}/></Canvas><OrientationCube bridge={bridge}/><BattleFeed/></div>;
+  return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge}/></Canvas><OrientationCube bridge={bridge}/></div>;
 }
 // Kept outside the render model: diagnostics can query the editor data without inspecting meshes.
 export type { Structure };

@@ -30,9 +30,9 @@ describe('battle presentation',()=>{
  it('maps neutral, captured and recaptured objectives to team appearance',()=>{
   const r=showcaseBattle();expect(objectiveOwner(r,'showcase-relay')).toBeNull();
   r.objectiveOwner='cyan';expect(objectiveOwner(r,'showcase-relay')).toBe('cyan');
-  expect(teamColor(r,'cyan')).toBe('#68e8ee');
+  expect(teamColor(r,'cyan')).toBe('#4DA3FF');
   r.objectiveOwner='amber';expect(objectiveOwner(r,'showcase-relay')).toBe('amber');
-  expect(teamColor(r,'amber')).toBe('#f1d873');
+  expect(teamColor(r,'amber')).toBe('#D9B38C');
   expect(objectiveOwner(r,'not-an-objective')).toBeNull();
  });
 });

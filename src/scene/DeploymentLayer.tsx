@@ -12,6 +12,7 @@ import {previewPlacement} from '../simulation/deployment';
 import {UnitToken,type TokenPosition} from './UnitTokens';
 import BattleEffects from './BattleEffects';
 import {useBattleVisuals} from '../state/battleVisuals';
+import {rosterLook, unitNumbers} from '../simulation/battleSetupFlow';
 import {useReducedMotion} from '../ui/useReducedMotion';
 import {useSettlementsBattle} from '../state/settlementsBattle';
 
@@ -75,9 +76,11 @@ export default function DeploymentLayer(){
  },[active,camera,gl,scene,setup?.board,setup?.spatial?.states]);
  if(!active||!setup)return null;
  const armed=setup.units.find(u=>u.id===placing);
- const displayUnit=(unit: typeof setup.units[number])=>{
-  const faction=unit.profileSnapshot.factionId===undefined?undefined:setup.content.factions?.find(candidate=>candidate.id===unit.profileSnapshot.factionId);
-  return faction?{...unit,color:faction.color}:unit;
+ const numbers=unitNumbers(setup);
+ const tokenFor=(unit: typeof setup.units[number])=>{
+  const look=rosterLook(setup.content.teams, unit.teamId);
+  const number=numbers[unit.id];
+  return {unit:{...unit,color:look.color}, ring:look.ring, rosterColor:look.color, badge:number==null?undefined:String(number)};
  };
  return <>
   <BattleEffects/>
@@ -90,9 +93,9 @@ export default function DeploymentLayer(){
   {spatial.preview&&spatial.preview.path.length>1&&<Line points={spatial.preview.path.map(p=>[p.x,p.z+.08,p.y] as [number,number,number])} color={spatial.preview.legal?"#98ffbd":"#ff634d"} lineWidth={3}/>}
   {spatial.authoredArea&&<><Line points={spatial.authoredArea.outline.map(p=>[p.x,p.z+.1,p.y] as [number,number,number])} color="#ffd36b" lineWidth={3}/>{setup.units.filter(unit=>unit.position&&spatial.authoredArea!.targetIds.includes(unit.id)).map(unit=>{const radius=Math.max(unit.baseDiameter,unit.baseDepth??unit.baseDiameter)/2+.18,points=Array.from({length:25},(_,index)=>{const angle=index/24*Math.PI*2;return [unit.position!.x+Math.cos(angle)*radius,unit.position!.z+.12,unit.position!.y+Math.sin(angle)*radius] as [number,number,number];});return <Line key={`area:${unit.id}`} points={points} color="#ff7bbd" lineWidth={2}/>;})}</>}
   {spatial.sight?.rays.map((r,i)=><Line key={i} points={[[r.from.x,r.from.z,r.from.y],[r.to.x,r.to.z,r.to.y]]} color={!spatial.sight?.inRange?"#e9b96a":r.clear?"#6bf5ee":"#ff634d"} lineWidth={1.5} dashed dashSize={.2} gapSize={.1}/>)}
-  {spatial.destination&&selected&&(()=>{const u=setup.units.find(u=>u.id===selected);return u?<UnitToken unit={displayUnit(u)} position={spatial.destination} preview invalid={!spatial.preview?.legal}/>:null;})()}
-  {setup.units.filter(u=>u.position).map(u=><UnitToken key={u.id} unit={displayUnit(u)} position={u.position!} selected={u.id===selected} motion={animate&&!reduced&&visual?.movement?.unitId===u.id?visual:undefined}/>) }
-  {reserve&&(()=>{const unit=setup.units.find(unit=>unit.id===reserve.unitId);return unit&&!unit.position?<UnitToken unit={displayUnit(unit)} position={reserve.position} preview invalid={!!reserve.error}/>:null;})()}
-  {ghost&&armed&&<><UnitToken unit={displayUnit(armed)} position={ghost.position} preview invalid={!!ghost.error}/><Html position={[ghost.position.x,ghost.position.z+armed.silhouette+.5,ghost.position.y]} center style={{pointerEvents:'none'}} zIndexRange={[4,0]}><div className={`dimension-label ${ghost.error?'invalid':''}`} style={{transform:'translate(12px,-42px)',maxWidth:240,whiteSpace:'normal'}} data-testid="unit-placement-preview">{armed.profileSnapshot.name}<span>{ghost.error??'CLICK TO DEPLOY'}</span></div></Html></>}
+  {spatial.destination&&selected&&(()=>{const u=setup.units.find(u=>u.id===selected);return u?<UnitToken {...tokenFor(u)} position={spatial.destination} preview invalid={!spatial.preview?.legal}/>:null;})()}
+  {setup.units.filter(u=>u.position).map(u=><UnitToken key={u.id} {...tokenFor(u)} position={u.position!} selected={u.id===selected} motion={animate&&!reduced&&visual?.movement?.unitId===u.id?visual:undefined}/>) }
+  {reserve&&(()=>{const unit=setup.units.find(unit=>unit.id===reserve.unitId);return unit&&!unit.position?<UnitToken {...tokenFor(unit)} position={reserve.position} preview invalid={!!reserve.error}/>:null;})()}
+  {ghost&&armed&&<><UnitToken {...tokenFor(armed)} position={ghost.position} preview invalid={!!ghost.error}/><Html position={[ghost.position.x,ghost.position.z+armed.silhouette+.5,ghost.position.y]} center style={{pointerEvents:'none'}} zIndexRange={[4,0]}><div className={`dimension-label ${ghost.error?'invalid':''}`} style={{transform:'translate(12px,-42px)',maxWidth:240,whiteSpace:'normal'}} data-testid="unit-placement-preview">{armed.profileSnapshot.name}<span>{ghost.error??'CLICK TO DEPLOY'}</span></div></Html></>}
  </>;
 }

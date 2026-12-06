@@ -3,6 +3,7 @@ import type {BattleRuntime} from '../simulation/battleRuntimeTypes';
 import type {UnitPosition} from '../simulation/deployment';
 import {previewMovement} from '../simulation/movement';
 import {milestoneStatValue} from '../simulation/milestoneRuntime';
+import {rosterColor} from '../simulation/rosterIdentity';
 
 export const MOTION_MS = 450;
 export interface BattleVisual {
@@ -10,8 +11,14 @@ export interface BattleVisual {
   movement?:{unitId:string; path:UnitPosition[]};
   target?:{from:UnitPosition; to:UnitPosition; name:string};
 }
-export const useBattleVisuals = create<{visual:BattleVisual|null; animate:boolean; setAnimate:(value:boolean)=>void}>(set=>({
+export interface CameraFocus { x:number; y:number; z:number; seq:number }
+let focusSeq = 0;
+export const useBattleVisuals = create<{
+  visual:BattleVisual|null; animate:boolean; setAnimate:(value:boolean)=>void;
+  focus:CameraFocus|null; requestFocus:(position:{x:number;y:number;z:number})=>void;
+}>(set=>({
   visual:null, animate:true, setAnimate:animate=>set({animate}),
+  focus:null, requestFocus:position=>set({focus:{...position, seq:++focusSeq}}),
 }));
 
 /** Transient display data only: never written into a battle or saved board. */
@@ -54,8 +61,9 @@ export function objectiveOwner(runtime:BattleRuntime, markerId:string):string|nu
   if(definition)return runtime.phase2!.objectives[definition.id]?.ownerId??null;
   return runtime.rules.objectiveId===markerId?runtime.objectiveOwner:null;
 }
+/** Roster colour for tokens, the log and the HUD. Faction colour and the library unit colour play no part. */
 export function teamColor(runtime:BattleRuntime, teamId:string):string {
-  const unit=runtime.setup.units.find(item=>item.teamId===teamId);
-  const faction=runtime.setup.content.factions?.find(item=>item.id===unit?.profileSnapshot.factionId);
-  return faction?.color??unit?.color??'#68e8ee';
+  const teams=runtime.setup.content.teams;
+  const index=teams.findIndex(team=>team.id===teamId);
+  return rosterColor(teams[index]??{}, Math.max(0, index));
 }

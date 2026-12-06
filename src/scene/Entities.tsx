@@ -4,7 +4,8 @@ import {useDisplay} from '../state/display';
 import { memo, useEffect, useMemo } from 'react';
 import { Edges, Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { type Structure, type Element, type Marker, type Board, exteriorEdges, elevation, groundLayer, visibleInteriorWall, visibleInteriorAccess } from '../domain/model';
+import { type Structure, type Element, type Marker, type Board, exteriorEdges, elevation, groundLayer, visibleInteriorWall, visibleInteriorAccess, DEFAULT_STRUCTURE_SYMBOL, DEFAULT_MARKER_SYMBOL } from '../domain/model';
+import { useBattle } from '../state/battle';
 import { footprintGeometry, terrainGeometry } from './geometry';
 import type { BuildingPresetPlan } from '../domain/buildingPresets';
 export const StructureMesh = memo(function StructureMesh({ structure: s, board, selected, invalid = false, highlighted = false, cutawayFloor }: { structure: Structure; board: Board; selected: boolean; invalid?: boolean; cutawayFloor?: number; highlighted?: boolean }) {
@@ -17,6 +18,9 @@ export const StructureMesh = memo(function StructureMesh({ structure: s, board, 
   const edgeColor = new THREE.Color(selected || highlighted ? invalid ? '#ff795e' : '#f1d873' : color).multiplyScalar(1.7);
   const edges = useMemo(() => exteriorEdges(s), [s]);
   const floorBase = cutawayFloor ? (cutawayFloor-1)*s.height/s.floors : 0;
+  const live = useBattle(state => state.active);
+  const symbol = s.symbol?.trim() || DEFAULT_STRUCTURE_SYMBOL;
+  const footprint = s.parts[0];
   const floorGrid = useMemo(()=>{
     const points:number[]=[];
     if(cutawayFloor)for(const p of s.parts){for(let x=Math.ceil(p.x);x<=p.x+p.w;x++)points.push(x,.07,p.y,x,.07,p.y+p.d);for(let y=Math.ceil(p.y);y<=p.y+p.d;y++)points.push(p.x,.07,y,p.x+p.w,.07,y);}
@@ -29,6 +33,7 @@ export const StructureMesh = memo(function StructureMesh({ structure: s, board, 
       <Edges threshold={15} color={edgeColor} transparent opacity={selected || highlighted ? 1 : 0.95} />
     </mesh>
     {groundLayer(s)&&<TerrainMarkings s={s} board={board} spans={spans}/>}
+    {live&&footprint&&<Html position={[footprint.x+footprint.w/2,s.height+.35,footprint.y+footprint.d/2]} center style={{pointerEvents:'none'}} zIndexRange={[2,0]}><span className="token-glyph" data-testid="token-symbol">{symbol}</span></Html>}
     {cutawayFloor&&<lineSegments geometry={floorGrid}><lineBasicMaterial color="#65cbd1" transparent opacity={.4}/></lineSegments>}
     {!cutawayFloor && s.floors > 1 && Array.from({ length: s.floors - 1 }, (_, i) => edges.map((e, j) => <mesh key={`${i}-${j}`} position={[e.x + (e.side === 'north' || e.side === 'south' ? e.length / 2 : 0), (i + 1) * s.height / s.floors, e.y + (e.side === 'east' || e.side === 'west' ? e.length / 2 : 0)]}>
       <boxGeometry args={e.side === 'north' || e.side === 'south' ? [e.length, 0.025, 0.025] : [0.025, 0.025, e.length]} /><meshBasicMaterial color={new THREE.Color(color).multiplyScalar(1.2)} transparent opacity={0.65} />
@@ -84,9 +89,11 @@ export const ElementMesh = memo(function ElementMesh({ element: e, parent, selec
     {selected && <Html position={[0,h/2 + 0.5,0]} center zIndexRange={[3,0]} style={{ pointerEvents: 'none' }}><div className="scene-label" style={{transform:'translateY(-42px)'}}>{preview?(invalid?'OUTSIDE BUILDING':'CLICK TO PLACE'):e.name}<span>{e.wallId?'SNAPPED TO WALL · ':''}Floor {e.floor}{e.placement==='interior'&&` · ${e.width}″ · ${horizontal?'0°':'90°'}`}</span></div></Html>}
   </group>;
 });
+const markerGlyph = (marker: Marker) => marker.symbol?.trim() || (marker.type === 'objective' ? DEFAULT_MARKER_SYMBOL : marker.type.slice(0, 1).toUpperCase());
 export const MarkerMesh = memo(function MarkerMesh({ marker: m, selected, offset = [0,0] }: { marker: Marker; selected: boolean; offset?: number[] }) {
   const color = selected ? '#ffdf9a' : m.color;
   const zone = m.type === 'deployment';
+  const live = useBattle(state => state.active);
   return <group position={[m.x + m.w / 2 + offset[0], (m.elevation ?? 0) + 0.08, m.y + m.d / 2 + offset[1]]}>
     {m.type==='objective'?<mesh rotation={[-Math.PI/2,0,0]} userData={{entityId:m.id}}><circleGeometry args={[m.w/2,64]}/><meshBasicMaterial color={color} transparent opacity={.22} side={THREE.DoubleSide}/><Edges color={color}/></mesh>:zone ? <mesh userData={{ entityId: m.id }}><boxGeometry args={[m.w, 0.03, m.d]} /><meshBasicMaterial color={color} transparent opacity={0.15} /><Edges color={color} /></mesh> : <>
       <mesh rotation={[-Math.PI / 2,0,0]} userData={{ entityId: m.id }}><ringGeometry args={[0.48,0.53,32]} /><meshBasicMaterial color={color} side={THREE.DoubleSide} /></mesh>
@@ -97,6 +104,7 @@ export const MarkerMesh = memo(function MarkerMesh({ marker: m, selected, offset
 
     </>}
     {(selected || zone) && <Html position={[0,zone ? 0.15 : 1.45,0]} center zIndexRange={[2,0]} style={{ pointerEvents: 'none' }}><div className={`marker-label ${selected ? 'chosen' : ''}`}>{m.type === 'objective' && <span className="tiny-diamond" />}{m.name}{zone && <span>{m.w} × {m.d}″</span>}</div></Html>}
+    {live && <Html position={[0, zone ? 0.45 : 1.05, 0]} center style={{pointerEvents:'none'}} zIndexRange={[2,0]}><span className="token-glyph" data-testid="token-symbol">{markerGlyph(m)}</span></Html>}
   </group>;
 });
 
