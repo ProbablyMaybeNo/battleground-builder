@@ -357,7 +357,7 @@ export default function ContentPanel() {
     </div>
     <Dialog open={Boolean(pending)} title={`Save changes to ${shown?.name.trim() || `this ${thing}`}?`} onClose={() => setPending(null)} footer={<>
       <Button variant="primary" disabled={busy} onClick={() => { const next = pending; setPending(null); if (next) void save(next.proceed); }}>Save</Button>
-      <Button variant="danger" onClick={() => { const next = pending; setPending(null); dirtyRef.current = false; setDraft(null); setError(''); next?.proceed(); }}>Discard</Button>
+      <Button variant="danger" className="lib-danger-fill" onClick={() => { const next = pending; setPending(null); dirtyRef.current = false; setDraft(null); setError(''); next?.proceed(); }}>Discard</Button>
       <Button onClick={() => setPending(null)}>Keep editing</Button>
     </>}><p>You have unsaved changes.</p></Dialog>
     <Dialog open={Boolean(deleting)} title={`Delete ${deleting?.entry.name ?? ''}?`} onClose={() => setDeleting(null)} footer={<>

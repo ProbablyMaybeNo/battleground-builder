@@ -328,7 +328,7 @@ export default function MechanicsPanel(){
   </div>
   <Dialog open={Boolean(pending)} title={`Save changes to ${mechanic?.name.trim()||'this mechanic'}?`} onClose={()=>setPending(null)} footer={<>
    <Button variant="primary" disabled={busy||!advancedInputValid} onClick={()=>{const next=pending;setPending(null);if(next)void save(next.proceed);}}>Save</Button>
-   <Button variant="danger" onClick={()=>{const next=pending;setPending(null);discard();next?.proceed();}}>Discard</Button>
+   <Button variant="danger" className="lib-danger-fill" onClick={()=>{const next=pending;setPending(null);discard();next?.proceed();}}>Discard</Button>
    <Button onClick={()=>setPending(null)}>Keep editing</Button>
   </>}><p>You have unsaved changes.</p></Dialog>
   <Dialog open={Boolean(deleting)} title={`Delete ${deleting?.name??''}?`} onClose={()=>setDeleting(null)} footer={<>
