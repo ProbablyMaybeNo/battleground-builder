@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { HardDriveDownload } from 'lucide-react';
 import { accountConfigured } from '../../account/supabase';
 import { useEntitlement } from '../../account/subscription';
@@ -11,11 +11,12 @@ export default function GuestChip() {
   const email = useAccountEmail(), entitlement = useEntitlement();
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<{ tone: Tone; text: string } | null>(null);
+  const guest = useRef<HTMLButtonElement>(null);
   const dismiss = useCallback(() => setToast(null), []);
   const download = async () => {
     // Same rule as Data & backups: where accounts exist, persistent downloads need an active subscription.
     if (accountConfigured && entitlement.state !== 'active') {
-      window.dispatchEvent(new CustomEvent('bgb:open-account', { detail: 'Subscribe to download a full backup of this session.' }));
+      window.dispatchEvent(new CustomEvent('bgb:open-account', { detail: 'Subscribe to download a full backup of your workspace.' }));
       return;
     }
     setBusy(true); setToast(null);
@@ -26,9 +27,9 @@ export default function GuestChip() {
     finally { setBusy(false); }
   };
   return <>
-    {!email && <Button className="guest-chip" disabled={busy} onClick={() => void download()} aria-label="Guest · Backup: download a full backup" title="You are a guest. Work in this session is kept in this tab; download a full backup to keep it.">
+    {!email && <Button ref={guest} className="guest-chip" disabled={busy} onClick={() => void download()} aria-label="Guest · Backup: download a full backup" title="Your work is kept in this tab. Download a full backup to keep it after closing the tab.">
       <HardDriveDownload size={16} aria-hidden="true" /><span className="guest-chip-text">Guest · Backup</span>
     </Button>}
-    {toast && <Toast tone={toast.tone} onDismiss={dismiss}>{toast.text}</Toast>}
+    {toast && <Toast tone={toast.tone} onDismiss={dismiss} onDismissClick={() => guest.current?.focus()}>{toast.text}</Toast>}
   </>;
 }

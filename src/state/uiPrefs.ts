@@ -24,6 +24,7 @@ const prefs = {
   /** true = the Library getting-started strip is hidden. */
   'library-checklist': pref<boolean>(false, isBoolean),
   'welcome-dismissed': pref<boolean>(false, isBoolean),
+  'library-save-notice': pref<boolean>(false, isBoolean),
 };
 type Prefs = typeof prefs;
 export type PrefName = keyof Prefs;

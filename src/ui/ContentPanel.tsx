@@ -6,6 +6,7 @@ import SavedItemsList from '../account/SavedItemsList';
 import type { SavedItem, SavedItemType } from '../account/cloudSaves';
 import { accountConfigured } from '../account/supabase';
 import { useEntitlement } from '../account/subscription';
+import { useAccountEmail } from '../account/useAccountEmail';
 import { createEmptyContent, downloadContent, parseContentJSON, readContent, type ContentDocument } from '../simulation/contentStorage';
 import { referenceMechanics, type Mechanic } from '../simulation/mechanics';
 import { readRecords, saveRecord } from '../simulation/storage';
@@ -63,6 +64,8 @@ export default function ContentPanel() {
   const [advanced, setAdvanced] = useState(() => readPref('advanced'));
   const [checklistHidden, setChecklistHidden] = useState(() => readPref('library-checklist'));
   const [showSaved, setShowSaved] = useState(false);
+  const [showSaveNotice, setShowSaveNotice] = useState(false);
+  const email = useAccountEmail();
   const entitlement = useEntitlement();
   const importInput = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLElement>(null);
@@ -119,6 +122,11 @@ export default function ContentPanel() {
   };
 
   const startNew = (next: EntryKind) => go(next, null, () => setDraft({ kind: next, at: null, entry: newEntry(contentRef.current, next), original: null }));
+  const announceFirstSave = () => {
+    if (email || readPref('library-save-notice')) return;
+    writePref('library-save-notice', true);
+    setShowSaveNotice(true);
+  };
   const startEdit = (entry: Entry) => { if (!kind) return; setError(''); setMessage(''); setDraft({ kind, at: entry.id, entry: structuredClone(entry), original: structuredClone(entry) }); focusSoon('[data-field="name"]'); };
   const change = (patch: object) => setDraft(current => current ? { ...current, entry: { ...current.entry, ...patch } as Entry } : current);
   const cancel = () => { const wasNew = !active?.original; setDraft(null); setError(''); focusSoon(wasNew ? '.lib-new' : '.lib-edit'); };
@@ -135,6 +143,7 @@ export default function ContentPanel() {
     }
     const entry = structuredClone(active.entry);
     if (!await persist(withEntry(contentRef.current, active.kind, entry), `${entry.name} saved in this browser.`)) return;
+    if (!leaving) announceFirstSave();
     dirtyRef.current = false;
     setDraft(null);
     if (leaving) { leaving(); return; }
@@ -258,7 +267,7 @@ export default function ContentPanel() {
         <Button disabled={busy || loading} onClick={() => { closeMenu(); whenClean(() => importInput.current?.click()); }}><Upload size={14} aria-hidden="true" />Import</Button>
         <Button disabled={busy || loading} onClick={() => { closeMenu(); try { downloadContent(contentRef.current); setMessage('Library exported.'); setError(''); } catch (reason) { setError(plainError(reason, contentRef.current)); } }}><Download size={14} aria-hidden="true" />Export</Button>
         <AccountSaveAction itemType="content_library" name="Content library" payload={content as unknown as Record<string, unknown>} label="Save to account" />
-        <Button disabled={busy || loading} onClick={() => { closeMenu(); void persist(contentRef.current, 'Library saved in this browser.'); }}><Save size={14} aria-hidden="true" />Save in this browser</Button>
+        <Button disabled={busy || loading} onClick={() => { closeMenu(); void persist(contentRef.current, 'Library saved in this browser.').then(ok => { if (ok) announceFirstSave(); }); }}><Save size={14} aria-hidden="true" />Save in this browser</Button>
         <Button aria-pressed={showSaved} onClick={() => { closeMenu(); setShowSaved(value => !value); }}>Saved libraries</Button>
         <Button disabled={busy || loading || battleActive} onClick={() => { closeMenu(); examples(); }}>Add example content</Button>
         {blockedExamples && <p className="lib-help">{blockedExamples}</p>}
@@ -266,6 +275,10 @@ export default function ContentPanel() {
       <Button variant="tertiary" className="lib-close" aria-label="Close Game library" onClick={close}><X size={18} aria-hidden="true" /></Button>
       <input ref={importInput} className="sr-only" type="file" tabIndex={-1} accept="application/json,.json" aria-label="Import content JSON" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
     </header>
+    {showSaveNotice && <div className="lib-save-notice">
+      <InlineMessage tone="success" word="Saved in this browser">Your library is kept in this tab. Download a backup before closing the tab.</InlineMessage>
+      <Button variant="tertiary" onClick={() => { setShowSaveNotice(false); focusSoon('.lib-edit, .lib-new'); }}>Dismiss save notice</Button>
+    </div>}
     {showSaved && <div className="lib-saved">
       {accountConfigured && entitlement.state === 'active' ? <SavedItemsList types={['content_library']} title="Saved libraries" /> : <InlineMessage>Libraries saved to your account appear here when you are signed in with a subscription.</InlineMessage>}
       <Button variant="tertiary" onClick={() => setShowSaved(false)}>Close saved libraries</Button>

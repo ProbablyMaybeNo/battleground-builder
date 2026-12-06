@@ -290,3 +290,39 @@ jobs:
             test-results
           if-no-files-found: ignore
           retention-days: 30
+
+  states-accessibility:
+    name: States and accessibility browser tests
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_DEV_SERVER: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chrome
+
+      - name: Generate Linux visual baselines
+        run: npx playwright test --project=app e2e/m6-visual.spec.ts --update-snapshots=all
+
+      - name: Workspace accessibility, onboarding and visual checks
+        run: npx playwright test --project=app e2e/m6-.*\.spec\.ts --reporter=line,html
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: states-accessibility-browser
+          path: |
+            e2e/m6-visual.spec.ts-snapshots/
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 30

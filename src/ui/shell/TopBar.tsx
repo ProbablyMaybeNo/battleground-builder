@@ -36,12 +36,13 @@ function BoardTools() {
   </>;
 }
 
-export default function TopBar() {
+export default function TopBar({ onNavigate }: { onNavigate: () => void }) {
   const workspace = useEditor(s => s.workspace), helpOpen = useEditor(s => s.helpOpen);
+  const navigate = (id: typeof workspace) => { onNavigate(); goToWorkspace(id); };
   return <header className="topbar">
-    <a className="brand" href="#board" aria-label="Battleground Builder home" onClick={event => { event.preventDefault(); goToWorkspace('board'); }}><span className="brand-mark"><i /></span><div>BATTLEGROUND</div></a>
+    <a className="brand" href="#board" aria-label="Battleground Builder home" onClick={event => { event.preventDefault(); navigate('board'); }}><span className="brand-mark"><i /></span><div>BATTLEGROUND</div></a>
     <div className="workspace-tabs" role="tablist" aria-label="Workspaces" onKeyDown={tabListKeys}>
-      {WORKSPACES.map(id => <Tab key={id} data-workspace-tab={id} selected={workspace === id} hotkey={workspaceHotkey[id]} title={`${workspaceNames[id]} (Ctrl+${workspaceHotkey[id]})`} onClick={() => goToWorkspace(id)}>{workspaceNames[id]}</Tab>)}
+      {WORKSPACES.map(id => <Tab key={id} data-workspace-tab={id} selected={workspace === id} hotkey={workspaceHotkey[id]} title={`${workspaceNames[id]} (Ctrl+${workspaceHotkey[id]})`} onClick={() => navigate(id)}>{workspaceNames[id]}</Tab>)}
     </div>
     <div className="topbar-space">{workspace === 'board' && <BoardTools />}</div>
     <GuestChip />
