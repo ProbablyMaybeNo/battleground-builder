@@ -104,6 +104,7 @@
   .app .save-button { min-width: 44px; height: 44px; padding: 0 10px; gap: 6px; font-size: 14px; justify-content: center; white-space: nowrap; }
   .app .project-title b { font-size: 13px; }
   .app.app .guest-chip { padding: 0 10px; gap: 6px; font-size: 14px; border-color: var(--secondary); color: var(--secondary-text); white-space: nowrap; }
+  .app.app .guest-chip:hover:not(:disabled) { color: var(--text); }
   .app .help-button { padding: 0; flex-shrink: 0; }
   .app .account-button { font-size: 14px; }
   /* Narrower bars drop visible words but keep them in each control's accessible name (zero-size text). */
@@ -241,6 +242,7 @@
   .lib-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--divider); }
   .lib-row-main { flex: 1; min-width: 0; }
   .lib .lib-remove { margin-top: 28px; color: var(--status-danger); }
+  .lib .lib-remove:hover:not(:disabled) { color: var(--text); }
   .lib .lib-remove:disabled { color: var(--disabled-text); }
   .lib-clamped { color: var(--status-p2); }
   .lib-properties div { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--divider); }

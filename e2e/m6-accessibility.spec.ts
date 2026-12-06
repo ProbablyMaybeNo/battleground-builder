@@ -38,6 +38,11 @@ test('axe on Board with its drawer', async ({ page }) => {
   await button(page, 'Toggle Board panel').click();
   await expect(page.getByLabel('Board name')).toBeVisible();
   await audit(page, 'board');
+  for (const selector of ['.guest-chip', '.account-button']) {
+    const control = page.locator(selector);
+    await control.hover();
+    await expect.poll(() => solidContrast(control)).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 test('axe on Library with a new stat and the discard dialog', async ({ page }) => {
