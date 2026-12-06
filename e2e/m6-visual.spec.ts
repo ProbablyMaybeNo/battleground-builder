@@ -4,10 +4,9 @@ import { openLoad } from './panels';
 test.use({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
 
 async function snapshot(page: Page, name: string) {
-  // WebGL pixels vary with the renderer, and the version includes the commit being tested.
-  // The chrome, labels and any overlap on top of the canvas remain in the comparison.
+  // A new commit changes the displayed build ID even if the UI pixels are identical.
+  await page.locator('.status-version').evaluate(node => { node.style.visibility = 'hidden'; });
   await expect(page).toHaveScreenshot(`${name}.png`, {
-    style: '.board-canvas canvas, .status-version { visibility: hidden; }',
     animations: 'disabled',
   });
 }

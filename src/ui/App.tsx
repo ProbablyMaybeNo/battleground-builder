@@ -20,6 +20,7 @@ import TopBar from './shell/TopBar';
 import StatusBar from './shell/StatusBar';
 import HelpDrawer from './shell/HelpDrawer';
 import Welcome from './shell/Welcome';
+import { Button, InlineMessage } from './components';
 import { goToWorkspace } from './shell/navigate';
 
 class CanvasBoundary extends Component<{children:ReactNode},{error:boolean}> {
@@ -33,6 +34,12 @@ function WorkspaceOverlay(){const workspace=useEditor(s=>s.workspace);const busy
 export default function App(){
   const battle=useBattle(s=>s.active);const display=useDisplay();
   const [welcome, setWelcome] = useState(() => !readPref('welcome-dismissed'));
+  const [saveNotice, setSaveNotice] = useState(false);
+  useEffect(() => {
+    const show = () => setSaveNotice(true);
+    window.addEventListener('bgb:first-library-save', show);
+    return () => window.removeEventListener('bgb:first-library-save', show);
+  }, []);
   const dismissWelcome = useCallback(() => {
     if (!readPref('welcome-dismissed')) writePref('welcome-dismissed', true);
     setWelcome(false);
@@ -55,7 +62,14 @@ export default function App(){
   useEffect(()=>installWorkspaceRouting(useEditor),[]);
   useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&/^[1-4]$/.test(e.key)){if(!document.querySelector('dialog:modal')){e.preventDefault();dismissWelcome();goToWorkspace(WORKSPACES[Number(e.key)-1]);}return;}if((e.target as HTMLElement)?.closest('input,textarea,select,[contenteditable=true],[role=dialog],.welcome'))return;if(useBattle.getState().active){if(e.key==='Escape')useBattle.getState().arm(null);if((e.ctrlKey||e.metaKey)&&['s','z','y','x','c','v','a','d'].includes(e.key.toLowerCase()))e.preventDefault();return;}const s=useEditor.getState(),cmd=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();/* Board shortcuts need a visible board; saving it works anywhere. */if(s.workspace==='library'||s.workspace==='mechanics'){if(cmd&&k==='s'){e.preventDefault();void saveBoardFromWorkspace();}return;}if(cmd){if(k==='c'){e.preventDefault();s.copy();}if(k==='x'){e.preventDefault();s.cut();}if(k==='v'){e.preventDefault();s.paste();}if(k==='s'){e.preventDefault();void saveBoardFromWorkspace();}if(k==='z'){e.preventDefault();if(e.shiftKey)s.redo();else s.undo();}if(k==='y'){e.preventDefault();s.redo();}if(k==='d'){e.preventDefault();s.duplicate();}if(k==='a'){e.preventDefault();useEditor.setState({mode:'select'});s.select([...s.board.structures,...s.board.markers].map(o=>o.id));}return;}if(e.key==='Escape'){if(s.mode==='element'){useEditor.setState({mode:'select',elementParent:null});}else{s.setMode('select');s.select([]);}return;}if(k==='r'&&s.mode==='element'&&s.elementPlacement==='interior'){e.preventDefault();useEditor.setState({elementSide:s.elementSide==='north'?'east':'north'});}if(k==='v')s.setMode('select');if(k==='b')s.setMode('build');if(k==='p')s.setMode('place');if((e.target as HTMLElement)?.closest('.side-panel,.inspector,.rail'))return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();s.deleteSelected();return;}if(s.mode==='select'&&s.selected.length){const step=s.board.grid.snap?1:0.25;const d:Record<string,[number,number]>={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};if(d[e.key]){e.preventDefault();s.move(...d[e.key]);}}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[dismissWelcome]);
   return <div data-workspace={workspace} style={{'--panel-width':workspace==='battle'?'480px':'300px','--glow':display.clean?0:display.glow*2.55} as React.CSSProperties} className={`app ${display.clean||display.glow===0?'clean-display':''} ${display.texture&&!display.clean?'textured':''} ${drawer?'has-panel':''} ${hasSelection&&inspector?'has-inspector':''} ${workspace==='battle'?`battle-on-${layout}`:''}`}>
-    <TopBar onNavigate={dismissWelcome}/><ServiceNotice/>
+    <TopBar welcome={welcome} onNavigate={dismissWelcome}/><ServiceNotice/>
+    {saveNotice && <div className="lib-save-notice">
+      <InlineMessage tone="success" word="Saved in this browser">Your library is kept in this tab. Download a backup before closing the tab.</InlineMessage>
+      <Button variant="tertiary" onClick={() => {
+        setSaveNotice(false);
+        document.querySelector<HTMLElement>('[data-workspace-tab][aria-selected="true"]')?.focus({preventScroll:true});
+      }}>Dismiss save notice</Button>
+    </div>}
     <main className="workspace">
       <div className="workspace-content-layer" hidden={welcome}>
         <div className="board-layer" inert={!onBoard}><CanvasBoundary><BoardScene/></CanvasBoundary></div>

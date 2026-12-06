@@ -82,7 +82,7 @@ export default function LoadPage({ tab }: { tab: LoadTab }) {
           <div className="setup-row"><PortableSaveActions /></div>
           {packs.length > 0 && <div className="setup-row"><SettlementsResume /></div>}
         </Block>
-        <Block title="Saved setup in this tabs">
+        <Block title="Saved setups">
           {setupPicker}
           <Button disabled={!record} onClick={() => { if (record) attempt(() => restoreSetup(record)); }}>Restore saved setup</Button>
         </Block>

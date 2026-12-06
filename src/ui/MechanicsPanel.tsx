@@ -111,7 +111,7 @@ export default function MechanicsPanel(){
  const statSources=useMemo(()=>{
   if(!checkContent)return [];
   const statNames=Object.fromEntries(checkContent.stats.map(s=>[s.id,s.name]));
-  const templates:StatSource[]=checkContent.profiles.map(p=>({id:'profile:'+p.id,name:'Template · '+p.name,stats:p.stats,bonuses:{},statNames}));
+  const templates:StatSource[]=checkContent.profiles.map(p=>({id:'profile:'+p.id,name:'Profile · '+p.name,stats:p.stats,bonuses:{},statNames}));
   const live:StatSource[]=battle?.units.map((u,i)=>({id:'unit:'+u.id,name:`Live · ${checkContent.teams.find(t=>t.id===u.teamId)?.name??'Team'} · ${u.profileSnapshot.name} ${i+1}`,stats:u.stats,bonuses:{},statNames}))??[];
   return [...live,...templates];
  },[checkContent,battle]);
@@ -154,7 +154,7 @@ export default function MechanicsPanel(){
    const run=await simulationRequest<CheckRun>('check',{input,spec:originalCommand?.spec??mechanicSpec(bound!.mechanic),seed:rollSeed,...(commandSandbox?{sandboxState:commandSandbox}:{}),...(commandTicks===undefined?{}:{elapsedTicks:commandTicks}),...(repeat?{expectedEngineHash:repeat.run.engine.source_hash}:{})});
    const result:SavedRun & {sandboxState?:SandboxState;elapsedTicks?:number}={id:crypto.randomUUID(),createdAt:new Date().toISOString(),mechanic:m,input,run,...(commandSandbox?{sandboxState:structuredClone(commandSandbox)}:{}),...(commandTicks===undefined?{}:{elapsedTicks:commandTicks}),...(repeat?.bindingAudit?{bindingAudit:repeat.bindingAudit}:bound?.contributions.length?{bindingAudit:{context:bound.context,contributions:bound.contributions}}:{})};
    setSaved(result);
-   try{await saveRecord('runs',result);setMessage(repeat?'Test complete · repeated with the original board and seed.':'Test complete · result kept in this browser session. Save it to your account separately to keep it online.');}
+   try{await saveRecord('runs',result);setMessage(repeat?'Test complete · repeated with the original board and seed.':'Test complete · result kept in this tab. Save it to your account separately to keep it online.');}
    catch(reason){setError((reason as Error).message);}
   }catch(reason){setError((reason as Error).message);}finally{setBusy(false);}
  };

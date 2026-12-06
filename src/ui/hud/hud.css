@@ -225,3 +225,14 @@
   .hud-card .ui-meter { display: none; }
   .hud-card { width: fit-content; }
 }
+
+
+.live-hud[data-side-open=true] .hud-tabs .ui-tab > svg { display: none; }
+.app.battle-on-live:has(.live-hud[data-side-open]) .orientation-cube { top: clamp(104px, 18%, 145px); }
+.app.battle-on-live:has(.live-hud[data-side-open=true]) .orientation-cube { margin-right: 380px; }
+.app.battle-on-live:has(.live-hud[data-side-open]) .canvas-quick-tools { top: clamp(104px, 18%, 145px); }
+@media (max-width: 1279px) {
+  .live-hud[data-side-open=true] .hud-tabs .ui-tab > svg { display: block; }
+  .app.battle-on-live:has(.live-hud[data-side-open=true]) .orientation-cube { margin-right: 54px; }
+  .app.battle-on-live:has(.live-hud[data-side-open=true]) .board-layer .orientation-cube { margin-right: min(434px, calc(55vw + 54px)); }
+}

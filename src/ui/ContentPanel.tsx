@@ -64,7 +64,6 @@ export default function ContentPanel() {
   const [advanced, setAdvanced] = useState(() => readPref('advanced'));
   const [checklistHidden, setChecklistHidden] = useState(() => readPref('library-checklist'));
   const [showSaved, setShowSaved] = useState(false);
-  const [showSaveNotice, setShowSaveNotice] = useState(false);
   const email = useAccountEmail();
   const entitlement = useEntitlement();
   const importInput = useRef<HTMLInputElement>(null);
@@ -128,7 +127,7 @@ export default function ContentPanel() {
   const announceFirstSave = () => {
     if (email || readPref('library-save-notice')) return;
     writePref('library-save-notice', true);
-    setShowSaveNotice(true);
+    window.dispatchEvent(new Event('bgb:first-library-save'));
   };
   const startEdit = (entry: Entry) => { if (!kind) return; setError(''); setMessage(''); setDraft({ kind, at: entry.id, entry: structuredClone(entry), original: structuredClone(entry) }); focusSoon('[data-field="name"]'); };
   const change = (patch: object) => setDraft(current => current ? { ...current, entry: { ...current.entry, ...patch } as Entry } : current);
@@ -146,7 +145,7 @@ export default function ContentPanel() {
     }
     const entry = structuredClone(active.entry);
     if (!await persist(withEntry(contentRef.current, active.kind, entry), `${entry.name} saved in this browser.`)) return;
-    if (!leaving) announceFirstSave();
+    announceFirstSave();
     dirtyRef.current = false;
     setDraft(null);
     if (leaving) { leaving(); return; }
@@ -279,10 +278,6 @@ export default function ContentPanel() {
       <Button variant="tertiary" className="lib-close" aria-label="Close Game library" onClick={close}><X size={18} aria-hidden="true" /></Button>
       <input ref={importInput} className="sr-only" type="file" tabIndex={-1} accept="application/json,.json" aria-label="Import library file" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
     </header>
-    {showSaveNotice && <div className="lib-save-notice">
-      <InlineMessage tone="success" word="Saved in this browser">Your library is kept in this tab. Download a backup before closing the tab.</InlineMessage>
-      <Button variant="tertiary" onClick={() => { setShowSaveNotice(false); focusSoon('.lib-edit, .lib-new'); }}>Dismiss save notice</Button>
-    </div>}
     {showSaved && <div className="lib-saved">
       {accountConfigured && entitlement.state === 'active' ? <SavedItemsList types={['content_library']} title="Saved libraries" /> : <InlineMessage>Libraries saved to your account appear here when you are signed in with a subscription.</InlineMessage>}
       <Button variant="tertiary" onClick={() => setShowSaved(false)}>Close saved libraries</Button>

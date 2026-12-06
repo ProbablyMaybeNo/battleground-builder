@@ -29,6 +29,10 @@ test('axe on Library with a new stat and the discard dialog', async ({ page }) =
   await button(page, 'New stat').click();
   await expect(button(page, 'Save stat')).toBeVisible();
   await audit(page, 'library');
+  const name = page.getByRole('textbox', { name: 'Stat name', exact: true });
+  await name.fill('');
+  await expect(name).toHaveAttribute('aria-invalid', 'true');
+  await audit(page, 'library-error');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: /Save changes/ })).toBeVisible();
   await audit(page, 'discard');
@@ -52,4 +56,13 @@ test('axe on Battle home, Teams and the live HUD', async ({ page }) => {
   await button(page, 'Run demo battle').click();
   await expect(button(page, 'End turn')).toBeVisible();
   await audit(page, 'battle-live');
+});
+
+test.describe('fresh browser accessibility', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+  test('axe on Welcome', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Welcome to Battleground Builder' })).toBeFocused();
+    await audit(page, 'welcome');
+  });
 });

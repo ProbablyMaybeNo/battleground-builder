@@ -64,6 +64,9 @@ export default function Welcome({ onChoose, onDismiss }: { onChoose: (workspace:
     </div>
     {error && <InlineMessage tone="error">{error}</InlineMessage>}
     {!email && <InlineMessage tone="info">Work saved in this browser is kept in this tab. Download a backup before closing the tab.</InlineMessage>}
-    <Button variant="tertiary" onClick={onDismiss}>Skip for now</Button>
+    <div className="welcome-footer">
+      <Button variant="tertiary" onClick={onDismiss}>Skip for now</Button>
+      <p>Reopen Welcome from Help.</p>
+    </div>
   </section>;
 }

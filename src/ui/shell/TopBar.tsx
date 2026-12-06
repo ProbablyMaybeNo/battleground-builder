@@ -36,7 +36,7 @@ function BoardTools() {
   </>;
 }
 
-export default function TopBar({ onNavigate }: { onNavigate: () => void }) {
+export default function TopBar({ welcome, onNavigate }: { welcome: boolean; onNavigate: () => void }) {
   const workspace = useEditor(s => s.workspace), helpOpen = useEditor(s => s.helpOpen);
   const navigate = (id: typeof workspace) => { onNavigate(); goToWorkspace(id); };
   return <header className="topbar">
@@ -44,7 +44,7 @@ export default function TopBar({ onNavigate }: { onNavigate: () => void }) {
     <div className="workspace-tabs" role="tablist" aria-label="Workspaces" onKeyDown={tabListKeys}>
       {WORKSPACES.map(id => <Tab key={id} data-workspace-tab={id} selected={workspace === id} hotkey={workspaceHotkey[id]} title={`${workspaceNames[id]} (Ctrl+${workspaceHotkey[id]})`} onClick={() => navigate(id)}>{workspaceNames[id]}</Tab>)}
     </div>
-    <div className="topbar-space">{workspace === 'board' && <BoardTools />}</div>
+    <div className="topbar-space">{workspace === 'board' && !welcome && <BoardTools />}</div>
     <GuestChip />
     <Button variant="tertiary" className="help-button" aria-label="Help" title="Help and field guide" aria-expanded={helpOpen} aria-controls="workspace-panel-help" onClick={() => useEditor.getState().setHelpOpen(!helpOpen)}><CircleHelp size={20} aria-hidden="true" /></Button>
   </header>;

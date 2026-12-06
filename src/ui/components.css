@@ -454,3 +454,22 @@
   .app.app .catalog-row input[type=color] { min-width: 44px; min-height: 44px; }
   .app :is(.side-panel, .inspector, .help-drawer) summary { min-height: 44px; }
 }
+
+@layer shared {
+  .welcome-footer { display: flex; align-items: center; gap: 12px; }
+  .welcome-footer p { font-size: 14px; }
+}
+
+@layer shared {
+  .app > .lib-save-notice { flex: none; border-radius: 0; border-bottom: 1px solid var(--divider); }
+  .ui-button.ui-button-danger:hover:not(:disabled) { background: var(--bg); color: var(--text); }
+  .lib .ui-button.lib-danger-fill:hover:not(:disabled), .ui-dialog .ui-button.lib-danger-fill:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--danger-fill) 92%, var(--text));
+    color: var(--on-danger);
+  }
+}
+
+@layer shared {
+  .app .toggle-state { flex: none; color: inherit; font: 13px/18px var(--mono); }
+  .app .toggle-row, .app .catalog-pick { min-height: 44px; }
+}

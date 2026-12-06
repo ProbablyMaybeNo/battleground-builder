@@ -5,8 +5,8 @@ function memoryStorage() {
   const map = new Map<string, string>();
   return { map, getItem: (key: string) => map.get(key) ?? null, setItem: (key: string, value: string) => { map.set(key, value); } };
 }
-const names: PrefName[] = ['last-workspace', 'side-panel', 'advanced', 'help-open', 'welcome-dismissed'];
-const defaults = ['board', false, false, false, false];
+const names: PrefName[] = ['last-workspace', 'side-panel', 'advanced', 'help-open', 'welcome-dismissed', 'library-save-notice'];
+const defaults = ['board', false, false, false, false, false];
 
 afterEach(() => vi.unstubAllGlobals());
 
