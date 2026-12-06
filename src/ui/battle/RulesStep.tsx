@@ -85,10 +85,10 @@ export default function RulesStep({ setup, state }: { setup: BattleSetup; state:
         {NUMBERS.map(number)}
       </div>
       <dl className="rule-summary">
-        <div><dt>Reactions</dt><dd>{rules.reactions ? 'On' : 'Off'}</dd></div>
-        <div><dt>Round recovery</dt><dd>{rules.resourceRecovery?.length ?? 0} rules</dd></div>
-        <div><dt>Resource costs</dt><dd>{costs} costs</dd></div>
-        <div><dt>Actions &amp; effects</dt><dd>{state.config?.name ?? system.package?.name ?? 'Starter package'}</dd></div>
+        <div><dt>Reactions</dt><dd>{rules.reactions ? 'On' : 'Off'} · from game system</dd></div>
+        <div><dt>Round recovery</dt><dd>{rules.resourceRecovery?.length ?? 0} rules · from game system</dd></div>
+        <div><dt>Resource costs</dt><dd>{costs} costs · from game system</dd></div>
+        <div><dt>Actions &amp; effects</dt><dd>{state.config?.name ?? system.package?.name ?? 'Starter package'} · from game system</dd></div>
       </dl>
     </section>
     <section className="ui-panel ui-panel-main setup-panel" aria-label="This battle only">
