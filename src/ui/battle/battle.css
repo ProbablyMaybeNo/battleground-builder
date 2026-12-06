@@ -87,13 +87,13 @@
   .app .unit-details > summary { display: flex; align-items: center; min-height: 44px; padding: 0 12px; cursor: pointer; font: 700 14px/20px var(--mono); }
   .unit-card { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 5; width: 340px; max-height: 360px; overflow: auto; padding: 12px; border: 1px solid var(--main-border); border-radius: 6px; background: var(--surface-raised); }
 
-  .app.battle-board .board-layer, .app.battle-split .board-layer { position: absolute; top: 76px; right: 0; bottom: 312px; left: 0; }
-  .app.battle-split .board-layer { bottom: 68px; left: 560px; }
-  .app :is(.battle-board, .battle-split) .board-canvas, .app.battle-board .board-canvas, .app.battle-split .board-canvas { inset: 0; }
-  .app.battle-board .terminal-readouts, .app.battle-split .terminal-readouts, .app.battle-board .board-information, .app.battle-split .board-information, .app.battle-split .mode-strip { display: none; }
-  .app.app.battle-board .mode-strip { top: 84px; bottom: auto; left: auto; right: 12px; }
-  .app.app.battle-board .canvas-quick-tools { right: 12px; bottom: 324px; }
-  .app.app.battle-split .canvas-quick-tools { right: 12px; bottom: 80px; }
+  .app.battle-on-board .board-layer, .app.battle-on-split .board-layer { position: absolute; top: 76px; right: 0; bottom: 312px; left: 0; }
+  .app.battle-on-split .board-layer { bottom: 68px; left: 560px; }
+  .app.battle-on-board .board-canvas, .app.battle-on-split .board-canvas { inset: 0; }
+  .app.battle-on-board .terminal-readouts, .app.battle-on-split .terminal-readouts, .app.battle-on-board .board-information, .app.battle-on-split .board-information, .app.battle-on-split .mode-strip { display: none; }
+  .app.app.battle-on-board .mode-strip { top: 84px; bottom: auto; left: auto; right: 12px; }
+  .app.app.battle-on-board .canvas-quick-tools { right: 12px; bottom: 324px; }
+  .app.app.battle-on-split .canvas-quick-tools { right: 12px; bottom: 80px; }
   .app .battle-page[data-layout=split] .panel-content { width: 560px; background: var(--bg); pointer-events: auto; }
   .battle-page[data-layout=split] .setup-columns { display: block; }
 
@@ -132,7 +132,7 @@
     .setup-header { height: auto; min-height: 76px; flex-wrap: wrap; gap: 8px; padding-block: 4px; }
     .setup-steps { order: 3; flex-basis: 100%; }
     .setup-columns, .rule-grid, .home-cards { grid-template-columns: minmax(0, 1fr); }
-    .app.battle-board .board-layer { top: 120px; }
-    .app.app.battle-board .mode-strip { display: none; }
+    .app.battle-on-board .board-layer { top: 120px; }
+    .app.app.battle-on-board .mode-strip { display: none; }
   }
 }
