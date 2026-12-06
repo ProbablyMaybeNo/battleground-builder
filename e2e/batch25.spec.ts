@@ -39,8 +39,8 @@ for (const width of [1440, 1024]) test(`objective pickup, move, drop, reload and
       await field.press('Tab');
     }
     await page.getByRole('button', { name: 'Preview move', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Commit move', exact: true })).toBeEnabled();
-    await page.getByRole('button', { name: 'Commit move', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Confirm', exact: true })).toBeEnabled();
+    await page.getByRole('button', { name: 'Confirm', exact: true }).click();
   };
   await move(7, 5);
   await objective.getByRole('button', { name: 'drop objective', exact: true }).click();

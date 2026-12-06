@@ -1,8 +1,4 @@
-import {lazy,Suspense} from 'react';
-const SimulationRunsPanel=lazy(()=>import('./SimulationRunsPanel'));
 import WorkspacePanelFrame from './WorkspacePanelFrame';
-import BattleProgress from './BattleProgress';
-import BattleExit from './BattleExit';
 import BattlePanel from './BattlePanel';
 import BattlePage from './battle/BattlePage';
 import {useBattleLayout} from '../state/battleLayout';
@@ -51,7 +47,7 @@ export default function Panels(){
  const workspace=useEditor(s=>s.workspace),panel=useEditor(s=>s.panel);const layout=useBattleLayout();
  if(workspace==='library')return <ContentPanel/>;
  if(workspace==='mechanics')return <MechanicsPanel/>;
- if(workspace==='battle')return layout==='live'?<WorkspacePanelFrame key="battle" panel="battle" title="Battle controls" header={<><BattleExit/><BattleProgress/></>}><BattlePanel/><Suspense fallback={<p>Opening saved simulations…</p>}><SimulationRunsPanel/></Suspense><SavedItemsList types={['battle','simulation_batch','experiment']} title="Saved battles and simulations"/></WorkspacePanelFrame>:<BattlePage/>;
+ if(workspace==='battle')return layout==='live'?<BattlePanel/>:<BattlePage/>;
  if(!panel||panel==='battle')return null;
  const names={board:'Board settings',structures:'Structures',objects:'Board objects',camera:'Camera'};
  return <WorkspacePanelFrame key={panel} panel={panel} title={names[panel]}>{panel==='board'?<BoardPanel/>:panel==='structures'?<><RulesPackSections area="structures"/><StructuresPanel/></>:panel==='objects'?<><RulesPackSections area="objects"/><ObjectsPanel/></>:<CameraPanel/>}</WorkspacePanelFrame>;
