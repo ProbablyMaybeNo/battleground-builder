@@ -257,6 +257,7 @@ export default function ContentPanel() {
     onKeyDown={event => {
       if (event.key !== 'Escape' || (event.target as HTMLElement).closest('dialog')) return;
       event.stopPropagation();
+      if (event.repeat) return;
       // A dirty editor asks first. Left alone, this same key press would then cancel the prompt. Asking
       // before `close` blurs the field also lets the prompt hand focus back to it.
       if (holdForLeave(close)) event.preventDefault(); else close();
@@ -276,7 +277,7 @@ export default function ContentPanel() {
         {blockedExamples && <p className="lib-help">{blockedExamples}</p>}
       </>}</LibraryMenu>
       <Button variant="tertiary" className="lib-close" aria-label="Close Game library" onClick={close}><X size={18} aria-hidden="true" /></Button>
-      <input ref={importInput} className="sr-only" type="file" tabIndex={-1} accept="application/json,.json" aria-label="Import content JSON" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
+      <input ref={importInput} className="sr-only" type="file" tabIndex={-1} accept="application/json,.json" aria-label="Import library file" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file); }} />
     </header>
     {showSaveNotice && <div className="lib-save-notice">
       <InlineMessage tone="success" word="Saved in this browser">Your library is kept in this tab. Download a backup before closing the tab.</InlineMessage>
@@ -351,7 +352,7 @@ export default function ContentPanel() {
                 {error && <InlineMessage tone="error">{error}</InlineMessage>}
               </div>
               <Button onClick={cancel}>Cancel</Button>
-              <Button variant="primary" disabled={busy} onClick={() => void save()}>Save {thing}</Button>
+              <Button variant="primary" pending={busy} onClick={() => void save()}>Save {thing}</Button>
             </footer>
           </IssuesContext.Provider> : <div className="lib-scroll">
             {status}

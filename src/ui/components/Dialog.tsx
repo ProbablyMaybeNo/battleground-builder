@@ -28,7 +28,10 @@ export function Dialog({ open, title, onClose, footer, children }: { open: boole
     if (open && !element.open) element.showModal();
     if (!open && element.open) element.close();
   }, [open]);
-  return <dialog ref={ref} className="ui-dialog" aria-labelledby={id} onKeyDown={loopFocus} onCancel={event => { if (event.target !== event.currentTarget) return; event.preventDefault(); onClose(); }}>
+  return <dialog ref={ref} className="ui-dialog" aria-labelledby={id} onKeyDown={event => {
+    if (event.key === 'Escape' && event.repeat) event.preventDefault();
+    loopFocus(event);
+  }} onCancel={event => { if (event.target !== event.currentTarget) return; event.preventDefault(); onClose(); }}>
     <h2 id={id}>{title}</h2>
     {children}
     {footer && <footer>{footer}</footer>}

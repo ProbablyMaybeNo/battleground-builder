@@ -44,6 +44,14 @@ test('keyboard reaches Board tools, edits a board, saves and opens Help', async 
   await type(page, page.getByRole('textbox', { name: 'Board name', exact: true }), 'Keyboard board');
   await page.keyboard.press('Tab');
   await expect(page.locator('.project-title')).toHaveText('Keyboard board');
+  await page.keyboard.press('b');
+  await activate(page, button(page, 'Place structure at coordinates'));
+  for (const [label, value] of [['Board X', '1'], ['Board Y', '1'], ['Width', '2'], ['Depth', '2']]) {
+    await type(page, page.getByRole('spinbutton', { name: label, exact: true }), value);
+  }
+  await activate(page, button(page, 'Place on board'));
+  await expect(page.locator('.status-notice')).toContainText(/placed/i);
+  await page.keyboard.press('Escape');
   await page.keyboard.press('Control+s');
   await activate(page, button(page, 'Help'));
   await expect(page.getByRole('dialog', { name: 'Build your first board' })).toBeVisible();
@@ -76,6 +84,7 @@ test('keyboard tests Mechanics, keeps editing and saves', async ({ page }) => {
   await type(page, page.getByRole('textbox', { name: 'Mechanic name' }), 'Keyboard check');
   await activate(page, button(page, 'Try one roll'));
   await expect(page.getByRole('region', { name: 'Check result' })).toBeVisible();
+  await tabTo(page, page.getByRole('textbox', { name: 'Mechanic name' }));
   await page.keyboard.press('Escape');
   const dialog = page.getByRole('dialog', { name: 'Save changes to Keyboard check?' });
   await expect(dialog).toBeVisible();
@@ -116,9 +125,11 @@ test('keyboard can place units, review a setup and play a turn under reduced mot
   await activate(page, button(page, 'Next: Review'));
   await expect(button(page, 'Start battle')).toBeEnabled();
   await activate(page, button(page, 'Start battle'));
-  await expect(page.getByTestId('active-team')).toHaveText('Alpha');
+  const team = page.getByTestId('unit-card-team');
+  await expect(team).toHaveText(/^(Alpha|Bravo)$/);
+  const next = await team.textContent() === 'Alpha' ? 'Bravo' : 'Alpha';
   await activate(page, button(page, 'End turn'));
-  await expect(page.getByTestId('active-team')).toHaveText('Bravo');
+  await expect(team).toHaveText(next);
   await expect(page.getByTestId('active-team')).not.toHaveClass(/flash/);
   await expect(page.getByTestId('active-team')).toHaveCSS('animation-name', 'none');
 });

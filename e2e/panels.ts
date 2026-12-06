@@ -75,7 +75,7 @@ export async function libraryMenu(page: Page, item: string) {
 export async function openGameSystem(page: Page, content?: unknown) {
   await page.getByRole('tab', {name: 'Library', exact: true}).click();
   if (content) {
-    await page.getByLabel('Import content JSON').setInputFiles({name: 'content.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(content))});
+    await page.getByLabel('Import library file').setInputFiles({name: 'content.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(content))});
     await expect(page.getByText('Library file checked and imported.')).toBeVisible();
   }
   await page.getByRole('navigation', {name: 'Library categories'}).getByRole('button', {name: 'Game system', exact: true}).click();

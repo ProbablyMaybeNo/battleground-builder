@@ -168,7 +168,7 @@ test('Used in lists dependants, and Delete refuses until there are none',async({
  const check={schema:'nexus.mechanic' as const,version:1 as const,id,name:'Rifle shot',sides:6,count:1,mode:'sum' as const,modifier:0,goal:'>=' as const,target:4,poolThreshold:4,defenderSides:6,defenderCount:1,defenderModifier:0,ties:'defender' as const,rerollOnes:false,explodeMax:false};
  library.equipment![0].weapon={check,rangeBands:[{name:'Effective',min:0,max:12,modifier:0}],damage:1,penetration:0,ammunition:null,targetShape:'single',areaSize:3,coneAngle:60,lineWidth:1};
  await page.getByRole('tab',{name:'Library',exact:true}).click();
- await page.getByLabel('Import content JSON').setInputFiles({name:'content.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
+ await page.getByLabel('Import library file').setInputFiles({name:'content.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
  await expect(page.getByText('Library file checked and imported.')).toBeVisible();
  await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
  await expect(usedIn(page).getByRole('button',{name:'Training rifle'})).toBeVisible();

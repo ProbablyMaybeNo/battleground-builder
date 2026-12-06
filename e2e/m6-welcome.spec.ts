@@ -21,7 +21,7 @@ test('Welcome opens on a fresh profile and starts a live demo with one click', a
 test('game setup opens the Library checklist and a successful save shows the one-time tab notice', async ({ page, context }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Set up a game', exact: true }).click();
-  await expect(page.getByText('Getting started', { exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Getting started', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'New stat', exact: true }).click();
   const name = page.getByRole('textbox', { name: 'Stat name', exact: true });
   await name.fill('Health');

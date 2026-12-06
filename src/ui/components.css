@@ -443,3 +443,14 @@
     }
   }
 }
+
+@layer shared {
+  .ui-button-pending { display: grid; place-items: center; white-space: nowrap; }
+  .ui-button-pending > span { grid-area: 1 / 1; }
+  .ui-button-pending > span[aria-hidden=true] { visibility: hidden; }
+  .ui-button[aria-busy=true] { color: var(--text); }
+  .help-drawer-footer { flex-wrap: wrap; }
+  .help-drawer-footer > span { flex: 1 1 100%; }
+  .app.app .catalog-row input[type=color] { min-width: 44px; min-height: 44px; }
+  .app :is(.side-panel, .inspector, .help-drawer) summary { min-height: 44px; }
+}

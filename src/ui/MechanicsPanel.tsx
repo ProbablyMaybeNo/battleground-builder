@@ -252,6 +252,7 @@ export default function MechanicsPanel(){
   onKeyDown={event=>{
    if(event.key!=='Escape'||(event.target as HTMLElement).closest('dialog'))return;
    event.stopPropagation();
+   if(event.repeat)return;
    // A dirty editor asks first. Left alone, this same key press would then cancel the prompt.
    if(holdForLeave(close))event.preventDefault();else close();
   }}>
@@ -318,11 +319,12 @@ export default function MechanicsPanel(){
     {active?<footer className="lib-footer">
      <div className="lib-footer-status">
       {dirty&&<p className="lib-unsaved" role="status"><span aria-hidden="true">! </span>Unsaved changes</p>}
+      {!advancedInputValid&&<p id="mechanic-save-reason">! Fix the highlighted fields before saving.</p>}
       {message&&<p className="lib-help" role="status">{message}</p>}
       <FormError message={error} attempt={saveAttempt}/>
      </div>
      <Button disabled={busy||(!dirty&&Boolean(active.original))} onClick={cancel}>Cancel</Button>
-     <Button variant="primary" disabled={busy||!advancedInputValid} onClick={()=>void save()}><Save size={14} aria-hidden="true"/>{saveLabel}</Button>
+     <Button variant="primary" disabled={busy||!advancedInputValid} aria-describedby={!advancedInputValid ? 'mechanic-save-reason' : undefined} onClick={()=>void save()}><Save size={14} aria-hidden="true"/>{saveLabel}</Button>
     </footer>:<div className="mech-status">{message&&<InlineMessage tone="success">{message}</InlineMessage>}{error&&<InlineMessage tone="error">{error}</InlineMessage>}</div>}
    </div>
   </div>

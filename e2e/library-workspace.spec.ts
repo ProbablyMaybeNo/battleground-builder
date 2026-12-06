@@ -168,7 +168,7 @@ test('Advanced persists, search filters within 200ms, and problems are explained
  await expect(library(page)).not.toContainText('$.');
  await button(page,'Cancel').click();
  // An imported file with a bad value is described by field, never by path.
- await page.getByLabel('Import content JSON').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'nexus.game_library',version:1,id:'x',name:'Bad',stats:[{id:'s',name:'',min:0,max:1}],profiles:[],teams:[]}))});
+ await page.getByLabel('Import library file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'nexus.game_library',version:1,id:'x',name:'Bad',stats:[{id:'s',name:'',min:0,max:1}],profiles:[],teams:[]}))});
  await expect(library(page).getByRole('alert')).toContainText('Import failed. Stat 1, Name: Enter a value.');
  await expect(library(page)).not.toContainText('$.');
 });

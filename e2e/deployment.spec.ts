@@ -18,7 +18,7 @@ test('teams deploy on the existing board and save independent live values',async
  library.teams=[{id:'blue',name:'Blue team',units:[{profileId:'scout',quantity:2}]},{id:'red',name:'Red team',units:[{profileId:'scout',quantity:1}]}];
  await p.addInitScript(b=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(b));},board);
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('/');
- await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
+ await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByLabel('Import library file').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
  await expect(p.getByText('Library file checked and imported.')).toBeVisible();
  await p.getByRole('tab',{name:'Board',exact:true}).click();await p.getByRole('button',{name:'Toggle Camera panel'}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();
  await newBattle(p);

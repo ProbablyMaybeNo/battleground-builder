@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { openLoad } from './panels';
 
@@ -10,7 +11,9 @@ async function audit(page: Page, state: string) {
   const violations = result.violations.map(({ id, impact, nodes }) => ({
     id, impact, nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
   }));
-  await test.info().attach(`axe-${state}`, { body: JSON.stringify(violations, null, 2), contentType: 'application/json' });
+  const path = test.info().outputPath(`axe-${state}.json`);
+  await writeFile(path, JSON.stringify({ state, violations, passedRules: result.passes.map(rule => rule.id) }, null, 2));
+  await test.info().attach(`axe-${state}`, { path, contentType: 'application/json' });
   expect(violations.filter(({ impact, id }) => impact === 'serious' || impact === 'critical' || id === 'color-contrast'), state).toEqual([]);
 }
 

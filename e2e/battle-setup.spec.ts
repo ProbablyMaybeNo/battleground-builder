@@ -33,7 +33,7 @@ const chips=(page:Page,team:string)=>page.getByRole('group',{name:`${team} roste
 async function seed(page:Page,teams=2){
  await page.goto('/');
  await page.getByRole('tab',{name:'Library',exact:true}).click();
- await page.getByLabel('Import content JSON').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library(teams)))});
+ await page.getByLabel('Import library file').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library(teams)))});
  await expect(page.getByText('Library file checked and imported.')).toBeVisible();
  await battleTab(page).click();
 }

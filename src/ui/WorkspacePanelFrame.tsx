@@ -48,7 +48,13 @@ export default function WorkspacePanelFrame({panel, title, header, children}: {
     className={`side-panel panel workspace-${panel}`}
     onKeyDown={event => {
       if ((event.target as HTMLElement).closest('dialog')) return;
-      if (event.key === 'Escape') { event.stopPropagation(); close(); }
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        if (event.repeat) return;
+        const editor = useEditor.getState();
+        if (!workspace && editor.mode !== 'select') { editor.setMode('select'); returnFocus(); }
+        else close();
+      }
       if (event.key !== 'Tab' || workspace) return;
       const items = Array.from(root.current!.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,a[href],[tabindex="0"]')).filter(node => node.checkVisibility() && node.getClientRects().length > 0);
       if ((event.shiftKey && document.activeElement === items[0]) || (!event.shiftKey && document.activeElement === items.at(-1))) {

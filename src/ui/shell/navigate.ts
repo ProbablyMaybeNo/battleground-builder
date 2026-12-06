@@ -1,10 +1,17 @@
 import { useEditor, type Workspace } from '../../state/editor';
+import { holdForLeave } from '../../state/leaveGuard';
 
 /** Switch workspace from the shell. Fields commit their draft on blur, so blur before the page is swapped out. */
 export function goToWorkspace(workspace: Workspace) {
-  const focused = document.activeElement;
-  if (focused instanceof HTMLElement && focused.matches('input,textarea,select')) focused.blur();
-  useEditor.getState().setWorkspace(workspace);
+  const current = useEditor.getState().workspace;
+  const proceed = () => {
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && focused.matches('input,textarea,select')) focused.blur();
+    useEditor.getState().setWorkspace(workspace);
+  };
+  // Leave the originating field focused until the modal can record where to return.
+  if (current !== workspace && (current === 'library' || current === 'mechanics') && holdForLeave(proceed)) return;
+  proceed();
 }
 
 export const openDataAndBackups = () => window.dispatchEvent(new CustomEvent('bgb:open-data'));

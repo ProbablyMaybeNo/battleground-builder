@@ -15,6 +15,6 @@ export function Toast({ tone = 'success', word = toneWord[tone], children, onDis
     <span role={tone === 'error' ? 'alert' : 'status'}><span className="ui-message-glyph" aria-hidden="true">{toneGlyph[tone]} </span><b>{word}.</b> {children}</span>
     <Button variant="tertiary" onClick={() => { onDismiss(); onDismissClick?.(); }}>Dismiss</Button>
   </div>;
-  const region = document.getElementById('workspace-notices');
+  const region = globalThis.document?.getElementById('workspace-notices');
   return region ? createPortal(toast, region) : toast;
 }
