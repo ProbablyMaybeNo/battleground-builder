@@ -158,3 +158,35 @@ test('960–1279 Library categories and the HUD side rail work by keyboard', asy
   await expect(button(page, 'Expand battle side panel')).toHaveAttribute('aria-expanded', 'false');
   await expect(units).toBeFocused();
 });
+
+test('keyboard shortcuts and browser history keep the selected workspace focused', async ({page}) => {
+  await page.goto('/#board');
+  const focused = async (name: string) => {
+    const tab = page.getByRole('tab',{name,exact:true});
+    await expect(tab).toHaveAttribute('aria-selected','true');
+    await expect(tab).toBeFocused();
+  };
+  await page.keyboard.press('Control+2');
+  await focused('Library');
+  await page.keyboard.press('Control+4');
+  await focused('Battle');
+  await page.goBack();
+  await focused('Library');
+  await page.keyboard.press('Control+4');
+  await focused('Battle');
+  await page.keyboard.press('Control+2');
+  await focused('Library');
+  await page.goBack();
+  await focused('Battle');
+  await page.goForward();
+  await focused('Library');
+});
+
+test('keyboard users can reach camera snaps for faces, edges and corners', async ({page}) => {
+  await page.goto('/#board');
+  const picker=page.getByRole('combobox',{name:'Snap camera view'});
+  await tabTo(page,picker);
+  await expect(picker.getByRole('option')).toHaveCount(27);
+  await picker.selectOption('Top');
+  await expect(page.getByLabel('Board readouts')).toContainText('CAMERA TOP');
+});

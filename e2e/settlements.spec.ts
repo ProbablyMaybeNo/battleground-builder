@@ -64,7 +64,8 @@ test('runs paired diagnostics and installs a second game system side by side', a
   await expect(page.getByText('Crosscheck · Catalogue · 1',{exact:true})).toBeVisible();
   await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await expect(page.getByText('Crosscheck · Battle setup',{exact:true})).toBeVisible();
-  await page.getByText('Settlements · Guided playtest',{exact:true}).click();
+  await page.getByRole('button',{name:/^Load or simulate/}).click();
+  await page.getByRole('tab',{name:'Simulation batches',exact:true}).click();
   await page.getByText('Repeatable experiments',{exact:true}).click();
   await page.getByRole('button',{name:'Run diagnostic batch'}).click();
   await expect(page.getByText(/8\/8 recorded/)).toBeVisible();
@@ -79,6 +80,7 @@ test('runs paired diagnostics and installs a second game system side by side', a
   await page.getByRole('button',{name:'Run diagnostic batch'}).click();
   await expect(page.getByText(/16\/16 recorded/)).toBeVisible();
   await expect(page.getByRole('button',{name:'Open Full off-hand ATK journal'})).toBeEnabled();
+  await page.getByRole('button',{name:'Battle home',exact:true}).click();
   await page.getByText('Crosscheck · Battle setup',{exact:true}).click();
   await page.getByRole('button',{name:'Deploy Crosscheck teams'}).click();
   await page.getByText('Setup files',{exact:true}).click();

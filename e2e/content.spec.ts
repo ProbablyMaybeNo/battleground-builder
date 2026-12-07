@@ -1,4 +1,4 @@
-import {libraryEdit,libraryMenu,librarySave} from './panels';
+import {libraryEdit,libraryMenu,librarySave,openLibraryCategory} from './panels';
 import {test,expect} from '@playwright/test';
 import {sampleBoard} from '../src/domain/model';
 test('custom stats, units and teams save and reload without changing the board',async({page:p})=>{
@@ -8,24 +8,24 @@ test('custom stats, units and teams save and reload without changing the board',
  const fill=async(label:string,value:string)=>{const field=p.locator('.lib-editor').getByLabel(label,{exact:true});await field.fill(value);await field.press('Tab');};
  const saveDraft=async()=>{await p.getByRole('button',{name:/^Save (stat|faction|equipment|unit|team)$/}).click();};
  await p.getByRole('button',{name:'New stat',exact:true}).click();await fill('Stat name','Agility');await fill('Minimum','-5');await fill('Maximum','20');await saveDraft();
- await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();await p.getByRole('button',{name:'New unit',exact:true}).click();await fill('Profile name','Scout');await fill('Agility','0');await fill('Base diameter','1.5');await saveDraft();
- await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Teams/}).click();await p.getByRole('button',{name:'New team',exact:true}).click();await fill('Team name','Blue team');await p.getByRole('button',{name:'Add unit profile',exact:true}).click();await fill('Quantity','3');await saveDraft();
+ await openLibraryCategory(p,'Units');await p.getByRole('button',{name:'New unit',exact:true}).click();await fill('Profile name','Scout');await fill('Agility','0');await fill('Base diameter','1.5');await saveDraft();
+ await openLibraryCategory(p,'Teams');await p.getByRole('button',{name:'New team',exact:true}).click();await fill('Team name','Blue team');await p.getByRole('button',{name:'Add unit profile',exact:true}).click();await fill('Quantity','3');await saveDraft();
  await libraryMenu(p,'Save in this browser');await expect(p.getByText('Library saved in this browser.')).toBeVisible();
  const download=p.waitForEvent('download');await libraryMenu(p,'Export');expect((await download).suggestedFilename()).toMatch(/json$/);
- await p.reload();await p.getByRole('tab',{name:'Library',exact:true}).click();await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Stats/}).click();await libraryEdit(p,'Agility');await expect(p.getByLabel('Stat name')).toHaveValue('Agility');
- await fill('Stat name','Reflex');await saveDraft();await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();if(await p.getByRole('button',{name:'Scout',exact:true}).getAttribute('aria-pressed')!=='true')await p.getByRole('button',{name:'Scout',exact:true}).click();await p.getByRole('button',{name:'Edit Scout',exact:true}).click();await expect(p.locator('.lib-editor').getByLabel('Reflex',{exact:true})).toHaveValue('0');await expect(p.getByLabel('Profile name')).toHaveValue('Scout');await p.getByRole('button',{name:'Cancel',exact:true}).click();
- await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Teams/}).click();if(await p.getByRole('button',{name:'Blue team',exact:true}).getAttribute('aria-pressed')!=='true')await p.getByRole('button',{name:'Blue team',exact:true}).click();await p.getByRole('button',{name:'Edit Blue team',exact:true}).click();await expect(p.getByLabel('Team name')).toHaveValue('Blue team');await expect(p.getByLabel('Quantity')).toHaveValue('3');await p.getByRole('button',{name:'Cancel',exact:true}).click();
+ await p.reload();await p.getByRole('tab',{name:'Library',exact:true}).click();await openLibraryCategory(p,'Stats');await libraryEdit(p,'Agility');await expect(p.getByLabel('Stat name')).toHaveValue('Agility');
+ await fill('Stat name','Reflex');await saveDraft();await openLibraryCategory(p,'Units');if(await p.getByRole('button',{name:'Scout',exact:true}).getAttribute('aria-pressed')!=='true')await p.getByRole('button',{name:'Scout',exact:true}).click();await p.getByRole('button',{name:'Edit Scout',exact:true}).click();await expect(p.locator('.lib-editor').getByLabel('Reflex',{exact:true})).toHaveValue('0');await expect(p.getByLabel('Profile name')).toHaveValue('Scout');await p.getByRole('button',{name:'Cancel',exact:true}).click();
+ await openLibraryCategory(p,'Teams');if(await p.getByRole('button',{name:'Blue team',exact:true}).getAttribute('aria-pressed')!=='true')await p.getByRole('button',{name:'Blue team',exact:true}).click();await p.getByRole('button',{name:'Edit Blue team',exact:true}).click();await expect(p.getByLabel('Team name')).toHaveValue('Blue team');await expect(p.getByLabel('Quantity')).toHaveValue('3');await p.getByRole('button',{name:'Cancel',exact:true}).click();
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!))).toEqual(board);
  await p.setViewportSize({width:1024,height:800});expect(await p.locator('.side-panel .lib-body').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
  await p.screenshot({path:'verification/content-library.png'});expect(errors).toEqual([]);
  // A freshly authored default circle must be deployable, including after shape edits.
- await p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:/^Units/}).click();
+ await openLibraryCategory(p,'Units');
  await libraryEdit(p,'Scout');
  await p.getByLabel('Base shape').selectOption('rectangle');
  await p.getByLabel('Base depth').fill('2');await p.getByLabel('Base depth').press('Tab');
  await p.getByLabel('Base shape').selectOption('circle');await saveDraft();
  await p.getByRole('tab',{name:'Battle',exact:true}).click();
- await p.getByRole('button',{name:/^New battle/}).click();await p.getByRole('button',{name:'Next: Deploy',exact:true}).click();
+ await p.getByRole('button',{name:/^New battle/}).click();await p.getByRole('button',{name:/^Blue team/}).click();await p.getByRole('button',{name:'Next: Deploy',exact:true}).click();
  await expect(p.getByRole('navigation',{name:'Setup steps'})).toContainText('0 of 3 placed');
  await p.getByRole('group',{name:'Blue team roster'}).getByRole('button',{name:/Scout.*Reserve/}).first().click();
  await expect(p.getByRole('button',{name:'Stop placing',exact:true})).toBeVisible();

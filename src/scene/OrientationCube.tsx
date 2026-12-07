@@ -20,6 +20,9 @@ const tiles=faces.flatMap((face,f)=>Array.from({length:9},(_,i)=>{
 }));
 const directionName=(v:Vector3)=>[v.y>0?'Top':v.y<0?'Bottom':'',v.z>0?'Front':v.z<0?'Back':'',v.x>0?'Right':v.x<0?'Left':''].filter(Boolean).join(' ');
 
+const snapViews = [...new Map(tiles.map(({direction}) => [directionName(direction), direction])).entries()]
+  .sort(([a], [b]) => a.localeCompare(b));
+
 export default function OrientationCube({bridge}:{bridge:NavigationBridge}) {
   const svg=useRef<SVGSVGElement>(null);
   const gesture=useRef<{id:number;x:number;y:number;lastX:number;lastY:number;direction:Vector3|null;moved:boolean}|null>(null);
@@ -60,6 +63,15 @@ export default function OrientationCube({bridge}:{bridge:NavigationBridge}) {
       <title>Click a face, edge or corner to snap. Drag to orbit.</title>
       {faces.map((face,f)=><g key={face.name} data-face={f}>{tiles.filter(t=>t.f===f).map(t=><polygon key={t.i} data-tile={t.i} data-direction={t.direction.toArray().join(',')} aria-label={`View ${directionName(t.direction)}`} className={t.i===4?'cube-face':'cube-snap'}><title>{directionName(t.direction)}</title></polygon>)}<text textAnchor="middle" dominantBaseline="central">{face.name.toUpperCase()}</text></g>)}
     </svg>
-    <div className="cube-actions"><button type="button" aria-label="Home isometric view" onClick={()=>useEditor.getState().resetCamera()}>Home</button></div>
+    <div className="cube-actions">
+      <button type="button" aria-label="Home isometric view" onClick={()=>useEditor.getState().resetCamera()}>Home</button>
+      <select className="cube-snap-picker" aria-label="Snap camera view" value="" onChange={event => {
+        const view = snapViews.find(([name]) => name === event.target.value);
+        if (view) bridge.snap?.(view[1]);
+      }}>
+        <option value="" disabled>Snap view</option>
+        {snapViews.map(([name]) => <option value={name} key={name}>{name}</option>)}
+      </select>
+    </div>
   </div>;
 }

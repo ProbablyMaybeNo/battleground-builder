@@ -27,7 +27,7 @@ export default function GuestChip() {
     finally { setBusy(false); }
   };
   return <>
-    {!email && <Button ref={guest} className="guest-chip" disabled={busy} onClick={() => void download()} aria-label="Guest · Backup: download a full backup" title="Your work is kept in this tab. Download a full backup to keep it after closing the tab.">
+    {!email && <Button ref={guest} className="guest-chip" aria-disabled={busy || undefined} onClick={() => { if (!busy) void download(); }} aria-label="Guest · Backup: download a full backup" title="Your work is kept in this tab. Download a full backup to keep it after closing the tab.">
       <HardDriveDownload size={16} aria-hidden="true" /><span className="guest-chip-text">Guest · Backup</span>
     </Button>}
     {toast && <Toast tone={toast.tone} onDismiss={dismiss} onDismissClick={() => guest.current?.focus()}>{toast.text}</Toast>}

@@ -61,6 +61,16 @@ class ManualRollIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'manualRolls must be an array'):
             handle('check', {'input': input_snapshot(), 'spec': spec, 'seed': 42, 'manualRolls': None})
 
+    def test_legacy_engine_version_error_wins_over_manual_roll_errors(self):
+        spec = {'dice': {'mode': 'sum', 'count': 2, 'sides': 6},
+                'target': {'op': '>=', 'value': 1}, 'modifier': 0,
+                'effects': {'reroll_ones': False, 'explode_max': False}}
+        for rolls in ([1], [0, 2], [1, 2, 3]):
+            with self.subTest(rolls=rolls):
+                with self.assertRaisesRegex(ValueError, 'different engine version'):
+                    handle('check', {'input': input_snapshot(), 'spec': spec, 'seed': 42,
+                                     'manualRolls': rolls, 'expectedEngineHash': 'not-this-engine'})
+
 
 if __name__ == '__main__':
     unittest.main()

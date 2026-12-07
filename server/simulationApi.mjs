@@ -11,14 +11,21 @@ const API_PREFIX = '/api/';
 const SIMULATION_PREFIX = '/api/simulation/';
 
 /**
+ * The rate-limit identity. `trustedHops` is how many proxies sit in front of
+ * the server and append to `X-Forwarded-For`. Each appends the address it saw
+ * to the RIGHT, so the address added by the outermost trusted proxy is the Nth
+ * entry from the right. Anything left of that is client-supplied and ignored.
+ * With 0 hops, or a chain shorter than the hop count, use the socket address.
+ *
  * @param {import('node:http').IncomingMessage} req
- * @param {boolean} trustProxy
+ * @param {number} trustedHops
  */
-export function clientKey(req, trustProxy) {
-  if (trustProxy) {
-    const forwarded = req.headers['x-forwarded-for'];
-    const first = Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(',')[0];
-    if (first?.trim()) return first.trim();
+export function clientKey(req, trustedHops) {
+  if (trustedHops > 0) {
+    const header = req.headers['x-forwarded-for'];
+    const chain = (Array.isArray(header) ? header.join(',') : header ?? '')
+      .split(',').map(entry => entry.trim()).filter(Boolean);
+    if (chain.length >= trustedHops) return chain[chain.length - trustedHops];
   }
   return req.socket.remoteAddress ?? 'unknown';
 }
@@ -104,7 +111,7 @@ export function createSimulationApi(config, options = {}) {
       return;
     }
 
-    const quota = limiter.take(clientKey(req, config.trustProxy));
+    const quota = limiter.take(clientKey(req, config.trustedProxyHops));
     if (!quota.allowed) {
       send(res, 429, {error: 'Too many simulation requests from this connection. Wait a moment and try again.'}, {'Retry-After': String(quota.retryAfterSeconds)});
       done(429);

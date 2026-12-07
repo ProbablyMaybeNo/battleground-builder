@@ -98,9 +98,19 @@ These steps need the account owner and cost money. See
 4. Set `ENABLE_HSTS=true` only once the domain is HTTPS-only. Browsers remember
    this; enabling it on a host you later serve over plain HTTP makes the site
    unreachable.
-5. Set `TRUST_PROXY=true` behind a managed load balancer (the default). If the
-   container is ever exposed directly, set it to `false`, or clients can forge
-   `X-Forwarded-For` and evade the rate limit.
+5. `TRUST_PROXY` is the number of proxy hops in front of the server whose
+   `X-Forwarded-For` entry may be trusted. The rate-limit identity is the Nth
+   entry from the **right** of the chain; entries to its left are supplied by the
+   client and are ignored. `false` or `0` (the default) means no proxy: the
+   socket address is used and the header is ignored. `true` means 1 hop.
+   `render.yaml` sets `TRUST_PROXY=true`, i.e. **1 hop** (Render's load balancer).
+   **This hop count is NOT yet verified against the live Render deployment.** To
+   verify: temporarily log the raw `X-Forwarded-For` header once, send a request
+   with a forged `X-Forwarded-For: 1.2.3.4`, and confirm the logged chain ends
+   with your real address as the last entry (so the chain is `1.2.3.4, <you>`
+   and exactly one hop is appended). If Render appends more than one entry, raise
+   the count. Never set it above the real number of proxies, or a client can
+   pick its own key. If the container is exposed directly, use `false`.
 6. Deploy, then work through `release/STAGING-CHECKLIST.md`.
 
 ## 5. Promoting to production

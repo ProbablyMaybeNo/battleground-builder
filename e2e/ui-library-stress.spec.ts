@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { librarySave } from './panels';
+import { librarySave, openLibraryCategory } from './panels';
 
 const targetName = 'Profile 119 — Long name for library overflow verification';
 
@@ -102,8 +102,7 @@ test('each content kind opens an inline editor and closes with Escape at 1024px'
   await page.setViewportSize({ width: 1024, height: 800 });
 
   for (const kind of ['stat', 'faction', 'unit', 'team', 'equipment']) {
-    const category = page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'),'i')});
-    await category.click();
+    await openLibraryCategory(page,kind==='equipment'?'Equipment':kind.charAt(0).toUpperCase()+kind.slice(1)+'s');
     const trigger = page.getByRole('button', { name: `New ${kind}`, exact: true });
     await expect(trigger).toBeVisible();
     await trigger.click();

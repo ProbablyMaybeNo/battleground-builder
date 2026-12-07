@@ -44,9 +44,11 @@ export default function SetupPage({ step }: { step: SetupStep }) {
 
   const shown: SetupStep = setup ? step : 'teams';
   const packSetup = setup?.rulesPack ? setup : null;
-  const selected = packSetup ? packSetup.teamIds : selectedTeams(library?.teams ?? [], chosen ?? setup?.teamIds ?? null);
-  const rosterErrors = library && !packSetup ? library.teams.filter(team => selected.includes(team.id)).flatMap(team => rosterSummary(library, team).errors) : [];
-  const unchanged = !!setup && (!!packSetup || sameTeams(selected, setup.teamIds));
+  // A portable setup owns the rosters it was built with, even in an empty Library.
+  const lockedSetup = packSetup ?? (setup?.teamIds.some(id => !library?.teams.some(team => team.id === id)) ? setup : null);
+  const selected = lockedSetup ? lockedSetup.teamIds : selectedTeams(library?.teams ?? [], chosen ?? setup?.teamIds ?? null);
+  const rosterErrors = library && !lockedSetup ? library.teams.filter(team => selected.includes(team.id)).flatMap(team => rosterSummary(library, team).errors) : [];
+  const unchanged = !!setup && (!!lockedSetup || sameTeams(selected, setup.teamIds));
   const placed = setup?.units.filter(unit => unit.position).length ?? 0;
   const unmet = state?.items.filter(item => !item.ready) ?? [];
   const unmetFor = (target: SetupStep): ReadinessItem | undefined => unmet.find(item => item.fix === target);
@@ -88,8 +90,8 @@ export default function SetupPage({ step }: { step: SetupStep }) {
 
   const footer = (() => {
     if (shown === 'teams') {
-      const reason = !library && !packSetup ? 'Loading library…' : rosterErrors.length ? 'Resolve the roster issues above to continue.' : !selected.length ? (library?.teams.length ? 'Select at least one team to continue.' : 'Choose or create a team to continue.') : selected.length < 2 ? 'Select a second team before starting a battle.' : `${selected.length} teams selected`;
-      const blocked = !packSetup && (!library || !selected.length || rosterErrors.length > 0);
+      const reason = !library && !lockedSetup ? 'Loading library…' : rosterErrors.length ? 'Resolve the roster issues above to continue.' : !selected.length ? (library?.teams.length ? 'Select at least one team to continue.' : 'Choose or create a team to continue.') : selected.length < 2 ? 'Select a second team before starting a battle.' : `${selected.length} teams selected`;
+      const blocked = !lockedSetup && (!library || !selected.length || rosterErrors.length > 0);
       return { reason, ok: selected.length >= 2 && !blocked, back: null, next: <Button variant="primary" disabled={blocked} onClick={nextFromTeams}><ChevronRight size={16} aria-hidden="true" />Next: Deploy</Button> };
     }
     if (shown === 'deploy') {
@@ -125,7 +127,7 @@ export default function SetupPage({ step }: { step: SetupStep }) {
       </div>
     </header>
     <div className="panel-content setup-body" data-step={shown}>
-      {shown === 'teams' && <TeamsStep library={library} selected={selected} packSetup={packSetup} onSelect={ids => useBattleDraft.getState().patch({ teamIds: ids })} />}
+      {shown === 'teams' && <TeamsStep library={library} selected={selected} lockedSetup={lockedSetup} onSelect={ids => useBattleDraft.getState().patch({ teamIds: ids })} />}
       {shown === 'deploy' && setup && <DeployStep setup={setup} />}
       {shown === 'rules' && setup && state && (packSetup ? <PackRules setup={setup} state={state} /> : <RulesStep setup={setup} state={state} />)}
       {shown === 'review' && setup && state && <ReviewStep setup={setup} state={state} name={name} />}

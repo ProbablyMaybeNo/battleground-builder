@@ -10,10 +10,10 @@ import {createBillingHandlers} from './billing.mjs';
  * looser only where a single developer would otherwise rate-limit themselves.
  */
 export function simulationBridge():Plugin{
- const config={...loadConfig(),rateLimitMax:0,trustProxy:false};
+ const config={...loadConfig(),rateLimitMax:0,trustedProxyHops:0};
  const api=createSimulationApi(config,{buildInfo:{mode:'development'}});
- const deleteAccount=createAccountDeleteHandler();
- const billing=createBillingHandlers();
+ const billing = createBillingHandlers();
+ const deleteAccount = createAccountDeleteHandler({deletionBlocked: billing.deletionBlocked});
  const middleware=(req:Parameters<typeof api.handle>[0],res:Parameters<typeof api.handle>[1],next:()=>void)=>{
   const path=(req.url??'').split('?')[0];
   if(path==='/api/account/delete'){void deleteAccount(req,res);return;}

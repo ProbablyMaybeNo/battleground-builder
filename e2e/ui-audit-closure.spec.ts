@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {emptyBoard,makeStructure} from '../src/domain/model';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide,openLibraryCategory,panelToggle} from './panels';
 
 test('panel keyboard order, Escape, disclosure and scroll position survive navigation',async({page})=>{
   await page.setViewportSize({width:1024,height:600});await page.goto('/');
@@ -74,7 +74,7 @@ for(const clean of [true,false])test(`panels and authoring dialogs pass accessib
   await page.getByRole('tab',{name:'Library',exact:true}).click();
   for(const kind of ['stat','faction','unit','team','equipment']){
     await page.getByRole('tab',{name:'Library',exact:true}).click();
-    await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+(kind==='equipment'?'Equipment':kind+'s'),'i')}).click();
+    await openLibraryCategory(page,kind==='equipment'?'Equipment':kind.charAt(0).toUpperCase()+kind.slice(1)+'s');
     await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();
     await expect(page.getByRole('button',{name:`Save ${kind}`,exact:true})).toBeVisible();
     const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();

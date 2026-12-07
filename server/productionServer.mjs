@@ -77,8 +77,8 @@ const log = entry => {
 };
 
 const api = createSimulationApi(config, {buildInfo, log});
-const deleteAccount = createAccountDeleteHandler();
 const billing = createBillingHandlers();
+const deleteAccount = createAccountDeleteHandler({deletionBlocked: billing.deletionBlocked});
 
 async function loadBuildInfo() {
   const fallback = {

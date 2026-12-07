@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {expect,test,type Page} from '@playwright/test';
 import {emptyBoard} from '../src/domain/model';
 import {createDefaultLibrary} from '../src/simulation/content';
+import {serializeBattleSetup, setupFromTeams} from '../src/simulation/deployment';
 import {battleExample} from '../src/simulation/battleExample';
 import {leaveSetup,openLoad,setupStep} from './panels';
 
@@ -238,4 +239,22 @@ test('every load and simulate feature is on the Load or simulate page',async({pa
  await button(page,'Run demo battle').click();
  await expect(page.getByRole('region',{name:'Combat controls',exact:true})).toBeVisible();
  await expect(page).toHaveURL(/#battle$/);
+});
+
+test('an imported setup keeps its name and rosters when this Library is empty', async ({page}) => {
+  const setup=setupFromTeams(emptyBoard(18,18),library(),['alpha','bravo']);
+  await page.goto('/');
+  await openLoad(page,'files');
+  await page.getByLabel('Import battle setup',{exact:true}).setInputFiles({
+    name:'portable-setup.json',
+    mimeType:'application/json',
+    buffer:Buffer.from(serializeBattleSetup({...setup,name:'Portable skirmish'})),
+  });
+  await expect(page).toHaveURL(/#battle\/setup\/deploy$/);
+  await button(page,'Back: Teams').click();
+  await expect(steps(page).getByRole('button',{name:/^Teams/})).toContainText('2 teams');
+  await expect(page.getByRole('status').filter({hasText:'2 teams selected'})).toContainText('Alpha squad, Bravo squad');
+  await expect(page.getByText('Portable skirmish',{exact:true})).toBeVisible();
+  await button(page,'Next: Deploy').click();
+  await expect(page).toHaveURL(/#battle\/setup\/deploy$/);
 });

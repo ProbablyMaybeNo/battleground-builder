@@ -19,6 +19,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [deletionNeedsBilling, setDeletionNeedsBilling] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [newEmail, setNewEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -199,18 +200,24 @@ export default function AccountAccess({ required = false }: { required?: boolean
   async function signOut() {
     if (!supabase) return;
     setBusy(true); const { error } = await supabase.auth.signOut(); setBusy(false);
+    if (!error) setDeletionNeedsBilling(false);
     setMessage(error ? 'Sign out failed. Try again.' : 'Signed out. This session’s work is not saved to your account.');
   }
 
   async function deleteAccount() {
     if (!supabase) return;
-    if (window.prompt('Permanently delete your account and all cloud saves? Type DELETE to confirm.') !== 'DELETE') return;
+    if (window.prompt('Permanently delete your account and all cloud saves? If you subscribe, cancel billing and wait until your subscription ends first. Type DELETE to confirm.') !== 'DELETE') return;
     setBusy(true); setMessage('Deleting your account…');
     try {
       const { data, error } = await supabase.auth.getSession();
       if (error || !data.session) throw new Error('Sign in again before deleting this account.');
       const response = await fetch('/api/account/delete', { method: 'POST', headers: { Authorization: `Bearer ${data.session.access_token}` } });
-      if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.error || 'The account could not be deleted. Contact support if this continues.'); }
+      if (!response.ok) {
+        setDeletionNeedsBilling(response.status === 409);
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.error || 'The account could not be deleted. Contact support if this continues.');
+      }
+      setDeletionNeedsBilling(false);
       await supabase.auth.signOut(); setMessage('Account and its cloud saves were deleted.');
     } catch (error) { setMessage(error instanceof Error ? error.message : 'The account could not be deleted.'); }
     finally { setBusy(false); }
@@ -249,7 +256,8 @@ export default function AccountAccess({ required = false }: { required?: boolean
                   ? <p role="alert">{entitlement.message} Saving stays locked until your status can be verified.</p>
                   : <p>Checking subscription status…</p>}
             <div className="account-actions">
-              {entitlement.state==='active'?<button className="action" disabled={busy} onClick={()=>void manageSubscription()}>Manage billing or cancel</button>:entitlement.state==='inactive'&&!savePrompt?<button className="action" disabled={busy} onClick={()=>void subscribe()}>Subscribe · $5.99/month</button>:null}
+              {(entitlement.state==='active'||deletionNeedsBilling)&&<button className="text-button" disabled={busy} onClick={()=>void manageSubscription()}>Manage billing or cancel</button>}
+              {entitlement.state==='inactive'&&!savePrompt&&!deletionNeedsBilling&&<button className="action" disabled={busy} onClick={()=>void subscribe()}>Subscribe · $5.99/month</button>}
               <button className="text-button" disabled={busy} onClick={()=>void refreshAccountEntitlement()}>Refresh status</button>
             </div>
           </section>

@@ -12,6 +12,8 @@ import {actionLabels} from './ActionEconomyEditor';
 
 import {actionCost,canAffordAction,grantedBudget} from '../simulation/battleActionEconomy';
 
+import { useBattleNav } from '../state/battleNav';
+import { useEditor } from '../state/editor';
 import { rosterLook, unitNumbers } from '../simulation/battleSetupFlow';
 
 import { useEffect, useRef, useState } from "react";
@@ -220,13 +222,13 @@ export default function CombatPanel() {
 
   const unitLabel = (unit: (typeof units)[number]) =>
 
-    `${unit.profileSnapshot.name} #${units.indexOf(unit) + 1} / ${teamName(unit.teamId)}`;
+    `${unit.profileSnapshot.name}${numbers[unit.id] ? ` #${numbers[unit.id]}` : ''} / ${teamName(unit.teamId)}`;
 
   const affordable = (key:keyof typeof actionLabels) => !!active && canAffordAction(active,actorId,key);
 
   const targets = units.filter(
 
-      (u) => u.id !== actorId && u.position && u.teamId !== actorTeam,
+      (u) => u.id !== actorId && u.position && u.teamId !== actorTeam && !active?.eliminated.includes(u.id),
 
     ),
 
@@ -257,7 +259,7 @@ export default function CombatPanel() {
     );
 
   const selectedWeapon=weapon?activeSetup?.content.equipment?.find(equipment=>equipment.id===weapon)?.weapon:undefined,
-    areaTarget=activeSetup?.units.find(unit=>unit.id===target),
+    areaTarget=targets.find(unit=>unit.id===target),
     legacyAreaRule:AreaRule|undefined=selectedWeapon&&selectedWeapon.targetShape!=="single"?{shape:selectedWeapon.targetShape,size:selectedWeapon.areaSize,coneAngle:selectedWeapon.coneAngle??60,lineWidth:selectedWeapon.lineWidth??1,range:Math.max(0,...selectedWeapon.rangeBands.map(band=>band.max)),sameFloor:false,heightTolerance:Math.max(activeSetup?.board.width??0,activeSetup?.board.depth??0),requireSight:true,obstruction:"block",includeSelf:false,friendlyFire:false,maxTargets:500,order:"setup",checks:"shared",damage:"shared",falloff:[{distance:0,multiplier:1}]}:undefined,
     legacyAreaPreview=active&&current?.position&&areaTarget?.position&&legacyAreaRule?previewArea(active.setup,active.setup.spatial??defaultSpatialConfig(active.setup.board),current.id,legacyAreaRule.shape==="circle"?areaTarget.position:current.position,areaTarget.position,legacyAreaRule):null;
   const turnMode = active?.rules.turnMode ?? "team",
@@ -399,8 +401,8 @@ export default function CombatPanel() {
     return '';
   };
   const moveReason = blocked('move');
-  const attackReason = blocked('ranged') || (!target ? 'Choose an enemy first.' : '');
-  const rangedOff = !canAct || !target || !affordable('ranged') || (!!legacyAreaPreview && !legacyAreaPreview.legal);
+  const attackReason = blocked('ranged') || (!areaTarget ? 'Choose an enemy first.' : '');
+  const rangedOff = !canAct || !areaTarget || !affordable('ranged') || (!!legacyAreaPreview && !legacyAreaPreview.legal);
   const reason = [moveReason ? `Move: ${moveReason}` : '', rangedOff && attackReason ? `Attack: ${attackReason}` : ''].filter(Boolean).join(' ');
   const jump = (next: typeof side, focus = false) => {
     setSide(next);
@@ -438,10 +440,12 @@ export default function CombatPanel() {
         <details className="hud-menu">
           <summary>Battle menu</summary>
           <div>
+            <Button disabled={busy} onClick={() => useBattleNav.getState().show({view:'load',tab:'batches'})}>Load or simulate</Button>
             {!!scenario?.resettable && <Button variant="danger" disabled={busy || !active.phase2?.resetSnapshot} onClick={() => setConfirm('reset')}><span aria-hidden="true">✗ </span>Reset scenario</Button>}
             <Button variant="danger" disabled={busy} onClick={() => setConfirm('end')}><span aria-hidden="true">✗ </span>End battle</Button>
           </div>
         </details>
+        <Button variant="tertiary" aria-label="Reset to isometric view" onClick={() => useEditor.getState().resetCamera()}>Reset view</Button>
         <button type="button" className="action" onClick={() => goToWorkspace('board')}>Close Battle controls</button>
       </header>
       <div className="hud-side" onKeyDown={event => {
@@ -499,7 +503,7 @@ export default function CombatPanel() {
             </details>
             {Object.entries(active.statuses?.[actorId] ?? {}).map(([name, value]) => <p className="hint" key={name}>{name}: {value.value} / {value.remaining === null ? 'ongoing' : `${value.remaining} ${turnMode === 'team' ? 'own turns' : 'own team rounds'}`}</p>)}
             <div className="field-grid">
-              <Field label="Target"><select aria-label="Target" value={target} onChange={event => setTarget(event.target.value)}><option value="">Choose enemy</option>{targets.map(unit => <option key={unit.id} value={unit.id}>{unit.profileSnapshot.name} #{units.indexOf(unit) + 1} / {teamName(unit.teamId)}</option>)}</select></Field>
+              <Field label="Target"><select aria-label="Target" value={areaTarget?.id ?? ''} onChange={event => setTarget(event.target.value)}><option value="">Choose enemy</option>{targets.map(unit => <option key={unit.id} value={unit.id}>{unitLabel(unit)}</option>)}</select></Field>
               <Field label="Weapon"><select aria-label="Weapon" value={weapon} onChange={event => setWeapon(event.target.value)}><option value="">Default weapon</option>{weapons.map((item, index) => <option key={`${item.equipmentId}-${index}`} value={item.equipmentId}>{activeSetup?.content.equipment?.find(equipment => equipment.id === item.equipmentId)?.name} x {item.quantity}</option>)}</select></Field>
             </div>
             {legacyAreaPreview && legacyAreaRule && <section className={legacyAreaPreview.legal ? 'preview-note' : 'hazard-note'} aria-label="Legacy area weapon preview"><b>{legacyAreaRule.shape.toUpperCase()} WEAPON AREA</b><p>{legacyAreaPreview.legal ? `Affected: ${legacyAreaPreview.targets.map(entry => active.setup.units.find(unit => unit.id === entry.unitId)?.profileSnapshot.name ?? entry.unitId).join(', ')}` : legacyAreaPreview.errors.join(' ')}</p><Action disabled={!legacyAreaPreview.legal} onClick={() => useSpatial.setState({ authoredArea: { outline: areaOutline(legacyAreaPreview, legacyAreaRule), targetIds: legacyAreaPreview.targets.map(entry => entry.unitId) }, preview: null, destination: null })}>Show weapon area on board</Action></section>}
@@ -521,7 +525,7 @@ export default function CombatPanel() {
               <Action disabled={!canAct || !terrain || !affordable('demolish')} onClick={() => dispatch({ type: 'demolish', actorId, terrainId: terrain })}>Damage terrain <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'demolish')} AP</small></Action>
             </div>
           </details>
-          {active.milestone && current && <MilestonePlay runtime={active} actorId={actorId} targetId={target} destination={destination} busy={busy} dispatch={dispatch} />}
+          {active.milestone && current && <MilestonePlay runtime={active} actorId={actorId} targetId={areaTarget?.id ?? ''} destination={destination} busy={busy} dispatch={dispatch} format={show} />}
           {active.phase2 && <Phase2BattleControls runtime={active} actorId={actorId} busy={busy} dispatch={dispatch} />}
         </section>
         <section id="hud-more" tabIndex={-1} aria-label="More battle controls">
@@ -546,8 +550,8 @@ export default function CombatPanel() {
         </select>
         <Action disabled={!!moveReason} title={moveReason || undefined} onClick={() => spatial.arm(!spatial.armed)}>{spatial.armed ? 'Cancel move' : 'Move'}</Action>
         <Action disabled={!!moveReason || !spatial.preview?.legal} title={moveReason || (spatial.preview && !spatial.preview.legal ? spatial.preview.errors.join(' ') : 'Pick a destination on the board first.')} onClick={() => { const point = spatial.destination ?? destination; dispatch({ type: 'move', actorId, destination: point }); spatial.clear(); }}>Confirm</Action>
-        <Action disabled={!canAct || !target || !affordable('ranged') || !!legacyAreaPreview && !legacyAreaPreview.legal} title={attackReason || undefined} onClick={() => dispatch({ type: 'attack', actorId, targetId: target, mode: 'ranged', weaponId: weapon || undefined, manualRolls: undefined })}>Ranged attack <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'ranged')} AP</small></Action>
-        <Action disabled={!canAct || !target || !affordable('melee')} title={blocked('melee') || (!target ? 'Choose an enemy first.' : undefined)} onClick={() => dispatch({ type: 'attack', actorId, targetId: target, mode: 'melee', weaponId: weapon || undefined, manualRolls: undefined })}>Melee attack <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'melee')} AP</small></Action>
+        <Action disabled={rangedOff} title={attackReason || undefined} onClick={() => areaTarget && dispatch({ type: 'attack', actorId, targetId: areaTarget.id, mode: 'ranged', weaponId: weapon || undefined, manualRolls: undefined })}>Ranged attack <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'ranged')} AP</small></Action>
+        <Action disabled={!canAct || !areaTarget || !affordable('melee')} title={blocked('melee') || (!areaTarget ? 'Choose an enemy first.' : undefined)} onClick={() => areaTarget && dispatch({ type: 'attack', actorId, targetId: areaTarget.id, mode: 'melee', weaponId: weapon || undefined, manualRolls: undefined })}>Melee attack <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'melee')} AP</small></Action>
         {(active.rules.objectiveId || active.phase2) && <Action disabled={!canAct || !affordable('capture')} title={blocked('capture') || undefined} onClick={() => dispatch({ type: 'capture', actorId })}>Capture <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'capture')} AP</small></Action>}
         <button type="button" className="action" onClick={() => jump('objectives', true)}>Actions</button>
         {reason && <p className="hud-reason" id="action-reason" data-testid="action-reason">{reason}</p>}

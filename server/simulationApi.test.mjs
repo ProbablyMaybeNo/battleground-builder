@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {after, before, describe, it} from 'node:test';
 import {loadConfig} from './config.mjs';
-import {createSimulationApi} from './simulationApi.mjs';
+import {clientKey, createSimulationApi} from './simulationApi.mjs';
 import {sampleCheck, sampleDistribution, sampleInput} from './sampleRequest.mjs';
 
 /** @param {Partial<ReturnType<typeof loadConfig>>} [overrides] */
@@ -223,6 +223,59 @@ describe('simulation API admission control', () => {
       const after = await post(ctx.base, 'check', sampleCheck());
       assert.equal(after.status, 200);
       assert.equal(ctx.api.gate.active, 0);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+describe('rate-limit client key', () => {
+  /** @param {string|string[]|undefined} forwarded @param {string} [socket] */
+  const req = (forwarded, socket = '10.0.0.9') => /** @type {any} */ ({headers: forwarded === undefined ? {} : {'x-forwarded-for': forwarded}, socket: {remoteAddress: socket}});
+
+  it('keys on the entry the trusted proxy appended, whatever the client forged', () => {
+    assert.equal(clientKey(req('203.0.113.5'), 1), '203.0.113.5');
+    assert.equal(clientKey(req('1.1.1.1, 203.0.113.5'), 1), '203.0.113.5');
+    assert.equal(clientKey(req('1.1.1.1, 2.2.2.2, 203.0.113.5'), 1), '203.0.113.5');
+    assert.equal(clientKey(req(['1.1.1.1', '2.2.2.2, 203.0.113.5']), 1), '203.0.113.5');
+  });
+
+  it('counts N trusted hops from the right', () => {
+    assert.equal(clientKey(req('forged, 203.0.113.5, 198.51.100.7'), 2), '203.0.113.5');
+    assert.equal(clientKey(req('203.0.113.5, 198.51.100.7'), 2), '203.0.113.5');
+  });
+
+  it('falls back to the socket address when the chain is shorter than the hop count', () => {
+    assert.equal(clientKey(req('203.0.113.5'), 2), '10.0.0.9');
+    assert.equal(clientKey(req(undefined), 1), '10.0.0.9');
+  });
+
+  it('uses the socket address whatever the headers say when no proxy is trusted', () => {
+    assert.equal(clientKey(req('1.1.1.1, 2.2.2.2'), 0), '10.0.0.9');
+  });
+
+  it('shares one quota between a forged one-entry and two-entry chain and an honest request', async () => {
+    const ctx = await start({rateLimitMax: 3, rateLimitWindowMs: 60_000, trustedProxyHops: 1});
+    try {
+      const send = (/** @type {string|undefined} */ forwarded) => post(ctx.base, 'check', sampleCheck(), {headers: {'Content-Type': 'application/json', ...(forwarded ? {'X-Forwarded-For': forwarded} : {})}});
+      // The test client's socket address is the proxy here, so the honest request has a one-entry chain.
+      assert.equal((await send('203.0.113.5')).status, 200);
+      assert.equal((await send('9.9.9.9, 203.0.113.5')).status, 200);
+      assert.equal((await send('8.8.8.8, 9.9.9.9, 203.0.113.5')).status, 200);
+      assert.equal((await send('7.7.7.7, 203.0.113.5')).status, 429);
+      assert.equal((await send('203.0.113.6')).status, 200, 'a different real client has its own quota');
+    } finally {
+      await ctx.close();
+    }
+  });
+
+  it('ignores X-Forwarded-For entirely with no proxy configured', async () => {
+    const ctx = await start({rateLimitMax: 2, rateLimitWindowMs: 60_000});
+    try {
+      const send = (/** @type {string} */ forwarded) => post(ctx.base, 'check', sampleCheck(), {headers: {'Content-Type': 'application/json', 'X-Forwarded-For': forwarded}});
+      assert.equal((await send('1.1.1.1')).status, 200);
+      assert.equal((await send('2.2.2.2')).status, 200);
+      assert.equal((await send('3.3.3.3')).status, 429);
     } finally {
       await ctx.close();
     }

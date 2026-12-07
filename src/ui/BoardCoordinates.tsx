@@ -22,7 +22,7 @@ export default function BoardCoordinates({ kind }: { kind: 'structure' | 'object
     <Button onClick={() => setOpen(true)}>Place {kind} at coordinates</Button>
     <Dialog open={open} title={`Place ${name}`} onClose={close}>
       <p>Enter the board coordinates in inches{usesFootprint ? ' and the size of the area' : ''}.</p>
-      <form onSubmit={event => {
+      <form onInput={() => { if (error) setError(''); }} onSubmit={event => {
         event.preventDefault();
         const values = new FormData(event.currentTarget);
         const x = Number(values.get('x')), y = Number(values.get('y'));

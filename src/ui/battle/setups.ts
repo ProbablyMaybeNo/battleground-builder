@@ -35,7 +35,7 @@ export function readSavedSetups(): SavedSetup[] {
 const persist = (setups: SavedSetup[]) => localStorage.setItem(SAVED_SETUPS_KEY, JSON.stringify(setups.slice(0, 40)));
 
 export function exportSetup(setup: BattleSetup, name: string): void {
-  const url = URL.createObjectURL(new Blob([serializeBattleSetup(setup)], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([serializeBattleSetup({ ...setup, name: name.trim() || 'Untitled battle' })], { type: 'application/json' }));
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = `${name.trim().replace(/[^\w-]+/g, '-').toLowerCase() || 'battle-setup'}.json`;
@@ -45,7 +45,7 @@ export function exportSetup(setup: BattleSetup, name: string): void {
 
 export const setupName = (setup: BattleSetup): string => {
   const draft = useBattleDraft.getState();
-  return draft.setupId === setup.id ? draft.name : readSavedSetups().find(saved => saved.id === setup.id)?.name ?? 'Untitled battle';
+  return draft.setupId === setup.id ? draft.name : readSavedSetups().find(saved => saved.id === setup.id)?.name ?? setup.name ?? 'Untitled battle';
 };
 
 const resetEditorForBattle = () => useEditor.setState({ mode: 'select', selected: [], elementParent: null });
@@ -74,7 +74,7 @@ export function restoreSetup(record: SavedSetup): void {
 
 export function importSetup(raw: string): void {
   const imported = parseBattleSetup(raw);
-  const record: SavedSetup = { ...imported, name: 'Imported battle', savedAt: new Date().toISOString() };
+  const record: SavedSetup = { ...imported, name: imported.name ?? 'Imported battle', savedAt: new Date().toISOString() };
   persist([record, ...readSavedSetups().filter(item => item.id !== record.id)]);
   restoreSetup(record);
 }

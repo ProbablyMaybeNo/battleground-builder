@@ -162,7 +162,7 @@
 .app.battle-on-live .board-information,
 .app.battle-on-live .mode-strip,
 .app.battle-on-live .board-exit-floating { display: none; }
-.app.battle-on-live .canvas-quick-tools { top: 64px; right: auto; bottom: auto; left: 12px; }
+.app.battle-on-live .canvas-quick-tools { display: none; }
 @media (max-width: 900px) {
   .live-hud { grid-template-columns: minmax(0, 1fr) minmax(220px, 42vw); }
   .hud-card { max-width: 100%; }
@@ -209,6 +209,9 @@
   .live-hud[data-side-open] { grid-template-columns: minmax(0, 1fr) 54px; }
   .live-hud[data-side-open] .hud-side-nav, .live-hud[data-side-open] .hud-tabs { flex-direction: column; }
   .live-hud[data-side-open] .hud-tab-label { display: none; }
+  .live-hud[data-side-open] .hud-side-nav { padding-inline: 5px; }
+  .live-hud[data-side-open] .hud-side-nav > .ui-button,
+  .live-hud[data-side-open] .hud-tabs .ui-tab { width: 44px; padding-inline: 0; }
   .hud-side-content {
     position: absolute;
     z-index: 1;
@@ -230,7 +233,7 @@
 .live-hud[data-side-open=true] .hud-tabs .ui-tab > svg { display: none; }
 .app.battle-on-live:has(.live-hud[data-side-open]) .orientation-cube { top: clamp(104px, 18%, 145px); }
 .app.battle-on-live:has(.live-hud[data-side-open=true]) .orientation-cube { margin-right: 380px; }
-.app.battle-on-live:has(.live-hud[data-side-open]) .canvas-quick-tools { top: clamp(104px, 18%, 145px); }
+
 @media (max-width: 1279px) {
   .live-hud[data-side-open=true] .hud-tabs .ui-tab > svg { display: block; }
   .app.battle-on-live:has(.live-hud[data-side-open=true]) .orientation-cube { margin-right: 54px; }
