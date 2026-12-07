@@ -52,11 +52,15 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
     writePref('last-workspace', store.getState().workspace);
     const next = hashFor(store.getState().workspace);
     if (next === current) return;
-    // Battle's flag only means something for a move within Battle; returning from elsewhere is a new entry.
-    const battleCorrection = next.startsWith('#battle') && current.startsWith('#battle') && battle.getState().replace;
+    const workspace = parseHash(next);
+    const withinWorkspace = workspace === parseHash(current);
     current = next;
     if (target.location.hash === next) return;
-    const correction = next.startsWith('#library') ? library.getState().replace : next.startsWith('#mechanics') ? mechanics.getState().replace : battleCorrection;
+    const correction = withinWorkspace && (
+      workspace === 'library' ? library.getState().replace :
+      workspace === 'mechanics' ? mechanics.getState().replace :
+      workspace === 'battle' && battle.getState().replace
+    );
     if (correction) replace(next); else push(next);
   };
   const unsubscribers = [store.subscribe(sync), library.subscribe(sync), mechanics.subscribe(sync), battle.subscribe(sync)];
@@ -73,6 +77,7 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
       return;
     }
     const workspace = resolveWorkspace(hash);
+    const previousWorkspace = store.getState().workspace;
     const location = parseLibraryHash(hash);
     const mechanicId = parseMechanicsHash(hash);
     const battleLocation = parseBattleHash(hash);
@@ -102,6 +107,9 @@ export function installWorkspaceRouting(store: Store, target: Window = window, l
     current = hashFor(workspace);
     writePref('last-workspace', workspace);
     if (target.location.hash !== current || arrived === undefined) replace(current);
+    if (previousWorkspace !== workspace && store.getState().workspace === workspace) {
+      target.document.querySelector<HTMLElement>(`[data-workspace-tab="${workspace}"]`)?.focus({preventScroll:true});
+    }
   };
   target.addEventListener('hashchange', follow);
   target.addEventListener('popstate', follow);

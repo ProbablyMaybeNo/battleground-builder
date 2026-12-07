@@ -13,7 +13,8 @@ for(const width of [1440,1024])test(`all menu overviews at ${width}`,async({page
  await p.screenshot({animations:'disabled',path:`verification/overview-${width}-Field-guide.png`});
  await closeFieldGuide(p);
  await p.getByRole('tab',{name:'Library',exact:true}).click();
- for(const name of ['Stats','Factions','Equipment','Units','Teams','Game system'])await expect(p.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:new RegExp('^'+name)})).toBeVisible();
+ const categories=p.getByRole('combobox',{name:'Library category'});
+ for(const name of ['Stats','Factions','Equipment','Units','Teams','Game system'])await expect(categories.getByRole('option',{name:new RegExp('^'+name)})).toHaveCount(1);
  await expect(p.locator('.side-panel').getByRole('tab')).toHaveCount(0);await p.getByRole('button',{name:'New stat',exact:true}).click();
  await expect(p.getByRole('dialog')).toHaveCount(0);
  await p.getByLabel('Stat name').fill('STR');await p.getByRole('button',{name:'Save stat',exact:true}).click();

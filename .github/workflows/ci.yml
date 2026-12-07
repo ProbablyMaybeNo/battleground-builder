@@ -241,9 +241,16 @@ jobs:
       - name: Battle setup browser tests (dev server)
         run: >
           npx playwright test --project=app
-          e2e/battle-setup.spec.ts e2e/deployment.spec.ts
+          e2e/battle-setup.spec.ts e2e/deployment.spec.ts e2e/settlements.spec.ts
         env:
           PLAYWRIGHT_DEV_SERVER: "1"
+
+      - name: Mocked sign-in and account saves
+        run: npx playwright test --project=app e2e/account-configured.spec.ts
+        env:
+          PLAYWRIGHT_DEV_SERVER: "1"
+          VITE_SUPABASE_URL: https://bgb-qa.example.test
+          VITE_SUPABASE_ANON_KEY: bgb-test-only-anon-key
 
       - uses: actions/upload-artifact@v4
         if: always()

@@ -110,3 +110,38 @@ test('a saved runtime resumes in the HUD', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'End turn', exact: true })).toBeVisible();
   await expect(page.getByTestId('active-team')).toContainText('Cyan Wardens');
 });
+
+test('a live battle stays available as a simulation source', async ({page}) => {
+  await startDemo(page);
+  const snapshot = () => page.evaluate(async () => {
+    const {useCombat}=await import('/src/state/combat.ts');
+    const runtime=useCombat.getState().runtime;
+    return [runtime?.id,runtime?.round,runtime?.events.length];
+  });
+  const before=await snapshot();
+  await page.getByText('Battle menu',{exact:true}).click();
+  await page.getByRole('button',{name:'Load or simulate',exact:true}).click();
+  await expect(page).toHaveURL(/#battle\/load\/batches$/);
+  await page.getByText('Create a batch',{exact:true}).click();
+  await expect(page.getByRole('button',{name:'Save new batch',exact:true})).toBeEnabled();
+  expect(await snapshot()).toEqual(before);
+  await page.getByRole('button',{name:'Back to live battle',exact:true}).click();
+  await expect(page.getByRole('region',{name:'Combat controls',exact:true})).toBeVisible();
+  expect(await snapshot()).toEqual(before);
+});
+
+test('the compact battle keeps Reset view and the rail controls clickable', async ({page}) => {
+  await page.setViewportSize({width:760,height:900});
+  await startDemo(page);
+  await page.getByRole('button',{name:'Reset to isometric view',exact:true}).click({trial:true});
+  for (const width of [760,960,1050,1279]) {
+    await page.setViewportSize({width,height:900});
+    for (const control of [
+      page.getByRole('button',{name:/^(Expand|Collapse) battle side panel$/}),
+      page.getByRole('tab',{name:'More',exact:true}),
+    ]) {
+      const box=await control.boundingBox();
+      expect(box!.x+box!.width+4).toBeLessThanOrEqual(width);
+    }
+  }
+});

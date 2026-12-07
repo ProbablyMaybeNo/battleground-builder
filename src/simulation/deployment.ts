@@ -58,6 +58,7 @@ export interface BattleSetup {
   units: DeployedUnit[];
   spatial?: SpatialConfig;
   rulesPack?: DeploymentRules;
+  name?: string;
 }
 
 export interface PlacementPreview {
@@ -228,6 +229,7 @@ export function validateBattleSetup(value: unknown): BattleSetup {
       ...(ref.id==='settlements'&&ref.deployment!==undefined?{deployment:ref.deployment}:{})};
   }
   const setup = { schema: BATTLE_SETUP_SCHEMA, version: BATTLE_SETUP_VERSION, id: source.id as string, board, content, teamIds, units,
+    ...(typeof source.name === 'string' && source.name.trim() ? {name:source.name.trim().slice(0,200)} : {}),
     ...(source.spatial===undefined?{}:{spatial:validateSpatialConfig(source.spatial,board)}), ...(rulesPack?{rulesPack}:{}) } satisfies BattleSetup;
   if(rulesPack?.deployment!==undefined)rulesPack.deployment=validateSettlementsDeployment(rulesPack.deployment,setup);
   for (const unit of units) {

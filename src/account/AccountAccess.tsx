@@ -204,7 +204,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
 
   async function deleteAccount() {
     if (!supabase) return;
-    if (window.prompt('Permanently delete your account and all cloud saves? Type DELETE to confirm.') !== 'DELETE') return;
+    if (window.prompt('Permanently delete your account and all cloud saves? If you subscribe, cancel billing and wait until your subscription ends first. Type DELETE to confirm.') !== 'DELETE') return;
     setBusy(true); setMessage('Deleting your account…');
     try {
       const { data, error } = await supabase.auth.getSession();
@@ -249,7 +249,8 @@ export default function AccountAccess({ required = false }: { required?: boolean
                   ? <p role="alert">{entitlement.message} Saving stays locked until your status can be verified.</p>
                   : <p>Checking subscription status…</p>}
             <div className="account-actions">
-              {entitlement.state==='active'?<button className="action" disabled={busy} onClick={()=>void manageSubscription()}>Manage billing or cancel</button>:entitlement.state==='inactive'&&!savePrompt?<button className="action" disabled={busy} onClick={()=>void subscribe()}>Subscribe · $5.99/month</button>:null}
+              <button className="text-button" disabled={busy} onClick={()=>void manageSubscription()}>Manage billing or cancel</button>
+              {entitlement.state==='inactive'&&!savePrompt&&<button className="action" disabled={busy} onClick={()=>void subscribe()}>Subscribe · $5.99/month</button>}
               <button className="text-button" disabled={busy} onClick={()=>void refreshAccountEntitlement()}>Refresh status</button>
             </div>
           </section>

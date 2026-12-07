@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createAccountDeleteHandler} from './accountDelete.mjs';
 
+/** @param {Omit<Parameters<typeof createAccountDeleteHandler>[0], 'deletionBlocked'>} options */
+const withoutSubscription = options => createAccountDeleteHandler({...options, deletionBlocked: async () => false});
+
 /** @returns {{status:number,headers:Record<string,string>,body:string,writableEnded:boolean,writeHead:(status:number,headers:Record<string,string>)=>void,end:(body?:string)=>void}} */
 function response() {
   return {
@@ -13,7 +16,7 @@ function response() {
 
 test('account deletion requires a bearer token and never contacts Supabase without one', async () => {
   let calls = 0;
-  const handle = createAccountDeleteHandler({url:'https://project.supabase.co',anonKey:'public',serviceRoleKey:'server-only',fetchImpl:async()=>{calls++;throw Error('unexpected');}});
+  const handle = withoutSubscription({url:'https://project.supabase.co',anonKey:'public',serviceRoleKey:'server-only',fetchImpl:async()=>{calls++;throw Error('unexpected');}});
   const res = response();
   await handle({method:'POST',headers:{}},res);
   assert.equal(res.status,401);
@@ -23,7 +26,7 @@ test('account deletion requires a bearer token and never contacts Supabase witho
 test('account deletion verifies the token and deletes only its verified user id', async () => {
   /** @type {Array<{url:string,options:RequestInit}>} */
   const calls = [];
-  const handle = createAccountDeleteHandler({url:'https://project.supabase.co/path',anonKey:'public-key',serviceRoleKey:'secret-service-key',fetchImpl:async(input,options)=>{
+  const handle = withoutSubscription({url:'https://project.supabase.co/path',anonKey:'public-key',serviceRoleKey:'secret-service-key',fetchImpl:async(input,options)=>{
     const url=String(input); const request=options??{};
     calls.push({url,options:request});
     if (url.endsWith('/auth/v1/user')) return new Response(JSON.stringify({id:'12345678-1234-1234-1234-123456789abc',email:'private@example.test'}),{status:200});
@@ -50,7 +53,7 @@ test('account deletion verifies the token and deletes only its verified user id'
 
 test('account deletion rejects an unverified identity and never calls the admin endpoint', async () => {
   let calls = 0;
-  const handle = createAccountDeleteHandler({url:'https://project.supabase.co',anonKey:'public',serviceRoleKey:'secret',fetchImpl:async()=>{calls++;return new Response(JSON.stringify({message:'bad token'}),{status:401});}});
+  const handle = withoutSubscription({url:'https://project.supabase.co',anonKey:'public',serviceRoleKey:'secret',fetchImpl:async()=>{calls++;return new Response(JSON.stringify({message:'bad token'}),{status:401});}});
   const res = response();
   await handle({method:'POST',headers:{authorization:`Bearer ${'t'.repeat(24)}`}},res);
   assert.equal(res.status,401);
@@ -59,7 +62,7 @@ test('account deletion rejects an unverified identity and never calls the admin 
 
 test('account deletion refuses to run when server-only configuration is missing', async () => {
   let calls = 0;
-  const handle = createAccountDeleteHandler({url:'https://project.supabase.co',anonKey:'public',serviceRoleKey:'',fetchImpl:async()=>{calls++;return new Response(null,{status:200});}});
+  const handle = withoutSubscription({url:'https://project.supabase.co',anonKey:'public',serviceRoleKey:'',fetchImpl:async()=>{calls++;return new Response(null,{status:200});}});
   const res = response();
   await handle({method:'POST',headers:{authorization:`Bearer ${'t'.repeat(24)}`}},res);
   assert.equal(res.status,503);
@@ -103,7 +106,7 @@ function supabaseWith({failRemoval = false, throwOnRemovalCall = 0, lateObject =
     if (url.includes('/auth/v1/admin/users/')) { events.push('user'); userDeleted = true; return new Response(null, {status: 204}); }
     throw Error(`unexpected ${url}`);
   };
-  return {events, handle: createAccountDeleteHandler({url: 'https://project.supabase.co', anonKey: 'public', serviceRoleKey: 'secret', fetchImpl})};
+  return {events, handle: withoutSubscription({url: 'https://project.supabase.co', anonKey: 'public', serviceRoleKey: 'secret', fetchImpl})};
 }
 
 const AUTH = {method: 'POST', headers: {authorization: `Bearer ${'x'.repeat(24)}`}};
@@ -169,7 +172,7 @@ test('a throw on a later storage batch reports partial deletion truthfully', asy
     if (url.includes('/auth/v1/admin/users/')) { events.push('user'); return new Response(null, {status: 204}); }
     throw Error(`unexpected ${url}`);
   };
-  const handle = createAccountDeleteHandler({url: 'https://project.supabase.co', anonKey: 'public', serviceRoleKey: 'secret', fetchImpl});
+  const handle = withoutSubscription({url: 'https://project.supabase.co', anonKey: 'public', serviceRoleKey: 'secret', fetchImpl});
   const res = response();
   await handle(AUTH, res);
   assert.equal(res.status, 502);
@@ -184,4 +187,36 @@ test('a throw before anything was removed keeps the generic message', async () =
   assert.equal(res.status, 502);
   assert.match(JSON.parse(res.body).error, /not confirmed deleted/i);
   assert.doesNotMatch(JSON.parse(res.body).error, /were removed/i);
+});
+
+test('an unclosed subscription blocks account and file deletion', async () => {
+  /** @type {string[]} */ const verifiedUsers = [];
+  const handle = createAccountDeleteHandler({
+    url:'https://project.supabase.co', anonKey:'public', serviceRoleKey:'secret',
+    deletionBlocked:async userId => { verifiedUsers.push(userId); return true; },
+    fetchImpl:async input => {
+      assert.equal(String(input), 'https://project.supabase.co/auth/v1/user');
+      return Response.json({id:USER_ID});
+    },
+  });
+  const res = response();
+  await handle(AUTH, res);
+  assert.equal(res.status,409);
+  assert.deepEqual(verifiedUsers,[USER_ID]);
+  assert.match(JSON.parse(res.body).error,/Manage billing or cancel/);
+});
+
+test('billing verification failure leaves account data untouched', async () => {
+  const handle = createAccountDeleteHandler({
+    url:'https://project.supabase.co', anonKey:'public', serviceRoleKey:'secret',
+    deletionBlocked:async () => { throw new Error('billing unavailable'); },
+    fetchImpl:async input => {
+      assert.equal(String(input), 'https://project.supabase.co/auth/v1/user');
+      return Response.json({id:USER_ID});
+    },
+  });
+  const res = response();
+  await handle(AUTH, res);
+  assert.equal(res.status,502);
+  assert.match(JSON.parse(res.body).error,/cloud saves are still available/);
 });

@@ -117,10 +117,10 @@ export function createBillingHandlers(options = {}) {
 
   /** @param {string} userId */
   async function entitlementForUser(userId) {
-    const url = `${supabaseUrl}/rest/v1/account_entitlements?select=status,provider_customer_id,current_period_end&user_id=eq.${encodeURIComponent(userId)}&limit=1`;
+    const url = `${supabaseUrl}/rest/v1/account_entitlements?select=status,provider_customer_id,provider_subscription_id,current_period_end&user_id=eq.${encodeURIComponent(userId)}&limit=1`;
     const response = await fetchImpl(url,{headers:{apikey:serviceRoleKey,Authorization:`Bearer ${serviceRoleKey}`},signal:AbortSignal.timeout(8_000)});
     if (!response.ok) throw new Error('Could not check the current subscription.');
-    const rows = /** @type {Array<{status?:string,provider_customer_id?:string|null,current_period_end?:string|null}>} */ (await response.json());
+    const rows = /** @type {Array<{status?:string,provider_customer_id?:string|null,provider_subscription_id?:string|null,current_period_end?:string|null}>} */ (await response.json());
     return rows[0] ?? null;
   }
 
@@ -224,5 +224,26 @@ export function createBillingHandlers(options = {}) {
     return true;
   }
 
-  return {checkout,webhook,portal};
+  /** @param {string} userId */
+  async function deletionBlocked(userId) {
+    const current = await entitlementForUser(userId);
+    if (!current) return false;
+    const {provider_customer_id: customer, provider_subscription_id: subscriptionId, status} = current;
+    if (!customer && !subscriptionId) return status === 'active' || status === 'past_due';
+    if (!stripe || !mode) throw new Error('Billing verification is unavailable.');
+    const ended = (/** @type {Stripe.Subscription} */ subscription) =>
+      subscription.status === 'canceled' || subscription.status === 'incomplete_expired';
+    if (!customer && subscriptionId) return !ended(await stripe.subscriptions.retrieve(subscriptionId));
+    if (customer) {
+      for await (const subscription of stripe.subscriptions.list({customer, status:'all', limit:100})) {
+        if (!ended(subscription)) return true;
+      }
+      for await (const session of stripe.checkout.sessions.list({customer, status:'open', limit:100})) {
+        if (session.mode === 'subscription') return true;
+      }
+    }
+    return false;
+  }
+
+  return {checkout,webhook,portal,deletionBlocked};
 }

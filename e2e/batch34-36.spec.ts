@@ -8,7 +8,7 @@ for(const width of [1024,1440])test(`recorded replay and controlled experiment u
   await page.setViewportSize({width,height:900});await page.goto('/');await page.getByRole('tab',{name:'Battle',exact:true}).click();
   await (await battleInput(page,'Import battle')).setInputFiles({name:'battle.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(await fixture()))});await page.getByRole('button',{name:'Save',exact:true}).click();
   const saved=await page.evaluate(()=>localStorage.getItem('nexus.battle.runtime.v1'));
-  await page.getByText('Controlled experiments',{exact:true}).click();await page.getByText('Create an experiment',{exact:true}).click();
+  await page.getByText('Battle menu',{exact:true}).click();await page.getByRole('button',{name:'Load or simulate',exact:true}).click();await page.getByRole('tab',{name:'Experiments',exact:true}).click();await page.getByText('Create an experiment',{exact:true}).click();
   await page.getByLabel('Experiment name',{exact:true}).fill('Matched damage study');await page.getByLabel('Experiment seeds',{exact:true}).fill('42, 44, 46');await page.getByLabel('Variant value',{exact:true}).fill('9');
   await page.getByRole('button',{name:'Save controlled experiment',exact:true}).click();await expect(page.getByRole('button',{name:'Run baseline',exact:true})).toBeEnabled();
   const workerStart=Date.now();

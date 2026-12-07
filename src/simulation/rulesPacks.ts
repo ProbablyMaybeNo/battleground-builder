@@ -38,7 +38,9 @@ const id = (value: unknown): value is string => typeof value === 'string' && /^[
 
 export function parseRulesPack(raw: string): RulesPack {
   if (new TextEncoder().encode(raw).length > MAX_RULES_PACK_BYTES) throw Error('Choose a rules pack under 8 MB.');
-  const pack: unknown = JSON.parse(raw);
+  let pack: unknown;
+  try { pack=JSON.parse(raw); }
+  catch { throw Error('The rules pack file is not valid JSON. Choose a complete rules pack export.'); }
   if (!record(pack) || pack.schema !== 'nexus.rules_pack' || pack.version !== 1) throw Error('Expected a nexus.rules_pack version 1 document.');
   if (!id(pack.id) || typeof pack.name !== 'string' || !pack.name.trim() || pack.name.length > 200 ||
       typeof pack.revision !== 'number' || !Number.isSafeInteger(pack.revision) || pack.revision < 1 || !hash(pack.sourceHash)) {

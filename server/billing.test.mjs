@@ -19,6 +19,8 @@ function setup({upsertResponse=()=>new Response(null,{status:201}),log=()=>{},en
   api.checkout.sessions.create=async(params)=>{createdCheckout=params;return {url:'https://checkout.stripe.com/c/pay/test'};};
   api.billingPortal.sessions.create=async(params)=>{createdPortal=params;return {url:'https://billing.stripe.com/p/session/test'};};
   api.subscriptions.retrieve=async()=>subscription;
+  api.subscriptions.list=async function*(){yield subscription;};
+  api.checkout.sessions.list=async function*(){};
   const fetchImpl=async(url,init={})=>{
     if(String(url).endsWith('/auth/v1/user'))return new Response(JSON.stringify({id:userId,email:'pilot@example.test'}),{status:200});
     if(String(url).includes('/account_entitlements?select='))return new Response(JSON.stringify(entitlement?[entitlement]:[]),{status:200});
@@ -123,4 +125,20 @@ test('other entitlement write failures still return an error so Stripe retries',
   const signature=state.api.webhooks.generateTestHeaderString({payload:body,secret:signingSecret}),res=response();
   await state.handlers.webhook(request('/api/billing/webhook',{body,headers:{'stripe-signature':signature}}),res);
   assert.equal(res.status,500);
+});
+
+test('account deletion checks Stripe when its cached entitlement may be stale', async () => {
+  const entitlement={status:'cancelled',provider_customer_id:customerId};
+  const state=setup({entitlement});
+  assert.equal(await state.handlers.deletionBlocked(userId),true);
+  state.api.subscriptions.list=async function*(){yield {status:'canceled'};};
+  assert.equal(await state.handlers.deletionBlocked(userId),false);
+  state.api.checkout.sessions.list=async function*(){yield {mode:'subscription'};};
+  assert.equal(await state.handlers.deletionBlocked(userId),true);
+});
+
+test('an account with no entitlement can be deleted without contacting Stripe', async () => {
+  const state=setup();
+  state.api.subscriptions.list=async function*(){throw new Error('unexpected Stripe request');};
+  assert.equal(await state.handlers.deletionBlocked(userId),false);
 });

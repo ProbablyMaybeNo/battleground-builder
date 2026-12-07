@@ -9,13 +9,14 @@ const reply = (res, status, message) => {
 /** @typedef {{writableEnded:boolean,writeHead:(status:number,headers:Record<string,string>)=>unknown,end:(body?:string)=>unknown}} DeleteResponse */
 
 /** Delete only the authenticated caller through Supabase's Admin Auth API. */
-/** @param {{url?:string,anonKey?:string,serviceRoleKey?:string,fetchImpl?:typeof fetch}} [options] */
+/** @param {{url?:string,anonKey?:string,serviceRoleKey?:string,fetchImpl?:typeof fetch,deletionBlocked:(userId:string)=>Promise<boolean>}} options */
 export function createAccountDeleteHandler({
   url = process.env.VITE_SUPABASE_URL ?? '',
   anonKey = process.env.VITE_SUPABASE_ANON_KEY ?? '',
   serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '',
   fetchImpl = fetch,
-} = {}) {
+  deletionBlocked,
+}) {
   /** @param {DeleteRequest} req @param {DeleteResponse} res */
   return async function handleAccountDelete(req, res) {
     if (req.method !== 'POST') { reply(res, 405, 'Use POST for account deletion.'); return true; }
@@ -63,6 +64,15 @@ export function createAccountDeleteHandler({
       if (typeof user?.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(user.id)) { reply(res, 401, 'Could not verify this account.'); return true; }
       // Discover every nested private object first. If listing fails, do not
       // delete the account while leaving a partial, inaccessible data trail.
+      try {
+        if (await deletionBlocked(user.id)) {
+          reply(res,409,'Account deletion is available after your subscription ends or your open checkout expires. Use Manage billing or cancel in Account.');
+          return true;
+        }
+      } catch {
+        reply(res,502,'Billing status could not be verified. Your account and cloud saves are still available. Try again later.');
+        return true;
+      }
       const found=await listObjects(user.id);
       if(found.error){reply(res,502,found.error);return true;}
       const objects=found.objects;

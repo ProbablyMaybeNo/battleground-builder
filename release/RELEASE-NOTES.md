@@ -1,5 +1,18 @@
 # Release notes — 1.0.0-beta.1
 
+## Workspace update
+
+- Board, Library, Mechanics and Battle have dedicated workspaces. The Battle
+  workspace keeps a running battle available while you create a simulation batch.
+- Imported setups carry their name and rosters. The teams saved with a setup are
+  shown even if the current Library has none of those teams.
+- Account deletion waits until billing has ended. Use **Manage billing or
+  cancel** in Account, then return after the subscription ends.
+- In-progress simulation batches made with a different engine build remain
+  readable and exportable. Use the original build to resume those batches.
+
+## Original beta release
+
 First release prepared for public hosting. The application's features are
 unchanged; this release is about being able to run it as a service other people
 can reach, and about not losing anyone's work.

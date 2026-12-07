@@ -32,7 +32,7 @@ export function LiveResult({resolved,problem,using,signature,estimate,saved,busy
   const timer=setTimeout(()=>setLive({key,odds:exactOdds(resolved)}),ODDS_DELAY);
   return()=>clearTimeout(timer);
  },[key]);
- const odds=live?.odds,updating=Boolean(resolved)&&live?.key!==key;
+ const odds=live?.key===key?live.odds:undefined,updating=Boolean(resolved)&&live?.key!==key;
  const current=estimate?.signature===signature;
  const reestimate=<Button disabled={busy||blocked||!resolved} onClick={onEstimate}>Re-estimate</Button>;
  return <>
@@ -40,7 +40,7 @@ export function LiveResult({resolved,problem,using,signature,estimate,saved,busy
    {problem?<InlineMessage tone="warning" word="Chance unavailable">{problem}</InlineMessage>
    :!odds?<p className="lib-help">○ Working out the chance…</p>
    :odds.status==='exact'?<>
-    <p className="mech-headline"><b>{percent(odds.chance)}</b> <span>exact chance to succeed{updating?' · ○ updating':''}</span></p>
+    <p className="mech-headline"><b>{percent(odds.chance)}</b> <span>exact chance to succeed</span></p>
     {using&&<p className="lib-help">{using}</p>}
    </>
    :odds.status==='invalid'?<InlineMessage tone="warning" word="Chance unavailable">{odds.reason}</InlineMessage>
@@ -60,7 +60,7 @@ export function LiveResult({resolved,problem,using,signature,estimate,saved,busy
    <p className="lib-help">Repeat the current rule many times to see how often it succeeds.</p>
    <Button className="full" disabled={busy||blocked} onClick={onEstimate}>Estimate success chance</Button>
    {estimate&&!current&&<div className="mech-old-estimate">{odds?.status==='estimate'?<p className="lib-help">Earlier estimate, from before your last change.</p>:<><p className="mech-stale"><span aria-hidden="true">! </span>Out of date · Re-estimate</p>{reestimate}</>}</div>}
-   {estimate&&<section className="mechanic-result" aria-label="Dice distribution" data-stale={!current||undefined}><div className="section-label">ESTIMATED ODDS</div><DistributionView result={estimate.result} exactSuccessRate={estimate.exactRate}/></section>}
+   {estimate&&current&&<section className="mechanic-result" aria-label="Dice distribution"><div className="section-label">ESTIMATED ODDS</div><DistributionView result={estimate.result} exactSuccessRate={estimate.exactRate}/></section>}
   </section>
   <details className="mechanic-test-settings"><summary>Test settings · seed and sample size</summary><NumberField label="Random seed" value={seed} min={0} max={2147483647} onChange={onSeed}/><p className="lib-help">The same seed and settings reproduce the same sample. Changing it does not change the underlying odds.</p><NumberField label="Distribution trials" value={trials} min={1} max={2000} onChange={onTrials}/><p className="lib-help">More trials make the estimate steadier. One roll can pass or fail, but cannot measure the long-run chance.</p></details>
   </div>

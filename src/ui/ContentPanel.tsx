@@ -198,6 +198,7 @@ export default function ContentPanel() {
     setBusy(true); setError(''); setMessage('');
     let raw = '';
     try {
+      if (file.size > 5_000_000) throw Error('Choose a library file under 5 MB.');
       raw = await file.text();
       const imported = parseContentJSON(raw);
       await queueDraftSave(imported);

@@ -1,4 +1,4 @@
-import {libraryEdit,libraryMenu,librarySave,openGameSystem,returnToBattleReview,leaveSetup} from './panels';
+import {libraryEdit,libraryMenu,librarySave,openGameSystem,openLibraryCategory,returnToBattleReview,leaveSetup} from './panels';
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {panelToggle} from './panels';
@@ -9,7 +9,6 @@ const seed=async(page:any)=>{await page.goto('/');await openPanel(page,'Library'
 test('compact library preserves CRUD, search, draft focus and responsive readability',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  await seed(page);
- const category=(name:string)=>page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name,exact:true});
  const rows=page.locator('.lib-list .ui-list-row');
  const row=page.locator('.lib-list').getByRole('button',{name:'Health',exact:true});
  // M2 rows are two lines at a 52px design height, and never shorter than a 44px target.
@@ -18,7 +17,7 @@ test('compact library preserves CRUD, search, draft focus and responsive readabi
  await expect(page.getByRole('button',{name:'Edit Compact test stat',exact:true})).toBeVisible();
  await page.getByLabel('Search library',{exact:true}).fill('Compact');await page.getByLabel('Search library',{exact:true}).press('Tab');
  await expect(rows).toHaveCount(1);
- await category('Teams 2').click();await category('Stats 4').click();await expect(page.getByLabel('Search library')).toHaveValue('Compact');
+ await openLibraryCategory(page,'Teams');await openLibraryCategory(page,'Stats');await expect(page.getByLabel('Search library')).toHaveValue('Compact');
  await libraryEdit(page,'Compact test stat');await expect(page.locator('dialog:modal')).toHaveCount(0);
  expect((await page.locator('.lib-editor').boundingBox())!.height).toBeLessThan(500);
  await page.getByLabel('Maximum',{exact:true}).fill('15');await librarySave(page).click();await expect(page.locator('.lib-list')).toContainText('0–15');
@@ -27,9 +26,9 @@ test('compact library preserves CRUD, search, draft focus and responsive readabi
  await edit.click();await expect(page.getByLabel('Maximum',{exact:true})).toHaveValue('15');
  await page.getByRole('button',{name:'Cancel',exact:true}).press('Enter');await expect(edit).toBeFocused();
  await page.getByRole('button',{name:'Delete Compact test stat',exact:true}).click();await expect(page.getByRole('alert')).toContainText('Remove those references first');
- await category('Factions 2').click();await page.getByRole('button',{name:'New faction',exact:true}).click();await page.getByLabel('Faction name',{exact:true}).fill('Disposable');await librarySave(page).click();await page.getByRole('button',{name:'Delete Disposable',exact:true}).click();await page.getByRole('dialog',{name:'Delete Disposable?'}).getByRole('button',{name:'Delete faction',exact:true}).click();await expect(page.getByRole('button',{name:'Delete Disposable',exact:true})).toHaveCount(0);await expect(rows.filter({hasText:'Disposable'})).toHaveCount(0);
+ await openLibraryCategory(page,'Factions');await page.getByRole('button',{name:'New faction',exact:true}).click();await page.getByLabel('Faction name',{exact:true}).fill('Disposable');await librarySave(page).click();await page.getByRole('button',{name:'Delete Disposable',exact:true}).click();await page.getByRole('dialog',{name:'Delete Disposable?'}).getByRole('button',{name:'Delete faction',exact:true}).click();await expect(page.getByRole('button',{name:'Delete Disposable',exact:true})).toHaveCount(0);await expect(rows.filter({hasText:'Disposable'})).toHaveCount(0);
  for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:768,height:480},{width:720,height:450}]){
-  await page.setViewportSize(viewport);await category('Teams 2').click();await libraryEdit(page,'Team Alpha');
+  await page.setViewportSize(viewport);await openLibraryCategory(page,'Teams');await libraryEdit(page,'Team Alpha');
   expect(await page.locator('.side-panel :is(.lib-body, .lib-body .ui-panel, .lib-scroll, .lib-footer)').evaluateAll(nodes=>nodes.filter(node=>node.scrollWidth>node.clientWidth+1).map(node=>node.className))).toEqual([]);
   await expect(page.getByLabel('Team profile 1')).toBeVisible();await page.getByRole('button',{name:'Cancel',exact:true}).click();
  }
