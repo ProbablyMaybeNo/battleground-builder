@@ -65,3 +65,43 @@ test('account deletion refuses to run when server-only configuration is missing'
   assert.equal(res.status,503);
   assert.equal(calls,0);
 });
+
+const USER_ID = '12345678-1234-1234-1234-123456789abc';
+
+/** Fake Supabase: one folder of two objects under the user, optional storage-removal failure. */
+function supabaseWith({failRemoval = false} = {}) {
+  /** @type {string[]} */ const events = [];
+  const fetchImpl = async (/** @type {any} */ input, /** @type {RequestInit} */ options = {}) => {
+    const url = String(input);
+    if (url.endsWith('/auth/v1/user')) return new Response(JSON.stringify({id: USER_ID}), {status: 200});
+    if (url.endsWith('/storage/v1/object/list/account-workspaces')) {
+      const {prefix} = JSON.parse(String(options.body));
+      if (prefix === USER_ID) return new Response(JSON.stringify([{name: 'a.json', id: '1'}, {name: 'sub', id: null}]), {status: 200});
+      return new Response(JSON.stringify([{name: 'b.json', id: '2'}]), {status: 200});
+    }
+    if (url.endsWith('/storage/v1/object/account-workspaces') && options.method === 'DELETE') {
+      events.push(`storage:${JSON.parse(String(options.body)).prefixes.join(',')}`);
+      return failRemoval ? new Response('boom', {status: 500}) : new Response('[]', {status: 200});
+    }
+    if (url.includes('/auth/v1/admin/users/')) { events.push('user'); return new Response(null, {status: 204}); }
+    throw Error(`unexpected ${url}`);
+  };
+  return {events, handle: createAccountDeleteHandler({url: 'https://project.supabase.co', anonKey: 'public', serviceRoleKey: 'secret', fetchImpl})};
+}
+
+test('account deletion leaves the account in place when storage removal fails', async () => {
+  const {events, handle} = supabaseWith({failRemoval: true});
+  const res = response();
+  await handle({method: 'POST', headers: {authorization: `Bearer ${'x'.repeat(24)}`}}, res);
+  assert.equal(res.status, 502);
+  assert.equal(events.includes('user'), false, 'the auth user must not be deleted');
+  assert.match(JSON.parse(res.body).error, /account still exists/i);
+});
+
+test('account deletion removes every listed object, then the user', async () => {
+  const {events, handle} = supabaseWith();
+  const res = response();
+  await handle({method: 'POST', headers: {authorization: `Bearer ${'x'.repeat(24)}`}}, res);
+  assert.equal(res.status, 200);
+  assert.deepEqual(events, [`storage:${USER_ID}/a.json,${USER_ID}/sub/b.json`, 'user']);
+});

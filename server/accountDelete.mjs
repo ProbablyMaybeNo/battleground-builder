@@ -52,16 +52,26 @@ export function createAccountDeleteHandler({
         }
         if(entries.length===1000){reply(res,502,'This account has too many saved files for safe self-service deletion. Contact support.');return true;}
       }
+      // Remove the files first and the account last, so a storage failure leaves
+      // an account the user can still sign in to and retry, never orphaned files.
+      let removedCount=0;
+      for(let start=0;start<objects.length;start+=1000){
+        const batch=objects.slice(start,start+1000);
+        const removed=await fetchImpl(`${base}/storage/v1/object/account-workspaces`,{method:'DELETE',headers:adminHeaders,body:JSON.stringify({prefixes:batch}),signal:AbortSignal.timeout(8_000)});
+        if(!removed.ok){
+          reply(res,502,removedCount
+            ?'Some of your saved files were removed, but others could not be. Your account still exists. Try again, or contact support if this continues.'
+            :'Your saved files could not be removed. Your account still exists and nothing was deleted. Try again, or contact support if this continues.');
+          return true;
+        }
+        removedCount+=batch.length;
+      }
       const deleted = await fetchImpl(`${base}/auth/v1/admin/users/${encodeURIComponent(user.id)}`, {
         method: 'DELETE',
         headers: {apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}`},
         signal: AbortSignal.timeout(8_000),
       });
-      if (!deleted.ok) { reply(res, 502, 'The account could not be deleted. Contact support if this continues.'); return true; }
-      for(let start=0;start<objects.length;start+=1000){
-        const removed=await fetchImpl(`${base}/storage/v1/object/account-workspaces`,{method:'DELETE',headers:adminHeaders,body:JSON.stringify({prefixes:objects.slice(start,start+1000)}),signal:AbortSignal.timeout(8_000)});
-        if(!removed.ok){reply(res,502,'Your account was deleted, but some private save files could not be removed. Contact support so they can be cleaned up.');return true;}
-      }
+      if (!deleted.ok) { reply(res, 502, removedCount?'Your saved files were removed, but the account itself could not be deleted. Try again, or contact support if this continues.':'The account could not be deleted. Contact support if this continues.'); return true; }
       reply(res, 200, null);
     } catch {
       reply(res, 502, 'The account service could not be reached. Your account was not confirmed deleted.');
