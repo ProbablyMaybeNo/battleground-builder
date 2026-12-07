@@ -68,6 +68,8 @@ before updating or export it for preservation.
 the request boundary was rewritten for production. Narrowing it so that
 transport changes stop invalidating batches is tracked as follow-up F1.
 
+The engine identity also changes because `package-lock.json` changed (dev-toolchain security updates, plus the rate-limit, account-delete and bridge fixes that touch hashed files).
+
 ## For whoever runs the service
 
 ### A real production server
