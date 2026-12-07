@@ -122,12 +122,13 @@ def handle(operation,body):
           'commands':[{'type':'resolve_check','spec':spec,'sandboxState':body.get('sandboxState',{'actor':{},'target':{}}),'elapsedTicks':elapsed}],
           'events':[event],'final_state':{'score':result['score'],'successes':int(result['success'])},
           'result':result,'board_hash':digest,'board_counts':counts,**({'manual':list(manual)} if manual is not None else {})}
+    # Verify a saved legacy run before validating the spec or consuming any rolls.
+    core_hash=hashlib.sha256((Path(__file__).parent/'vendor/sim_core/resolution.py').read_bytes()).hexdigest()
+    if body.get('expectedEngineHash',core_hash)!=core_hash:raise ValueError('This saved test uses a different engine version. Its recorded result remains available.')
     _spec(spec)
     result=asdict(resolve(spec,rng=manual_rng or random.Random(seed)))
     if manual_rng:
         manual_rng.finish(); result['audit']['manualRolls']=list(manual)
-    core_hash=hashlib.sha256((Path(__file__).parent/'vendor/sim_core/resolution.py').read_bytes()).hexdigest()
-    if body.get('expectedEngineHash',core_hash)!=core_hash:raise ValueError('This saved test uses a different engine version. Its recorded result remains available.')
     event=make_event(1,0,'check','check.resolved',None,{'result':result})
     return {'schema':'nexus.check_run','version':1,'engine':{'name':'generic-python-resolution','version':'1','source_hash':core_hash},
       'seed':seed,'initial_state':{'score':0,'successes':0},'commands':[{'type':'resolve_check','spec':spec}],
