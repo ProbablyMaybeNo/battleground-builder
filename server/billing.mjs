@@ -51,7 +51,7 @@ function validBaseUrl(value) {
  * All client-facing prices are selected server-side; entitlement writes only
  * happen after verifying the Stripe signature and fetching the current Stripe
  * subscription state.
- * @param {{secretKey?:string,priceId?:string,webhookSecret?:string,appUrl?:string,supabaseUrl?:string,anonKey?:string,serviceRoleKey?:string,fetchImpl?:typeof fetch,stripeClient?:Stripe}} [options]
+ * @param {{secretKey?:string,priceId?:string,webhookSecret?:string,appUrl?:string,supabaseUrl?:string,anonKey?:string,serviceRoleKey?:string,fetchImpl?:typeof fetch,stripeClient?:Stripe,log?:(entry:Record<string,unknown>)=>void}} [options]
  */
 export function createBillingHandlers(options = {}) {
   const secretKey = options.secretKey ?? process.env.STRIPE_SECRET_KEY ?? '';
@@ -62,6 +62,7 @@ export function createBillingHandlers(options = {}) {
   const anonKey = options.anonKey ?? process.env.VITE_SUPABASE_ANON_KEY ?? '';
   const serviceRoleKey = options.serviceRoleKey ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
   const fetchImpl = options.fetchImpl ?? fetch;
+  const log = options.log ?? (entry => process.stdout.write(`${JSON.stringify({time:new Date().toISOString(),...entry})}\n`));
   const mode = /^(?:sk|rk)_(test|live)_/.exec(secretKey)?.[1] ?? '';
   const stripe = options.stripeClient ?? (secretKey ? new Stripe(secretKey, {maxNetworkRetries:2,timeout:10_000}) : null);
 
@@ -87,7 +88,10 @@ export function createBillingHandlers(options = {}) {
   /** @param {unknown} error */
   function errorMessage(error) { return error instanceof Error ? error.message : 'The request could not be completed.'; }
 
-  /** @param {string} userId @param {Record<string,unknown>} values */
+  /**
+   * @param {string} userId @param {Record<string,unknown>} values
+   * @returns {Promise<'saved'|'no-such-user'>} `no-such-user` when the foreign key to auth.users fails (Postgres 23503): the account was deleted.
+   */
   async function upsertEntitlement(userId, values) {
     const response = await fetchImpl(`${supabaseUrl}/rest/v1/account_entitlements?on_conflict=user_id`, {
       method:'POST',
@@ -95,7 +99,10 @@ export function createBillingHandlers(options = {}) {
       body:JSON.stringify({user_id:userId,provider:'stripe',...values,updated_at:new Date().toISOString()}),
       signal:AbortSignal.timeout(8_000),
     });
-    if (!response.ok) throw new Error('Could not update the account subscription record.');
+    if (response.ok) return 'saved';
+    const detail = /** @type {{code?:unknown}|null} */ (await response.json().catch(() => null));
+    if (detail?.code === '23503') return 'no-such-user';
+    throw new Error('Could not update the account subscription record.');
   }
 
   /** @param {string} token */
@@ -167,7 +174,9 @@ export function createBillingHandlers(options = {}) {
       : ['past_due','unpaid'].includes(subscription.status) ? 'past_due'
       : subscription.status === 'canceled' ? 'cancelled'
       : 'inactive';
-    await upsertEntitlement(userId,{status,provider_customer_id:customerId ?? null,provider_subscription_id:subscription.id,current_period_end:periodEnd});
+    const outcome = await upsertEntitlement(userId,{status,provider_customer_id:customerId ?? null,provider_subscription_id:subscription.id,current_period_end:periodEnd});
+    // The account was deleted after subscribing. Retrying can never succeed, so acknowledge the event and write nothing.
+    if (outcome === 'no-such-user') log({event:'billing-webhook-orphaned-subscription',reason:'mapped user no longer exists',userId,subscriptionId:subscription.id,customerId:customerId ?? null,stripeStatus:subscription.status});
   }
 
   /** @param {{method?:string,headers:Record<string,string|string[]|undefined>}&AsyncIterable<Buffer|string>} req @param {Parameters<typeof json>[0]} res */
