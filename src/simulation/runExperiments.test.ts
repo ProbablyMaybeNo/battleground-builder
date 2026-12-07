@@ -21,8 +21,8 @@ it('excludes both sides of incomplete pairs, includes draws, and exports reconci
   for(let i=0;i<30&&r.status!=='finished';i++){const next=await advanceSimulationRun(r,check);if(next.frame)frames.push(next.frame);r=next.record;}
   const observed=observeRun(r,frames);expect(observed.actions).toBe(frames.length);expect(observed.checks).toBe(frames.reduce((n,f)=>n+f.checks.length,0));
   const make=(seed:number,status:string,winner:string|null):RunObservation=>({...observed,seed,status,winner});
-  const result=compareObservations(bundle.experiment,[make(42,'finished',null),make(43,'finished','cyan'),make(44,'finished','cyan')],[make(42,'finished',null),make(43,'failed',null),make(44,'capped',null)]);
-  expect(result.pairs).toHaveLength(1);expect(result.excluded).toHaveLength(2);expect(result.wins.baseline.draw.count).toBe(1);expect(result.summary.actions.pairedDifference.mean).toBe(0);
+  const result=compareObservations(bundle.experiment,[make(42,'finished',null),make(43,'finished','cyan'),make(44,'finished','cyan')],[make(42,'finished',null),{...make(43,'failed',null),message:'Run stalled waiting for a legal move.'},make(44,'capped',null)]);
+  expect(result.pairs).toHaveLength(1);expect(result.excluded).toHaveLength(2);expect(result.excluded[0].variantReason).toBe('Run stalled waiting for a legal move.');expect(result.wins.baseline.draw.count).toBe(1);expect(result.summary.actions.pairedDifference.mean).toBe(0);
   expect(comparisonCsv(result).split('\r\n')).toHaveLength(7);
   expect(()=>compareObservations(bundle.experiment,[observed,observed],[])).toThrow(/Duplicate/);
 });

@@ -200,6 +200,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
   async function signOut() {
     if (!supabase) return;
     setBusy(true); const { error } = await supabase.auth.signOut(); setBusy(false);
+    if (!error) setDeletionNeedsBilling(false);
     setMessage(error ? 'Sign out failed. Try again.' : 'Signed out. This session’s work is not saved to your account.');
   }
 

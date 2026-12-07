@@ -37,10 +37,10 @@ export function validateExperiment(e:Experiment,batches:BatchManifest[]){
   return e;
 }
 export interface HeatPoint {kind:'movement'|'casualty'|'contest';x:number;y:number;z:number;runId:string;step:number}
-export interface RunObservation {id:string;seed:number;status:string;winner:string|null;rounds:number;actions:number;damage:number;casualties:number;score:number;apSpent:number;poolSpent:number;unitResourcesSpent:number;ammunitionSpent:number;chargesSpent:number;checks:number;successes:number;actionTypes:Record<string,{count:number;damage:number;checks:number;successes:number}>;heat:HeatPoint[]}
+export interface RunObservation {id:string;seed:number;status:string;message?:string;winner:string|null;rounds:number;actions:number;damage:number;casualties:number;score:number;apSpent:number;poolSpent:number;unitResourcesSpent:number;ammunitionSpent:number;chargesSpent:number;checks:number;successes:number;actionTypes:Record<string,{count:number;damage:number;checks:number;successes:number}>;heat:HeatPoint[]}
 export function observeRun(run:RunRecord,frames:ReplayFrame[]):RunObservation {
   if(frames.length!==run.checkpoint.automation?.steps)throw Error('Analysis requires a complete replay journal.');
-  const out:RunObservation={id:run.id,seed:run.initial.seed,status:run.status,winner:run.checkpoint.winner,rounds:run.checkpoint.round,actions:frames.length,damage:0,casualties:run.checkpoint.eliminated.length,score:Object.values(run.checkpoint.scores).reduce((a,b)=>a+b,0),apSpent:0,poolSpent:0,unitResourcesSpent:0,ammunitionSpent:0,chargesSpent:0,checks:0,successes:0,actionTypes:{},heat:[]};
+  const out:RunObservation={id:run.id,seed:run.initial.seed,status:run.status,message:run.message,winner:run.checkpoint.winner,rounds:run.checkpoint.round,actions:frames.length,damage:0,casualties:run.checkpoint.eliminated.length,score:Object.values(run.checkpoint.scores).reduce((a,b)=>a+b,0),apSpent:0,poolSpent:0,unitResourcesSpent:0,ammunitionSpent:0,chargesSpent:0,checks:0,successes:0,actionTypes:{},heat:[]};
   let state=replayState(run.initial);
   for(const frame of frames){const next=applyPatches(state,frame.patches);let damage=0;
     for(const unit of next.setup.units){const old=state.setup.units.find(u=>u.id===unit.id);if(!old)continue;
@@ -74,8 +74,9 @@ export function winInterval(wins:number,n:number){
 }
 export function compareObservations(experiment:Experiment,baseline:RunObservation[],variant:RunObservation[]){
   const index=(values:RunObservation[])=>{const result=new Map<number,RunObservation>();for(const r of values){if(result.has(r.seed))throw Error('Duplicate seed in comparison.');result.set(r.seed,r);}return result;};
-  const a=index(baseline),b=index(variant),pairs:Array<{seed:number;baseline:RunObservation;variant:RunObservation}>=[],excluded:Array<{seed:number;baseline:string;variant:string}>=[];
-  for(const seed of experiment.seeds){const x=a.get(seed),y=b.get(seed);if(x?.status==='finished'&&y?.status==='finished')pairs.push({seed,baseline:x,variant:y});else excluded.push({seed,baseline:x?.status??'missing',variant:y?.status??'missing'});}
+  const a=index(baseline),b=index(variant),pairs:Array<{seed:number;baseline:RunObservation;variant:RunObservation}>=[],excluded:Array<{seed:number;baseline:string;variant:string;baselineReason?:string;variantReason?:string}>=[];
+  for(const seed of experiment.seeds){const x=a.get(seed),y=b.get(seed);if(x?.status==='finished'&&y?.status==='finished')pairs.push({seed,baseline:x,variant:y});else excluded.push({seed,baseline:x?.status??'missing',variant:y?.status??'missing',
+    baselineReason:x?.status==='finished'?undefined:x?.message,variantReason:y?.status==='finished'?undefined:y?.message});}
   const metrics=['rounds','actions','damage','casualties','score','apSpent','poolSpent','unitResourcesSpent','ammunitionSpent','chargesSpent','checks','successes'] as const;
   const summary=Object.fromEntries(metrics.map(key=>[key,{baseline:distribution(pairs.map(p=>p.baseline[key])),variant:distribution(pairs.map(p=>p.variant[key])),pairedDifference:distribution(pairs.map(p=>p.variant[key]-p.baseline[key]))}]));
   const wins=(side:'baseline'|'variant')=>Object.fromEntries([...new Set(pairs.map(p=>p[side].winner??'draw'))].map(team=>{const count=pairs.filter(p=>(p[side].winner??'draw')===team).length;return [team,{count,n:pairs.length,interval95:winInterval(count,pairs.length)}];}));

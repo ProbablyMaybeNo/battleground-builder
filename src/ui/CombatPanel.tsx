@@ -525,7 +525,7 @@ export default function CombatPanel() {
               <Action disabled={!canAct || !terrain || !affordable('demolish')} onClick={() => dispatch({ type: 'demolish', actorId, terrainId: terrain })}>Damage terrain <small className="ap-cost" aria-hidden="true">{actionCost(active.rules, 'demolish')} AP</small></Action>
             </div>
           </details>
-          {active.milestone && current && <MilestonePlay runtime={active} actorId={actorId} targetId={target} destination={destination} busy={busy} dispatch={dispatch} />}
+          {active.milestone && current && <MilestonePlay runtime={active} actorId={actorId} targetId={areaTarget?.id ?? ''} destination={destination} busy={busy} dispatch={dispatch} format={show} />}
           {active.phase2 && <Phase2BattleControls runtime={active} actorId={actorId} busy={busy} dispatch={dispatch} />}
         </section>
         <section id="hud-more" tabIndex={-1} aria-label="More battle controls">
