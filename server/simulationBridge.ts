@@ -10,7 +10,7 @@ import {createBillingHandlers} from './billing.mjs';
  * looser only where a single developer would otherwise rate-limit themselves.
  */
 export function simulationBridge():Plugin{
- const config={...loadConfig(),rateLimitMax:0,trustProxy:false};
+ const config={...loadConfig(),rateLimitMax:0,trustedProxyHops:0};
  const api=createSimulationApi(config,{buildInfo:{mode:'development'}});
  const deleteAccount=createAccountDeleteHandler();
  const billing=createBillingHandlers();

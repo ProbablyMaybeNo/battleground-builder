@@ -90,3 +90,22 @@ describe('numeric configuration', () => {
     assert.equal(config.hsts, false);
   });
 });
+
+describe('TRUST_PROXY', () => {
+  it('defaults to no trusted proxy hops', () => {
+    assert.equal(loadConfig({}).trustedProxyHops, 0);
+  });
+
+  it('parses false/0, true (one hop) and integer hop counts', () => {
+    assert.equal(loadConfig({TRUST_PROXY: 'false'}).trustedProxyHops, 0);
+    assert.equal(loadConfig({TRUST_PROXY: '0'}).trustedProxyHops, 0);
+    assert.equal(loadConfig({TRUST_PROXY: 'true'}).trustedProxyHops, 1);
+    assert.equal(loadConfig({TRUST_PROXY: '2'}).trustedProxyHops, 2);
+  });
+
+  it('rejects anything else', () => {
+    assert.throws(() => loadConfig({TRUST_PROXY: 'maybe'}), /TRUST_PROXY/);
+    assert.throws(() => loadConfig({TRUST_PROXY: '-1'}), /TRUST_PROXY/);
+    assert.throws(() => loadConfig({TRUST_PROXY: '1.5'}), /TRUST_PROXY/);
+  });
+});

@@ -25,6 +25,20 @@ function boolean(env, name, fallback) {
   throw new Error(`${name} must be a boolean value (received ${JSON.stringify(raw)}).`);
 }
 
+/**
+ * TRUST_PROXY: how many proxy hops in front of the server to trust for
+ * X-Forwarded-For. `false`/`0` (the default) = none, use the socket address;
+ * `true` = 1 hop; an integer = that many hops.
+ * @param {NodeJS.ProcessEnv} env
+ */
+function proxyHops(env) {
+  const raw = env.TRUST_PROXY?.trim().toLowerCase();
+  if (raw === undefined || raw === '' || raw === 'false' || raw === '0') return 0;
+  if (raw === 'true') return 1;
+  if (/^[1-9]\d?$/.test(raw)) return Number(raw);
+  throw new Error(`TRUST_PROXY must be false, true or a hop count from 0 to 99 (received ${JSON.stringify(env.TRUST_PROXY)}).`);
+}
+
 /** The shortest staging password worth calling one. */
 export const MIN_PASSWORD_LENGTH = 12;
 
@@ -110,7 +124,7 @@ export function loadConfig(env = process.env) {
     // intended, and the client backs off on 429 rather than failing the run.
     rateLimitMax: integer(env, 'RATE_LIMIT_MAX', 1_200, 0, 1_000_000),
     rateLimitWindowMs: integer(env, 'RATE_LIMIT_WINDOW_MS', 60_000, 1_000, 3_600_000),
-    trustProxy: boolean(env, 'TRUST_PROXY', true),
+    trustedProxyHops: proxyHops(env),
 
     // Only set once the deployment is genuinely HTTPS-only; a wrong value here
     // can make a plain-HTTP staging host unreachable in browsers.

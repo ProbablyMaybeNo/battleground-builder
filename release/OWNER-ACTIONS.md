@@ -97,7 +97,7 @@ Then set these environment variables **in the provider's dashboard**:
 | `SIMULATION_CONCURRENCY` | `2` | Tune after measuring (item 10) |
 | `SIMULATION_QUEUE_LIMIT` | `32` | |
 | `RATE_LIMIT_MAX` | `1200` | Below ~900 throttles one legitimate user |
-| `TRUST_PROXY` | `true` | Correct behind a managed load balancer |
+| `TRUST_PROXY` | `true` | 1 trusted hop (Render's load balancer); not yet verified live, see `DEPLOYMENT.md` |
 | `ENABLE_HSTS` | `true` | Only because staging is HTTPS-only |
 | `LOG_LEVEL` | `info` | |
 
