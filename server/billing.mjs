@@ -121,6 +121,7 @@ export function createBillingHandlers(options = {}) {
     const response = await fetchImpl(url,{headers:{apikey:serviceRoleKey,Authorization:`Bearer ${serviceRoleKey}`},signal:AbortSignal.timeout(8_000)});
     if (!response.ok) throw new Error('Could not check the current subscription.');
     const rows = /** @type {Array<{status?:string,provider_customer_id?:string|null,provider_subscription_id?:string|null,current_period_end?:string|null}>} */ (await response.json());
+    if (!Array.isArray(rows)) throw new Error('Invalid subscription response.');
     return rows[0] ?? null;
   }
 

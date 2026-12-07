@@ -25,7 +25,7 @@ test('custom stats, units and teams save and reload without changing the board',
  await p.getByLabel('Base depth').fill('2');await p.getByLabel('Base depth').press('Tab');
  await p.getByLabel('Base shape').selectOption('circle');await saveDraft();
  await p.getByRole('tab',{name:'Battle',exact:true}).click();
- await p.getByRole('button',{name:/^New battle/}).click();await p.getByRole('button',{name:'Next: Deploy',exact:true}).click();
+ await p.getByRole('button',{name:/^New battle/}).click();await p.getByRole('button',{name:/^Blue team/}).click();await p.getByRole('button',{name:'Next: Deploy',exact:true}).click();
  await expect(p.getByRole('navigation',{name:'Setup steps'})).toContainText('0 of 3 placed');
  await p.getByRole('group',{name:'Blue team roster'}).getByRole('button',{name:/Scout.*Reserve/}).first().click();
  await expect(p.getByRole('button',{name:'Stop placing',exact:true})).toBeVisible();

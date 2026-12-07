@@ -44,7 +44,7 @@ test('keyboard reaches Board tools, edits a board, saves and opens Help', async 
   await type(page, page.getByRole('textbox', { name: 'Board name', exact: true }), 'Keyboard board');
   await page.keyboard.press('Tab');
   await expect(page.locator('.project-title')).toHaveText('Keyboard board');
-  await page.keyboard.press('b');
+  await activate(page, page.getByTitle('Build (B)', {exact:true}));
   await activate(page, button(page, 'Place structure at coordinates'));
   for (const [label, value] of [['Board X', '1'], ['Board Y', '1'], ['Width', '2'], ['Depth', '2']]) {
     await type(page, page.getByRole('spinbutton', { name: label, exact: true }), value);
