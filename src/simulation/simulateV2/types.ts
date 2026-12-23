@@ -118,6 +118,7 @@ export interface VariantResult {
   samples: { index: number; turns: number; frames: ReplayFrame[] }[];
 }
 export interface SimulationResult {
+  partial?: { completed: number; total: number };
   seed: number;
   setup: SequenceSetup;
   mechanics: Mechanic[];

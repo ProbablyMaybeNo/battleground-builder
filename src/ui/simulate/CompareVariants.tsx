@@ -15,7 +15,7 @@ export default function CompareVariants() {
     const duplicate = values.indexOf(value);
     return duplicate < i ? [<p className="sim-warning" key={id}>{id} · ⚠ Same value as {variants[duplicate].id}</p>] : [];
   });
-  return <section className="sim-compare" aria-label="Compare Variants">
+  return <section className="sim-compare" tabIndex={-1} aria-label="Compare Variants">
     <div className="sim-line">
       <h2>4 · Compare Variants</h2>
       <button role="switch" aria-label="Compare Variants" aria-checked={enabled} disabled={!option}
@@ -46,6 +46,7 @@ export default function CompareVariants() {
           </div>;
         })}
       </div>
+      <p className="variant-error" role="alert">⚠ Enter a valid {option.integer ? 'whole number' : 'number'}{option.min !== undefined && ' of at least ' + option.min}{option.max !== undefined && ' and at most ' + option.max}.</p>
       {warnings}
       <div className="sim-line">
         <small>A = baseline</small>

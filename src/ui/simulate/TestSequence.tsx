@@ -67,7 +67,7 @@ export default function TestSequence() {
           <button aria-label={'Remove step ' + (i + 1)} disabled={sequence.length === 1}
             onClick={() => change(sequence.filter(s => s !== step))}><X size={15}/></button>
         </div>
-        <div className="sim-mods">
+        <div className="sim-mods" data-empty={!m.modifiers.length}>
           {m.modifiers.filter(mod => ids.includes(mod.id)).map(mod =>
             <button key={mod.id} title={triggerSummary(mod.trigger)} onClick={() => toggle(mod.id)}>
               {mod.label} {effectSummary(mod)} ×

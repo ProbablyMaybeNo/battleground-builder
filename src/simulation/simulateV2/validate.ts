@@ -66,25 +66,32 @@ export function validResult(value: unknown): value is SimulationRunResult {
   const r = value as SimulationRunResult;
   const s = r.setup;
   return text(r.id) && text(r.completedAt) && Number.isFinite(Date.parse(r.completedAt)) && Number.isFinite(r.seed)
-    && text(r.callout) && text(r.board?.name) && positive(r.board.width) && positive(r.board.depth)
+    && text(r.callout) && text(r.board?.name) && positive(r.board.width) && r.board.width <= 120
+    && positive(r.board.depth) && r.board.depth <= 120
     && s?.mode === 'mechanic_test' && validBoardRef(s.boardRef) && text(s.rulesetId)
     && [10, 100, 1000].includes(s.runsPerVariant) && collection(s.testUnits, validUnit)
     && Array.isArray(s.sequence) && s.sequence.length > 0 && s.sequence.every(step => text(step?.mechanicId)
       && Array.isArray(step.activeModifierIds) && step.activeModifierIds.every(text))
     && typeof s.spread?.enabled === 'boolean' && Array.isArray(s.spread.variants)
     && Array.isArray(r.mechanics) && r.mechanics.length === s.sequence.length && r.mechanics.every(m => m && validMechanic(m))
-    && Array.isArray(r.variants) && r.variants.length > 0 && r.variants.length <= letters.length && r.variants.every((v, i) =>
-      v?.id === letters[i] && (text(v.value) || Number.isFinite(v.value)) && v.runs === s.runsPerVariant
+    && Array.isArray(r.variants) && r.variants.length > 0 && r.variants.length <= letters.length
+    && (r.partial === undefined || (positive(r.partial?.completed) && r.partial.completed < r.partial.total
+      && r.partial.total === s.runsPerVariant * (s.spread.enabled ? s.spread.variants.length : 1)
+      && r.variants.reduce((sum, v) => sum + v?.runs, 0) === r.partial.completed))
+    && r.variants.every((v, i) =>
+      v?.id === letters[i] && (text(v.value) || Number.isFinite(v.value)) && positive(v.runs)
+      && (r.partial ? v.runs <= s.runsPerVariant : v.runs === s.runsPerVariant)
       && distance(v.attempts) && rate(v.passRate) && rate(v.winRate) && rate(v.netOutcomeRate)
       && [v.outcome?.mean, v.outcome?.min, v.outcome?.max, v.outcome?.p10, v.outcome?.p50, v.outcome?.p90].every(rate)
       && Array.isArray(v.funnel) && v.funnel.length === s.sequence.length
-      && v.funnel.every(f => text(f?.label) && distance(f.passes) && rate(f.passRate))
-      && Array.isArray(v.heatmap) && v.heatmap.length === 4 && v.heatmap.every(h =>
+      && v.funnel.every((f, index) => f?.stepIndex === index && text(f.label) && distance(f.passes) && rate(f.passRate))
+      && Array.isArray(v.heatmap) && v.heatmap.length === 4
+      && new Set(v.heatmap.map(h => h?.layer)).size === 4 && v.heatmap.every(h =>
         ['kills', 'hits', 'movement', 'objectives'].includes(h?.layer) && positive(h.cellInches) && positive(h.rows)
         && positive(h.columns) && Array.isArray(h.cells) && h.cells.every(c =>
           distance(c?.x) && distance(c.y) && c.x < h.columns && c.y < h.rows && positive(c.count)))
       && Array.isArray(v.samples) && v.samples.length > 0 && v.samples.every(sample =>
-        Array.isArray(sample?.frames) && sample.frames.length === sample.turns + 1 && sample.frames.every(frame =>
+        Array.isArray(sample?.frames) && sample.frames.length > 0 && sample.frames.length === sample.turns + 1 && sample.frames.every(frame =>
           distance(frame?.turn) && Array.isArray(frame.units) && frame.units.every(u => text(u?.id) && distance(u.hp)
             && positive(u.number) && ['A', 'B'].includes(u.team) && typeof u.alive === 'boolean' && distance(u.x) && distance(u.y))
           && Array.isArray(frame.events) && frame.events.every(e => distance(e?.x) && distance(e.y)

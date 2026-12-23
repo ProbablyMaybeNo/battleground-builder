@@ -5,7 +5,7 @@ import type { Heatmap, Mechanic, ReplayEvent, SequenceSetup, SimulationResult, V
 import { activeSteps, override } from './variants';
 
 interface Config { board: Board; setup: SequenceSetup; mechanics: Mechanic[]; seed: number }
-interface Options { signal?: AbortSignal; onProgress?: (completed: number, total: number) => void }
+interface Options { signal?: AbortSignal; keepPartial?: boolean; onProgress?: (completed: number, total: number) => void }
 
 const layers = { move: 'movement', hit: 'hits', kill: 'kills', objective: 'objectives' } as const;
 
@@ -48,9 +48,25 @@ function callout(variants: VariantResult[]) {
   return `Variant ${best.id} passed the full sequence ${((best.passRate - worst.passRate) * 100).toFixed(1)} percentage points more often than ${worst.id}.`;
 }
 
-const yieldTurn = () => new Promise<void>(resolve => setTimeout(resolve, 0));
+function yieldTurn() {
+  return new Promise<void>(resolve => {
+    // Use the browser task queue to avoid nested timer delays. Node's worker
+    // channels can overtake cancellation timers queued by onProgress.
+    if (typeof self === 'undefined' || typeof self.MessageChannel === 'undefined') {
+      setTimeout(resolve, 0);
+      return;
+    }
+    const { port1, port2 } = new self.MessageChannel();
+    port1.onmessage = () => {
+      port1.close();
+      port2.close();
+      resolve();
+    };
+    port2.postMessage(0);
+  });
+}
 
-export async function runSimulation({ board, setup, mechanics, seed }: Config, { signal, onProgress }: Options = {}): Promise<SimulationResult> {
+export async function runSimulation({ board, setup, mechanics, seed }: Config, { signal, onProgress, keepPartial }: Options = {}): Promise<SimulationResult> {
   signal?.throwIfAborted();
   const base = activeSteps(setup.sequence, mechanics);
   if (!base.length) throw Error('Add a step to the sequence.');
@@ -71,6 +87,7 @@ export async function runSimulation({ board, setup, mechanics, seed }: Config, {
     let attempts = 0, wins = 0;
     const rates: number[] = [], samples: VariantResult['samples'] = [];
     for (let index = 0; index < runs; index++) {
+      if (signal?.aborted && keepPartial && done > 0) break;
       signal?.throwIfAborted();
       const run = playRun(field, steps, seededRandom(seed + index), passes, heat.record, index === 0);
       if (index === 0) samples.push({ index, turns: run.frames.length - 1, frames: run.frames });
@@ -80,18 +97,21 @@ export async function runSimulation({ board, setup, mechanics, seed }: Config, {
       done++;
       if (done % 25 === 0 || done === total || performance.now() - start >= 12) {
         onProgress?.(done, total);
+        if (signal?.aborted && keepPartial) break;
         signal?.throwIfAborted();
         if (done !== total) await yieldTurn();
         start = performance.now();
       }
     }
+    if (!rates.length) break;
     const funnel = steps.map(({ name: label }, stepIndex) => ({
       label, stepIndex, passes: passes[stepIndex], passRate: passes[stepIndex] / (attempts || 1),
     }));
     const passRate = funnel.at(-1)!.passRate;
-    variants.push({ id, value, runs, attempts, passRate, netOutcomeRate: passRate, winRate: wins / runs,
+    variants.push({ id, value, runs: rates.length, attempts, passRate, netOutcomeRate: passRate, winRate: wins / rates.length,
       outcome: distribution(rates), funnel, heatmap: heat.finish(), samples });
+    if (signal?.aborted && keepPartial) break;
   }
-  return { seed, setup: structuredClone(setup), mechanics: structuredClone(base),
+  return { seed, ...(done < total && { partial: { completed: done, total } }), setup: structuredClone(setup), mechanics: structuredClone(base),
     board: { name: board.name, width: board.width, depth: board.depth }, variants, callout: callout(variants) };
 }

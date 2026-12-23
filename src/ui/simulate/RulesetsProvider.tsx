@@ -11,6 +11,8 @@ const DrawerContext = createContext<{
   dialog: RefObject<HTMLDialogElement | null>;
   request?: { destination: Destination; rulesetId: string; key: number };
   open: (destination: Destination, rulesetId: string) => void;
+  boardSlot: HTMLDivElement | null;
+  setBoardSlot: (node: HTMLDivElement | null) => void;
   running: boolean;
   setRunning: (running: boolean) => void;
 } | null>(null);
@@ -33,6 +35,7 @@ export function RulesetsProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, []);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [boardSlot, setBoardSlot] = useState<HTMLDivElement | null>(null);
   const [running, setRunning] = useState(false);
   const [request, setRequest] = useState<{ destination: Destination; rulesetId: string; key: number }>();
   function open(destination: Destination, rulesetId: string) {
@@ -41,7 +44,7 @@ export function RulesetsProvider({ children }: { children: ReactNode }) {
     dialog.current?.showModal();
   }
   return <Context.Provider value={store}>
-    <DrawerContext.Provider value={{ dialog, request, open, running, setRunning }}>{children}</DrawerContext.Provider>
+    <DrawerContext.Provider value={{ boardSlot, setBoardSlot, dialog, request, open, running, setRunning }}>{children}</DrawerContext.Provider>
   </Context.Provider>;
 }
 

@@ -1,0 +1,73 @@
+import { Html } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
+import { useMemo, type ReactNode } from 'react';
+import { Color } from 'three';
+import type { Board } from '../../domain/model';
+import BoardScene from '../../scene/BoardScene';
+import type { Heatmap, ReplayUnit } from '../../simulation/simulateV2/types';
+import { markerTokens } from '../../state/simulateBoards';
+import CanvasBoundary from '../CanvasBoundary';
+import { normalizedCells } from './heatmap';
+
+const accents = { kills: 'danger', hits: 'accent', movement: 'team-a', objectives: 'success' };
+
+function HeatmapOverlay({ board, map }: { board: Board; map: Heatmap }) {
+  const canvas = useThree(state => state.gl.domElement);
+  const geometry = useMemo(() => {
+    const style = getComputedStyle(canvas);
+    const color = new Color(style.getPropertyValue('--sim-color-' + accents[map.layer]).trim());
+    const positions: number[] = [], colors: number[] = [], indices: number[] = [];
+    // One draw call for the whole grid. Each quad fades from its centre to its edges.
+    function quad(cell: ReturnType<typeof normalizedCells>[number], radius: number, edge: number, center: number) {
+      const { left, right, top, bottom } = cell;
+      const x0 = Math.max(0, left - radius), x1 = Math.min(board.width, right + radius);
+      const y0 = Math.max(0, top - radius), y1 = Math.min(board.depth, bottom + radius);
+      const start = positions.length / 3;
+      positions.push(x0, 0, y0, x0, 0, y1, x1, 0, y1, x1, 0, y0,
+        (left + right) / 2, 0, (top + bottom) / 2);
+      for (let i = 0; i < 4; i++) {
+        colors.push(color.r, color.g, color.b, edge);
+        indices.push(start + i, start + (i + 1) % 4, start + 4);
+      }
+      colors.push(color.r, color.g, color.b, center);
+    }
+    for (const cell of normalizedCells(map, board.width, board.depth)) {
+      const weight = Math.sqrt(cell.intensity);
+      const alpha = .28 + .68 * weight;
+      // A halo keeps isolated events legible around objective symbols at low zoom.
+      quad(cell, map.cellInches * (1 + weight), 0, alpha * .5);
+      quad(cell, 0, alpha * .48, alpha);
+    }
+    return { positions: new Float32Array(positions), colors: new Float32Array(colors), indices: new Uint16Array(indices) };
+  }, [canvas, board, map]);
+  const { positions, colors, indices } = geometry;
+  if (!indices.length) return null;
+  return <mesh position-y={.08} renderOrder={5} raycast={() => null}>
+    <bufferGeometry key={map.layer + positions.length}>
+      <bufferAttribute attach="attributes-position" args={[positions, 3]}/>
+      <bufferAttribute attach="attributes-color" args={[colors, 4]}/>
+      <bufferAttribute attach="index" args={[indices, 1]}/>
+    </bufferGeometry>
+    <meshBasicMaterial vertexColors transparent depthTest={false} depthWrite={false} toneMapped={false}/>
+  </mesh>;
+}
+
+export default function SimulationBoard({ board, units, map, children }: {
+  board: Board; units: ReplayUnit[]; map?: Heatmap; children?: ReactNode;
+}) {
+  const preview = useMemo(() => {
+    const symbols = new Map(markerTokens(board).map(token => [token.id, token.symbol]));
+    return { ...board, markers: board.markers.map(m => symbols.has(m.id) ? { ...m, symbol: symbols.get(m.id) } : m) };
+  }, [board]);
+  return <CanvasBoundary><BoardScene previewBoard={preview} readOnly>
+    {children}
+    {map && <HeatmapOverlay board={preview} map={map}/>}
+    {units.filter(u => u.alive).map(u =>
+      <Html key={u.id} position={[u.x, .3, u.y]} center zIndexRange={[4, 3]} style={{ pointerEvents: 'none' }}>
+        <div className="sim-position" data-team={u.team}>
+          {!map && u.number === 1 && <span>SPAWN {u.team}</span>}
+          <b aria-label={'Team ' + u.team + ' unit ' + u.number}>{u.number}</b>
+        </div>
+      </Html>)}
+  </BoardScene></CanvasBoundary>;
+}
