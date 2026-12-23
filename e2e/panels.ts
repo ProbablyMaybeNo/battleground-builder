@@ -5,9 +5,9 @@ import {expect,type Page} from '@playwright/test';
  * tabs, the Field guide from the Help button, and data tools from Account → Data & backups.
  */
 
-/** Everything that shows a `.side-panel`: the four board drawers, then the other three workspaces. */
-export const SIDE_PANELS = ['Board', 'Structures', 'Objects', 'Camera', 'Mechanics', 'Library', 'Battle'] as const;
-const WORKSPACE_TABS: readonly string[] = ['Mechanics', 'Library', 'Battle'];
+/** Everything that shows a `.side-panel`: the four Board drawers. */
+export const SIDE_PANELS = ['Board', 'Structures', 'Objects', 'Camera'] as const;
+const WORKSPACE_TABS: readonly string[] = ['Simulate'];
 
 /** The control that opens a panel: a workspace tab or a rail button. Rail buttons exist only in Board. */
 export function panelToggle(page: Page, name: string) {

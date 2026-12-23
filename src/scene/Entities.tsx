@@ -8,7 +8,7 @@ import { type Structure, type Element, type Marker, type Board, exteriorEdges, e
 import { useBattle } from '../state/battle';
 import { footprintGeometry, terrainGeometry } from './geometry';
 import type { BuildingPresetPlan } from '../domain/buildingPresets';
-export const StructureMesh = memo(function StructureMesh({ structure: s, board, selected, invalid = false, highlighted = false, cutawayFloor }: { structure: Structure; board: Board; selected: boolean; invalid?: boolean; cutawayFloor?: number; highlighted?: boolean }) {
+export const StructureMesh = memo(function StructureMesh({ showSymbol, structure: s, board, selected, invalid = false, highlighted = false, cutawayFloor }: { showSymbol?: boolean; structure: Structure; board: Board; selected: boolean; invalid?: boolean; cutawayFloor?: number; highlighted?: boolean }) {
   const xray=useDisplay(s=>s.view==='xray');
   const spans = useMemo(() => s.type === 'road' || s.type === 'water' ? terrainSpans(board,s) : undefined, [board.structures,s]);
   const geometry = useMemo(() => {if(spans) return terrainGeometry(spans,s.x,s.y,s.height); if(s.type==='woods'){const p=s.parts[0];return new THREE.CylinderGeometry(p.w/2,p.w/2,s.height,64).translate(p.x+p.w/2,s.height/2,p.y+p.d/2);}return footprintGeometry(s.parts, cutawayFloor ? 0.06 : s.height, s.type !== 'ruins');}, [s.parts, s.height, cutawayFloor,s.type,spans,s.x,s.y]);
@@ -33,7 +33,7 @@ export const StructureMesh = memo(function StructureMesh({ structure: s, board, 
       <Edges threshold={15} color={edgeColor} transparent opacity={selected || highlighted ? 1 : 0.95} />
     </mesh>
     {groundLayer(s)&&<TerrainMarkings s={s} board={board} spans={spans}/>}
-    {live&&footprint&&<Html position={[footprint.x+footprint.w/2,s.height+.35,footprint.y+footprint.d/2]} center style={{pointerEvents:'none'}} zIndexRange={[2,0]}><span className="token-glyph" data-testid="token-symbol">{symbol}</span></Html>}
+    {(live||showSymbol&&s.symbol)&&footprint&&<Html position={[footprint.x+footprint.w/2,s.height+.35,footprint.y+footprint.d/2]} center style={{pointerEvents:'none'}} zIndexRange={[2,0]}><span className="token-glyph" data-testid="token-symbol">{symbol}</span></Html>}
     {cutawayFloor&&<lineSegments geometry={floorGrid}><lineBasicMaterial color="#65cbd1" transparent opacity={.4}/></lineSegments>}
     {!cutawayFloor && s.floors > 1 && Array.from({ length: s.floors - 1 }, (_, i) => edges.map((e, j) => <mesh key={`${i}-${j}`} position={[e.x + (e.side === 'north' || e.side === 'south' ? e.length / 2 : 0), (i + 1) * s.height / s.floors, e.y + (e.side === 'east' || e.side === 'west' ? e.length / 2 : 0)]}>
       <boxGeometry args={e.side === 'north' || e.side === 'south' ? [e.length, 0.025, 0.025] : [0.025, 0.025, e.length]} /><meshBasicMaterial color={new THREE.Color(color).multiplyScalar(1.2)} transparent opacity={0.65} />
@@ -90,7 +90,7 @@ export const ElementMesh = memo(function ElementMesh({ element: e, parent, selec
   </group>;
 });
 const markerGlyph = (marker: Marker) => marker.symbol?.trim() || (marker.type === 'objective' ? DEFAULT_MARKER_SYMBOL : marker.type.slice(0, 1).toUpperCase());
-export const MarkerMesh = memo(function MarkerMesh({ marker: m, selected, offset = [0,0] }: { marker: Marker; selected: boolean; offset?: number[] }) {
+export const MarkerMesh = memo(function MarkerMesh({ showSymbol, marker: m, selected, offset = [0,0] }: { showSymbol?: boolean; marker: Marker; selected: boolean; offset?: number[] }) {
   const color = selected ? '#ffdf9a' : m.color;
   const zone = m.type === 'deployment';
   const live = useBattle(state => state.active);
@@ -104,7 +104,7 @@ export const MarkerMesh = memo(function MarkerMesh({ marker: m, selected, offset
 
     </>}
     {(selected || zone) && <Html position={[0,zone ? 0.15 : 1.45,0]} center zIndexRange={[2,0]} style={{ pointerEvents: 'none' }}><div className={`marker-label ${selected ? 'chosen' : ''}`}>{m.type === 'objective' && <span className="tiny-diamond" />}{m.name}{zone && <span>{m.w} × {m.d}″</span>}</div></Html>}
-    {live && <Html position={[0, zone ? 0.45 : 1.05, 0]} center style={{pointerEvents:'none'}} zIndexRange={[2,0]}><span className="token-glyph" data-testid="token-symbol">{markerGlyph(m)}</span></Html>}
+    {(live || showSymbol && m.symbol) && <Html position={[0, zone ? 0.45 : 1.05, 0]} center style={{pointerEvents:'none'}} zIndexRange={[2,0]}><span className="token-glyph" data-testid="token-symbol">{markerGlyph(m)}</span></Html>}
   </group>;
 });
 

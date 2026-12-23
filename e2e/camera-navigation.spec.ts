@@ -1,4 +1,3 @@
-import {openLoad} from './panels';
 import {test,expect,type Page} from '@playwright/test';
 import {emptyBoard,makeStructure,sampleBoard} from '../src/domain/model';
 
@@ -93,16 +92,4 @@ test('reduced motion and high DPR retain projection scale without a settling ani
   await view(page,'Right');const first=await state(page);await page.waitForTimeout(250);expect((await state(page)).position).toEqual(first.position);
   expect(first.buffer[0]/first.size.width).toBeCloseTo(1.5,2);expect(first.projection[0]*first.size.width).toBeCloseTo(first.projection[5]*first.size.height,6);
   await context.close();
-});
-
-test('live battle tokens remain pickable and cube gestures leave saved board data untouched',async({page})=>{
-  await page.getByRole('tab',{name:'Battle',exact:true}).click();await openLoad(page,'demos');await page.getByRole('button',{name:'Run demo battle',exact:true}).click();
-  await page.getByRole('tab',{name:'Board',exact:true}).click();await expect(page.getByRole('button',{name:'Build B',exact:true})).toBeDisabled(); await page.getByRole('tab',{name:'Battle',exact:true}).click();
-  const before=await page.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'));
-  await page.getByRole('button',{name:'Close Battle controls',exact:true}).click();await view(page,'Top');
-  const tokens=await page.evaluate(async()=>{const {_roots}=await import('/node_modules/.vite/deps/@react-three_fiber.js');const root=_roots.get(document.querySelector('canvas')).store.getState(),points:number[][]=[];root.scene.traverse((o:any)=>{if(o.userData.battleUnitId)points.push(o.position.toArray());});return points;});expect(tokens.length).toBeGreaterThan(0);
-  const p=await project(page,tokens[0]);await page.mouse.click(p.x,p.y);await expect(page.getByTestId('selected-unit-label')).toBeVisible();
-  await page.getByRole('button',{name:'Close Battle controls',exact:true}).click();const cube=page.getByRole('application',{name:/Drag orientation cube/}),r=(await cube.boundingBox())!;await page.mouse.move(r.x+65,r.y+60);await page.mouse.down();await page.mouse.move(r.x+90,r.y+85,{steps:10});await page.mouse.up();await settle(page);
-  expect(await page.evaluate(()=>localStorage.getItem('nexus.board.draft.v1'))).toBe(before);await expect(page.getByTestId('selected-unit-label')).toBeVisible();
-  await page.screenshot({path:'verification/camera-v2/live-battle.png'});
 });

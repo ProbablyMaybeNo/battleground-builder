@@ -8,7 +8,7 @@ import {CameraNavigation, type NavigationBridge} from './CameraNavigation';
 import {TurnFocus} from './TurnFocus';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, Html, Edges, Line } from '@react-three/drei';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
 import { useEditor, movedBoard } from '../state/editor';
@@ -23,13 +23,36 @@ import { buildingPresetRectAt, createBuildingPresetPlan, getBuildingPreset, type
 interface Preview { rotation?:Board; rotationTurns?:number; rotationError?:string|null; rect?: Rect; building?: ReturnType<typeof createBuildingPresetPlan>; offset?: [number,number]; invalid?: boolean; marquee?: { x: number; y: number; w: number; h: number }; marqueeIds?: string[]; element?: ReturnType<typeof snapElement> }
 interface Drag { pointerId: number; button: number; revision: number; kind: 'rotate' | 'pick' | 'build' | 'move' | 'marquee' | 'place' | 'element'; start: THREE.Vector3; screen: { x: number; y: number }; last: THREE.Vector3; hit: string | null; moved: boolean; shift: boolean; selected: string[] }
 const plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
-function Scene({bridge}:{bridge:NavigationBridge}) {
+interface SceneProps { previewBoard?: Board; readOnly?: boolean }
+const noSelection: string[] = [];
+
+function PreviewNavigation({ board }: { board: Board }) {
+  const { camera, size, invalidate } = useThree();
+  const controls = useRef<OrbitImpl>(null);
+  useLayoutEffect(() => {
+    const orbit = controls.current;
+    if (!orbit) return;
+    const span = Math.max(board.width, board.depth);
+    const height = Math.max(0, ...board.structures.map(s => elevation(board, s) + s.height));
+    orbit.target.set(board.width / 2, 0, board.depth / 2);
+    camera.position.copy(orbit.target).add(new THREE.Vector3(1, 1, 1).multiplyScalar(span + height));
+    camera.zoom = Math.min(size.width / (span * 1.6), size.height / (span * 1.25 + Math.max(0, height - span * .4) * 2.4));
+    camera.updateProjectionMatrix();
+    orbit.update();
+    invalidate();
+  }, [board, camera, size.width, size.height, invalidate]);
+  return <OrbitControls ref={controls} makeDefault enableRotate={false} enableDamping={false} minZoom={.1} maxZoom={100}
+    mouseButtons={{ LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.PAN }}
+    touches={{ ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN }}/>;
+}
+
+function Scene({bridge, previewBoard, readOnly}:{bridge:NavigationBridge} & SceneProps) {
   const battleActive=useBattle(s=>s.active);
-  const battleSetup=useBattle(s=>s.active?s.setup:null),battleSelected=useBattle(s=>s.selectedId);
+  const battleSetup=useBattle(s=>!readOnly&&s.active?s.setup:null),battleSelected=useBattle(s=>s.selectedId);
   const terrainStates=battleSetup?.spatial?.states??{};
   const inactive=(id:string)=>terrainStates[id]?.destroyed||terrainStates[id]?.enabled===false;
-  const editorBoard = useEditor(s => s.board), selected = useEditor(s => s.selected), mode = useEditor(s => s.mode);
-  const board = battleSetup?.board ?? editorBoard;
+  const editorBoard = useEditor(s => s.board), selected = useEditor(s => readOnly ? noSelection : s.selected), mode = useEditor(s => readOnly ? 'select' : s.mode);
+  const board = previewBoard ?? battleSetup?.board ?? editorBoard;
   const { camera, gl, scene, size, invalidate } = useThree();
   const controls = useRef<OrbitImpl>(null);
   const drag = useRef<Drag | null>(null);
@@ -51,6 +74,7 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
   const ruler=useMemo(()=>rulerGeometry(board.width,board.depth),[board.width,board.depth]);
   useEffect(() => () => { minor.dispose(); major.dispose(); ruler.dispose(); }, [minor, major,ruler]);
   useEffect(() => {
+    if (readOnly) return;
     const canvas=gl.domElement,cam=camera as THREE.OrthographicCamera;
     let pan:{id:number;x:number;y:number;offsetX:number;offsetY:number}|null=null;
     const start=(e:PointerEvent)=>{
@@ -72,9 +96,9 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
     canvas.addEventListener('pointerdown',start,true);canvas.addEventListener('pointermove',move);
     canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);window.addEventListener('blur',stop);
     return()=>{stop();canvas.removeEventListener('pointerdown',start,true);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',stop);canvas.removeEventListener('pointercancel',stop);canvas.removeEventListener('lostpointercapture',stop);window.removeEventListener('blur',stop);};
-  },[camera,gl,size.width,size.height,invalidate]);
+  },[camera,gl,size.width,size.height,invalidate,readOnly]);
   useEffect(() => {
-    if(battleActive)return;
+    if(readOnly || battleActive)return;
     const canvas = gl.domElement, ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
     const point = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera); if(Math.abs(ray.ray.direction.y)<1e-5)return null; const st=useEditor.getState(), parent=st.mode==='element'&&st.elementPlacement==='interior'?st.board.structures.find(s=>s.id===st.elementParent):undefined; if(st.mode==='build' && groundLayer(st.buildType) && !st.buildPresetId)return pickTerrain(ray.ray,platformSurfaces).point; const floorY=parent?elevation(st.board,parent)+(Math.min(parent.floors,st.elementFloor)-1)*parent.height/parent.floors+.1:0; return ray.ray.intersectPlane(new THREE.Plane(plane.normal,-floorY), new THREE.Vector3()); };
     let lastPointer: PointerEvent | null = null;
@@ -209,7 +233,7 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
     const menu = (e: Event) => e.preventDefault();
     canvas.addEventListener('pointerdown',down,true); canvas.addEventListener('pointermove',move); canvas.addEventListener('pointerup',up); canvas.addEventListener('pointercancel',cancel); canvas.addEventListener('lostpointercapture',cancel); canvas.addEventListener('contextmenu',menu); window.addEventListener('keydown',key,true); window.addEventListener('blur',cancel);
     return () => {canvas.removeEventListener('pointerleave',leave); unsubscribe(); canvas.removeEventListener('pointerdown',down,true); canvas.removeEventListener('pointermove',move); canvas.removeEventListener('pointerup',up); canvas.removeEventListener('pointercancel',cancel); canvas.removeEventListener('lostpointercapture',cancel); canvas.removeEventListener('contextmenu',menu); window.removeEventListener('keydown',key,true); window.removeEventListener('blur',cancel); cancel(); };
-  }, [camera, gl, scene, previewSet,battleActive,platformSurfaces]);
+  }, [camera, gl, scene, previewSet,battleActive,platformSurfaces,readOnly]);
   useEffect(() => { drag.current = null; previewSet({}); if (controls.current) controls.current.enabled = true; }, [mode,previewSet]);
   const elementParent = useEditor(s => s.elementParent);
   const placement = useEditor(s=>s.elementPlacement), activeFloor = useEditor(s=>s.elementFloor);
@@ -240,10 +264,10 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
       {Array.from({length:Math.floor((board.depth-1)/RULER_INTERVAL)},(_,i)=>(i+1)*RULER_INTERVAL).map(z=><Html key={`y${z}`} position={[-.85,.03,z]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{z.toString().padStart(2,'0')}</span></Html>)}
       <Html position={[board.width/2,0,board.depth+5.5]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label">{board.width} IN / X</div></Html>
       <Html position={[-5.5,0,board.depth/2]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label">{board.depth} IN / Y</div></Html>
-      {viewBoard.structures.filter(s=>!inactive(s.id)).map(s => <StructureMesh key={s.id} structure={s} board={viewBoard} cutawayFloor={battleSetup?.spatial&&(s.type==='building'||s.type==='ruins')?(s.id===cutawayId?cutawayFloor:1):cutawayParent&&s.id===cutawayId?cutawayFloor:undefined} selected={!preview.marquee&&selected.includes(s.id)} highlighted={preview.marqueeIds?.includes(s.id)} invalid={preview.invalid} />)}
+      {viewBoard.structures.filter(s=>!inactive(s.id)).map(s => <StructureMesh showSymbol={readOnly} key={s.id} structure={s} board={viewBoard} cutawayFloor={battleSetup?.spatial&&(s.type==='building'||s.type==='ruins')?(s.id===cutawayId?cutawayFloor:1):cutawayParent&&s.id===cutawayId?cutawayFloor:undefined} selected={!preview.marquee&&selected.includes(s.id)} highlighted={preview.marqueeIds?.includes(s.id)} invalid={preview.invalid} />)}
       {battleSetup?.spatial&&<SpatialWalls board={board} config={battleSetup.spatial} floors={cutawayId?{[cutawayId]:cutawayFloor}:{}}/>}
       {viewBoard.elements.filter(e=>!(battleSetup?.spatial&&e.type==='wall'&&['building','ruins'].includes(board.structures.find(s=>s.id===e.parentId)?.type??''))&&!inactive(e.id)&&!inactive(e.parentId)&&!(e.wallId&&inactive(e.wallId))&&!(e.type==='doorway'&&terrainStates[e.id]?.open)).map(e => { const p = viewBoard.structures.find(s=>s.id===e.parentId); return p && (!battleSetup?.spatial||!['building','ruins'].includes(p.type)||e.floor===(p.id===cutawayId?cutawayFloor:1)) && (p.id!==cutawayId||e.floor===cutawayFloor) && <ElementMesh key={e.id} element={e} openings={wallOpenings.get(e.id)} parent={p} base={elevation(viewBoard,p)} selected={selected.includes(e.id)} />; })}
-      {board.markers.filter(m=>!inactive(m.id)).map(m => <MarkerMesh key={m.id} marker={m} selected={preview.marqueeIds?preview.marqueeIds.includes(m.id):selected.includes(m.id)} offset={offset(m.id)} />)}
+      {board.markers.filter(m=>!inactive(m.id)).map(m => <MarkerMesh showSymbol={readOnly} key={m.id} marker={m} selected={preview.marqueeIds?preview.marqueeIds.includes(m.id):selected.includes(m.id)} offset={offset(m.id)} />)}
       {preview.element && previewParent && <ElementMesh element={preview.element} parent={previewParent} base={elevation(board,previewParent)} selected preview invalid={preview.invalid} />}
       {buildPreset&&<BuildingPreview plan={buildPreset} board={board} invalid={preview.invalid}/>}
       {overlayPreview && <StructureMesh structure={{...overlayPreview,opacity:.4}} board={board} selected invalid={preview.invalid}/>}
@@ -252,17 +276,20 @@ function Scene({bridge}:{bridge:NavigationBridge}) {
     {preview.marquee && <Html fullscreen calculatePosition={(_object,_camera,viewport)=>[viewport.width/2,viewport.height/2]} zIndexRange={[5,0]} style={{ pointerEvents:'none' }}><div className="marquee" role="region" aria-label="Selection box" style={{ left: preview.marquee.x, top: preview.marquee.y, width: preview.marquee.w, height: preview.marquee.h }}><span className="marquee-count">{preview.marqueeIds?.length??0} selected{drag.current?.shift?' · ADD':''}</span></div></Html>}
     {hover&&!selected.includes(hover.id)&&!drag.current&&mode!=='element'&&<Html fullscreen calculatePosition={(_o,_c,v)=>[v.width/2,v.height/2]} style={{pointerEvents:'none'}} zIndexRange={[3,0]}><div className="scene-label hover-label" style={{position:'absolute',left:Math.min(hover.x+18,size.width-230),top:Math.max(0,hover.y-65)}}>{board.structures.find(s=>s.id===hover.id)?.name}<span>{(()=>{const s=board.structures.find(s=>s.id===hover.id);if(!s)return '';const b=bounds(s);return `${b.w} × ${b.d}″ · ${s.height}″ H`;})()}</span></div></Html>}
     {preview.rotation&&<Html fullscreen calculatePosition={(_o,_c,v)=>[v.width/2,v.height/2]} zIndexRange={[5,0]} style={{pointerEvents:'none'}}><div className={`dimension-label ${preview.invalid?'invalid':''}`} role="status" style={{position:'absolute',left:'50%',top:36,transform:'translateX(-50%)'}}>Rotate {(preview.rotationTurns??0)*90}°<span>{preview.rotationError??'RELEASE TO ROTATE · ESC TO CANCEL'}</span></div></Html>}
-    {!battleActive&&!preview.rotation&&<SelectionGuides/>}
-    <DeploymentLayer/>
+    {!readOnly&&!battleActive&&!preview.rotation&&<SelectionGuides/>}
+    {!readOnly&&<DeploymentLayer/>}
     <Phosphor/>
+    {readOnly ? <PreviewNavigation board={board}/> : <>
     <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={false} minZoom={.1} maxZoom={100} maxPolarAngle={Math.PI} minPolarAngle={0} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
     <CameraNavigation controls={controls} bridge={bridge}/>
     <TurnFocus controls={controls}/>
+    </>}
   </>;
 }
-export default function BoardScene() {
+export default function BoardScene({previewBoard, readOnly = false}: SceneProps) {
+  const preview = readOnly || !!previewBoard;
   const bridge=useMemo<NavigationBridge>(()=>({}),[]);
-  return <div className="board-canvas" data-testid="board-canvas" role="region" aria-label="3D board workspace" tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge}/></Canvas><OrientationCube bridge={bridge}/></div>;
+  return <div className="board-canvas" data-testid={preview ? 'board-preview' : 'board-canvas'} role="region" aria-label={preview ? 'Read-only board preview' : '3D board workspace'} tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge} previewBoard={previewBoard} readOnly={preview}/></Canvas>{!preview&&<OrientationCube bridge={bridge}/>}</div>;
 }
 // Kept outside the render model: diagnostics can query the editor data without inspecting meshes.
 export type { Structure };

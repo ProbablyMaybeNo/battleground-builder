@@ -34,7 +34,7 @@ export default defineConfig({
   // include the project and silently orphan the existing visual baseline.
   snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}',
   projects: [
-    { name: 'app', testIgnore: '**/production/**' },
+    { name: 'app', testIgnore: ['**/production/**', '**/retired/**'] },
     { name: 'production', testMatch: '**/production/**' },
   ],
 });

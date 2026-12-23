@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+import RulesetsDrawer from '../simulate/RulesetsDrawer';
 import { Box, CircleHelp, MapPin, MousePointer2, Redo2, Save, Undo2 } from 'lucide-react';
 import { useBattle } from '../../state/battle';
 import { useEditor, type Mode } from '../../state/editor';
@@ -39,13 +41,32 @@ function BoardTools() {
 export default function TopBar({ welcome, onNavigate }: { welcome: boolean; onNavigate: () => void }) {
   const workspace = useEditor(s => s.workspace), helpOpen = useEditor(s => s.helpOpen);
   const navigate = (id: typeof workspace) => { onNavigate(); goToWorkspace(id); };
-  return <header className="topbar">
-    <a className="brand" href="#board" aria-label="Battleground Builder home" onClick={event => { event.preventDefault(); navigate('board'); }}><span className="brand-mark"><i /></span><div>BATTLEGROUND</div></a>
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [mobile, setMobile] = useState(() => matchMedia('(max-width: 768px)').matches);
+  useEffect(() => {
+    const query = matchMedia('(max-width: 768px)');
+    const update = () => setMobile(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  const navigation = <>
     <div className="workspace-tabs" role="tablist" aria-label="Workspaces" onKeyDown={tabListKeys}>
       {WORKSPACES.map(id => <Tab key={id} data-workspace-tab={id} selected={workspace === id} hotkey={workspaceHotkey[id]} title={`${workspaceNames[id]} (Ctrl+${workspaceHotkey[id]})`} onClick={() => navigate(id)}>{workspaceNames[id]}</Tab>)}
     </div>
+    <button className="sim-rulesets" aria-haspopup="dialog" onClick={event => {
+      event.currentTarget.focus();
+      dialog.current?.showModal();
+    }}>Rulesets{!mobile && <span> · Private</span>}</button>
+  </>;
+  return <>
+  <header className="topbar" data-theme="simulate-v2">
+    <a className="brand" href="#board" aria-label="Battleground Builder home" onClick={event => { event.preventDefault(); navigate('board'); }}><span className="sim-logo">BB</span><div>battleground</div></a>
+    {mobile ? <strong className="sim-current">{workspaceNames[workspace]}</strong> : navigation}
     <div className="topbar-space">{workspace === 'board' && !welcome && <BoardTools />}</div>
     <GuestChip />
     <Button variant="tertiary" className="help-button" aria-label="Help" title="Help and field guide" aria-expanded={helpOpen} aria-controls="workspace-panel-help" onClick={() => useEditor.getState().setHelpOpen(!helpOpen)}><CircleHelp size={20} aria-hidden="true" /></Button>
-  </header>;
+  </header>
+  {mobile && <nav className="sim-bottom" aria-label="Mobile navigation" data-theme="simulate-v2">{navigation}</nav>}
+  <RulesetsDrawer dialog={dialog}/>
+  </>;
 }

@@ -63,6 +63,7 @@ export function parseBoard(raw: string): Board {
   return b;
 }
 export const DRAFT_KEY = 'nexus.board.draft.v1';
+export const CHECKPOINT_KEY = 'nexus.board.checkpoint.v1';
 export const SAVE_KEY = 'nexus.board.saved.v1';
 export function exportBoard(board: Board) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(board, null, 2)], { type: 'application/json' }));

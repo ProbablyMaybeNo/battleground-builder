@@ -24,7 +24,9 @@ async function inspectCopyAndWrapping(page: Page, width: number) {
           }
         }
       }
-      return { label: ((node as HTMLElement).innerText ?? '').trim(), splits };
+      const copy = node.cloneNode(true) as HTMLElement;
+      copy.querySelector('.sim-tag')?.remove();
+      return { label: copy.textContent?.trim() ?? '', splits };
     }));
   expect(controls.filter(({ label }) => banned.test(label)), `default controls at ${width}px`).toEqual([]);
   expect(controls.filter(({ splits }) => splits.length), `word breaks at ${width}px`).toEqual([]);
@@ -39,21 +41,10 @@ for (const width of [760, 960, 1279]) {
     await page.getByRole('button', { name: 'Toggle Board panel', exact: true }).click();
     await inspectCopyAndWrapping(page, width);
     await page.keyboard.press('Control+2');
-    await expect(page.getByRole('combobox', { name: 'Library category' })).toBeVisible();
-    await page.getByRole('button', { name: 'New stat', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Simulation setup' })).toBeVisible();
     await inspectCopyAndWrapping(page, width);
-    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-    await page.keyboard.press('Control+3');
-    await page.getByRole('button', { name: 'New mechanic', exact: true }).click();
-    await inspectCopyAndWrapping(page, width);
-    await page.keyboard.press('Control+4');
-    await page.getByRole('button', { name: 'Discard', exact: true }).click();
-    await page.getByRole('button', { name: /^New battle/ }).click();
-    await inspectCopyAndWrapping(page, width);
-    await page.getByRole('button', { name: 'Battle home', exact: true }).click();
-    await page.getByRole('button', { name: /^Load or simulate/ }).click();
-    await page.getByRole('button', { name: 'Run demo battle', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'End turn', exact: true })).toBeInViewport();
+    await page.getByRole('button', { name: /^Rulesets/ }).click();
+    await expect(page.getByRole('dialog', { name: 'My Rulesets' })).toBeVisible();
     await inspectCopyAndWrapping(page, width);
   });
 }

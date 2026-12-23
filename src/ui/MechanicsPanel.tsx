@@ -227,15 +227,15 @@ export default function MechanicsPanel(){
   showLibraryStats(active.mechanic.name);
   // The draft is kept, so this is the one way out that does not ask about it.
   handoff.current=true;dirtyRef.current=false;
-  goToWorkspace('library');
+  goToWorkspace('simulate');
  };
  const openDependant=(dependant:Dependant)=>{
   setRefusal(null);
   if(dependant.kind==='equipment')useLibraryNav.getState().show('equipment',dependant.entryId);
   else if(dependant.kind!=='battle-choice')useLibraryNav.getState().show('game-system');
-  goToWorkspace(dependant.kind==='battle-choice'?'battle':'library');
+  goToWorkspace('simulate');
  };
- const useAs=(slot:CheckSlot)=>{const target=using;setUsing(null);if(!target)return;useBattleChecks.getState().choose(slot,target.id);goToWorkspace('battle');};
+ const useAs=(slot:CheckSlot)=>{const target=using;setUsing(null);if(!target)return;useBattleChecks.getState().choose(slot,target.id);goToWorkspace('simulate');};
  const close=()=>{goToWorkspace('board');if(useEditor.getState().workspace==='board')document.querySelector<HTMLButtonElement>('[data-workspace-tab="board"]')?.focus({preventScroll:true});};
 
  const search=query.trim().toLocaleLowerCase();
@@ -257,7 +257,7 @@ export default function MechanicsPanel(){
    if(holdForLeave(close))event.preventDefault();else close();
   }}>
   <header className="lib-header">
-   <span className="ui-hotkey" aria-hidden="true">{workspaceHotkey.mechanics}</span>
+   <span className="ui-hotkey" aria-hidden="true">{workspaceHotkey.simulate}</span>
    <div className="lib-title"><h2>Mechanics</h2><p>Dice checks your rules use. Test them here before a battle.</p></div>
    <Button variant="tertiary" className="lib-close" aria-label="Close Mechanics lab" onClick={close}><X size={18} aria-hidden="true"/></Button>
   </header>

@@ -2,15 +2,15 @@ import {type BoardClipboard,copySelection,pasteSelection} from '../domain/clipbo
 import { create } from 'zustand';
 import { readPref, writePref, type Workspace } from './uiPrefs';
 import { resolveWorkspace } from './workspaceRouting';
-import { holdForLeave } from './leaveGuard';
+import { recordSavedBoard } from './simulateBoards';
 export type { Workspace } from './uiPrefs';
 import { FLOOR_HEIGHT, usesStoreys, type Board, type Structure, type Rect, type ElementKind, type StructureKind, type MarkerKind, type Element, type Marker, uid, emptyBoard, sampleBoard, makeStructure, placementError, inside, bounds, joinStructures, joinError, area, markerColors, markerNames, snapElement, interiorElement, elementFits, type Side, reconcileWallAttachments, groundLayer } from '../domain/model';
-import { DRAFT_KEY, SAVE_KEY, parseBoard } from '../domain/persistence';
+import { DRAFT_KEY, CHECKPOINT_KEY, parseBoard } from '../domain/persistence';
 import {rotatedBoard} from '../domain/rotation';
 import { buildingPresetRectAt, createBuildingPresetPlan, type BuildingPresetId } from '../domain/buildingPresets';
 import { suggestedStructureElements } from '../domain/structureElements';
 export type Mode = 'select' | 'build' | 'place' | 'element';
-/** Board drawers. `'battle'` is a request to open the Battle workspace (the 3D scene sets it); it is converted at once. */
+/** Legacy scene requests for the battle panel redirect to Simulate. */
 export type Panel = 'board' | 'structures' | 'objects' | 'camera' | 'battle' | null;
 export type CameraView = 'iso' | 'top' | 'bottom' | 'front' | 'back' | 'left' | 'right' | 'corner-ne' | 'corner-nw' | 'corner-se' | 'corner-sw' | 'low';
 interface Editor {
@@ -49,8 +49,6 @@ export const useEditor = create<Editor>((set, get) => ({
   // A drawer belongs to the board visit that opened it, so changing workspace closes it.
   setWorkspace: workspace => {
     if (get().workspace === workspace) return;
-    // Leaving the Library or Mechanics with unsaved changes asks first.
-    if ((get().workspace === 'library' || get().workspace === 'mechanics') && holdForLeave(() => get().setWorkspace(workspace))) return;
     set({ workspace, panel: null });
   },
   setHelpOpen: helpOpen => { writePref('help-open', helpOpen); set({ helpOpen }); },
@@ -102,13 +100,32 @@ export const useEditor = create<Editor>((set, get) => ({
   clearBoard:()=>{if(get().commit(b=>({...b,structures:[],elements:[],markers:[]}), 'Board cleared. Undo restores all objects.'))set({selected:[],mode:'select',elementParent:null});},
   newBoard: (width, depth) => { get().commit(() => emptyBoard(width, depth), 'New board created. Undo restores the previous board.'); set(s => ({ selected: [], mode: 'select', cameraView: 'iso', cameraReset: s.cameraReset + 1, cameraFit: s.cameraFit + 1 })); },
   load: board => { get().commit(() => board, 'Board loaded'); set(s => ({ selected: [], mode: 'select', cameraView: 'iso', cameraReset: s.cameraReset + 1, cameraFit: s.cameraFit + 1 })); },
-  save: () => { try { const board = get().board; const result = persist(board); if (!result.ok) { set({ storageOk: false, notice: persistFailure(result, 'Save failed') }); return; } localStorage.setItem(SAVE_KEY, JSON.stringify(board)); set({ notice: 'Board saved in this browser. Export JSON for a portable copy.', storageOk: true }); } catch { set({ storageOk: false, notice: 'Browser save unavailable. Export JSON to keep your board.' }); } },
+  save: () => {
+    const board = get().board;
+    const result = persist(board);
+    if (!result.ok) {
+      set({ storageOk: false, notice: persistFailure(result, 'Save failed') });
+      return;
+    }
+    try {
+      // Keep Load browser save and tab backups working without overwriting the legacy seed.
+      localStorage.setItem(CHECKPOINT_KEY, JSON.stringify(board));
+    } catch {
+      set({ storageOk: false, notice: 'Browser save unavailable. Export JSON to keep your board.' });
+      return;
+    }
+    if (!recordSavedBoard(board)) {
+      set({ notice: 'Saved in this tab only. Browser storage is full or unavailable for Simulate.', storageOk: false });
+      return;
+    }
+    set({ notice: 'Board saved in this browser. Export JSON for a portable copy.', storageOk: true });
+  },
 }));
 
 // `setMode`, `setPanel` and direct `setState({panel})` calls keep working from any workspace.
 useEditor.subscribe((state, previous) => {
   if (state.panel === previous.panel || !state.panel) return;
-  if (state.panel === 'battle') useEditor.setState({ panel: null, workspace: 'battle' });
+  if (state.panel === 'battle') useEditor.setState({ panel: null, workspace: 'simulate' });
   else if (state.workspace !== 'board') useEditor.setState({ workspace: 'board' });
 });
 

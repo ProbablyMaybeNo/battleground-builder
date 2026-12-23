@@ -72,7 +72,7 @@ test('a full backup restores boards and stored records after site data is cleare
  // Simulate "cleared site data" / a different browser.
  await wipeBrowserData(page);
  await page.reload();
- expect(await storedKeys(page)).not.toContain('nexus.board.saved.v1');
+ expect(await storedKeys(page)).not.toContain('nexus.board.checkpoint.v1');
  await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
  await expect(page.getByLabel('Board name')).not.toHaveValue(BOARD_NAME);
 

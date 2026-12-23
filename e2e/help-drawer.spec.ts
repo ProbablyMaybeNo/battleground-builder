@@ -36,8 +36,8 @@ test('leaves the workspace interactive and closes from its own controls',async({
 test('linked pages open their workspace and close the drawer',async({page})=>{
  await page.goto('/');
  const drawer=await openFieldGuide(page);
- await drawer.getByRole('button',{name:'Open Library'}).click();
- await expect(page).toHaveURL(/#library$/);
+ await drawer.getByRole('button',{name:'Open Simulate'}).click();
+ await expect(page).toHaveURL(/#simulate$/);
  await expect(drawer).toHaveCount(0);
  await openFieldGuide(page);
  await drawer.getByRole('tab',{name:'Guide reference'}).click();

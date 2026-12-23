@@ -263,9 +263,9 @@ export default function ContentPanel() {
       if (holdForLeave(close)) event.preventDefault(); else close();
     }}>
     <header className="lib-header">
-      <span className="ui-hotkey" aria-hidden="true">{workspaceHotkey.library}</span>
+      <span className="ui-hotkey" aria-hidden="true">{workspaceHotkey.simulate}</span>
       <div className="lib-title"><h2>Library</h2><p>{content.name}</p></div>
-      {sessionStorage.getItem('bgb:return-to-mechanic') === '1' && <Button variant="tertiary" className="lib-breadcrumb" onClick={() => goToWorkspace('mechanics')}><ArrowLeft size={16} aria-hidden="true" />Back to mechanic {returnMechanic || 'draft'}</Button>}
+      {sessionStorage.getItem('bgb:return-to-mechanic') === '1' && <Button variant="tertiary" className="lib-breadcrumb" onClick={() => goToWorkspace('simulate')}><ArrowLeft size={16} aria-hidden="true" />Back to mechanic {returnMechanic || 'draft'}</Button>}
       {checklistHidden && <Button variant="tertiary" onClick={() => hideChecklist(false)}>Show getting started</Button>}
       <LibraryMenu>{closeMenu => <>
         <Button disabled={busy || loading} onClick={() => { closeMenu(); whenClean(() => importInput.current?.click()); }}><Upload size={14} aria-hidden="true" />Import</Button>

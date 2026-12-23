@@ -1,3 +1,4 @@
+import { recordSavedBoard } from '../state/simulateBoards';
 import { useEditor } from '../state/editor';
 import { saveAccountItem } from './cloudSaves';
 import { accountConfigured } from './supabase';
@@ -11,7 +12,8 @@ export async function saveBoardFromWorkspace(): Promise<void> {
 
   const board = useEditor.getState().board;
   try {
-    await saveAccountItem({ itemType: 'board', name: board.name, payload: board as unknown as Record<string, unknown> });
+    const item = await saveAccountItem({ itemType: 'board', name: board.name, payload: board as unknown as Record<string, unknown> });
+    recordSavedBoard(board, item);
     window.dispatchEvent(new Event('bgb:account-save-updated'));
     useEditor.setState({ notice: 'Board saved to your account.' });
   } catch (error) {

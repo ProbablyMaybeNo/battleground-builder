@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {emptyBoard,makeStructure} from '../src/domain/model';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide,openLibraryCategory,panelToggle} from './panels';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
 
 test('panel keyboard order, Escape, disclosure and scroll position survive navigation',async({page})=>{
   await page.setViewportSize({width:1024,height:600});await page.goto('/');
@@ -57,7 +57,7 @@ test('many structures retain readable names, selection and list position',async(
   await expect.poll(()=>content.evaluate(e=>e.scrollTop)).toBe(position);await expect(last).toHaveAttribute('aria-pressed','true');
 });
 
-for(const clean of [true,false])test(`panels and authoring dialogs pass accessibility checks in ${clean?'clean':'maximum glow'} display`,async({page})=>{
+for(const clean of [true,false])test(`Board panels and Help pass accessibility checks in ${clean?'clean':'maximum glow'} display`,async({page})=>{
   await page.setViewportSize({width:clean?1440:1024,height:720});
   await page.addInitScript(clean=>sessionStorage.setItem('nexus.display.v1',JSON.stringify({state:{view:'solid',glow:2,texture:true,clean,guides:false},version:0})),clean);
   await page.goto('/');
@@ -71,18 +71,5 @@ for(const clean of [true,false])test(`panels and authoring dialogs pass accessib
   const guideResult=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   violations.push(...guideResult.violations.map(v=>({panel:'Field guide',id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
   await closeFieldGuide(page);
-  await page.getByRole('tab',{name:'Library',exact:true}).click();
-  for(const kind of ['stat','faction','unit','team','equipment']){
-    await page.getByRole('tab',{name:'Library',exact:true}).click();
-    await openLibraryCategory(page,kind==='equipment'?'Equipment':kind.charAt(0).toUpperCase()+kind.slice(1)+'s');
-    await page.getByRole('button',{name:`New ${kind}`,exact:true}).click();
-    await expect(page.getByRole('button',{name:`Save ${kind}`,exact:true})).toBeVisible();
-    const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-    violations.push(...result.violations.map(v=>({editor:kind,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
-    // Escape on the unsaved editor opens the prompt, which is the Library's dialog now.
-    await page.keyboard.press('Escape');
-    const prompt=page.getByRole('dialog',{name:/^Save changes to /});await expect(prompt).toBeVisible();
-    await prompt.getByRole('button',{name:'Discard',exact:true}).click();await expect(prompt).toHaveCount(0);
-  }
   expect(violations).toEqual([]);
 });

@@ -1,0 +1,131 @@
+/*
+ * Battleground Builder - Simulate v2 design tokens (muted Nord).
+ * Source: Figma "Battleground Builder - Simulate v2" https://www.figma.com/design/sAvvP0nEMQLsSnBOO2AD1z
+ * Palette verified in simulate-v2-flows-wireframes.md, Revision 4 (2026-12-22).
+ * Scope: Simulate v2 chrome only. Does NOT replace tokens-build.css (Board Builder build palette).
+ * Components read ONLY these semantic tokens. 1:1 key parity with tokens-simulate-v2.json.
+ */
+
+[data-theme="simulate-v2"] {
+  color-scheme: dark;
+
+
+  /* color */
+  --sim-color-bg-app: #2E3440;  /* App background; also text/icon on accent & team fills (bg/app) */
+  --sim-color-bg-sunken: #292E39;  /* Board surround, wells, sticky bars (bg/sunken) */
+  --sim-color-bg-surface: #3B4252;  /* Panels, setup rail, top bar, report pane (bg/surface) */
+  --sim-color-bg-raised: #434C5E;  /* Cards, inputs, chips, inactive pills (bg/raised) */
+  --sim-color-bg-hover: #4C566A;  /* Hover fill for rows and inactive controls */
+  --sim-color-bg-scrim: rgba(41, 46, 57, 0.72);  /* Dim layer behind the Rulesets drawer (sunken @ 72%) */
+  --sim-color-border-subtle: #4C566A;  /* Hairlines, dividers, board grid (decorative) */
+  --sim-color-border-default: #4C566A;  /* Card and panel borders (decorative) */
+  --sim-color-border-strong: #929CAE;  /* Control outlines, inputs, dropdown edge (>= 3:1 on app, panel and raised; #7B879C lifted 20% toward #ECEFF4) */
+  --sim-color-border-strong-decorative: #616E88;  /* Figma border/strong as drawn; below 3:1, decorative use only */
+  --sim-color-text-primary: #ECEFF4;  /* Titles, body */
+  --sim-color-text-secondary: #D8DEE9;  /* Secondary labels */
+  --sim-color-text-muted: #B4BECF;  /* Metadata, step labels (AA-lightened from #9BA6BC) */
+  --sim-color-text-disabled: #7B879C;  /* Disabled control text only (WCAG 1.4.3 exempt) */
+  --sim-color-text-on-accent: #2E3440;  /* Text/icons on frost, team A, team B, success fills */
+  --sim-color-accent: #88C0D0;  /* Selected fills, Run CTA, active pills/tabs (accent/frost) */
+  --sim-color-accent-hover: #97C7D5;  /* Hover on frost fills (frost mixed 15% toward #ECEFF4) */
+  --sim-color-accent-active: #79A7B7;  /* Pressed frost fill */
+  --sim-color-accent-text: #A6CEDB;  /* Accent-coloured text and links */
+  --sim-color-focus-ring: #88C0D0;  /* 2px focus-visible ring */
+  --sim-color-team-a: #81A1C1;  /* Team A tokens and dots (dark numbers) */
+  --sim-color-team-a-text: #B1C4D8;  /* Team A labels, e.g. SPAWN A */
+  --sim-color-team-b: #EBCB8B;  /* Team B tokens and dots (dark numbers) */
+  --sim-color-team-b-text: #EBCB8B;  /* Team B labels, e.g. SPAWN B */
+  --sim-color-success: #A3BE8C;  /* Success fills, balance-callout border */
+  --sim-color-success-text: #B9CDAB;  /* Success labels and callout text */
+  --sim-color-warning: #EBCB8B;  /* Warnings, '5/5 max' counter (always with icon + text) */
+  --sim-color-warning-text: #EBCB8B;  /* Warning text */
+  --sim-color-danger: #BF616A;  /* Heatmap clusters, error icons/borders */
+  --sim-color-danger-pill: #9B5660;  /* Active 'Heatmap: Kills' pill fill (light text) */
+  --sim-color-danger-text: #DAB6BD;  /* Error/danger text (terracotta lightened 60% toward #ECEFF4 for AA on raised) */
+  --sim-color-tag: #B48EAD;  /* Private / Phase 2 tag fills and borders (accent/violet) */
+  --sim-color-tag-text: #D0BED0;  /* Private / Phase 2 tag text */
+  --sim-color-heat-low: #EBCB8B;  /* Heatmap low density */
+  --sim-color-heat-mid: #D08770;  /* Heatmap mid density (Nord aurora orange) */
+  --sim-color-heat-high: #BF616A;  /* Heatmap high density */
+
+  /* type */
+  --sim-font-mono: 'JetBrains Mono', monospace;  /* Chrome, labels, numbers, dice notation */
+  --sim-font-sans: 'Inter', system-ui, sans-serif;  /* Long prose: balance callouts, help, empty states */
+  --sim-font-weight-regular: 400;
+  --sim-font-weight-medium: 500;
+  --sim-font-weight-bold: 700;
+  --sim-font-size-xs: 12px;  /* Uppercase step labels / metadata only, never body */
+  --sim-font-size-sm: 14px;  /* Dense control labels, chips; minimum on desktop */
+  --sim-font-size-md: 16px;  /* Body text; minimum for inputs on mobile (prevents iOS zoom) */
+  --sim-font-size-lg: 20px;  /* Section titles (scale ~1.25) */
+  --sim-font-size-xl: 25px;  /* Page / report headline */
+  --sim-font-size-2xl: 31px;  /* Big spread-chart percentages */
+  --sim-line-height-tight: 1.25;  /* Headings */
+  --sim-line-height-normal: 1.5;  /* Body and labels */
+  --sim-letter-spacing-label: 0.08em;  /* Uppercase mono step labels */
+
+  /* space */
+  --sim-space-0: 0;
+  --sim-space-1: 4px;
+  --sim-space-2: 8px;
+  --sim-space-3: 12px;
+  --sim-space-4: 16px;
+  --sim-space-5: 20px;
+  --sim-space-6: 24px;
+  --sim-space-8: 32px;
+  --sim-space-10: 40px;
+  --sim-space-12: 48px;
+
+  /* radius */
+  --sim-radius-sm: 4px;  /* Chips, small pills */
+  --sim-radius-md: 6px;  /* Buttons, inputs, cards */
+  --sim-radius-lg: 8px;  /* Panels, drawer sections */
+  --sim-radius-pill: 999px;  /* Tags, segmented controls */
+
+  /* border */
+  --sim-border-width: 1px;
+  --sim-focus-ring-width: 2px;
+  --sim-focus-ring-offset: 2px;
+
+  /* layout */
+  --sim-layout-topbar-height: 56px;  /* Desktop top bar */
+  --sim-layout-setup-rail-width: 340px;  /* Desktop left setup rail (01, 04) */
+  --sim-layout-report-pane-width: 380px;  /* Desktop right Balance Report pane (02) */
+  --sim-layout-rulesets-drawer-width: 480px;  /* My Rulesets slide-over (03) */
+  --sim-layout-summary-bar-height: 48px;  /* Report summary strip (02) */
+  --sim-layout-replay-bar-height: 56px;  /* Read-only replay scrubber (02) */
+  --sim-layout-bottom-nav-height: 64px;  /* Mobile bottom tab bar */
+  --sim-layout-mobile-gutter: 16px;  /* Mobile side padding */
+  --sim-layout-desktop-min: 1024px;  /* Desktop shell breakpoint */
+  --sim-layout-mobile-ref: 390px;  /* Mobile reference width */
+  --sim-layout-narrow-min: 320px;  /* Narrowest supported width */
+  --sim-size-touch-min: 44px;  /* Minimum touch target (mobile); 32px allowed for desktop pointer targets */
+  --sim-size-control-desktop: 36px;  /* Desktop control height */
+
+  /* z */
+  --sim-z-base: 0;
+  --sim-z-board-overlay: 10;  /* Heatmap, tokens, LOS preview */
+  --sim-z-sticky: 20;  /* Sticky run bar, summary bar */
+  --sim-z-dropdown: 30;  /* Board dropdown, menus, popovers */
+  --sim-z-scrim: 40;  /* Drawer scrim */
+  --sim-z-drawer: 50;  /* Rulesets drawer */
+  --sim-z-modal: 60;  /* Confirm dialogs */
+  --sim-z-toast: 70;  /* Toasts, live status */
+
+  /* motion */
+  --sim-motion-fast: 120ms;  /* Hover, press */
+  --sim-motion-base: 200ms;  /* Drawer slide, tab switch */
+  --sim-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+}
+
+/* Responsive type: body 16px by default; dense desktop chrome may use 14px; never below 14px for readable text. */
+[data-theme="simulate-v2"] { font-family: var(--sim-font-mono); font-size: var(--sim-font-size-md); line-height: var(--sim-line-height-normal); }
+@media (max-width: 1023px) {
+  [data-theme="simulate-v2"] input,
+  [data-theme="simulate-v2"] select,
+  [data-theme="simulate-v2"] textarea { font-size: var(--sim-font-size-md); } /* >= 16px stops iOS focus zoom */
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="simulate-v2"] { --sim-motion-fast: 0ms; --sim-motion-base: 0ms; }
+}

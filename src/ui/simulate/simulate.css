@@ -1,0 +1,287 @@
+@import './tokens-simulate-v2.css' layer(tokens);
+
+@layer simulate {
+  [data-theme="simulate-v2"] {
+    --mono: var(--sim-font-mono);
+    --prose: var(--sim-font-sans);
+    --text: var(--sim-color-text-primary);
+    --secondary-text: var(--sim-color-text-secondary);
+    --focus-ring: var(--sim-color-focus-ring);
+    --hover-bg: var(--sim-color-bg-hover);
+    --nav-selected-bg: var(--sim-color-accent);
+    --nav-selected-text: var(--sim-color-text-on-accent);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  [data-theme="simulate-v2"] :focus-visible {
+    outline: 2px solid var(--sim-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .topbar[data-theme] {
+    min-height: var(--sim-layout-topbar-height);
+    height: auto;
+    padding: 4px 16px;
+    gap: 10px;
+    background: var(--sim-color-bg-surface);
+    border-color: var(--sim-color-border-subtle);
+  }
+  .topbar[data-theme] .brand { display: flex; align-items: center; text-decoration: none; background: transparent; }
+  .topbar[data-theme] .brand > div { font: 700 14px var(--mono); letter-spacing: 0; }
+  .sim-logo {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--sim-radius-sm);
+    background: var(--sim-color-accent);
+    color: var(--sim-color-text-on-accent);
+    font: 700 14px var(--mono);
+  }
+  .topbar[data-theme] .workspace-tabs { gap: 4px; }
+  [data-theme] .workspace-tabs .ui-hotkey { display: none; }
+  .topbar[data-theme] .ui-tab { min-height: 36px; border-radius: var(--sim-radius-md); }
+  .topbar[data-theme] :is(.guest-chip,.account-button,.help-button,.sim-rulesets) {
+    background: var(--sim-color-bg-raised);
+    border: 1px solid var(--sim-color-border-strong);
+    border-radius: var(--sim-radius-md);
+    color: var(--text);
+    min-height: 36px;
+    min-width: 36px;
+  }
+  .topbar[data-theme] :is(.guest-chip,.account-button,.help-button,.sim-rulesets):hover {
+    background: var(--sim-color-bg-hover);
+  }
+  .sim-rulesets { padding: 0 12px; white-space: nowrap; font: 700 14px var(--mono); }
+  .sim-rulesets span { color: var(--sim-color-tag-text); font-size: 12px; }
+  .topbar[data-theme] .sim-rulesets { margin-left: auto; }
+  .topbar[data-theme] .topbar-space:empty { display: none; }
+  .topbar[data-theme] .topbar-space { order: 0; }
+  .topbar[data-theme] .workspace-tabs { margin-right: 4px; }
+  .topbar[data-theme] :is(.tool-group .active,.save-button) {
+    background: var(--sim-color-accent);
+    border-color: var(--sim-color-accent);
+    color: var(--sim-color-text-on-accent);
+  }
+  .topbar[data-theme] .save-button:hover { background: var(--sim-color-accent-hover); }
+  .topbar[data-theme] .project-title b { color: var(--text); }
+  .topbar[data-theme] :is(.tool-group,.history-tools) { background: transparent; border-color: var(--sim-color-border-subtle); }
+  .topbar[data-theme] button:disabled { opacity: 1; color: var(--sim-color-text-disabled); }
+  .sim-workspace {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: var(--sim-layout-setup-rail-width) minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) auto;
+    background: var(--sim-color-bg-app);
+    isolation: isolate;
+  }
+  .sim-rail, .sim-drawer { background: var(--sim-color-bg-surface); }
+  .sim-rail {
+    overflow: auto;
+    padding: 16px;
+    border-right: 1px solid var(--sim-color-border-default);
+  }
+  .sim-rail header, .sim-preview header, .sim-drawer header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sim-rail :is(header,h2) {
+    font: 700 12px/18px var(--mono);
+    letter-spacing: var(--sim-letter-spacing-label);
+    text-transform: uppercase;
+    color: var(--sim-color-text-muted);
+  }
+  .sim-rail h1 { font: 700 14px var(--mono); color: var(--text); margin: 0 auto 0 0; }
+  .sim-rail h2 { margin: 18px 0 6px; }
+  .sim-workspace p, .sim-drawer p { font: 400 14px/1.5 var(--prose); margin: 0; color: var(--secondary-text); }
+  .sim-workspace button, .sim-drawer button {
+    border-radius: var(--sim-radius-md);
+    background: var(--sim-color-bg-raised);
+    color: var(--text);
+    border: 1px solid var(--sim-color-border-strong);
+    font: 600 14px/1.4 var(--prose);
+    min-height: 40px;
+    cursor: pointer;
+  }
+  .sim-workspace button:hover:enabled, .sim-drawer button:hover { background: var(--sim-color-bg-hover); }
+  .sim-workspace button:disabled { cursor: default; opacity: 1; filter: none; }
+  .sim-board-empty, .sim-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--sim-color-border-default);
+    border-radius: var(--sim-radius-md);
+    background: var(--sim-color-bg-raised);
+    color: var(--sim-color-accent-text);
+  }
+  .sim-board-empty { flex-direction: column; align-items: stretch; gap: 8px; }
+  .sim-board-empty p { color: var(--text); font-weight: 600; }
+  .sim-board-empty button, .sim-mode button[aria-pressed="true"] {
+    background: var(--sim-color-accent);
+    color: var(--sim-color-text-on-accent);
+    border: 0;
+  }
+  .sim-board-empty button:hover:enabled, .sim-mode button[aria-pressed="true"]:hover:enabled { background: var(--sim-color-accent-hover); }
+  .sim-dropdown { position: relative; }
+  .sim-dropdown > button {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    padding: 10px;
+    gap: 4px;
+  }
+  .sim-dropdown strong, .sim-preview header h2 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sim-dropdown strong { font: 600 16px var(--prose); }
+  .sim-dropdown small { grid-column: 1/-1; font: 12px/1.5 var(--mono); color: var(--secondary-text); }
+  .sim-dropdown [role=listbox] {
+    background: var(--sim-color-bg-sunken);
+    border: 1px solid var(--sim-color-border-strong);
+    border-radius: var(--sim-radius-md);
+    position: absolute;
+    inset: calc(100% + 6px) 0 auto;
+    max-height: min(250px, 34dvh);
+    overflow: auto;
+    padding: 4px;
+    z-index: var(--sim-z-dropdown);
+  }
+  .sim-dropdown [role=option] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px;
+    border-radius: var(--sim-radius-sm);
+    font: 500 14px/1.5 var(--prose);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .sim-dropdown [role=option]:hover { background: var(--sim-color-bg-hover); }
+  .sim-dropdown [data-active=true] { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  .sim-mode { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--sim-radius-md); background: var(--sim-color-bg-sunken); }
+  .sim-mode button:disabled { display: grid; justify-items: center; background: transparent; color: var(--sim-color-text-muted); border: 0; }
+  .sim-tag { font: 500 12px/1.4 var(--mono); color: var(--sim-color-tag-text); white-space: nowrap; }
+  .sim-run { grid-column: 1; padding: 14px 16px; border-top: 1px solid var(--sim-color-border-default); background: var(--sim-color-bg-sunken); }
+  .sim-run p { margin-bottom: 8px; }
+  .sim-run button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--sim-color-bg-surface); border-color: var(--sim-color-border-default); color: var(--sim-color-text-muted); }
+  .sim-preview {
+    grid-area: 1/2/3/3;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 16px;
+    gap: 12px;
+  }
+  .sim-preview header { flex-wrap: wrap; }
+  .sim-preview h2 { margin: 0; font: 700 16px/1.5 var(--mono); }
+  .sim-badge, .sim-legend span {
+    padding: 4px 8px;
+    background: var(--sim-color-bg-raised);
+    border-radius: var(--sim-radius-sm);
+    color: var(--secondary-text);
+    font: 12px/1.5 var(--mono);
+  }
+  .sim-legend { display: flex; gap: 6px; overflow: auto; margin-left: auto; }
+  .sim-legend span { color: var(--sim-color-accent-text); }
+  .sim-viewport {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 1;
+    overflow: hidden;
+    background: var(--sim-color-bg-sunken);
+    border: 1px solid var(--sim-color-border-default);
+    border-radius: var(--sim-radius-lg);
+  }
+  .sim-viewport .board-canvas { inset: 0; cursor: grab; }
+  .sim-viewport .board-canvas:active { cursor: grabbing; }
+  .sim-viewport .board-canvas:focus-visible { outline-offset: -3px; }
+  .sim-empty { text-align: center; max-width: 330px; padding: 16px; }
+  .sim-empty svg { color: var(--sim-color-accent); }
+  .sim-empty h2 { margin: 12px 0 6px; }
+  .sim-empty p { font-size: 16px; color: var(--sim-color-text-muted); }
+  .sim-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: var(--sim-layout-rulesets-drawer-width);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--text);
+  }
+  .sim-drawer[open] { animation: slide-rulesets var(--sim-motion-base) var(--sim-motion-ease); }
+  @keyframes slide-rulesets { from { transform: translateX(100%); } }
+  .sim-drawer::backdrop { background: var(--sim-color-bg-scrim); }
+  .sim-drawer header { padding: 12px 16px; border-bottom: 1px solid var(--sim-color-border-default); }
+  .sim-drawer h2 { font: 700 18px var(--mono); margin: 0; }
+  .sim-drawer .sim-tag { border-radius: var(--sim-radius-pill); border: 1px solid var(--sim-color-tag); padding: 3px 8px; }
+  .sim-drawer button { margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; }
+  .sim-drawer p { padding: 24px 16px; font-size: 16px; }
+
+  @media (min-width: 1200px) {
+    .topbar[data-theme] .brand > div { display: block; }
+  }
+  .topbar[data-theme] .tool-group button:not(.active) { background: var(--sim-color-bg-raised); }
+  .topbar[data-theme] .tool-group button:hover:not(.active) { background: var(--sim-color-bg-hover); }
+  @media (max-width: 1599px) {
+    [data-workspace=board] .topbar[data-theme] .brand > div { display: none; }
+  }
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    [data-workspace=board] .topbar[data-theme] .guest-chip-text { font-size: 0; }
+    [data-workspace=board] .topbar[data-theme] .guest-chip { padding: 0; gap: 0; }
+  }
+  @media (max-width: 1199px) {
+    .topbar[data-theme] { gap: 6px; padding-inline: 8px; }
+    .topbar[data-theme] .guest-chip { gap: 0; padding: 0; }
+  }
+  @media (max-width: 899px) {
+    .topbar[data-theme] .topbar-space { order: 1; justify-content: center; }
+  }
+  @media (max-width: 768px) {
+    .app { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    .topbar[data-theme] { flex-wrap: wrap; }
+    .topbar[data-theme] :is(button,.brand) { min-width: 44px; min-height: 44px; }
+    .topbar[data-theme] .brand { justify-content: center; }
+    .topbar[data-theme] .project-title, .topbar[data-theme] .tool-group kbd { display: none; }
+    .topbar[data-theme] .tool-group button { gap: 0; }
+    .sim-current { margin-right: auto; font-size: 14px; }
+    .sim-bottom {
+      position: fixed;
+      z-index: var(--sim-z-sticky);
+      inset: auto 0 0;
+      display: flex;
+      align-items: center;
+      background: var(--sim-color-bg-surface);
+      border-top: 1px solid var(--sim-color-border-default);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
+    .sim-bottom .workspace-tabs { flex: 2; gap: 4px; }
+    .sim-bottom button { flex: 1 1 0; padding: 0; min-height: 47px; }
+    .sim-bottom .sim-rulesets { border: 0; background: transparent; color: var(--sim-color-tag-text); }
+    .sim-drawer { width: 100%; }
+    .sim-drawer header { gap: 6px; padding-inline: 10px; }
+    .sim-drawer h2 { font-size: 16px; }
+    .sim-workspace { display: flex; flex-direction: column; overflow: auto; scroll-padding-bottom: 100px; }
+    .sim-workspace > * { flex-shrink: 0; }
+    .sim-preview { order: -1; height: clamp(245px, 36dvh, 360px); padding: 12px; gap: 8px; }
+    .sim-preview header { gap: 6px; }
+    .sim-preview h2 { font-size: 14px; }
+    .sim-empty { padding: 8px; }
+    .sim-empty h2 { margin: 4px 0; }
+    .sim-empty p { font-size: 14px; }
+    .sim-rail { overflow: visible; border: 0; }
+    .sim-workspace button { min-height: var(--sim-size-touch-min); }
+    .sim-run { position: sticky; bottom: 0; z-index: var(--sim-z-sticky); padding: 8px 16px; }
+  }
+}

@@ -1,7 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { writeFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { openLoad } from './panels';
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
@@ -45,41 +44,13 @@ test('axe on Board with its drawer', async ({ page }) => {
   }
 });
 
-test('axe on Library with a new stat and the discard dialog', async ({ page }) => {
-  await page.goto('/#library');
-  await button(page, 'New stat').click();
-  await expect(button(page, 'Save stat')).toBeVisible();
-  await audit(page, 'library');
-  const name = page.getByRole('textbox', { name: 'Stat name', exact: true });
-  await name.fill('');
-  await expect(name).toHaveAttribute('aria-invalid', 'true');
-  await audit(page, 'library-error');
-  await page.keyboard.press('Escape');
-  const dialog = page.getByRole('dialog', { name: /Save changes/ });
-  await expect(dialog).toBeVisible();
-  await audit(page, 'discard');
-  const discard = dialog.getByRole('button', { name: 'Discard', exact: true });
-  await expect.poll(() => solidContrast(discard)).toBeGreaterThanOrEqual(4.5);
-});
-
-test('axe on Mechanics with definition and live result', async ({ page }) => {
-  await page.goto('/#mechanics');
-  await button(page, 'New mechanic').click();
-  await expect(page.getByRole('region', { name: 'Live result' })).toBeVisible();
-  await audit(page, 'mechanics');
-});
-
-test('axe on Battle home, Teams and the live HUD', async ({ page }) => {
-  await page.goto('/#battle');
-  await expect(page.getByRole('button', { name: /^New battle/ })).toBeVisible();
-  await audit(page, 'battle-home');
-  await page.getByRole('button', { name: /^New battle/ }).click();
-  await expect(page.getByRole('navigation', { name: 'Setup steps' })).toBeVisible();
-  await audit(page, 'battle-teams');
-  await openLoad(page, 'demos');
-  await button(page, 'Run demo battle').click();
-  await expect(button(page, 'End turn')).toBeVisible();
-  await audit(page, 'battle-live');
+test('axe on Simulate with the saved boards list open', async ({ page }) => {
+  await page.goto('/#board');
+  await button(page, 'Save board').click();
+  await page.getByRole('tab', { name: 'Simulate' }).click();
+  await page.getByRole('button', { name: /^Saved board:/ }).click();
+  await expect(page.getByRole('listbox')).toBeVisible();
+  await audit(page, 'simulate-boards');
 });
 
 test.describe('fresh browser accessibility', () => {
