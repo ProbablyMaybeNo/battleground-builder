@@ -152,7 +152,6 @@ function Workspace() {
     setFailure('');
     setProgress({ done: 0, total });
     setStatus(`Running 0 of ${total} simulations.`);
-    let milestone = 0;
     try {
       // Give the browser a paint even when all ten runs fit in one batch.
       await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
@@ -160,9 +159,7 @@ function Workspace() {
       const result = await runSimulation({ board: selected.board, setup: { ...setup, boardRef }, mechanics, seed: 42 }, {
         signal: abort.signal, keepPartial: true, onProgress(done) {
           setProgress({ done, total });
-          const tenth = Math.floor(done * 10 / total);
-          if (tenth > milestone && done < total) {
-            milestone = tenth;
+          if (done > 0 && done < total) {
             setStatus(`Running ${done} of ${total} simulations.`);
           }
         },

@@ -48,7 +48,23 @@ function callout(variants: VariantResult[]) {
   return `Variant ${best.id} passed the full sequence ${((best.passRate - worst.passRate) * 100).toFixed(1)} percentage points more often than ${worst.id}.`;
 }
 
-const yieldTurn = () => new Promise<void>(resolve => setTimeout(resolve, 0));
+function yieldTurn() {
+  return new Promise<void>(resolve => {
+    // Use the browser task queue to avoid nested timer delays. Node's worker
+    // channels can overtake cancellation timers queued by onProgress.
+    if (typeof self === 'undefined' || typeof self.MessageChannel === 'undefined') {
+      setTimeout(resolve, 0);
+      return;
+    }
+    const { port1, port2 } = new self.MessageChannel();
+    port1.onmessage = () => {
+      port1.close();
+      port2.close();
+      resolve();
+    };
+    port2.postMessage(0);
+  });
+}
 
 export async function runSimulation({ board, setup, mechanics, seed }: Config, { signal, onProgress, keepPartial }: Options = {}): Promise<SimulationResult> {
   signal?.throwIfAborted();
