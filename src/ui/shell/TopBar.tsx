@@ -42,14 +42,16 @@ function BoardTools() {
 export default function TopBar({ welcome, onNavigate }: { welcome: boolean; onNavigate: () => void }) {
   const workspace = useEditor(s => s.workspace), helpOpen = useEditor(s => s.helpOpen);
   const navigate = (id: typeof workspace) => { onNavigate(); goToWorkspace(id); };
-  const { dialog, running } = useRulesetsDrawer();
-  const [mobile, setMobile] = useState(() => matchMedia('(max-width: 768px)').matches);
+  const { dialog, running, setBoardSlot } = useRulesetsDrawer();
+  const breakpoint = workspace === 'simulate' ? '(max-width: 1023px)' : '(max-width: 768px)';
+  const [mobile, setMobile] = useState(() => matchMedia(breakpoint).matches);
   useEffect(() => {
-    const query = matchMedia('(max-width: 768px)');
+    const query = matchMedia(breakpoint);
     const update = () => setMobile(query.matches);
+    update();
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
-  }, []);
+  }, [breakpoint]);
   const navigation = <>
     <div className="workspace-tabs" role="tablist" aria-label="Workspaces" onKeyDown={tabListKeys}>
       {WORKSPACES.map(id => <Tab key={id} data-workspace-tab={id} selected={workspace === id} hotkey={workspaceHotkey[id]} title={`${workspaceNames[id]} (Ctrl+${workspaceHotkey[id]})`} onClick={() => navigate(id)}>{workspaceNames[id]}</Tab>)}
@@ -63,6 +65,7 @@ export default function TopBar({ welcome, onNavigate }: { welcome: boolean; onNa
   <header className="topbar" data-theme="simulate-v2">
     <a className="brand" href="#board" aria-label="Battleground Builder home" onClick={event => { event.preventDefault(); navigate('board'); }}><span className="sim-logo">BB</span><div>battleground</div></a>
     {mobile ? <strong className="sim-current">{workspaceNames[workspace]}</strong> : navigation}
+    {mobile && workspace === 'simulate' && !welcome && <div className="sim-board-slot" ref={setBoardSlot}/>}
     <div className="topbar-space">{workspace === 'board' && !welcome && <BoardTools />}</div>
     <GuestChip />
     <Button variant="tertiary" className="help-button" aria-label="Help" title="Help and field guide" aria-expanded={helpOpen} aria-controls="workspace-panel-help" onClick={() => useEditor.getState().setHelpOpen(!helpOpen)}><CircleHelp size={20} aria-hidden="true" /></Button>

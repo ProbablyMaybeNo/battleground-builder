@@ -164,6 +164,9 @@
 .sim-drawer .sim-delete { border-color: var(--sim-color-danger-text); color: var(--sim-color-danger-text); }
 .sim-drawer .sim-undo { position: sticky; bottom: 0; z-index: var(--sim-z-toast); }
 .sim-drawer-body:has(.sim-undo) { scroll-padding-bottom: 90px; }
+.sim-number-error { display: none; }
+.sim-drawer input:user-invalid { border-color: var(--sim-color-danger-text); }
+.sim-drawer input:user-invalid + .sim-number-error { display: block; text-transform: none; color: var(--sim-color-danger-text); }
 .sim-drawer p[role=alert] { color: var(--sim-color-danger-text); }
 .sim-sequence ol { padding: 0; margin: 0; }
 .sim-sequence li {
@@ -176,12 +179,12 @@
   margin-block: var(--sim-space-2);
   scroll-margin-block: var(--sim-space-4);
 }
-@media (min-width: 769px) {
+@media (min-width: 1024px) {
   .sim-drawer { --control: var(--sim-space-8); }
   .sim-drawer :is(form, .sim-card) { gap: var(--gap); }
   .sim-drawer .sim-mod-editor { padding: var(--gap); }
 }
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .sim-drawer { --control: var(--sim-size-touch-min); }
   .sim-drawer :is(input,select) { font-size: var(--sim-font-size-md); }
 }

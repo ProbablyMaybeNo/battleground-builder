@@ -35,8 +35,13 @@ function PreviewNavigation({ board }: { board: Board }) {
     const span = Math.max(board.width, board.depth);
     const height = Math.max(0, ...board.structures.map(s => elevation(board, s) + s.height));
     orbit.target.set(board.width / 2, 0, board.depth / 2);
-    camera.position.copy(orbit.target).add(new THREE.Vector3(1, 1, 1).multiplyScalar(span + height));
-    camera.zoom = Math.min(size.width / (span * 1.6), size.height / (span * 1.25 + Math.max(0, height - span * .4) * 2.4));
+    // Keep opposing edges left and right, with room above the board for raised terrain.
+    const pitch = Math.PI / 5;
+    const rise = height * Math.cos(pitch);
+    orbit.target.y = height / 2;
+    camera.position.copy(orbit.target).add(new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).multiplyScalar(span + height));
+    camera.zoom = Math.min((size.width - 40) / board.width, (size.height - 32) / (board.depth * Math.sin(pitch) + rise));
+    camera.zoom = Math.max(.1, camera.zoom);
     camera.updateProjectionMatrix();
     orbit.update();
     invalidate();

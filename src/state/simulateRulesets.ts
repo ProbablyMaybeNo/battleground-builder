@@ -5,6 +5,7 @@ import { activeSteps, restoreSpread } from '../simulation/simulateV2/variants';
 import { validBoardRef, validResult, validMechanic, validRulesets, validUnit } from '../simulation/simulateV2/validate';
 
 export const RULESETS_KEY = 'bgb.simulate.rulesets.v1';
+export const SNAPSHOTS_KEY = 'bgb.simulate.snapshots.v1';
 export const RESULTS_KEY = 'bgb.simulate.results.v1';
 export const SETUP_KEY = 'bgb.simulate.setup.v1';
 
@@ -90,6 +91,9 @@ interface Snapshot {
 interface RulesetsState extends Snapshot {
   storageOk: boolean;
   last: SimulationRunResult | null;
+  partial: SimulationRunResult | null;
+  snapshotCount: number;
+  saveSnapshot(result: SimulationRunResult): boolean;
   resultSaved: boolean;
   saveResult(result: SimulationResult): void;
   updateSetup(patch: Partial<Pick<SequenceSetup, 'sequence' | 'boardRef' | 'runsPerVariant' | 'spread'>>): void;
@@ -117,8 +121,14 @@ export function createRulesetsStore(userId?: string) {
   const suffix = userId ? '.' + userId : '';
   const rulesKey = RULESETS_KEY + suffix, setupKey = SETUP_KEY + suffix;
   const resultsKey = RESULTS_KEY + suffix;
-  const results = read(resultsKey) as { last?: unknown; snapshots?: unknown[] } | null;
+  const snapshotsKey = SNAPSHOTS_KEY + suffix;
+  function readSnapshots() {
+    const saved = read(snapshotsKey);
+    return Array.isArray(saved) ? saved.filter(validResult) : [];
+  }
+  const results = read(resultsKey) as { last?: unknown; partial?: unknown; snapshots?: unknown[] } | null;
   const last = validResult(results?.last) ? results.last : null;
+  const partial = validResult(results?.partial) && results.partial.partial ? results.partial : null;
   const saved = read(rulesKey);
   const rulesets = validRulesets(saved) ? saved : [starter()];
   const storageOk = rulesets === saved || write(rulesKey, rulesets);
@@ -145,11 +155,20 @@ export function createRulesetsStore(userId?: string) {
       commit({ rulesets: next, active: updated, setup: reconcile(next, setup) }, deletedName);
     }
     return {
-      rulesets, active, setup, storageOk, last, resultSaved: true,
+      rulesets, active, setup, storageOk, last, partial, resultSaved: true,
+      snapshotCount: readSnapshots().length,
+      saveSnapshot(result) {
+        const snapshots = [...readSnapshots(), { ...result, savedAt: new Date().toISOString() }];
+        if (!write(snapshotsKey, snapshots)) return false;
+        set({ snapshotCount: snapshots.length });
+        return true;
+      },
       saveResult(result) {
-        const last = { ...result, id: uid(), completedAt: new Date().toISOString() };
+        const run = { ...result, id: uid(), completedAt: new Date().toISOString() };
         const snapshots = Array.isArray(results?.snapshots) ? results.snapshots.filter(validResult) : [];
-        set({ last, resultSaved: write(resultsKey, { last, snapshots }) });
+        // A stopped run is inspectable without replacing the last complete comparison.
+        const next = result.partial ? { last: get().last, partial: run } : { last: run, partial: null };
+        set({ ...next, resultSaved: write(resultsKey, { ...next, snapshots }) });
       },
       updateSetup(patch) {
         const { rulesets, active, setup } = get();

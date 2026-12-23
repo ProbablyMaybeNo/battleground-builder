@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { emptyBoard } from '../domain/model';
 import { runSimulation } from '../simulation/simulateV2/engine';
 import type { Modifier } from '../simulation/simulateV2/types';
-import { createRulesetsStore, newMechanic, RESULTS_KEY, RULESETS_KEY, SETUP_KEY } from './simulateRulesets';
+import { createRulesetsStore, newMechanic, RESULTS_KEY, RULESETS_KEY, SETUP_KEY, SNAPSHOTS_KEY } from './simulateRulesets';
 
 const modifiers: Modifier[] = [
   { id: 'bonus', type: 'flat_bonus', value: -2, label: 'Cover', trigger: { kind: 'near_terrain', tag: 'wall', withinInches: 2 } },
@@ -171,6 +171,33 @@ describe('private rulesets', () => {
     const restored = createRulesetsStore().getState();
     expect(restored.last).toBeNull();
     expect(restored.setup).toMatchObject({ boardRef: null, runsPerVariant: 100, spread: { enabled: false } });
+  });
+
+  it('keeps partial runs separate and saves timestamped snapshots with backups and account isolation', async () => {
+    const state = createRulesetsStore().getState;
+    state().testMechanic(state().active.mechanics[0].id);
+    state().updateSetup({ boardRef: { id: 'outpost', source: 'local' } });
+    const config = { setup: state().setup, mechanics: state().active.mechanics, board: emptyBoard(), seed: 42 };
+    state().saveResult(await runSimulation(config));
+    const complete = state().last!;
+    const abort = new AbortController();
+    const partial = await runSimulation(config, { signal: abort.signal, keepPartial: true,
+      onProgress(done) { if (done) abort.abort(); } });
+    expect(partial.partial).toEqual({ completed: partial.variants[0].runs, total: 100 });
+    state().saveResult(partial);
+    const restored = createRulesetsStore().getState();
+    expect(restored.last).toEqual(complete);
+    expect(restored.partial).toEqual(state().partial);
+    expect(state().saveSnapshot(complete)).toBe(true);
+    const saved = localStorage.getItem(SNAPSHOTS_KEY)!;
+    expect(JSON.parse(saved)).toEqual([{ ...complete, savedAt: expect.any(String) }]);
+    expect(state().saveSnapshot(restored.partial!)).toBe(true);
+    expect(localStorage.getItem(SNAPSHOTS_KEY + '.previous')).toBe(saved);
+    expect(createRulesetsStore().getState().snapshotCount).toBe(2);
+    expect(createRulesetsStore('other').getState().snapshotCount).toBe(0);
+    vi.spyOn(localStorage, 'setItem').mockImplementation(() => { throw Error('quota'); });
+    expect(state().saveSnapshot(complete)).toBe(false);
+    expect(state().snapshotCount).toBe(2);
   });
 
   it('keeps comparisons attached to the surviving step and follows an empty ruleset', () => {

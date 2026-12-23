@@ -1,12 +1,12 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { Grid2X2 } from 'lucide-react';
 import { useAccountEmail } from '../../account/useAccountEmail';
-import BoardScene from '../../scene/BoardScene';
+import { createPortal } from 'react-dom';
 import { accountBoards, markerTokens, mergeBoards, readSavedBoards, type SavedBoardEntry } from '../../state/simulateBoards';
-import CanvasBoundary from '../CanvasBoundary';
+import SimulationBoard from './SimulationBoard';
 import { goToWorkspace } from '../shell/navigate';
 import { useRulesets, useRulesetsDrawer, useRulesetsStore } from './RulesetsProvider';
-import { Html, Line } from '@react-three/drei';
+import { Line } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import type { Board } from '../../domain/model';
 import { parseSimulateView } from '../../state/workspaceRouting';
@@ -17,7 +17,7 @@ import TestSequence from './TestSequence';
 import CompareVariants from './CompareVariants';
 import TestUnits from './TestUnits';
 import RunBar, { type Progress } from './RunBar';
-import ReportSummary from './ReportSummary';
+import BalanceReport from './BalanceReport';
 import BoardDropdown from './BoardDropdown';
 
 function useBoards() {
@@ -61,11 +61,6 @@ function SightLines({ board, units }: { board: Board; units: ReplayUnit[] }) {
 const Preview = memo(function Preview({ selected, units }: { selected?: SavedBoardEntry; units: ReplayUnit[] }) {
   const board = selected?.board;
   const tokens = useMemo(() => board ? markerTokens(board) : [], [board]);
-  const preview = useMemo(() => {
-    if (!board) return;
-    const symbols = new Map(tokens.map(token => [token.id, token.symbol]));
-    return { ...board, markers: board.markers.map(m => symbols.has(m.id) ? { ...m, symbol: symbols.get(m.id) } : m) };
-  }, [board, tokens]);
   return <section className="sim-preview" aria-label="Board preview">
     <header>
       <h2 title={board?.name}>{board ? board.name + ' — Preview' : 'Board preview'}</h2>
@@ -79,15 +74,9 @@ const Preview = memo(function Preview({ selected, units }: { selected?: SavedBoa
       </div>}
     </header>
     <div className="sim-viewport">
-      {preview ? <CanvasBoundary><BoardScene previewBoard={preview} readOnly>
-        <SightLines board={preview} units={units}/>
-        {units.map(u => <Html key={u.id} position={[u.x, .3, u.y]} center zIndexRange={[4, 3]} style={{ pointerEvents: 'none' }}>
-          <div className="sim-position" data-team={u.team}>
-            {u.number === 1 && <span>SPAWN {u.team}</span>}
-            <b aria-label={'Team ' + u.team + ' unit ' + u.number}>{u.number}</b>
-          </div>
-        </Html>)}
-      </BoardScene></CanvasBoundary> :
+      {board ? <SimulationBoard board={board} units={units}>
+        <SightLines board={board} units={units}/>
+      </SimulationBoard> :
         <div className="sim-empty"><Grid2X2 size={44} strokeWidth={1.3}/>
           <h2>Preview your board here</h2>
           <p>Save a board in Board Builder to see its terrain and markers.</p>
@@ -98,8 +87,11 @@ const Preview = memo(function Preview({ selected, units }: { selected?: SavedBoa
 
 function Workspace() {
   const { entries, loading, error } = useBoards();
-  const { setup, updateSetup, rulesets, saveResult } = useRulesets();
-  const { setRunning } = useRulesetsDrawer();
+  const { setup, updateSetup, rulesets, saveResult, last, partial } = useRulesets();
+  const result = partial ?? last;
+  const focusCompare = useRef(false);
+  const workspace = useRef<HTMLDivElement>(null);
+  const { setRunning, boardSlot } = useRulesetsDrawer();
   const [view, setView] = useState(() => parseSimulateView(location.hash));
   const [progress, setProgress] = useState<Progress>();
   const [status, setStatus] = useState('');
@@ -115,6 +107,7 @@ function Workspace() {
   useEffect(() => {
     function follow() {
       controller.current?.abort();
+      setFailure('');
       setView(parseSimulateView(location.hash));
     }
     window.addEventListener('hashchange', follow);
@@ -130,6 +123,20 @@ function Workspace() {
     if (ref) setStatus('Saved board unavailable. Selected ' + selected.name + '.');
     updateSetup({ boardRef: { id: selected.id, source: selected.source } });
   }, [selected, ref, progress, loading, error, updateSetup]);
+
+  useEffect(() => {
+    if (view === 'setup' && focusCompare.current) {
+      focusCompare.current = false;
+      const section = workspace.current?.querySelector<HTMLElement>('.sim-compare');
+      section?.focus();
+      section?.scrollIntoView({ block: 'center' });
+    }
+  }, [view]);
+
+  function edit(compare = false) {
+    focusCompare.current = compare;
+    location.hash = 'simulate';
+  }
 
   const hint = !selected ? 'Select a saved board to run.' : !setup.sequence.length ? 'Add a step to run.'
     : deployment.hint ?? (!['A', 'B'].every(team => setup.testUnits.some(u => u.team === team))
@@ -151,7 +158,7 @@ function Workspace() {
       await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       const boardRef = { id: selected.id, source: selected.source };
       const result = await runSimulation({ board: selected.board, setup: { ...setup, boardRef }, mechanics, seed: 42 }, {
-        signal: abort.signal, onProgress(done) {
+        signal: abort.signal, keepPartial: true, onProgress(done) {
           setProgress({ done, total });
           const tenth = Math.floor(done * 10 / total);
           if (tenth > milestone && done < total) {
@@ -160,6 +167,7 @@ function Workspace() {
           }
         },
       });
+      if (abort.signal.reason === 'cancel' && result.partial) saveResult(result);
       abort.signal.throwIfAborted();
       saveResult(result);
       setStatus(`Simulation complete. ${total} runs.`);
@@ -177,38 +185,58 @@ function Workspace() {
     }
   }
 
-  return <div className="sim-workspace" data-theme="simulate-v2">
+  const cancel = () => controller.current?.abort('cancel');
+  const dropdown = selected && <BoardDropdown entries={entries} selected={selected}
+    onSelect={({ id, source }) => {
+      updateSetup({ boardRef: { id, source } });
+      if (view === 'report') edit();
+    }}/>;
+  return <div className="sim-workspace" ref={workspace} data-theme="simulate-v2">
+    {boardSlot && <>
+      {createPortal(<fieldset disabled={!!progress}>{dropdown ?? <button onClick={() => goToWorkspace('board', true)}>
+        {loading ? 'Loading…' : 'Open Board'}</button>}</fieldset>, boardSlot)}
+      <nav className="sim-switcher" aria-label="Simulation views">
+        <button disabled={!!progress} aria-pressed={view === 'setup'} onClick={() => edit()}>Setup</button>
+        <button disabled={!!progress} aria-pressed={view === 'report'} onClick={() => { location.hash = 'simulate/report'; }}>Report</button>
+      </nav>
+    </>}
     <div className="sim-live" aria-live="polite" aria-atomic="true">{status}</div>
-    {view === 'report' ? <ReportSummary/> : <>
-      <aside className="sim-rail" aria-labelledby="sim-title">
-        <fieldset disabled={!!progress}>
-          <header><h1 id="sim-title">Simulation setup</h1><span>Step 1–5</span></header>
-          <section>
-            <h2>1 · Board</h2>
-            {selected ? <BoardDropdown entries={entries} selected={selected}
-              onSelect={({ id, source }) => updateSetup({ boardRef: { id, source } })}/> :
-              loading ? <p role="status">Loading saved boards…</p> :
-              <div className="sim-board-empty">
-                <p>No saved boards yet</p>
-                <button onClick={() => goToWorkspace('board', true)}>Open Board Builder</button>
-              </div>}
-            {error && <p role="status">Account boards couldn’t be loaded.</p>}
-          </section>
-          <section>
-            <h2>2 · Mode</h2>
-            <div className="sim-mode" role="group" aria-label="Mode">
-              <button aria-pressed="true">Mechanic Test</button>
-              <button disabled aria-disabled="true">Full Skirmish <span className="sim-tag">Phase 2</span></button>
-            </div>
-          </section>
-          <TestSequence/>
-          <CompareVariants/>
-          <TestUnits/>
-        </fieldset>
-      </aside>
-      <Preview selected={selected} units={deployment.units}/>
-      <RunBar hint={hint} progress={progress} run={run} cancel={() => controller.current?.abort()}/>
-      {failure && <p className="sim-failure" role="alert">{failure}</p>}
+    {view === 'report' ? result
+      ? <BalanceReport key={result.id} {...{ result, entries, progress, hint, failure, edit, run, cancel }}/>
+      : <section className="report-empty">
+        <h1>Balance Report</h1><p>Run a Mechanic Test to see the results here.</p>
+        <button onClick={() => edit()}>Open Setup</button>
+      </section>
+      : <>
+      <div className="sim-setup-content">
+        <aside className="sim-rail" aria-labelledby="sim-title">
+          <fieldset disabled={!!progress}>
+            <header><h1 id="sim-title">Simulation setup</h1><span>Step 1–5</span></header>
+            {(!boardSlot || !selected || error) && <section>
+              <h2>1 · Board</h2>
+              {selected ? !boardSlot && dropdown :
+                loading ? <p role="status">Loading saved boards…</p> :
+                <div className="sim-board-empty">
+                  <p>No saved boards yet</p>
+                  <button onClick={() => goToWorkspace('board', true)}>Open Board Builder</button>
+                </div>}
+              {error && <p role="status">Account boards couldn’t be loaded.</p>}
+            </section>}
+            <section>
+              <h2>2 · Mode</h2>
+              <div className="sim-mode" role="group" aria-label="Mode">
+                <button aria-pressed="true">Mechanic Test</button>
+                <button disabled aria-disabled="true">Full Skirmish <span className="sim-tag">Phase 2</span></button>
+              </div>
+            </section>
+            <TestSequence/>
+            <CompareVariants/>
+            <TestUnits/>
+          </fieldset>
+        </aside>
+        <Preview selected={selected} units={deployment.units}/>
+      </div>
+      <RunBar {...{ hint, progress, run, cancel, failure }} partial={partial?.partial}/>
     </>}
   </div>;
 }
