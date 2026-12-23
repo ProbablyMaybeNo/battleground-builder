@@ -1,7 +1,7 @@
 /*
- * Battleground Builder - Simulate v2 design tokens (muted Nord).
+ * Battleground Builder - Simulate v2 design tokens (near-black surfaces, Nord accents).
  * Source: Figma "Battleground Builder - Simulate v2" https://www.figma.com/design/sAvvP0nEMQLsSnBOO2AD1z
- * Palette verified in simulate-v2-flows-wireframes.md, Revision 4 (2026-12-22).
+ * Original palette verified in simulate-v2-flows-wireframes.md, Revision 4 (2026-12-22).
  * Scope: Simulate v2 chrome only. Does NOT replace tokens-build.css (Board Builder build palette).
  * Components read ONLY these semantic tokens. 1:1 key parity with tokens-simulate-v2.json.
  */
@@ -11,16 +11,16 @@
 
 
   /* color */
-  --sim-color-bg-app: #2E3440;  /* App background; also text/icon on accent & team fills (bg/app) */
-  --sim-color-bg-sunken: #292E39;  /* Board surround, wells, sticky bars (bg/sunken) */
-  --sim-color-bg-surface: #3B4252;  /* Panels, setup rail, top bar, report pane (bg/surface) */
-  --sim-color-bg-raised: #434C5E;  /* Cards, inputs, chips, inactive pills (bg/raised) */
-  --sim-color-bg-hover: #4C566A;  /* Hover fill for rows and inactive controls */
-  --sim-color-bg-scrim: rgba(41, 46, 57, 0.72);  /* Dim layer behind the Rulesets drawer (sunken @ 72%) */
-  --sim-color-border-subtle: #4C566A;  /* Hairlines, dividers, board grid (decorative) */
-  --sim-color-border-default: #4C566A;  /* Card and panel borders (decorative) */
+  --sim-color-bg-app: #000000;  /* Workspace frame and mobile rail (bg/app) */
+  --sim-color-bg-sunken: #06080A;  /* Board surround, wells, sticky bars (bg/sunken) */
+  --sim-color-bg-surface: #0A0C10;  /* Panels, setup rail, top bar, report pane (bg/surface) */
+  --sim-color-bg-raised: #151A21;  /* Cards, inputs, chips, inactive pills (bg/raised) */
+  --sim-color-bg-hover: #212832;  /* Hover fill for rows and inactive controls */
+  --sim-color-bg-scrim: rgba(0, 0, 0, 0.72);  /* Dim layer behind the Rulesets drawer (black @ 72%) */
+  --sim-color-border-subtle: #272F3B;  /* Hairlines, dividers, board grid (decorative) */
+  --sim-color-border-default: #303947;  /* Card and panel borders (decorative) */
   --sim-color-border-strong: #929CAE;  /* Control outlines, inputs, dropdown edge (>= 3:1 on app, panel and raised; #7B879C lifted 20% toward #ECEFF4) */
-  --sim-color-border-strong-decorative: #616E88;  /* Figma border/strong as drawn; below 3:1, decorative use only */
+  --sim-color-border-strong-decorative: #616E88;  /* Figma border/strong as drawn; decorative use only */
   --sim-color-text-primary: #ECEFF4;  /* Titles, body */
   --sim-color-text-secondary: #D8DEE9;  /* Secondary labels */
   --sim-color-text-muted: #B4BECF;  /* Metadata, step labels (AA-lightened from #9BA6BC) */
