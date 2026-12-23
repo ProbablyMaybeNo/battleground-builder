@@ -65,13 +65,14 @@ function Modifiers({ modifiers, change, editing, setEditing }: {
   </>;
 }
 
-export default function MechanicBuilder({ onTest, confirmDelete }: {
+export default function MechanicBuilder({ onTest, confirmDelete, startNew }: {
+  startNew?: boolean;
   onTest: (id: string) => void; confirmDelete: (name: string, remove: () => void) => void;
 }) {
   const { active, saveMechanic, deleteMechanic, storageOk } = useRulesets();
   const { mechanics } = active;
   const core = mechanics.find(m => m.isCore);
-  const [draft, setDraft] = useState<Mechanic>();
+  const [draft, setDraft] = useState<Mechanic | undefined>(() => startNew ? newMechanic(active) : undefined);
   const [editing, setEditing] = useState<Modifier | 'new'>();
   const [saved, setSaved] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);

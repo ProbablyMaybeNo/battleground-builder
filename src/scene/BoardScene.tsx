@@ -23,7 +23,7 @@ import { buildingPresetRectAt, createBuildingPresetPlan, getBuildingPreset, type
 interface Preview { rotation?:Board; rotationTurns?:number; rotationError?:string|null; rect?: Rect; building?: ReturnType<typeof createBuildingPresetPlan>; offset?: [number,number]; invalid?: boolean; marquee?: { x: number; y: number; w: number; h: number }; marqueeIds?: string[]; element?: ReturnType<typeof snapElement> }
 interface Drag { pointerId: number; button: number; revision: number; kind: 'rotate' | 'pick' | 'build' | 'move' | 'marquee' | 'place' | 'element'; start: THREE.Vector3; screen: { x: number; y: number }; last: THREE.Vector3; hit: string | null; moved: boolean; shift: boolean; selected: string[] }
 const plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
-interface SceneProps { previewBoard?: Board; readOnly?: boolean }
+interface SceneProps { previewBoard?: Board; readOnly?: boolean; children?: React.ReactNode }
 const noSelection: string[] = [];
 
 function PreviewNavigation({ board }: { board: Board }) {
@@ -46,7 +46,7 @@ function PreviewNavigation({ board }: { board: Board }) {
     touches={{ ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN }}/>;
 }
 
-function Scene({bridge, previewBoard, readOnly}:{bridge:NavigationBridge} & SceneProps) {
+function Scene({bridge, previewBoard, readOnly, children}:{bridge:NavigationBridge} & SceneProps) {
   const battleActive=useBattle(s=>s.active);
   const battleSetup=useBattle(s=>!readOnly&&s.active?s.setup:null),battleSelected=useBattle(s=>s.selectedId);
   const terrainStates=battleSetup?.spatial?.states??{};
@@ -277,7 +277,7 @@ function Scene({bridge, previewBoard, readOnly}:{bridge:NavigationBridge} & Scen
     {hover&&!selected.includes(hover.id)&&!drag.current&&mode!=='element'&&<Html fullscreen calculatePosition={(_o,_c,v)=>[v.width/2,v.height/2]} style={{pointerEvents:'none'}} zIndexRange={[3,0]}><div className="scene-label hover-label" style={{position:'absolute',left:Math.min(hover.x+18,size.width-230),top:Math.max(0,hover.y-65)}}>{board.structures.find(s=>s.id===hover.id)?.name}<span>{(()=>{const s=board.structures.find(s=>s.id===hover.id);if(!s)return '';const b=bounds(s);return `${b.w} × ${b.d}″ · ${s.height}″ H`;})()}</span></div></Html>}
     {preview.rotation&&<Html fullscreen calculatePosition={(_o,_c,v)=>[v.width/2,v.height/2]} zIndexRange={[5,0]} style={{pointerEvents:'none'}}><div className={`dimension-label ${preview.invalid?'invalid':''}`} role="status" style={{position:'absolute',left:'50%',top:36,transform:'translateX(-50%)'}}>Rotate {(preview.rotationTurns??0)*90}°<span>{preview.rotationError??'RELEASE TO ROTATE · ESC TO CANCEL'}</span></div></Html>}
     {!readOnly&&!battleActive&&!preview.rotation&&<SelectionGuides/>}
-    {!readOnly&&<DeploymentLayer/>}
+    {readOnly ? children : <DeploymentLayer/>}
     <Phosphor/>
     {readOnly ? <PreviewNavigation board={board}/> : <>
     <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={false} minZoom={.1} maxZoom={100} maxPolarAngle={Math.PI} minPolarAngle={0} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
@@ -286,10 +286,10 @@ function Scene({bridge, previewBoard, readOnly}:{bridge:NavigationBridge} & Scen
     </>}
   </>;
 }
-export default function BoardScene({previewBoard, readOnly = false}: SceneProps) {
+export default function BoardScene({previewBoard, readOnly = false, children}: SceneProps) {
   const preview = readOnly || !!previewBoard;
   const bridge=useMemo<NavigationBridge>(()=>({}),[]);
-  return <div className="board-canvas" data-testid={preview ? 'board-preview' : 'board-canvas'} role="region" aria-label={preview ? 'Read-only board preview' : '3D board workspace'} tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge} previewBoard={previewBoard} readOnly={preview}/></Canvas>{!preview&&<OrientationCube bridge={bridge}/>}</div>;
+  return <div className="board-canvas" data-testid={preview ? 'board-preview' : 'board-canvas'} role="region" aria-label={preview ? 'Read-only board preview' : '3D board workspace'} tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge} previewBoard={previewBoard} readOnly={preview}>{children}</Scene></Canvas>{!preview&&<OrientationCube bridge={bridge}/>}</div>;
 }
 // Kept outside the render model: diagnostics can query the editor data without inspecting meshes.
 export type { Structure };

@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { emptyBoard } from '../domain/model';
+import { runSimulation } from '../simulation/simulateV2/engine';
 import type { Modifier } from '../simulation/simulateV2/types';
-import { createRulesetsStore, newMechanic, RULESETS_KEY, SETUP_KEY } from './simulateRulesets';
+import { createRulesetsStore, newMechanic, RESULTS_KEY, RULESETS_KEY, SETUP_KEY } from './simulateRulesets';
 
 const modifiers: Modifier[] = [
   { id: 'bonus', type: 'flat_bonus', value: -2, label: 'Cover', trigger: { kind: 'near_terrain', tag: 'wall', withinInches: 2 } },
@@ -146,6 +148,46 @@ describe('private rulesets', () => {
       localStorage.setItem(RULESETS_KEY, JSON.stringify([{ ...active, mechanics }]));
       expect(createRulesetsStore().getState().active.id).not.toBe(active.id);
     }
+  });
+
+  it('persists the selection, backs up completed reports, and ignores corrupt nested results', async () => {
+    const state = createRulesetsStore().getState;
+    const boardRef = { id: 'outpost', source: 'local' as const };
+    state().testMechanic(state().active.mechanics[0].id);
+    state().updateSetup({ boardRef, runsPerVariant: 10, spread: { ...state().setup.spread, enabled: true } });
+    const { setup, active } = createRulesetsStore().getState();
+    expect(setup).toEqual(state().setup);
+    const result = await runSimulation({ setup, board: emptyBoard(), seed: 42, mechanics: active.mechanics });
+    state().saveResult(result);
+    const first = localStorage.getItem(RESULTS_KEY)!;
+    expect(createRulesetsStore().getState().last).toEqual(state().last);
+    expect(createRulesetsStore('other').getState().last).toBeNull();
+    state().saveResult(result);
+    expect(localStorage.getItem(RESULTS_KEY + '.previous')).toEqual(first);
+    const corrupt = JSON.parse(first);
+    corrupt.last.variants[0].samples[0].frames[0].units = [null];
+    localStorage.setItem(RESULTS_KEY, JSON.stringify(corrupt));
+    localStorage.setItem(SETUP_KEY, JSON.stringify({ ...setup, boardRef: {}, runsPerVariant: 999, spread: { ...setup.spread, variants: [null] } }));
+    const restored = createRulesetsStore().getState();
+    expect(restored.last).toBeNull();
+    expect(restored.setup).toMatchObject({ boardRef: null, runsPerVariant: 100, spread: { enabled: false } });
+  });
+
+  it('keeps comparisons attached to the surviving step and follows an empty ruleset', () => {
+    const state = createRulesetsStore().getState;
+    state().createRuleset('New');
+    expect(state().setup.rulesetId).toBe(state().active.id);
+    const first = { ...newMechanic(state().active), name: 'First' };
+    const second = { ...first, id: 'second', name: 'Second' };
+    state().saveMechanic(first);
+    state().saveMechanic(second);
+    state().testMechanic(first.id);
+    state().testMechanic(second.id);
+    state().updateSetup({ spread: { ...state().setup.spread, enabled: true, target: { stepIndex: 1, path: 'diceCount' } } });
+    state().deleteMechanic(first.id);
+    expect(state().setup.spread).toMatchObject({ enabled: true, target: { stepIndex: 0, path: 'diceCount' } });
+    state().deleteMechanic(second.id);
+    expect(state().setup.spread.enabled).toBe(false);
   });
 
   it('degrades to memory if storage is blocked', () => {

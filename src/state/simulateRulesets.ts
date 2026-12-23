@@ -1,9 +1,11 @@
 import { createStore } from 'zustand';
 import { uid } from '../domain/model';
-import type { Mechanic, Ruleset, SequenceSetup, TestSequenceStep, UnitTemplate } from '../simulation/simulateV2/types';
-import { validMechanic, validRulesets, validUnit } from '../simulation/simulateV2/validate';
+import type { Mechanic, Ruleset, SequenceSetup, SimulationResult, SimulationRunResult, TestSequenceStep, UnitTemplate } from '../simulation/simulateV2/types';
+import { activeSteps, restoreSpread } from '../simulation/simulateV2/variants';
+import { validBoardRef, validResult, validMechanic, validRulesets, validUnit } from '../simulation/simulateV2/validate';
 
 export const RULESETS_KEY = 'bgb.simulate.rulesets.v1';
+export const RESULTS_KEY = 'bgb.simulate.results.v1';
 export const SETUP_KEY = 'bgb.simulate.setup.v1';
 
 function read(key: string): unknown {
@@ -54,10 +56,13 @@ export function newMechanic(ruleset: Ruleset): Mechanic {
 function reconcile(rulesets: Ruleset[], setup?: SequenceSetup | null): SequenceSetup {
   const ruleset = rulesets.find(r => r.id === setup?.rulesetId);
   const sequence: TestSequenceStep[] = [];
+  let spread = setup?.spread;
+  let targetIndex = -1;
   if (ruleset && Array.isArray(setup?.sequence)) {
-    for (const step of setup.sequence) {
+    for (const [index, step] of setup.sequence.entries()) {
       const mechanic = ruleset.mechanics.find(m => m.id === step?.mechanicId);
       if (!mechanic || !Array.isArray(step.activeModifierIds)) continue;
+      if (index === spread?.target?.stepIndex) targetIndex = sequence.length;
       sequence.push({
         mechanicId: mechanic.id, onPass: 'next',
         activeModifierIds: mechanic.modifiers.filter(m => step.activeModifierIds.includes(m.id)).map(m => m.id),
@@ -65,7 +70,15 @@ function reconcile(rulesets: Ruleset[], setup?: SequenceSetup | null): SequenceS
     }
     if (sequence.length) sequence[sequence.length - 1].onPass = 'stop';
   }
-  return { mode: 'mechanic_test', rulesetId: (ruleset ?? rulesets[0]).id, sequence };
+  if (spread?.target) spread = { ...spread, target: { ...spread.target, stepIndex: targetIndex } };
+  const selected = ruleset ?? rulesets[0];
+  const runs = setup?.runsPerVariant;
+  return {
+    mode: 'mechanic_test', rulesetId: selected.id, sequence, testUnits: selected.units,
+    boardRef: validBoardRef(setup?.boardRef) ? setup.boardRef : null,
+    runsPerVariant: runs === 10 || runs === 1000 ? runs : 100,
+    spread: restoreSpread(activeSteps(sequence, selected.mechanics), spread),
+  };
 }
 
 interface Snapshot {
@@ -76,6 +89,10 @@ interface Snapshot {
 
 interface RulesetsState extends Snapshot {
   storageOk: boolean;
+  last: SimulationRunResult | null;
+  resultSaved: boolean;
+  saveResult(result: SimulationResult): void;
+  updateSetup(patch: Partial<Pick<SequenceSetup, 'sequence' | 'boardRef' | 'runsPerVariant' | 'spread'>>): void;
   deleted?: { name: string; before: Snapshot };
   switchRuleset(id: string): void;
   createRuleset(name: string): void;
@@ -99,6 +116,9 @@ function upsert<T extends { id: string }>(items: T[], value: T) {
 export function createRulesetsStore(userId?: string) {
   const suffix = userId ? '.' + userId : '';
   const rulesKey = RULESETS_KEY + suffix, setupKey = SETUP_KEY + suffix;
+  const resultsKey = RESULTS_KEY + suffix;
+  const results = read(resultsKey) as { last?: unknown; snapshots?: unknown[] } | null;
+  const last = validResult(results?.last) ? results.last : null;
   const saved = read(rulesKey);
   const rulesets = validRulesets(saved) ? saved : [starter()];
   const storageOk = rulesets === saved || write(rulesKey, rulesets);
@@ -109,6 +129,10 @@ export function createRulesetsStore(userId?: string) {
   return createStore<RulesetsState>((set, get) => {
     function commit(next: Snapshot, deletedName?: string) {
       const { rulesets, active, setup, storageOk } = get();
+      // With no queued steps, the rail follows the drawer's current ruleset.
+      if (!next.setup.sequence.length && next.setup.rulesetId !== next.active.id) {
+        next = { ...next, setup: reconcile(next.rulesets, { ...next.setup, rulesetId: next.active.id }) };
+      }
       const deleted = deletedName ? { name: deletedName, before: { rulesets, active, setup } } : undefined;
       const rulesOk = (rulesets === next.rulesets && storageOk) || write(rulesKey, next.rulesets);
       const setupOk = write(setupKey, { ...next.setup, activeRulesetId: next.active.id });
@@ -121,7 +145,16 @@ export function createRulesetsStore(userId?: string) {
       commit({ rulesets: next, active: updated, setup: reconcile(next, setup) }, deletedName);
     }
     return {
-      rulesets, active, setup, storageOk,
+      rulesets, active, setup, storageOk, last, resultSaved: true,
+      saveResult(result) {
+        const last = { ...result, id: uid(), completedAt: new Date().toISOString() };
+        const snapshots = Array.isArray(results?.snapshots) ? results.snapshots.filter(validResult) : [];
+        set({ last, resultSaved: write(resultsKey, { last, snapshots }) });
+      },
+      updateSetup(patch) {
+        const { rulesets, active, setup } = get();
+        commit({ rulesets, active, setup: reconcile(rulesets, { ...setup, ...patch }) });
+      },
       switchRuleset(id) {
         const { rulesets, setup } = get();
         const active = rulesets.find(r => r.id === id);
@@ -166,7 +199,8 @@ export function createRulesetsStore(userId?: string) {
         if (!mechanic) return;
         const sequence = setup.rulesetId === active.id ? [...setup.sequence] : [];
         sequence.push({ mechanicId: id, activeModifierIds: mechanic.modifiers.map(m => m.id), onPass: 'stop' });
-        commit({ active, rulesets, setup: reconcile(rulesets, { ...setup, rulesetId: active.id, sequence }) });
+        commit({ active, rulesets, setup: reconcile(rulesets, { ...setup, rulesetId: active.id, sequence,
+          spread: active.id === setup.rulesetId ? setup.spread : { enabled: false, target: null, variants: [] } }) });
       },
       undoDelete() {
         const deleted = get().deleted;

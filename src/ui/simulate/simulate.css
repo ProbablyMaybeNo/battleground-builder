@@ -1,5 +1,6 @@
 @import './tokens-simulate-v2.css' layer(tokens);
 @import './rulesets.css' layer(simulate);
+@import './setup.css' layer(simulate);
 
 @layer simulate {
   [data-theme="simulate-v2"] {
