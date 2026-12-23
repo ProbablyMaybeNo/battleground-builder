@@ -5,6 +5,8 @@ import BoardScene from '../../scene/BoardScene';
 import { accountBoards, markerTokens, mergeBoards, readSavedBoards, type SavedBoardEntry } from '../../state/simulateBoards';
 import CanvasBoundary from '../CanvasBoundary';
 import { goToWorkspace } from '../shell/navigate';
+import { useRulesets, useRulesetsStore } from './RulesetsProvider';
+import { diceSummary } from './summaries';
 import BoardDropdown from './BoardDropdown';
 
 function useBoards() {
@@ -58,14 +60,33 @@ function Preview({ selected }: { selected?: SavedBoardEntry }) {
   </section>;
 }
 
+function TestSequence() {
+  const { rulesets, setup, storageOk } = useRulesets();
+  const ruleset = rulesets.find(r => r.id === setup.rulesetId)!;
+  return <section className="sim-sequence" aria-labelledby="sim-sequence-title">
+    <h2 id="sim-sequence-title">3 · Test Sequence</h2>
+    {!storageOk && <p role="alert">⚠ Changes will only last until reload.</p>}
+    {setup.sequence.length ? <ol>{setup.sequence.map((step, i) => {
+      const mechanic = ruleset.mechanics.find(m => m.id === step.mechanicId)!;
+      return <li key={i}>
+        <span>{i + 1}</span>
+        <div className="sim-description">
+          <strong title={mechanic.name}>{mechanic.name}</strong>
+          <small title={diceSummary(mechanic)}>{diceSummary(mechanic)}</small>
+        </div>
+      </li>;
+    })}</ol> : <div className="sim-placeholder"><ListOrdered size={20}/><p>Choose Test → in My Rulesets to add a mechanic.</p></div>}
+  </section>;
+}
+
 const placeholders = [
-  { label: 'Test Sequence', hint: 'Chain mechanics in the order they resolve.', Icon: ListOrdered },
   { label: 'Compare Variants', hint: 'Compare up to five values for one variable.', Icon: ChartColumn },
   { label: 'Test Units', hint: 'Choose units for each team.', Icon: Users },
 ];
 
 export default function SimulateWorkspace() {
   const { entries, loading, error } = useBoards();
+  const rulesets = useRulesetsStore();
   const [name, setName] = useState<string>();
   const selected = entries.find(entry => entry.name === name) ?? entries[0];
   return <div className="sim-workspace" data-theme="simulate-v2">
@@ -88,14 +109,15 @@ export default function SimulateWorkspace() {
           <button disabled aria-disabled="true">Full Skirmish <span className="sim-tag">Phase 2</span></button>
         </div>
       </section>
+      {rulesets && <TestSequence/>}
       {placeholders.map(({ label, hint, Icon }, i) => <section key={label}>
-        <h2>{i + 3} · {label}</h2>
+        <h2>{i + 4} · {label}</h2>
         <div className="sim-placeholder"><Icon size={20}/><p>{hint}</p></div>
       </section>)}
     </aside>
     <Preview selected={selected}/>
     <footer className="sim-run">
-      <p role="status">Runs will be available with test sequences.</p>
+      <p role="status">Simulation runs are coming soon.</p>
       <button disabled aria-disabled="true"><Play size={16}/> Run simulations</button>
     </footer>
   </div>;

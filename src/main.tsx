@@ -5,6 +5,7 @@ import './account/sessionBootstrap';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './ui/App';
+import { RulesetsProvider } from './ui/simulate/RulesetsProvider';
 import AccountAccess from './account/AccountAccess';
 import { accountConfigured, supabase } from './account/supabase';
 import { requiresWorkspaceAccount } from './account/accessPolicy';
@@ -44,7 +45,7 @@ function WorkspaceEntry() {
 
   if (required && authState === 'checking') return <main className="account-checking" role="status">Checking your account…</main>;
   const signedIn = authState === 'signed-in';
-  return <>{(!required || signedIn) && <App />}<AccountAccess required={required && !signedIn} /></>;
+  return <>{(!required || signedIn) && <RulesetsProvider><App /></RulesetsProvider>}<AccountAccess required={required && !signedIn} /></>;
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><WorkspaceEntry /></React.StrictMode>);

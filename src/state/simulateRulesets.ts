@@ -1,0 +1,178 @@
+import { createStore } from 'zustand';
+import { uid } from '../domain/model';
+import type { Mechanic, Ruleset, SequenceSetup, TestSequenceStep, UnitTemplate } from '../simulation/simulateV2/types';
+import { validMechanic, validRulesets, validUnit } from '../simulation/simulateV2/validate';
+
+export const RULESETS_KEY = 'bgb.simulate.rulesets.v1';
+export const SETUP_KEY = 'bgb.simulate.setup.v1';
+
+function read(key: string): unknown {
+  try { return JSON.parse(localStorage.getItem(key) ?? 'null'); }
+  catch { return null; }
+}
+
+function write(key: string, value: unknown) {
+  try {
+    const previous = localStorage.getItem(key);
+    const next = JSON.stringify(value);
+    if (previous !== next) {
+      if (previous !== null) localStorage.setItem(key + '.previous', previous);
+      localStorage.setItem(key, next);
+    }
+    return true;
+  } catch { return false; }
+}
+
+function newRuleset(name: string): Ruleset {
+  return {
+    id: uid(), name, updatedAt: new Date().toISOString(), mechanics: [], winConditions: [],
+    units: [
+      { id: uid(), name: 'Rifleman', team: 'A', count: 3, moveInches: 6, rangeInches: 18, hp: 3 },
+      { id: uid(), name: 'Breacher', team: 'B', count: 3, moveInches: 6, rangeInches: 12, hp: 3 },
+    ],
+  };
+}
+
+function starter(): Ruleset {
+  return { ...newRuleset('My Ruleset'), mechanics: [{
+    id: uid(), name: 'Attack Roll', isCore: true, diceCount: 2, diceType: 'd6', rollMode: 'sum',
+    target: { kind: 'gte', value: 7 }, modifiers: [],
+  }] };
+}
+
+export function newMechanic(ruleset: Ruleset): Mechanic {
+  const core = ruleset.mechanics.find(m => m.isCore);
+  return {
+    id: uid(), name: '', isCore: !ruleset.mechanics.length,
+    diceCount: core?.diceCount ?? 1, diceType: core?.diceType ?? 'd6', rollMode: core?.rollMode ?? 'sum',
+    target: core?.target ? { ...core.target } : { kind: 'none' },
+    modifiers: core?.modifiers.map(m => ({ ...structuredClone(m), id: uid() })) ?? [],
+  };
+}
+
+// A sequence belongs to one ruleset. Drop stale references and repair the last link after deletions.
+function reconcile(rulesets: Ruleset[], setup?: SequenceSetup | null): SequenceSetup {
+  const ruleset = rulesets.find(r => r.id === setup?.rulesetId);
+  const sequence: TestSequenceStep[] = [];
+  if (ruleset && Array.isArray(setup?.sequence)) {
+    for (const step of setup.sequence) {
+      const mechanic = ruleset.mechanics.find(m => m.id === step?.mechanicId);
+      if (!mechanic || !Array.isArray(step.activeModifierIds)) continue;
+      sequence.push({
+        mechanicId: mechanic.id, onPass: 'next',
+        activeModifierIds: mechanic.modifiers.filter(m => step.activeModifierIds.includes(m.id)).map(m => m.id),
+      });
+    }
+    if (sequence.length) sequence[sequence.length - 1].onPass = 'stop';
+  }
+  return { mode: 'mechanic_test', rulesetId: (ruleset ?? rulesets[0]).id, sequence };
+}
+
+interface Snapshot {
+  rulesets: Ruleset[];
+  active: Ruleset;
+  setup: SequenceSetup;
+}
+
+interface RulesetsState extends Snapshot {
+  storageOk: boolean;
+  deleted?: { name: string; before: Snapshot };
+  switchRuleset(id: string): void;
+  createRuleset(name: string): void;
+  renameRuleset(name: string): void;
+  deleteRuleset(): void;
+  saveMechanic(mechanic: Mechanic): void;
+  deleteMechanic(id: string): void;
+  saveUnit(unit: UnitTemplate): void;
+  deleteUnit(id: string): void;
+  testMechanic(id: string): void;
+  undoDelete(): void;
+  dismissUndo(): void;
+}
+
+function upsert<T extends { id: string }>(items: T[], value: T) {
+  return items.some(item => item.id === value.id)
+    ? items.map(item => item.id === value.id ? value : item) : [...items, value];
+}
+
+// Guests use the browser profile. Signed-in users get separate local copies, including backups.
+export function createRulesetsStore(userId?: string) {
+  const suffix = userId ? '.' + userId : '';
+  const rulesKey = RULESETS_KEY + suffix, setupKey = SETUP_KEY + suffix;
+  const saved = read(rulesKey);
+  const rulesets = validRulesets(saved) ? saved : [starter()];
+  const storageOk = rulesets === saved || write(rulesKey, rulesets);
+  const selection = read(setupKey) as (SequenceSetup & { activeRulesetId?: string }) | null;
+  const setup = reconcile(rulesets, selection);
+  const active = rulesets.find(r => r.id === (selection?.activeRulesetId ?? setup.rulesetId)) ?? rulesets[0];
+
+  return createStore<RulesetsState>((set, get) => {
+    function commit(next: Snapshot, deletedName?: string) {
+      const { rulesets, active, setup, storageOk } = get();
+      const deleted = deletedName ? { name: deletedName, before: { rulesets, active, setup } } : undefined;
+      const rulesOk = (rulesets === next.rulesets && storageOk) || write(rulesKey, next.rulesets);
+      const setupOk = write(setupKey, { ...next.setup, activeRulesetId: next.active.id });
+      set({ ...next, deleted, storageOk: rulesOk && setupOk });
+    }
+    function update(patch: Partial<Pick<Ruleset, 'name' | 'mechanics' | 'units'>>, deletedName?: string) {
+      const { rulesets, active, setup } = get();
+      const updated = { ...active, ...patch, updatedAt: new Date().toISOString() };
+      const next = upsert(rulesets, updated);
+      commit({ rulesets: next, active: updated, setup: reconcile(next, setup) }, deletedName);
+    }
+    return {
+      rulesets, active, setup, storageOk,
+      switchRuleset(id) {
+        const { rulesets, setup } = get();
+        const active = rulesets.find(r => r.id === id);
+        if (active) commit({ rulesets, active, setup });
+      },
+      createRuleset(name) {
+        if (!name.trim()) return;
+        const active = newRuleset(name.trim());
+        commit({ rulesets: [...get().rulesets, active], active, setup: get().setup });
+      },
+      renameRuleset(name) {
+        if (name.trim()) update({ name: name.trim() });
+      },
+      deleteRuleset() {
+        const { active, rulesets, setup } = get();
+        const next = rulesets.filter(r => r !== active);
+        if (!next.length) next.push(starter());
+        commit({ rulesets: next, active: next[0], setup: reconcile(next, setup) }, active.name);
+      },
+      saveMechanic(mechanic) {
+        if (!validMechanic(mechanic)) return;
+        const mechanics = upsert(get().active.mechanics, { ...mechanic, name: mechanic.name.trim() });
+        update({ mechanics: mechanics.map(m =>
+          mechanic.isCore && m.id !== mechanic.id && m.isCore ? { ...m, isCore: false } : m) });
+      },
+      deleteMechanic(id) {
+        const { mechanics } = get().active;
+        const removed = mechanics.find(m => m.id === id);
+        if (removed) update({ mechanics: mechanics.filter(m => m !== removed) }, removed.name);
+      },
+      saveUnit(unit) {
+        if (validUnit(unit)) update({ units: upsert(get().active.units, { ...unit, name: unit.name.trim() }) });
+      },
+      deleteUnit(id) {
+        const { units } = get().active;
+        const removed = units.find(u => u.id === id);
+        if (removed) update({ units: units.filter(u => u !== removed) }, removed.name);
+      },
+      testMechanic(id) {
+        const { active, rulesets, setup } = get();
+        const mechanic = active.mechanics.find(m => m.id === id);
+        if (!mechanic) return;
+        const sequence = setup.rulesetId === active.id ? [...setup.sequence] : [];
+        sequence.push({ mechanicId: id, activeModifierIds: mechanic.modifiers.map(m => m.id), onPass: 'stop' });
+        commit({ active, rulesets, setup: reconcile(rulesets, { ...setup, rulesetId: active.id, sequence }) });
+      },
+      undoDelete() {
+        const deleted = get().deleted;
+        if (deleted) commit(deleted.before);
+      },
+      dismissUndo() { set({ deleted: undefined }); },
+    };
+  });
+}

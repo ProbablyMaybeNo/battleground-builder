@@ -153,10 +153,11 @@ for (const width of [1280, 390, 320]) {
     await expect(dialog).toHaveCSS('width', Math.min(width, 480) + 'px');
     await expect(dialog.getByText('Private only')).toBeVisible();
     const close = dialog.getByRole('button', { name: /Close/ });
-    for (const key of ['Tab', 'Shift+Tab']) {
-      await page.keyboard.press(key);
-      await expect(close).toBeFocused();
-    }
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(dialog.getByRole('button', { name: /New Mechanic/ })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
     await audit(page);
     await page.keyboard.press('Escape');
     await expect(rulesets(page)).toBeFocused();
