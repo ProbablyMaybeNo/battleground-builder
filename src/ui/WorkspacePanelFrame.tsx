@@ -61,7 +61,7 @@ export default function WorkspacePanelFrame({panel, title, header, children}: {
         event.preventDefault(); returnFocus();
       }
     }}>
-    <PanelHeader eyebrow="WORKSPACE" title={title} hotkey={workspaceHotkey[workspace ?? 'board']} onClose={close}/>
+    <PanelHeader eyebrow="WORKSPACE" title={title} hotkey={workspaceHotkey[workspace ? 'simulate' : 'board']} onClose={close}/>
     {header}
     {selection > 0 && workspace !== 'library' && <button className="selection-handoff action" onClick={() => {
       dismiss();

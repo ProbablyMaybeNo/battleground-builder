@@ -8,7 +8,7 @@ import { useLibraryNav } from '../../state/libraryNav';
 import { Button, Field, InlineMessage, Meter } from '../components';
 import UnitMark from './UnitMark';
 
-const openTeams = (teamId: string | null) => { useLibraryNav.getState().show('teams', teamId); useEditor.getState().setWorkspace('library'); };
+const openTeams = (teamId: string | null) => { useLibraryNav.getState().show('teams', teamId); useEditor.getState().setWorkspace('simulate'); };
 
 const rosterLine = (library: ContentDocument, team: Team) =>
   team.units.map(entry => `${entry.quantity > 1 ? `${entry.quantity} × ` : ''}${library.profiles.find(profile => profile.id === entry.profileId)?.name ?? 'Missing unit'}`).join(' · ') || 'No units yet';

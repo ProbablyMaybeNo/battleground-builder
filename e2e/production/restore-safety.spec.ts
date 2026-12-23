@@ -115,7 +115,7 @@ async function attemptRestore(page:Page,file:string){
 
 async function savedBoardName(page:Page){
  return page.evaluate(()=>{
-  const raw=localStorage.getItem('nexus.board.saved.v1');
+  const raw=localStorage.getItem('nexus.board.checkpoint.v1');
   return raw?(JSON.parse(raw) as {name?:string}).name??null:null;
  });
 }

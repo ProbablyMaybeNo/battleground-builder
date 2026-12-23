@@ -7,7 +7,7 @@ describe('battle hashes', () => {
     for (const hash of ['battle', 'battle/setup/teams', 'battle/setup/deploy', 'battle/setup/rules', 'battle/setup/review',
       'battle/load/demos', 'battle/load/saved', 'battle/load/files', 'battle/load/batches', 'battle/load/experiments']) {
       expect(battlePath(parseBattleHash(`#${hash}`))).toBe(hash);
-      expect(parseHash(`#${hash}`)).toBe('battle');
+      expect(parseHash(`#${hash}`)).toBe('simulate');
     }
   });
 
@@ -40,21 +40,15 @@ function fakes() {
   return { target, entries, make };
 }
 
-describe('battle routing', () => {
-  it('pushes a step change, replaces a correction, and pushes again when returning to Battle', () => {
+describe('workspace history', () => {
+  it('pushes only changes between the two workspaces', () => {
     const { target, entries, make } = fakes();
-    const store = make({ workspace: 'board' as string, setWorkspace: () => {} });
-    const library = make({ category: 'stats', entryId: null, replace: false, show: () => {} });
-    const mechanics = make({ mechanicId: null, replace: false, show: () => {} });
-    const battle = make({ location: BATTLE_HOME as ReturnType<typeof parseBattleHash>, replace: false, show: () => {} });
-    installWorkspaceRouting(store as never, target as never, library as never, mechanics as never, battle as never);
-    store.set({ workspace: 'battle' });
-    battle.set({ location: { view: 'setup', step: 'teams' } });
-    expect(entries.map(entry => entry.hash)).toEqual(['#board', '#battle', '#battle/setup/teams']);
-    battle.set({ location: { view: 'setup', step: 'deploy' }, replace: true });
-    expect(entries.map(entry => entry.hash)).toEqual(['#board', '#battle', '#battle/setup/deploy']);
+    const store = make({ workspace: 'board' as 'board' | 'simulate', setWorkspace: () => {} });
+    const stop = installWorkspaceRouting(store, target as unknown as Window);
+    store.set({ workspace: 'simulate' });
+    store.set({ workspace: 'simulate' });
     store.set({ workspace: 'board' });
-    store.set({ workspace: 'battle' });
-    expect(entries.map(entry => entry.hash)).toEqual(['#board', '#battle', '#battle/setup/deploy', '#board', '#battle/setup/deploy']);
+    expect(entries.map(entry => entry.hash)).toEqual(['#board', '#simulate', '#board']);
+    stop();
   });
 });

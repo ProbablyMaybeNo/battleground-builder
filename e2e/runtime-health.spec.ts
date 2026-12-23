@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle,loadSavedBattle,openLoad} from './panels';
+import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
 
 for (const width of [1440, 1024]) {
-  test(`panel navigation and demo recovery have no browser errors at ${width}`, async ({ page }, testInfo) => {
+  test(`panel navigation and board preview recovery have no browser errors at ${width}`, async ({ page }, testInfo) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(`page: ${error.message}`));
     page.on('console', message => {
@@ -22,21 +22,13 @@ for (const width of [1440, 1024]) {
     // The Field Guide is the Help drawer, not a side panel.
     await openFieldGuide(page);
     await closeFieldGuide(page);
-    await page.getByRole('tab',{name:'Battle',exact:true}).click();
-
-    await openLoad(page,'demos');
-    await page.getByRole('button', { name: 'Run demo battle', exact: true }).click();
-    await expect(page.getByRole('region', { name: 'Combat controls', exact: true })).toBeVisible();
-    await page.getByRole('tab',{name:'Board',exact:true}).click();
-    await expect(page.getByRole('button', { name: /^Build(?: B)?$/, exact: true })).toBeDisabled();
-    await page.getByRole('tab',{name:'Battle',exact:true}).click();
-    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.getByRole('button', { name: 'Save board' }).click();
+    await page.getByRole('tab', { name: 'Simulate' }).click();
+    await expect(page.getByTestId('board-preview').locator('canvas')).toBeVisible();
     await page.reload();
-    await page.getByRole('tab',{name:'Battle',exact:true}).click();
-    await loadSavedBattle(page);
-    await expect(page.getByRole('region', { name: 'Combat controls', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Back to board editor', exact: true }).click();
-    await expect(page.getByRole('button', { name: /^Build(?: B)?$/, exact: true })).toBeEnabled();
+    await expect(page.getByTestId('board-preview').locator('canvas')).toBeVisible();
+    await page.getByRole('tab', { name: 'Board' }).click();
+    await expect(page.getByTitle('Build (B)')).toBeEnabled();
     await testInfo.attach('browser-health.json', {
       body: JSON.stringify({ errors }), contentType: 'application/json',
     });

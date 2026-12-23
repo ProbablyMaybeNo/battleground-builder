@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useBattle } from '../../state/battle';
 import { useEditor } from '../../state/editor';
 import { useSpatial } from '../../state/spatial';
-import { useBattleLayout } from '../../state/battleLayout';
 import { useAccountEmail } from '../../account/useAccountEmail';
 import { BUILD_ID } from '../../simulation/buildCheck';
 import { workspaceNames } from './navigate';
@@ -38,8 +37,7 @@ export default function StatusBar() {
   const width = useEditor(s => s.board.width), depth = useEditor(s => s.board.depth), count = useEditor(s => s.board.structures.length + s.board.markers.length);
   const cursor = useEditor(s => s.cursor), notice = useEditor(s => s.notice), storageOk = useEditor(s => s.storageOk);
   const email = useAccountEmail(), typing = useTyping();
-  const layout = useBattleLayout();
-  const onBoard = workspace === 'board' || (workspace === 'battle' && layout !== 'page');
+  const onBoard = workspace === 'board';
   const insert = typing || (onBoard && (mode !== 'select' || Boolean(preset) || Boolean(armed) || (battle.active && Boolean(battle.placingId))));
   const text = battle.active ? battle.message : notice;
   return <footer className="statusbar">

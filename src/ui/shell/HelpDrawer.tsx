@@ -21,7 +21,7 @@ function Drawer({ onWelcome }: { onWelcome: () => void }) {
     onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); close(); } }}>
     <header className="help-drawer-header">
       <BookOpen size={22} aria-hidden="true" />
-      <div><span className="eyebrow">FIELD GUIDE</span><h2 id="field-guide-title">Build your first board</h2><p>Reference help for the editor, library, and battle workspace.</p></div>
+      <div><span className="eyebrow">FIELD GUIDE</span><h2 id="field-guide-title">Build your first board</h2><p>Reference help for Board and Simulate.</p></div>
       <Button variant="tertiary" className="help-close" aria-label="Close Field guide" onClick={close}><X size={18} aria-hidden="true" /></Button>
     </header>
     <div className="help-drawer-tabs" role="tablist" aria-label="Field Guide views" onKeyDown={tabListKeys}>

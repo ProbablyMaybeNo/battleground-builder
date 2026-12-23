@@ -12,12 +12,7 @@ for(const width of [1440,1024])test(`all menu overviews at ${width}`,async({page
  expect(await guide.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
  await p.screenshot({animations:'disabled',path:`verification/overview-${width}-Field-guide.png`});
  await closeFieldGuide(p);
- await p.getByRole('tab',{name:'Library',exact:true}).click();
- const categories=width<1280?p.getByRole('combobox',{name:'Library category'}):p.getByRole('navigation',{name:'Library categories'});
- for(const name of ['Stats','Factions','Equipment','Units','Teams','Game system'])await expect(categories.getByRole(width<1280?'option':'button',{name:new RegExp('^'+name)})).toHaveCount(1);
- await expect(p.locator('.side-panel').getByRole('tab')).toHaveCount(0);await p.getByRole('button',{name:'New stat',exact:true}).click();
- await expect(p.getByRole('dialog')).toHaveCount(0);
- await p.getByLabel('Stat name').fill('STR');await p.getByRole('button',{name:'Save stat',exact:true}).click();
- await p.getByRole('button',{name:'Edit STR',exact:true}).click();await expect(p.getByLabel('Stat name')).toHaveValue('STR');await p.getByRole('button',{name:'Cancel',exact:true}).click();
+ await p.getByRole('tab',{name:'Simulate'}).click();
+ await expect(p.getByRole('heading',{name:'Simulation setup'})).toBeVisible();
  expect(errors).toEqual([]);
 });

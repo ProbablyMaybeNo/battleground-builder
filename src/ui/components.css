@@ -375,9 +375,9 @@
   .welcome p { font: 16px/24px var(--prose); }
   .welcome-paths {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 16px;
-    width: min(100%, 1180px);
+    width: min(100%, 820px);
   }
   .welcome-paths section {
     display: flex;

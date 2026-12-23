@@ -8,6 +8,7 @@ test('subscribed account keeps account settings separate from board and workspac
   const user={id:userId,aud:'authenticated',role:'authenticated',email,app_metadata:{provider:'email',providers:['email']},user_metadata:{},created_at:'2026-01-01T00:00:00Z',email_confirmed_at:'2026-01-01T00:00:00Z'};
   const session={access_token:'test-access-token-0123456789',token_type:'bearer',expires_in:3600,expires_at:Date.now()/1000+3600,refresh_token:'test-refresh-token',user};
   let storedBoard:Record<string,unknown>|null=null;
+  let remote:Record<string,unknown>|null=null;
   let storedStructure:Record<string,unknown>|null=null;
   let storedWorkspace:Record<string,unknown>|null=null,uploadedWorkspacePath='';
   const accountUpdates:Record<string,unknown>[]=[];
@@ -33,7 +34,7 @@ test('subscribed account keeps account settings separate from board and workspac
       await route.fulfill({status:200,headers:{...cors,'content-type':'application/json'},body:JSON.stringify([{status:'active',current_period_end:'2099-01-01T00:00:00Z'}])});return;
     }
     if(path==='/rest/v1/account_saved_items'&&request.method()==='GET'){
-      await route.fulfill({status:200,headers:{...cors,'content-type':'application/json'},body:JSON.stringify([storedBoard,storedStructure].filter(Boolean))});return;
+      await route.fulfill({status:200,headers:{...cors,'content-type':'application/json'},body:JSON.stringify([storedBoard,storedStructure,remote].filter(Boolean))});return;
     }
     if(path==='/rest/v1/account_workspace_saves'&&request.method()==='GET'){
       await route.fulfill({status:200,headers:{...cors,'content-type':'application/json'},body:JSON.stringify(storedWorkspace?[storedWorkspace]:[])});return;
@@ -100,6 +101,17 @@ test('subscribed account keeps account settings separate from board and workspac
   expect((storedStructure?.payload as Record<string,unknown>).kind).toBe('structure');
   await page.getByRole('region',{name:'Saved structures'}).getByRole('button',{name:'Load'}).click();
   await expect(page.getByRole('button',{name:/On board 8/})).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bgb.simulate.boards.v1')!))).toMatchObject([
+    { name: 'Outpost / Sector 07', source: 'account', accountItemId: storedBoard?.id },
+  ]);
+  // A second save from another device must appear even without a local copy.
+  remote = { ...storedBoard, id: 'remote', name: 'Cloud outpost', payload: { ...storedBoard?.payload, name: 'Cloud outpost' } };
+  await page.getByRole('tab', { name: 'Simulate' }).click();
+  await page.getByRole('button', { name: /^Saved board:/ }).click();
+  await expect(page.getByRole('listbox', { name: 'Saved boards' }).getByRole('option')).toHaveCount(2);
+  await page.getByRole('listbox', { name: 'Saved boards' }).getByRole('option', { name: /Cloud outpost/ }).click();
+  await expect(page.getByRole('heading', { name: 'Cloud outpost — Preview' })).toBeVisible();
+  await page.getByRole('tab', { name: 'Board' }).click();
   await openData(page);
   await page.getByRole('button',{name:'Save Everything to account'}).click();
   await expect(page.getByRole('status').filter({hasText:'Everything in this session was saved'})).toBeVisible();

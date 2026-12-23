@@ -6,7 +6,7 @@
  * are not user work. Reads are defensive: a missing, unreadable or wrong-shaped value falls back to the
  * default and never throws.
  */
-export const WORKSPACES = ['board', 'library', 'mechanics', 'battle'] as const;
+export const WORKSPACES = ['board', 'simulate'] as const;
 export type Workspace = typeof WORKSPACES[number];
 
 export const isWorkspace = (value: unknown): value is Workspace => (WORKSPACES as readonly unknown[]).includes(value);

@@ -8,6 +8,13 @@
  * saves live in the account service.
  */
 const APP_PREFIX = 'nexus.';
+const persistentStores = new WeakMap<Storage, Storage>();
+
+/** Only the saved-board seed may look behind the tab proxy. */
+export function readPersistentBoardSave(): string | null {
+  const storage = globalThis.localStorage;
+  return (persistentStores.get(storage) ?? storage)?.getItem('nexus.board.saved.v1') ?? null;
+}
 
 export function createSessionStorageProxy(persistent: Storage, session: Storage): Storage {
   const appKeys = () => {
@@ -24,7 +31,7 @@ export function createSessionStorageProxy(persistent: Storage, session: Storage)
   };
   const ephemeral = (key: string) => key.startsWith(APP_PREFIX);
 
-  return new Proxy(persistent, {
+  const proxy = new Proxy(persistent, {
     get(target, property) {
       if (property === 'length') return appKeys().length;
       if (property === 'key') return (index: number) => appKeys()[index] ?? null;
@@ -48,6 +55,8 @@ export function createSessionStorageProxy(persistent: Storage, session: Storage)
       return Reflect.set(target, property, value, target);
     },
   });
+  persistentStores.set(proxy, persistent);
+  return proxy;
 }
 
 export function getOrCreateSessionId(session:Storage):string{

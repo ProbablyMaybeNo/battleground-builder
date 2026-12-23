@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
+import {SIDE_PANELS,panelToggle} from './panels';
 
 for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:768,height:600},{width:768,height:480},{width:1024,height:480}]) {
  test(`workspace chrome stays usable at ${viewport.width}x${viewport.height}`,async({page})=>{
@@ -11,7 +11,6 @@ for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:76
   for(const name of SIDE_PANELS) {
    const toggle=panelToggle(page,name);
    await toggle.click();
-   // Rail buttons expand a drawer; workspace tabs are selected. Library and Mechanics cover the board.
    const tab=await toggle.getAttribute('role')==='tab';
    await expect(toggle).toHaveAttribute(tab?'aria-selected':'aria-expanded','true');
    const panel=page.locator('.side-panel');
@@ -20,10 +19,7 @@ for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:76
    expect(bounds.x).toBeGreaterThanOrEqual(tab?0:76);
    expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
    expect(bounds.y+bounds.height).toBeLessThanOrEqual(viewport.height);
-   // The Library's body replaces `.panel-content`; its scrolling panes are held to the same width rule.
    expect(await page.locator('.side-panel :is(.panel-content, .lib-body)').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
-   if(name==='Library')expect(await page.locator('.side-panel :is(.lib-body .ui-panel, .lib-scroll)').evaluateAll(nodes=>nodes.filter(node=>node.scrollWidth>node.clientWidth+1).map(node=>node.className))).toEqual([]);
-   if(name==='Library'||name==='Mechanics'){await expect(page.locator('.rail,.canvas-quick-tools')).toHaveCount(0);continue;}
    const readouts=viewport.width<=768?page.locator('.board-information'):page.locator('.terminal-readouts');
    expect(await readouts.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
    const readoutBounds=(await readouts.boundingBox())!;

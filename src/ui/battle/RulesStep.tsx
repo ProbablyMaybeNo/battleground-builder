@@ -13,7 +13,7 @@ import { NumberInput, SelectInput } from '../library/fields';
 import SpatialPanel from '../SpatialPanel';
 import type { SetupRules } from './useSetupRules';
 
-export const openGameSystem = () => { useLibraryNav.getState().show('game-system'); useEditor.getState().setWorkspace('library'); };
+export const openGameSystem = () => { useLibraryNav.getState().show('game-system'); useEditor.getState().setWorkspace('simulate'); };
 
 export const TURN_NAMES: Record<NonNullable<BattleRules['turnMode']>, string> = { team: 'Whole team', 'alternating-unit': 'Alternating units', 'alternating-squad': 'Alternating squads', 'initiative-unit': 'Initiative units' };
 

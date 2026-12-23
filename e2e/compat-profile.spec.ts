@@ -3,7 +3,7 @@ import {mkdtempSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {openData,openLoad} from './panels';
+import {openData} from './panels';
 
 /**
  * Data-compat proof for the UI redesign. `fixtures/profile-2f60b4d.json` is a full backup
@@ -60,23 +60,8 @@ test('the 2f60b4d profile restores, round-trips and loads in every workspace',as
  await expect(page.getByLabel('Board name')).toHaveValue('Compat fixture board');
  await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
 
- // Library: stored entries and the installed rules pack.
- await page.getByRole('tab',{name:'Library',exact:true}).click();
- await page.getByRole('group',{name:'Stats in this library'}).getByRole('button',{name:'Health',exact:true}).click();
- await expect(page.getByRole('button',{name:'Edit Health',exact:true})).toBeVisible();
- await page.getByRole('navigation',{name:'Library categories'}).getByRole('button',{name:'Game system',exact:true}).click();
- await page.locator('summary').filter({hasText:'Game systems'}).click();
- await expect(page.locator('.side-panel').getByText(/Settlements · r\d+/).first()).toBeVisible();
-
- // Mechanics: saved checks are listed.
- await page.getByRole('tab',{name:'Mechanics',exact:true}).click();
- await expect(page.getByText('My check',{exact:true})).toBeVisible();
-
- // Battle: the kept setup and the running battle are offered.
- await page.getByRole('tab',{name:'Battle',exact:true}).click();
- await expect(page.locator('.side-panel .panel-content')).toBeVisible();
- await expect(page.getByRole('button',{name:/Resume/}).first()).toBeVisible();
- await openLoad(page,'saved');
- await expect(page.getByLabel('Saved setup in this tab',{exact:true})).toContainText('Compat fixture setup');
+ await page.getByRole('tab',{name:'Simulate'}).click();
+ await expect(page.getByRole('button',{name:/Saved board: Compat fixture board/})).toBeVisible();
+ await expect(page.getByTestId('board-preview')).toBeVisible();
  expect(errors).toEqual([]);
 });

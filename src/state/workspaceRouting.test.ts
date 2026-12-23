@@ -1,21 +1,23 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { isForeignHash, parseHash, resolveWorkspace } from './workspaceRouting';
+import { isForeignHash, parseHash, parseSimulateView, resolveWorkspace } from './workspaceRouting';
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe('workspace hashes', () => {
-  it('accepts only workspace-level hashes', () => {
-    expect(['#board', '#library', '#mechanics', '#battle'].map(parseHash)).toEqual(['board', 'library', 'mechanics', 'battle']);
-    expect(['#library/units', '#library/units/1'].map(parseHash)).toEqual(['library', 'library']);
-    for (const hash of ['', '#', '#data', '#board/1', '#Board']) expect(parseHash(hash)).toBeNull();
+  it('maps removed and unknown paths to Simulate and parses its report', () => {
+    expect(parseHash('#board')).toBe('board');
+    for (const hash of ['#library', '#mechanics/a', '#battle/setup', '#data', '#board/1', '#simulate', '#simulate/report']) {
+      expect(parseHash(hash)).toBe('simulate');
+      expect(parseSimulateView(hash)).toBe(hash === '#simulate/report' ? 'report' : 'setup');
+    }
   });
 
-  it('falls back to the last workspace, then board', () => {
+  it('uses the last valid workspace only for an empty hash', () => {
     vi.stubGlobal('localStorage', { getItem: () => '"battle"' });
-    expect(resolveWorkspace('#nope')).toBe('battle');
-    expect(resolveWorkspace('#library')).toBe('library');
-    vi.stubGlobal('localStorage', { getItem: () => null });
     expect(resolveWorkspace('')).toBe('board');
+    expect(resolveWorkspace('#unknown')).toBe('simulate');
+    vi.stubGlobal('localStorage', { getItem: () => '"simulate"' });
+    expect(resolveWorkspace('')).toBe('simulate');
   });
 
   it('leaves auth redirect hashes alone', () => {

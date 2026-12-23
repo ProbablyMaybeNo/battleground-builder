@@ -39,6 +39,11 @@ test('the bundled font loads under the policy',async({page})=>{
  await page.goto('/');
  await page.waitForTimeout(1500);
  const loaded=await page.evaluate(()=>document.fonts.check('12px "JetBrains Mono"'));
+ await page.getByRole('tab',{name:'Simulate'}).click();
+ await expect(page.getByRole('heading',{name:'Simulation setup'})).toBeVisible();
+ const weights=await page.evaluate(async()=>Promise.all([400,500,600,700].map(async weight=>
+   (await document.fonts.load(weight+' 16px Inter')).some(font=>font.status==='loaded'))));
+ expect(weights).toEqual([true,true,true,true]);
  expect(failed,`font requests failed: ${failed.join(', ')}`).toHaveLength(0);
  expect(loaded).toBe(true);
 });

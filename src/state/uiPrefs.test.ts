@@ -23,14 +23,14 @@ describe('uiPrefs', () => {
   it('round-trips valid values', () => {
     const storage = memoryStorage();
     vi.stubGlobal('localStorage', storage);
-    writePref('last-workspace', 'mechanics');
+    writePref('last-workspace', 'simulate');
     writePref('help-open', true);
-    expect(readPref('last-workspace')).toBe('mechanics');
+    expect(readPref('last-workspace')).toBe('simulate');
     expect(readPref('help-open')).toBe(true);
-    expect(storage.map.get('bgb.ui.last-workspace.v1')).toBe('"mechanics"');
+    expect(storage.map.get('bgb.ui.last-workspace.v1')).toBe('"simulate"');
   });
 
-  it.each(['', 'not json', 'null', '42', '"attic"', '{}', '[]', '"true"'])('falls back on bad value %j', raw => {
+  it.each(['"library"', '"battle"', '"mechanics"', '', 'not json', 'null', '42', '"attic"', '{}', '[]', '"true"'])('falls back on bad value %j', raw => {
     const storage = memoryStorage();
     vi.stubGlobal('localStorage', storage);
     for (const name of names) storage.setItem(prefKey(name), raw);

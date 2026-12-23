@@ -9,7 +9,7 @@ export function loopIndex(count: number, at: number, backwards: boolean): number
   return at === -1 || at === count - 1 ? 0 : null;
 }
 
-function loopFocus(event: KeyboardEvent<HTMLDialogElement>) {
+export function loopFocus(event: KeyboardEvent<HTMLDialogElement>) {
   const dialog = event.currentTarget;
   if (event.key !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey || (event.target as Element).closest('dialog') !== dialog) return;
   const items = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(item => item.tabIndex >= 0 && !item.matches(':disabled') && item.getClientRects().length > 0);

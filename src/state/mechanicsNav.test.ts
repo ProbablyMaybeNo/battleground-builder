@@ -7,7 +7,7 @@ describe('mechanic addresses', () => {
   it('round-trips an id and treats anything else as the list', () => {
     expect(parseMechanicsHash(`#${mechanicsPath({ mechanicId: 'a b/c' })}`)).toBe('a b/c');
     for (const hash of ['#mechanics', '#mechanics/', '#library/units/1', '#mechanics/%E0%A4%A']) expect(parseMechanicsHash(hash)).toBeNull();
-    expect(parseHash('#mechanics/abc')).toBe('mechanics');
+    expect(parseHash('#mechanics/abc')).toBe('simulate');
   });
 
   it('reads stored battle choices defensively', () => {
