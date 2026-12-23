@@ -1,8 +1,77 @@
-import { loopFocus } from '../components/Dialog';
-import { X } from 'lucide-react';
-import type { RefObject } from 'react';
+import { Pencil, Trash2, X } from 'lucide-react';
+import { useState, type RefObject } from 'react';
+import { tabListKeys } from '../components';
+import { Dialog, loopFocus } from '../components/Dialog';
+import MechanicBuilder from './MechanicBuilder';
+import { useRulesets, useRulesetsStore } from './RulesetsProvider';
+import UnitsGearTab from './UnitsGearTab';
 
-export default function RulesetsDrawer({ dialog }: { dialog: RefObject<HTMLDialogElement | null> }) {
+const tabs = ['Mechanics', 'Units & Gear', 'Win Conditions'];
+
+function RulesetContents({ onTest }: { onTest: () => void }) {
+  const state = useRulesets();
+  const { active, rulesets, storageOk, deleted } = state;
+  const [tab, setTab] = useState(0);
+  const [naming, setNaming] = useState<'New' | 'Rename'>();
+  const [confirmation, setConfirmation] = useState<{ name: string; remove: () => void }>();
+  const confirmDelete = (name: string, remove: () => void) => setConfirmation({ name, remove });
+  const counts = [active.mechanics.length, active.units.reduce((sum, unit) => sum + unit.count, 0), 0];
+  return <div className="sim-drawer-body">
+    <div className="sim-row sim-selector">
+      <select aria-label="Active ruleset" title={active.name} value={active.id} onChange={e => state.switchRuleset(e.target.value)}>
+        {rulesets.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
+      </select>
+      <button className="sim-action" onClick={() => setNaming('New')}>+ New Ruleset</button>
+      <button aria-label="Rename ruleset" onClick={() => setNaming('Rename')}><Pencil size={16}/></button>
+      <button aria-label="Delete ruleset" onClick={() => confirmDelete(active.name, state.deleteRuleset)}><Trash2 size={16}/></button>
+    </div>
+    <div role="tablist" className="sim-tabs" aria-label="Ruleset sections" onKeyDown={tabListKeys}>
+      {tabs.map((label, i) => <button key={label} id={'rules-tab-' + i} role="tab" tabIndex={tab === i ? 0 : -1}
+        aria-selected={tab === i} aria-controls={'rules-panel-' + i} onClick={() => setTab(i)}>
+        {label} <span>({counts[i]})</span>
+      </button>)}
+    </div>
+    {!storageOk && <p role="alert">⚠ Browser storage unavailable. Changes will only last until reload.</p>}
+    <div key={active.id}>
+      {tabs.map((label, i) => <div key={label} role="tabpanel" id={'rules-panel-' + i}
+        aria-labelledby={'rules-tab-' + i} hidden={tab !== i} tabIndex={i === 2 ? 0 : undefined}>
+        {i === 0 ? <MechanicBuilder confirmDelete={confirmDelete} onTest={id => { state.testMechanic(id); onTest(); }}/>
+          : i === 1 ? <UnitsGearTab/> :
+            <section className="sim-card"><h3>Phase 2</h3><p>Win Conditions will be available with Full Skirmish.</p></section>}
+      </div>)}
+    </div>
+    {deleted && <div role="status" className="sim-row sim-undo">
+      <strong title={deleted.name}>Deleted {deleted.name}</strong>
+      <button className="sim-action" onClick={state.undoDelete}>Undo</button>
+      <button aria-label="Dismiss notice" onClick={state.dismissUndo}><X size={16}/></button>
+    </div>}
+    <Dialog open={!!naming} title={(naming ?? 'New') + ' Ruleset'} onClose={() => setNaming(undefined)}>
+      {naming && <form onSubmit={event => {
+        event.preventDefault();
+        const name = String(new FormData(event.currentTarget).get('name'));
+        if (naming === 'New') { state.createRuleset(name); setTab(0); }
+        else state.renameRuleset(name);
+        setNaming(undefined);
+      }}>
+        <label>Ruleset name<input required pattern=".*\S.*" name="name" defaultValue={naming === 'Rename' ? active.name : ''}/></label>
+        <div className="sim-row">
+          <button type="button" onClick={() => setNaming(undefined)}>Cancel</button>
+          <button className="sim-primary">{naming === 'New' ? 'Create ruleset' : 'Rename'}</button>
+        </div>
+      </form>}
+    </Dialog>
+    <Dialog open={!!confirmation} title={'Delete “' + (confirmation?.name ?? '') + '”?'} onClose={() => setConfirmation(undefined)}
+      footer={<>
+        <button onClick={() => setConfirmation(undefined)}>Cancel</button>
+        <button className="sim-delete" onClick={() => { confirmation?.remove(); setConfirmation(undefined); }}>Delete</button>
+      </>}>
+      <p>This also removes its steps from the test sequence.</p>
+    </Dialog>
+  </div>;
+}
+
+export default function RulesetsDrawer({ dialog, onTest }: { dialog: RefObject<HTMLDialogElement | null>; onTest: () => void }) {
+  const store = useRulesetsStore();
   // showModal makes the rest of the document inert and restores focus on close.
   return <dialog ref={dialog} data-theme="simulate-v2" className="sim-drawer" role="dialog"
     aria-modal="true" aria-labelledby="rulesets-title"
@@ -16,6 +85,10 @@ export default function RulesetsDrawer({ dialog }: { dialog: RefObject<HTMLDialo
       <span className="sim-tag">Private only</span>
       <button aria-label="Close My Rulesets" onClick={() => dialog.current?.close()}><X size={20}/></button>
     </header>
-    <p>Mechanic Builder coming in M2</p>
+    {store && <RulesetContents key={store.getInitialState().active.id} onTest={() => {
+      dialog.current?.close();
+      onTest();
+      requestAnimationFrame(() => document.querySelector('.sim-sequence li:last-child')?.scrollIntoView({ block: 'nearest' }));
+    }}/>}
   </dialog>;
 }

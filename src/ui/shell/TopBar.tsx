@@ -67,6 +67,9 @@ export default function TopBar({ welcome, onNavigate }: { welcome: boolean; onNa
     <Button variant="tertiary" className="help-button" aria-label="Help" title="Help and field guide" aria-expanded={helpOpen} aria-controls="workspace-panel-help" onClick={() => useEditor.getState().setHelpOpen(!helpOpen)}><CircleHelp size={20} aria-hidden="true" /></Button>
   </header>
   {mobile && <nav className="sim-bottom" aria-label="Mobile navigation" data-theme="simulate-v2">{navigation}</nav>}
-  <RulesetsDrawer dialog={dialog}/>
+  <RulesetsDrawer dialog={dialog} onTest={() => {
+    navigate('simulate');
+    if (window.location.hash === '#simulate/report') window.location.hash = 'simulate';
+  }}/>
   </>;
 }

@@ -1,0 +1,158 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Modifier } from '../simulation/simulateV2/types';
+import { createRulesetsStore, newMechanic, RULESETS_KEY, SETUP_KEY } from './simulateRulesets';
+
+const modifiers: Modifier[] = [
+  { id: 'bonus', type: 'flat_bonus', value: -2, label: 'Cover', trigger: { kind: 'near_terrain', tag: 'wall', withinInches: 2 } },
+  { id: 'dice', type: 'extra_dice', count: 2, keep: 'lowest', trigger: { kind: 'range_gt', inches: 12 } },
+  { id: 'repeat', type: 'reroll', condition: 'fails', maxRerolls: 2, trigger: { kind: 'always' } },
+  { id: 'adv', type: 'advantage', keep: 'highest' },
+  { id: 'explode', type: 'exploding', on: 'max' },
+  { id: 'shift', type: 'target_shift', delta: -1 },
+  { id: 'pass', type: 'auto_pass_fail', outcome: 'pass', onNatural: 6 },
+];
+
+describe('private rulesets', () => {
+  beforeEach(() => {
+    const data = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => data.get(key) ?? null,
+      setItem: (key: string, value: string) => data.set(key, value),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('seeds once, keeps the old array before writing and isolates accounts and guest data', () => {
+    const guest = createRulesetsStore().getState;
+    expect(guest().active.units).toMatchObject([
+      { name: 'Rifleman', team: 'A', count: 3, hp: 3, moveInches: 6, rangeInches: 18 },
+      { name: 'Breacher', team: 'B', count: 3, hp: 3, moveInches: 6, rangeInches: 12 },
+    ]);
+    const previous = localStorage.getItem(RULESETS_KEY);
+    guest().renameRuleset('Local');
+    expect(localStorage.getItem(RULESETS_KEY + '.previous')).toBe(previous);
+    const account = createRulesetsStore('a').getState;
+    account().renameRuleset('Signed in');
+    account().testMechanic(account().active.mechanics[0].id);
+    expect(createRulesetsStore('b').getState().active.name).toBe('My Ruleset');
+    expect(createRulesetsStore('a').getState().active.name).toBe('Signed in');
+    expect(createRulesetsStore().getState().active.name).toBe('Local');
+    expect(createRulesetsStore().getState().setup.sequence).toEqual([]);
+  });
+
+  it('replaces the Core only inside this ruleset and copies defaults without shared IDs or mutable data', () => {
+    const state = createRulesetsStore().getState;
+    const first = state().active.id;
+    state().createRuleset('Test');
+    expect(newMechanic(state().active)).toMatchObject({ isCore: true, diceCount: 1, target: { kind: 'none' } });
+    state().saveMechanic({ ...newMechanic(state().active), name: 'First' });
+    state().saveMechanic({ ...newMechanic(state().active), name: 'Check', isCore: true,
+      diceCount: 3, diceType: 'd20', rollMode: 'keep_lowest', target: { kind: 'lte_stat', statId: 'Skill' }, modifiers });
+    const { mechanics } = state().active;
+    expect(mechanics.map(m => m.isCore)).toEqual([false, true]);
+    const copy = newMechanic(state().active);
+    expect(copy).toMatchObject({ name: '', isCore: false, diceCount: 3, diceType: 'd20', rollMode: 'keep_lowest', target: mechanics[1].target });
+    expect(copy.target).not.toBe(mechanics[1].target);
+    expect(copy.modifiers.map(m => m.id)).not.toEqual(modifiers.map(m => m.id));
+    expect(copy.modifiers[0].trigger).not.toBe(modifiers[0].trigger);
+    expect(copy.modifiers.map(m => m.type)).toEqual(modifiers.map(m => m.type));
+    state().deleteMechanic(mechanics[1].id);
+    expect(newMechanic(state().active)).toMatchObject({ diceCount: 1, diceType: 'd6', rollMode: 'sum', target: { kind: 'none' }, modifiers: [] });
+    state().switchRuleset(first);
+    expect(state().active.mechanics[0].isCore).toBe(true);
+    state().saveMechanic({ ...state().active.mechanics[0], isCore: false });
+    expect(createRulesetsStore().getState().active.mechanics[0].isCore).toBe(false);
+  });
+
+  it('round-trips all seven modifier types and triggers and prunes removed modifier selections', () => {
+    const state = createRulesetsStore().getState;
+    const original = state().active.mechanics[0];
+    state().saveMechanic({ ...original, modifiers });
+    state().testMechanic(original.id);
+    expect(createRulesetsStore().getState().active.mechanics[0].modifiers).toEqual(modifiers);
+    const changes: Modifier[] = [{ id: 'explode', type: 'exploding', on: 5 }];
+    state().saveMechanic({ ...original, modifiers: changes });
+    const restored = createRulesetsStore().getState();
+    expect(restored.active.mechanics[0].modifiers).toEqual(changes);
+    expect(restored.setup.sequence[0].activeModifierIds).toEqual(['explode']);
+    expect(JSON.parse(localStorage.getItem(SETUP_KEY + '.previous')!).sequence[0].activeModifierIds).toHaveLength(7);
+  });
+
+  it('relinks chained steps after deletion and undoes both mechanic and last ruleset deletion', () => {
+    const state = createRulesetsStore().getState;
+    const next = { ...newMechanic(state().active), name: 'Injury' };
+    state().saveMechanic(next);
+    state().testMechanic(state().active.mechanics[0].id);
+    state().testMechanic(next.id);
+    const before = state();
+    expect(before.setup.sequence.map(s => s.onPass)).toEqual(['next', 'stop']);
+    state().deleteMechanic(next.id);
+    expect(state().setup.sequence.map(s => s.onPass)).toEqual(['stop']);
+    state().undoDelete();
+    expect(state().active).toEqual(before.active);
+    expect(state().setup).toEqual(before.setup);
+    state().deleteRuleset();
+    expect(state().rulesets).toHaveLength(1);
+    expect(state().active.id).not.toBe(before.active.id);
+    expect(state().setup.sequence).toEqual([]);
+    state().undoDelete();
+    expect(createRulesetsStore().getState().setup).toEqual(before.setup);
+    expect(createRulesetsStore().getState().rulesets).toEqual(before.rulesets);
+  });
+
+  it('keeps the sequence while browsing, and starts a new one when testing a different ruleset', () => {
+    const state = createRulesetsStore().getState;
+    state().testMechanic(state().active.mechanics[0].id);
+    state().createRuleset('Other');
+    const other = state().active;
+    expect(createRulesetsStore().getState().active.id).toBe(other.id);
+    expect(state().setup.sequence).toHaveLength(1);
+    const m = { ...newMechanic(other), name: 'Attack' };
+    state().saveMechanic(m);
+    state().testMechanic(m.id);
+    expect(state().setup).toMatchObject({ rulesetId: other.id, sequence: [{ mechanicId: m.id, onPass: 'stop' }] });
+    state().deleteRuleset();
+    expect(state().rulesets).toHaveLength(1);
+    state().undoDelete();
+    expect(state().active.id).toBe(other.id);
+  });
+
+  it('creates, updates, removes and restores unit templates', () => {
+    const state = createRulesetsStore().getState;
+    const unit = { ...state().active.units[0], id: 'scout', name: 'Scout', count: 2 };
+    state().saveUnit(unit);
+    state().saveUnit({ ...unit, team: 'B', hp: 1 });
+    expect(createRulesetsStore().getState().active.units[2]).toMatchObject({ team: 'B', hp: 1 });
+    state().deleteUnit(unit.id);
+    expect(state().active.units).toHaveLength(2);
+    state().undoDelete();
+    expect(state().active.units).toHaveLength(3);
+  });
+
+  it.each(['{bad', '[]', 'null', '[null]', '{}', '[{"id":"broken"}]'])('recovers corrupt storage %s and keeps a copy', raw => {
+    localStorage.setItem(RULESETS_KEY, raw);
+    localStorage.setItem(SETUP_KEY, raw);
+    const state = createRulesetsStore().getState();
+    expect(state.active.mechanics[0]).toMatchObject({ isCore: true, name: 'Attack Roll', diceCount: 2 });
+    expect(state.setup.sequence).toEqual([]);
+    expect(localStorage.getItem(RULESETS_KEY + '.previous')).toBe(raw);
+  });
+
+  it('rejects malformed nested values and duplicate core mechanics', () => {
+    const { active } = createRulesetsStore().getState();
+    const m = active.mechanics[0];
+    for (const mechanics of [[{ ...m, modifiers: [{ ...modifiers[0], trigger: { kind: 'near_terrain' } }] }],
+      [{ ...m, diceCount: 21 }], [m, { ...m, id: 'second' }], [{ ...m, target: null }]]) {
+      localStorage.setItem(RULESETS_KEY, JSON.stringify([{ ...active, mechanics }]));
+      expect(createRulesetsStore().getState().active.id).not.toBe(active.id);
+    }
+  });
+
+  it('degrades to memory if storage is blocked', () => {
+    vi.stubGlobal('localStorage', { getItem() { throw Error('denied'); } });
+    const state = createRulesetsStore().getState;
+    state().createRuleset('In memory');
+    expect(state().storageOk).toBe(false);
+    expect(state().active.name).toBe('In memory');
+  });
+});
