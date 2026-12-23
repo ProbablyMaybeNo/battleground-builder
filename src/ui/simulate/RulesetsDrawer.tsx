@@ -1,9 +1,9 @@
 import { Pencil, Trash2, X } from 'lucide-react';
-import { useState, type RefObject } from 'react';
+import { useLayoutEffect, useState, type RefObject } from 'react';
 import { tabListKeys } from '../components';
 import { Dialog, loopFocus } from '../components/Dialog';
 import MechanicBuilder from './MechanicBuilder';
-import { useRulesets, useRulesetsStore } from './RulesetsProvider';
+import { useRulesets, useRulesetsDrawer, useRulesetsStore } from './RulesetsProvider';
 import UnitsGearTab from './UnitsGearTab';
 
 const tabs = ['Mechanics', 'Units & Gear', 'Win Conditions'];
@@ -12,6 +12,13 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
   const state = useRulesets();
   const { active, rulesets, storageOk, deleted } = state;
   const [tab, setTab] = useState(0);
+  const { request, dialog } = useRulesetsDrawer();
+  useLayoutEffect(() => {
+    if (!request) return;
+    setTab(request.destination === 'units' ? 1 : 0);
+    const body = dialog.current?.querySelector('.sim-drawer-body');
+    if (body) body.scrollTop = 0;
+  }, [request, dialog]);
   const [naming, setNaming] = useState<'New' | 'Rename'>();
   const [confirmation, setConfirmation] = useState<{ name: string; remove: () => void }>();
   const confirmDelete = (name: string, remove: () => void) => setConfirmation({ name, remove });
@@ -35,7 +42,8 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
     <div key={active.id}>
       {tabs.map((label, i) => <div key={label} role="tabpanel" id={'rules-panel-' + i}
         aria-labelledby={'rules-tab-' + i} hidden={tab !== i} tabIndex={i === 2 ? 0 : undefined}>
-        {i === 0 ? <MechanicBuilder confirmDelete={confirmDelete} onTest={id => { state.testMechanic(id); onTest(); }}/>
+        {i === 0 ? <MechanicBuilder key={request?.destination === 'new' ? request.key : 'edit'}
+          startNew={request?.destination === 'new' && request.rulesetId === active.id} confirmDelete={confirmDelete} onTest={id => { state.testMechanic(id); onTest(); }}/>
           : i === 1 ? <UnitsGearTab/> :
             <section className="sim-card"><h3>Phase 2</h3><p>Win Conditions will be available with Full Skirmish.</p></section>}
       </div>)}

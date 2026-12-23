@@ -1,10 +1,20 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, useRef, type RefObject, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { supabase } from '../../account/supabase';
 import { createRulesetsStore } from '../../state/simulateRulesets';
 
 type Store = ReturnType<typeof createRulesetsStore>;
 const Context = createContext<Store | null>(null);
+
+type Destination = 'units' | 'new';
+const DrawerContext = createContext<{
+  dialog: RefObject<HTMLDialogElement | null>;
+  request?: { destination: Destination; rulesetId: string; key: number };
+  open: (destination: Destination, rulesetId: string) => void;
+  running: boolean;
+  setRunning: (running: boolean) => void;
+} | null>(null);
+export const useRulesetsDrawer = () => useContext(DrawerContext)!;
 
 export function RulesetsProvider({ children }: { children: ReactNode }) {
   const [store, setStore] = useState<Store | null>(null);
@@ -22,7 +32,17 @@ export function RulesetsProvider({ children }: { children: ReactNode }) {
     });
     return () => data.subscription.unsubscribe();
   }, []);
-  return <Context.Provider value={store}>{children}</Context.Provider>;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [running, setRunning] = useState(false);
+  const [request, setRequest] = useState<{ destination: Destination; rulesetId: string; key: number }>();
+  function open(destination: Destination, rulesetId: string) {
+    store?.getState().switchRuleset(rulesetId);
+    setRequest(last => ({ destination, rulesetId, key: (last?.key ?? 0) + 1 }));
+    dialog.current?.showModal();
+  }
+  return <Context.Provider value={store}>
+    <DrawerContext.Provider value={{ dialog, request, open, running, setRunning }}>{children}</DrawerContext.Provider>
+  </Context.Provider>;
 }
 
 export const useRulesetsStore = () => useContext(Context);

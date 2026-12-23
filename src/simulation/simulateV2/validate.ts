@@ -1,4 +1,4 @@
-import { diceTypes, rollModes, type BoardTrigger, type Mechanic, type Modifier, type Ruleset, type UnitTemplate } from './types';
+import { diceTypes, letters, rollModes, type BoardRef, type SimulationRunResult, type BoardTrigger, type Mechanic, type Modifier, type Ruleset, type UnitTemplate } from './types';
 
 const text = (value: unknown) => typeof value === 'string' && value.trim().length > 0;
 const positive = (n: number) => Number.isSafeInteger(n) && n > 0;
@@ -54,4 +54,39 @@ export function validRulesets(value: unknown): value is Ruleset[] {
     text(r.name) && text(r.updatedAt) && Number.isFinite(Date.parse(r.updatedAt))
     && collection(r.mechanics, validMechanic) && r.mechanics.filter(m => m.isCore).length <= 1
     && collection(r.units, validUnit) && Array.isArray(r.winConditions) && r.winConditions.length === 0);
+}
+
+export function validBoardRef(ref?: BoardRef | null): ref is BoardRef {
+  return !!ref && text(ref.id) && ['local', 'legacy', 'account'].includes(ref.source);
+}
+
+const rate = (n: number) => distance(n) && n <= 1;
+export function validResult(value: unknown): value is SimulationRunResult {
+  if (!value || typeof value !== 'object') return false;
+  const r = value as SimulationRunResult;
+  const s = r.setup;
+  return text(r.id) && text(r.completedAt) && Number.isFinite(Date.parse(r.completedAt)) && Number.isFinite(r.seed)
+    && text(r.callout) && text(r.board?.name) && positive(r.board.width) && positive(r.board.depth)
+    && s?.mode === 'mechanic_test' && validBoardRef(s.boardRef) && text(s.rulesetId)
+    && [10, 100, 1000].includes(s.runsPerVariant) && collection(s.testUnits, validUnit)
+    && Array.isArray(s.sequence) && s.sequence.length > 0 && s.sequence.every(step => text(step?.mechanicId)
+      && Array.isArray(step.activeModifierIds) && step.activeModifierIds.every(text))
+    && typeof s.spread?.enabled === 'boolean' && Array.isArray(s.spread.variants)
+    && Array.isArray(r.mechanics) && r.mechanics.length === s.sequence.length && r.mechanics.every(m => m && validMechanic(m))
+    && Array.isArray(r.variants) && r.variants.length > 0 && r.variants.length <= letters.length && r.variants.every((v, i) =>
+      v?.id === letters[i] && (text(v.value) || Number.isFinite(v.value)) && v.runs === s.runsPerVariant
+      && distance(v.attempts) && rate(v.passRate) && rate(v.winRate) && rate(v.netOutcomeRate)
+      && [v.outcome?.mean, v.outcome?.min, v.outcome?.max, v.outcome?.p10, v.outcome?.p50, v.outcome?.p90].every(rate)
+      && Array.isArray(v.funnel) && v.funnel.length === s.sequence.length
+      && v.funnel.every(f => text(f?.label) && distance(f.passes) && rate(f.passRate))
+      && Array.isArray(v.heatmap) && v.heatmap.length === 4 && v.heatmap.every(h =>
+        ['kills', 'hits', 'movement', 'objectives'].includes(h?.layer) && positive(h.cellInches) && positive(h.rows)
+        && positive(h.columns) && Array.isArray(h.cells) && h.cells.every(c =>
+          distance(c?.x) && distance(c.y) && c.x < h.columns && c.y < h.rows && positive(c.count)))
+      && Array.isArray(v.samples) && v.samples.length > 0 && v.samples.every(sample =>
+        Array.isArray(sample?.frames) && sample.frames.length === sample.turns + 1 && sample.frames.every(frame =>
+          distance(frame?.turn) && Array.isArray(frame.units) && frame.units.every(u => text(u?.id) && distance(u.hp)
+            && positive(u.number) && ['A', 'B'].includes(u.team) && typeof u.alive === 'boolean' && distance(u.x) && distance(u.y))
+          && Array.isArray(frame.events) && frame.events.every(e => distance(e?.x) && distance(e.y)
+            && ['move', 'hit', 'kill', 'objective'].includes(e.type)))));
 }

@@ -5,7 +5,7 @@ import { boardDetails, boardLabel, type SavedBoardEntry } from '../../state/simu
 interface Props {
   entries: SavedBoardEntry[];
   selected: SavedBoardEntry;
-  onSelect: (name: string) => void;
+  onSelect: (entry: SavedBoardEntry) => void;
 }
 
 export default function BoardDropdown({ entries, selected, onSelect }: Props) {
@@ -15,7 +15,7 @@ export default function BoardDropdown({ entries, selected, onSelect }: Props) {
   const open = active !== null;
   const begin = () => setActive(entries.indexOf(selected));
   const close = () => { setActive(null); trigger.current?.focus(); };
-  const choose = (entry: SavedBoardEntry) => { onSelect(entry.name); close(); };
+  const choose = (entry: SavedBoardEntry) => { onSelect(entry); close(); };
 
   useEffect(() => {
     if (active !== null) {

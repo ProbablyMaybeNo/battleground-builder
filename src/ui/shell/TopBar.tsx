@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRulesetsDrawer } from '../simulate/RulesetsProvider';
 import RulesetsDrawer from '../simulate/RulesetsDrawer';
 import { Box, CircleHelp, MapPin, MousePointer2, Redo2, Save, Undo2 } from 'lucide-react';
 import { useBattle } from '../../state/battle';
@@ -41,7 +42,7 @@ function BoardTools() {
 export default function TopBar({ welcome, onNavigate }: { welcome: boolean; onNavigate: () => void }) {
   const workspace = useEditor(s => s.workspace), helpOpen = useEditor(s => s.helpOpen);
   const navigate = (id: typeof workspace) => { onNavigate(); goToWorkspace(id); };
-  const dialog = useRef<HTMLDialogElement>(null);
+  const { dialog, running } = useRulesetsDrawer();
   const [mobile, setMobile] = useState(() => matchMedia('(max-width: 768px)').matches);
   useEffect(() => {
     const query = matchMedia('(max-width: 768px)');
@@ -53,7 +54,7 @@ export default function TopBar({ welcome, onNavigate }: { welcome: boolean; onNa
     <div className="workspace-tabs" role="tablist" aria-label="Workspaces" onKeyDown={tabListKeys}>
       {WORKSPACES.map(id => <Tab key={id} data-workspace-tab={id} selected={workspace === id} hotkey={workspaceHotkey[id]} title={`${workspaceNames[id]} (Ctrl+${workspaceHotkey[id]})`} onClick={() => navigate(id)}>{workspaceNames[id]}</Tab>)}
     </div>
-    <button className="sim-rulesets" aria-haspopup="dialog" onClick={event => {
+    <button className="sim-rulesets" disabled={running} aria-haspopup="dialog" onClick={event => {
       event.currentTarget.focus();
       dialog.current?.showModal();
     }}>Rulesets{!mobile && <span> · Private</span>}</button>

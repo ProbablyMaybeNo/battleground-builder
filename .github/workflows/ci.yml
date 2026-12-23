@@ -186,7 +186,7 @@ jobs:
         run: docker rm -f rc rc-protected || true
 
   simulate-v2:
-    name: Simulate shell, rulesets and account saves
+    name: Simulate shell, rulesets, setup and account saves
     runs-on: ubuntu-latest
     env:
       PLAYWRIGHT_DEV_SERVER: "1"
@@ -198,7 +198,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chrome
-      - run: npx playwright test --project=app e2e/simulate-v2-shell.spec.ts e2e/simulate-v2-rulesets.spec.ts e2e/account-configured.spec.ts
+      - run: npx playwright test --project=app e2e/simulate-v2-shell.spec.ts e2e/simulate-v2-rulesets.spec.ts e2e/simulate-v2-setup.spec.ts e2e/account-configured.spec.ts
         env:
           VITE_SUPABASE_URL: https://bgb-qa.example.test
           VITE_SUPABASE_ANON_KEY: bgb-test-only-anon-key

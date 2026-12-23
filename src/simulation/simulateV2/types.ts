@@ -63,9 +63,66 @@ export interface TestSequenceStep {
   onPass: 'next' | 'stop';
 }
 
-// M3 extends this selection with a board, spread, units and runs per variant.
+export type BoardRef = { source: 'local' | 'account' | 'legacy'; id: string };
+export const letters = ['A', 'B', 'C', 'D', 'E'] as const;
+export type VariantId = typeof letters[number];
+export type VariantValue = number | DiceType;
+export interface VariantTarget {
+  stepIndex: number;
+  path: 'target.value' | 'diceCount' | 'diceType' |
+    `modifier:${string}.${'value' | 'delta' | 'count' | 'maxRerolls' | 'on' | 'onNatural' | 'trigger.inches' | 'trigger.withinInches'}`;
+}
+export interface VariantSpread {
+  enabled: boolean;
+  target: VariantTarget | null;
+  variants: { id: VariantId; value: VariantValue; isBaseline: boolean }[];
+}
 export interface SequenceSetup {
   mode: 'mechanic_test';
   rulesetId: string;
+  boardRef: BoardRef | null;
   sequence: TestSequenceStep[];
+  spread: VariantSpread;
+  runsPerVariant: 10 | 100 | 1000;
+  testUnits: UnitTemplate[];
 }
+
+export interface Point { x: number; y: number }
+export interface ReplayUnit extends Point {
+  id: string; team: 'A' | 'B'; number: number; hp: number; alive: boolean;
+}
+export interface ReplayEvent extends Point {
+  type: 'move' | 'hit' | 'kill' | 'objective';
+  unitId: string;
+  targetId?: string;
+}
+export interface ReplayFrame { turn: number; units: ReplayUnit[]; events: ReplayEvent[] }
+export interface Heatmap {
+  layer: 'kills' | 'hits' | 'movement' | 'objectives';
+  cellInches: number;
+  columns: number;
+  rows: number;
+  cells: (Point & { count: number })[];
+}
+export interface VariantResult {
+  id: VariantId;
+  value: VariantValue | 'Baseline';
+  runs: number;
+  attempts: number;
+  passRate: number;
+  netOutcomeRate: number;
+  winRate: number;
+  outcome: { mean: number; min: number; max: number; p10: number; p50: number; p90: number };
+  funnel: { stepIndex: number; label: string; passes: number; passRate: number }[];
+  heatmap: Heatmap[];
+  samples: { index: number; turns: number; frames: ReplayFrame[] }[];
+}
+export interface SimulationResult {
+  seed: number;
+  setup: SequenceSetup;
+  mechanics: Mechanic[];
+  board: { name: string; width: number; depth: number };
+  variants: VariantResult[];
+  callout: string;
+}
+export interface SimulationRunResult extends SimulationResult { id: string; completedAt: string }
