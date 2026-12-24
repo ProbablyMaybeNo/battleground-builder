@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Spread } from './BalanceReport';
 import { describe, expect, it } from 'vitest';
 import { emptyBoard } from '../../domain/model';
 import { runSimulation } from '../../simulation/simulateV2/engine';
@@ -7,7 +10,7 @@ import { normalizedCells } from './heatmap';
 import { reportCsv } from './reportExport';
 
 describe('balance report', () => {
-  it('exports deterministic, rectangular CSV with escaped names and raw rates per variant and step', async () => {
+  async function sampleResult() {
     const board = emptyBoard(24, 18);
     board.name = 'Sector "9", west';
     const first: Mechanic = { id: 'hit', name: 'To\r\nHit', isCore: true, diceCount: 1,
@@ -21,8 +24,19 @@ describe('balance report', () => {
         id: team, name: team, team, count: 1, moveInches: 6, rangeInches: 18, hp: 2,
       })),
     };
-    const result = { ...await runSimulation({ board, setup, mechanics, seed: 42 }),
+    return { ...await runSimulation({ board, setup, mechanics, seed: 42 }),
       id: 'test', completedAt: '2026-12-22T00:00:00Z' };
+  }
+
+  it('labels each spread button with its outcome and marks the inspected variant', async () => {
+    const result = await sampleResult();
+    const html = renderToStaticMarkup(createElement(Spread, { result, inspected: result.variants[1], inspect: () => {} }));
+    expect(html).toMatch(/<button type="button" aria-pressed="false" aria-label="Inspect Variant A \(3\), net outcome [\d.]+%"/);
+    expect(html).toMatch(/<button type="button" aria-pressed="true" aria-label="Inspect Variant B \(4\), net outcome [\d.]+%"/);
+  });
+
+  it('exports deterministic, rectangular CSV with escaped names and raw rates per variant and step', async () => {
+    const result = await sampleResult();
     const csv = reportCsv(result);
     expect(reportCsv(result)).toBe(csv);
     expect(csv).toContain('"Sector ""9"", west"');

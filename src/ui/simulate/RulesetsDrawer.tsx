@@ -12,13 +12,11 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
   const state = useRulesets();
   const { active, rulesets, storageOk, deleted } = state;
   const [tab, setTab] = useState(0);
-  const { request, dialog } = useRulesetsDrawer();
+  const { request } = useRulesetsDrawer();
   useLayoutEffect(() => {
     if (!request) return;
     setTab(request.destination === 'units' ? 1 : 0);
-    const body = dialog.current?.querySelector('.sim-drawer-body');
-    if (body) body.scrollTop = 0;
-  }, [request, dialog]);
+  }, [request]);
   const [naming, setNaming] = useState<'New' | 'Rename'>();
   const [confirmation, setConfirmation] = useState<{ name: string; remove: () => void }>();
   const confirmDelete = (name: string, remove: () => void) => setConfirmation({ name, remove });
@@ -83,6 +81,11 @@ export default function RulesetsDrawer({ dialog, onTest }: { dialog: RefObject<H
   // showModal makes the rest of the document inert and restores focus on close.
   return <dialog ref={dialog} data-theme="simulate-v2" className="sim-drawer" role="dialog"
     aria-modal="true" aria-labelledby="rulesets-title"
+    onToggle={event => {
+      if (event.target !== event.currentTarget || !event.currentTarget.open) return;
+      const body = event.currentTarget.querySelector('.sim-drawer-body');
+      if (body) body.scrollTop = 0;
+    }}
     onClick={event => {
       if (event.target === event.currentTarget && event.clientX < event.currentTarget.getBoundingClientRect().left)
         event.currentTarget.close();

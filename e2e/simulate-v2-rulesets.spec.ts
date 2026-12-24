@@ -44,6 +44,21 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
     test.use({ viewport: { width, height } });
     test.beforeEach(async ({ page }) => { await page.goto('/#simulate'); });
 
+    test('Rulesets reopens at the top after scrolling past the no-core hint', async ({ page }) => {
+      const dialog = await open(page);
+      await button(dialog, '★ Core Mechanic').click();
+      await button(dialog, 'Save').click();
+      await expect(dialog.getByText('No core mechanic. New mechanics start from defaults.', { exact: true })).toBeVisible();
+      await button(dialog, '+ Add Modifier').click();
+      const body = dialog.locator('.sim-drawer-body');
+      await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
+      expect(await body.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+      await button(dialog, 'Close My Rulesets').click();
+      await open(page);
+      await expect.poll(() => body.evaluate(el => el.scrollTop)).toBe(0);
+      await expect(dialog.getByLabel('Active ruleset')).toBeInViewport();
+    });
+
     test('SIM-06 private drawer, one Core and inherited dice, target and modifiers', async ({ page }) => {
       if (width < 768) await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByText('Rulesets')).toBeVisible();
       const dialog = await open(page);

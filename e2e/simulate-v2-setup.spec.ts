@@ -26,6 +26,7 @@ const add = async (page: Page, name: string) => {
 
 test.beforeEach(async ({ page }) => {
   const board = emptyBoard(24, 24);
+  board.name = 'Outpost / Sector 07';
   board.markers = [
     { id: 'o', type: 'objective', name: 'Objective', x: 11, y: 11, w: 2, d: 2, color: '#eeeeee', notes: '' },
     { id: 't', type: 'terminal', name: 'Terminal', x: 15, y: 15, w: 1, d: 1, color: '#eeeeee', notes: '' },
@@ -163,3 +164,12 @@ for (const width of [1280, 390, 320]) {
       .map(v => [v.id, v.nodes.map(n => [n.target, n.failureSummary])])).toEqual([]);
   });
 }
+
+test('320px setup fits the saved board name', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const name = page.locator('.sim-board-slot strong');
+  await expect(name).toHaveText('Outpost / Sector 07');
+  await page.evaluate(() => document.fonts.ready);
+  expect(await name.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

@@ -24,7 +24,7 @@ interface Props {
   edit: (compare?: boolean) => void;
 }
 
-function Spread({ result, inspected, inspect }: {
+export function Spread({ result, inspected, inspect }: {
   result: SimulationRunResult; inspected: VariantResult; inspect: (v: VariantResult) => void;
 }) {
   const { variants } = result;
@@ -36,11 +36,14 @@ function Spread({ result, inspected, inspect }: {
         <span title={comparison}>{comparison ?? 'Baseline'}</span></div>
       <ul aria-label="Net outcome by variant">
         {variants.map(v => <li key={v.id} aria-current={v === inspected}>
-          <div className="bar-track">
-            <strong>{percent(v.netOutcomeRate)}</strong>
-            <div className="spread-bar" style={{ height: v.netOutcomeRate / peak * 100 + '%' }}/>
-          </div>
-          <span title={label(v)}>{v.id} ({v.value})</span>
+          <button type="button" aria-pressed={v === inspected} onClick={() => inspect(v)}
+            aria-label={`Inspect ${label(v)}, net outcome ${percent(v.netOutcomeRate)}`}>
+            <span className="bar-track">
+              <strong>{percent(v.netOutcomeRate)}</strong>
+              <span className="spread-bar" style={{ height: v.netOutcomeRate / peak * 100 + '%' }}/>
+            </span>
+            <span title={label(v)}>{v.id} ({v.value})</span>
+          </button>
         </li>)}
       </ul>
     </section>
@@ -144,7 +147,7 @@ export default function BalanceReport(props: Props) {
         </div>
         <strong>Inspecting: {label(variant)}</strong>
         <select aria-label="Heatmap layer" data-layer={layer} value={layer} onChange={e => setLayer(e.target.value as Layer)}>
-          {layerIds.map(id => <option key={id} value={id}>Heatmap: {layers[id]}</option>)}
+          {layerIds.map(id => <option key={id} value={id}>{layers[id]}</option>)}
         </select>
         <select aria-label="Inspect on Board" value={variant.id} onChange={e => inspect(variants[e.target.selectedIndex])}>
           {variants.map(v => <option key={v.id} value={v.id}>{label(v)}</option>)}

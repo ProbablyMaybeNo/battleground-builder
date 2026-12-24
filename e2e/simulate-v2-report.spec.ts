@@ -57,6 +57,14 @@ test('SIM-12 spread, inspected funnel, four heatmaps, snapshot, CSV, re-run and 
   await run(page);
   const result = await readResult(page);
   await expect(page.locator('.spread-bar')).toHaveCount(5);
+  const bar = page.getByRole('button', { name: /^Inspect Variant B \(11\), net outcome/ });
+  await bar.click();
+  await expect(bar).toHaveAttribute('aria-pressed', 'true');
+  await expect(button(page, 'B 11')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.funnel caption')).toContainText('Variant B (11)');
+  await expect(page.getByText('Inspecting: Variant B (11)')).toBeVisible();
+  await expect(page.locator('.replay-bar')).toContainText('Variant B (11)');
+  await expect(page.locator('.balance-callout')).toContainText(result.callout);
   const picker = button(page, 'C 12');
   await picker.click();
   await expect(picker).toHaveAttribute('aria-pressed', 'true');
@@ -204,7 +212,16 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
     await run(page);
     await audit(page);
     if (width < 1024) {
-      await page.getByRole('combobox', { name: 'Heatmap layer' }).selectOption('movement');
+      const layer = page.getByRole('combobox', { name: 'Heatmap layer' });
+      await layer.selectOption('movement');
+      await expect(layer.locator('option:checked')).toHaveText('Movement');
+      expect(await layer.evaluate(el => {
+        const context = document.createElement('canvas').getContext('2d')!;
+        context.font = getComputedStyle(el).font;
+        return context.measureText('Movement').width + 32 <= el.clientWidth;
+      })).toBe(true);
+      await page.locator('.spread button').nth(1).click();
+      await expect(page.getByRole('combobox', { name: 'Inspect on Board' })).toHaveValue('B');
       await page.getByRole('combobox', { name: 'Inspect on Board' }).selectOption('C');
       await expect(page.locator('.replay-bar')).toContainText('Variant C (12)');
       await button(page, 'Setup').click();
@@ -226,6 +243,11 @@ test('SIM-15 keyboard navigation from workspace tabs to run and report', async (
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Balance Report' })).toBeFocused();
   await page.keyboard.press('Tab');
+  for (const bar of await page.locator('.spread button').all()) {
+    await expect(bar).toBeFocused();
+    await expect(bar).toHaveCSS('outline-width', '2px');
+    await page.keyboard.press('Tab');
+  }
   await expect(button(page, 'A 10')).toBeFocused();
   await expect(button(page, 'A 10')).toHaveCSS('outline-width', '2px');
 });
