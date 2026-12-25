@@ -111,7 +111,7 @@ export default function MechanicBuilder({ onTest, confirmDelete, startNew }: {
     <section className="sim-mechanics" aria-label="All Mechanics">
       <h3>All Mechanics ({mechanics.length})</h3>
       {!mechanics.length && <p>No mechanics yet. Add your first mechanic to get started.</p>}
-      {!core && <p>Set a ★ Core Mechanic so new mechanics inherit your base dice.</p>}
+      {!core && <p>No core mechanic. New mechanics start from defaults.</p>}
       {mechanics.map(item => <div key={item.id} className="sim-mechanic" data-editing={m?.id === item.id}>
         <div className="sim-description">
           <div className="sim-row">

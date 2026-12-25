@@ -85,6 +85,26 @@
     padding: 16px;
     border-right: 1px solid var(--sim-color-border-default);
   }
+  @media (min-width: 1024px) {
+    .sim-rail {
+      scrollbar-width: thin;
+      scrollbar-color: var(--sim-color-border-strong) var(--sim-color-bg-surface);
+    }
+    /* An explicit width keeps the thumb visible on overlay scrollbar systems.
+       Non-auto standard properties would override the WebKit styles. */
+    @supports selector(::-webkit-scrollbar) {
+      .sim-rail {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+      }
+      .sim-rail::-webkit-scrollbar { width: 6px; }
+      .sim-rail::-webkit-scrollbar-track { background: var(--sim-color-bg-surface); }
+      .sim-rail::-webkit-scrollbar-thumb {
+        background: var(--sim-color-border-strong);
+        border-radius: 3px;
+      }
+    }
+  }
   .sim-rail header, .sim-preview header, .sim-drawer header {
     display: flex;
     align-items: center;
@@ -374,5 +394,10 @@
   }
   @media (max-width: 365px) {
     .sim-rail .sim-tiles { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  }
+  @media (max-width: 360px) {
+    [data-workspace=simulate] .topbar:has(.sim-board-slot .sim-dropdown) .sim-current { display: none; }
+    .sim-board-slot { max-width: none; }
+    .sim-board-slot .sim-dropdown > button { padding-inline: 3px; gap: 0; }
   }
 }

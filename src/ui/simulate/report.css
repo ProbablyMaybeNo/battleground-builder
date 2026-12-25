@@ -41,7 +41,7 @@
   border-bottom: var(--edge);
   font-weight: 700;
 }
-.report-summary span, .report-line span, .spread li > span, .funnel th {
+.report-summary span, .report-line span, .spread button > span[title], .funnel th {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -115,11 +115,24 @@
   gap: 4px;
   list-style: none;
   text-align: center;
-  margin: 24px 0 0;
+  margin: 0;
   padding: 0;
 }
 .spread li { flex: 1; min-width: 0; max-width: 80px; }
-.spread li > span { display: block; font-size: 12px; }
+.sim-workspace .balance-workspace .spread button[aria-pressed]:enabled {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 24px 0 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.spread button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.spread button > span[title] { display: block; font-size: 12px; }
 .bar-track {
   height: 100px;
   display: flex;
