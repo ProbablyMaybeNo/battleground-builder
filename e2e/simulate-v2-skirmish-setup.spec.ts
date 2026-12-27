@@ -13,12 +13,13 @@ test.beforeEach(async ({ page }) => {
   const base = sampleBoard().markers[0];
   board.markers = (['objective', 'objective', 'terminal', 'terminal'] as const).map((type, i) =>
     ({ ...base, type, id: 'marker-' + i, x: 14 + 3 * i, y: 4 + 5 * i }));
-  await page.addInitScript(board => {
+  const seed = await page.addInitScript(board => {
     localStorage.setItem('bgb.simulate.boards.v1', JSON.stringify([
       { id: 'relay', source: 'local', name: board.name, board, savedAt: '2026-12-01T00:00:00Z' },
     ]));
   }, board);
   await page.goto('/#simulate');
+  await seed.dispose();
   await button(page, 'Full Skirmish').click();
 });
 
@@ -109,6 +110,23 @@ test('Turn & Actions edits include a collapsed Advanced fold', async ({ page }) 
   await drawer.getByText('Advanced').click();
   await expect(drawer.getByLabel('Difficult')).toHaveValue('mud, rock');
   await expect(drawer.getByRole('combobox', { name: 'First Turn', exact: true })).toHaveValue('team_b');
+});
+
+test('Objective Rules only offers bulk actions for repeated marker kinds', async ({ page }) => {
+  for (const indices of [[0, 1, 2], [0, 2]]) {
+    await page.evaluate(indices => {
+      const key = 'bgb.simulate.boards.v1';
+      const [saved] = JSON.parse(localStorage.getItem(key)!);
+      saved.board.markers = indices.map(i => saved.board.markers[i]);
+      localStorage.setItem(key, JSON.stringify([saved]));
+    }, indices);
+    await page.reload();
+    await button(page, /^Objectives & VP/).click();
+    await expect(panel(page).getByRole('region')).toHaveCount(indices.length);
+    await expect(panel(page).locator('.sk-tools')).toHaveCount(indices.length === 2 ? 0 : 1);
+    await expect(button(page, 'Apply to all Objectives')).toHaveCount(indices.length === 2 ? 0 : 1);
+    await expect(button(page, 'Apply to all Terminals')).toHaveCount(0);
+  }
 });
 
 test('rail and live markers open Objective Rules, focus cards and copy settings by kind', async ({ page }) => {

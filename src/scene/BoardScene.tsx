@@ -43,7 +43,7 @@ function PreviewNavigation({ board, previewCamera }: { board: Board; previewCame
     const pitch = Math.PI / 5;
     const rise = height * Math.cos(pitch);
     // Include the projected ruler offsets, then leave a fixed gutter for text.
-    const paddingX = previewCamera ? 64 : 40;
+    const paddingX = previewCamera ? (window.matchMedia('(min-width: 1024px)').matches ? 112 : 64) : 40;
     const paddingY = previewCamera ? (size.height < 250 ? 46 : 80) : 32;
     const fit = Math.max(.1, Math.min((size.width - paddingX) / (board.width + 2 * .85),
       (size.height - paddingY) / (board.depth * Math.sin(pitch) + rise)));

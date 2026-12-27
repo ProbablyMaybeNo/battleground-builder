@@ -302,8 +302,8 @@ function Workspace() {
               {!boardSlot && dropdown}
               {loading && <p role="status">Loading saved boards…</p>}
               {selected?.source === 'sample' && !loading && <div className="sim-board-empty">
-                <p>Sample board · No saved boards yet</p>
-                <button onClick={() => goToWorkspace('board', true)}>Open Board Builder</button>
+                <p>Sample board ·</p>
+                <button onClick={() => goToWorkspace('board', true)}>Open Board Builder <span aria-hidden="true">→</span></button>
               </div>}
               {error && <p role="status">Account boards couldn’t be loaded.</p>}
             </section>}

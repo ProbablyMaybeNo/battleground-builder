@@ -170,7 +170,7 @@
   }
   .sim-workspace button:hover:enabled { background: var(--sim-color-bg-hover); }
   .sim-workspace button:disabled { cursor: default; opacity: 1; filter: none; }
-  .sim-board-empty, .sim-placeholder {
+  .sim-placeholder {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -180,14 +180,18 @@
     background: var(--sim-color-bg-raised);
     color: var(--sim-color-accent-text);
   }
-  .sim-board-empty { flex-direction: column; align-items: stretch; gap: 8px; }
+  .sim-board-empty { display: flex; align-items: center; gap: 6px; }
   .sim-board-empty p { color: var(--text); font-weight: 600; }
-  .sim-board-empty button, .sim-mode button[aria-pressed="true"] {
+  .sim-board-empty button { background: transparent; color: var(--sim-color-accent-text); border: 0; padding: 0; }
+  @media (min-width: 1024px) {
+    .sim-board-empty button { min-height: 28px; }
+  }
+  .sim-mode button[aria-pressed="true"] {
     background: var(--sim-color-accent);
     color: var(--sim-color-text-on-accent);
     border: 0;
   }
-  .sim-board-empty button:hover:enabled, .sim-mode button[aria-pressed="true"]:hover:enabled { background: var(--sim-color-accent-hover); }
+  .sim-mode button[aria-pressed="true"]:hover:enabled { background: var(--sim-color-accent-hover); }
   .sim-dropdown { position: relative; }
   .sim-dropdown > button {
     display: grid;

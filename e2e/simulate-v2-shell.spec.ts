@@ -124,10 +124,21 @@ test('SIM-03 saved board list, keyboard selection and isolated read-only 3D scen
 
 test('SIM-04 empty list opens Board Builder', async ({ page }) => {
   await page.goto('/#simulate');
-  await expect(page.getByText('No saved boards yet')).toBeVisible();
+  await expect(page.getByText('Sample board ·', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Open Board Builder' }).click();
   await expect(page).toHaveURL(/#board$/);
   await expect(page.getByRole('navigation', { name: 'Board tools' })).toBeVisible();
+});
+
+test('cold-start Full Skirmish fits all setup steps in the desktop rail', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/#simulate');
+  await expect(page.getByText('Sample board ·', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Full Skirmish' }).click();
+  const rail = page.locator('.sim-rail');
+  const row = rail.getByRole('button', { name: /^Win & Fairness/ });
+  await expect(row).toBeInViewport({ ratio: 1 });
+  expect(await rail.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
 });
 
 async function audit(page: Page) {
@@ -256,7 +267,7 @@ test('a cleared starter sequence stays empty across reload, navigation and mode 
 test('mobile starter setup explains the sample and links to Board Builder', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#simulate');
-  await expect(page.getByText('Sample board · No saved boards yet')).toBeVisible();
+  await expect(page.getByText('Sample board ·', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Open Board Builder' }).click();
   await expect(page).toHaveURL(/#board$/);
 });
