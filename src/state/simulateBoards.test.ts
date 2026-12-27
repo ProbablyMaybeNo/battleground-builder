@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSessionStorageProxy } from '../account/sessionPersistence';
 import { emptyBoard, sampleBoard } from '../domain/model';
-import { SAVE_KEY } from '../domain/persistence';
+import { parseBoard, SAVE_KEY } from '../domain/persistence';
 import { BOARDS_KEY, boardLabel, mergeBoards, readSavedBoards, recordSavedBoard, starterEntry } from './simulateBoards';
 
 function storage() {
@@ -28,6 +28,16 @@ describe('Simulate saved boards', () => {
     expect(sample.board.structures.map(s => s.id)).toEqual(starterEntry().board.structures.map(s => s.id));
     expect(readSavedBoards()).toEqual([]);
     expect(localStorage.getItem(BOARDS_KEY)).toBeNull();
+  });
+
+  it('keeps all six sample openings attached to stable structure ids', () => {
+    const { board } = starterEntry();
+    const ids = board.structures.map(s => s.id);
+    expect(ids).toEqual(ids.map((_, i) => 'sample-structure-' + i));
+    expect(board.elements).toHaveLength(6);
+    for (const element of board.elements) expect(ids).toContain(element.parentId);
+    expect(board.elements.map(e => e.parentId)).toEqual(starterEntry().board.elements.map(e => e.parentId));
+    expect(parseBoard(JSON.stringify(board))).toEqual(board);
   });
 
   it.each(['session', 'persistent'])('seeds once from %s storage without changing either original', source => {

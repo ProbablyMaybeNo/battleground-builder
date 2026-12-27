@@ -95,6 +95,7 @@ interface Snapshot {
 
 type Mode = SequenceSetup['mode'] | SkirmishSetup['mode'];
 interface RulesetsState extends Snapshot, SkirmishDraft {
+  hasSetup: boolean;
   mode: Mode;
   setMode(mode: Mode): void;
   updateSkirmishSetup(patch: Partial<SkirmishSetup>): void;
@@ -188,7 +189,7 @@ export function createRulesetsStore(userId?: string) {
         clearedRoles: next.clearedRoles ?? clearedRoles,
       };
       const draftOk = skirmishSetup === draft.skirmishSetup || persist(draft);
-      set({ ...next, ...draft, deleted, storageOk: rulesOk && setupOk && draftOk });
+      set({ ...next, ...draft, deleted, hasSetup: true, storageOk: rulesOk && setupOk && draftOk });
     }
     function update(patch: Partial<Pick<Ruleset, 'name' | 'mechanics' | 'units' | 'winConditions' | 'winConditionsInitialized'>>, deletedName?: string) {
       const { rulesets, active, setup } = get();
@@ -197,7 +198,7 @@ export function createRulesetsStore(userId?: string) {
       commit({ rulesets: next, active: updated, setup: reconcile(next, setup) }, deletedName);
     }
     return {
-      rulesets, active, setup, mode, ...draft, storageOk: persist(draft) && storageOk, last, partial, resultSaved: true,
+      rulesets, active, setup, hasSetup: selection !== null, mode, ...draft, storageOk: persist(draft) && storageOk, last, partial, resultSaved: true,
       setMode(mode) {
         set({ mode, storageOk: write(modeKey, mode) && get().storageOk });
       },

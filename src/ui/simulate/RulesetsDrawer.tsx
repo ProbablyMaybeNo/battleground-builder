@@ -21,8 +21,8 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
     setTab(request.destination === 'units' ? 1 : request.destination === 'win_conditions' ? 2 : 0);
   }, [request]);
   const [naming, setNaming] = useState<'New' | 'Rename'>();
-  const [confirmation, setConfirmation] = useState<{ name: string; remove: () => void }>();
-  const confirmDelete = (name: string, remove: () => void) => setConfirmation({ name, remove });
+  const [confirmation, setConfirmation] = useState<{ name: string; remove: () => void; deletingDraft: boolean }>();
+  const confirmDelete = (name: string, remove: () => void, deletingDraft = true) => setConfirmation({ name, remove, deletingDraft });
   const counts = [active.mechanics.length, active.units.length, active.winConditions.length];
   return <div className="sim-drawer-body">
     <div className="sim-row sim-selector">
@@ -75,7 +75,11 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
     <Dialog open={!!confirmation} title={'Delete “' + (confirmation?.name ?? '') + '”?'} onClose={() => setConfirmation(undefined)}
       footer={<>
         <button onClick={() => setConfirmation(undefined)}>Cancel</button>
-        <button className="sim-delete" onClick={() => guard(() => { confirmation?.remove(); setConfirmation(undefined); })}>Delete</button>
+        <button className="sim-delete" onClick={() => {
+          const remove = () => { confirmation?.remove(); setConfirmation(undefined); };
+          if (confirmation?.deletingDraft) guard(remove);
+          else remove();
+        }}>Delete</button>
       </>}>
       <p>This also removes its steps from the test sequence.</p>
     </Dialog>

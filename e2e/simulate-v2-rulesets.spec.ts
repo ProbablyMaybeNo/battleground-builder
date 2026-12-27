@@ -316,3 +316,34 @@ for (const width of [1280, 320]) {
     }
   });
 }
+
+for (const draft of ['clean', 'edited', 'new']) {
+  test('deleting another mechanic or unit preserves the ' + draft + ' draft', async ({ page }) => {
+    await page.goto('/#simulate');
+    const dialog = await open(page);
+    const create = button(dialog, /New Mechanic/);
+    const name = dialog.getByLabel('Mechanic name');
+    await create.click();
+    await name.fill('Second roll');
+    await button(dialog, 'Save').click();
+    if (draft === 'new') await create.click();
+    else await button(dialog.locator('.sim-mechanic').filter({ hasText: 'Attack Roll' }), 'Edit').click();
+    if (draft !== 'clean') await name.fill('Pending roll');
+    await button(dialog, 'Delete mechanic Second roll').click();
+    await button(dialog, 'Delete').click();
+    await expect(button(dialog, 'Delete mechanic Second roll')).toHaveCount(0);
+    await expect(dialog.locator('.sim-editor')).toHaveAttribute('data-open', 'true');
+    await expect(name).toHaveValue(draft === 'clean' ? 'Attack Roll' : 'Pending roll');
+    if (draft !== 'clean') await button(dialog, 'Save').click();
+
+    await dialog.getByRole('tab', { name: /Units/ }).click();
+    if (draft === 'new') await button(dialog, '+ Add unit template').click();
+    else await button(dialog.locator('.sim-unit').filter({ hasText: 'Rifleman' }), 'Edit').click();
+    const unit = dialog.getByLabel('Unit name');
+    if (draft !== 'clean') await unit.fill('Pending unit');
+    await button(dialog, 'Remove Breacher').click();
+    await expect(button(dialog, 'Remove Breacher')).toHaveCount(0);
+    await expect(unit).toHaveValue(draft === 'clean' ? 'Rifleman' : 'Pending unit');
+    await expect(button(dialog, 'Discard changes')).toHaveCount(0);
+  });
+}

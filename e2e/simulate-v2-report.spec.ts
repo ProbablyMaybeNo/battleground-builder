@@ -254,3 +254,13 @@ test('SIM-15 keyboard navigation from workspace tabs to run and report', async (
   await expect(button(page, 'A 10')).toBeFocused();
   await expect(button(page, 'A 10')).toHaveCSS('outline-width', '2px');
 });
+
+test('re-run uses the current board after the report board is removed', async ({ page }) => {
+  await page.goto('/#simulate');
+  await run(page);
+  await page.evaluate(() => localStorage.removeItem('bgb.simulate.boards.v1'));
+  await page.reload();
+  await expect(page.getByText(/Showing the original board dimensions/)).toBeVisible();
+  await button(page, 'Re-run').click();
+  await expect.poll(async () => (await readResult(page)).setup.boardRef).toEqual({ id: 'outpost', source: 'sample' });
+});

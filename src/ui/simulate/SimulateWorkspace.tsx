@@ -96,7 +96,7 @@ const Preview = memo(function Preview({ selected, units, ...markers }: { selecte
 
 function Workspace() {
   const { entries, loading, error } = useBoards();
-  const { setup, updateSetup, rulesets, active, saveResult, last, partial, mode, setMode,
+  const { setup, hasSetup, updateSetup, rulesets, active, saveResult, last, partial, mode, setMode,
     skirmishSetup, syncSkirmishBoard, snapshots } = useRulesets();
   const [snapshotId, setSnapshotId] = useState<string>();
   const snapshot = snapshots.find(s => s.skirmish && snapshotKey(s) === snapshotId);
@@ -129,17 +129,18 @@ function Workspace() {
   }, [request]);
   useEffect(() => { setRequest(undefined); setFailure(''); }, [mode, view]);
   const ref = setup.boardRef;
-  const selected = entries.find(e => e.id === ref?.id && e.source === ref.source) ?? entries[0];
-  const opened = useRef(false);
+  // A saved snapshot needs a selected board before substituting the starter for a lost save.
+  const current = entries.find(e => e.id === ref?.id && e.source === ref.source);
+  const fallback = entries[0];
+  const selected = current ?? (snapshot && fallback?.source === 'sample' ? undefined : fallback);
   useEffect(() => {
-    if (skirmish || view !== 'setup') { opened.current = false; return; }
-    if (opened.current) return;
-    opened.current = true;
+    // A saved empty sequence is intentional, even after switching modes or reloading.
+    if (hasSetup) return;
     const core = active.mechanics.find(m => m.isCore);
     if (!setup.sequence.length && core) {
       updateSetup({ sequence: [{ mechanicId: core.id, activeModifierIds: core.modifiers.map(m => m.id), onPass: 'stop' }] });
     }
-  }, [skirmish, view, active, setup.sequence, updateSetup]);
+  }, [hasSetup, active, setup.sequence, updateSetup]);
 
   const deployment = useMemo(() => {
     try {
@@ -168,9 +169,10 @@ function Workspace() {
 
   useEffect(() => {
     if (loading || error || progress || !selected || (ref?.id === selected.id && ref.source === selected.source)) return;
+    if (view === 'report' && ref && selected.source === 'sample') return;
     if (ref) setStatus('Saved board unavailable. Selected ' + selected.name + '.');
     updateSetup({ boardRef: { id: selected.id, source: selected.source } });
-  }, [selected, ref, progress, loading, error, updateSetup]);
+  }, [selected, ref, progress, loading, error, view, updateSetup]);
 
   useEffect(() => {
     if (selected && !loading) syncSkirmishBoard(selected.board);
@@ -193,12 +195,9 @@ function Workspace() {
   }
 
   const { rangedAttack, meleeAttack } = skirmishSetup.roleBindings;
-  const skirmishHint = loading ? 'Loading saved boards…'
-    : !rangedAttack && !meleeAttack ? 'Select an attack in Step 3.'
+  const skirmishHint = !rangedAttack && !meleeAttack ? 'Select an attack in Step 3.'
     : skirmishSetup.teams.some(t => !t.roster.length) ? 'Add units to both teams in Step 4.' : deployment.hint;
-  const missingBoard = view === 'report' && result && !entries.some(entry =>
-    entry.id === result.setup.boardRef?.id && entry.source === result.setup.boardRef.source);
-  const hint = missingBoard ? 'Choose a board in Setup.' : !selected ? 'Select a saved board to run.' : skirmish ? skirmishHint
+  const hint = loading ? 'Loading saved boards…' : !selected ? 'Select a saved board to run.' : skirmish ? skirmishHint
     : !setup.sequence.length ? 'Add a step to run.'
     : deployment.hint ?? (!['A', 'B'].every(team => setup.testUnits.some(u => u.team === team))
       ? 'Add units to both teams in My Rulesets.' : undefined);
@@ -298,7 +297,7 @@ function Workspace() {
         <aside className="sim-rail" aria-labelledby="sim-title">
           <fieldset disabled={!!progress}>
             <header><h1 id="sim-title" tabIndex={skirmish ? -1 : undefined}>Simulation setup</h1><span>Step 1–5</span></header>
-            {(!boardSlot || !selected || error) && <section>
+            {(!boardSlot || !selected || error || (selected.source === 'sample' && !loading)) && <section>
               <h2>1 · Board</h2>
               {!boardSlot && dropdown}
               {loading && <p role="status">Loading saved boards…</p>}

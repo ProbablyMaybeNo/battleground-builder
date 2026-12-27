@@ -68,7 +68,7 @@ function Modifiers({ modifiers, change, editing, setEditing, setDirty }: {
 
 export default function MechanicBuilder({ onTest, confirmDelete, startNew }: {
   startNew?: boolean;
-  onTest: (id: string) => void; confirmDelete: (name: string, remove: () => void) => void;
+  onTest: (id: string) => void; confirmDelete: (name: string, remove: () => void, deletingDraft: boolean) => void;
 }) {
   const { active, saveMechanic, deleteMechanic, storageOk } = useRulesets();
   const { mechanics } = active;
@@ -146,8 +146,8 @@ export default function MechanicBuilder({ onTest, confirmDelete, startNew }: {
           <button className="sim-action" onClick={() => guard(() => onTest(item.id))}>Test →</button>
           <button aria-label={'Delete mechanic ' + item.name} onClick={() => confirmDelete(item.name, () => {
             deleteMechanic(item.id);
-            cancel();
-          })}><Trash2 size={16}/></button>
+            if (draft?.id === item.id) cancel();
+          }, draft?.id === item.id)}><Trash2 size={16}/></button>
         </div>
       </div>)}
       <button className="sim-action sim-new" onClick={() => guard(() => edit(newMechanic(active)))}>

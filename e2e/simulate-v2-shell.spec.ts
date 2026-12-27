@@ -231,3 +231,64 @@ for (const [width, height] of [[1280, 800], [768, 1024], [390, 844], [320, 568]]
     }
   });
 }
+
+test('a cleared starter sequence stays empty across reload, navigation and mode changes', async ({ page }) => {
+  await page.goto('/#simulate');
+  const steps = page.locator('.sim-sequence li strong');
+  const run = page.getByRole('button', { name: 'Run simulations' });
+  await expect(steps).toHaveText(['Attack Roll']);
+  await expect(run).toBeEnabled();
+  await page.getByRole('button', { name: 'Remove step 1' }).click();
+  await expect(run).toBeDisabled();
+  await page.reload();
+  await expect(run).toBeDisabled();
+  await expect(steps).toHaveCount(0);
+  await page.goto('/#simulate/report');
+  await page.getByRole('button', { name: 'Open Setup' }).click();
+  await expect(run).toBeDisabled();
+  await expect(steps).toHaveCount(0);
+  await page.getByRole('button', { name: 'Full Skirmish' }).click();
+  await page.getByRole('button', { name: 'Mechanic Test' }).click();
+  await expect(run).toBeDisabled();
+  await expect(steps).toHaveCount(0);
+});
+
+test('mobile starter setup explains the sample and links to Board Builder', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#simulate');
+  await expect(page.getByText('Sample board · No saved boards yet')).toBeVisible();
+  await page.getByRole('button', { name: 'Open Board Builder' }).click();
+  await expect(page).toHaveURL(/#board$/);
+});
+
+test('mechanic test waits for account boards before allowing a run', async ({ page }) => {
+  await page.route('**/src/account/useAccountEmail.ts', route => route.fulfill({
+    contentType: 'application/javascript', body: "export function useAccountEmail() { return 'player@example.test'; }",
+  }));
+  await page.route('**/src/state/simulateBoards.ts', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `export * from '/src/state/simulateBoards.ts?actual';
+      export function accountBoards() {
+        return new Promise(resolve => window.addEventListener('boards-ready', () => resolve([]), { once: true }));
+      }`,
+  }));
+  await page.goto('/#simulate');
+  const run = page.getByRole('button', { name: 'Run simulations' });
+  await expect(run).toBeDisabled();
+  await expect(run).toHaveAccessibleDescription('Loading saved boards…');
+  await page.evaluate(() => window.dispatchEvent(new Event('boards-ready')));
+  await expect(run).toBeEnabled();
+});
+
+test('failed default mechanic test names the retry quantity', async ({ page }) => {
+  await page.route('**/src/simulation/simulateV2/engine.ts', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `export * from '/src/simulation/simulateV2/engine.ts?actual';
+      export function runSimulation() { throw Error('Test failure'); }`,
+  }));
+  await page.goto('/#simulate');
+  const run = page.locator('.sim-start');
+  await expect(run).toHaveAccessibleName('Run simulations');
+  await run.click();
+  await expect(run).toHaveAccessibleName('Try again 100');
+});

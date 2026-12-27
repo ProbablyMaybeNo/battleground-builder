@@ -18,7 +18,13 @@ export function starterEntry(): SavedBoardEntry {
   const board = sampleBoard();
   // Stable references keep sample marker rules and terrain tags valid across reloads.
   board.markers.forEach((marker, i) => { marker.id = 'sample-marker-' + i; });
-  board.structures.forEach((structure, i) => { structure.id = 'sample-structure-' + i; });
+  const structureIds = new Map<string, string>();
+  board.structures.forEach((structure, i) => {
+    const id = 'sample-structure-' + i;
+    structureIds.set(structure.id, id);
+    structure.id = id;
+  });
+  for (const element of board.elements) element.parentId = structureIds.get(element.parentId) ?? element.parentId;
   return { id: 'outpost', name: board.name, savedAt: new Date(0).toISOString(), source: 'sample', board };
 }
 

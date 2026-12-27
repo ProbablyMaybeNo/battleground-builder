@@ -31,10 +31,10 @@ export default function UnitsGearTab() {
                   <small>HP {u.hp} · Move {u.moveInches}" · Range {u.rangeInches}"</small>
                 </div>
                 <button onClick={() => guard(() => set(u))}>Edit</button>
-                <button aria-label={'Remove ' + u.name} onClick={() => guard(() => {
-                  close();
-                  deleteUnit(u.id);
-                })}><Trash2 size={16}/></button>
+                <button aria-label={'Remove ' + u.name} onClick={() => {
+                  if (draft?.id === u.id) guard(() => { close(); deleteUnit(u.id); });
+                  else deleteUnit(u.id);
+                }}><Trash2 size={16}/></button>
               </div>
               <div className="sim-wrap" aria-label="Unit tokens" role="group">
                 {Array.from({ length: Math.min(u.count, 12) }, (_, i) => <span key={i}>{start + i}</span>)}
