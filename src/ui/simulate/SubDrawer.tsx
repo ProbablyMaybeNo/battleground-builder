@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { loopFocus } from '../components/Dialog';
 
 const titles = {
-  'team-a': 'Team A · Roster', 'team-b': 'Team B · Roster',
+  mechanics: 'Add Mechanic', 'team-a': 'Team A · Set Up Roster', 'team-b': 'Team B · Set Up Roster',
   turn: 'Turn & Actions', objectives: 'Objective Rules', win: 'Win & Fairness',
 };
 export type DrawerId = keyof typeof titles;

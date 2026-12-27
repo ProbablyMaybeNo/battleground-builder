@@ -198,6 +198,7 @@
   .report-summary span { flex-basis: 100%; }
   .report-board { padding: 0; gap: 8px; }
   .report-board .sim-viewport { flex: none; height: clamp(170px, 45vw, 350px); }
+  .sk-report .report-board .sim-viewport { height: clamp(220px, 58vw, 350px); }
   .heatmap-controls > :is(div,strong), .inspect-picker { display: none; }
   .heatmap-controls select {
     display: block;
@@ -245,7 +246,7 @@
 .sk-report .report-summary h1 { margin: 0; font: 700 16px/1.4 var(--mono); }
 .sk-report .report-summary span { border-left: var(--edge); padding-left: 10px; color: var(--secondary-text); font-weight: 400; }
 .sk-report .sim-report > .report-line h2 { font-size: 16px; letter-spacing: var(--sim-letter-spacing-label); }
-.sk-outcome { margin-top: 8px; color: var(--label, var(--text)); }
+.sk-outcome { margin-top: 4px; color: var(--label, var(--text)); }
 .sk-outcome b { font: 700 20px/1.2 var(--mono); }
 .sk-track { margin: 4px 0; background: var(--well); }
 .sk-track, .sk-track div { height: 7px; border-radius: var(--sim-radius-pill); }
@@ -261,10 +262,21 @@
 .sk-bias dl { display: grid; grid-template-columns: 1fr auto; margin: 8px 0; gap: 5px; }
 .sk-bias dt, .sk-scoring th { font: 400 14px/1.4 var(--prose); color: var(--secondary-text); }
 .sk-bias dd { margin: 0; text-align: right; }
-.sk-bias p { color: var(--sim-color-success-text); }
-.sk-bias p[data-warning=true] { color: var(--sim-color-warning-text); }
+.sim-workspace .sim-report:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -3px; }
+.sk-report .sim-report { gap: 6px; }
+.sk-report details.report-card, details.sk-snapshots { padding: 0 10px; margin-block: 0; }
+.sk-report details[open].report-card, details.sk-snapshots[open] { padding-bottom: 10px; }
+.sk-report summary, .sk-snapshots summary {
+  cursor: pointer;
+  background: transparent;
+  color: var(--sim-color-accent-text);
+  text-transform: uppercase;
+  font: 700 12px/1.5 var(--mono);
+  padding-block: 8px;
+  min-height: var(--control);
+}
+.sk-report .balance-callout p { line-height: 1.35; }
 .sk-scoring table { border-collapse: collapse; width: 100%; text-align: right; }
-.sk-scoring table + h2 { margin-top: 16px; }
 .sk-scoring :is(td,th) { padding: 6px 2px; border-bottom: var(--edge); }
 .sk-scoring th:first-child { text-align: left; }
 .sk-scoring th[scope=col] { color: var(--label, var(--sim-color-text-muted)); font: 600 12px/1.4 var(--prose); }
@@ -291,7 +303,6 @@
 @media (max-width: 1023px) {
   .sk-report .report-summary:not([data-busy=true]) { order: 0; }
   .sk-report .report-summary button { flex: 1 1 44%; }
-  .sk-report .sim-report { order: 1; }
   .sk-report :is(input,select) { min-height: var(--sim-size-touch-min); font-size: var(--sim-font-size-md); }
   .sk-replay select { flex: 1 1 110px; }
   .sk-replay input { flex-basis: 100%; }

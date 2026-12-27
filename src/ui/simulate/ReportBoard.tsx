@@ -17,8 +17,8 @@ export function useReportBoard(result: SimulationRunResult, entries: SavedBoardE
   return { board, source };
 }
 
-export default function ReportBoard({ board, name, maps, units, inspecting, playing, children }: {
-  board: Board; name: string; maps: Heatmap[]; units: ReplayUnit[]; inspecting: string; playing?: boolean; children?: ReactNode;
+export default function ReportBoard({ board, name, maps, units, inspecting, playing, cameraControls, children }: {
+  board: Board; name: string; maps: Heatmap[]; units: ReplayUnit[]; inspecting: string; playing?: boolean; cameraControls?: boolean; children?: ReactNode;
 }) {
   const [layer, setLayer] = useState<Layer>('kills');
   const map = maps.find(h => h.layer === layer)!;
@@ -37,7 +37,7 @@ export default function ReportBoard({ board, name, maps, units, inspecting, play
       {children}
     </div>
     <div className="sim-viewport" data-playing={playing}>
-      <SimulationBoard board={board} map={map} units={units}/>
+      <SimulationBoard cameraControls={cameraControls} board={board} map={map} units={units}/>
       <span className="heatmap-count" role="status">{layers[layer]} · {quantity}</span>
     </div>
   </section>;

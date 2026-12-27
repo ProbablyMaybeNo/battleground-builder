@@ -52,7 +52,7 @@ export default function AccountAccess({ required = false }: { required?: boolean
   }, []);
 
   useEffect(() => {
-    setTopbar(document.querySelector('.topbar'));
+    setTopbar(document.querySelector('.shell-utilities'));
     const requestedAccount=new URLSearchParams(window.location.search).get('account');
     if(requestedAccount==='sign-in'||requestedAccount==='sign-up'){
       setMode(requestedAccount);

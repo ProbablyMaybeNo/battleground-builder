@@ -16,13 +16,8 @@
   font-size: var(--sim-font-size-sm);
 }
 .sk-roles .sim-line select { flex: 1; }
-.sk-roles label {
-  display: grid;
-  grid-template-columns: 42% minmax(0,1fr);
-  align-items: center;
-  margin-top: 4px;
-  color: var(--secondary-text);
-}
+.sk-binding button:first-child { flex: 1; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sk-binding button:last-child { min-width: var(--control); }
 .sim-rail .sk-summary {
   display: flex;
   width: 100%;
@@ -70,8 +65,8 @@
   font: 12px var(--mono);
 }
 .sk-drawer {
-  position: absolute;
-  inset: 0 auto 0 var(--sim-layout-setup-rail-width);
+  position: static;
+  grid-area: 1/2/3/3;
   width: 360px;
   height: 100%;
   margin: 0;
@@ -158,7 +153,13 @@
 }
 @media (min-width: 1024px) {
   .sk-roles { --control: 28px; }
-  .sk-roles label { margin-top: 3px; }
+  .sim-workspace:has(.sk-drawer) {
+    grid-template-columns: var(--sim-layout-setup-rail-width) 360px minmax(0,1fr);
+  }
+  .sk-drawer + .sim-preview { grid-column: 3; min-width: 0; }
+  .sim-preview .sim-legend { flex-wrap: wrap; }
+  .sim-rail:has(.sk-roles) { padding-block: 8px; }
+  .sim-rail:has(.sk-roles) fieldset > section { margin-top: 6px; }
   .sim-rail .sk-rules .sk-summary { padding-block: 3px; }
   .sk-rules .sk-summary > span { font: 600 14px/1.3 var(--prose); }
   .sk-rules .sk-summary small { line-height: 1.3; }
@@ -190,7 +191,7 @@
   }
   .sim-workspace :is(.sk-roles,.sk-drawer) :is(input,select) { font-size: var(--sim-font-size-md); }
   .sk-roles .sim-line { display: grid; grid-template-columns: minmax(0,1fr) auto; }
-  .sk-roles label { grid-template-columns: 46% minmax(0,1fr); }
+
   .sk-rules .sk-summary small { white-space: normal; }
   /* The footer sits outside the scrolling setup pane. Keep both rows in view. */
   .sim-workspace .sk-run { padding: 8px var(--sim-layout-mobile-gutter); overflow-wrap: anywhere; }
@@ -202,4 +203,48 @@
   .sk-preset .sim-description :is(strong,small) { white-space: normal; overflow-wrap: anywhere; }
   .sim-drawer .sk-preset button { flex: 1; }
   .sim-drawer .sk-preset-form .sim-fields { grid-template-columns: minmax(0,1fr); }
+}
+
+.sim-camera {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  z-index: 7;
+  display: flex;
+  background: var(--well);
+  border: var(--stroke);
+  border-radius: var(--curve);
+}
+.sim-workspace .sim-viewport .sim-camera button {
+  display: grid;
+  place-items: center;
+  min-width: var(--control);
+  min-height: var(--control);
+  font: 600 13px var(--mono);
+  padding: 0 5px;
+  border: 0;
+  background: transparent;
+}
+.sim-workspace .sim-viewport .sim-camera button:hover { background: var(--raised); }
+@media (max-width: 1023px) {
+  .sim-workspace .sim-viewport button.sk-marker {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  .sk-marker span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    background: var(--well);
+    border: var(--stroke);
+    border-radius: var(--curve);
+  }
+  .sk-marker[data-selected=true] span { background: var(--sim-color-accent); }
+  .sim-viewport:has(.sim-camera) .board-canvas { bottom: 48px; }
+  .sk-report .heatmap-count { bottom: auto; top: 5px; left: 5px; }
 }

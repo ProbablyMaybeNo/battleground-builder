@@ -58,6 +58,17 @@ describe('Full Skirmish drafts', () => {
     expect(restored().mode).toBe('mechanic_test');
   });
 
+  it('applies a Rulesets preset to the synced objectives without needing a mounted board', () => {
+    const get = createRulesetsStore().getState;
+    get().syncSkirmishBoard(sampleBoard());
+    const { objectives, teams } = get().skirmishSetup;
+    get().applyWinConditionPreset('annihilation');
+    expect(get().skirmishSetup).toMatchObject({
+      teams, winConditionPresetId: 'annihilation', rounds: 5, killVp: 1,
+      objectives: objectives.map(({ markerId, label, kind }) => ({ markerId, label, kind, vp: 0 })),
+    });
+  });
+
   it('preserves marker edits by ID across boards and initializes new markers from the chosen preset', () => {
     const get = createRulesetsStore().getState;
     const board = sampleBoard();

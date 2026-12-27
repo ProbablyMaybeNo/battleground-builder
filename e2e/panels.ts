@@ -7,7 +7,7 @@ import {expect,type Page} from '@playwright/test';
 
 /** Everything that shows a `.side-panel`: the four Board drawers. */
 export const SIDE_PANELS = ['Board', 'Structures', 'Objects', 'Camera'] as const;
-const WORKSPACE_TABS: readonly string[] = ['Simulate'];
+const WORKSPACE_TABS: readonly string[] = ['Simulations'];
 
 /** The control that opens a panel: a workspace tab or a rail button. Rail buttons exist only in Board. */
 export function panelToggle(page: Page, name: string) {

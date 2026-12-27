@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { uid } from '../../domain/model';
 import type { MarkerDefaults, WinConditionPreset } from '../../simulation/simulateV2/skirmishTypes';
 import { starterWinConditions } from '../../simulation/simulateV2/winConditions';
+import { matchesPreset } from '../../state/skirmishSetup';
 import NumberField from './NumberField';
 import { useRulesets } from './RulesetsProvider';
 
@@ -38,7 +39,7 @@ function MarkerFields({ label, rule, change }: {
 }
 
 export default function WinConditionsTab() {
-  const { active: { winConditions }, saveWinCondition, deleteWinCondition, duplicateWinCondition } = useRulesets();
+  const { mode, skirmishSetup, applyWinConditionPreset, active: { winConditions }, saveWinCondition, deleteWinCondition, duplicateWinCondition } = useRulesets();
   const [draft, set] = useState<WinConditionPreset>();
   const create = useRef<HTMLButtonElement>(null);
   const edit = useRef<HTMLButtonElement>(null);
@@ -49,7 +50,7 @@ export default function WinConditionsTab() {
     requestAnimationFrame(() => (edit.current ?? create.current)?.focus());
   }
   if (!draft) return <>
-    <h3>Full Skirmish presets · Phase 2</h3>
+    <h3>Full Skirmish presets</h3>
     <button ref={create} className="sim-action sim-new" onClick={() => set({ ...starterWinConditions()[0], name: '', id: uid() })}>
       + New Preset
     </button>
@@ -59,6 +60,9 @@ export default function WinConditionsTab() {
           <strong title={p.name}>{p.name}</strong>
           <small>{activation[p.activation]} · {p.rounds} {p.rounds === 1 ? 'round' : 'rounds'}</small>
         </div>
+        {mode === 'full_skirmish' && (skirmishSetup.winConditionPresetId === p.id && matchesPreset(skirmishSetup, p)
+          ? <span className="sim-tag">Active</span>
+          : <button aria-label={'Use ' + p.name} onClick={() => applyWinConditionPreset(p.id)}>Use</button>)}
         <button ref={p.id === returnTo ? edit : undefined} aria-label={'Edit ' + p.name} onClick={() => set(p)}>Edit</button>
         <button aria-label={'Duplicate ' + p.name} onClick={() => set(duplicateWinCondition(p.id))}><Copy size={16}/></button>
         <button aria-label={'Delete ' + p.name} onClick={() => {

@@ -23,35 +23,78 @@ import { buildingPresetRectAt, createBuildingPresetPlan, getBuildingPreset, type
 interface Preview { rotation?:Board; rotationTurns?:number; rotationError?:string|null; rect?: Rect; building?: ReturnType<typeof createBuildingPresetPlan>; offset?: [number,number]; invalid?: boolean; marquee?: { x: number; y: number; w: number; h: number }; marqueeIds?: string[]; element?: ReturnType<typeof snapElement> }
 interface Drag { pointerId: number; button: number; revision: number; kind: 'rotate' | 'pick' | 'build' | 'move' | 'marquee' | 'place' | 'element'; start: THREE.Vector3; screen: { x: number; y: number }; last: THREE.Vector3; hit: string | null; moved: boolean; shift: boolean; selected: string[] }
 const plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
-interface SceneProps { previewBoard?: Board; readOnly?: boolean; children?: React.ReactNode }
+export interface PreviewCamera {
+  command?: (key: string) => void;
+  onZoom: (percent: number) => void;
+}
+interface SceneProps { previewCamera?: PreviewCamera; previewBoard?: Board; readOnly?: boolean; children?: React.ReactNode }
 const noSelection: string[] = [];
 
-function PreviewNavigation({ board }: { board: Board }) {
-  const { camera, size, invalidate } = useThree();
+function PreviewNavigation({ board, previewCamera }: { board: Board; previewCamera?: PreviewCamera }) {
+  const { camera, size, invalidate, gl } = useThree();
   const controls = useRef<OrbitImpl>(null);
   useLayoutEffect(() => {
     const orbit = controls.current;
     if (!orbit) return;
     const span = Math.max(board.width, board.depth);
     const height = Math.max(0, ...board.structures.map(s => elevation(board, s) + s.height));
-    orbit.target.set(board.width / 2, 0, board.depth / 2);
+
     // Keep opposing edges left and right, with room above the board for raised terrain.
     const pitch = Math.PI / 5;
     const rise = height * Math.cos(pitch);
-    orbit.target.y = height / 2;
-    camera.position.copy(orbit.target).add(new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).multiplyScalar(span + height));
-    camera.zoom = Math.min((size.width - 40) / board.width, (size.height - 32) / (board.depth * Math.sin(pitch) + rise));
-    camera.zoom = Math.max(.1, camera.zoom);
-    camera.updateProjectionMatrix();
-    orbit.update();
-    invalidate();
-  }, [board, camera, size.width, size.height, invalidate]);
+    const paddingX = previewCamera ? 72 : 40;
+    const paddingY = previewCamera ? (size.height < 250 ? 42 : 72) : 32;
+    const fit = Math.max(.1, Math.min((size.width - paddingX) / board.width,
+      (size.height - paddingY) / (board.depth * Math.sin(pitch) + rise)));
+    const reset = () => {
+      orbit.target.set(board.width / 2, height / 2, board.depth / 2);
+      camera.position.copy(orbit.target).add(new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).multiplyScalar(span + height));
+      camera.zoom = fit;
+      camera.updateProjectionMatrix();
+      orbit.update();
+      invalidate();
+    };
+    reset();
+    if (!previewCamera) return;
+    const sync = () => previewCamera.onZoom(Math.round(camera.zoom / fit * 100));
+    sync();
+    orbit.addEventListener('change', sync);
+    let frame = 0;
+    let remaining = 0;
+    const rotate = () => {
+      const step = Math.abs(remaining) < .005 ? remaining : remaining * .25;
+      orbit.setAzimuthalAngle(orbit.getAzimuthalAngle() + step);
+      remaining -= step;
+      frame = remaining ? requestAnimationFrame(rotate) : 0;
+    };
+    previewCamera.command = key => {
+      if (key === '0') {
+        cancelAnimationFrame(frame);
+        frame = remaining = 0;
+        reset();
+      } else if (key === '[' || key === ']' || key === 'r') {
+        remaining += (key === '[' ? -1 : 1) * Math.PI / 4;
+        if (!frame) rotate();
+      } else {
+        camera.zoom = THREE.MathUtils.clamp(camera.zoom * (key === '-' ? .8 : 1.25), orbit.minZoom, orbit.maxZoom);
+        camera.updateProjectionMatrix();
+        invalidate();
+      }
+      sync();
+    };
+    return () => {
+      cancelAnimationFrame(frame);
+      orbit.removeEventListener('change', sync);
+      delete previewCamera.command;
+    };
+  }, [board, camera, size.width, size.height, invalidate, previewCamera]);
   return <OrbitControls ref={controls} makeDefault enableRotate={false} enableDamping={false} minZoom={.1} maxZoom={100}
+    domElement={previewCamera ? gl.domElement.closest<HTMLElement>('.board-canvas') ?? undefined : undefined}
     mouseButtons={{ LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.PAN }}
     touches={{ ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN }}/>;
 }
 
-function Scene({bridge, previewBoard, readOnly, children}:{bridge:NavigationBridge} & SceneProps) {
+function Scene({bridge, previewCamera, previewBoard, readOnly, children}:{bridge:NavigationBridge} & SceneProps) {
   const battleActive=useBattle(s=>s.active);
   const battleSetup=useBattle(s=>!readOnly&&s.active?s.setup:null),battleSelected=useBattle(s=>s.selectedId);
   const terrainStates=battleSetup?.spatial?.states??{};
@@ -284,17 +327,32 @@ function Scene({bridge, previewBoard, readOnly, children}:{bridge:NavigationBrid
     {!readOnly&&!battleActive&&!preview.rotation&&<SelectionGuides/>}
     {readOnly ? children : <DeploymentLayer/>}
     <Phosphor/>
-    {readOnly ? <PreviewNavigation board={board}/> : <>
+    {readOnly ? <PreviewNavigation board={board} previewCamera={previewCamera}/> : <>
     <OrbitControls ref={controls} makeDefault enablePan={false} enableDamping={false} minZoom={.1} maxZoom={100} maxPolarAngle={Math.PI} minPolarAngle={0} mouseButtons={{ LEFT: mode === 'build' ? THREE.MOUSE.ROTATE : -1 as THREE.MOUSE, MIDDLE: -1 as THREE.MOUSE, RIGHT: mode === 'build' ? -1 as THREE.MOUSE : THREE.MOUSE.ROTATE }} />
     <CameraNavigation controls={controls} bridge={bridge}/>
     <TurnFocus controls={controls}/>
     </>}
   </>;
 }
-export default function BoardScene({previewBoard, readOnly = false, children}: SceneProps) {
+export default function BoardScene({previewBoard, previewCamera, readOnly = false, children}: SceneProps) {
   const preview = readOnly || !!previewBoard;
   const bridge=useMemo<NavigationBridge>(()=>({}),[]);
-  return <div className="board-canvas" data-testid={preview ? 'board-preview' : 'board-canvas'} role="region" aria-label={preview ? 'Read-only board preview' : '3D board workspace'} tabIndex={0} onPointerDownCapture={event=>{if(event.target instanceof HTMLCanvasElement)event.currentTarget.focus({preventScroll:true});}}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge} previewBoard={previewBoard} readOnly={preview}>{children}</Scene></Canvas>{!preview&&<OrientationCube bridge={bridge}/>}</div>;
+  const gesture = useRef<{ x: number; y: number; dragged: boolean }>(null);
+  return <div className="board-canvas" data-testid={preview ? 'board-preview' : 'board-canvas'} role="region" aria-label={preview ? 'Read-only board preview' : '3D board workspace'} tabIndex={0} onKeyDown={event => {
+    if (!previewCamera || event.ctrlKey || event.altKey || event.metaKey || !['=', '+', '-', '0', '[', ']', 'r'].includes(event.key)) return;
+    event.preventDefault();
+    previewCamera.command?.(event.key);
+  }} onPointerDownCapture={event => {
+    if (event.target instanceof HTMLCanvasElement) event.currentTarget.focus({ preventScroll: true });
+    if (previewCamera) gesture.current = { x: event.clientX, y: event.clientY, dragged: !event.isPrimary };
+  }} onPointerMoveCapture={event => {
+    const start = gesture.current;
+    if (!start || !event.buttons || start.dragged) return;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) < 5) event.stopPropagation();
+    else start.dragged = true;
+  }} onClickCapture={event => {
+    if (event.detail && gesture.current?.dragged) event.stopPropagation();
+  }}><Canvas orthographic frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} camera={{ position:[48,44,48], zoom:16, near:0.1, far:600 }} dpr={[1,1.5]} gl={{ antialias:true }}><Scene bridge={bridge} previewCamera={previewCamera} previewBoard={previewBoard} readOnly={preview}>{children}</Scene></Canvas>{!preview&&<OrientationCube bridge={bridge}/>}</div>;
 }
 // Kept outside the render model: diagnostics can query the editor data without inspecting meshes.
 export type { Structure };

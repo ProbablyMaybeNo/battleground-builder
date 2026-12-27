@@ -76,13 +76,17 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
   </div>;
 }
 
-export default function RulesetsDrawer({ dialog, onTest }: { dialog: RefObject<HTMLDialogElement | null>; onTest: () => void }) {
+export default function RulesetsDrawer({ dialog, onTest, onOpenChange }: {
+  dialog: RefObject<HTMLDialogElement | null>; onTest: () => void; onOpenChange: (open: boolean) => void;
+}) {
   const store = useRulesetsStore();
   // showModal makes the rest of the document inert and restores focus on close.
   return <dialog ref={dialog} data-theme="simulate-v2" className="sim-drawer" role="dialog"
     aria-modal="true" aria-labelledby="rulesets-title"
     onToggle={event => {
-      if (event.target !== event.currentTarget || !event.currentTarget.open) return;
+      if (event.target !== event.currentTarget) return;
+      onOpenChange(event.currentTarget.open);
+      if (!event.currentTarget.open) return;
       const body = event.currentTarget.querySelector('.sim-drawer-body');
       if (body) body.scrollTop = 0;
     }}

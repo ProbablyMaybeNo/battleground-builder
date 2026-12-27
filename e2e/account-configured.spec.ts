@@ -106,7 +106,7 @@ test('subscribed account keeps account settings separate from board and workspac
   ]);
   // A second save from another device must appear even without a local copy.
   remote = { ...storedBoard, id: 'remote', name: 'Cloud outpost', payload: { ...storedBoard?.payload, name: 'Cloud outpost' } };
-  await page.getByRole('tab', { name: 'Simulate' }).click();
+  await page.getByRole('tab', { name: 'Simulations' }).click();
   await page.getByRole('button', { name: /^Saved board:/ }).click();
   await expect(page.getByRole('listbox', { name: 'Saved boards' }).getByRole('option')).toHaveCount(2);
   await page.getByRole('listbox', { name: 'Saved boards' }).getByRole('option', { name: /Cloud outpost/ }).click();

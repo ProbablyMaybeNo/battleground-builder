@@ -65,19 +65,19 @@ test('keyboard shortcuts and browser history keep the selected workspace focused
     await expect(tab).toBeFocused();
   };
   await page.keyboard.press('Control+2');
-  await focused('Simulate');
+  await focused('Simulations');
   await page.keyboard.press('Control+1');
   await focused('Board');
   await page.goBack();
-  await focused('Simulate');
+  await focused('Simulations');
   await page.keyboard.press('Control+1');
   await focused('Board');
   await page.keyboard.press('Control+2');
-  await focused('Simulate');
+  await focused('Simulations');
   await page.goBack();
   await focused('Board');
   await page.goForward();
-  await focused('Simulate');
+  await focused('Simulations');
 });
 
 test('keyboard users can reach camera snaps for faces, edges and corners', async ({page}) => {

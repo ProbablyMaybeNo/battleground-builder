@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRulesetsDrawer } from '../simulate/RulesetsProvider';
 import RulesetsDrawer from '../simulate/RulesetsDrawer';
-import { Box, CircleHelp, MapPin, MousePointer2, Redo2, Save, Undo2 } from 'lucide-react';
+import { BookOpen, Grid2X2, ChartColumn, Box, CircleHelp, MapPin, MousePointer2, Redo2, Save, Undo2 } from 'lucide-react';
 import { useBattle } from '../../state/battle';
 import { useEditor, type Mode } from '../../state/editor';
 import { WORKSPACES } from '../../state/uiPrefs';
@@ -39,39 +39,55 @@ function BoardTools() {
   </>;
 }
 
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(() => matchMedia(query).matches);
+  useEffect(() => {
+    const media = matchMedia(query);
+    const update = () => setMatches(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, [query]);
+  return matches;
+}
+
 export default function TopBar({ welcome, onNavigate }: { welcome: boolean; onNavigate: () => void }) {
   const workspace = useEditor(s => s.workspace), helpOpen = useEditor(s => s.helpOpen);
   const navigate = (id: typeof workspace) => { onNavigate(); goToWorkspace(id); };
   const { dialog, running, setBoardSlot } = useRulesetsDrawer();
-  const breakpoint = workspace === 'simulate' ? '(max-width: 1023px)' : '(max-width: 768px)';
-  const [mobile, setMobile] = useState(() => matchMedia(breakpoint).matches);
-  useEffect(() => {
-    const query = matchMedia(breakpoint);
-    const update = () => setMobile(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, [breakpoint]);
-  const navigation = <>
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const mobile = useMediaQuery('(max-width: 699px)');
+  const compact = useMediaQuery('(max-width: 1023px)');
+  const navigation = <nav className={mobile ? 'primary-nav sim-bottom' : 'primary-nav'} aria-label={mobile ? 'Mobile navigation' : 'Primary navigation'} data-theme="simulate-v2">
     <div className="workspace-tabs" role="tablist" aria-label="Workspaces" onKeyDown={tabListKeys}>
-      {WORKSPACES.map(id => <Tab key={id} data-workspace-tab={id} selected={workspace === id} hotkey={workspaceHotkey[id]} title={`${workspaceNames[id]} (Ctrl+${workspaceHotkey[id]})`} onClick={() => navigate(id)}>{workspaceNames[id]}</Tab>)}
+      {WORKSPACES.map(id => {
+        const Icon = id === 'board' ? Grid2X2 : ChartColumn;
+        const label = id === 'board' ? 'Board' : 'Simulations';
+        return <Tab key={id} data-workspace-tab={id} selected={workspace === id}
+          aria-current={!rulesOpen && workspace === id ? 'page' : undefined}
+          hotkey={workspaceHotkey[id]} title={label + ' (Ctrl+' + workspaceHotkey[id] + ')'} onClick={() => navigate(id)}>
+          <Icon size={20} aria-hidden="true"/>{label}
+        </Tab>;
+      })}
     </div>
-    <button className="sim-rulesets" disabled={running} aria-haspopup="dialog" onClick={event => {
-      event.currentTarget.focus();
-      dialog.current?.showModal();
-    }}>Rulesets{!mobile && <span> · Private</span>}</button>
-  </>;
+    <button className="sim-rulesets" disabled={running} aria-haspopup="dialog" aria-current={rulesOpen ? 'page' : undefined}
+      onClick={event => {
+        event.currentTarget.focus();
+        dialog.current?.showModal();
+      }}><BookOpen size={20} aria-hidden="true"/>Rulesets</button>
+  </nav>;
   return <>
   <header className="topbar" data-theme="simulate-v2">
     <a className="brand" href="#board" aria-label="Battleground Builder home" onClick={event => { event.preventDefault(); navigate('board'); }}><span className="sim-logo">BB</span><div>battleground</div></a>
-    {mobile ? <strong className="sim-current">{workspaceNames[workspace]}</strong> : navigation}
-    {mobile && workspace === 'simulate' && !welcome && <div className="sim-board-slot" ref={setBoardSlot}/>}
+    {mobile && <strong className="sim-current">{workspaceNames[workspace]}</strong>}
+    {compact && workspace === 'simulate' && !welcome && <div className="sim-board-slot" ref={setBoardSlot}/>}
     <div className="topbar-space">{workspace === 'board' && !welcome && <BoardTools />}</div>
-    <GuestChip />
-    <Button variant="tertiary" className="help-button" aria-label="Help" title="Help and field guide" aria-expanded={helpOpen} aria-controls="workspace-panel-help" onClick={() => useEditor.getState().setHelpOpen(!helpOpen)}><CircleHelp size={20} aria-hidden="true" /></Button>
+    <div className="shell-utilities">
+      <GuestChip />
+      <Button variant="tertiary" className="help-button" aria-label="Help" title="Help and field guide" aria-expanded={helpOpen} aria-controls="workspace-panel-help" onClick={() => useEditor.getState().setHelpOpen(!helpOpen)}><CircleHelp size={20} aria-hidden="true" /><span>Help</span></Button>
+    </div>
   </header>
-  {mobile && <nav className="sim-bottom" aria-label="Mobile navigation" data-theme="simulate-v2">{navigation}</nav>}
-  <RulesetsDrawer dialog={dialog} onTest={() => {
+  {navigation}
+  <RulesetsDrawer dialog={dialog} onOpenChange={setRulesOpen} onTest={() => {
     navigate('simulate');
     if (window.location.hash === '#simulate/report') window.location.hash = 'simulate';
   }}/>

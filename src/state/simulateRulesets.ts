@@ -99,7 +99,7 @@ interface RulesetsState extends Snapshot, SkirmishDraft {
   setMode(mode: Mode): void;
   updateSkirmishSetup(patch: Partial<SkirmishSetup>): void;
   syncSkirmishBoard(board: Board): void;
-  applyWinConditionPreset(presetId: string, board: Board): void;
+  applyWinConditionPreset(presetId: string, board?: Board): void;
   storageOk: boolean;
   last: SimulationRunResult | null;
   partial: SimulationRunResult | null;
@@ -218,7 +218,7 @@ export function createRulesetsStore(userId?: string) {
       },
       applyWinConditionPreset(id, board) {
         const preset = get().active.winConditions.find(p => p.id === id);
-        if (preset) get().updateSkirmishSetup(presetPatch(preset, board));
+        if (preset) get().updateSkirmishSetup(presetPatch(preset, board ?? get().skirmishSetup.objectives));
       },
       snapshots, snapshotCount: snapshots.length,
       saveSnapshot(result) {

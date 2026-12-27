@@ -32,7 +32,7 @@ test.beforeEach(async ({ page }) => {
 
 test('compares both teams, draws, Wilson intervals, pace, bias and marker scoring', async ({ page }) => {
   const { skirmish: s, callout } = await latest(page);
-  const report = page.getByRole('complementary', { name: 'Full Skirmish Balance Report' });
+  const report = page.getByRole('complementary', { name: 'Balance report' });
   await expect(report.getByRole('heading', { name: 'Win rate' })).toBeVisible();
   const rows = report.locator('.sk-outcome');
   for (const [i, team] of (['A', 'B'] as const).entries()) {
@@ -44,6 +44,10 @@ test('compares both teams, draws, Wilson intervals, pace, bias and marker scorin
   await expect(rows.last().locator('b')).toHaveText(pct(s.drawRate));
   await expect(report.locator('.sk-pace')).toContainText('Avg rounds ' + s.avgRounds);
   await expect(report.locator('.sk-pace')).toContainText('Wipeout rate ' + pct(s.wipeoutRate));
+  await expect(report).toHaveAttribute('tabindex', '0');
+  await expect(page.locator('.report-summary button')).toHaveText(['Edit Setup', 'Re-run']);
+  await expect(report.locator('details[open]')).toHaveCount(0);
+  for (const summary of await report.locator('summary').all()) await summary.click();
   const bias = report.locator('.sk-bias');
   await expect(bias).toContainText('Side-swap bias check');
   await expect(bias.locator('dd')).toHaveText(['On · Paired', pct(s.sideBias.normalTeamAWinRate),
@@ -59,7 +63,10 @@ test('compares both teams, draws, Wilson intervals, pace, bias and marker scorin
       String(m.avgTeamAVp), String(m.avgTeamBVp), String(m.contestedRounds)]);
   }
   await expect(markers.locator('tbody tr')).toHaveCount(2);
-  await expect(report.locator('.balance-callout p')).toHaveText(callout);
+  await expect(bias.locator('p')).toHaveCount(0);
+  const warning = callout.match(/Possible .*/)?.[0];
+  if (warning) await expect(report.locator('.balance-callout p')).toHaveText(warning);
+  else await expect(report.locator('.balance-callout p')).toContainText(/led by|equally often/);
   expect(callout).toMatch(/95% CIs.*overlap.*Wipeouts.*VP/);
 });
 
@@ -97,6 +104,10 @@ test('plays, steps, scrubs and resets samples while dragging only moves the came
   await expect(unit).toHaveCSS('pointer-events', 'none');
   const saved = () => page.evaluate(() => localStorage.getItem('bgb.simulate.boards.v1'));
   const original = await saved(), result = await latest(page);
+  await button(page, 'Zoom in').click();
+  await expect(button(page, 'Reset camera view')).toHaveText('125%');
+  await preview.press('0');
+  await expect(button(page, 'Reset camera view')).toHaveText('100%');
   const start = (await unit.boundingBox())!, anchor = (await marker.boundingBox())!;
   await page.mouse.move(start.x + 8, start.y + 8);
   await page.mouse.down();
@@ -143,6 +154,7 @@ test('loads an earlier snapshot after reload without its board and deletes it wi
   const current = await latest(page);
   await page.evaluate(() => localStorage.removeItem('bgb.simulate.boards.v1'));
   await page.reload();
+  await page.locator('.sk-snapshots summary').click();
   await button(page, 'Load snapshot Relay · 10 matches').click();
   await expect(page.getByText('Viewing snapshot')).toBeVisible();
   await expect(page.getByText(/Showing the original board dimensions/)).toBeVisible();
@@ -152,6 +164,7 @@ test('loads an earlier snapshot after reload without its board and deletes it wi
   await button(page, 'Export CSV').click();
   expect((await readFile(await (await download).path(), 'utf8')).split('\r\n')[1].split(',')[0]).toBe(first.id);
   expect(await latest(page)).toEqual(current);
+  await page.locator('.sk-snapshots summary').click();
   await button(page, 'Delete snapshot Relay · 10 matches').click();
   await expect(page.getByText('Viewing snapshot')).toBeHidden();
   await page.reload();
@@ -182,6 +195,7 @@ test('downloads ten per-match CSV rows including run metadata', async ({ page })
 test('passes desktop axe checks, re-runs and returns to the editable setup', async ({ page }) => {
   const first = await latest(page);
   await button(page, 'Save Snapshot').click();
+  expect(await page.locator('.sim-report').evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map(v => [v.id, v.nodes.map(n => [n.target, n.failureSummary])])).toEqual([]);
   await button(page, 'Re-run').click();
