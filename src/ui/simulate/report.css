@@ -292,7 +292,7 @@
   .sk-report .report-summary:not([data-busy=true]) { order: 0; }
   .sk-report .report-summary button { flex: 1 1 44%; }
   .sk-report .sim-report { order: 1; }
-  .sk-replay :is(input,select) { min-height: var(--sim-size-touch-min); font-size: 16px; }
+  .sk-report :is(input,select) { min-height: var(--sim-size-touch-min); font-size: var(--sim-font-size-md); }
   .sk-replay select { flex: 1 1 110px; }
   .sk-replay input { flex-basis: 100%; }
   .sk-replay .report-line { gap: 4px; }
@@ -301,6 +301,10 @@
   .sk-replay select { flex-basis: 100%; }
   .sk-replay button { flex: 1; }
   .sk-scoring :is(td,th) { padding-inline: 1px; }
+  .sk-markers td:nth-child(2) { font-size: 13px; }
+  .sk-markers th:first-child { padding-right: 4px; }
+  .sk-report .sk-snapshots .report-line > div { flex-basis: 100%; }
+  .sk-report .sk-snapshots button { flex: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sk-report .sim-viewport[data-playing=true]:not(:active) .sim-unit-anchor {

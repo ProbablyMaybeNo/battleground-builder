@@ -88,6 +88,7 @@ function Replay({ result, board, progress }: Pick<Props, 'result' | 'progress'> 
   const [index, setIndex] = useState(0);
   const [turn, setTurn] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const timeline = useRef<HTMLInputElement>(null);
   const sample = samples[index];
   const frame = sample?.frames[turn];
   const end = sample?.turns ?? 0;
@@ -99,7 +100,11 @@ function Replay({ result, board, progress }: Pick<Props, 'result' | 'progress'> 
     return () => clearTimeout(timer);
   }, [turn, end, playing, progress]);
 
-  function seek(next: number) { setPlaying(false); setTurn(next); }
+  function seek(next: number, keyboardStep = false) {
+    setPlaying(false);
+    setTurn(next);
+    if (keyboardStep && (next === 0 || next === end)) timeline.current?.focus();
+  }
   return <>
     <ReportBoard board={board} name={result.board.name} maps={heatmap} playing={playing} units={frame?.units ?? []}
       inspecting={sample ? 'Match ' + (sample.index + 1) + (sample.swappedSides ? ' · Swapped' : ' · Normal') : 'All matches'}/>
@@ -109,14 +114,14 @@ function Replay({ result, board, progress }: Pick<Props, 'result' | 'progress'> 
           {samples.map((s, i) => <option key={s.index} value={i}>Sample {i + 1}</option>)}
         </select>
         <button aria-label="Reset" title="Reset" onClick={() => seek(0)}><RotateCcw size={16}/></button>
-        <button aria-label="Step Back" title="Step Back" disabled={!turn} onClick={() => seek(turn - 1)}><StepBack size={16}/></button>
+        <button aria-label="Step Back" title="Step Back" disabled={!turn} onClick={e => seek(turn - 1, e.detail === 0)}><StepBack size={16}/></button>
         <button className="primary" aria-label={playing ? 'Pause' : 'Play'} disabled={!!progress || !end}
           onClick={() => { if (turn === end) setTurn(0); setPlaying(!playing); }}>
           {playing ? <Pause size={16}/> : <Play size={16}/>}
         </button>
         <button aria-label="Step Forward" title="Step Forward" disabled={turn === end}
-          onClick={() => seek(turn + 1)}><StepForward size={16}/></button>
-        <input type="range" aria-label="Replay timeline" min={0} max={end} value={turn}
+          onClick={e => seek(turn + 1, e.detail === 0)}><StepForward size={16}/></button>
+        <input ref={timeline} type="range" aria-label="Replay timeline" min={0} max={end} value={turn}
           aria-valuetext={`Round ${frame.turn} of ${end}`} onChange={e => seek(e.target.valueAsNumber)}/>
       </div>
       <div className="report-line">
@@ -191,6 +196,7 @@ export default function SkirmishReport({ result, entries, edit, run, hint, progr
         }}>Export CSV</button>
       </>}
     </header>
+    <Replay {...{ result, board, progress }}/>
     <aside className="sim-report" aria-label="Full Skirmish Balance Report">
       <div className="report-line"><h2>Balance Report</h2><span>Seed {result.seed}</span></div>
       {feedback && <p role={feedback.startsWith('⚠') ? 'alert' : 'status'}>{feedback}</p>}
@@ -210,6 +216,5 @@ export default function SkirmishReport({ result, entries, edit, run, hint, progr
       <Scoring summary={summary}/>
       {children}
     </aside>
-    <Replay {...{ result, board, progress }}/>
   </div>;
 }

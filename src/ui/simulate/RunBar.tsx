@@ -14,7 +14,7 @@ export default function RunBar({ progress, hint, cancel, run, partial, failure }
   const quantity = hint ? 'simulations' : spread.enabled
     ? `${count} × ${format(runs)} = ${format(count * runs)}` : format(runs);
   const action = skirmish ? `Run ${format(skirmishSetup.matches)} Matches` : `${failure ? 'Try again' : 'Run'} ${quantity}`;
-  return <footer className="sim-run">
+  return <footer className={skirmish ? 'sim-run sk-run' : 'sim-run'}>
     {progress ? <>
       <div className="sim-line"><strong>Running… {progress.done}/{progress.total}</strong>
         <button autoFocus onClick={cancel}>Cancel</button></div>

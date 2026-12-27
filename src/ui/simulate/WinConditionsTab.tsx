@@ -41,22 +41,25 @@ export default function WinConditionsTab() {
   const { active: { winConditions }, saveWinCondition, deleteWinCondition, duplicateWinCondition } = useRulesets();
   const [draft, set] = useState<WinConditionPreset>();
   const create = useRef<HTMLButtonElement>(null);
+  const edit = useRef<HTMLButtonElement>(null);
+  const [returnTo, setReturnTo] = useState<string>();
   function close() {
+    setReturnTo(draft?.id);
     set(undefined);
-    requestAnimationFrame(() => create.current?.focus());
+    requestAnimationFrame(() => (edit.current ?? create.current)?.focus());
   }
   if (!draft) return <>
     <h3>Full Skirmish presets · Phase 2</h3>
     <button ref={create} className="sim-action sim-new" onClick={() => set({ ...starterWinConditions()[0], name: '', id: uid() })}>
       + New Preset
     </button>
-    {winConditions.map(p => <section key={p.id} className="sim-card" aria-label={p.name}>
+    {winConditions.map(p => <section key={p.id} className="sim-card sk-preset" aria-label={p.name}>
       <div className="sim-row">
         <div className="sim-description">
           <strong title={p.name}>{p.name}</strong>
           <small>{activation[p.activation]} · {p.rounds} {p.rounds === 1 ? 'round' : 'rounds'}</small>
         </div>
-        <button aria-label={'Edit ' + p.name} onClick={() => set(p)}>Edit</button>
+        <button ref={p.id === returnTo ? edit : undefined} aria-label={'Edit ' + p.name} onClick={() => set(p)}>Edit</button>
         <button aria-label={'Duplicate ' + p.name} onClick={() => set(duplicateWinCondition(p.id))}><Copy size={16}/></button>
         <button aria-label={'Delete ' + p.name} onClick={() => {
           deleteWinCondition(p.id);
@@ -68,13 +71,18 @@ export default function WinConditionsTab() {
     {!winConditions.length && <p>Create a preset to define how teams score and win.</p>}
   </>;
   const { tieBreakers } = draft;
-  function reorder(index: number, direction: number) {
+  function reorder(index: number, direction: number, button: HTMLButtonElement) {
     const next = [...tieBreakers];
     const dest = index + direction;
     [next[index], next[dest]] = [next[dest], next[index]];
     set({ ...draft!, tieBreakers: next });
+    // Moving the row can drop focus, and at either end the pressed arrow becomes disabled.
+    requestAnimationFrame(() => {
+      const target = button.disabled ? button.parentElement?.querySelector('button:enabled') : button;
+      if (target instanceof HTMLButtonElement) target.focus();
+    });
   }
-  return <form aria-label="Win condition preset" onSubmit={e => {
+  return <form className="sk-preset-form" aria-label="Win condition preset" onSubmit={e => {
     e.preventDefault();
     saveWinCondition(draft);
     close();
@@ -97,8 +105,8 @@ export default function WinConditionsTab() {
       <p>Check in order until a winner is found or Draw is reached.</p>
       {tieBreakers.map((tie, i) => <div className="sim-row" key={tie}>
         <div className="sim-description">{i + 1}. {ties[tie]}</div>
-        <button type="button" disabled={!i} aria-label={'Move ' + ties[tie] + ' up'} onClick={() => reorder(i, -1)}><ArrowUp size={16}/></button>
-        <button type="button" disabled={i === tieBreakers.length - 1} aria-label={'Move ' + ties[tie] + ' down'} onClick={() => reorder(i, 1)}><ArrowDown size={16}/></button>
+        <button type="button" disabled={!i} aria-label={'Move ' + ties[tie] + ' up'} onClick={e => reorder(i, -1, e.currentTarget)}><ArrowUp size={16}/></button>
+        <button type="button" disabled={i === tieBreakers.length - 1} aria-label={'Move ' + ties[tie] + ' down'} onClick={e => reorder(i, 1, e.currentTarget)}><ArrowDown size={16}/></button>
       </div>)}
     </section>
     <p>Set VP to 0 to disable scoring for a marker type.</p>

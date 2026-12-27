@@ -272,7 +272,10 @@
     .topbar[data-theme] .topbar-space { order: 1; justify-content: center; }
   }
   @media (max-width: 1023px) {
-    .app[data-workspace=simulate], .app:has(.sim-bottom) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    .app[data-workspace=simulate], .app:has(.sim-bottom) {
+      --sim-bottom-height: calc(64px + env(safe-area-inset-bottom));
+      padding-bottom: var(--sim-bottom-height);
+    }
     [data-workspace=board]:has(.sim-bottom) .topbar[data-theme] { flex-wrap: wrap; }
     .app:has(.sim-bottom) .topbar[data-theme] :is(button,.brand) { min-width: 44px; min-height: 44px; }
     .app:has(.sim-bottom) .topbar[data-theme] .brand { justify-content: center; }
