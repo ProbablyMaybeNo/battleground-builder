@@ -50,7 +50,7 @@ test('SIM-02 Mechanic Test is the default and Full Skirmish is switchable', asyn
   await expect(mechanic).toHaveAttribute('aria-pressed', 'false');
   await mechanic.click();
   await expect(mechanic).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('button', { name: 'Run simulations' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Run simulations' })).toBeEnabled();
 });
 
 test('SIM-03 saved board list, keyboard selection and isolated read-only 3D scene', async ({ page }) => {
@@ -63,7 +63,7 @@ test('SIM-03 saved board list, keyboard selection and isolated read-only 3D scen
   const raw = JSON.stringify(legacy);
   await page.addInitScript(({ key, raw }) => sessionStorage.setItem(key, raw), { key: boardKey, raw });
   await page.goto('/#board');
-  await page.getByRole('button', { name: 'Toggle Board panel' }).click();
+  await page.getByRole('button', { name: 'Toggle Canvas panel' }).click();
   await page.getByLabel('Board name').fill('New board');
   await page.keyboard.press('Tab');
   // In the configured CI run the toolbar is reserved for the separate account save test.
@@ -157,7 +157,7 @@ for (const width of [1280, 390, 320]) {
     await rulesets(page).click();
     const dialog = drawer(page);
     await expect(dialog).toHaveAttribute('aria-modal', 'true');
-    await expect(dialog).toHaveCSS('width', Math.min(width, 480) + 'px');
+    await expect(dialog).toHaveCSS('width', Math.min(width, 1040) + 'px');
     await expect(dialog.getByText('Private only')).toBeVisible();
     const close = dialog.getByRole('button', { name: /Close/ });
     await expect(close).toBeFocused();
@@ -176,6 +176,58 @@ for (const width of [1280, 390, 320]) {
       await page.mouse.click(50, 300);
       await expect(dialog).toBeHidden();
       await expect(rulesets(page)).toBeFocused();
+    }
+  });
+}
+
+for (const [width, height] of [[1280, 800], [768, 1024], [390, 844], [320, 568]]) {
+  test(`sample setup and reports, camera framing and accessibility at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/#simulate');
+    const button = (name: string) => page.getByRole('button', { name, exact: true });
+    const preview = page.getByTestId('board-preview');
+    const checkBoard = async () => {
+      await expect(preview.locator('.ruler-label')).toHaveText(['06', '12', '18', '24', '30', '06', '12', '18', '24', '30']);
+      await expect.poll(() => preview.evaluate(el => {
+        const bounds = el.querySelector('canvas')!.getBoundingClientRect();
+        const pill = el.parentElement!.querySelector('.sim-camera')!.getBoundingClientRect();
+        return [...el.querySelectorAll('.ruler-label')].every(tick => {
+          const r = tick.getBoundingClientRect();
+          return r.width > 0 && r.left >= bounds.left && r.right <= bounds.right &&
+            r.top >= bounds.top && r.bottom <= bounds.bottom && r.bottom < pill.top;
+        });
+      })).toBe(true);
+      await expect(button('Reset camera view')).toHaveText('100%');
+      const small = await page.locator('.sim-workspace *:visible').evaluateAll(nodes => nodes
+        .filter(el => [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent?.trim()) &&
+          parseFloat(getComputedStyle(el).fontSize) < 13).map(el => el.outerHTML));
+      expect(small).toEqual([]);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
+    };
+    for (const skirmish of [false, true]) {
+      if (skirmish) await button('Full Skirmish').click();
+      await checkBoard();
+      await button('10').click();
+      await button(skirmish ? 'Run 10 Matches' : 'Run 10').click();
+      const report = page.locator('aside.sim-report');
+      await expect(report).toHaveAttribute('tabindex', '0');
+      await expect(report).toHaveAccessibleName(/balance report/i);
+      await expect(page.locator('.report-summary button')).toHaveText(['Edit Setup', 'Re-run']);
+      if (width >= 1024) expect((await report.boundingBox())!.x).toBeGreaterThanOrEqual(880);
+      if (!skirmish) {
+        await expect(report.locator('.spread,.inspect-picker')).toHaveCount(0);
+        await expect(page.locator('select[aria-label="Inspect on Board"]')).toHaveCount(0);
+        await expect(report.locator('tfoot')).toContainText('Net Outcome');
+        await expect(report.locator('caption')).toContainText('Step-by-Step Funnel');
+      }
+      await checkBoard();
+      await button('Zoom in').press('Enter');
+      await expect(button('Reset camera view')).toHaveText('125%');
+      await button('Rotate left').press('Enter');
+      await button('Reset camera view').press('Enter');
+      await expect(button('Reset camera view')).toHaveText('100%');
+      await button('Edit Setup').click();
     }
   });
 }

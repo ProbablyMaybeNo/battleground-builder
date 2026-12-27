@@ -18,7 +18,7 @@ async function snapshot(page: Page, name: string) {
 
 test('Board and its settings drawer', async ({ page }) => {
   await page.goto('/#board');
-  await page.getByRole('button', { name: 'Toggle Board panel' }).click();
+  await page.getByRole('button', { name: 'Toggle Canvas panel' }).click();
   await expect(page.getByLabel('Board name')).toBeVisible();
   await snapshot(page, 'board');
 });

@@ -11,7 +11,7 @@ export default function RunBar({ progress, hint, cancel, run, partial, failure }
   const { spread, runsPerVariant: runs } = setup;
   const count = spread.variants.length;
   const format = (n: number) => n.toLocaleString('en-US');
-  const quantity = hint ? 'simulations' : spread.enabled
+  const quantity = hint || (runs === 100 && !spread.enabled) ? 'simulations' : spread.enabled
     ? `${count} × ${format(runs)} = ${format(count * runs)}` : format(runs);
   const action = skirmish ? `Run ${format(skirmishSetup.matches)} Matches` : `${failure ? 'Try again' : 'Run'} ${quantity}`;
   return <footer className={skirmish ? 'sim-run sk-run' : 'sim-run'}>

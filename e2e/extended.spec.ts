@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { emptyBoard, makeStructure, kinds, snapElement } from '../src/domain/model';
 const data=(p:Page)=>p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!));
 async function importBoard(p:Page,board:ReturnType<typeof emptyBoard>){
- await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await p.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();
  await p.getByLabel('Import board file').setInputFiles({name:'audit.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(board))});
  await expect(p.getByRole('status')).toContainText('Board loaded');
  await p.getByRole('button',{name:'Close Board settings',exact:true}).click();

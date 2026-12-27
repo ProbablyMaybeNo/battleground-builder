@@ -20,7 +20,7 @@
 .sim-rail .sim-line { margin-bottom: 5px; }
 .sim-workspace .sim-line small, .sim-link, .sim-roster-row span {
   color: var(--sim-color-text-secondary);
-  font: 12px/1.4 var(--mono);
+  font: 13px/1.4 var(--mono);
 }
 .sim-rail :is(.sim-sequence, .sim-compare, .sim-roster) button, .sim-workspace .sim-run .sim-line button {
   padding: 2px 6px;
@@ -56,9 +56,9 @@
   border-radius: var(--sim-radius-pill);
   color: var(--sim-color-text-on-accent);
   background: var(--team, var(--sim-color-accent));
-  font: 700 12px var(--mono);
+  font: 700 13px var(--mono);
 }
-.sim-step .sim-description small { font-size: 12px; }
+.sim-step .sim-description small { font-size: 13px; }
 .sim-link {
   display: block;
   width: fit-content;
@@ -117,7 +117,7 @@
   color: var(--secondary-text);
   background: var(--well);
   border-radius: var(--curve);
-  font: 12px var(--mono);
+  font: 13px var(--mono);
 }
 .sim-tile:first-child { outline: 1px solid var(--sim-color-accent); color: var(--sim-color-accent-text); }
 .sim-tile :is(input,select) { text-align: center; grid-column: 1/-1; }
@@ -141,7 +141,7 @@
   padding: 3px 6px;
   border: 1px dashed var(--team);
   border-radius: var(--sim-radius-sm);
-  font: 700 12px var(--mono);
+  font: 700 13px var(--mono);
   color: var(--label);
   background: var(--well);
 }
@@ -161,8 +161,8 @@
 @media (max-width: 1023px) {
   .sim-workspace { --control: var(--sim-size-touch-min); }
   .sim-workspace .sim-line { flex-wrap: wrap; }
-  .sim-workspace .sim-position b { width: 19px; height: 19px; font-size: 12px; }
-  .sim-position span { font-size: 10px; }
+  .sim-workspace .sim-position b { width: 19px; height: 19px; font-size: 13px; }
+  .sim-position span { font-size: 13px; }
   .sim-workspace .sim-rail { padding: 12px; }
 }
 .sim-preview .sim-legend span[data-team] { color: var(--label); white-space: nowrap; }
@@ -173,7 +173,7 @@
   .sim-rail .sim-dropdown > button { padding: 5px 9px; gap: 1px; }
   .sim-rail .sim-mode button { font-size: 13px; min-height: 30px; padding: 0; }
   .sim-rail .sim-mode button:disabled { display: flex; justify-content: center; align-items: center; gap: 4px; }
-  .sim-rail .sim-mode .sim-tag { font-size: 10px; }
+  .sim-rail .sim-mode .sim-tag { font-size: 13px; }
   .sim-rail .sim-sequence li { padding-block: 3px; }
   .sim-workspace .sim-run { padding-block: 8px; }
   .sim-workspace .sim-run .sim-start { min-height: 36px; }

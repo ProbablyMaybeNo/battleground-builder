@@ -97,9 +97,9 @@ function Summary({ result, progress, run, cancel, hint, failure, edit }: Props) 
       <strong className="report-status">{partial ? `Stopped at ${partial.completed}/${partial.total}`
         : `Done · ${variants.length * result.setup.runsPerVariant} runs`}</strong>
       <span title={title}>{title}</span>
-      <button onClick={() => edit()}>{result.setup.spread.enabled ? 'Edit Setup' : 'Back to Setup'}</button>
+      <button onClick={() => edit()}>Edit Setup</button>
       <button className="rerun" disabled={!!hint} title={hint ?? 'Run current setup'} onClick={run}>
-        {failure ? 'Try again' : '↻ Re-run'}
+        {failure ? 'Try again' : 'Re-run'}
       </button>
     </>}
   </header>;
@@ -128,13 +128,13 @@ export default function BalanceReport(props: Props) {
 
   return <div className="balance-workspace">
     <Summary {...props}/>
-    <ReportBoard board={board} name={result.board.name} maps={variant.heatmap} units={frames[turn].units}
+    <ReportBoard cameraControls board={board} name={result.board.name} maps={variant.heatmap} units={frames[turn].units}
       inspecting={'Inspecting: ' + label(variant)}>
-      <select aria-label="Inspect on Board" value={variant.id} onChange={e => inspect(variants[e.target.selectedIndex])}>
-        {variants.map(v => <option key={v.id} value={v.id}>{label(v)}</option>)}
-      </select>
+      {variants.length > 1 && <select aria-label="Inspect on Board" value={variant.id} onChange={e => inspect(variants[e.target.selectedIndex])}>
+        {variants.map(v => <option key={v.id} value={v.id}>{v.id} · {v.value}</option>)}
+      </select>}
     </ReportBoard>
-    <aside className="sim-report" aria-label="Balance Report">
+    <aside tabIndex={0} className="sim-report" aria-label="Balance Report">
       <div className="report-line">
         <h1 ref={heading} tabIndex={-1}>Balance Report</h1>
         <span>Net outcome %</span>
@@ -144,7 +144,7 @@ export default function BalanceReport(props: Props) {
       {!resultSaved && <p role="alert">⚠ Browser storage unavailable. This report will only last until reload.</p>}
       {!source && <p>Saved board unavailable. Showing the original board dimensions without terrain.</p>}
       {partial && <p>Partial results · {variants.map(v => v.id + ' ' + v.runs).join(' · ')} runs</p>}
-      <Spread result={result} inspected={variant} inspect={inspect}/>
+      {variants.length > 1 && <Spread result={result} inspected={variant} inspect={inspect}/>}
       <Funnel variant={variant}/>
       <section className="report-card balance-callout">
         <h2>✓ Balance Callout</h2><p>{result.callout}</p>

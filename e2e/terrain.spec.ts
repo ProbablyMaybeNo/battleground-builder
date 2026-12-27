@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('expanded terrain catalog places, counts, and reloads all requested categories',async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto('/');await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByText('New board · dimensions',{exact:true}).click();await p.getByRole('button',{name:'Create blank board',exact:true}).click();await p.getByRole('button',{name:'Close Board settings',exact:true}).click();
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();await p.getByText('New board · dimensions',{exact:true}).click();await p.getByRole('button',{name:'Create blank board',exact:true}).click();await p.getByRole('button',{name:'Close Board settings',exact:true}).click();
  await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();await p.getByRole('button',{name:'Build B',exact:true}).click();
  const entries=[['Ruins','ruins'],['Scatter','scatter'],['Obstacles','obstacle'],['Roads','road'],['Rivers / lakes','water'],['Woods','woods']] as const;
  for(const [i,[label,kind]] of entries.entries()){

@@ -8,7 +8,7 @@ test('draw a crossing and edit ruin storeys on the board',async({page},testInfo)
   board.structures.push(makeStructure(board,'water',{x:15,y:9,w:6,d:14}),makeStructure(board,'woods',{x:22,y:10,w:3,d:3}));
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+  await page.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();
   await page.getByLabel('Import board file').setInputFiles({name:'crossings.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(board))});
   await page.getByRole('button',{name:'Close Board settings',exact:true}).click();
   await page.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();

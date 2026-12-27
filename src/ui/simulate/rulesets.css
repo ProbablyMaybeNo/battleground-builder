@@ -194,11 +194,69 @@
   .sim-selector { flex-wrap: wrap; }
   .sim-selector select { flex: 1 0 100%; }
   .sim-selector .sim-action { flex: 1; }
-  .sim-drawer [role=tab] span { display: none; }
   .sim-drawer .sim-dice { grid-template-columns: 1fr auto 1fr; }
   .sim-dice label:last-child { grid-column: 1/-1; }
   .sim-mechanic { align-items: stretch; flex-direction: column; }
   .sim-mechanic button.sim-action { flex: 1; }
   .sim-mod-editor .sim-fields { grid-template-columns: minmax(0,1fr); }
   .sim-team .sim-description small { white-space: normal; }
+}
+
+.sim-drawer .sim-drawer-body {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: var(--pad);
+}
+.sim-drawer .sim-panels { flex: 1; min-height: 0; }
+.sim-drawer [role=tabpanel]:not([hidden]) { height: 100%; }
+.sim-drawer :is(.sim-editor,.sim-list) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad);
+  min-width: 0;
+  overflow: auto;
+  scroll-padding-block: var(--pad) 84px;
+}
+.sim-drawer :is(.sim-editor,.sim-list) > * { flex: none; }
+.sim-drawer .sim-editor {
+  height: 100%;
+  padding: var(--pad) var(--pad) 0;
+  background: var(--sim-color-bg-sunken);
+}
+.sim-drawer .sim-editor-actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  justify-content: end;
+  background: var(--sim-color-bg-sunken);
+  border-top: 1px solid var(--sim-color-border-default);
+  padding-block: var(--pad) max(var(--pad),env(safe-area-inset-bottom));
+}
+.sim-editor-actions span {
+  margin-right: auto;
+  color: var(--sim-color-warning-text);
+  font: 500 13px/1.4 var(--prose);
+}
+.sim-drawer .sim-back { align-self: start; }
+.sim-editor-hint { display: none; }
+.sim-editor:has(.sim-mod-editor) .sim-chip { display: none; }
+@media (min-width: 1024px) {
+  .sim-drawer .sim-drawer-body { position: relative; padding-right: 56%; }
+  .sim-drawer .sim-editor { position: absolute; inset: 0 0 0 46%; }
+  .sim-drawer-body:not(:has(.sim-editor)) .sim-editor-hint {
+    position: absolute;
+    inset: 0 0 0 46%;
+    display: grid;
+    place-items: center;
+    background: var(--sim-color-bg-sunken);
+  }
+  .sim-drawer .sim-back { display: none; }
+  .sim-drawer-body:has(.sk-preset-form) .sim-selector button { display: none; }
+  .sim-drawer .sim-mechanic { flex-wrap: wrap; }
+  .sim-mechanic .sim-description { flex-basis: 100%; }
+}
+@media (max-width: 1023px) {
+  .sim-drawer .sim-editor[data-open=false],
+  .sim-drawer-body:has(.sim-editor:not([data-open=false])) :is(.sim-selector,.sim-tabs,.sim-list,.sim-undo) { display: none; }
+  .sim-drawer .sim-editor { padding-inline: 0; }
 }

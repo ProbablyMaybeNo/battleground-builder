@@ -3762,3 +3762,10 @@ button:disabled { text-shadow: none; box-shadow: none; }
 .app.app .cube-actions button { color: var(--scene-cube-home-color); border-color: var(--scene-cube-home-border); background-color: var(--scene-cube-home-background); }
 .app.app .cube-actions button:hover { background-color: var(--scene-cube-home-hover); }
 }
+
+@media (max-width: 1023px) {
+  .app[data-workspace=board] :is(.cube-actions button, .cube-snap-picker, .board-information summary, .canvas-quick-tools button) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

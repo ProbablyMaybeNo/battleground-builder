@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Grid2X2 } from 'lucide-react';
 import { useAccountEmail } from '../../account/useAccountEmail';
 import { createPortal } from 'react-dom';
-import { accountBoards, markerTokens, mergeBoards, readSavedBoards, type SavedBoardEntry } from '../../state/simulateBoards';
+import { accountBoards, markerTokens, mergeBoards, readSavedBoards, starterEntry, type SavedBoardEntry } from '../../state/simulateBoards';
 import SimulationBoard, { type MarkerControls } from './SimulationBoard';
 import { runSkirmish, UnsupportedRuleError } from '../../simulation/simulateV2/skirmishEngine';
 import { deployUnits, terrainFor } from '../../simulation/simulateV2/skirmishSpatial';
@@ -48,7 +48,8 @@ function useBoards() {
   const remote = email && cloud?.email === email ? cloud : undefined;
   const entries = useMemo(() => {
     const owned = new Set(remote?.entries.map(entry => entry.accountItemId));
-    return mergeBoards([...local.filter(e => e.source !== 'account' || owned.has(e.accountItemId)), ...(remote?.entries ?? [])]);
+    const saved = mergeBoards([...local.filter(e => e.source !== 'account' || owned.has(e.accountItemId)), ...(remote?.entries ?? [])]);
+    return saved.length ? saved : [starterEntry()];
   }, [local, remote]);
   return { entries, loading: email && !remote, error: remote?.error };
 }
@@ -129,6 +130,17 @@ function Workspace() {
   useEffect(() => { setRequest(undefined); setFailure(''); }, [mode, view]);
   const ref = setup.boardRef;
   const selected = entries.find(e => e.id === ref?.id && e.source === ref.source) ?? entries[0];
+  const opened = useRef(false);
+  useEffect(() => {
+    if (skirmish || view !== 'setup') { opened.current = false; return; }
+    if (opened.current) return;
+    opened.current = true;
+    const core = active.mechanics.find(m => m.isCore);
+    if (!setup.sequence.length && core) {
+      updateSetup({ sequence: [{ mechanicId: core.id, activeModifierIds: core.modifiers.map(m => m.id), onPass: 'stop' }] });
+    }
+  }, [skirmish, view, active, setup.sequence, updateSetup]);
+
   const deployment = useMemo(() => {
     try {
       if (!selected) return { units: [] };
@@ -184,7 +196,9 @@ function Workspace() {
   const skirmishHint = loading ? 'Loading saved boards…'
     : !rangedAttack && !meleeAttack ? 'Select an attack in Step 3.'
     : skirmishSetup.teams.some(t => !t.roster.length) ? 'Add units to both teams in Step 4.' : deployment.hint;
-  const hint = !selected ? 'Select a saved board to run.' : skirmish ? skirmishHint
+  const missingBoard = view === 'report' && result && !entries.some(entry =>
+    entry.id === result.setup.boardRef?.id && entry.source === result.setup.boardRef.source);
+  const hint = missingBoard ? 'Choose a board in Setup.' : !selected ? 'Select a saved board to run.' : skirmish ? skirmishHint
     : !setup.sequence.length ? 'Add a step to run.'
     : deployment.hint ?? (!['A', 'B'].every(team => setup.testUnits.some(u => u.team === team))
       ? 'Add units to both teams in My Rulesets.' : undefined);
@@ -248,7 +262,7 @@ function Workspace() {
   const savedReports = <SkirmishSnapshots showEmpty={!!result?.skirmish} current={snapshotId} load={loadSnapshot} busy={!!progress}/>;
   // On mobile the board is above the rail. Tab through its markers before the setup fields.
   const previewFirst = skirmish && !!boardSlot;
-  const preview = <Preview key="preview" cameraControls={skirmish} selected={selected} units={deployment.units} onMarker={skirmish && !progress ? openMarker : undefined}
+  const preview = <Preview key="preview" cameraControls selected={selected} units={deployment.units} onMarker={skirmish && !progress ? openMarker : undefined}
     selectedMarker={request?.id === 'objectives' ? marker : undefined}/>;
   const dropdown = selected && <BoardDropdown entries={entries} selected={selected}
     onSelect={({ id, source }) => {
@@ -286,12 +300,12 @@ function Workspace() {
             <header><h1 id="sim-title" tabIndex={skirmish ? -1 : undefined}>Simulation setup</h1><span>Step 1–5</span></header>
             {(!boardSlot || !selected || error) && <section>
               <h2>1 · Board</h2>
-              {selected ? !boardSlot && dropdown :
-                loading ? <p role="status">Loading saved boards…</p> :
-                <div className="sim-board-empty">
-                  <p>No saved boards yet</p>
-                  <button onClick={() => goToWorkspace('board', true)}>Open Board Builder</button>
-                </div>}
+              {!boardSlot && dropdown}
+              {loading && <p role="status">Loading saved boards…</p>}
+              {selected?.source === 'sample' && !loading && <div className="sim-board-empty">
+                <p>Sample board · No saved boards yet</p>
+                <button onClick={() => goToWorkspace('board', true)}>Open Board Builder</button>
+              </div>}
               {error && <p role="status">Account boards couldn’t be loaded.</p>}
             </section>}
             <section>

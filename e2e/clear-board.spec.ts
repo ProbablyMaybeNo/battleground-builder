@@ -5,7 +5,7 @@ test('clear board preserves settings and supports undo, redo and reload',async({
  await p.addInitScript(board=>{if(!sessionStorage.getItem('nexus.board.draft.v1'))sessionStorage.setItem('nexus.board.draft.v1',JSON.stringify(board));},b);
  const data=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!));
  await p.goto('/');await p.keyboard.press('Control+a');
- await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByRole('button',{name:'Clear board',exact:true}).click();
+ await p.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();await p.getByRole('button',{name:'Clear board',exact:true}).click();
  const empty={...b,structures:[],elements:[],markers:[]};expect(await data()).toEqual(empty);await expect(p.locator('.inspector')).toHaveCount(0);await expect(p.getByRole('button',{name:'Clear board',exact:true})).toBeDisabled();
  await p.getByRole('button',{name:'Undo',exact:true}).click();expect(await data()).toEqual(b);
  await p.getByRole('button',{name:'Redo',exact:true}).click();expect(await data()).toEqual(empty);

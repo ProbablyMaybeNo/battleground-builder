@@ -38,7 +38,7 @@ for (const width of [760, 960, 1279]) {
   test(`default workspace copy and control wrapping at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/#board');
-    await page.getByRole('button', { name: 'Toggle Board panel', exact: true }).click();
+    await page.getByRole('button', { name: 'Toggle Canvas panel', exact: true }).click();
     await inspectCopyAndWrapping(page, width);
     await page.keyboard.press('Control+2');
     await expect(page.getByRole('heading', { name: 'Simulation setup' })).toBeVisible();

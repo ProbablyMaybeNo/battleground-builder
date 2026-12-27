@@ -32,7 +32,7 @@ test('switches the rail and runs selector without changing Mechanic Test', async
   await button(page, '1,000').click();
   await expect(button(page, 'Run 1,000 Matches')).toBeEnabled();
   await button(page, 'Mechanic Test').click();
-  await expect(button(page, 'Run simulations')).toBeDisabled();
+  await expect(button(page, 'Run simulations')).toBeEnabled();
   await expect(marker(page, 'O1')).toHaveCount(0);
   await button(page, 'Full Skirmish').click();
   await expect(button(page, '1,000')).toHaveAttribute('aria-pressed', 'true');

@@ -13,7 +13,7 @@ const WORKSPACE_TABS: readonly string[] = ['Simulations'];
 export function panelToggle(page: Page, name: string) {
   return WORKSPACE_TABS.includes(name)
     ? page.getByRole('tab', {name, exact: true})
-    : page.getByRole('button', {name: `Toggle ${name} panel`, exact: true});
+    : page.getByRole('button', {name: `Toggle ${name === 'Board' ? 'Canvas' : name} panel`, exact: true});
 }
 
 export async function openSidePanel(page: Page, name: string) {
@@ -53,7 +53,7 @@ export async function closeData(page: Page) {
 /** Show the Board drawer, leaving the Data dialog first. The rail button toggles, so only click it when closed. */
 export async function showBoardPanel(page: Page) {
   if (await page.locator(DATA_PAGE).isVisible()) await closeData(page);
-  const toggle = page.getByRole('button', {name: 'Toggle Board panel', exact: true});
+  const toggle = page.getByRole('button', {name: 'Toggle Canvas panel', exact: true});
   if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
 }
 

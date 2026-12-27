@@ -24,7 +24,7 @@ export default function Welcome({ onChoose, onDismiss }: { onChoose: (workspace:
       <section>
         <Dices size={28} aria-hidden="true" />
         <h2>Test your rules</h2>
-        <p>Choose a saved board and preview the table for a mechanic test.</p>
+        <p>Run a mechanic test on the sample board or one you’ve saved.</p>
         <Button variant="primary" onClick={() => onChoose('simulate')}>Test your rules</Button>
       </section>
     </div>

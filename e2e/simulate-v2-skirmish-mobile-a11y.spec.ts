@@ -178,6 +178,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }
       await audit(page);
       await tabTo(page, button(page, 'Cancel'));
       await page.keyboard.press('Enter');
+      await button(page, 'Discard changes').press('Enter');
       await expect(edit).toBeFocused();
       await page.keyboard.press('Escape');
       await expect(rulesets).toBeFocused();

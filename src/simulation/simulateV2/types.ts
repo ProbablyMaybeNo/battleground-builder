@@ -66,7 +66,7 @@ export interface TestSequenceStep {
   onPass: 'next' | 'stop';
 }
 
-export type BoardRef = { source: 'local' | 'account' | 'legacy'; id: string };
+export type BoardRef = { source: 'local' | 'account' | 'legacy' | 'sample'; id: string };
 export const letters = ['A', 'B', 'C', 'D', 'E'] as const;
 export type VariantId = typeof letters[number];
 export type VariantValue = number | DiceType;

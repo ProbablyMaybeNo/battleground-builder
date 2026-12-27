@@ -42,9 +42,10 @@ function PreviewNavigation({ board, previewCamera }: { board: Board; previewCame
     // Keep opposing edges left and right, with room above the board for raised terrain.
     const pitch = Math.PI / 5;
     const rise = height * Math.cos(pitch);
-    const paddingX = previewCamera ? 72 : 40;
-    const paddingY = previewCamera ? (size.height < 250 ? 42 : 72) : 32;
-    const fit = Math.max(.1, Math.min((size.width - paddingX) / board.width,
+    // Include the projected ruler offsets, then leave a fixed gutter for text.
+    const paddingX = previewCamera ? 64 : 40;
+    const paddingY = previewCamera ? (size.height < 250 ? 46 : 80) : 32;
+    const fit = Math.max(.1, Math.min((size.width - paddingX) / (board.width + 2 * .85),
       (size.height - paddingY) / (board.depth * Math.sin(pitch) + rise)));
     const reset = () => {
       orbit.target.set(board.width / 2, height / 2, board.depth / 2);
@@ -309,9 +310,9 @@ function Scene({bridge, previewCamera, previewBoard, readOnly, children}:{bridge
       {board.grid.visible && <><lineSegments geometry={minor}><lineBasicMaterial color="#28646c" transparent opacity={0.45} /></lineSegments><Line points={majorPoints} segments lineWidth={2} color="#459ca5" transparent opacity={0.7} /></>}
       <lineSegments geometry={ruler}><lineBasicMaterial color="#83cbbd" transparent opacity={.8}/></lineSegments>
       {Array.from({length:Math.floor((board.width-1)/RULER_INTERVAL)},(_,i)=>(i+1)*RULER_INTERVAL).map(x=><Html key={`x${x}`} position={[x,.03,board.depth+.85]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{x.toString().padStart(2,'0')}</span></Html>)}
-      {Array.from({length:Math.floor((board.depth-1)/RULER_INTERVAL)},(_,i)=>(i+1)*RULER_INTERVAL).map(z=><Html key={`y${z}`} position={[-.85,.03,z]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label">{z.toString().padStart(2,'0')}</span></Html>)}
-      <Html position={[board.width/2,0,board.depth+5.5]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label">{board.width} IN / X</div></Html>
-      <Html position={[-5.5,0,board.depth/2]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label">{board.depth} IN / Y</div></Html>
+      {Array.from({length:Math.floor((board.depth-1)/RULER_INTERVAL)},(_,i)=>(i+1)*RULER_INTERVAL).map(z=><Html key={`y${z}`} position={[-.85,.03,z]} center zIndexRange={[1,0]} style={{pointerEvents:'none'}}><span className="ruler-label vertical">{z.toString().padStart(2,'0')}</span></Html>)}
+      <Html position={[board.width/2,0,board.depth+(readOnly ? 1 : 5.5)]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label">{board.width} IN / X</div></Html>
+      <Html position={[readOnly ? -1 : -5.5,0,board.depth/2]} center zIndexRange={[1,0]} style={{ pointerEvents:'none' }}><div className="axis-label vertical">{board.depth} IN / Y</div></Html>
       {viewBoard.structures.filter(s=>!inactive(s.id)).map(s => <StructureMesh showSymbol={readOnly} key={s.id} structure={s} board={viewBoard} cutawayFloor={battleSetup?.spatial&&(s.type==='building'||s.type==='ruins')?(s.id===cutawayId?cutawayFloor:1):cutawayParent&&s.id===cutawayId?cutawayFloor:undefined} selected={!preview.marquee&&selected.includes(s.id)} highlighted={preview.marqueeIds?.includes(s.id)} invalid={preview.invalid} />)}
       {battleSetup?.spatial&&<SpatialWalls board={board} config={battleSetup.spatial} floors={cutawayId?{[cutawayId]:cutawayFloor}:{}}/>}
       {viewBoard.elements.filter(e=>!(battleSetup?.spatial&&e.type==='wall'&&['building','ruins'].includes(board.structures.find(s=>s.id===e.parentId)?.type??''))&&!inactive(e.id)&&!inactive(e.parentId)&&!(e.wallId&&inactive(e.wallId))&&!(e.type==='doorway'&&terrainStates[e.id]?.open)).map(e => { const p = viewBoard.structures.find(s=>s.id===e.parentId); return p && (!battleSetup?.spatial||!['building','ruins'].includes(p.type)||e.floor===(p.id===cutawayId?cutawayFloor:1)) && (p.id!==cutawayId||e.floor===cutawayFloor) && <ElementMesh key={e.id} element={e} openings={wallOpenings.get(e.id)} parent={p} base={elevation(viewBoard,p)} selected={selected.includes(e.id)} />; })}

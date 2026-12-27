@@ -105,7 +105,7 @@ export function validRulesets(value: unknown): value is Ruleset[] {
 }
 
 export function validBoardRef(ref?: BoardRef | null): ref is BoardRef {
-  return !!ref && text(ref.id) && ['local', 'legacy', 'account'].includes(ref.source);
+  return !!ref && text(ref.id) && ['local', 'legacy', 'account', 'sample'].includes(ref.source);
 }
 
 const rate = (n: number) => distance(n) && n <= 1;

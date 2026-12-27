@@ -38,7 +38,7 @@ test('keyboard reaches Board tools, edits a board, saves and opens Help', async 
   await expect(page.locator('.status-mode')).toHaveText('INSERT');
   await page.keyboard.press('Escape');
   await expect(page.locator('.status-mode')).toHaveText('NORMAL');
-  await activate(page, button(page, 'Toggle Board panel'));
+  await activate(page, button(page, 'Toggle Canvas panel'));
   await type(page, page.getByRole('textbox', { name: 'Board name', exact: true }), 'Keyboard board');
   await page.keyboard.press('Tab');
   await expect(page.locator('.project-title')).toHaveText('Keyboard board');

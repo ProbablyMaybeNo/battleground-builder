@@ -53,7 +53,7 @@
     border: 0;
     background: transparent;
     color: var(--secondary-text);
-    font: 600 12px var(--prose);
+    font: 600 13px var(--prose);
     min-height: 48px;
   }
   .app .primary-nav button:hover { background: var(--hover-bg); }
@@ -82,7 +82,7 @@
     .app .primary-nav [aria-current=page] { box-shadow: inset 3px 0 var(--sim-color-accent); }
     .topbar .shell-utilities { padding: 6px; z-index: calc(var(--sim-z-sticky) + 1); }
     .topbar .shell-utilities button { flex-direction: column; max-width: 100%; padding: 4px; overflow: hidden; }
-    .topbar .shell-utilities button span { display: block; font: 600 12px var(--prose); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .topbar .shell-utilities button span { display: block; font: 600 13px var(--prose); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .topbar .shell-utilities .guest-chip-text { white-space: normal; }
     .primary-nav button:focus-visible { outline-offset: -3px; }
   }
@@ -151,7 +151,7 @@
     gap: 10px;
   }
   .sim-rail :is(header,h2) {
-    font: 700 12px/18px var(--mono);
+    font: 700 13px/18px var(--mono);
     letter-spacing: var(--sim-letter-spacing-label);
     text-transform: uppercase;
     color: var(--sim-color-text-muted);
@@ -204,7 +204,7 @@
     white-space: nowrap;
   }
   .sim-dropdown strong { font: 600 16px var(--prose); }
-  .sim-dropdown small { grid-column: 1/-1; font: 12px/1.5 var(--mono); color: var(--secondary-text); }
+  .sim-dropdown small { grid-column: 1/-1; font: 13px/1.5 var(--mono); color: var(--secondary-text); }
   .sim-dropdown [role=listbox] {
     background: var(--sim-color-bg-sunken);
     border: 1px solid var(--sim-color-border-strong);
@@ -231,7 +231,7 @@
   .sim-dropdown [data-active=true] { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
   .sim-mode { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--sim-radius-md); background: var(--sim-color-bg-sunken); }
   .sim-mode button:disabled { display: grid; justify-items: center; background: transparent; color: var(--sim-color-text-muted); border: 0; }
-  .sim-tag { font: 500 12px/1.4 var(--mono); color: var(--sim-color-tag-text); white-space: nowrap; }
+  .sim-tag { font: 500 13px/1.4 var(--mono); color: var(--sim-color-tag-text); white-space: nowrap; }
   .sim-run { grid-column: 1; padding: 14px 16px; border-top: 1px solid var(--sim-color-border-default); background: var(--sim-color-bg-sunken); }
   .sim-run p { margin-bottom: 8px; }
   .sim-run button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--sim-color-bg-surface); border-color: var(--sim-color-border-default); color: var(--sim-color-text-muted); }
@@ -250,7 +250,7 @@
     background: var(--sim-color-bg-raised);
     border-radius: var(--sim-radius-sm);
     color: var(--secondary-text);
-    font: 12px/1.5 var(--mono);
+    font: 13px/1.5 var(--mono);
   }
   .sim-legend { display: flex; gap: 6px; overflow: auto; margin-left: auto; }
   .sim-legend span { color: var(--sim-color-accent-text); }
@@ -265,6 +265,11 @@
     border-radius: var(--sim-radius-lg);
   }
   .sim-viewport .board-canvas { overflow-wrap: normal; white-space: nowrap; inset: 0; cursor: grab; }
+  .sim-viewport :is(.axis-label,.ruler-label) { font-size: 13px; }
+  .sim-viewport .ruler-label { display: inline-block; transform: translateY(6px); }
+  .sim-viewport .ruler-label.vertical { transform: translateX(-13px); }
+  .sim-viewport .axis-label { transform: translateY(22px); }
+  .sim-viewport .axis-label.vertical { transform: translateX(-28px) rotate(-90deg); }
   .sim-viewport .board-canvas:active { cursor: grabbing; }
   .sim-viewport .board-canvas:focus-visible { outline-offset: -3px; }
   .sim-empty { text-align: center; max-width: 330px; padding: 16px; }
@@ -299,10 +304,6 @@
   @media (max-width: 1599px) {
     [data-workspace=board] .topbar[data-theme] .brand > div { display: none; }
   }
-  @media (min-width: 1200px) and (max-width: 1399px) {
-    [data-workspace=board] .topbar[data-theme] .guest-chip-text { font-size: 0; }
-    [data-workspace=board] .topbar[data-theme] .guest-chip { padding: 0; gap: 0; }
-  }
   @media (max-width: 1199px) {
     .topbar[data-theme] { gap: 6px; padding-inline: 8px; }
     .topbar[data-theme] .guest-chip { gap: 0; padding: 0; }
@@ -316,6 +317,7 @@
       padding-bottom: var(--sim-bottom-height);
     }
     [data-workspace=board]:has(.sim-bottom) .topbar[data-theme] { flex-wrap: wrap; }
+    [data-workspace=board] .topbar .guest-chip-text { font-size: 13px; white-space: normal; }
     .app:has(.sim-bottom) .topbar[data-theme] :is(button,.brand) { min-width: 44px; min-height: 44px; }
     .app:has(.sim-bottom) .topbar[data-theme] .brand { justify-content: center; }
     .app:has(.sim-bottom) .topbar[data-theme] .project-title, .app:has(.sim-bottom) .topbar[data-theme] .tool-group kbd { display: none; }
@@ -349,7 +351,7 @@
     }
     .sim-setup-content > *, .balance-workspace > * { flex-shrink: 0; }
     .sim-workspace .report-empty { justify-content: center; gap: 8px; }
-    .sim-viewport :is(.ruler-label,.axis-label) { display: none; }
+    .sim-viewport .axis-label { display: none; }
     .sim-preview { order: -1; height: clamp(198px, 25dvh, 340px); padding: 12px; gap: 8px; }
     .sim-preview:has(.sim-camera) { height: clamp(224px, 29dvh, 340px); }
     .sim-preview header { gap: 6px; }
@@ -439,9 +441,25 @@
   @media (max-width: 365px) {
     .sim-rail .sim-tiles { grid-template-columns: repeat(3,minmax(0,1fr)); }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 420px) {
     [data-workspace=simulate] .topbar:has(.sim-board-slot .sim-dropdown) .sim-current { display: none; }
     .sim-board-slot { max-width: none; }
     .sim-board-slot .sim-dropdown > button { padding-inline: 3px; gap: 0; }
+  }
+}
+
+@layer simulate {
+  .welcome,
+  [data-workspace=board] :is(.topbar, .rail, .canvas-quick-tools, .orientation-cube, .board-information, .mode-strip) {
+    --bg: var(--sim-color-bg-surface);
+    --surface-raised: var(--sim-color-bg-raised);
+    --control-border: var(--sim-color-border-strong);
+    --main-border: var(--sim-color-accent);
+    --nav-border: var(--sim-color-accent);
+    --main-selected-bg: var(--sim-color-accent);
+    --nav-selected-bg: var(--sim-color-accent);
+    --mode-normal: var(--sim-color-accent);
+    --mode-insert: var(--sim-color-accent);
+    --focus-ring: var(--sim-color-focus-ring);
   }
 }

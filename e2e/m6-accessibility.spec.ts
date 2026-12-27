@@ -34,7 +34,7 @@ function solidContrast(locator: Locator) {
 
 test('axe on Board with its drawer', async ({ page }) => {
   await page.goto('/#board');
-  await button(page, 'Toggle Board panel').click();
+  await button(page, 'Toggle Canvas panel').click();
   await expect(page.getByLabel('Board name')).toBeVisible();
   await audit(page, 'board');
   for (const selector of ['.guest-chip', '.account-button']) {
@@ -61,3 +61,25 @@ test.describe('fresh browser accessibility', () => {
     await audit(page, 'welcome');
   });
 });
+
+for (const width of [1280, 390]) {
+  test(`Board heading, navigation and HUD at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
+    await page.goto('/#board');
+    await expect(page.getByRole('heading', { level: 1, name: 'Board Builder' })).toHaveCount(1);
+    await expect(button(page, 'Toggle Canvas panel')).toHaveText('Canvas');
+    await expect(page.locator('.guest-chip-text')).toBeVisible();
+    await expect(page.locator('.guest-chip-text')).toHaveText('Guest · Backup');
+    await expect(page.locator('.canvas-quick-tools button.active').first()).toHaveCSS('background-color', 'rgb(136, 192, 208)');
+    if (width === 390) {
+      const hud = page.locator('.cube-actions button,.cube-snap-picker,.board-information summary,.canvas-quick-tools button');
+      await expect(hud).toHaveCount(6);
+      expect(await hud.evaluateAll(nodes => nodes.filter(el => {
+        const r = el.getBoundingClientRect();
+        return Math.min(r.width, r.height) < 44;
+      }).map(el => el.outerHTML))).toEqual([]);
+    }
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
+  });
+}

@@ -41,7 +41,7 @@
   border-bottom: var(--edge);
   font-weight: 700;
 }
-.report-summary span, .report-line span, .spread button > span[title], .funnel th {
+.report-summary span, .report-line span, .funnel th {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -49,7 +49,7 @@
 .report-summary span { flex: 1; }
 .report-summary progress { flex: 1; min-width: 44px; accent-color: var(--frost); }
 .report-status, .heatmap-controls strong, .heatmap-count {
-  font: 500 12px/1.5 var(--mono);
+  font: 500 13px/1.5 var(--mono);
   padding: 3px 8px;
   border: 1px solid;
   border-radius: var(--sim-radius-sm);
@@ -104,10 +104,10 @@
   margin: 0;
   text-align: left;
   text-transform: uppercase;
-  font: 700 12px/1.5 var(--mono);
+  font: 700 13px/1.5 var(--mono);
 }
 .sim-report h1 { font-size: 16px; letter-spacing: var(--sim-letter-spacing-label); }
-.report-line span { color: var(--secondary-text); font-size: 12px; }
+.report-line span { color: var(--secondary-text); font-size: 13px; }
 .report-card { background: var(--raised); border: var(--edge); border-radius: var(--curve); padding: 12px; }
 .spread ul {
   display: flex;
@@ -132,7 +132,7 @@
   cursor: pointer;
 }
 .spread button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
-.spread button > span[title] { display: block; font-size: 12px; }
+.spread button > span[title] { display: block; white-space: normal; overflow-wrap: anywhere; font-size: 13px; }
 .bar-track {
   height: 100px;
   display: flex;
@@ -194,12 +194,14 @@
   }
   .sim-workspace .balance-workspace button { min-width: 44px; min-height: 44px; }
   .report-summary { flex-wrap: wrap; border-radius: var(--curve); padding: 8px; }
-  .report-summary:not([data-busy=true]) { order: 1; }
+  .report-summary button { flex: 1 1 44%; }
   .report-summary span { flex-basis: 100%; }
   .report-board { padding: 0; gap: 8px; }
-  .report-board .sim-viewport { flex: none; height: clamp(170px, 45vw, 350px); }
-  .sk-report .report-board .sim-viewport { height: clamp(220px, 58vw, 350px); }
+  .report-board .sim-viewport { flex: none; height: clamp(220px, 58vw, 350px); }
+
   .heatmap-controls > :is(div,strong), .inspect-picker { display: none; }
+  .heatmap-controls:has(select + select) { flex-wrap: wrap; }
+  .heatmap-controls select + select { flex-basis: 100%; }
   .heatmap-controls select {
     display: block;
     flex: 1;
@@ -230,19 +232,11 @@
 }
 @media (max-width: 365px) {
   .balance-workspace { padding-inline: 10px; }
-  .bar-track strong { font-size: 12px; }
+  .bar-track strong { font-size: 13px; }
   .report-actions > div { flex-wrap: wrap; }
   .sim-workspace .report-actions button { flex-basis: 45%; }
 }
 
-/* Full Skirmish keeps the report on the left and the replay docked to the board. */
-@media (min-width: 1024px) {
-  .sk-report {
-    grid-template-columns: var(--sim-layout-report-pane-width) minmax(0,1fr);
-    grid-template-areas: 'summary summary' 'pane board' 'pane replay';
-  }
-  .sk-report .sim-report { border-left: 0; border-right: var(--edge); scrollbar-width: thin; }
-}
 .sk-report .report-summary h1 { margin: 0; font: 700 16px/1.4 var(--mono); }
 .sk-report .report-summary span { border-left: var(--edge); padding-left: 10px; color: var(--secondary-text); font-weight: 400; }
 .sk-report .sim-report > .report-line h2 { font-size: 16px; letter-spacing: var(--sim-letter-spacing-label); }
@@ -253,7 +247,7 @@
 .sk-track div { background: var(--team, var(--sim-color-text-muted)); }
 .sk-outcome small, .sk-snapshots small, .sk-replay small {
   display: block;
-  font: 400 12px/1.5 var(--mono);
+  font: 400 13px/1.5 var(--mono);
   color: var(--sim-color-text-muted);
 }
 .sk-pace { border-top: var(--edge); margin-top: 10px; padding-top: 10px; }
@@ -271,7 +265,7 @@
   background: transparent;
   color: var(--sim-color-accent-text);
   text-transform: uppercase;
-  font: 700 12px/1.5 var(--mono);
+  font: 700 13px/1.5 var(--mono);
   padding-block: 8px;
   min-height: var(--control);
 }
@@ -279,7 +273,7 @@
 .sk-scoring table { border-collapse: collapse; width: 100%; text-align: right; }
 .sk-scoring :is(td,th) { padding: 6px 2px; border-bottom: var(--edge); }
 .sk-scoring th:first-child { text-align: left; }
-.sk-scoring th[scope=col] { color: var(--label, var(--sim-color-text-muted)); font: 600 12px/1.4 var(--prose); }
+.sk-scoring th[scope=col] { color: var(--label, var(--sim-color-text-muted)); font: 600 13px/1.4 var(--prose); }
 .sk-markers { overflow-wrap: normal; }
 .sk-markers td:nth-child(2) { font: 14px var(--prose); text-align: left; }
 .sk-markers th:nth-child(2) { text-align: left; }
@@ -301,8 +295,6 @@
 .sk-replay input { flex: 1; min-width: 110px; margin: 0; accent-color: var(--frost); cursor: pointer; }
 .sk-replay button { display: grid; place-items: center; }
 @media (max-width: 1023px) {
-  .sk-report .report-summary:not([data-busy=true]) { order: 0; }
-  .sk-report .report-summary button { flex: 1 1 44%; }
   .sk-report :is(input,select) { min-height: var(--sim-size-touch-min); font-size: var(--sim-font-size-md); }
   .sk-replay select { flex: 1 1 110px; }
   .sk-replay input { flex-basis: 100%; }
@@ -321,4 +313,10 @@
   .sk-report .sim-viewport[data-playing=true]:not(:active) .sim-unit-anchor {
     transition: transform 360ms var(--sim-motion-ease);
   }
+}
+.sk-bias small { font-size: 13px; }
+@media (min-width: 1024px) {
+  .sk-report .sim-report { padding: 10px 14px; }
+  .sk-report .sk-scores { padding-block: 8px; }
+  .sk-report summary { padding-block: 5px; }
 }

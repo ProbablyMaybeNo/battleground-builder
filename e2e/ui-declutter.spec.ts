@@ -8,7 +8,7 @@ test('interface uses the loaded font, black surfaces and consistent action seman
   const lime='rgb(201, 255, 0)',white='rgb(255, 255, 255)',red='rgb(255, 31, 53)',cyan='rgb(0, 236, 255)',green='rgb(0, 255, 113)',control='rgb(110, 110, 110)';
   await expect(page.locator('.save-button')).toHaveCSS('color','rgb(46, 52, 64)');
   await expect(page.locator('.save-button')).toHaveCSS('background-color','rgb(136, 192, 208)');
-  await page.getByRole('button',{name:'Toggle Board panel'}).click();
+  await page.getByRole('button',{name:'Toggle Canvas panel'}).click();
   await expect(page.locator('.side-panel')).toHaveCSS('background-color','rgb(0, 0, 0)');
   await expect(page.getByRole('button',{name:'Clear board',exact:true})).toHaveCSS('color',red);
   await page.getByText('New board · dimensions',{exact:true}).click();
@@ -39,7 +39,7 @@ test('structure icons turn black on lime selected rows',async({page})=>{
 
 test('secondary tools stay discoverable while main tasks remain concise',async({page})=>{
   await page.goto('/');
-  await page.getByRole('button',{name:'Toggle Board panel'}).click();
+  await page.getByRole('button',{name:'Toggle Canvas panel'}).click();
   await expect(page.getByRole('button',{name:'Load browser save',exact:true})).toBeHidden();
   await page.getByText('Board files',{exact:true}).click();await expect(page.getByRole('button',{name:'Load browser save',exact:true})).toBeVisible();
   // The Guide is a Help drawer, and its content is split into a reference view

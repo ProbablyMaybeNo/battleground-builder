@@ -54,11 +54,11 @@ test('the 2f60b4d profile restores, round-trips and loads in every workspace',as
 
  // Board: the saved board loads.
  await page.reload();
- await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await page.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();
  if(!await page.getByRole('button',{name:'Load browser save'}).isVisible())await page.getByText('Board files',{exact:true}).click();
  await page.getByRole('button',{name:'Load browser save'}).click();
  await expect(page.getByLabel('Board name')).toHaveValue('Compat fixture board');
- await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await page.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();
 
  await page.getByRole('tab',{name:'Simulations'}).click();
  await expect(page.getByRole('button',{name:/Saved board: Compat fixture board/})).toBeVisible();

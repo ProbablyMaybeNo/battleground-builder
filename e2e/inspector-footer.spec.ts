@@ -5,7 +5,7 @@ test('structure inspector actions stay readable at desktop and laptop widths', a
   const board = emptyBoard();
   board.structures.push(makeStructure(board, 'building', { x: 2, y: 2, w: 10, d: 10 }));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Toggle Board panel', exact: true }).click();
+  await page.getByRole('button', { name: 'Toggle Canvas panel', exact: true }).click();
   await page.getByLabel('Import board file').setInputFiles({ name: 'structure.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(board)) });
   await page.getByRole('button', { name: 'Close Board settings', exact: true }).click();
   await page.getByRole('button', { name: 'Toggle Camera panel', exact: true }).click();
