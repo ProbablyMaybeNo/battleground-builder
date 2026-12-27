@@ -6,7 +6,7 @@ import { createRulesetsStore } from '../../state/simulateRulesets';
 type Store = ReturnType<typeof createRulesetsStore>;
 const Context = createContext<Store | null>(null);
 
-type Destination = 'units' | 'new' | 'win_conditions';
+type Destination = 'mechanics' | 'units' | 'new' | 'win_conditions';
 const DrawerContext = createContext<{
   dialog: RefObject<HTMLDialogElement | null>;
   request?: { destination: Destination; rulesetId: string; key: number };

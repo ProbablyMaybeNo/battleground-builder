@@ -2,6 +2,7 @@
 @import './rulesets.css' layer(simulate);
 @import './setup.css' layer(simulate);
 @import './report.css' layer(simulate);
+@import './skirmish.css' layer(simulate);
 
 @layer simulate {
   [data-theme="simulate-v2"] {

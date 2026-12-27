@@ -75,6 +75,11 @@ export function validWinCondition(value: unknown): value is WinConditionPreset {
 }
 
 export function validSkirmishSetup(s: SkirmishSetup) {
+  return validSkirmishDraft(s) && s.teams.every(t => t.roster.length > 0);
+}
+
+// A saved setup can be mid-edit, with either roster temporarily empty.
+export function validSkirmishDraft(s: SkirmishSetup) {
   const roles = s?.roleBindings;
   return s?.mode === 'full_skirmish' && validBattleRules(s) && text(s.rulesetId)
     && (s.boardRef === null || validBoardRef(s.boardRef)) && optionalId(s.winConditionPresetId)
@@ -82,7 +87,7 @@ export function validSkirmishSetup(s: SkirmishSetup) {
     && Array.isArray(s.teams) && s.teams.length === 2 && s.teams.some(t => t?.team === 'A') && s.teams.some(t => t?.team === 'B')
     && s.teams.every(t => text(t.name) && ['auto', 'west', 'east', 'north', 'south'].includes(t.spawnEdge)
       && distance(t.spawnDepthInches) && ['balanced', 'objective_first', 'aggressive', 'defensive'].includes(t.aiPosture)
-      && Array.isArray(t.roster) && t.roster.length > 0 && t.roster.every(u => text(u?.unitTemplateId) && positive(u.count)))
+      && Array.isArray(t.roster) && t.roster.every(u => text(u?.unitTemplateId) && positive(u.count)))
     && ['random', 'team_a', 'team_b'].includes(s.firstTurn) && typeof s.rerollInitiativeEachRound === 'boolean'
     && ['finish_remaining', 'pass_token'].includes(s.unevenActivations)
     && [s.terrainTags?.blockingTags, s.terrainTags?.coverTags, s.terrainTags?.difficultTags].every(tags => Array.isArray(tags) && tags.every(text))

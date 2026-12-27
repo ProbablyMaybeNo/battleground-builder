@@ -283,10 +283,16 @@ function callout(s: SkirmishSummary) {
   return 'Team A won ' + pct(s.teamAWinRate) + ' of ' + s.matches + ' matches (95% CI ' + pct(lo) + '–' + pct(hi) + '). ' + driver + bias;
 }
 
-interface Options { signal?: AbortSignal; onProgress?: (done: number, total: number) => void }
+interface Options { signal?: AbortSignal; keepPartial?: boolean; onProgress?: (done: number, total: number) => void }
+
+export function runSkirmish({ board, setup, ruleset, ...options }: Options & {
+  board: Board; setup: SkirmishSetup; ruleset: Ruleset;
+}) {
+  return runSkirmishSimulation(setup, ruleset, board, options);
+}
 
 export async function runSkirmishSimulation(setup: SkirmishSetup, ruleset: Ruleset, board: Board,
-  { signal, onProgress }: Options = {}): Promise<SkirmishResult> {
+  { signal, onProgress, keepPartial = true }: Options = {}): Promise<SkirmishResult> {
   const abort = () => new DOMException('Skirmish cancelled', 'AbortError');
   if (signal?.aborted) throw abort();
   const field = prepare(structuredClone(setup), structuredClone(ruleset), structuredClone(board));
@@ -300,7 +306,7 @@ export async function runSkirmishSimulation(setup: SkirmishSetup, ruleset: Rules
     onProgress?.(records.length, total);
     if (records.length % 10 === 0 && records.length < total && !signal?.aborted) await new Promise(resolve => setTimeout(resolve, 0));
   }
-  if (!records.length) throw abort();
+  if (!records.length || (!keepPartial && signal?.aborted)) throw abort();
   const skirmish = summarize(field, records, samples);
   const { name, width, depth } = field.board;
   return { setup: field.setup, seed: field.setup.seed, board: { name, width, depth }, mechanics: [...field.mechanics.values()],

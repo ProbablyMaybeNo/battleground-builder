@@ -1,9 +1,16 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Grid2X2 } from 'lucide-react';
 import { useAccountEmail } from '../../account/useAccountEmail';
 import { createPortal } from 'react-dom';
 import { accountBoards, markerTokens, mergeBoards, readSavedBoards, type SavedBoardEntry } from '../../state/simulateBoards';
-import SimulationBoard from './SimulationBoard';
+import SimulationBoard, { type MarkerControls } from './SimulationBoard';
+import { runSkirmish, UnsupportedRuleError } from '../../simulation/simulateV2/skirmishEngine';
+import { deployUnits, terrainFor } from '../../simulation/simulateV2/skirmishSpatial';
+import SkirmishRoleBindings from './SkirmishRoleBindings';
+import SkirmishMatchup, { TeamRoster } from './SkirmishMatchup';
+import SkirmishMatchRules, { ObjectiveRules, TurnActions, WinFairness } from './SkirmishMatchRules';
+import SubDrawer, { type DrawerRequest } from './SubDrawer';
+import SkirmishReport from './SkirmishReport';
 import { goToWorkspace } from '../shell/navigate';
 import { useRulesets, useRulesetsDrawer, useRulesetsStore } from './RulesetsProvider';
 import { Line } from '@react-three/drei';
@@ -58,7 +65,7 @@ function SightLines({ board, units }: { board: Board; units: ReplayUnit[] }) {
   });
 }
 
-const Preview = memo(function Preview({ selected, units }: { selected?: SavedBoardEntry; units: ReplayUnit[] }) {
+const Preview = memo(function Preview({ selected, units, ...markers }: { selected?: SavedBoardEntry; units: ReplayUnit[] } & MarkerControls) {
   const board = selected?.board;
   const tokens = useMemo(() => board ? markerTokens(board) : [], [board]);
   return <section className="sim-preview" aria-label="Board preview">
@@ -74,7 +81,7 @@ const Preview = memo(function Preview({ selected, units }: { selected?: SavedBoa
       </div>}
     </header>
     <div className="sim-viewport">
-      {board ? <SimulationBoard board={board} units={units}>
+      {board ? <SimulationBoard board={board} units={units} {...markers}>
         <SightLines board={board} units={units}/>
       </SimulationBoard> :
         <div className="sim-empty"><Grid2X2 size={44} strokeWidth={1.3}/>
@@ -87,8 +94,9 @@ const Preview = memo(function Preview({ selected, units }: { selected?: SavedBoa
 
 function Workspace() {
   const { entries, loading, error } = useBoards();
-  const { setup, updateSetup, rulesets, saveResult, last, partial } = useRulesets();
-  const result = partial && !partial.skirmish ? partial : last?.skirmish ? null : last;
+  const { setup, updateSetup, rulesets, active, saveResult, last, partial, mode, setMode,
+    skirmishSetup, syncSkirmishBoard } = useRulesets();
+  const result = partial ?? last;
   const focusCompare = useRef(false);
   const workspace = useRef<HTMLDivElement>(null);
   const { setRunning, boardSlot } = useRulesetsDrawer();
@@ -97,12 +105,36 @@ function Workspace() {
   const [status, setStatus] = useState('');
   const [failure, setFailure] = useState('');
   const controller = useRef<AbortController | null>(null);
+  const [request, setRequest] = useState<DrawerRequest>();
+  const [marker, setMarker] = useState<string>();
+  const skirmish = (view === 'report' && result ? result.setup.mode : mode) === 'full_skirmish';
+  const drawer = {
+    current: request?.id,
+    open(next: DrawerRequest) {
+      setMarker(undefined);
+      setRequest(request?.id === next.id ? undefined : next);
+    },
+  };
+  const openMarker = useCallback((markerId: string, opener: HTMLButtonElement) => {
+    setMarker(markerId);
+    setRequest({ id: 'objectives', markerId, opener });
+  }, []);
+  const closeDrawer = useCallback(() => {
+    setRequest(undefined);
+    request?.opener.focus();
+  }, [request]);
+  useEffect(() => { setRequest(undefined); setFailure(''); }, [mode, view]);
   const ref = setup.boardRef;
   const selected = entries.find(e => e.id === ref?.id && e.source === ref.source) ?? entries[0];
   const deployment = useMemo(() => {
-    try { return { units: selected ? spawnUnits(selected.board, setup.testUnits) : [] }; }
-    catch (error) { return { units: [], hint: (error as Error).message }; }
-  }, [selected, setup.testUnits]);
+    try {
+      if (!selected) return { units: [] };
+      const board = selected.board;
+      return { units: skirmish
+        ? deployUnits(board, skirmishSetup.teams, active.units, false, terrainFor(board, skirmishSetup.terrainTags))
+        : spawnUnits(board, setup.testUnits) };
+    } catch (error) { return { units: [], hint: (error as Error).message }; }
+  }, [selected, setup.testUnits, skirmish, skirmishSetup.teams, skirmishSetup.terrainTags, active.units]);
 
   useEffect(() => {
     function follow() {
@@ -125,6 +157,10 @@ function Workspace() {
   }, [selected, ref, progress, loading, error, updateSetup]);
 
   useEffect(() => {
+    if (selected && !loading) syncSkirmishBoard(selected.board);
+  }, [selected, loading, syncSkirmishBoard]);
+
+  useEffect(() => {
     if (view === 'setup' && focusCompare.current) {
       focusCompare.current = false;
       const section = workspace.current?.querySelector<HTMLElement>('.sim-compare');
@@ -134,11 +170,17 @@ function Workspace() {
   }, [view]);
 
   function edit(compare = false) {
+    if (view === 'report' && result) setMode(result.setup.mode);
     focusCompare.current = compare;
     location.hash = 'simulate';
   }
 
-  const hint = !selected ? 'Select a saved board to run.' : !setup.sequence.length ? 'Add a step to run.'
+  const { rangedAttack, meleeAttack } = skirmishSetup.roleBindings;
+  const skirmishHint = loading ? 'Loading saved boards…'
+    : !rangedAttack && !meleeAttack ? 'Select an attack in Step 3.'
+    : skirmishSetup.teams.some(t => !t.roster.length) ? 'Add units to both teams in Matchup.' : deployment.hint;
+  const hint = !selected ? 'Select a saved board to run.' : skirmish ? skirmishHint
+    : !setup.sequence.length ? 'Add a step to run.'
     : deployment.hint ?? (!['A', 'B'].every(team => setup.testUnits.some(u => u.team === team))
       ? 'Add units to both teams in My Rulesets.' : undefined);
 
@@ -146,33 +188,39 @@ function Workspace() {
     if (!selected || hint || controller.current) return;
     const abort = new AbortController();
     controller.current = abort;
-    const total = setup.runsPerVariant * (setup.spread.enabled ? setup.spread.variants.length : 1);
-    const mechanics = rulesets.find(r => r.id === setup.rulesetId)!.mechanics;
+    setRequest(undefined);
+    const total = skirmish ? skirmishSetup.matches : setup.runsPerVariant * (setup.spread.enabled ? setup.spread.variants.length : 1);
+    const batchLabel = skirmish ? 'matches' : 'simulations';
     setRunning(true);
     setFailure('');
     setProgress({ done: 0, total });
-    setStatus(`Running 0 of ${total} simulations.`);
+    setStatus(`Running 0 of ${total} ${batchLabel}.`);
     try {
       // Give the browser a paint even when all ten runs fit in one batch.
       await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       const boardRef = { id: selected.id, source: selected.source };
-      const result = await runSimulation({ board: selected.board, setup: { ...setup, boardRef }, mechanics, seed: 42 }, {
-        signal: abort.signal, keepPartial: true, onProgress(done) {
+      const options = {
+        signal: abort.signal, keepPartial: true, onProgress(done: number) {
           setProgress({ done, total });
           if (done > 0 && done < total) {
-            setStatus(`Running ${done} of ${total} simulations.`);
+            setStatus(`Running ${done} of ${total} ${batchLabel}.`);
           }
         },
-      });
+      };
+      const result = skirmish
+        ? await runSkirmish({ board: selected.board, setup: { ...skirmishSetup, boardRef }, ruleset: active, ...options })
+        : await runSimulation({ board: selected.board, setup: { ...setup, boardRef },
+          mechanics: rulesets.find(r => r.id === setup.rulesetId)!.mechanics, seed: 42 }, options);
       if (abort.signal.reason === 'cancel' && result.partial) saveResult(result);
       abort.signal.throwIfAborted();
       saveResult(result);
-      setStatus(`Simulation complete. ${total} runs.`);
+      setStatus(`Simulation complete. ${total} ${skirmish ? 'matches' : 'runs'}.`);
       location.hash = 'simulate/report';
     } catch (error) {
       if (abort.signal.aborted) setStatus('Simulation cancelled.');
       else {
-        setFailure('⚠ Simulation failed. ' + (error as Error).message);
+        setFailure(error instanceof UnsupportedRuleError ? 'Unsupported rule. ' + error.message
+          : '⚠ Simulation failed. ' + (error as Error).message);
         setStatus('Simulation failed.');
       }
     } finally {
@@ -182,9 +230,11 @@ function Workspace() {
     }
   }
 
+  const teamIndex = request?.id === 'team-a' ? 0 : 1;
   const cancel = () => controller.current?.abort('cancel');
   const dropdown = selected && <BoardDropdown entries={entries} selected={selected}
     onSelect={({ id, source }) => {
+      setRequest(undefined);
       updateSetup({ boardRef: { id, source } });
       if (view === 'report') edit();
     }}/>;
@@ -199,9 +249,12 @@ function Workspace() {
     </>}
     <div className="sim-live" aria-live="polite" aria-atomic="true">{status}</div>
     {view === 'report' ? result
-      ? <BalanceReport key={result.id} {...{ result, entries, progress, hint, failure, edit, run, cancel }}/>
+      ? result.skirmish
+        ? <SkirmishReport summary={result.skirmish} partial={result.partial} board={result.board.name}
+          {...{ progress, hint, failure, edit, run, cancel }}/>
+        : <BalanceReport key={result.id} {...{ result, entries, progress, hint, failure, edit, run, cancel }}/>
       : <section className="report-empty">
-        <h1>Balance Report</h1><p>Run a Mechanic Test to see the results here.</p>
+        <h1>Balance Report</h1><p>Run a {skirmish ? 'Full Skirmish' : 'Mechanic Test'} to see the results here.</p>
         <button onClick={() => edit()}>Open Setup</button>
       </section>
       : <>
@@ -222,18 +275,28 @@ function Workspace() {
             <section>
               <h2>2 · Mode</h2>
               <div className="sim-mode" role="group" aria-label="Mode">
-                <button aria-pressed="true">Mechanic Test</button>
-                <button disabled aria-disabled="true">Full Skirmish <span className="sim-tag">Phase 2</span></button>
+                <button aria-pressed={!skirmish} onClick={() => setMode('mechanic_test')}>Mechanic Test</button>
+                <button aria-pressed={skirmish} onClick={() => setMode('full_skirmish')}>Full Skirmish</button>
               </div>
             </section>
-            <TestSequence/>
-            <CompareVariants/>
-            <TestUnits/>
+            {skirmish ? <>
+              <SkirmishRoleBindings/>
+              <SkirmishMatchup drawer={drawer}/>
+              <SkirmishMatchRules drawer={drawer}/>
+            </> : <><TestSequence/><CompareVariants/><TestUnits/></>}
           </fieldset>
         </aside>
-        <Preview selected={selected} units={deployment.units}/>
+        {skirmish && request && <SubDrawer key={active.id + request.id} request={request} close={closeDrawer}>
+          {(request.id === 'team-a' || request.id === 'team-b') && <TeamRoster index={teamIndex}
+            hasZone={!!selected?.board.markers.filter(m => m.type === 'deployment')[teamIndex]}/>}
+          {request.id === 'turn' && <TurnActions/>}
+          {request.id === 'objectives' && <ObjectiveRules selected={marker} select={setMarker}/>}
+          {request.id === 'win' && <WinFairness board={selected?.board}/>}
+        </SubDrawer>}
+        <Preview selected={selected} units={deployment.units} onMarker={skirmish && !progress ? openMarker : undefined}
+          selectedMarker={request?.id === 'objectives' ? marker : undefined}/>
       </div>
-      <RunBar {...{ hint, progress, run, cancel, failure }} partial={partial?.skirmish ? undefined : partial?.partial}/>
+      <RunBar {...{ hint, progress, run, cancel, failure }} partial={partial?.setup.mode === mode ? partial.partial : undefined}/>
     </>}
   </div>;
 }
