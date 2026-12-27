@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { emptyBoard } from '../domain/model';
 import { runSimulation } from '../simulation/simulateV2/engine';
+import { runSkirmish } from '../simulation/simulateV2/skirmishEngine';
 import type { Modifier } from '../simulation/simulateV2/types';
-import { createRulesetsStore, newMechanic, RESULTS_KEY, RULESETS_KEY, SETUP_KEY, SNAPSHOTS_KEY } from './simulateRulesets';
+import { createRulesetsStore, newMechanic, RESULTS_KEY, RULESETS_KEY, SETUP_KEY, SNAPSHOTS_KEY, snapshotKey } from './simulateRulesets';
 
 const modifiers: Modifier[] = [
   { id: 'bonus', type: 'flat_bonus', value: -2, label: 'Cover', trigger: { kind: 'near_terrain', tag: 'wall', withinInches: 2 } },
@@ -198,6 +199,32 @@ describe('private rulesets', () => {
     vi.spyOn(localStorage, 'setItem').mockImplementation(() => { throw Error('quota'); });
     expect(state().saveSnapshot(complete)).toBe(false);
     expect(state().snapshotCount).toBe(2);
+  });
+
+  it('deletes one copy of a skirmish without disturbing a legacy snapshot or Mechanic Test', async () => {
+    const state = createRulesetsStore().getState;
+    const board = emptyBoard(24, 18);
+    state().testMechanic(state().active.mechanics[0].id);
+    state().updateSetup({ boardRef: { id: 'relay', source: 'local' }, runsPerVariant: 10 });
+    state().saveResult(await runSimulation({ board, setup: state().setup, mechanics: state().active.mechanics, seed: 42 }));
+    const mechanic = state().last!;
+    state().saveResult(await runSkirmish({ board, setup: { ...state().skirmishSetup, matches: 10 }, ruleset: state().active }));
+    const skirmish = state().last!;
+    const legacy = { ...skirmish, savedAt: skirmish.completedAt };
+    localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify([legacy, { ...legacy, snapshotName: {} }]));
+    expect(state().saveSnapshot(mechanic)).toBe(true);
+    expect(state().saveSnapshot(skirmish)).toBe(true);
+    expect(state().saveSnapshot(skirmish)).toBe(true);
+    const restored = createRulesetsStore().getState;
+    const [old, test, first, second] = restored().snapshots;
+    expect(old).toEqual(legacy);
+    expect(test).toEqual({ ...mechanic, savedAt: expect.any(String) });
+    expect(first.snapshotId).not.toBe(second.snapshotId);
+    expect(restored().deleteSnapshot(snapshotKey(first))).toBe(true);
+    expect(createRulesetsStore().getState().snapshots).toEqual([legacy, test, second]);
+    vi.spyOn(localStorage, 'setItem').mockImplementation(() => { throw Error('quota'); });
+    expect(restored().deleteSnapshot(snapshotKey(old))).toBe(false);
+    expect(restored().snapshots).toEqual([legacy, test, second]);
   });
 
   it('keeps comparisons attached to the surviving step and follows an empty ruleset', () => {

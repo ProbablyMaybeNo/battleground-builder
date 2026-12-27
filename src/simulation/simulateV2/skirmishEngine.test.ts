@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emptyBoard } from '../../domain/model';
 import { keyedRng, KeyedRngStream } from './keyedRng';
-import { autoBindRoles, createSkirmishSetup, runSkirmishSimulation, starterWinConditions, UnsupportedRuleError } from './skirmishEngine';
+import { autoBindRoles, biasWarnings, createSkirmishSetup, runSkirmishSimulation, starterWinConditions, UnsupportedRuleError } from './skirmishEngine';
 import type { ObjectiveRule, SkirmishSetup } from './skirmishTypes';
 import type { Mechanic, Ruleset, SimulationResult } from './types';
 import { validResult } from './validate';
@@ -148,6 +148,14 @@ describe('skirmish simulation', () => {
     for (const interactMechanicId of ['hit', null]) {
       expect((await run({ objectives: [{ ...marker, interactMechanicId }] })).skirmish.avgTeamAVp).toBe(1);
     }
+  });
+
+  it('flags each bias independently at its threshold, including fractional side deltas', () => {
+    const bias = { enabled: true, normalTeamAWinRate: .5, swappedTeamAWinRate: .6, delta: .5 - .6, firstTurnWinRate: .6 };
+    expect(biasWarnings(bias)).toMatch(/side advantage.*swapped.*first-turn advantage/);
+    expect(biasWarnings({ ...bias, enabled: false })).not.toContain('side advantage');
+    expect(biasWarnings({ ...bias, enabled: false })).toContain('first-turn advantage');
+    expect(biasWarnings({ ...bias, delta: .099, firstTurnWinRate: .599 })).toBe('');
   });
 
   it('pairs sides and first turns, awards kill VP, reports Wilson bounds and handles wipeout off', async () => {

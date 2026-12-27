@@ -73,7 +73,7 @@ export default function SimulationBoard({ board, units, map, children, onMarker,
           onClick={e => onMarker(m.id, e.currentTarget)}>{symbols.get(m.id)}</button>
       </Html>)}
     {units.filter(u => u.alive).map(u =>
-      <Html key={u.id} position={[u.x, .3, u.y]} center zIndexRange={[4, 3]} style={{ pointerEvents: 'none' }}>
+      <Html key={u.id} wrapperClass="sim-unit-anchor" position={[u.x, .3, u.y]} center zIndexRange={[4, 3]} style={{ pointerEvents: 'none' }}>
         <div className="sim-position" data-team={u.team}>
           {!map && u.number === 1 && <span>SPAWN {u.team}</span>}
           <b aria-label={'Team ' + u.team + ' unit ' + u.number}>{u.number}</b>

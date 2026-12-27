@@ -1,20 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { emptyBoard } from '../../domain/model';
-import type { Heatmap, MechanicTestRun, VariantResult } from '../../simulation/simulateV2/types';
+import { useEffect, type ReactNode, useRef, useState } from 'react';
+import type { MechanicTestRun, VariantResult } from '../../simulation/simulateV2/types';
 import type { SavedBoardEntry } from '../../state/simulateBoards';
 import { comparisonLabel, downloadReport } from './reportExport';
 import { useRulesets } from './RulesetsProvider';
 import type { Progress } from './RunBar';
-import SimulationBoard from './SimulationBoard';
+import ReportBoard, { useReportBoard } from './ReportBoard';
 
 const percent = (rate: number) => Number((rate * 100).toFixed(1)) + '%';
 const label = (v: VariantResult) => `Variant ${v.id} (${v.value})`;
-const layers = { kills: 'Kills', hits: 'Hits', movement: 'Movement', objectives: 'Objectives' };
-type Layer = Heatmap['layer'];
-const layerIds = Object.keys(layers) as Layer[];
-
 interface Props {
   result: MechanicTestRun;
+  children?: ReactNode;
   entries: SavedBoardEntry[];
   progress?: Progress;
   failure: string;
@@ -112,20 +108,13 @@ function Summary({ result, progress, run, cancel, hint, failure, edit }: Props) 
 export default function BalanceReport(props: Props) {
   const { result, entries, progress, hint, failure } = props;
   const { resultSaved } = useRulesets();
-  const { variants, setup, partial } = result;
-  const source = entries.find(e => e.id === setup.boardRef?.id && e.source === setup.boardRef.source
-    && e.board.width === result.board.width && e.board.depth === result.board.depth)?.board;
-  const board = useMemo(() => source ?? { ...emptyBoard(result.board.width, result.board.depth), name: result.board.name },
-    [source, result.board]);
+  const { variants, partial } = result;
+  const { board, source } = useReportBoard(result, entries);
   const [variant, setVariant] = useState(variants[0]);
-  const [layer, setLayer] = useState<Layer>('kills');
   const [turn, setTurn] = useState(0);
   const [playing, setPlaying] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const { frames, turns } = variant.samples[0];
-  const map = variant.heatmap.find(h => h.layer === layer)!;
-  const quantity = map.cells.reduce((sum, c) => sum + c.count, 0);
-
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
     if (!playing) return;
@@ -139,25 +128,12 @@ export default function BalanceReport(props: Props) {
 
   return <div className="balance-workspace">
     <Summary {...props}/>
-    <section className="report-board" aria-label={result.board.name + ' heatmap'}>
-      <div className="heatmap-controls">
-        <div role="group" aria-label="Heatmap layer">
-          {layerIds.map(id => <button key={id} data-layer={id} aria-pressed={id === layer}
-            onClick={() => setLayer(id)}>{id === 'kills' && 'Heatmap: '}{layers[id]}</button>)}
-        </div>
-        <strong>Inspecting: {label(variant)}</strong>
-        <select aria-label="Heatmap layer" data-layer={layer} value={layer} onChange={e => setLayer(e.target.value as Layer)}>
-          {layerIds.map(id => <option key={id} value={id}>{layers[id]}</option>)}
-        </select>
-        <select aria-label="Inspect on Board" value={variant.id} onChange={e => inspect(variants[e.target.selectedIndex])}>
-          {variants.map(v => <option key={v.id} value={v.id}>{label(v)}</option>)}
-        </select>
-      </div>
-      <div className="sim-viewport">
-        <SimulationBoard board={board} map={map} units={frames[turn].units}/>
-        <span className="heatmap-count" role="status">{layers[layer]} · {quantity}</span>
-      </div>
-    </section>
+    <ReportBoard board={board} name={result.board.name} maps={variant.heatmap} units={frames[turn].units}
+      inspecting={'Inspecting: ' + label(variant)}>
+      <select aria-label="Inspect on Board" value={variant.id} onChange={e => inspect(variants[e.target.selectedIndex])}>
+        {variants.map(v => <option key={v.id} value={v.id}>{label(v)}</option>)}
+      </select>
+    </ReportBoard>
     <aside className="sim-report" aria-label="Balance Report">
       <div className="report-line">
         <h1 ref={heading} tabIndex={-1}>Balance Report</h1>
@@ -173,6 +149,7 @@ export default function BalanceReport(props: Props) {
       <section className="report-card balance-callout">
         <h2>✓ Balance Callout</h2><p>{result.callout}</p>
       </section>
+      {props.children}
       <ReportActions {...props}/>
     </aside>
     <section aria-label="Replay" className="replay-bar">

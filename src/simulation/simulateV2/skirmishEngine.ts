@@ -237,7 +237,7 @@ function play(field: Field, index: number, sample: boolean) {
   return { record, frames };
 }
 
-function wilson(wins: number, n: number): [number, number] {
+export function wilson(wins: number, n: number): [number, number] {
   const z = 1.959963984540054, p = wins / n;
   const center = wins + z * z / 2, radius = z * Math.sqrt(n * p * (1 - p) + z * z / 4);
   return [wins ? (center - radius) / (n + z * z) : 0, wins === n ? 1 : (center + radius) / (n + z * z)];
@@ -271,16 +271,29 @@ function summarize(field: Field, records: SkirmishMatchRecord[], samples: Skirmi
   };
 }
 
-function callout(s: SkirmishSummary) {
+export function biasWarnings({ enabled, delta, firstTurnWinRate }: SkirmishSummary['sideBias']) {
+  const warnings = [];
+  // A difference such as 0.6 - 0.5 can fall just below the threshold in floating point.
+  if (enabled && Math.abs(delta) + Number.EPSILON >= .1) {
+    warnings.push('Possible side advantage. Team A won more often on the ' + (delta > 0 ? 'normal' : 'swapped') + ' side.');
+  }
+  if (firstTurnWinRate >= .6) warnings.push('Possible first-turn advantage. The starting team won ' +
+    Number((100 * firstTurnWinRate).toFixed(1)) + '% of matches.');
+  return warnings.join(' ');
+}
+
+export function skirmishCallout(s: SkirmishSummary) {
   const pct = (v: number) => (100 * v).toFixed(1) + '%';
-  const [lo, hi] = s.teamAWinRateCi95;
+  const gap = s.teamAWinRate - s.teamBWinRate;
+  const lead = gap === 0 ? 'The teams won equally often.' :
+    'Team ' + (gap > 0 ? 'A' : 'B') + ' led by ' + (100 * Math.abs(gap)).toFixed(1) + ' percentage points.';
+  const [aLow, aHigh] = s.teamAWinRateCi95, [bLow, bHigh] = s.teamBWinRateCi95;
+  const overlap = aLow <= bHigh && bLow <= aHigh;
   const objective = s.avgTeamAObjectiveVp + s.avgTeamBObjectiveVp, kill = s.avgTeamAKillVp + s.avgTeamBKillVp;
   const driver = !objective && !kill ? 'Neither team scored VP.' : objective === kill ? 'Kills and objectives contributed equal VP.'
     : (objective > kill ? 'Objectives' : 'Kills') + ' accounted for ' + pct(Math.max(objective, kill) / (objective + kill)) + ' of VP.';
-  const { delta } = s.sideBias;
-  const bias = Math.abs(delta) >= .1
-    ? ' Team A won ' + (100 * Math.abs(delta)).toFixed(1) + ' percentage points more often on the ' + (delta > 0 ? 'original' : 'swapped') + ' side.' : '';
-  return 'Team A won ' + pct(s.teamAWinRate) + ' of ' + s.matches + ' matches (95% CI ' + pct(lo) + '–' + pct(hi) + '). ' + driver + bias;
+  return [lead, overlap ? 'The 95% CIs overlap.' : 'The 95% CIs do not overlap.',
+    'Wipeouts ended ' + pct(s.wipeoutRate) + ' of matches.', driver, biasWarnings(s.sideBias)].filter(Boolean).join(' ');
 }
 
 interface Options { signal?: AbortSignal; keepPartial?: boolean; onProgress?: (done: number, total: number) => void }
@@ -310,5 +323,5 @@ export async function runSkirmishSimulation(setup: SkirmishSetup, ruleset: Rules
   const skirmish = summarize(field, records, samples);
   const { name, width, depth } = field.board;
   return { setup: field.setup, seed: field.setup.seed, board: { name, width, depth }, mechanics: [...field.mechanics.values()],
-    variants: [], skirmish, callout: callout(skirmish), ...(records.length < total && { partial: { completed: records.length, total } }) };
+    variants: [], skirmish, callout: skirmishCallout(skirmish), ...(records.length < total && { partial: { completed: records.length, total } }) };
 }

@@ -233,3 +233,77 @@
   .report-actions > div { flex-wrap: wrap; }
   .sim-workspace .report-actions button { flex-basis: 45%; }
 }
+
+/* Full Skirmish keeps the report on the left and the replay docked to the board. */
+@media (min-width: 1024px) {
+  .sk-report {
+    grid-template-columns: var(--sim-layout-report-pane-width) minmax(0,1fr);
+    grid-template-areas: 'summary summary' 'pane board' 'pane replay';
+  }
+  .sk-report .sim-report { border-left: 0; border-right: var(--edge); scrollbar-width: thin; }
+}
+.sk-report .report-summary h1 { margin: 0; font: 700 16px/1.4 var(--mono); }
+.sk-report .report-summary span { border-left: var(--edge); padding-left: 10px; color: var(--secondary-text); font-weight: 400; }
+.sk-report .sim-report > .report-line h2 { font-size: 16px; letter-spacing: var(--sim-letter-spacing-label); }
+.sk-outcome { margin-top: 8px; color: var(--label, var(--text)); }
+.sk-outcome b { font: 700 20px/1.2 var(--mono); }
+.sk-track { margin: 4px 0; background: var(--well); }
+.sk-track, .sk-track div { height: 7px; border-radius: var(--sim-radius-pill); }
+.sk-track div { background: var(--team, var(--sim-color-text-muted)); }
+.sk-outcome small, .sk-snapshots small, .sk-replay small {
+  display: block;
+  font: 400 12px/1.5 var(--mono);
+  color: var(--sim-color-text-muted);
+}
+.sk-pace { border-top: var(--edge); margin-top: 10px; padding-top: 10px; }
+.sk-pace span { font: 14px var(--prose); }
+.sk-pace b { color: var(--text); font-family: var(--mono); }
+.sk-bias dl { display: grid; grid-template-columns: 1fr auto; margin: 8px 0; gap: 5px; }
+.sk-bias dt, .sk-scoring th { font: 400 14px/1.4 var(--prose); color: var(--secondary-text); }
+.sk-bias dd { margin: 0; text-align: right; }
+.sk-bias p { color: var(--sim-color-success-text); }
+.sk-bias p[data-warning=true] { color: var(--sim-color-warning-text); }
+.sk-scoring table { border-collapse: collapse; width: 100%; text-align: right; }
+.sk-scoring table + h2 { margin-top: 16px; }
+.sk-scoring :is(td,th) { padding: 6px 2px; border-bottom: var(--edge); }
+.sk-scoring th:first-child { text-align: left; }
+.sk-scoring th[scope=col] { color: var(--label, var(--sim-color-text-muted)); font: 600 12px/1.4 var(--prose); }
+.sk-markers { overflow-wrap: normal; }
+.sk-markers td:nth-child(2) { font: 14px var(--prose); text-align: left; }
+.sk-markers th:nth-child(2) { text-align: left; }
+.sk-markers th[scope=row] { overflow-wrap: anywhere; }
+.sk-markers th[data-team] { white-space: nowrap; }
+.sk-snapshots .report-line { border-top: var(--stroke); margin-top: 10px; padding-top: 10px; }
+.sk-snapshots .report-line > div { flex: 1 1 130px; text-align: left; }
+.report-empty .sk-snapshots { margin: 16px auto; max-width: 460px; overflow-wrap: anywhere; }
+.sk-replay { display: grid; grid-template-columns: minmax(0,1fr); }
+.sk-replay select {
+  height: var(--control);
+  background: var(--raised);
+  color: var(--text);
+  border: var(--stroke);
+  border-radius: var(--sim-radius-sm);
+  font: 500 14px var(--prose);
+  padding-inline: 6px;
+}
+.sk-replay input { flex: 1; min-width: 110px; margin: 0; accent-color: var(--frost); cursor: pointer; }
+.sk-replay button { display: grid; place-items: center; }
+@media (max-width: 1023px) {
+  .sk-report .report-summary:not([data-busy=true]) { order: 0; }
+  .sk-report .report-summary button { flex: 1 1 44%; }
+  .sk-report .sim-report { order: 1; }
+  .sk-replay :is(input,select) { min-height: var(--sim-size-touch-min); font-size: 16px; }
+  .sk-replay select { flex: 1 1 110px; }
+  .sk-replay input { flex-basis: 100%; }
+  .sk-replay .report-line { gap: 4px; }
+}
+@media (max-width: 365px) {
+  .sk-replay select { flex-basis: 100%; }
+  .sk-replay button { flex: 1; }
+  .sk-scoring :is(td,th) { padding-inline: 1px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sk-report .sim-viewport[data-playing=true]:not(:active) .sim-unit-anchor {
+    transition: transform 360ms var(--sim-motion-ease);
+  }
+}
