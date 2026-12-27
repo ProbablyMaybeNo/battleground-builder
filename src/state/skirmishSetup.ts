@@ -35,8 +35,11 @@ export function battleRules({ activation, rounds, actionBudget, allowDuplicateAc
     wipeoutEndsMatch, killVp, tieBreakers: [...tieBreakers] };
 }
 
-export function presetPatch(preset: WinConditionPreset, board: Board) {
-  return { ...battleRules(preset), winConditionPresetId: preset.id, objectives: boardRules(board, preset) };
+export function presetPatch(preset: WinConditionPreset, board: Board | ObjectiveRule[]) {
+  const objectives = Array.isArray(board) ? board.map(({ markerId, kind, label }) => ({
+    markerId, kind, label, ...markerDefaults(kind === 'objective' ? preset.defaultObjective : preset.defaultTerminal),
+  })) : boardRules(board, preset);
+  return { ...battleRules(preset), winConditionPresetId: preset.id, objectives };
 }
 
 // Keep the source preset for new markers, but let the picker reapply it after local edits.

@@ -4,8 +4,8 @@ import { emptyBoard, sampleBoard } from '../src/domain/model';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
 const drawers = [
-  { row: /^Team A/, name: 'Team A · Roster' },
-  { row: /^Team B/, name: 'Team B · Roster' },
+  { row: /^Team A/, name: 'Team A · Set Up Roster' },
+  { row: /^Team B/, name: 'Team B · Set Up Roster' },
   { row: /^Turn & Actions/, name: 'Turn & Actions' },
   { row: /^Objectives & VP/, name: 'Objective Rules' },
   { row: /^Win & Fairness/, name: 'Win & Fairness' },
@@ -76,6 +76,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }
       const footer = (await page.locator('.sim-run').boundingBox())!;
       const bottom = mobile ? (await page.locator('.sim-bottom').boundingBox())!.y : viewport.height;
       expect(footer.y + footer.height).toBeLessThanOrEqual(bottom);
+      if (!mobile) expect(await page.locator('.sim-rail').evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
       await checkLayout(page, workspace, '.sim-setup-content, .sim-rail, .sim-run, .sk-roles, .sk-matchup, .sk-rules');
       await audit(page);
 
@@ -187,16 +188,17 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }
       await button(page, 'Run 10 Matches').press('Enter');
       const report = page.locator('.sk-report');
       await expect(report.getByRole('heading', { name: 'Full Skirmish · 10 matches' })).toBeFocused();
+      await expect(report.locator('.sk-scores')).toBeInViewport();
       await tabTo(page, button(page, 'Save Snapshot'));
       await page.keyboard.press('Enter');
-      await expect(report.getByRole('region', { name: 'Skirmish snapshots' })).toBeVisible();
+      await expect(report.getByRole('group', { name: 'Skirmish snapshots' })).toBeVisible();
       await page.keyboard.press('Tab');
       await expect(button(page, 'Export CSV')).toBeFocused();
       const download = page.waitForEvent('download');
       await page.keyboard.press('Enter');
       expect((await download).suggestedFilename()).toMatch(/^skirmish-report-.*\.csv$/);
       if (mobile) {
-        await page.keyboard.press('Tab');
+        await tabTo(page, report.getByRole('combobox', { name: 'Heatmap layer' }));
         await expect(report.getByRole('combobox', { name: 'Heatmap layer' })).toBeFocused();
         await page.keyboard.press('ArrowDown');
       } else {
@@ -210,6 +212,8 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }
       await button(page, 'Step Back').press('Enter');
       await expect(report.getByRole('slider')).toBeFocused();
       await expect(report.getByRole('slider')).toHaveValue('0');
+      await tabTo(page, report.locator('.sk-snapshots summary'));
+      await page.keyboard.press('Enter');
       await tabTo(page, button(page, /^Load snapshot/));
       const parts = '.sk-report, .report-summary, .heatmap-controls, .sk-replay, .sim-report, .report-card, .report-line, .sk-markers';
       await checkLayout(page, page.locator('.sim-workspace'), parts);

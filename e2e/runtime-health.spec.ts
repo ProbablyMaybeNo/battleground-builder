@@ -23,7 +23,7 @@ for (const width of [1440, 1024]) {
     await openFieldGuide(page);
     await closeFieldGuide(page);
     await page.getByRole('button', { name: 'Save board' }).click();
-    await page.getByRole('tab', { name: 'Simulate' }).click();
+    await page.getByRole('tab', { name: 'Simulations' }).click();
     await expect(page.getByTestId('board-preview').locator('canvas')).toBeVisible();
     await page.reload();
     await expect(page.getByTestId('board-preview').locator('canvas')).toBeVisible();

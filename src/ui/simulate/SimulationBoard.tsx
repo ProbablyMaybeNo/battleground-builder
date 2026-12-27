@@ -1,9 +1,10 @@
 import { Html } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Color } from 'three';
 import type { Board } from '../../domain/model';
-import BoardScene from '../../scene/BoardScene';
+import { Minus, Plus, RotateCcw, RotateCw } from 'lucide-react';
+import BoardScene, { type PreviewCamera } from '../../scene/BoardScene';
 import type { Heatmap, ReplayUnit } from '../../simulation/simulateV2/types';
 import { markerTokens } from '../../state/simulateBoards';
 import CanvasBoundary from '../CanvasBoundary';
@@ -53,24 +54,27 @@ function HeatmapOverlay({ board, map }: { board: Board; map: Heatmap }) {
 }
 
 export interface MarkerControls {
+  cameraControls?: boolean;
   onMarker?: (id: string, opener: HTMLButtonElement) => void;
   selectedMarker?: string;
 }
 
-export default function SimulationBoard({ board, units, map, children, onMarker, selectedMarker }: MarkerControls & {
+export default function SimulationBoard({ board, units, map, children, cameraControls, onMarker, selectedMarker }: MarkerControls & {
   board: Board; units: ReplayUnit[]; map?: Heatmap; children?: ReactNode;
 }) {
+  const [zoom, setZoom] = useState(100);
+  const [camera] = useState<PreviewCamera>(() => ({ onZoom: setZoom }));
   const symbols = useMemo(() => new Map(markerTokens(board).map(t => [t.id, t.symbol])), [board]);
   const preview = useMemo(() => {
     return { ...board, markers: board.markers.map(m => symbols.has(m.id) ? { ...m, symbol: onMarker ? undefined : symbols.get(m.id) } : m) };
   }, [board, symbols, onMarker]);
-  return <CanvasBoundary><BoardScene previewBoard={preview} readOnly>
+  return <CanvasBoundary><BoardScene previewBoard={preview} readOnly previewCamera={cameraControls ? camera : undefined}>
     {children}
     {map && <HeatmapOverlay board={preview} map={map}/>}
     {onMarker && board.markers.filter(m => symbols.has(m.id)).map(m =>
       <Html key={'marker-' + m.id} position={[m.x + m.w / 2, (m.elevation ?? 0) + 1.13, m.y + m.d / 2]} center zIndexRange={[6, 5]}>
         <button className="sk-marker" data-selected={selectedMarker === m.id} aria-pressed={selectedMarker === m.id}
-          onClick={e => onMarker(m.id, e.currentTarget)}>{symbols.get(m.id)}</button>
+          onClick={e => onMarker(m.id, e.currentTarget)}><span>{symbols.get(m.id)}</span></button>
       </Html>)}
     {units.filter(u => u.alive).map(u =>
       <Html key={u.id} wrapperClass="sim-unit-anchor" position={[u.x, .3, u.y]} center zIndexRange={[4, 3]} style={{ pointerEvents: 'none' }}>
@@ -79,5 +83,13 @@ export default function SimulationBoard({ board, units, map, children, onMarker,
           <b aria-label={'Team ' + u.team + ' unit ' + u.number}>{u.number}</b>
         </div>
       </Html>)}
-  </BoardScene></CanvasBoundary>;
+  </BoardScene>
+    {cameraControls && <div className="sim-camera" role="group" aria-label="Camera controls">
+      <button aria-label="Zoom out" onClick={() => camera.command?.('-')}><Minus size={16}/></button>
+      <button aria-label="Reset camera view" onClick={() => camera.command?.('0')}>{zoom}%</button>
+      <button aria-label="Zoom in" onClick={() => camera.command?.('+')}><Plus size={16}/></button>
+      <button aria-label="Rotate left" onClick={() => camera.command?.('[')}><RotateCcw size={16}/></button>
+      <button aria-label="Rotate right" onClick={() => camera.command?.(']')}><RotateCw size={16}/></button>
+    </div>}
+  </CanvasBoundary>;
 }

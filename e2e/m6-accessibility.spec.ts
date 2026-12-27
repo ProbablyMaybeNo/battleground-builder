@@ -47,7 +47,7 @@ test('axe on Board with its drawer', async ({ page }) => {
 test('axe on Simulate with the saved boards list open', async ({ page }) => {
   await page.goto('/#board');
   await button(page, 'Save board').click();
-  await page.getByRole('tab', { name: 'Simulate' }).click();
+  await page.getByRole('tab', { name: 'Simulations' }).click();
   await page.getByRole('button', { name: /^Saved board:/ }).click();
   await expect(page.getByRole('listbox')).toBeVisible();
   await audit(page, 'simulate-boards');

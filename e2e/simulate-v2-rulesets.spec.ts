@@ -135,7 +135,7 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
       expect(updated).toHaveLength(6);
     });
 
-    test('SIM-08 numbered teams, Phase 2 and Test → setup rail', async ({ page }) => {
+    test('SIM-08 numbered teams, presets and Test → setup rail', async ({ page }) => {
       const dialog = await open(page);
       await dialog.getByRole('tab', { name: /Units & Gear/ }).click();
       for (const [team, unit] of [['A', 'Rifleman'], ['B', 'Breacher']]) {
@@ -144,7 +144,7 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
         await expect(roster.getByRole('group', { name: 'Unit tokens' }).locator('span')).toHaveText(['1', '2', '3']);
       }
       await dialog.getByRole('tab', { name: /Win Conditions/ }).click();
-      await expect(dialog.getByText('Phase 2')).toBeVisible();
+      await expect(dialog.getByText(/Phase 2/i)).toHaveCount(0);
       await expect(dialog.getByText(/Full Skirmish/)).toBeVisible();
       await dialog.getByRole('tab', { name: /Mechanics/ }).click();
       await button(dialog, 'Test →').click();

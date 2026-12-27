@@ -22,8 +22,9 @@ test('SIM-01 two workspaces, clean redirects and legacy storage preservation', a
   const tabs = page.getByRole('tablist', { name: 'Workspaces' }).getByRole('tab');
   await expect(tabs).toHaveCount(2);
   await expect(tabs.nth(0)).toHaveAccessibleName('Board');
-  await expect(tabs.nth(1)).toHaveAccessibleName('Simulate');
-  await expect(rulesets(page)).toHaveAccessibleName('Rulesets · Private');
+  await expect(tabs.nth(0)).toHaveAttribute('aria-current', 'page');
+  await expect(tabs.nth(1)).toHaveAccessibleName('Simulations');
+  await expect(rulesets(page)).toHaveAccessibleName('Rulesets');
   await expect(page.locator('.board-layer [data-theme="simulate-v2"]')).toHaveCount(0);
   for (const hash of ['library', 'mechanics', 'battle', 'mechanics/foo', 'library/units/1', 'battle/setup', 'unknown']) {
     await page.evaluate(hash => { location.hash = hash; }, hash);
@@ -72,7 +73,7 @@ test('SIM-03 saved board list, keyboard selection and isolated read-only 3D scen
     await page.getByRole('button', { name: 'Save board', exact: true }).click();
   }
   await page.keyboard.press('Control+a');
-  await page.getByRole('tab', { name: 'Simulate' }).click();
+  await page.getByRole('tab', { name: 'Simulations' }).click();
   const trigger = page.getByRole('button', { name: /^Saved board:/ });
   await expect(trigger).toHaveAccessibleName(/New board/);
   await trigger.press('ArrowDown');

@@ -6,7 +6,7 @@ import { accountBoards, markerTokens, mergeBoards, readSavedBoards, type SavedBo
 import SimulationBoard, { type MarkerControls } from './SimulationBoard';
 import { runSkirmish, UnsupportedRuleError } from '../../simulation/simulateV2/skirmishEngine';
 import { deployUnits, terrainFor } from '../../simulation/simulateV2/skirmishSpatial';
-import SkirmishRoleBindings from './SkirmishRoleBindings';
+import SkirmishRoleBindings, { MechanicPicker } from './SkirmishRoleBindings';
 import SkirmishMatchup, { TeamRoster } from './SkirmishMatchup';
 import SkirmishMatchRules, { ObjectiveRules, TurnActions, WinFairness } from './SkirmishMatchRules';
 import SubDrawer, { type DrawerRequest } from './SubDrawer';
@@ -183,7 +183,7 @@ function Workspace() {
   const { rangedAttack, meleeAttack } = skirmishSetup.roleBindings;
   const skirmishHint = loading ? 'Loading saved boards…'
     : !rangedAttack && !meleeAttack ? 'Select an attack in Step 3.'
-    : skirmishSetup.teams.some(t => !t.roster.length) ? 'Add units to both teams in Matchup.' : deployment.hint;
+    : skirmishSetup.teams.some(t => !t.roster.length) ? 'Add units to both teams in Step 4.' : deployment.hint;
   const hint = !selected ? 'Select a saved board to run.' : skirmish ? skirmishHint
     : !setup.sequence.length ? 'Add a step to run.'
     : deployment.hint ?? (!['A', 'B'].every(team => setup.testUnits.some(u => u.team === team))
@@ -245,10 +245,10 @@ function Workspace() {
     setFailure('');
     setSnapshotId(key);
   }
-  const savedReports = <SkirmishSnapshots current={snapshotId} load={loadSnapshot} busy={!!progress}/>;
+  const savedReports = <SkirmishSnapshots showEmpty={!!result?.skirmish} current={snapshotId} load={loadSnapshot} busy={!!progress}/>;
   // On mobile the board is above the rail. Tab through its markers before the setup fields.
   const previewFirst = skirmish && !!boardSlot;
-  const preview = <Preview key="preview" selected={selected} units={deployment.units} onMarker={skirmish && !progress ? openMarker : undefined}
+  const preview = <Preview key="preview" cameraControls={skirmish} selected={selected} units={deployment.units} onMarker={skirmish && !progress ? openMarker : undefined}
     selectedMarker={request?.id === 'objectives' ? marker : undefined}/>;
   const dropdown = selected && <BoardDropdown entries={entries} selected={selected}
     onSelect={({ id, source }) => {
@@ -302,13 +302,14 @@ function Workspace() {
               </div>
             </section>
             {skirmish ? <>
-              <SkirmishRoleBindings/>
+              <SkirmishRoleBindings drawer={drawer}/>
               <SkirmishMatchup drawer={drawer}/>
               <SkirmishMatchRules drawer={drawer}/>
             </> : <><TestSequence/><CompareVariants/><TestUnits/></>}
           </fieldset>
         </aside>
         {skirmish && request && <SubDrawer key={active.id + request.id} request={request} mobile={!!boardSlot} close={closeDrawer}>
+          {request.id === 'mechanics' && <MechanicPicker close={closeDrawer}/>}
           {(request.id === 'team-a' || request.id === 'team-b') && <TeamRoster index={teamIndex}
             hasZone={!!selected?.board.markers.filter(m => m.type === 'deployment')[teamIndex]}/>}
           {request.id === 'turn' && <TurnActions/>}

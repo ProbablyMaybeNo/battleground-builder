@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('switches the rail and runs selector without changing Mechanic Test', async ({ page }) => {
-  for (const name of ['3 · Ruleset & Mechanics', '4 · Matchup', '5 · Match Rules']) {
+  for (const name of ['3 · Add Mechanics', '4 · Set Up Rosters', '5 · Match Rules']) {
     await expect(page.getByRole('heading', { name })).toBeVisible();
   }
   const matches = page.getByRole('group', { name: 'Matches' });
@@ -39,17 +39,20 @@ test('switches the rail and runs selector without changing Mechanic Test', async
 });
 
 test('persists bindings including None, validates attacks and opens Edit Ruleset', async ({ page }) => {
-  const ranged = page.getByLabel('Ranged Attack');
-  const melee = page.getByLabel('Melee Attack');
-  await expect(ranged.locator('option:checked')).toHaveText('Attack Roll · 2d6 ≥ 7');
-  await ranged.selectOption('');
-  await expect(page.getByText('1 unused')).toBeVisible();
+  const attack = button(page, 'Attack Roll · 2d6 ≥ 7');
+  await expect(attack).toHaveAttribute('title', /Ranged Attack/);
+  await expect(page.locator('.sk-roles select')).toHaveCount(1);
+  await button(page, 'Remove Attack Roll').click();
+  await expect(page.getByRole('alert')).toContainText('ranged or melee attack');
   await expect(button(page, 'Run 100 Matches')).toBeDisabled();
-  await melee.selectOption({ index: 1 });
+  await button(page, '+ Add Mechanic').click();
+  await button(page, 'Attack Roll · Ranged Attack').click();
+  await attack.click();
+  await page.getByLabel('Role for Attack Roll').selectOption('meleeAttack');
   await page.reload();
   await expect(button(page, 'Full Skirmish')).toHaveAttribute('aria-pressed', 'true');
-  await expect(ranged).toHaveValue('');
-  await expect(melee.locator('option:checked')).toHaveText(/Attack Roll/);
+  await expect(attack).toHaveAttribute('title', /Melee Attack/);
+  await expect(page.locator('.sk-binding')).toHaveCount(1);
   await expect(button(page, 'Run 100 Matches')).toBeEnabled();
   await button(page, 'Edit Ruleset').click();
   await expect(panel(page)).toHaveAccessibleName('My Rulesets');
@@ -60,8 +63,13 @@ test('roster edits move live tokens, mirror counts and posture, and swap deploym
   const a = page.locator('.sim-position[data-team=A]');
   const b = page.locator('.sim-position[data-team=B]');
   await expect(a).toHaveCount(3);
-  const before = await a.first().boundingBox();
   await button(page, /^Team A/).click();
+  await button(page, 'Balanced Patrol (3)').click();
+  await expect(panel(page).getByLabel('Breacher', { exact: true })).toHaveValue('1');
+  await button(page, 'Rifle Squad (3)').click();
+  // Measure both positions after the dock has resized the board.
+  await expect(page.getByText('SPAWN B')).toBeInViewport({ ratio: 1 });
+  const before = await a.first().boundingBox();
   await panel(page).getByLabel('Spawn Edge').selectOption('north');
   await expect.poll(async () => (await a.first().boundingBox())!.y).toBeLessThan(before!.y - 10);
   await button(page, 'Increase Spawn Depth (inches)').click();
@@ -170,6 +178,7 @@ test('10 matches reach a persistent skirmish report with re-run and edit setup',
   await expect(page).toHaveURL(/#simulate\/report$/);
   const heading = page.getByRole('heading', { name: 'Full Skirmish · 10 matches' });
   await expect(heading).toBeVisible();
+  await page.getByText('Per-marker breakdown').click();
   await expect(page.getByText(/Avg VP/)).toHaveCount(2);
   const scores = await page.locator('.sk-scores strong').allTextContents();
   expect(scores.map(text => Number(text.match(/\d+/)?.[0])).reduce((a, b) => a + b, 0)).toBe(10);
@@ -197,6 +206,9 @@ test('desktop dock, keyboard focus restoration and accessible setup and dialog',
   await expect(panel(page)).toHaveAttribute('aria-modal', 'false');
   const rail = (await page.locator('.sim-rail').boundingBox())!;
   expect((await panel(page).boundingBox())!.x).toBe(rail.x + rail.width);
+  const preview = (await page.locator('.sim-preview').boundingBox())!;
+  expect(preview.x).toBe(rail.x + rail.width + 360);
+  for (const team of ['A', 'B']) await expect(page.getByText('SPAWN ' + team)).toBeInViewport({ ratio: 1 });
   await expect(button(page, /Close Team A/)).toBeFocused();
   await audit();
   await page.keyboard.press('Escape');
@@ -228,4 +240,43 @@ test('unsupported rules are explained in setup and can be fixed', async ({ page 
   await expect(page.getByRole('alert')).toContainText('Unknown stat “UnknownAttribute”');
   await expect(button(page, 'Edit Ruleset')).toBeEnabled();
   await expect(page).toHaveURL(/#simulate$/);
+});
+
+test('camera shortcuts and drag gestures preserve marker clicks and the saved board', async ({ page }) => {
+  const preview = page.getByTestId('board-preview');
+  const reset = button(page, 'Reset camera view');
+  const objective = marker(page, 'O1');
+  await expect(objective).toBeVisible();
+  const original = await page.evaluate(() => localStorage.getItem('bgb.simulate.boards.v1'));
+  await preview.press('=');
+  await expect(reset).toHaveText('125%');
+  await button(page, 'Zoom out').click();
+  await expect(reset).toHaveText('100%');
+  const start = (await objective.boundingBox())!;
+  await preview.press(']');
+  await expect.poll(async () => Math.abs((await objective.boundingBox())!.x - start.x)).toBeGreaterThan(10);
+  await reset.click();
+  await expect.poll(async () => (await objective.boundingBox())!.x).toBeCloseTo(start.x);
+  await page.mouse.move(start.x + 12, start.y + 12);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 52, start.y + 22, { steps: 5 });
+  await page.mouse.up();
+  await expect(panel(page)).toHaveCount(0);
+  await expect.poll(async () => (await objective.boundingBox())!.x).toBeGreaterThan(start.x + 25);
+  await preview.press('0');
+  await objective.click();
+  await expect(card(page, 'O1')).toBeFocused();
+  expect(await page.evaluate(() => localStorage.getItem('bgb.simulate.boards.v1'))).toBe(original);
+});
+
+test('Rulesets applies a win preset to the current markers and shows the active preset', async ({ page }) => {
+  await button(page, 'Rulesets').click();
+  await expect(page.locator('.sim-rulesets')).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('tab', { name: /Win Conditions/ }).click();
+  await button(page, 'Use Annihilation').click();
+  await expect(card(page, 'Annihilation').getByText('Active')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('tab', { name: 'Simulations' })).toHaveAttribute('aria-current', 'page');
+  await expect(button(page, /^Turn & Actions/)).toContainText('5 Rounds · 2 AP');
+  await expect(button(page, /^Objectives & VP/)).toContainText('O1 +0');
 });

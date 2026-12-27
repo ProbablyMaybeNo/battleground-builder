@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Board } from '../../domain/model';
 import { Pause, Play, RotateCcw, StepBack, StepForward } from 'lucide-react';
-import { biasWarnings, skirmishCallout, wilson } from '../../simulation/simulateV2/skirmishEngine';
+import { biasWarnings, wilson } from '../../simulation/simulateV2/skirmishEngine';
 import type { SkirmishSummary } from '../../simulation/simulateV2/skirmishTypes';
 import type { ReplayFrame, SkirmishRun } from '../../simulation/simulateV2/types';
 import type { SavedBoardEntry } from '../../state/simulateBoards';
@@ -34,12 +34,20 @@ function Overview({ summary: s }: { summary: SkirmishSummary }) {
   </section>;
 }
 
+function takeaway(summary: SkirmishSummary) {
+  const warning = biasWarnings(summary.sideBias);
+  if (warning) return warning;
+  const gap = summary.teamAWinRate - summary.teamBWinRate;
+  const lead = gap ? 'Team ' + (gap > 0 ? 'A' : 'B') + ' led by ' + average(Math.abs(gap) * 100) + ' percentage points.'
+    : 'The teams won equally often.';
+  return lead + (summary.sideBias.enabled ? ' Neither side had a clear advantage.' : ' Sides were not compared.');
+}
+
 function BiasCheck({ summary }: { summary: SkirmishSummary }) {
   const bias = summary.sideBias;
   const paired = bias.enabled && summary.matches > 1;
-  const warning = biasWarnings(bias);
-  return <section className="report-card sk-bias">
-    <h2>Side-swap bias check</h2>
+  return <details className="report-card sk-bias">
+    <summary>Side-swap bias check</summary>
     <dl>
       <dt>Auto-swap sides</dt><dd>{bias.enabled ? 'On · Paired' : 'Off'}</dd>
       <dt>Normal · Team A wins</dt><dd>{percent(bias.normalTeamAWinRate)}</dd>
@@ -47,32 +55,35 @@ function BiasCheck({ summary }: { summary: SkirmishSummary }) {
       <dt>Side delta <small>(normal − swapped)</small></dt><dd>{paired ? (bias.delta > 0 ? '+' : '') + average(bias.delta * 100) + ' pp' : '—'}</dd>
       <dt>First-turn win rate</dt><dd>{percent(bias.firstTurnWinRate)}</dd>
     </dl>
-    <p data-warning={!!warning}>{!paired && 'Sides were not compared. '}{warning || (paired && 'Balanced sides')}</p>
-  </section>;
+  </details>;
 }
 
 function Scoring({ summary: s }: { summary: SkirmishSummary }) {
-  return <section className="report-card sk-scoring">
-    <h2>Victory points</h2>
-    <table aria-label="Average victory points">
-      <thead><tr><th scope="col">Scoring</th><th scope="col" data-team="A">Team A</th><th scope="col" data-team="B">Team B</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Avg Total VP</th><td>{average(s.avgTeamAVp)}</td><td>{average(s.avgTeamBVp)}</td></tr>
-        <tr><th scope="row">Avg Objective VP</th><td>{average(s.avgTeamAObjectiveVp)}</td><td>{average(s.avgTeamBObjectiveVp)}</td></tr>
-        <tr><th scope="row">Avg Kill VP</th><td>{average(s.avgTeamAKillVp)}</td><td>{average(s.avgTeamBKillVp)}</td></tr>
-      </tbody>
-    </table>
-    <h2>Per-marker breakdown</h2>
-    {s.perMarker.length ? <table className="sk-markers" aria-label="Per-marker breakdown">
-      <thead><tr><th scope="col">Marker</th><th scope="col">Type</th>
-        <th scope="col" data-team="A">Team A<br/>Avg VP</th><th scope="col" data-team="B">Team B<br/>Avg VP</th>
-        <th scope="col">Contested rounds</th></tr></thead>
-      <tbody>{s.perMarker.map(m => <tr key={m.markerId}>
-        <th scope="row">{m.label}</th><td>{m.kind === 'objective' ? 'Objective' : 'Terminal'}</td>
-        <td>{average(m.avgTeamAVp)}</td><td>{average(m.avgTeamBVp)}</td><td>{m.contestedRounds}</td>
-      </tr>)}</tbody>
-    </table> : <p>No objectives or terminals in this run.</p>}
-  </section>;
+  return <>
+    <details className="report-card sk-scoring">
+      <summary>Victory points</summary>
+      <table aria-label="Average victory points">
+        <thead><tr><th scope="col">Scoring</th><th scope="col" data-team="A">Team A</th><th scope="col" data-team="B">Team B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Avg Total VP</th><td>{average(s.avgTeamAVp)}</td><td>{average(s.avgTeamBVp)}</td></tr>
+          <tr><th scope="row">Avg Objective VP</th><td>{average(s.avgTeamAObjectiveVp)}</td><td>{average(s.avgTeamBObjectiveVp)}</td></tr>
+          <tr><th scope="row">Avg Kill VP</th><td>{average(s.avgTeamAKillVp)}</td><td>{average(s.avgTeamBKillVp)}</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details className="report-card sk-scoring">
+      <summary>Per-marker breakdown</summary>
+      {s.perMarker.length ? <table className="sk-markers" aria-label="Per-marker breakdown">
+        <thead><tr><th scope="col">Marker</th><th scope="col">Type</th>
+          <th scope="col" data-team="A">Team A<br/>Avg VP</th><th scope="col" data-team="B">Team B<br/>Avg VP</th>
+          <th scope="col">Contested rounds</th></tr></thead>
+        <tbody>{s.perMarker.map(m => <tr key={m.markerId}>
+          <th scope="row">{m.label}</th><td>{m.kind === 'objective' ? 'Objective' : 'Terminal'}</td>
+          <td>{average(m.avgTeamAVp)}</td><td>{average(m.avgTeamBVp)}</td><td>{m.contestedRounds}</td>
+        </tr>)}</tbody>
+      </table> : <p>No objectives or terminals in this run.</p>}
+    </details>
+  </>;
 }
 
 function eventsText({ turn, events }: ReplayFrame) {
@@ -106,7 +117,7 @@ function Replay({ result, board, progress }: Pick<Props, 'result' | 'progress'> 
     if (keyboardStep && (next === 0 || next === end)) timeline.current?.focus();
   }
   return <>
-    <ReportBoard board={board} name={result.board.name} maps={heatmap} playing={playing} units={frame?.units ?? []}
+    <ReportBoard cameraControls board={board} name={result.board.name} maps={heatmap} playing={playing} units={frame?.units ?? []}
       inspecting={sample ? 'Match ' + (sample.index + 1) + (sample.swappedSides ? ' · Swapped' : ' · Normal') : 'All matches'}/>
     {frame && <section className="replay-bar sk-replay" aria-label="Replay">
       <div className="report-line">
@@ -132,15 +143,16 @@ function Replay({ result, board, progress }: Pick<Props, 'result' | 'progress'> 
   </>;
 }
 
-export function SkirmishSnapshots({ current, load, busy }: {
-  current?: string; load: (key?: string) => void; busy: boolean;
+export function SkirmishSnapshots({ current, load, busy, showEmpty }: {
+  current?: string; load: (key?: string) => void; busy: boolean; showEmpty?: boolean;
 }) {
   const { snapshots, deleteSnapshot } = useRulesets();
   const [error, setError] = useState(false);
   const saved = snapshots.filter((s): s is typeof s & SkirmishRun => !!s.skirmish).reverse();
-  if (!saved.length) return null;
-  return <section className="report-card sk-snapshots" aria-label="Skirmish snapshots">
-    <h2>Skirmish snapshots ({saved.length})</h2>
+  if (!saved.length && !showEmpty) return null;
+  return <details className="report-card sk-snapshots" aria-label="Skirmish snapshots">
+    <summary>Skirmish snapshots ({saved.length})</summary>
+    {!saved.length && <p>No snapshots saved yet.</p>}
     {error && <p role="alert">Could not delete snapshot. Check browser storage.</p>}
     {saved.map(s => {
       const key = snapshotKey(s);
@@ -153,7 +165,7 @@ export function SkirmishSnapshots({ current, load, busy }: {
           aria-label={'Delete snapshot ' + name}>Delete</button>
       </div>;
     })}
-  </section>;
+  </details>;
 }
 
 interface Props {
@@ -188,16 +200,9 @@ export default function SkirmishReport({ result, entries, edit, run, hint, progr
         <span title={result.board.name}>{result.board.name}</span>
         <button onClick={() => edit()}>Edit Setup</button>
         <button className="rerun" disabled={!!hint} title={hint ?? 'Run current setup'} onClick={run}>Re-run</button>
-        <button onClick={() => setFeedback(saveSnapshot(result)
-          ? '✓ Snapshot saved' : '⚠ Snapshot could not be saved. Check browser storage.')}>Save Snapshot</button>
-        <button onClick={() => {
-          try { downloadSkirmishReport(result); setFeedback('✓ CSV download started'); }
-          catch { setFeedback('⚠ CSV download failed. Try again.'); }
-        }}>Export CSV</button>
       </>}
     </header>
-    <Replay {...{ result, board, progress }}/>
-    <aside className="sim-report" aria-label="Full Skirmish Balance Report">
+    <aside className="sim-report" tabIndex={0} aria-label="Balance report">
       <div className="report-line"><h2>Balance Report</h2><span>Seed {result.seed}</span></div>
       {feedback && <p role={feedback.startsWith('⚠') ? 'alert' : 'status'}>{feedback}</p>}
       {closeSnapshot && <div className="report-line"><b>Viewing snapshot</b>
@@ -210,11 +215,20 @@ export default function SkirmishReport({ result, entries, edit, run, hint, progr
       {!source && <p>Saved board unavailable. Showing the original board dimensions without terrain.</p>}
       <Overview summary={summary}/>
       <section className="report-card balance-callout">
-        <h2>Balance Callout</h2><p>{skirmishCallout(summary)}</p>
+        <h2>Balance Callout</h2><p>{takeaway(summary)}</p>
       </section>
       <BiasCheck summary={summary}/>
       <Scoring summary={summary}/>
       {children}
+      <footer className="report-actions"><div>
+        <button disabled={!!progress} onClick={() => setFeedback(saveSnapshot(result)
+          ? '✓ Snapshot saved' : '⚠ Snapshot could not be saved. Check browser storage.')}>Save Snapshot</button>
+        <button disabled={!!progress} onClick={() => {
+          try { downloadSkirmishReport(result); setFeedback('✓ CSV download started'); }
+          catch { setFeedback('⚠ CSV download failed. Try again.'); }
+        }}>Export CSV</button>
+      </div></footer>
     </aside>
+    <Replay {...{ result, board, progress }}/>
   </div>;
 }

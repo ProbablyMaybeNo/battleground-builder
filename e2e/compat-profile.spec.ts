@@ -60,7 +60,7 @@ test('the 2f60b4d profile restores, round-trips and loads in every workspace',as
  await expect(page.getByLabel('Board name')).toHaveValue('Compat fixture board');
  await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
 
- await page.getByRole('tab',{name:'Simulate'}).click();
+ await page.getByRole('tab',{name:'Simulations'}).click();
  await expect(page.getByRole('button',{name:/Saved board: Compat fixture board/})).toBeVisible();
  await expect(page.getByTestId('board-preview')).toBeVisible();
  expect(errors).toEqual([]);

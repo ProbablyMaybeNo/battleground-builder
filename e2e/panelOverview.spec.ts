@@ -12,7 +12,7 @@ for(const width of [1440,1024])test(`all menu overviews at ${width}`,async({page
  expect(await guide.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
  await p.screenshot({animations:'disabled',path:`verification/overview-${width}-Field-guide.png`});
  await closeFieldGuide(p);
- await p.getByRole('tab',{name:'Simulate'}).click();
+ await p.getByRole('tab',{name:'Simulations'}).click();
  await expect(p.getByRole('heading',{name:'Simulation setup'})).toBeVisible();
  expect(errors).toEqual([]);
 });
