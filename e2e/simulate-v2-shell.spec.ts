@@ -36,13 +36,19 @@ test('SIM-01 two workspaces, clean redirects and legacy storage preservation', a
   expect(await page.evaluate(keys => Object.fromEntries(keys.map(k => [k, sessionStorage.getItem(k)])), Object.keys(data))).toEqual(data);
 });
 
-test('SIM-02 Mechanic Test is selected and Full Skirmish is reserved for Phase 2', async ({ page }) => {
+test('SIM-02 Mechanic Test is the default and Full Skirmish is switchable', async ({ page }) => {
   await page.goto('/#simulate');
   await expect(page.getByRole('button', { name: 'Mechanic Test' })).toHaveAttribute('aria-pressed', 'true');
   const skirmish = page.getByRole('button', { name: /Full Skirmish/ });
   await expect(skirmish).toBeVisible();
-  await expect(skirmish).toBeDisabled();
-  await expect(skirmish.getByText('Phase 2')).toBeVisible();
+  await expect(skirmish).toBeEnabled();
+  await expect(skirmish).toHaveAttribute('aria-pressed', 'false');
+  await skirmish.click();
+  await expect(skirmish).toHaveAttribute('aria-pressed', 'true');
+  const mechanic = page.getByRole('button', { name: 'Mechanic Test' });
+  await expect(mechanic).toHaveAttribute('aria-pressed', 'false');
+  await mechanic.click();
+  await expect(mechanic).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Run simulations' })).toBeDisabled();
 });
 

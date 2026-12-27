@@ -1,0 +1,169 @@
+.sim-workspace :is(.sk-roles,.sk-drawer) :is(input,select) {
+  min-width: 0;
+  min-height: var(--control);
+  width: 100%;
+  border: var(--stroke);
+  border-radius: var(--sim-radius-sm);
+  background: var(--well);
+  padding: 3px 6px;
+  color: var(--text);
+  font: var(--sim-font-size-sm) var(--prose);
+  text-overflow: ellipsis;
+}
+.sim-workspace :is(.sk-tools,.sk-roles,.sk-drawer) button {
+  min-height: var(--control);
+  padding: 4px 8px;
+  font-size: var(--sim-font-size-sm);
+}
+.sk-roles .sim-line select { flex: 1; }
+.sk-roles label {
+  display: grid;
+  grid-template-columns: 42% minmax(0,1fr);
+  align-items: center;
+  margin-top: 4px;
+  color: var(--secondary-text);
+}
+.sim-rail .sk-summary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 4px;
+  justify-content: space-between;
+  min-height: var(--control);
+  margin-bottom: 5px;
+  padding: 5px 8px;
+  text-align: left;
+}
+.sk-summary[aria-expanded=true], .sk-card[data-selected=true] {
+  border-color: var(--sim-color-accent);
+  box-shadow: inset 3px 0 var(--sim-color-accent);
+}
+.sk-summary > span { min-width: 0; }
+.sk-summary svg { flex: none; color: var(--sim-color-accent); }
+.sk-summary strong { color: var(--label); white-space: nowrap; }
+.sk-summary strong::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: var(--sim-radius-pill);
+  background: var(--team);
+}
+.sk-matchup .sk-summary > span { display: flex; align-items: center; gap: 5px; font-weight: 400; }
+.sk-summary small, .sk-matchup .sk-summary span span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--secondary-text);
+}
+.sk-summary small { font: 400 13px/1.5 var(--prose); }
+.sk-tools { display: grid; gap: 6px; grid-template-columns: 1fr 1fr; }
+.sim-workspace .sk-tools button, .sim-workspace .sk-roles button { color: var(--sim-color-accent-text); }
+.sk-chips { display: flex; gap: 4px; margin-top: 3px; flex-wrap: wrap; }
+.sk-chips span {
+  color: var(--sim-color-accent-text);
+  background: var(--well);
+  border-radius: var(--sim-radius-sm);
+  padding: 2px 5px;
+  font: 12px var(--mono);
+}
+.sk-drawer {
+  position: absolute;
+  inset: 0 auto 0 var(--sim-layout-setup-rail-width);
+  width: 360px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 68px 16px;
+  scrollbar-width: thin;
+  background: var(--sim-color-bg-surface);
+  border-right: var(--stroke);
+  z-index: var(--sim-z-sticky);
+}
+.sk-drawer header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--sim-color-bg-surface);
+  border-bottom: 1px solid var(--sim-color-border-default);
+  padding: 12px 16px;
+}
+.sk-drawer h2, .sk-drawer h3 { margin: 0; font: 700 16px/1.4 var(--mono); }
+.sk-drawer h3 { color: var(--sim-color-accent-text); font-size: var(--sim-font-size-sm); }
+.sk-drawer header button { display: grid; place-items: center; }
+.sk-fields { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--sim-space-3); }
+.sk-drawer > .sk-fields { padding: var(--sim-space-4); }
+.sk-fields label { display: grid; gap: var(--sim-space-1); color: var(--secondary-text); }
+.sk-fields .sk-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: var(--control); }
+.sim-workspace .sk-drawer input[type=checkbox] {
+  appearance: none;
+  width: 20px;
+  min-height: 20px;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+}
+.sk-drawer input[type=checkbox]:checked::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 11px;
+  border: solid var(--sim-color-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.sk-drawer summary { cursor: pointer; color: var(--sim-color-accent-text); padding-block: 8px; font-weight: 600; }
+.sk-stepper {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) var(--control) 52px var(--control);
+  align-items: center;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.sim-workspace .sk-stepper input { appearance: textfield; text-align: center; font-family: var(--mono); }
+.sk-stepper input::-webkit-inner-spin-button { appearance: none; }
+.sk-card {
+  padding: var(--sim-space-3);
+  border: 1px solid var(--sim-color-border-default);
+  border-radius: var(--curve);
+  background: var(--raised);
+  gap: 8px;
+}
+.sim-workspace .sk-card[data-selected=true] { border-color: var(--sim-color-accent); }
+.sk-card label { grid-template-columns: auto minmax(0,1fr); gap: 10px; align-items: center; }
+.sim-workspace .sim-viewport .sk-marker {
+  min-height: var(--control);
+  min-width: var(--control);
+  font: 700 14px var(--mono);
+  color: var(--sim-color-accent-text);
+  background: var(--well);
+  box-shadow: 0 0 0 2px var(--well);
+}
+.sim-workspace .sim-viewport .sk-marker[data-selected=true] {
+  color: var(--sim-color-text-on-accent);
+  background: var(--sim-color-accent);
+  box-shadow: 0 0 0 2px var(--well), 0 0 0 4px var(--sim-color-accent);
+}
+.sk-report { justify-self: center; max-width: 100%; overflow-wrap: anywhere; }
+.sk-scores { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-block: 18px; }
+.sk-scores div { padding: 16px; background: var(--raised); border-radius: var(--curve); }
+.sk-scores strong { display: block; color: var(--label, var(--text)); font: 700 16px/1.6 var(--mono); }
+.sk-report button { margin-inline: 4px; }
+.sim-workspace .sk-report button.primary:enabled { background: var(--sim-color-accent); color: var(--sim-color-text-on-accent); }
+@media (min-width: 1024px) {
+  .sk-roles { --control: 28px; }
+  .sk-roles label { margin-top: 3px; }
+  .sim-rail .sk-rules .sk-summary { padding-block: 3px; }
+  .sk-rules .sk-summary > span { font: 600 14px/1.3 var(--prose); }
+  .sk-rules .sk-summary small { line-height: 1.3; }
+}
+@media (max-width: 1023px) {
+  .sk-drawer { inset: auto 0 0; width: 100%; max-height: 92%; border-top: var(--stroke); border-right: none; }
+  .sim-workspace :is(.sk-roles,.sk-drawer) :is(input,select) { font-size: var(--sim-font-size-md); }
+  .sk-roles .sim-line { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .sk-roles label { grid-template-columns: 46% minmax(0,1fr); }
+}

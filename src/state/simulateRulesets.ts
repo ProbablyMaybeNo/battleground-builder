@@ -1,11 +1,14 @@
 import { createStore } from 'zustand';
-import { uid } from '../domain/model';
-import type { WinConditionPreset } from '../simulation/simulateV2/skirmishTypes';
+import { uid, type Board } from '../domain/model';
+import type { RoleBindings, SkirmishSetup, WinConditionPreset } from '../simulation/simulateV2/skirmishTypes';
 import type { Mechanic, Ruleset, SequenceSetup, SimulationResult, SimulationRunResult, TestSequenceStep, UnitTemplate } from '../simulation/simulateV2/types';
 import { activeSteps, restoreSpread } from '../simulation/simulateV2/variants';
 import { validBoardRef, validResult, validMechanic, validRulesets, validUnit, validWinCondition } from '../simulation/simulateV2/validate';
 import { starterWinConditions } from '../simulation/simulateV2/winConditions';
+import { activePreset, boardRules, presetPatch, reconcileSkirmish, restoreSkirmish, type SkirmishDraft } from './skirmishSetup';
 
+export const SKIRMISH_SETUP_KEY = 'bgb.simulate.skirmish-setup.v1';
+export const MODE_KEY = 'bgb.simulate.mode.v1';
 export const RULESETS_KEY = 'bgb.simulate.rulesets.v1';
 export const SNAPSHOTS_KEY = 'bgb.simulate.snapshots.v1';
 export const RESULTS_KEY = 'bgb.simulate.results.v1';
@@ -90,7 +93,13 @@ interface Snapshot {
   setup: SequenceSetup;
 }
 
-interface RulesetsState extends Snapshot {
+type Mode = SequenceSetup['mode'] | SkirmishSetup['mode'];
+interface RulesetsState extends Snapshot, SkirmishDraft {
+  mode: Mode;
+  setMode(mode: Mode): void;
+  updateSkirmishSetup(patch: Partial<SkirmishSetup>): void;
+  syncSkirmishBoard(board: Board): void;
+  applyWinConditionPreset(presetId: string, board: Board): void;
   storageOk: boolean;
   last: SimulationRunResult | null;
   partial: SimulationRunResult | null;
@@ -99,7 +108,7 @@ interface RulesetsState extends Snapshot {
   resultSaved: boolean;
   saveResult(result: SimulationResult): void;
   updateSetup(patch: Partial<Pick<SequenceSetup, 'sequence' | 'boardRef' | 'runsPerVariant' | 'spread'>>): void;
-  deleted?: { name: string; before: Snapshot };
+  deleted?: { name: string; before: Snapshot & SkirmishDraft };
   switchRuleset(id: string): void;
   createRuleset(name: string): void;
   renameRuleset(name: string): void;
@@ -125,6 +134,7 @@ function upsert<T extends { id: string }>(items: T[], value: T) {
 export function createRulesetsStore(userId?: string) {
   const suffix = userId ? '.' + userId : '';
   const rulesKey = RULESETS_KEY + suffix, setupKey = SETUP_KEY + suffix;
+  const skirmishKey = SKIRMISH_SETUP_KEY + suffix, modeKey = MODE_KEY + suffix;
   const resultsKey = RESULTS_KEY + suffix;
   const snapshotsKey = SNAPSHOTS_KEY + suffix;
   function readSnapshots() {
@@ -144,17 +154,29 @@ export function createRulesetsStore(userId?: string) {
   const setup = reconcile(rulesets, selection);
   const active = rulesets.find(r => r.id === (selection?.activeRulesetId ?? setup.rulesetId)) ?? rulesets[0];
 
+  const mode = read(modeKey) === 'full_skirmish' ? 'full_skirmish' : 'mechanic_test';
+  const draft = restoreSkirmish(active, read(skirmishKey));
+  function persist({ skirmishSetup, clearedRoles }: SkirmishDraft) {
+    return write(skirmishKey, { ...skirmishSetup, clearedRoles });
+  }
+
   return createStore<RulesetsState>((set, get) => {
-    function commit(next: Snapshot, deletedName?: string) {
-      const { rulesets, active, setup, storageOk } = get();
+    function commit(next: Snapshot & Partial<SkirmishDraft>, deletedName?: string) {
+      const { rulesets, active, setup, storageOk, skirmishSetup, clearedRoles } = get();
       // With no queued steps, the rail follows the drawer's current ruleset.
       if (!next.setup.sequence.length && next.setup.rulesetId !== next.active.id) {
         next = { ...next, setup: reconcile(next.rulesets, { ...next.setup, rulesetId: next.active.id }) };
       }
-      const deleted = deletedName ? { name: deletedName, before: { rulesets, active, setup } } : undefined;
+      const deleted = deletedName ? { name: deletedName, before: { rulesets, active, setup, skirmishSetup, clearedRoles } } : undefined;
       const rulesOk = (rulesets === next.rulesets && storageOk) || write(rulesKey, next.rulesets);
       const setupOk = write(setupKey, { ...next.setup, activeRulesetId: next.active.id });
-      set({ ...next, deleted, storageOk: rulesOk && setupOk });
+      const draft = {
+        skirmishSetup: next.skirmishSetup ?? (active === next.active ? skirmishSetup
+          : reconcileSkirmish(next.active, skirmishSetup, clearedRoles)),
+        clearedRoles: next.clearedRoles ?? clearedRoles,
+      };
+      const draftOk = skirmishSetup === draft.skirmishSetup || persist(draft);
+      set({ ...next, ...draft, deleted, storageOk: rulesOk && setupOk && draftOk });
     }
     function update(patch: Partial<Pick<Ruleset, 'name' | 'mechanics' | 'units' | 'winConditions' | 'winConditionsInitialized'>>, deletedName?: string) {
       const { rulesets, active, setup } = get();
@@ -163,7 +185,29 @@ export function createRulesetsStore(userId?: string) {
       commit({ rulesets: next, active: updated, setup: reconcile(next, setup) }, deletedName);
     }
     return {
-      rulesets, active, setup, storageOk, last, partial, resultSaved: true,
+      rulesets, active, setup, mode, ...draft, storageOk: persist(draft) && storageOk, last, partial, resultSaved: true,
+      setMode(mode) {
+        set({ mode, storageOk: write(modeKey, mode) && get().storageOk });
+      },
+      updateSkirmishSetup(patch) {
+        const { skirmishSetup, active, clearedRoles, storageOk } = get();
+        const roles = patch.roleBindings;
+        const cleared = roles ? (Object.keys(roles) as (keyof RoleBindings)[]).filter(role =>
+          roles[role] === null && (clearedRoles.includes(role) || skirmishSetup.roleBindings[role] !== null)) : clearedRoles;
+        const next = { ...skirmishSetup, ...patch };
+        const draft = { clearedRoles: cleared, skirmishSetup: roles || patch.teams || patch.objectives
+          ? reconcileSkirmish(active, next, cleared) : next };
+        set({ ...draft, storageOk: persist(draft) && storageOk });
+      },
+      syncSkirmishBoard(board) {
+        const { active, skirmishSetup, setup, updateSkirmishSetup } = get();
+        updateSkirmishSetup({ boardRef: setup.boardRef,
+          objectives: boardRules(board, activePreset(active, skirmishSetup), skirmishSetup.objectives) });
+      },
+      applyWinConditionPreset(id, board) {
+        const preset = get().active.winConditions.find(p => p.id === id);
+        if (preset) get().updateSkirmishSetup(presetPatch(preset, board));
+      },
       snapshotCount: readSnapshots().length,
       saveSnapshot(result) {
         const snapshots = [...readSnapshots(), { ...result, savedAt: new Date().toISOString() }];
@@ -240,6 +284,7 @@ export function createRulesetsStore(userId?: string) {
         const { active, rulesets, setup } = get();
         const mechanic = active.mechanics.find(m => m.id === id);
         if (!mechanic) return;
+        get().setMode('mechanic_test');
         const sequence = setup.rulesetId === active.id ? [...setup.sequence] : [];
         sequence.push({ mechanicId: id, activeModifierIds: mechanic.modifiers.map(m => m.id), onPass: 'stop' });
         commit({ active, rulesets, setup: reconcile(rulesets, { ...setup, rulesetId: active.id, sequence,

@@ -52,16 +52,26 @@ function HeatmapOverlay({ board, map }: { board: Board; map: Heatmap }) {
   </mesh>;
 }
 
-export default function SimulationBoard({ board, units, map, children }: {
+export interface MarkerControls {
+  onMarker?: (id: string, opener: HTMLButtonElement) => void;
+  selectedMarker?: string;
+}
+
+export default function SimulationBoard({ board, units, map, children, onMarker, selectedMarker }: MarkerControls & {
   board: Board; units: ReplayUnit[]; map?: Heatmap; children?: ReactNode;
 }) {
+  const symbols = useMemo(() => new Map(markerTokens(board).map(t => [t.id, t.symbol])), [board]);
   const preview = useMemo(() => {
-    const symbols = new Map(markerTokens(board).map(token => [token.id, token.symbol]));
-    return { ...board, markers: board.markers.map(m => symbols.has(m.id) ? { ...m, symbol: symbols.get(m.id) } : m) };
-  }, [board]);
+    return { ...board, markers: board.markers.map(m => symbols.has(m.id) ? { ...m, symbol: onMarker ? undefined : symbols.get(m.id) } : m) };
+  }, [board, symbols, onMarker]);
   return <CanvasBoundary><BoardScene previewBoard={preview} readOnly>
     {children}
     {map && <HeatmapOverlay board={preview} map={map}/>}
+    {onMarker && board.markers.filter(m => symbols.has(m.id)).map(m =>
+      <Html key={'marker-' + m.id} position={[m.x + m.w / 2, (m.elevation ?? 0) + 1.13, m.y + m.d / 2]} center zIndexRange={[6, 5]}>
+        <button className="sk-marker" data-selected={selectedMarker === m.id} aria-pressed={selectedMarker === m.id}
+          onClick={e => onMarker(m.id, e.currentTarget)}>{symbols.get(m.id)}</button>
+      </Html>)}
     {units.filter(u => u.alive).map(u =>
       <Html key={u.id} position={[u.x, .3, u.y]} center zIndexRange={[4, 3]} style={{ pointerEvents: 'none' }}>
         <div className="sim-position" data-team={u.team}>
