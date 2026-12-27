@@ -1,8 +1,10 @@
 import { createStore } from 'zustand';
 import { uid } from '../domain/model';
+import type { WinConditionPreset } from '../simulation/simulateV2/skirmishTypes';
 import type { Mechanic, Ruleset, SequenceSetup, SimulationResult, SimulationRunResult, TestSequenceStep, UnitTemplate } from '../simulation/simulateV2/types';
 import { activeSteps, restoreSpread } from '../simulation/simulateV2/variants';
-import { validBoardRef, validResult, validMechanic, validRulesets, validUnit } from '../simulation/simulateV2/validate';
+import { validBoardRef, validResult, validMechanic, validRulesets, validUnit, validWinCondition } from '../simulation/simulateV2/validate';
+import { starterWinConditions } from '../simulation/simulateV2/winConditions';
 
 export const RULESETS_KEY = 'bgb.simulate.rulesets.v1';
 export const SNAPSHOTS_KEY = 'bgb.simulate.snapshots.v1';
@@ -28,7 +30,7 @@ function write(key: string, value: unknown) {
 
 function newRuleset(name: string): Ruleset {
   return {
-    id: uid(), name, updatedAt: new Date().toISOString(), mechanics: [], winConditions: [],
+    id: uid(), name, updatedAt: new Date().toISOString(), mechanics: [], winConditions: starterWinConditions(),
     units: [
       { id: uid(), name: 'Rifleman', team: 'A', count: 3, moveInches: 6, rangeInches: 18, hp: 3 },
       { id: uid(), name: 'Breacher', team: 'B', count: 3, moveInches: 6, rangeInches: 12, hp: 3 },
@@ -106,6 +108,9 @@ interface RulesetsState extends Snapshot {
   deleteMechanic(id: string): void;
   saveUnit(unit: UnitTemplate): void;
   deleteUnit(id: string): void;
+  saveWinCondition(preset: WinConditionPreset): void;
+  deleteWinCondition(id: string): void;
+  duplicateWinCondition(id: string): WinConditionPreset | undefined;
   testMechanic(id: string): void;
   undoDelete(): void;
   dismissUndo(): void;
@@ -130,7 +135,10 @@ export function createRulesetsStore(userId?: string) {
   const last = validResult(results?.last) ? results.last : null;
   const partial = validResult(results?.partial) && results.partial.partial ? results.partial : null;
   const saved = read(rulesKey);
-  const rulesets = validRulesets(saved) ? saved : [starter()];
+  const loaded = validRulesets(saved) ? saved : [starter()];
+  // An explicitly emptied Phase 2 list must stay empty across reloads.
+  const legacy = (r: Ruleset) => !r.winConditions.length && !r.winConditionsInitialized;
+  const rulesets = loaded.some(legacy) ? loaded.map(r => legacy(r) ? { ...r, winConditions: starterWinConditions() } : r) : loaded;
   const storageOk = rulesets === saved || write(rulesKey, rulesets);
   const selection = read(setupKey) as (SequenceSetup & { activeRulesetId?: string }) | null;
   const setup = reconcile(rulesets, selection);
@@ -148,7 +156,7 @@ export function createRulesetsStore(userId?: string) {
       const setupOk = write(setupKey, { ...next.setup, activeRulesetId: next.active.id });
       set({ ...next, deleted, storageOk: rulesOk && setupOk });
     }
-    function update(patch: Partial<Pick<Ruleset, 'name' | 'mechanics' | 'units'>>, deletedName?: string) {
+    function update(patch: Partial<Pick<Ruleset, 'name' | 'mechanics' | 'units' | 'winConditions' | 'winConditionsInitialized'>>, deletedName?: string) {
       const { rulesets, active, setup } = get();
       const updated = { ...active, ...patch, updatedAt: new Date().toISOString() };
       const next = upsert(rulesets, updated);
@@ -211,6 +219,22 @@ export function createRulesetsStore(userId?: string) {
         const { units } = get().active;
         const removed = units.find(u => u.id === id);
         if (removed) update({ units: units.filter(u => u !== removed) }, removed.name);
+      },
+      saveWinCondition(preset) {
+        if (!validWinCondition(preset)) return;
+        update({ winConditions: upsert(get().active.winConditions, { ...structuredClone(preset), name: preset.name.trim() }) });
+      },
+      deleteWinCondition(id) {
+        const { winConditions } = get().active;
+        const removed = winConditions.find(p => p.id === id);
+        if (removed) update({ winConditions: winConditions.filter(p => p !== removed), winConditionsInitialized: true }, removed.name);
+      },
+      duplicateWinCondition(id) {
+        const preset = get().active.winConditions.find(p => p.id === id);
+        if (!preset) return;
+        const copy = { ...structuredClone(preset), id: uid(), name: preset.name + ' (copy)' };
+        get().saveWinCondition(copy);
+        return copy;
       },
       testMechanic(id) {
         const { active, rulesets, setup } = get();

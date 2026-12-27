@@ -4,6 +4,7 @@ import { tabListKeys } from '../components';
 import { Dialog, loopFocus } from '../components/Dialog';
 import MechanicBuilder from './MechanicBuilder';
 import { useRulesets, useRulesetsDrawer, useRulesetsStore } from './RulesetsProvider';
+import WinConditionsTab from './WinConditionsTab';
 import UnitsGearTab from './UnitsGearTab';
 
 const tabs = ['Mechanics', 'Units & Gear', 'Win Conditions'];
@@ -15,12 +16,12 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
   const { request } = useRulesetsDrawer();
   useLayoutEffect(() => {
     if (!request) return;
-    setTab(request.destination === 'units' ? 1 : 0);
+    setTab(request.destination === 'units' ? 1 : request.destination === 'win_conditions' ? 2 : 0);
   }, [request]);
   const [naming, setNaming] = useState<'New' | 'Rename'>();
   const [confirmation, setConfirmation] = useState<{ name: string; remove: () => void }>();
   const confirmDelete = (name: string, remove: () => void) => setConfirmation({ name, remove });
-  const counts = [active.mechanics.length, active.units.reduce((sum, unit) => sum + unit.count, 0), 0];
+  const counts = [active.mechanics.length, active.units.reduce((sum, unit) => sum + unit.count, 0), active.winConditions.length];
   return <div className="sim-drawer-body">
     <div className="sim-row sim-selector">
       <select aria-label="Active ruleset" title={active.name} value={active.id} onChange={e => state.switchRuleset(e.target.value)}>
@@ -39,11 +40,10 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
     {!storageOk && <p role="alert">⚠ Browser storage unavailable. Changes will only last until reload.</p>}
     <div key={active.id}>
       {tabs.map((label, i) => <div key={label} role="tabpanel" id={'rules-panel-' + i}
-        aria-labelledby={'rules-tab-' + i} hidden={tab !== i} tabIndex={i === 2 ? 0 : undefined}>
+        aria-labelledby={'rules-tab-' + i} hidden={tab !== i}>
         {i === 0 ? <MechanicBuilder key={request?.destination === 'new' ? request.key : 'edit'}
           startNew={request?.destination === 'new' && request.rulesetId === active.id} confirmDelete={confirmDelete} onTest={id => { state.testMechanic(id); onTest(); }}/>
-          : i === 1 ? <UnitsGearTab/> :
-            <section className="sim-card"><h3>Phase 2</h3><p>Win Conditions will be available with Full Skirmish.</p></section>}
+          : i === 1 ? <UnitsGearTab/> : <WinConditionsTab/>}
       </div>)}
     </div>
     {deleted && <div role="status" className="sim-row sim-undo">

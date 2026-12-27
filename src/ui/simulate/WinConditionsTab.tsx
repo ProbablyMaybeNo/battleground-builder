@@ -1,0 +1,112 @@
+import { ArrowDown, ArrowUp, Copy, Trash2 } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { uid } from '../../domain/model';
+import type { MarkerDefaults, WinConditionPreset } from '../../simulation/simulateV2/skirmishTypes';
+import { starterWinConditions } from '../../simulation/simulateV2/winConditions';
+import NumberField from './NumberField';
+import { useRulesets } from './RulesetsProvider';
+
+const activation = { alternating: 'Alternating', igougo: 'IGOUGO', initiative: 'Initiative Roll' };
+const budget = { move_plus_action: 'Move + Action', two_ap: '2 AP', one_action: '1 Action' };
+const triggers = { hold_uncontested: 'Hold uncontested', outnumber: 'Outnumber', interact: 'Interact', first_touch: 'First touch' };
+const ties = { surviving_units: 'Surviving units', surviving_hp: 'Surviving HP', total_damage: 'Total damage', draw: 'Draw' };
+const toggles = {
+  allowDuplicateActions: 'Duplicate actions', meleeLocksMovement: 'Melee locks movement', wipeoutEndsMatch: 'Wipeout ends match',
+};
+
+function choices(labels: Record<string, string>) {
+  return Object.entries(labels).map(([value, label]) => <option key={value} value={value}>{label}</option>);
+}
+
+function MarkerFields({ label, rule, change }: {
+  label: string; rule: MarkerDefaults; change: (rule: MarkerDefaults) => void;
+}) {
+  return <section className="sim-card" aria-label={'Default ' + label}>
+    <h4>Default {label}</h4>
+    <div className="sim-fields">
+      <label>Trigger<select aria-label={label + ' trigger'} value={rule.trigger}
+        onChange={e => change({ ...rule, trigger: e.target.value as MarkerDefaults['trigger'] })}>{choices(triggers)}</select></label>
+      <NumberField label={label + ' VP'} min={0} value={rule.vp} onChange={vp => change({ ...rule, vp })}/>
+      <label>Timing<select aria-label={label + ' timing'} value={rule.timing}
+        onChange={e => change({ ...rule, timing: e.target.value as MarkerDefaults['timing'] })}>
+        <option value="each_round">Each round</option><option value="once">Once</option>
+      </select></label>
+      <NumberField label={label + ' range (inches)'} min={0} step="any" value={rule.rangeInches}
+        onChange={rangeInches => change({ ...rule, rangeInches })}/>
+    </div>
+  </section>;
+}
+
+export default function WinConditionsTab() {
+  const { active: { winConditions }, saveWinCondition, deleteWinCondition, duplicateWinCondition } = useRulesets();
+  const [draft, set] = useState<WinConditionPreset>();
+  const create = useRef<HTMLButtonElement>(null);
+  function close() {
+    set(undefined);
+    requestAnimationFrame(() => create.current?.focus());
+  }
+  if (!draft) return <>
+    <h3>Full Skirmish presets · Phase 2</h3>
+    <button ref={create} className="sim-action sim-new" onClick={() => set({ ...starterWinConditions()[0], name: '', id: uid() })}>
+      + New Preset
+    </button>
+    {winConditions.map(p => <section key={p.id} className="sim-card" aria-label={p.name}>
+      <div className="sim-row">
+        <div className="sim-description">
+          <strong title={p.name}>{p.name}</strong>
+          <small>{activation[p.activation]} · {p.rounds} {p.rounds === 1 ? 'round' : 'rounds'}</small>
+        </div>
+        <button aria-label={'Edit ' + p.name} onClick={() => set(p)}>Edit</button>
+        <button aria-label={'Duplicate ' + p.name} onClick={() => set(duplicateWinCondition(p.id))}><Copy size={16}/></button>
+        <button aria-label={'Delete ' + p.name} onClick={() => {
+          deleteWinCondition(p.id);
+          create.current?.focus();
+        }}><Trash2 size={16}/></button>
+      </div>
+      <p>{budget[p.actionBudget]} · {p.killVp} VP per kill{p.wipeoutEndsMatch && ' · Wipeout ends match'}</p>
+    </section>)}
+    {!winConditions.length && <p>Create a preset to define how teams score and win.</p>}
+  </>;
+  const { tieBreakers } = draft;
+  function reorder(index: number, direction: number) {
+    const next = [...tieBreakers];
+    const dest = index + direction;
+    [next[index], next[dest]] = [next[dest], next[index]];
+    set({ ...draft!, tieBreakers: next });
+  }
+  return <form aria-label="Win condition preset" onSubmit={e => {
+    e.preventDefault();
+    saveWinCondition(draft);
+    close();
+  }}>
+    <h3>Full Skirmish preset</h3>
+    <label>Preset name<input autoFocus required pattern=".*\S.*" value={draft.name} onChange={e => set({ ...draft, name: e.target.value })}/></label>
+    <div className="sim-fields">
+      <label>Activation<select value={draft.activation}
+        onChange={e => set({ ...draft, activation: e.target.value as WinConditionPreset['activation'] })}>{choices(activation)}</select></label>
+      <NumberField label="Rounds" min={1} max={12} value={draft.rounds} onChange={rounds => set({ ...draft, rounds })}/>
+      <label>Action budget<select value={draft.actionBudget}
+        onChange={e => set({ ...draft, actionBudget: e.target.value as WinConditionPreset['actionBudget'] })}>{choices(budget)}</select></label>
+      <NumberField label="Kill VP" min={0} max={10} value={draft.killVp} onChange={killVp => set({ ...draft, killVp })}/>
+    </div>
+    {(Object.keys(toggles) as (keyof typeof toggles)[]).map(key =>
+      <button key={key} type="button" className="sim-core" aria-pressed={draft[key]}
+        onClick={() => set({ ...draft, [key]: !draft[key] })}>{toggles[key]}</button>)}
+    <section className="sim-card" aria-label="Tie-breaker order">
+      <h4>Tie-breaker order</h4>
+      <p>Check in order until a winner is found or Draw is reached.</p>
+      {tieBreakers.map((tie, i) => <div className="sim-row" key={tie}>
+        <div className="sim-description">{i + 1}. {ties[tie]}</div>
+        <button type="button" disabled={!i} aria-label={'Move ' + ties[tie] + ' up'} onClick={() => reorder(i, -1)}><ArrowUp size={16}/></button>
+        <button type="button" disabled={i === tieBreakers.length - 1} aria-label={'Move ' + ties[tie] + ' down'} onClick={() => reorder(i, 1)}><ArrowDown size={16}/></button>
+      </div>)}
+    </section>
+    <p>Set VP to 0 to disable scoring for a marker type.</p>
+    <MarkerFields label="Objective" rule={draft.defaultObjective} change={defaultObjective => set({ ...draft, defaultObjective })}/>
+    <MarkerFields label="Terminal" rule={draft.defaultTerminal} change={defaultTerminal => set({ ...draft, defaultTerminal })}/>
+    <div className="sim-row">
+      <button type="button" onClick={close}>Cancel</button>
+      <button className="sim-primary">Save preset</button>
+    </div>
+  </form>;
+}

@@ -88,7 +88,7 @@ const Preview = memo(function Preview({ selected, units }: { selected?: SavedBoa
 function Workspace() {
   const { entries, loading, error } = useBoards();
   const { setup, updateSetup, rulesets, saveResult, last, partial } = useRulesets();
-  const result = partial ?? last;
+  const result = partial && !partial.skirmish ? partial : last?.skirmish ? null : last;
   const focusCompare = useRef(false);
   const workspace = useRef<HTMLDivElement>(null);
   const { setRunning, boardSlot } = useRulesetsDrawer();
@@ -233,7 +233,7 @@ function Workspace() {
         </aside>
         <Preview selected={selected} units={deployment.units}/>
       </div>
-      <RunBar {...{ hint, progress, run, cancel, failure }} partial={partial?.partial}/>
+      <RunBar {...{ hint, progress, run, cancel, failure }} partial={partial?.skirmish ? undefined : partial?.partial}/>
     </>}
   </div>;
 }
