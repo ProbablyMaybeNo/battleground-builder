@@ -1,9 +1,9 @@
 import { createStore } from 'zustand';
 import { uid, type Board } from '../domain/model';
 import type { RoleBindings, SkirmishSetup, WinConditionPreset } from '../simulation/simulateV2/skirmishTypes';
-import type { Mechanic, Ruleset, SequenceSetup, SimulationResult, SimulationRunResult, TestSequenceStep, UnitTemplate } from '../simulation/simulateV2/types';
+import type { Mechanic, ReportSnapshot, Ruleset, SequenceSetup, SimulationResult, SimulationRunResult, TestSequenceStep, UnitTemplate } from '../simulation/simulateV2/types';
 import { activeSteps, restoreSpread } from '../simulation/simulateV2/variants';
-import { validBoardRef, validResult, validMechanic, validRulesets, validUnit, validWinCondition } from '../simulation/simulateV2/validate';
+import { validBoardRef, validResult, validSnapshot, validMechanic, validRulesets, validUnit, validWinCondition } from '../simulation/simulateV2/validate';
 import { starterWinConditions } from '../simulation/simulateV2/winConditions';
 import { activePreset, boardRules, presetPatch, reconcileSkirmish, restoreSkirmish, type SkirmishDraft } from './skirmishSetup';
 
@@ -104,6 +104,8 @@ interface RulesetsState extends Snapshot, SkirmishDraft {
   last: SimulationRunResult | null;
   partial: SimulationRunResult | null;
   snapshotCount: number;
+  snapshots: ReportSnapshot[];
+  deleteSnapshot(key: string): boolean;
   saveSnapshot(result: SimulationRunResult): boolean;
   resultSaved: boolean;
   saveResult(result: SimulationResult): void;
@@ -130,6 +132,10 @@ function upsert<T extends { id: string }>(items: T[], value: T) {
     ? items.map(item => item.id === value.id ? value : item) : [...items, value];
 }
 
+export function snapshotKey(snapshot: ReportSnapshot) {
+  return snapshot.snapshotId ?? snapshot.id + '/' + snapshot.savedAt;
+}
+
 // Guests use the browser profile. Signed-in users get separate local copies, including backups.
 export function createRulesetsStore(userId?: string) {
   const suffix = userId ? '.' + userId : '';
@@ -139,8 +145,9 @@ export function createRulesetsStore(userId?: string) {
   const snapshotsKey = SNAPSHOTS_KEY + suffix;
   function readSnapshots() {
     const saved = read(snapshotsKey);
-    return Array.isArray(saved) ? saved.filter(validResult) : [];
+    return Array.isArray(saved) ? saved.filter(validSnapshot) : [];
   }
+  const snapshots = readSnapshots();
   const results = read(resultsKey) as { last?: unknown; partial?: unknown; snapshots?: unknown[] } | null;
   const last = validResult(results?.last) ? results.last : null;
   const partial = validResult(results?.partial) && results.partial.partial ? results.partial : null;
@@ -161,6 +168,11 @@ export function createRulesetsStore(userId?: string) {
   }
 
   return createStore<RulesetsState>((set, get) => {
+    function writeSnapshots(snapshots: ReportSnapshot[]) {
+      if (!write(snapshotsKey, snapshots)) return false;
+      set({ snapshots, snapshotCount: snapshots.length });
+      return true;
+    }
     function commit(next: Snapshot & Partial<SkirmishDraft>, deletedName?: string) {
       const { rulesets, active, setup, storageOk, skirmishSetup, clearedRoles } = get();
       // With no queued steps, the rail follows the drawer's current ruleset.
@@ -208,12 +220,19 @@ export function createRulesetsStore(userId?: string) {
         const preset = get().active.winConditions.find(p => p.id === id);
         if (preset) get().updateSkirmishSetup(presetPatch(preset, board));
       },
-      snapshotCount: readSnapshots().length,
+      snapshots, snapshotCount: snapshots.length,
       saveSnapshot(result) {
-        const snapshots = [...readSnapshots(), { ...result, savedAt: new Date().toISOString() }];
-        if (!write(snapshotsKey, snapshots)) return false;
-        set({ snapshotCount: snapshots.length });
-        return true;
+        const snapshot = { ...result, savedAt: new Date().toISOString(), ...(result.skirmish && {
+          snapshotId: uid(), snapshotName: result.board.name + ' · ' + result.skirmish.matches + ' matches',
+        }) };
+        return writeSnapshots([...readSnapshots(), snapshot]);
+      },
+      deleteSnapshot(key) {
+        const current = readSnapshots();
+        const index = current.findIndex(snapshot => snapshotKey(snapshot) === key);
+        if (index < 0) return false;
+        current.splice(index, 1);
+        return writeSnapshots(current);
       },
       saveResult(result) {
         const run = { ...result, id: uid(), completedAt: new Date().toISOString() };

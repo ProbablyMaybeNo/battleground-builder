@@ -10,7 +10,8 @@ import SkirmishRoleBindings from './SkirmishRoleBindings';
 import SkirmishMatchup, { TeamRoster } from './SkirmishMatchup';
 import SkirmishMatchRules, { ObjectiveRules, TurnActions, WinFairness } from './SkirmishMatchRules';
 import SubDrawer, { type DrawerRequest } from './SubDrawer';
-import SkirmishReport from './SkirmishReport';
+import SkirmishReport, { SkirmishSnapshots } from './SkirmishReport';
+import { snapshotKey } from '../../state/simulateRulesets';
 import { goToWorkspace } from '../shell/navigate';
 import { useRulesets, useRulesetsDrawer, useRulesetsStore } from './RulesetsProvider';
 import { Line } from '@react-three/drei';
@@ -95,8 +96,10 @@ const Preview = memo(function Preview({ selected, units, ...markers }: { selecte
 function Workspace() {
   const { entries, loading, error } = useBoards();
   const { setup, updateSetup, rulesets, active, saveResult, last, partial, mode, setMode,
-    skirmishSetup, syncSkirmishBoard } = useRulesets();
-  const result = partial ?? last;
+    skirmishSetup, syncSkirmishBoard, snapshots } = useRulesets();
+  const [snapshotId, setSnapshotId] = useState<string>();
+  const snapshot = snapshots.find(s => s.skirmish && snapshotKey(s) === snapshotId);
+  const result = snapshot ?? partial ?? last;
   const focusCompare = useRef(false);
   const workspace = useRef<HTMLDivElement>(null);
   const { setRunning, boardSlot } = useRulesetsDrawer();
@@ -140,6 +143,7 @@ function Workspace() {
     function follow() {
       controller.current?.abort();
       setFailure('');
+      setSnapshotId(undefined);
       setView(parseSimulateView(location.hash));
     }
     window.addEventListener('hashchange', follow);
@@ -211,8 +215,12 @@ function Workspace() {
         ? await runSkirmish({ board: selected.board, setup: { ...skirmishSetup, boardRef }, ruleset: active, ...options })
         : await runSimulation({ board: selected.board, setup: { ...setup, boardRef },
           mechanics: rulesets.find(r => r.id === setup.rulesetId)!.mechanics, seed: 42 }, options);
-      if (abort.signal.reason === 'cancel' && result.partial) saveResult(result);
+      if (abort.signal.reason === 'cancel' && result.partial) {
+        setSnapshotId(undefined);
+        saveResult(result);
+      }
       abort.signal.throwIfAborted();
+      setSnapshotId(undefined);
       saveResult(result);
       setStatus(`Simulation complete. ${total} ${skirmish ? 'matches' : 'runs'}.`);
       location.hash = 'simulate/report';
@@ -232,6 +240,11 @@ function Workspace() {
 
   const teamIndex = request?.id === 'team-a' ? 0 : 1;
   const cancel = () => controller.current?.abort('cancel');
+  function loadSnapshot(key?: string) {
+    setFailure('');
+    setSnapshotId(key);
+  }
+  const savedReports = <SkirmishSnapshots current={snapshotId} load={loadSnapshot} busy={!!progress}/>;
   const dropdown = selected && <BoardDropdown entries={entries} selected={selected}
     onSelect={({ id, source }) => {
       setRequest(undefined);
@@ -250,12 +263,15 @@ function Workspace() {
     <div className="sim-live" aria-live="polite" aria-atomic="true">{status}</div>
     {view === 'report' ? result
       ? result.skirmish
-        ? <SkirmishReport summary={result.skirmish} partial={result.partial} board={result.board.name}
-          {...{ progress, hint, failure, edit, run, cancel }}/>
-        : <BalanceReport key={result.id} {...{ result, entries, progress, hint, failure, edit, run, cancel }}/>
+        ? <SkirmishReport key={snapshot ? snapshotId : result.id} closeSnapshot={snapshot ? () => loadSnapshot() : undefined}
+          {...{ result, entries, progress, hint, failure, edit, run, cancel }}>{savedReports}</SkirmishReport>
+        : <BalanceReport key={result.id} {...{ result, entries, progress, hint, failure, edit, run, cancel }}>
+          {savedReports}
+        </BalanceReport>
       : <section className="report-empty">
         <h1>Balance Report</h1><p>Run a {skirmish ? 'Full Skirmish' : 'Mechanic Test'} to see the results here.</p>
         <button onClick={() => edit()}>Open Setup</button>
+        {savedReports}
       </section>
       : <>
       <div className="sim-setup-content">

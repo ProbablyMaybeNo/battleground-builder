@@ -1,5 +1,5 @@
 import type { MarkerDefaults, SkirmishSetup, SkirmishSummary, WinConditionPreset } from './skirmishTypes';
-import type { Heatmap, ReplayFrame } from './types';
+import type { Heatmap, ReplayFrame, ReportSnapshot } from './types';
 import { diceTypes, letters, rollModes, type BoardRef, type SimulationRunResult, type BoardTrigger, type Mechanic, type Modifier, type Ruleset, type UnitTemplate } from './types';
 
 const text = (value: unknown) => typeof value === 'string' && value.trim().length > 0;
@@ -188,4 +188,12 @@ function validSummary(v: SkirmishSummary, setup: SkirmishSetup) {
     && v.samples.every(sample => validSample(sample) && nonnegative(sample.index) && sample.index < v.matches
       && sample.turns === v.records[sample.index].roundsPlayed
       && sample.winner === v.records[sample.index].winner && sample.swappedSides === v.records[sample.index].swappedSides);
+}
+
+// Earlier snapshots are flat runs with only a savedAt timestamp.
+export function validSnapshot(value: unknown): value is ReportSnapshot {
+  if (!validResult(value)) return false;
+  const { savedAt, snapshotId, snapshotName } = value as ReportSnapshot;
+  return (savedAt === undefined || (text(savedAt) && Number.isFinite(Date.parse(savedAt))))
+    && (snapshotId === undefined || text(snapshotId)) && (snapshotName === undefined || text(snapshotName));
 }

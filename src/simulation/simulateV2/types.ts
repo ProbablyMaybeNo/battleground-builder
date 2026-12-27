@@ -140,3 +140,5 @@ export interface SkirmishResult extends ResultBase {
 export type SimulationResult = MechanicTestResult | SkirmishResult;
 export type SimulationRunResult = SimulationResult & { id: string; completedAt: string };
 export type MechanicTestRun = SimulationRunResult & MechanicTestResult;
+export type SkirmishRun = SimulationRunResult & SkirmishResult;
+export type ReportSnapshot = SimulationRunResult & { savedAt?: string; snapshotId?: string; snapshotName?: string };

@@ -148,12 +148,6 @@
   background: var(--sim-color-accent);
   box-shadow: 0 0 0 2px var(--well), 0 0 0 4px var(--sim-color-accent);
 }
-.sk-report { justify-self: center; max-width: 100%; overflow-wrap: anywhere; }
-.sk-scores { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-block: 18px; }
-.sk-scores div { padding: 16px; background: var(--raised); border-radius: var(--curve); }
-.sk-scores strong { display: block; color: var(--label, var(--text)); font: 700 16px/1.6 var(--mono); }
-.sk-report button { margin-inline: 4px; }
-.sim-workspace .sk-report button.primary:enabled { background: var(--sim-color-accent); color: var(--sim-color-text-on-accent); }
 @media (min-width: 1024px) {
   .sk-roles { --control: 28px; }
   .sk-roles label { margin-top: 3px; }
