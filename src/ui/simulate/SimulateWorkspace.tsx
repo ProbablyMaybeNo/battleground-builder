@@ -100,7 +100,7 @@ function Workspace() {
   const [snapshotId, setSnapshotId] = useState<string>();
   const snapshot = snapshots.find(s => s.skirmish && snapshotKey(s) === snapshotId);
   const result = snapshot ?? partial ?? last;
-  const focusCompare = useRef(false);
+  const setupFocus = useRef<'compare' | 'title' | undefined>(undefined);
   const workspace = useRef<HTMLDivElement>(null);
   const { setRunning, boardSlot } = useRulesetsDrawer();
   const [view, setView] = useState(() => parseSimulateView(location.hash));
@@ -165,17 +165,18 @@ function Workspace() {
   }, [selected, loading, syncSkirmishBoard]);
 
   useEffect(() => {
-    if (view === 'setup' && focusCompare.current) {
-      focusCompare.current = false;
-      const section = workspace.current?.querySelector<HTMLElement>('.sim-compare');
+    if (view === 'setup' && setupFocus.current) {
+      const compare = setupFocus.current === 'compare';
+      setupFocus.current = undefined;
+      const section = workspace.current?.querySelector<HTMLElement>(compare ? '.sim-compare' : '#sim-title');
       section?.focus();
-      section?.scrollIntoView({ block: 'center' });
+      if (compare) section?.scrollIntoView({ block: 'center' });
     }
   }, [view]);
 
   function edit(compare = false) {
     if (view === 'report' && result) setMode(result.setup.mode);
-    focusCompare.current = compare;
+    setupFocus.current = compare ? 'compare' : skirmish && view === 'report' ? 'title' : undefined;
     location.hash = 'simulate';
   }
 
@@ -245,6 +246,10 @@ function Workspace() {
     setSnapshotId(key);
   }
   const savedReports = <SkirmishSnapshots current={snapshotId} load={loadSnapshot} busy={!!progress}/>;
+  // On mobile the board is above the rail. Tab through its markers before the setup fields.
+  const previewFirst = skirmish && !!boardSlot;
+  const preview = <Preview key="preview" selected={selected} units={deployment.units} onMarker={skirmish && !progress ? openMarker : undefined}
+    selectedMarker={request?.id === 'objectives' ? marker : undefined}/>;
   const dropdown = selected && <BoardDropdown entries={entries} selected={selected}
     onSelect={({ id, source }) => {
       setRequest(undefined);
@@ -275,9 +280,10 @@ function Workspace() {
       </section>
       : <>
       <div className="sim-setup-content">
+        {previewFirst && preview}
         <aside className="sim-rail" aria-labelledby="sim-title">
           <fieldset disabled={!!progress}>
-            <header><h1 id="sim-title">Simulation setup</h1><span>Step 1–5</span></header>
+            <header><h1 id="sim-title" tabIndex={skirmish ? -1 : undefined}>Simulation setup</h1><span>Step 1–5</span></header>
             {(!boardSlot || !selected || error) && <section>
               <h2>1 · Board</h2>
               {selected ? !boardSlot && dropdown :
@@ -302,15 +308,14 @@ function Workspace() {
             </> : <><TestSequence/><CompareVariants/><TestUnits/></>}
           </fieldset>
         </aside>
-        {skirmish && request && <SubDrawer key={active.id + request.id} request={request} close={closeDrawer}>
+        {skirmish && request && <SubDrawer key={active.id + request.id} request={request} mobile={!!boardSlot} close={closeDrawer}>
           {(request.id === 'team-a' || request.id === 'team-b') && <TeamRoster index={teamIndex}
             hasZone={!!selected?.board.markers.filter(m => m.type === 'deployment')[teamIndex]}/>}
           {request.id === 'turn' && <TurnActions/>}
           {request.id === 'objectives' && <ObjectiveRules selected={marker} select={setMarker}/>}
           {request.id === 'win' && <WinFairness board={selected?.board}/>}
         </SubDrawer>}
-        <Preview selected={selected} units={deployment.units} onMarker={skirmish && !progress ? openMarker : undefined}
-          selectedMarker={request?.id === 'objectives' ? marker : undefined}/>
+        {!previewFirst && preview}
       </div>
       <RunBar {...{ hint, progress, run, cancel, failure }} partial={partial?.setup.mode === mode ? partial.partial : undefined}/>
     </>}
