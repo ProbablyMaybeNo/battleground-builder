@@ -1,7 +1,7 @@
 import type { Board } from '../../domain/model';
 import { seededRandom } from './rng';
 import { battlefield, playRun } from './spatial';
-import type { Heatmap, Mechanic, ReplayEvent, SequenceSetup, SimulationResult, VariantResult } from './types';
+import type { Heatmap, Mechanic, ReplayEvent, SequenceSetup, MechanicTestResult, VariantResult } from './types';
 import { activeSteps, override } from './variants';
 
 interface Config { board: Board; setup: SequenceSetup; mechanics: Mechanic[]; seed: number }
@@ -9,7 +9,7 @@ interface Options { signal?: AbortSignal; keepPartial?: boolean; onProgress?: (c
 
 const layers = { move: 'movement', hit: 'hits', kill: 'kills', objective: 'objectives' } as const;
 
-function grids(board: Board) {
+export function grids(board: Board) {
   // At most 32 cells on the longest axis. Store nonzero cells by zero-based grid coordinates.
   const cellInches = Math.ceil(Math.max(board.width, board.depth) / 32);
   const columns = Math.ceil(board.width / cellInches), rows = Math.ceil(board.depth / cellInches);
@@ -66,7 +66,7 @@ function yieldTurn() {
   });
 }
 
-export async function runSimulation({ board, setup, mechanics, seed }: Config, { signal, onProgress, keepPartial }: Options = {}): Promise<SimulationResult> {
+export async function runSimulation({ board, setup, mechanics, seed }: Config, { signal, onProgress, keepPartial }: Options = {}): Promise<MechanicTestResult> {
   signal?.throwIfAborted();
   const base = activeSteps(setup.sequence, mechanics);
   if (!base.length) throw Error('Add a step to the sequence.');

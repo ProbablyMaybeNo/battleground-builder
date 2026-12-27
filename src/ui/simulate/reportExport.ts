@@ -1,7 +1,7 @@
-import type { SimulationRunResult } from '../../simulation/simulateV2/types';
+import type { MechanicTestRun } from '../../simulation/simulateV2/types';
 import { matches, variables } from '../../simulation/simulateV2/variants';
 
-export function comparisonLabel({ setup, mechanics }: SimulationRunResult) {
+export function comparisonLabel({ setup, mechanics }: MechanicTestRun) {
   return setup.spread.enabled ? variables(mechanics).find(o => matches(o, setup.spread.target))?.label : undefined;
 }
 
@@ -12,7 +12,7 @@ function field(value: string | number) {
   return /[",\r\n]/.test(safe) ? '"' + safe.replaceAll('"', '""') + '"' : safe;
 }
 
-export function reportCsv(result: SimulationRunResult) {
+export function reportCsv(result: MechanicTestRun) {
   const { id, completedAt, board, seed, partial, variants } = result;
   const rows: (string | number)[][] = [[
     'run_id', 'completed_at', 'board', 'width_in', 'depth_in', 'seed', 'completed', 'total',
@@ -31,7 +31,7 @@ export function reportCsv(result: SimulationRunResult) {
   return rows.map(row => row.map(field).join(',')).join('\r\n') + '\r\n';
 }
 
-export function downloadReport(result: SimulationRunResult) {
+export function downloadReport(result: MechanicTestRun) {
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([reportCsv(result)], { type: 'text/csv;charset=utf-8' }));
   link.download = 'balance-report-' + result.completedAt.slice(0, 10) + '.csv';

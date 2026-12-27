@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { emptyBoard } from '../../domain/model';
-import type { Heatmap, SimulationRunResult, VariantResult } from '../../simulation/simulateV2/types';
+import type { Heatmap, MechanicTestRun, VariantResult } from '../../simulation/simulateV2/types';
 import type { SavedBoardEntry } from '../../state/simulateBoards';
 import { comparisonLabel, downloadReport } from './reportExport';
 import { useRulesets } from './RulesetsProvider';
@@ -14,7 +14,7 @@ type Layer = Heatmap['layer'];
 const layerIds = Object.keys(layers) as Layer[];
 
 interface Props {
-  result: SimulationRunResult;
+  result: MechanicTestRun;
   entries: SavedBoardEntry[];
   progress?: Progress;
   failure: string;
@@ -25,7 +25,7 @@ interface Props {
 }
 
 export function Spread({ result, inspected, inspect }: {
-  result: SimulationRunResult; inspected: VariantResult; inspect: (v: VariantResult) => void;
+  result: MechanicTestRun; inspected: VariantResult; inspect: (v: VariantResult) => void;
 }) {
   const { variants } = result;
   const comparison = comparisonLabel(result);

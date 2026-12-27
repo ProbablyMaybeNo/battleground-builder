@@ -1,3 +1,5 @@
+import type { SkirmishSetup, SkirmishSummary, WinConditionPreset } from './skirmishTypes';
+
 export const diceTypes = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100'] as const;
 export type DiceType = typeof diceTypes[number];
 export const rollModes = {
@@ -53,7 +55,8 @@ export interface Ruleset {
   name: string;
   mechanics: Mechanic[];
   units: UnitTemplate[];
-  winConditions: [];
+  winConditions: WinConditionPreset[];
+  winConditionsInitialized?: boolean;
   updatedAt: string;
 }
 
@@ -117,13 +120,23 @@ export interface VariantResult {
   heatmap: Heatmap[];
   samples: { index: number; turns: number; frames: ReplayFrame[] }[];
 }
-export interface SimulationResult {
+interface ResultBase {
   partial?: { completed: number; total: number };
   seed: number;
-  setup: SequenceSetup;
   mechanics: Mechanic[];
   board: { name: string; width: number; depth: number };
-  variants: VariantResult[];
   callout: string;
 }
-export interface SimulationRunResult extends SimulationResult { id: string; completedAt: string }
+export interface MechanicTestResult extends ResultBase {
+  setup: SequenceSetup;
+  variants: VariantResult[];
+  skirmish?: never;
+}
+export interface SkirmishResult extends ResultBase {
+  setup: SkirmishSetup;
+  variants: [];
+  skirmish: SkirmishSummary;
+}
+export type SimulationResult = MechanicTestResult | SkirmishResult;
+export type SimulationRunResult = SimulationResult & { id: string; completedAt: string };
+export type MechanicTestRun = SimulationRunResult & MechanicTestResult;
