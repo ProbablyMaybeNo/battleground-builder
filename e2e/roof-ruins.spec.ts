@@ -7,7 +7,7 @@ test('buildings retain a roof while ruins are open-topped and identified in the 
  const ruins=makeStructure(board,'ruins',{x:17,y:4,w:8,d:8});ruins.name='Open ruins';
  board.structures.push(building,ruins);
  await page.goto('/');
- await page.getByRole('button',{name:'Toggle Board panel'}).click();
+ await page.getByRole('button',{name:'Toggle Canvas panel'}).click();
  await page.getByLabel('Import board file').setInputFiles({name:'roofs.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(board))});
  await page.getByRole('button',{name:'Toggle Structures panel'}).click();
  await page.getByRole('button',{name:/On board/}).click();

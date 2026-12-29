@@ -4,6 +4,7 @@ import { uid } from '../../domain/model';
 import type { MarkerDefaults, WinConditionPreset } from '../../simulation/simulateV2/skirmishTypes';
 import { starterWinConditions } from '../../simulation/simulateV2/winConditions';
 import { matchesPreset } from '../../state/skirmishSetup';
+import { Back, EditorActions, useEditorGuard } from './RulesetEditor';
 import NumberField from './NumberField';
 import { useRulesets } from './RulesetsProvider';
 
@@ -49,9 +50,10 @@ export default function WinConditionsTab() {
     set(undefined);
     requestAnimationFrame(() => (edit.current ?? create.current)?.focus());
   }
-  if (!draft) return <>
+  const guard = useEditorGuard(draft, winConditions.find(p => p.id === draft?.id));
+  const list = <div className="sim-list">
     <h3>Full Skirmish presets</h3>
-    <button ref={create} className="sim-action sim-new" onClick={() => set({ ...starterWinConditions()[0], name: '', id: uid() })}>
+    <button ref={create} className="sim-action sim-new" onClick={() => guard(() => set({ ...starterWinConditions()[0], name: '', id: uid() }))}>
       + New Preset
     </button>
     {winConditions.map(p => <section key={p.id} className="sim-card sk-preset" aria-label={p.name}>
@@ -60,20 +62,21 @@ export default function WinConditionsTab() {
           <strong title={p.name}>{p.name}</strong>
           <small>{activation[p.activation]} · {p.rounds} {p.rounds === 1 ? 'round' : 'rounds'}</small>
         </div>
-        {mode === 'full_skirmish' && (skirmishSetup.winConditionPresetId === p.id && matchesPreset(skirmishSetup, p)
+        {!draft && mode === 'full_skirmish' && (skirmishSetup.winConditionPresetId === p.id && matchesPreset(skirmishSetup, p)
           ? <span className="sim-tag">Active</span>
           : <button aria-label={'Use ' + p.name} onClick={() => applyWinConditionPreset(p.id)}>Use</button>)}
-        <button ref={p.id === returnTo ? edit : undefined} aria-label={'Edit ' + p.name} onClick={() => set(p)}>Edit</button>
-        <button aria-label={'Duplicate ' + p.name} onClick={() => set(duplicateWinCondition(p.id))}><Copy size={16}/></button>
+        <button ref={p.id === returnTo ? edit : undefined} aria-label={'Edit ' + p.name} onClick={() => guard(() => set(p))}>Edit</button>
+        {!draft && <><button aria-label={'Duplicate ' + p.name} onClick={() => set(duplicateWinCondition(p.id))}><Copy size={16}/></button>
         <button aria-label={'Delete ' + p.name} onClick={() => {
           deleteWinCondition(p.id);
           create.current?.focus();
-        }}><Trash2 size={16}/></button>
+        }}><Trash2 size={16}/></button></>}
       </div>
       <p>{budget[p.actionBudget]} · {p.killVp} VP per kill{p.wipeoutEndsMatch && ' · Wipeout ends match'}</p>
     </section>)}
     {!winConditions.length && <p>Create a preset to define how teams score and win.</p>}
-  </>;
+  </div>;
+  if (!draft) return list;
   const { tieBreakers } = draft;
   function reorder(index: number, direction: number, button: HTMLButtonElement) {
     const next = [...tieBreakers];
@@ -86,11 +89,12 @@ export default function WinConditionsTab() {
       if (target instanceof HTMLButtonElement) target.focus();
     });
   }
-  return <form className="sk-preset-form" aria-label="Win condition preset" onSubmit={e => {
+  return <>{list}<form className="sim-editor sk-preset-form" aria-label="Win condition preset" onSubmit={e => {
     e.preventDefault();
     saveWinCondition(draft);
     close();
   }}>
+    <Back cancel={close}/>
     <h3>Full Skirmish preset</h3>
     <label>Preset name<input autoFocus required pattern=".*\S.*" value={draft.name} onChange={e => set({ ...draft, name: e.target.value })}/></label>
     <div className="sim-fields">
@@ -116,9 +120,6 @@ export default function WinConditionsTab() {
     <p>Set VP to 0 to disable scoring for a marker type.</p>
     <MarkerFields label="Objective" rule={draft.defaultObjective} change={defaultObjective => set({ ...draft, defaultObjective })}/>
     <MarkerFields label="Terminal" rule={draft.defaultTerminal} change={defaultTerminal => set({ ...draft, defaultTerminal })}/>
-    <div className="sim-row">
-      <button type="button" onClick={close}>Cancel</button>
-      <button className="sim-primary">Save preset</button>
-    </div>
-  </form>;
+    <EditorActions cancel={close}><button className="sim-primary">Save preset</button></EditorActions>
+  </form></>;
 }

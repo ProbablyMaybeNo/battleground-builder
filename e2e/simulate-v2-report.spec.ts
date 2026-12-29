@@ -96,7 +96,7 @@ test('SIM-12 spread, inspected funnel, four heatmaps, snapshot, CSV, re-run and 
   expect(csv.split('\r\n')).toHaveLength(12);
   expect(csv).toContain(',C,12,100,');
   expect(csv).toContain(',2,To Wound,');
-  await button(page, '↻ Re-run').click();
+  await button(page, 'Re-run').click();
   await expect.poll(async () => (await readResult(page)).id).not.toBe(result.id);
   await button(page, 'Tweak Variants').click();
   await expect(page.locator('.sim-compare')).toBeFocused();
@@ -109,7 +109,7 @@ test('SIM-12 stopping a re-run retains partial data, even after reload without t
   await button(page, 'Edit Setup').click();
   await button(page, '1,000').click();
   await page.goto('/#simulate/report');
-  await button(page, '↻ Re-run').click();
+  await button(page, 'Re-run').click();
   await expect(page.getByRole('progressbar')).toBeVisible();
   await expect(page.locator('.sim-live')).toHaveText(/Running [1-9]\d* of 5000/);
   await button(page, 'Cancel').click();
@@ -204,6 +204,7 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
     await expect(drawer).toBeVisible();
     await drawer.evaluate(async el => { await Promise.all(el.getAnimations().map(a => a.finished)); });
     await audit(page);
+    if (width < 1024) await button(page, 'Edit').first().click();
     await button(page, '+ Add Modifier').click();
     await expect(drawer.getByRole('form', { name: 'Modifier editor' })).toBeVisible();
     await audit(page);
@@ -220,6 +221,8 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
         context.font = getComputedStyle(el).font;
         return context.measureText('Movement').width + 32 <= el.clientWidth;
       })).toBe(true);
+      expect(await page.locator('.spread button > span[title]').evaluateAll(labels =>
+        labels.map(label => label.scrollWidth <= label.clientWidth && label.scrollHeight <= label.clientHeight))).toEqual([true, true, true, true, true]);
       await page.locator('.spread button').nth(1).click();
       await expect(page.getByRole('combobox', { name: 'Inspect on Board' })).toHaveValue('B');
       await page.getByRole('combobox', { name: 'Inspect on Board' }).selectOption('C');
@@ -250,4 +253,14 @@ test('SIM-15 keyboard navigation from workspace tabs to run and report', async (
   }
   await expect(button(page, 'A 10')).toBeFocused();
   await expect(button(page, 'A 10')).toHaveCSS('outline-width', '2px');
+});
+
+test('re-run uses the current board after the report board is removed', async ({ page }) => {
+  await page.goto('/#simulate');
+  await run(page);
+  await page.evaluate(() => localStorage.removeItem('bgb.simulate.boards.v1'));
+  await page.reload();
+  await expect(page.getByText(/Showing the original board dimensions/)).toBeVisible();
+  await button(page, 'Re-run').click();
+  await expect.poll(async () => (await readResult(page)).setup.boardRef).toEqual({ id: 'outpost', source: 'sample' });
 });

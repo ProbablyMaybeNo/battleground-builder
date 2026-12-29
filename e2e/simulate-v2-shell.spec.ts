@@ -50,7 +50,7 @@ test('SIM-02 Mechanic Test is the default and Full Skirmish is switchable', asyn
   await expect(mechanic).toHaveAttribute('aria-pressed', 'false');
   await mechanic.click();
   await expect(mechanic).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('button', { name: 'Run simulations' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Run simulations' })).toBeEnabled();
 });
 
 test('SIM-03 saved board list, keyboard selection and isolated read-only 3D scene', async ({ page }) => {
@@ -63,7 +63,7 @@ test('SIM-03 saved board list, keyboard selection and isolated read-only 3D scen
   const raw = JSON.stringify(legacy);
   await page.addInitScript(({ key, raw }) => sessionStorage.setItem(key, raw), { key: boardKey, raw });
   await page.goto('/#board');
-  await page.getByRole('button', { name: 'Toggle Board panel' }).click();
+  await page.getByRole('button', { name: 'Toggle Canvas panel' }).click();
   await page.getByLabel('Board name').fill('New board');
   await page.keyboard.press('Tab');
   // In the configured CI run the toolbar is reserved for the separate account save test.
@@ -124,10 +124,21 @@ test('SIM-03 saved board list, keyboard selection and isolated read-only 3D scen
 
 test('SIM-04 empty list opens Board Builder', async ({ page }) => {
   await page.goto('/#simulate');
-  await expect(page.getByText('No saved boards yet')).toBeVisible();
+  await expect(page.getByText('Sample board ·', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Open Board Builder' }).click();
   await expect(page).toHaveURL(/#board$/);
   await expect(page.getByRole('navigation', { name: 'Board tools' })).toBeVisible();
+});
+
+test('cold-start Full Skirmish fits all setup steps in the desktop rail', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/#simulate');
+  await expect(page.getByText('Sample board ·', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Full Skirmish' }).click();
+  const rail = page.locator('.sim-rail');
+  const row = rail.getByRole('button', { name: /^Win & Fairness/ });
+  await expect(row).toBeInViewport({ ratio: 1 });
+  expect(await rail.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
 });
 
 async function audit(page: Page) {
@@ -157,7 +168,7 @@ for (const width of [1280, 390, 320]) {
     await rulesets(page).click();
     const dialog = drawer(page);
     await expect(dialog).toHaveAttribute('aria-modal', 'true');
-    await expect(dialog).toHaveCSS('width', Math.min(width, 480) + 'px');
+    await expect(dialog).toHaveCSS('width', Math.min(width, 1040) + 'px');
     await expect(dialog.getByText('Private only')).toBeVisible();
     const close = dialog.getByRole('button', { name: /Close/ });
     await expect(close).toBeFocused();
@@ -179,3 +190,116 @@ for (const width of [1280, 390, 320]) {
     }
   });
 }
+
+for (const [width, height] of [[1280, 800], [768, 1024], [390, 844], [320, 568]]) {
+  test(`sample setup and reports, camera framing and accessibility at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/#simulate');
+    const button = (name: string) => page.getByRole('button', { name, exact: true });
+    const preview = page.getByTestId('board-preview');
+    const checkBoard = async () => {
+      await expect(preview.locator('.ruler-label')).toHaveText(['06', '12', '18', '24', '30', '06', '12', '18', '24', '30']);
+      await expect.poll(() => preview.evaluate(el => {
+        const bounds = el.querySelector('canvas')!.getBoundingClientRect();
+        const pill = el.parentElement!.querySelector('.sim-camera')!.getBoundingClientRect();
+        return [...el.querySelectorAll('.ruler-label')].every(tick => {
+          const r = tick.getBoundingClientRect();
+          return r.width > 0 && r.left >= bounds.left && r.right <= bounds.right &&
+            r.top >= bounds.top && r.bottom <= bounds.bottom && r.bottom < pill.top;
+        });
+      })).toBe(true);
+      await expect(button('Reset camera view')).toHaveText('100%');
+      const small = await page.locator('.sim-workspace *:visible').evaluateAll(nodes => nodes
+        .filter(el => [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent?.trim()) &&
+          parseFloat(getComputedStyle(el).fontSize) < 13).map(el => el.outerHTML));
+      expect(small).toEqual([]);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
+    };
+    for (const skirmish of [false, true]) {
+      if (skirmish) await button('Full Skirmish').click();
+      await checkBoard();
+      await button('10').click();
+      await button(skirmish ? 'Run 10 Matches' : 'Run 10').click();
+      const report = page.locator('aside.sim-report');
+      await expect(report).toHaveAttribute('tabindex', '0');
+      await expect(report).toHaveAccessibleName(/balance report/i);
+      await expect(page.locator('.report-summary button')).toHaveText(['Edit Setup', 'Re-run']);
+      if (width >= 1024) expect((await report.boundingBox())!.x).toBeGreaterThanOrEqual(880);
+      if (!skirmish) {
+        await expect(report.locator('.spread,.inspect-picker')).toHaveCount(0);
+        await expect(page.locator('select[aria-label="Inspect on Board"]')).toHaveCount(0);
+        await expect(report.locator('tfoot')).toContainText('Net Outcome');
+        await expect(report.locator('caption')).toContainText('Step-by-Step Funnel');
+      }
+      await checkBoard();
+      await button('Zoom in').press('Enter');
+      await expect(button('Reset camera view')).toHaveText('125%');
+      await button('Rotate left').press('Enter');
+      await button('Reset camera view').press('Enter');
+      await expect(button('Reset camera view')).toHaveText('100%');
+      await button('Edit Setup').click();
+    }
+  });
+}
+
+test('a cleared starter sequence stays empty across reload, navigation and mode changes', async ({ page }) => {
+  await page.goto('/#simulate');
+  const steps = page.locator('.sim-sequence li strong');
+  const run = page.getByRole('button', { name: 'Run simulations' });
+  await expect(steps).toHaveText(['Attack Roll']);
+  await expect(run).toBeEnabled();
+  await page.getByRole('button', { name: 'Remove step 1' }).click();
+  await expect(run).toBeDisabled();
+  await page.reload();
+  await expect(run).toBeDisabled();
+  await expect(steps).toHaveCount(0);
+  await page.goto('/#simulate/report');
+  await page.getByRole('button', { name: 'Open Setup' }).click();
+  await expect(run).toBeDisabled();
+  await expect(steps).toHaveCount(0);
+  await page.getByRole('button', { name: 'Full Skirmish' }).click();
+  await page.getByRole('button', { name: 'Mechanic Test' }).click();
+  await expect(run).toBeDisabled();
+  await expect(steps).toHaveCount(0);
+});
+
+test('mobile starter setup explains the sample and links to Board Builder', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#simulate');
+  await expect(page.getByText('Sample board ·', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Open Board Builder' }).click();
+  await expect(page).toHaveURL(/#board$/);
+});
+
+test('mechanic test waits for account boards before allowing a run', async ({ page }) => {
+  await page.route('**/src/account/useAccountEmail.ts', route => route.fulfill({
+    contentType: 'application/javascript', body: "export function useAccountEmail() { return 'player@example.test'; }",
+  }));
+  await page.route('**/src/state/simulateBoards.ts', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `export * from '/src/state/simulateBoards.ts?actual';
+      export function accountBoards() {
+        return new Promise(resolve => window.addEventListener('boards-ready', () => resolve([]), { once: true }));
+      }`,
+  }));
+  await page.goto('/#simulate');
+  const run = page.getByRole('button', { name: 'Run simulations' });
+  await expect(run).toBeDisabled();
+  await expect(run).toHaveAccessibleDescription('Loading saved boards…');
+  await page.evaluate(() => window.dispatchEvent(new Event('boards-ready')));
+  await expect(run).toBeEnabled();
+});
+
+test('failed default mechanic test names the retry quantity', async ({ page }) => {
+  await page.route('**/src/simulation/simulateV2/engine.ts', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `export * from '/src/simulation/simulateV2/engine.ts?actual';
+      export function runSimulation() { throw Error('Test failure'); }`,
+  }));
+  await page.goto('/#simulate');
+  const run = page.locator('.sim-start');
+  await expect(run).toHaveAccessibleName('Run simulations');
+  await run.click();
+  await expect(run).toHaveAccessibleName('Try again 100');
+});

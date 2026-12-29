@@ -27,7 +27,7 @@ export default function BoardDropdown({ entries, selected, onSelect }: Props) {
   return <div className="sim-dropdown" onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) setActive(null);
   }}>
-    <button ref={trigger} aria-label={'Saved board: ' + boardLabel(selected.board)}
+    <button ref={trigger} aria-label={(selected.source === 'sample' ? 'Sample board: ' : 'Saved board: ') + boardLabel(selected.board)}
       aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? 'sim-boards' : undefined}
       onClick={() => open ? close() : begin()}
       onKeyDown={event => {
@@ -52,7 +52,7 @@ export default function BoardDropdown({ entries, selected, onSelect }: Props) {
       {entries.map((entry, index) => <div key={entry.id} role="option" id={'sim-option-' + index}
         aria-selected={entry === selected} data-active={index === active} title={entry.name}
         onMouseDown={event => event.preventDefault()} onClick={() => choose(entry)}>
-        <span>{boardLabel(entry.board)}</span>{entry === selected && <Check size={16}/>}
+        <span>{entry.source === 'sample' && 'Sample · '}{boardLabel(entry.board)}</span>{entry === selected && <Check size={16}/>}
       </div>)}
     </div>}
   </div>;

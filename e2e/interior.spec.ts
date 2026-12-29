@@ -3,7 +3,7 @@ import {emptyBoard,makeStructure} from '../src/domain/model';
 test('interior preview, floor cutaway, rotation, selection and persistence',async({page:p})=>{
  const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  const b=emptyBoard();const s=makeStructure(b,'building',{x:2,y:2,w:10,d:10});s.floors=3;s.height=9;b.structures=[s];
- await p.goto('/');await p.getByRole('button',{name:'Toggle Board panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'interior.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(b))});await expect(p.getByRole('status')).toContainText('Board loaded');await p.getByRole('button',{name:'Close Board settings',exact:true}).click();
+ await p.goto('/');await p.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();await p.getByLabel('Import board file').setInputFiles({name:'interior.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(b))});await expect(p.getByRole('status')).toContainText('Board loaded');await p.getByRole('button',{name:'Close Board settings',exact:true}).click();
  await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();
  await p.mouse.click(540,250);await p.getByRole('button',{name:'Inside building',exact:true}).click();await p.getByRole('button',{name:'Select floor 2',exact:true}).click();
  const board=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!));

@@ -64,7 +64,7 @@ export default function TestSequence() {
           </div>
           <button aria-label={'Move up step ' + (i + 1)} disabled={!i} onClick={() => move(i, i - 1)}><ArrowUp size={15}/></button>
           <button aria-label={'Move down step ' + (i + 1)} disabled={i === sequence.length - 1} onClick={() => move(i, i + 1)}><ArrowDown size={15}/></button>
-          <button aria-label={'Remove step ' + (i + 1)} disabled={sequence.length === 1}
+          <button aria-label={'Remove step ' + (i + 1)}
             onClick={() => change(sequence.filter(s => s !== step))}><X size={15}/></button>
         </div>
         <div className="sim-mods" data-empty={!m.modifiers.length}>

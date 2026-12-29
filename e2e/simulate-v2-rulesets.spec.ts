@@ -16,8 +16,8 @@ async function open(page: Page) {
 }
 
 async function audit(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-  expect(violations.filter(v => v.impact === 'critical' || v.impact === 'serious')
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations
     .map(v => [v.id, v.nodes.map(n => [n.target, n.failureSummary])])).toEqual([]);
   expect(await drawer(page).evaluate(el => Array.from(el.querySelectorAll('.sim-drawer-body, [role=tabpanel]'))
     .every(node => node.scrollWidth <= node.clientWidth))).toBe(true);
@@ -46,14 +46,23 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
 
     test('Rulesets reopens at the top after scrolling past the no-core hint', async ({ page }) => {
       const dialog = await open(page);
+      if (width < 1024) await button(dialog, 'Edit').first().click();
       await button(dialog, '★ Core Mechanic').click();
       await button(dialog, 'Save').click();
+      if (width < 1024) await button(dialog, '← Back').click();
       await expect(dialog.getByText('No core mechanic. New mechanics start from defaults.', { exact: true })).toBeVisible();
+      if (width < 1024) await button(dialog, 'Edit').first().click();
       await button(dialog, '+ Add Modifier').click();
-      const body = dialog.locator('.sim-drawer-body');
+      await button(dialog, 'Flat +/−').click();
+      await dialog.getByLabel('Board trigger').selectOption('near_terrain');
+      // The compact modifier picker can fit without scrolling on tall desktops.
+      await page.setViewportSize({ width, height: Math.min(height, 568) });
+      const body = dialog.locator('.sim-editor');
       await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
       expect(await body.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
       await button(dialog, 'Close My Rulesets').click();
+      await button(dialog, 'Discard changes').click();
+      await page.setViewportSize({ width, height });
       await open(page);
       await expect.poll(() => body.evaluate(el => el.scrollTop)).toBe(0);
       await expect(dialog.getByLabel('Active ruleset')).toBeInViewport();
@@ -79,6 +88,7 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
       await expect(button(dialog, '✓ Saved')).toBeVisible();
       await expect(dialog.getByText('★ Core', { exact: true })).toHaveCount(1);
       await expect(dialog.getByText('To Hit', { exact: true }).locator('..')).toContainText('★ Core');
+      if (width < 1024) await button(dialog, '← Back').click();
       await create.click();
       await expect(dialog.getByLabel('Mechanic name')).toHaveValue('');
       await expect(dialog.getByLabel('Dice count')).toHaveValue('1');
@@ -88,12 +98,14 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
       await expect(dialog.getByLabel('Target value')).toHaveValue('13');
       await expect(button(dialog, 'Edit modifier Re-roll 1s')).toBeVisible();
       await expect(core).toHaveAttribute('aria-pressed', 'false');
+      if (width < 1024) await button(dialog, '← Back').click();
       await button(dialog, 'Edit').first().click();
       await expect(dialog.getByLabel('Mechanic name')).toHaveValue('Attack Roll');
     });
 
     test('SIM-07 modifier chips, conditional triggers, save, reload, edit and remove', async ({ page }) => {
       const dialog = await open(page);
+      if (width < 1024) await button(dialog, 'Edit').first().click();
       await addModifier(dialog, 'Flat +/−', async form => {
         await form.getByLabel('Bonus').fill('-2');
         await form.getByLabel('Label (optional)').fill('Cover');
@@ -113,6 +125,7 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
       await button(dialog, 'Save').click();
       await page.reload();
       await open(page);
+      if (width < 1024) await button(dialog, 'Edit').first().click();
       const mods = (await saved(page))[0].mechanics[0].modifiers;
       expect(mods).toMatchObject([
         { type: 'flat_bonus', label: 'Cover', value: -2, trigger: { kind: 'near_terrain', tag: 'wall', withinInches: 1 } },
@@ -137,7 +150,9 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
 
     test('SIM-08 numbered teams, presets and Test → setup rail', async ({ page }) => {
       const dialog = await open(page);
-      await dialog.getByRole('tab', { name: /Units & Gear/ }).click();
+      await dialog.getByRole('tab', { name: 'Units (2)' }).click();
+      await expect(dialog.locator('.sim-unit')).toHaveCount(2);
+      await expect(dialog.getByText('2 unit templates · 6 models')).toBeVisible();
       for (const [team, unit] of [['A', 'Rifleman'], ['B', 'Breacher']]) {
         const roster = dialog.getByRole('region', { name: 'Team ' + team });
         await expect(roster.getByText('3× ' + unit)).toBeVisible();
@@ -150,24 +165,31 @@ for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
       await button(dialog, 'Test →').click();
       await expect(dialog).toBeHidden();
       const steps = page.getByRole('region', { name: '3 · Test Sequence' }).getByRole('listitem');
-      await expect(steps).toBeInViewport();
-      await expect(steps.getByText('Attack Roll')).toBeVisible();
-      await expect(steps.getByText('2d6 sum ≥ 7')).toBeVisible();
+      await expect(steps).toHaveCount(2);
+      await expect(steps.last()).toBeInViewport();
+      await expect(steps.last().getByText('Attack Roll')).toBeVisible();
+      await expect(steps.last().getByText('2d6 sum ≥ 7')).toBeVisible();
       await open(page);
       await button(dialog, 'Test →').click();
       await page.reload();
-      await expect(steps).toHaveCount(2);
+      await expect(steps).toHaveCount(3);
     });
 
     test('SIM-06..08 keyboard navigation, focus return and axe on each tab and modifier menu', async ({ page }) => {
       const dialog = await open(page);
       await audit(page);
+      if (width < 1024) await button(dialog, 'Edit').first().click();
       await button(dialog, '+ Add Modifier').click();
       await button(dialog, 'Flat +/−').click();
       await dialog.getByLabel('Board trigger').selectOption('near_terrain');
       await audit(page);
+      if (width < 1024) {
+        await button(dialog, '← Back').click();
+        await button(dialog, 'Discard changes').click();
+      }
       await dialog.getByRole('tab', { name: /Mechanics/ }).press('ArrowRight');
-      await expect(dialog.getByRole('tab', { name: /Units & Gear/ })).toBeFocused();
+      if (width >= 1024) await button(dialog, 'Discard changes').click();
+      await expect(dialog.getByRole('tab', { name: /Units/ })).toBeFocused();
       await audit(page);
       await page.keyboard.press('ArrowRight');
       await expect(dialog.getByRole('tab', { name: /Win Conditions/ })).toBeFocused();
@@ -196,7 +218,7 @@ test('ruleset creation, empty defaults, confirmation, undo and roster editing', 
   await expect(dialog.getByText('Attack Roll', { exact: true })).toBeVisible();
   await button(dialog, 'Undo').click();
   await expect(dialog.getByText('Defend', { exact: true })).toBeVisible();
-  await dialog.getByRole('tab', { name: /Units & Gear/ }).click();
+  await dialog.getByRole('tab', { name: /Units/ }).click();
   await button(dialog, 'Edit').first().click();
   await dialog.getByLabel('Unit name').fill('Scout');
   await dialog.getByLabel('Count', { exact: true }).fill('2');
@@ -207,3 +229,121 @@ test('ruleset creation, empty defaults, confirmation, undo and roster editing', 
   await expect(page).toHaveURL(/#simulate$/);
   await expect(page.getByRole('listitem').getByText('Defend')).toBeVisible();
 });
+
+test('dirty drafts guard every exit and keep editing preserves the active item', async ({ page }) => {
+  await page.goto('/#simulate');
+  const dialog = await open(page);
+  const discard = button(dialog, 'Discard changes');
+  const keep = button(dialog, 'Keep editing');
+  const name = dialog.getByLabel('Mechanic name');
+  await name.fill('Draft');
+  await expect(dialog.getByText('Unsaved changes', { exact: true })).toBeVisible();
+  for (const exit of [
+    () => page.keyboard.press('Escape'),
+    () => button(dialog, 'Close My Rulesets').click(),
+    () => page.mouse.click(10, 300),
+    () => button(dialog, /New Mechanic/).click(),
+  ]) {
+    await exit();
+    await expect(page.getByRole('dialog', { name: 'Discard unsaved changes?' })).toBeVisible();
+    await keep.click();
+    await expect(name).toHaveValue('Draft');
+  }
+  await dialog.getByRole('tab', { name: /Units/ }).click();
+  await discard.click();
+  await button(dialog, 'Edit').first().click();
+  await dialog.getByLabel('Unit name').fill('Draft unit');
+  await button(dialog, 'Edit').last().click();
+  await discard.click();
+  await expect(dialog.getByLabel('Unit name')).toHaveValue('Breacher');
+  await dialog.getByRole('tab', { name: /Win Conditions/ }).click();
+  await button(dialog, 'Edit Hold & Hack').click();
+  await dialog.getByLabel('Preset name').fill('Draft preset');
+  await expect(dialog.getByText('Unsaved changes', { exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await discard.click();
+  await expect(dialog).toBeHidden();
+  await open(page);
+  await expect(name).toHaveValue('Attack Roll');
+  await button(dialog, '+ New Ruleset').click();
+  await dialog.getByLabel('Ruleset name').fill('Second');
+  await button(dialog, 'Create ruleset').click();
+  await button(dialog, /New Mechanic/).click();
+  await name.fill('Second draft');
+  const selector = dialog.getByLabel('Active ruleset');
+  await selector.selectOption({ index: 0 });
+  await keep.click();
+  await expect(name).toHaveValue('Second draft');
+  await selector.selectOption({ index: 0 });
+  await discard.click();
+  await expect(name).toHaveValue('Attack Roll');
+});
+
+for (const width of [1280, 320]) {
+  test(`Rulesets list, editor and pinned actions at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 568 : 800 });
+    await page.goto('/#simulate');
+    const dialog = await open(page);
+    for (const tab of [/Mechanics/, /Units/, /Win Conditions/]) {
+      await dialog.getByRole('tab', { name: tab }).click();
+      await button(dialog, /^Edit( |$)/).first().click();
+      const editor = dialog.locator('.sim-editor');
+      if (tab.source === 'Mechanics') {
+        await button(dialog, '+ Add Modifier').click();
+        await button(dialog, 'Flat +/−').click();
+        await dialog.getByLabel('Board trigger').selectOption('near_terrain');
+      }
+      const list = dialog.locator('.sim-list');
+      if (width === 320) {
+        await expect(list).toBeHidden();
+        await expect(button(dialog, '← Back')).toBeVisible();
+      } else {
+        const rect = (await list.boundingBox())!;
+        expect(rect.x + rect.width).toBeLessThanOrEqual((await editor.boundingBox())!.x);
+      }
+      expect(await dialog.locator('button:visible,input:visible,select:visible').count()).toBeLessThanOrEqual(35);
+      const actions = editor.locator('.sim-editor-actions');
+      await expect(actions).toBeInViewport({ ratio: 1 });
+      const y = (await actions.boundingBox())!.y;
+      await editor.evaluate(el => { el.scrollTop = el.scrollHeight; });
+      expect((await actions.boundingBox())!.y).toBeCloseTo(y, 0);
+      await expect(actions.getByRole('button')).toHaveText(['Cancel', /^Save/]);
+      expect(await editor.locator('*:visible').evaluateAll(nodes => nodes.filter(el =>
+        [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent?.trim()) &&
+        parseFloat(getComputedStyle(el).fontSize) < 13).map(el => el.outerHTML))).toEqual([]);
+      await actions.getByText('Cancel').click();
+      if (tab.source === 'Mechanics') await button(dialog, 'Discard changes').click();
+    }
+  });
+}
+
+for (const draft of ['clean', 'edited', 'new']) {
+  test('deleting another mechanic or unit preserves the ' + draft + ' draft', async ({ page }) => {
+    await page.goto('/#simulate');
+    const dialog = await open(page);
+    const create = button(dialog, /New Mechanic/);
+    const name = dialog.getByLabel('Mechanic name');
+    await create.click();
+    await name.fill('Second roll');
+    await button(dialog, 'Save').click();
+    if (draft === 'new') await create.click();
+    else await button(dialog.locator('.sim-mechanic').filter({ hasText: 'Attack Roll' }), 'Edit').click();
+    if (draft !== 'clean') await name.fill('Pending roll');
+    await button(dialog, 'Delete mechanic Second roll').click();
+    await button(dialog, 'Delete').click();
+    await expect(button(dialog, 'Delete mechanic Second roll')).toHaveCount(0);
+    await expect(dialog.locator('.sim-editor')).toHaveAttribute('data-open', 'true');
+    await expect(name).toHaveValue(draft === 'clean' ? 'Attack Roll' : 'Pending roll');
+    if (draft !== 'clean') await button(dialog, 'Save').click();
+
+    await dialog.getByRole('tab', { name: /Units/ }).click();
+    if (draft === 'new') await button(dialog, '+ Add unit template').click();
+    else await button(dialog.locator('.sim-unit').filter({ hasText: 'Rifleman' }), 'Edit').click();
+    const unit = dialog.getByLabel('Unit name');
+    if (draft !== 'clean') await unit.fill('Pending unit');
+    await button(dialog, 'Remove Breacher').click();
+    await expect(button(dialog, 'Remove Breacher')).toHaveCount(0);
+    await expect(unit).toHaveValue(draft === 'clean' ? 'Rifleman' : 'Pending unit');
+    await expect(button(dialog, 'Discard changes')).toHaveCount(0);
+  });
+}

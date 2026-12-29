@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import NumberField from './NumberField';
 import { uid } from '../../domain/model';
 import type { BoardTrigger, Modifier, ModifierKind } from '../../simulation/simulateV2/types';
@@ -76,10 +76,15 @@ function Trigger({ value, change }: { value?: BoardTrigger; change: (trigger: Bo
   </>;
 }
 
-export default function ModifierEditor({ initial, onApply, onCancel }: {
+export default function ModifierEditor({ initial, onApply, onCancel, setDirty }: {
+  setDirty: (dirty: boolean) => void;
   initial?: Modifier; onApply: (m: Modifier) => void; onCancel: () => void;
 }) {
   const [m, set] = useState(initial);
+  useLayoutEffect(() => {
+    setDirty(JSON.stringify(m) !== JSON.stringify(initial));
+    return () => setDirty(false);
+  }, [m, initial, setDirty]);
   return <form className="sim-mod-editor" aria-label="Modifier editor" onSubmit={e => {
     e.preventDefault();
     if (m) onApply({ ...m, label: m.label?.trim() || undefined,
@@ -89,15 +94,17 @@ export default function ModifierEditor({ initial, onApply, onCancel }: {
       <h4>{initial ? 'Edit modifier' : 'Add modifier type'}</h4>
       {!m && <button type="button" onClick={onCancel}>Cancel</button>}
     </div>
-    <div className="sim-wrap">
+    {!m && <div className="sim-wrap">
       {(Object.keys(names) as ModifierKind[]).map(type =>
-        <button type="button" key={type} aria-pressed={m?.type === type} onClick={() => {
-          if (m?.type === type) return;
-          const next = initialModifier(type);
-          set(m ? { ...next, id: m.id, label: m.label, trigger: m.trigger } : next);
-        }}>{names[type]}</button>)}
-    </div>
+        <button type="button" key={type} onClick={() => set(initialModifier(type))}>{names[type]}</button>)}
+    </div>}
     {m && <div className="sim-fields">
+      <label>Modifier type<select value={m.type} onChange={event => {
+        const next = initialModifier(event.target.value as ModifierKind);
+        set({ ...next, id: m.id, label: m.label, trigger: m.trigger });
+      }}>
+        {Object.entries(names).map(([type, name]) => <option key={type} value={type}>{name}</option>)}
+      </select></label>
       <Effects m={m} change={set}/>
       <label>Label (optional)<input value={m.label ?? ''} onChange={e => set({ ...m, label: e.target.value })}/></label>
       <Trigger value={m.trigger} change={trigger => set({ ...m, trigger })}/>

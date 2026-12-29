@@ -87,7 +87,7 @@ test('subscribed account keeps account settings separate from board and workspac
   expect(accountUpdates).toEqual([expect.objectContaining({email:'new@example.test'}),expect.objectContaining({password:'a-new-long-password-123'})]);
   await page.getByRole('button',{name:'Close account'}).click();
   await page.getByRole('button',{name:'Save board',exact:true}).click();
-  await page.getByRole('button',{name:'Toggle Board panel'}).click();
+  await page.getByRole('button',{name:'Toggle Canvas panel'}).click();
   await expect(page.getByRole('region',{name:'Saved boards'}).getByText('Outpost / Sector 07')).toBeVisible();
   expect(storedBoard?.owner_id).toBe(userId);
   expect(storedBoard?.item_type).toBe('board');

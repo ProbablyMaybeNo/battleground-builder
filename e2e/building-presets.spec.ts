@@ -9,7 +9,7 @@ async function rightClickBoard(page: Page, xFraction: number, yFraction: number)
 
 test('pre-built buildings preview and place complete templates with story controls', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Toggle Board panel', exact: true }).click();
+  await page.getByRole('button', { name: 'Toggle Canvas panel', exact: true }).click();
   await page.getByText('New board · dimensions', { exact: true }).click();
   await page.getByRole('button', { name: 'Create blank board', exact: true }).click();
   await page.getByRole('button', { name: 'Close Board settings', exact: true }).click();

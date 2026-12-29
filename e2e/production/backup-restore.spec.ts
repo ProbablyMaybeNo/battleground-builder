@@ -38,7 +38,7 @@ test('a full backup restores boards and stored records after site data is cleare
  await page.goto('/');
 
  // Create identifiable work and commit it to browser storage.
- await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await page.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();
  await page.getByLabel('Board name').fill(BOARD_NAME);
  await page.getByRole('button',{name:'Save board'}).click();
  await expect(page.locator('.status-notice')).toContainText(/saved in this browser/i);
@@ -73,7 +73,7 @@ test('a full backup restores boards and stored records after site data is cleare
  await wipeBrowserData(page);
  await page.reload();
  expect(await storedKeys(page)).not.toContain('nexus.board.checkpoint.v1');
- await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await page.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();
  await expect(page.getByLabel('Board name')).not.toHaveValue(BOARD_NAME);
 
  // Restore from the downloaded file.
@@ -102,7 +102,7 @@ test('a full backup restores boards and stored records after site data is cleare
 
 test('an unreadable backup file is refused without changing anything',async({page})=>{
  await page.goto('/');
- await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await page.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();
  await page.getByLabel('Board name').fill('Keep me');
  await page.getByRole('button',{name:'Save board'}).click();
 
@@ -123,7 +123,7 @@ test('an unreadable backup file is refused without changing anything',async({pag
 
 test('cancelling a restore leaves current work untouched',async({page})=>{
  await page.goto('/');
- await page.getByRole('button',{name:'Toggle Board panel',exact:true}).click();
+ await page.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();
  await page.getByLabel('Board name').fill('Untouched board');
  await page.getByRole('button',{name:'Save board'}).click();
 

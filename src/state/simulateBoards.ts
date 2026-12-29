@@ -1,6 +1,6 @@
 import { listSavedItems, loadAccountItem, type SavedItem } from '../account/cloudSaves';
 import { readPersistentBoardSave } from '../account/sessionPersistence';
-import { type Board, uid } from '../domain/model';
+import { type Board, sampleBoard, uid } from '../domain/model';
 import { parseBoard, SAVE_KEY } from '../domain/persistence';
 
 export const BOARDS_KEY = 'bgb.simulate.boards.v1';
@@ -9,9 +9,23 @@ export interface SavedBoardEntry {
   id: string;
   name: string;
   savedAt: string;
-  source: 'local' | 'account' | 'legacy';
+  source: 'local' | 'account' | 'legacy' | 'sample';
   accountItemId?: string;
   board: Board;
+}
+
+export function starterEntry(): SavedBoardEntry {
+  const board = sampleBoard();
+  // Stable references keep sample marker rules and terrain tags valid across reloads.
+  board.markers.forEach((marker, i) => { marker.id = 'sample-marker-' + i; });
+  const structureIds = new Map<string, string>();
+  board.structures.forEach((structure, i) => {
+    const id = 'sample-structure-' + i;
+    structureIds.set(structure.id, id);
+    structure.id = id;
+  });
+  for (const element of board.elements) element.parentId = structureIds.get(element.parentId) ?? element.parentId;
+  return { id: 'outpost', name: board.name, savedAt: new Date(0).toISOString(), source: 'sample', board };
 }
 
 function writeBoards(entries: SavedBoardEntry[]): boolean {

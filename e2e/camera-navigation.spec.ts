@@ -36,7 +36,7 @@ test('preserves actual camera pose, pan, scale and projection through resize and
     expect(Math.abs(after.buffer[0]/after.buffer[1]-after.size.width/after.size.height)).toBeLessThan(.003);
     expect(after.projection[0]*after.size.width).toBeCloseTo(after.projection[5]*after.size.height,8);
   }
-  for(const name of ['Camera','Structures','Board','Camera']){await page.getByRole('button',{name:`Toggle ${name} panel`,exact:true}).click();await settle(page);const after=await state(page);expect(after.position).toEqual(before.position);expect(after.zoom).toBe(before.zoom);expect(after.view.offsetX).toBe(before.view.offsetX);}
+  for(const name of ['Camera','Structures','Canvas','Camera']){await page.getByRole('button',{name:`Toggle ${name} panel`,exact:true}).click();await settle(page);const after=await state(page);expect(after.position).toEqual(before.position);expect(after.zoom).toBe(before.zoom);expect(after.view.offsetX).toBe(before.view.offsetX);}
   await page.getByRole('button',{name:'Home isometric view'}).click();await settle(page);expect((await state(page)).view?.enabled).toBeFalsy();
 });
 

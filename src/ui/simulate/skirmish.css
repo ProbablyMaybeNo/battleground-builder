@@ -62,7 +62,7 @@
   background: var(--well);
   border-radius: var(--sim-radius-sm);
   padding: 2px 5px;
-  font: 12px var(--mono);
+  font: 13px var(--mono);
 }
 .sk-drawer {
   position: static;
@@ -205,6 +205,9 @@
   .sim-drawer .sk-preset-form .sim-fields { grid-template-columns: minmax(0,1fr); }
 }
 
+@media (min-width: 1024px) {
+  .sim-viewport:has(.sim-camera) .board-canvas { bottom: 46px; }
+}
 .sim-camera {
   position: absolute;
   bottom: 6px;
@@ -246,5 +249,5 @@
   }
   .sk-marker[data-selected=true] span { background: var(--sim-color-accent); }
   .sim-viewport:has(.sim-camera) .board-canvas { bottom: 48px; }
-  .sk-report .heatmap-count { bottom: auto; top: 5px; left: 5px; }
+  .balance-workspace .heatmap-count { bottom: auto; top: 5px; left: 5px; }
 }

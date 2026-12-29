@@ -71,11 +71,13 @@ export function ObjectiveRules({ selected, select }: { selected?: string; select
     if (source) updateSkirmishSetup({ objectives: objectives.map(o => o.kind === kind ? { ...o, ...markerDefaults(source) } : o) });
   }
   if (!objectives.length) return <p>Choose a board with objectives or terminals to set marker rules.</p>;
+  const multipleObjectives = objectives.filter(o => o.kind === 'objective').length >= 2;
+  const multipleTerminals = objectives.filter(o => o.kind === 'terminal').length >= 2;
   return <>
-    <div className="sk-tools">
-      <button disabled={!objectives.some(o => o.kind === 'objective')} onClick={() => apply('objective')}>Apply to all Objectives</button>
-      <button disabled={!objectives.some(o => o.kind === 'terminal')} onClick={() => apply('terminal')}>Apply to all Terminals</button>
-    </div>
+    {(multipleObjectives || multipleTerminals) && <div className="sk-tools">
+      {multipleObjectives && <button onClick={() => apply('objective')}>Apply to all Objectives</button>}
+      {multipleTerminals && <button onClick={() => apply('terminal')}>Apply to all Terminals</button>}
+    </div>}
     <p>Set VP to 0 to make a marker inactive.</p>
     {objectives.map(o => {
       function patch(change: Partial<ObjectiveRule>) {

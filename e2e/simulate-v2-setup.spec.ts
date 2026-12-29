@@ -40,6 +40,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('SIM-05 chain, toggle modifiers, reorder with keyboard and remove steps', async ({ page }) => {
+  await button(page, 'Remove step 1').click();
   await expect(button(page, 'Run simulations')).toBeDisabled();
   await add(page, 'To Hit');
   await add(page, 'To Wound');
@@ -66,7 +67,6 @@ test('SIM-05 chain, toggle modifiers, reorder with keyboard and remove steps', a
 });
 
 test('SIM-09 compare a modifier, duplicates, min and max, persisted spread', async ({ page }) => {
-  await add(page, 'To Hit');
   await page.getByRole('switch').click();
   await page.getByRole('combobox', { name: 'Variable' }).selectOption({ label: 'Step 1 · Cover' });
   await expect(page.getByLabel('Variant A', { exact: true })).toHaveValue('-2');
@@ -83,10 +83,10 @@ test('SIM-09 compare a modifier, duplicates, min and max, persisted spread', asy
   await button(page, 'Remove variant D').click();
   await expect(addVariant).toBeEnabled();
   await page.getByRole('switch').click();
-  await expect(button(page, 'Run 100')).toBeEnabled();
+  await expect(button(page, 'Run simulations')).toBeEnabled();
 });
 
-test('SIM-10 numbered read-only spawns, non-unit symbols and Units & Gear shortcut', async ({ page }) => {
+test('SIM-10 numbered read-only spawns, non-unit symbols and Units shortcut', async ({ page }) => {
   const rail = page.getByRole('complementary', { name: 'Simulation setup' });
   const preview = page.getByTestId('board-preview');
   for (const [team, unit] of [['A', 'Rifleman'], ['B', 'Breacher']]) {
@@ -99,11 +99,10 @@ test('SIM-10 numbered read-only spawns, non-unit symbols and Units & Gear shortc
   await expect(preview.getByTestId('token-symbol')).toHaveText(['O1', 'T1']);
   await expect(preview.locator('[draggable=true],.dimension-label,.chosen')).toHaveCount(0);
   await button(page, 'Edit in Ruleset').click();
-  await expect(page.getByRole('tab', { name: /Units & Gear/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: /Units/ })).toHaveAttribute('aria-selected', 'true');
 });
 
 test('SIM-11 progress, deterministic report across reload, cancellation preserves the last result', async ({ page }) => {
-  await add(page, 'To Hit');
   await add(page, 'To Wound');
   await button(page, '10').click();
   // Observe even a single-batch run without relying on a minimum animation duration.
@@ -127,13 +126,13 @@ test('SIM-11 progress, deterministic report across reload, cancellation preserve
   const report = await page.locator('.sim-report').innerText();
   await page.reload();
   await expect(page.locator('.sim-report')).toHaveText(report, { useInnerText: true });
-  await button(page, 'Back to Setup').click();
+  await button(page, 'Edit Setup').click();
   await button(page, 'Run 10').click();
   await expect(page).toHaveURL(/#simulate\/report$/);
   const second = await read();
   expect(second.variants).toEqual(first.variants);
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key + '.previous')!).last.id, resultKey)).toBe(first.id);
-  await button(page, 'Back to Setup').click();
+  await button(page, 'Edit Setup').click();
   await button(page, '1,000').click();
   await page.getByRole('switch').click();
   for (let i = 0; i < 3; i++) await button(page, '+ Add Variant').click();
@@ -153,7 +152,6 @@ test('SIM-11 progress, deterministic report across reload, cancellation preserve
 for (const width of [1280, 390, 320]) {
   test(`populated setup accessibility at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 320 ? 568 : width === 390 ? 844 : 800 });
-    await add(page, 'To Hit');
     await add(page, 'To Wound');
     await page.getByRole('switch').click();
     for (let i = 0; i < 3; i++) await button(page, '+ Add Variant').click();

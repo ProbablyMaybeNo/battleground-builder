@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { diceTypes, rollModes, type Mechanic, type Modifier, type TargetRule } from '../../simulation/simulateV2/types';
 import { newMechanic } from '../../state/simulateRulesets';
 import ModifierEditor from './ModifierEditor';
+import { Back, EditorActions, useEditorGuard } from './RulesetEditor';
 import NumberField from './NumberField';
 import { useRulesets } from './RulesetsProvider';
 import { diceSummary, effectSummary, triggerSummary } from './summaries';
@@ -33,7 +34,8 @@ function DiceFields({ m, change }: { m: Mechanic; change: (fields: Partial<Mecha
   </>;
 }
 
-function Modifiers({ modifiers, change, editing, setEditing }: {
+function Modifiers({ modifiers, change, editing, setEditing, setDirty }: {
+  setDirty: (dirty: boolean) => void;
   modifiers: Modifier[]; change: (list: Modifier[]) => void;
   editing?: Modifier | 'new'; setEditing: (m?: Modifier | 'new') => void;
 }) {
@@ -49,7 +51,6 @@ function Modifiers({ modifiers, change, editing, setEditing }: {
             {title}{condition && <small>{condition}</small>}
           </button>
           <button aria-label={'Remove modifier ' + title} onClick={() => {
-            if (editing !== 'new' && editing?.id === m.id) close();
             change(modifiers.filter(item => item.id !== m.id));
           }}>×</button>
         </div>;
@@ -57,7 +58,7 @@ function Modifiers({ modifiers, change, editing, setEditing }: {
       <button className="sim-action" ref={trigger} aria-expanded={!!editing}
         onClick={() => setEditing(editing ? undefined : 'new')}>+ Add Modifier</button>
     </div>
-    {editing && <ModifierEditor key={editing === 'new' ? editing : editing.id} initial={editing === 'new' ? undefined : editing}
+    {editing && <ModifierEditor setDirty={setDirty} key={editing === 'new' ? editing : editing.id} initial={editing === 'new' ? undefined : editing}
       onCancel={close} onApply={value => {
         change(editing === 'new' ? [...modifiers, value] : modifiers.map(m => m.id === value.id ? value : m));
         close();
@@ -67,37 +68,53 @@ function Modifiers({ modifiers, change, editing, setEditing }: {
 
 export default function MechanicBuilder({ onTest, confirmDelete, startNew }: {
   startNew?: boolean;
-  onTest: (id: string) => void; confirmDelete: (name: string, remove: () => void) => void;
+  onTest: (id: string) => void; confirmDelete: (name: string, remove: () => void, deletingDraft: boolean) => void;
 }) {
   const { active, saveMechanic, deleteMechanic, storageOk } = useRulesets();
   const { mechanics } = active;
   const core = mechanics.find(m => m.isCore);
-  const [draft, setDraft] = useState<Mechanic | undefined>(() => startNew ? newMechanic(active) : undefined);
+  const [initial, setInitial] = useState(() => startNew ? newMechanic(active) : undefined);
+  const [draft, setDraft] = useState(initial);
+  const [modifierDirty, setModifierDirty] = useState(false);
+  const guard = useEditorGuard(draft, initial, modifierDirty);
   const [editing, setEditing] = useState<Modifier | 'new'>();
   const [saved, setSaved] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const m = draft ?? mechanics[0];
-  const change = (fields: Partial<Mechanic>) => { setDraft({ ...m, ...fields }); setSaved(false); };
+  function change(fields: Partial<Mechanic>) {
+    if (!draft) setInitial(m);
+    setDraft({ ...m, ...fields });
+    setSaved(false);
+  }
+  function cancel() {
+    setInitial(undefined);
+    setDraft(undefined);
+    setEditing(undefined);
+    setSaved(false);
+  }
   function edit(next: Mechanic) {
+    setInitial(next);
     setDraft(next);
     setSaved(false);
     setEditing(undefined);
     requestAnimationFrame(() => { nameRef.current?.focus(); nameRef.current?.select(); });
   }
   return <>
-    {m && <section className="sim-card" aria-label="Edit Mechanic">
-      <form onSubmit={e => {
+    {m && <section className="sim-editor" data-open={!!draft} aria-label="Edit Mechanic">
+      <Back cancel={cancel}/>
+      <h3>Edit Mechanic</h3>
+      <form id="mechanic-form" onSubmit={e => {
         e.preventDefault();
         if (editing) return;
         const value = { ...m, name: m.name.trim() };
         saveMechanic(value);
+        setInitial(value);
         setDraft(value);
         setSaved(true);
       }}>
         <div className="sim-row">
           <input ref={nameRef} aria-label="Mechanic name" placeholder="Name this mechanic" required pattern=".*\S.*"
             value={m.name} onChange={e => change({ name: e.target.value })}/>
-          <button className="sim-primary" disabled={!!editing} aria-live="polite">{saved && storageOk ? '✓ Saved' : 'Save'}</button>
         </div>
         <button type="button" className="sim-core" aria-label="★ Core Mechanic" aria-pressed={m.isCore}
           onClick={() => change({ isCore: !m.isCore })}>
@@ -106,9 +123,12 @@ export default function MechanicBuilder({ onTest, confirmDelete, startNew }: {
         </button>
         <DiceFields m={m} change={change}/>
       </form>
-      <Modifiers modifiers={m.modifiers} change={modifiers => change({ modifiers })} editing={editing} setEditing={setEditing}/>
+      <Modifiers modifiers={m.modifiers} change={modifiers => change({ modifiers })} editing={editing} setEditing={setEditing} setDirty={setModifierDirty}/>
+      <EditorActions cancel={cancel}>
+        <button form="mechanic-form" className="sim-primary" disabled={!!editing} aria-live="polite">{saved && storageOk && !modifierDirty ? '✓ Saved' : 'Save'}</button>
+      </EditorActions>
     </section>}
-    <section className="sim-mechanics" aria-label="All Mechanics">
+    <section className="sim-list sim-mechanics" aria-label="All Mechanics">
       <h3>All Mechanics ({mechanics.length})</h3>
       {!mechanics.length && <p>No mechanics yet. Add your first mechanic to get started.</p>}
       {!core && <p>No core mechanic. New mechanics start from defaults.</p>}
@@ -122,15 +142,15 @@ export default function MechanicBuilder({ onTest, confirmDelete, startNew }: {
           <small title={diceSummary(item)}>{diceSummary(item)}</small>
         </div>
         <div className="sim-row">
-          <button onClick={() => edit(item)}>Edit</button>
-          <button className="sim-action" onClick={() => onTest(item.id)}>Test →</button>
+          <button onClick={() => guard(() => edit(item))}>Edit</button>
+          <button className="sim-action" onClick={() => guard(() => onTest(item.id))}>Test →</button>
           <button aria-label={'Delete mechanic ' + item.name} onClick={() => confirmDelete(item.name, () => {
             deleteMechanic(item.id);
-            if (item.id === m.id) { setDraft(undefined); setSaved(false); setEditing(undefined); }
-          })}><Trash2 size={16}/></button>
+            if (draft?.id === item.id) cancel();
+          }, draft?.id === item.id)}><Trash2 size={16}/></button>
         </div>
       </div>)}
-      <button className="sim-action sim-new" onClick={() => edit(newMechanic(active))}>
+      <button className="sim-action sim-new" onClick={() => guard(() => edit(newMechanic(active)))}>
         + New Mechanic{core && ' (uses Core defaults)'}
       </button>
     </section>

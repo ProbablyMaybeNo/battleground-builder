@@ -2,11 +2,11 @@
  * Battleground Builder - Simulate v2 design tokens (near-black surfaces, Nord accents).
  * Source: Figma "Battleground Builder - Simulate v2" https://www.figma.com/design/sAvvP0nEMQLsSnBOO2AD1z
  * Original palette verified in simulate-v2-flows-wireframes.md, Revision 4 (2026-12-22).
- * Scope: Simulate v2 chrome only. Does NOT replace tokens-build.css (Board Builder build palette).
+ * Shared by Welcome and Board controls via aliases in simulate.css.
  * Components read ONLY these semantic tokens. 1:1 key parity with tokens-simulate-v2.json.
  */
 
-[data-theme="simulate-v2"] {
+.welcome, .app[data-workspace=board], [data-theme="simulate-v2"] {
   color-scheme: dark;
 
 
@@ -54,7 +54,7 @@
   --sim-font-weight-regular: 400;
   --sim-font-weight-medium: 500;
   --sim-font-weight-bold: 700;
-  --sim-font-size-xs: 12px;  /* Uppercase step labels / metadata only, never body */
+  --sim-font-size-xs: 13px;  /* Uppercase step labels / metadata only, never body */
   --sim-font-size-sm: 14px;  /* Dense control labels, chips; minimum on desktop */
   --sim-font-size-md: 16px;  /* Body text; minimum for inputs on mobile (prevents iOS zoom) */
   --sim-font-size-lg: 20px;  /* Section titles (scale ~1.25) */
@@ -91,7 +91,7 @@
   --sim-layout-topbar-height: 56px;  /* Desktop top bar */
   --sim-layout-setup-rail-width: 340px;  /* Desktop left setup rail (01, 04) */
   --sim-layout-report-pane-width: 380px;  /* Desktop right Balance Report pane (02) */
-  --sim-layout-rulesets-drawer-width: 480px;  /* My Rulesets slide-over (03) */
+  --sim-layout-rulesets-drawer-width: 1040px;  /* My Rulesets slide-over (03) */
   --sim-layout-summary-bar-height: 48px;  /* Report summary strip (02) */
   --sim-layout-replay-bar-height: 56px;  /* Read-only replay scrubber (02) */
   --sim-layout-bottom-nav-height: 64px;  /* Mobile bottom tab bar */
