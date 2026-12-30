@@ -56,3 +56,34 @@ test.describe('touch', () => {
     await expect(page.locator('.mode-hint')).toHaveText('Tap to select · Drag to move or box-select');
   });
 });
+
+// W-11: no cut-off labels.
+test('account button label fits at 768', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto('/#board');
+  for (const name of ['.guest-chip', '.help-button', '.account-button']) {
+    const button = page.locator(`.shell-utilities ${name}`);
+    const clipped = await button.evaluate(el => {
+      const owner = el.getBoundingClientRect(), walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const out: string[] = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const range = document.createRange(); range.selectNodeContents(node);
+        if (node.textContent?.trim() && [...range.getClientRects()].some(r => r.left < owner.left - 1 || r.right > owner.right + 1)) out.push(node.textContent);
+        const span = node.parentElement!; if (span.scrollWidth > span.clientWidth) out.push(`truncated "${node.textContent}"`);
+      }
+      return out;
+    });
+    expect(clipped, name).toEqual([]);
+  }
+});
+
+for (const width of [320, 390]) {
+  test(`status text is not cut off at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto('/#board');
+    const bad = await page.locator('.statusbar').evaluate(bar => [...bar.querySelectorAll<HTMLElement>('*')]
+      .filter(el => el.getClientRects().length && el.getBoundingClientRect().width)
+      .flatMap(el => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > innerWidth ? [`${el.className} ${el.scrollWidth}/${el.clientWidth} "${el.textContent}"`] : []));
+    expect(bad).toEqual([]);
+  });
+}

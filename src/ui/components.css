@@ -145,6 +145,13 @@
   .app.app .statusbar .status-mode[data-mode=insert] { color: var(--mode-insert); }
   .app .statusbar .status-notice { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .status-meta { display: flex; gap: 12px; white-space: nowrap; }
+  /* At phone widths the message gets its own row instead of shrinking to nothing. */
+  @media (max-width: 480px) {
+    .app.app .statusbar { flex-wrap: wrap; gap: 2px 10px; padding-block: 4px; }
+    .app.app .statusbar .status-notice { order: 9; flex: 1 1 100%; white-space: normal; text-overflow: clip; }
+    .app.app .statusbar .status-version { display: none; }
+    .app.app .statusbar .status-meta { margin-left: auto; }
+  }
   .app.app .statusbar .status-meta span { color: var(--secondary-text); overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
   @media (max-width: 999px) { .app .status-version { display: none; } }
 
