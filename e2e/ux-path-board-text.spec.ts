@@ -89,12 +89,27 @@ test('account button label fits at 768', async ({ page }) => {
 });
 
 for (const width of [320, 390]) {
-  test(`status text is not cut off at ${width}`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 700 });
+  test(`status text is not cut off and clears the bottom nav at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 700 : 844 });
     await page.goto('/#board');
-    const bad = await page.locator('.statusbar').evaluate(bar => [...bar.querySelectorAll<HTMLElement>('*')]
-      .filter(el => el.getClientRects().length && el.getBoundingClientRect().width)
-      .flatMap(el => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > innerWidth ? [`${el.className} ${el.scrollWidth}/${el.clientWidth} "${el.textContent}"`] : []));
-    expect(bad).toEqual([]);
+    const check = async (label: string) => {
+      const result = await page.locator('.statusbar').evaluate(bar => {
+        const nav = document.querySelector('.sim-bottom')!.getBoundingClientRect();
+        const bad: string[] = [];
+        for (const el of [bar, ...bar.querySelectorAll<HTMLElement>('*')]) {
+          const r = el.getBoundingClientRect();
+          if (!el.getClientRects().length || !r.width) continue;
+          if (r.bottom > nav.top + 0.5) bad.push(`${el.className} bottom ${Math.round(r.bottom)} > nav top ${Math.round(nav.top)}`);
+          if (el !== bar && (el.scrollWidth > el.clientWidth + 1 || r.right > innerWidth)) bad.push(`${el.className} clipped "${el.textContent}"`);
+          // Text must sit inside the bar itself, so a fixed-height bar cannot spill onto the nav.
+          if (el !== bar && el.textContent?.trim() && (r.bottom > bar.getBoundingClientRect().bottom + 0.5)) bad.push(`${el.className} spills out of the bar`);
+        }
+        return bad;
+      });
+      expect(result, label).toEqual([]);
+    };
+    await check('board');
+    for (const name of ['Structures', 'Objects']) { await openSidePanel(page, name); await check(name); await page.keyboard.press('Escape'); }
+    await openFieldGuide(page); await check('field guide');
   });
 }

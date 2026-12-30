@@ -147,7 +147,7 @@
   .status-meta { display: flex; gap: 12px; white-space: nowrap; }
   /* At phone widths the message gets its own row instead of shrinking to nothing. */
   @media (max-width: 480px) {
-    .app.app .statusbar { flex-wrap: wrap; gap: 2px 10px; padding-block: 4px; }
+    .app.app .statusbar { flex-wrap: wrap; gap: 2px 10px; padding-block: 4px; height: auto; min-height: 26px; }
     .app.app .statusbar .status-notice { order: 9; flex: 1 1 100%; white-space: normal; text-overflow: clip; }
     .app.app .statusbar .status-version { display: none; }
     .app.app .statusbar .status-meta { margin-left: auto; }
