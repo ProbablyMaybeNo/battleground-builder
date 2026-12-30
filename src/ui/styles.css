@@ -3774,3 +3774,27 @@ button:disabled { text-shadow: none; box-shadow: none; }
     min-height: 44px;
   }
 }
+
+/* Phone Board view (≤480px): nothing sits on the board in its default view, labels stay with their icons.
+   Desktop and tablet keep the 96px rail and are untouched. */
+@media (max-width:480px) {
+  .app.app .rail { width:76px; }
+  .app.app .rail button { width:70px; padding-inline:0; text-transform:none; }
+  .app.app .rail button span { font:600 13px/1.2 var(--sim-font-sans, "Inter", sans-serif); text-transform:none; letter-spacing:0; }
+  .app.app .board-canvas, .app.app.has-inspector .mode-strip { left:75px; }
+  .app.app .terminal-readouts, .app.app:not(.has-panel) .terminal-readouts { left:84px; }
+  .app.app .side-panel { left:88px; }
+  .app.app .mode-strip, .app.app.has-inspector .mode-strip, .app.app.has-inspector:not(.has-panel) .mode-strip { left:84px; right:8px; bottom:60px; }
+  .app.app .canvas-quick-tools { left:84px; right:8px; bottom:8px; width:auto; justify-content:space-between; }
+  .app.app .board-information { right:8px; }
+  .app.app .orientation-cube { top:48px; right:8px; width:auto; display:flex; align-items:center; gap:4px; }
+  .app.app .orientation-cube .cube-actions { padding:0; }
+  .app.app .orientation-cube .cube-actions button { padding-inline:10px; min-width:44px; min-height:44px; }
+  /* Header: Backup, Help and Account share one row at 320. */
+  .app.app .topbar { gap:4px; padding-inline:8px; }
+  .app.app .topbar .guest-chip { padding:0 10px; gap:6px; flex-shrink:0; }
+  .app.app .topbar .guest-chip-text { display:inline; font:600 13px/1 var(--prose); white-space:nowrap; }
+  .app.app .topbar .guest-chip-prefix { display:none; }
+  /* Welcome: content taller than the screen must start at its heading (centred overflow is clipped above the top). */
+  .welcome { align-content:start; }
+}

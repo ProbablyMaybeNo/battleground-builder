@@ -8,7 +8,8 @@ export default function Welcome({ onChoose, onDismiss }: { onChoose: (workspace:
   const root = useRef<HTMLElement>(null);
   const email = useAccountEmail();
   // Focus starts on the first choice. The app behind Welcome is inert (see App), and Tab wraps inside.
-  useEffect(() => { root.current?.querySelector<HTMLElement>('button')?.focus(); }, []);
+  // preventScroll keeps the heading in view on phones, where the first button sits below the fold.
+  useEffect(() => { root.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); root.current?.scrollTo?.(0, 0); }, []);
 
   return <section className="welcome" ref={root} aria-labelledby="welcome-title" onKeyDown={event => {
     if (event.key === 'Escape') { event.stopPropagation(); onDismiss(); }

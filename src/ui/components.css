@@ -151,6 +151,9 @@
     .app.app .statusbar .status-notice { order: 9; flex: 1 1 100%; white-space: normal; text-overflow: clip; }
     .app.app .statusbar .status-version { display: none; }
     .app.app .statusbar .status-meta { margin-left: auto; }
+    /* Idle: one short row. The "Workspace ready" line, grid size and account name come back when there is something to say. */
+    .app.app .statusbar { padding-inline: 10px; gap: 2px 8px; }
+    .app.app .statusbar[data-idle] .status-notice, .app.app .statusbar[data-idle] .status-meta, .app.app .statusbar .status-grid { display: none; }
   }
   .app.app .statusbar .status-meta span { color: var(--secondary-text); overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
   @media (max-width: 999px) { .app .status-version { display: none; } }
