@@ -3289,6 +3289,7 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
   .board-information dl > div { display:flex; justify-content:space-between; gap:12px; padding:5px 0; }
   .board-information dd { margin:0; text-align:right; }
 }
+@media(max-width:1023px) { .board-information[data-covered=true] { display:none; } }
 .app .camera-presets > button { font-size:14px; overflow-wrap:normal; padding-inline:4px; }
 .app [tabindex]:focus-visible { outline:2px solid var(--nav-border); outline-offset:-2px; }
 @media(max-width:1100px) {
