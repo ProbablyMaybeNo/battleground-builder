@@ -42,9 +42,9 @@ export default function ReportBoard({ board, name, maps, units, inspecting, play
       <span className="heatmap-count" role="status">{layers[layer]} · {quantity}</span>
       {/* Low to high is spelled out and numbered, so the legend never relies on colour alone. */}
       <div className="heatmap-legend" data-layer={layer}>
-        <span>Low · 1</span>
+        <span>Low</span>
         <i aria-hidden="true"/>
-        <span>{peak ? 'High · ' + peak + ' per cell' : 'No ' + layers[layer].toLowerCase() + ' recorded'}</span>
+        <span title={peak ? 'Highest count in one cell' : undefined}>{peak ? 'High · ' + peak : 'None recorded'}</span>
       </div>
     </div>
   </section>;

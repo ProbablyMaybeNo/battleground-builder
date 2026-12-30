@@ -58,7 +58,7 @@ for (const viewport of sizes) {
       await page.goto('/#simulate');
       await page.getByRole('button', { name: 'Run simulations', exact: true }).click();
       await expect(page.locator('.heatmap-legend')).toBeVisible({ timeout: 60000 });
-      await expect(page.locator('.heatmap-legend')).toContainText(/Low .*High/s);
+      await expect(page.locator('.heatmap-legend')).toContainText(/Low.*High/s);
       await audit(page, 'report');
     });
 
