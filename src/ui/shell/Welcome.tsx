@@ -5,14 +5,20 @@ import { useAccountEmail } from '../../account/useAccountEmail';
 import { Button, InlineMessage } from '../components';
 
 export default function Welcome({ onChoose, onDismiss }: { onChoose: (workspace: Workspace) => void; onDismiss: () => void }) {
-  const title = useRef<HTMLHeadingElement>(null);
+  const root = useRef<HTMLElement>(null);
   const email = useAccountEmail();
-  useEffect(() => { title.current?.focus(); }, []);
+  // Focus starts on the first choice. The app behind Welcome is inert (see App), and Tab wraps inside.
+  useEffect(() => { root.current?.querySelector<HTMLElement>('button')?.focus(); }, []);
 
-  return <section className="welcome" aria-labelledby="welcome-title" onKeyDown={event => {
+  return <section className="welcome" ref={root} aria-labelledby="welcome-title" onKeyDown={event => {
     if (event.key === 'Escape') { event.stopPropagation(); onDismiss(); }
+    if (event.key !== 'Tab') return;
+    const items = [...root.current!.querySelectorAll<HTMLElement>('button:not(:disabled)')];
+    const [first, last] = [items[0], items[items.length - 1]];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }}>
-    <h1 id="welcome-title" ref={title} tabIndex={-1}>Welcome to Battleground Builder</h1>
+    <h1 id="welcome-title">Welcome to Battleground Builder</h1>
     <p>Pick a starting point.</p>
     <div className="welcome-paths">
       <section>

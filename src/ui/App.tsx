@@ -3,7 +3,7 @@ import {useCombat} from '../state/combat';
 import {useSpatial} from '../state/spatial';
 import {useBattle} from '../state/battle';
 import {useDisplay} from '../state/display';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import CanvasBoundary from './CanvasBoundary';
 import { Box, Undo2, Grid2X2, Layers3, Video, Magnet, Maximize, Crosshair } from 'lucide-react';
 import BoardScene from '../scene/BoardScene';
@@ -45,6 +45,27 @@ export default function App(){
   const drawer=workspace==='board'&&Boolean(panel);
   const inspector=onBoard&&!battle;
   useEffect(()=>installWorkspaceRouting(useEditor),[]);
+  // While Welcome is open, everything behind it is inert. When it closes, focus lands on the workspace
+  // heading, unless the dismissal already moved focus somewhere (for example a top-bar tab).
+  const wasWelcome=useRef(welcome);
+  useEffect(()=>{
+    if(welcome){
+      const behind=[...document.querySelectorAll<HTMLElement>('.app > :not(main), .app > main > :not(.welcome)')];
+      behind.forEach(node=>{node.inert=true;});
+      return()=>behind.forEach(node=>{node.inert=false;});
+    }
+    if(!wasWelcome.current) return;
+    let frames=0,frame=0;
+    const focusHeading=()=>{
+      if(document.activeElement&&document.activeElement!==document.body) return;
+      const heading=document.querySelector<HTMLElement>('main h1:not(.welcome h1)');
+      if(heading){heading.tabIndex=-1;heading.focus();}
+      else if(frames++<20) frame=requestAnimationFrame(focusHeading);
+    };
+    frame=requestAnimationFrame(focusHeading);
+    return()=>cancelAnimationFrame(frame);
+  },[welcome]);
+  useEffect(()=>{wasWelcome.current=welcome;},[welcome]);
   useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&/^[1-2]$/.test(e.key)){if(!document.querySelector('dialog:modal')){e.preventDefault();dismissWelcome();goToWorkspace(WORKSPACES[Number(e.key)-1],true);}return;}if((e.target as HTMLElement)?.closest('input,textarea,select,[contenteditable=true],[role=dialog],.welcome'))return;if(useBattle.getState().active){if(e.key==='Escape')useBattle.getState().arm(null);if((e.ctrlKey||e.metaKey)&&['s','z','y','x','c','v','a','d'].includes(e.key.toLowerCase()))e.preventDefault();return;}const s=useEditor.getState(),cmd=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();if(s.workspace!=='board'){if(cmd&&k==='s')e.preventDefault();return;}if(cmd){if(k==='c'){e.preventDefault();s.copy();}if(k==='x'){e.preventDefault();s.cut();}if(k==='v'){e.preventDefault();s.paste();}if(k==='s'){e.preventDefault();void saveBoardFromWorkspace();}if(k==='z'){e.preventDefault();if(e.shiftKey)s.redo();else s.undo();}if(k==='y'){e.preventDefault();s.redo();}if(k==='d'){e.preventDefault();s.duplicate();}if(k==='a'){e.preventDefault();useEditor.setState({mode:'select'});s.select([...s.board.structures,...s.board.markers].map(o=>o.id));}return;}if(e.key==='Escape'){if(s.mode==='element'){useEditor.setState({mode:'select',elementParent:null});}else{s.setMode('select');s.select([]);}return;}if((e.target as HTMLElement)?.closest('#workspace-panel-camera,.rail'))return;if(k==='r'&&s.mode==='element'&&s.elementPlacement==='interior'){e.preventDefault();useEditor.setState({elementSide:s.elementSide==='north'?'east':'north'});}if(k==='v')s.setMode('select');if(k==='b')s.setMode('build');if(k==='p')s.setMode('place');if((e.target as HTMLElement)?.closest('.side-panel,.inspector'))return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();s.deleteSelected();return;}if(s.mode==='select'&&s.selected.length){const step=s.board.grid.snap?1:0.25;const d:Record<string,[number,number]>={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};if(d[e.key]){e.preventDefault();s.move(...d[e.key]);}}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[dismissWelcome]);
   return <div data-workspace={workspace} style={{'--panel-width':'300px','--glow':display.clean?0:display.glow*2.55} as React.CSSProperties} className={`app ${display.clean||display.glow===0?'clean-display':''} ${display.texture&&!display.clean?'textured':''} ${drawer?'has-panel':''} ${hasSelection&&inspector?'has-inspector':''}`}>
     <TopBar welcome={welcome} onNavigate={dismissWelcome}/><ServiceNotice/>
