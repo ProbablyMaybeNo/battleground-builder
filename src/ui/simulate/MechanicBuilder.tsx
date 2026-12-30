@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+import { Copy, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { diceTypes, rollModes, type Mechanic, type Modifier, type TargetRule } from '../../simulation/simulateV2/types';
 import { newMechanic } from '../../state/simulateRulesets';
@@ -70,7 +70,7 @@ export default function MechanicBuilder({ onTest, confirmDelete, startNew, start
   startNew?: boolean; startEditId?: string;
   onTest: (id: string) => void; confirmDelete: (name: string, remove: () => void, deletingDraft: boolean) => void;
 }) {
-  const { active, saveMechanic, deleteMechanic, storageOk } = useRulesets();
+  const { active, saveMechanic, deleteMechanic, duplicateMechanic, addSampleMechanic, storageOk } = useRulesets();
   const { mechanics } = active;
   const core = mechanics.find(m => m.isCore);
   const [initial, setInitial] = useState(() => startNew ? newMechanic(active) : mechanics.find(item => item.id === startEditId));
@@ -132,7 +132,14 @@ export default function MechanicBuilder({ onTest, confirmDelete, startNew, start
     </section>}
     <section className="sim-list sim-mechanics" aria-label="All Mechanics">
       <h3>All Mechanics ({mechanics.length})</h3>
-      {!mechanics.length && <p>No mechanics yet. Add your first mechanic to get started.</p>}
+      {!mechanics.length && <div className="sim-empty-list">
+        <p>No mechanics yet. A mechanic is one dice roll the simulator can make, such as an attack.</p>
+        <button className="sim-action" onClick={() => {
+          const copy = addSampleMechanic();
+          requestAnimationFrame(() => document.querySelector<HTMLElement>(`[aria-label="Duplicate mechanic ${copy.name}"]`)
+            ?.closest('.sim-mechanic')?.querySelector<HTMLElement>('button')?.focus());
+        }}>Start from Attack Roll</button>
+      </div>}
       {!core && <p>No core mechanic. New mechanics start from defaults.</p>}
       {mechanics.map(item => <div key={item.id} className="sim-mechanic" data-editing={m?.id === item.id}>
         <div className="sim-description">
@@ -146,6 +153,7 @@ export default function MechanicBuilder({ onTest, confirmDelete, startNew, start
         <div className="sim-row">
           <button onClick={() => guard(() => edit(item))}>Edit</button>
           <button className="sim-action" onClick={() => guard(() => onTest(item.id))}>Test →</button>
+          <button aria-label={'Duplicate mechanic ' + item.name} onClick={() => guard(() => { const copy = duplicateMechanic(item.id); if (copy) edit(copy); })}><Copy size={16}/></button>
           <button aria-label={'Delete mechanic ' + item.name} onClick={() => confirmDelete(item.name, () => {
             deleteMechanic(item.id);
             if (draft?.id === item.id) cancel();

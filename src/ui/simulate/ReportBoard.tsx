@@ -23,6 +23,7 @@ export default function ReportBoard({ board, name, maps, units, inspecting, play
   const [layer, setLayer] = useState<Layer>('kills');
   const map = maps.find(h => h.layer === layer)!;
   const quantity = map.cells.reduce((sum, c) => sum + c.count, 0);
+  const peak = map.cells.reduce((max, c) => Math.max(max, c.count), 0);
 
   return <section className="report-board" aria-label={name + ' heatmap'}>
     <div className="heatmap-controls">
@@ -39,6 +40,12 @@ export default function ReportBoard({ board, name, maps, units, inspecting, play
     <div className="sim-viewport" data-playing={playing}>
       <SimulationBoard cameraControls={cameraControls} board={board} map={map} units={units}/>
       <span className="heatmap-count" role="status">{layers[layer]} · {quantity}</span>
+    </div>
+    {/* Low to high is spelled out and numbered, so the legend never relies on colour alone. */}
+    <div className="heatmap-legend" data-layer={layer}>
+      <span>Low · 1</span>
+      <i aria-hidden="true"/>
+      <span>{peak ? 'High · ' + peak + ' per cell' : 'No ' + layers[layer].toLowerCase() + ' recorded'}</span>
     </div>
   </section>;
 }

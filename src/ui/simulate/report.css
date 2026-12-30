@@ -89,6 +89,25 @@
   color: var(--secondary-text);
   border: var(--edge);
 }
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--sim-space-2);
+  padding: 4px 2px;
+  font: 13px var(--mono);
+  color: var(--sim-color-text-secondary);
+}
+.heatmap-legend i {
+  flex: 0 1 120px;
+  height: 10px;
+  border: 1px solid var(--sim-color-border-strong);
+  border-radius: var(--sim-radius-sm);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--heat) 28%, transparent), var(--heat));
+}
+.heatmap-legend[data-layer=kills] { --heat: var(--sim-color-danger); }
+.heatmap-legend[data-layer=hits] { --heat: var(--sim-color-accent); }
+.heatmap-legend[data-layer=movement] { --heat: var(--sim-color-team-a); }
+.heatmap-legend[data-layer=objectives] { --heat: var(--sim-color-success); }
 .sim-report {
   grid-area: pane;
   display: flex;

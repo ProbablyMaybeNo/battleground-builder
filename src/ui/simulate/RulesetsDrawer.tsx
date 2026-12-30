@@ -1,4 +1,4 @@
-import { Pencil, Trash2, X } from 'lucide-react';
+import { Copy, Pencil, Trash2, X } from 'lucide-react';
 import { useContext, useLayoutEffect, useState, type RefObject } from 'react';
 import { tabListKeys } from '../components';
 import { Dialog, loopFocus } from '../components/Dialog';
@@ -31,6 +31,7 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
       </select>
       <button className="sim-action" onClick={() => setNaming('New')}>+ New Ruleset</button>
       <button aria-label="Rename ruleset" onClick={() => setNaming('Rename')}><Pencil size={16}/></button>
+      <button aria-label="Duplicate ruleset" onClick={() => guard(() => { state.duplicateRuleset(); setTab(0); })}><Copy size={16}/></button>
       <button aria-label="Delete ruleset" onClick={() => confirmDelete(active.name, state.deleteRuleset)}><Trash2 size={16}/></button>
     </div>
     <div role="tablist" className="sim-tabs" aria-label="Ruleset sections" onKeyDown={tabListKeys}>
