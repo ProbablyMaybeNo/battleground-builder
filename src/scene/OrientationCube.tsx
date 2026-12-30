@@ -45,6 +45,10 @@ export default function OrientationCube({bridge}:{bridge:NavigationBridge}) {
         tiles.filter(t=>t.f===f).forEach(t=>polygons[f][t.i]?.setAttribute('points',t.points.map(project).join(' ')));
         // Affine face basis keeps lettering attached to the rotating solid.
         const c=face.n.clone().applyQuaternion(inverse),u=face.u.clone().applyQuaternion(inverse),v=face.v.clone().applyQuaternion(inverse);
+        // Lettering is attached to the solid, so a tilted face shrinks it. Grow the font until the glyphs render at 13px,
+        // as far as the word still fits its face (and never below 13px at the svg's own scale).
+        const scale=(svg.current?.getBoundingClientRect().width||140)/140,across=Math.max(Math.min(Math.hypot(u.x,u.y),Math.hypot(v.x,v.y)),.2);
+        labels[f]?.style.setProperty('font-size',`${Math.max(13/scale,Math.min(13/(scale*across),104/face.name.length))}px`);
         labels[f]?.setAttribute('transform',`matrix(${u.x},${-u.y},${-v.x},${v.y},${70+c.x*32},${67-c.y*32})`);
       });
     };

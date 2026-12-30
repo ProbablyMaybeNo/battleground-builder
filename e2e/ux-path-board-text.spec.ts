@@ -113,3 +113,48 @@ for (const width of [320, 390]) {
     await openFieldGuide(page); await check('field guide');
   });
 }
+
+// W-05: raised text must not crowd neighbouring navigation. Each rail label stays inside its rail and keeps a gap from the primary nav.
+for (const viewport of [{ width: 1280, height: 800 }, { width: 768, height: 1024 }, { width: 390, height: 844 }, { width: 320, height: 700 }]) {
+  test(`rail labels keep clear of each other at ${viewport.width}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/#board');
+    const geometry = await page.evaluate(() => {
+      const box = (el: Element) => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom }; };
+      const rail = document.querySelector('.rail')!.getBoundingClientRect();
+      const nav = [...document.querySelectorAll('.primary-nav button')].map(button => box(button));
+      return { rail, labels: [...document.querySelectorAll('.rail button span')].map(box), nav, fonts: [...document.querySelectorAll('.rail button span')].map(el => parseFloat(getComputedStyle(el).fontSize)) };
+    });
+    for (const label of geometry.labels) {
+      expect(label.left).toBeGreaterThanOrEqual(geometry.rail.left + 4);
+      expect(label.right).toBeLessThanOrEqual(geometry.rail.right - 4);
+    }
+    expect(Math.min(...geometry.fonts)).toBeGreaterThanOrEqual(13);
+    if (viewport.width >= 700) {
+      // Side-by-side rails: at least 8px between the widest primary label and the widest rail label.
+      const navRight = Math.max(...geometry.nav.map(n => n.right)), railLeft = Math.min(...geometry.labels.map(l => l.left));
+      expect(railLeft - navRight).toBeGreaterThanOrEqual(8);
+    }
+  });
+}
+
+// W-05: orientation cube lettering renders at 13px or more (smallest axis) in the default isometric view.
+for (const viewport of [{ width: 1280, height: 800 }, { width: 768, height: 1024 }, { width: 390, height: 844 }, { width: 320, height: 700 }]) {
+  test(`orientation cube labels are 13px at ${viewport.width} and stay on their faces`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/#board');
+    await page.waitForTimeout(800);
+    const result = await page.evaluate(() => [...document.querySelectorAll<SVGTextElement>('.orientation-cube text')]
+      .filter(t => (t.parentElement as unknown as HTMLElement).style.display !== 'none').map(t => {
+        const m = t.getScreenCTM()!, size = parseFloat(t.style.fontSize) * Math.min(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));
+        const boxes = [...t.parentElement!.querySelectorAll('polygon')].map(p => p.getBoundingClientRect());
+        const face = { width: Math.max(...boxes.map(b => b.right)) - Math.min(...boxes.map(b => b.left)), height: Math.max(...boxes.map(b => b.bottom)) - Math.min(...boxes.map(b => b.top)) }, text = t.getBoundingClientRect();
+        return { word: t.textContent, size, fits: text.width <= face.width + 1 && text.height <= face.height + 1 };
+      }));
+    expect(result.length).toBeGreaterThan(0);
+    for (const label of result) {
+      expect(label.size, label.word ?? '').toBeGreaterThanOrEqual(12.9);
+      expect(label.fits, `${label.word} stays on its face`).toBe(true);
+    }
+  });
+}
