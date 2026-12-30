@@ -30,11 +30,11 @@ test('undo during footprint drawing cancels the pending edit', async ({page:p}) 
 test('lost pointer capture cancels a footprint and the next drag still works',async({page:p})=>{
  await p.goto('/');await p.getByRole('button',{name:'Toggle Canvas panel',exact:true}).click();await p.getByText('New board · dimensions',{exact:true}).click();await p.getByRole('button',{name:'Create blank board',exact:true}).click();await p.getByRole('button',{name:'Close Board settings',exact:true}).click();
  await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();await p.getByRole('button',{name:'Build B',exact:true}).click();
- await p.mouse.move(486,198);await p.mouse.down({button:'right'});await p.mouse.move(574,321,{steps:8});
+ await p.mouse.move(496,198);await p.mouse.down({button:'right'});await p.mouse.move(584,321,{steps:8});
  await p.locator('canvas').evaluate(canvas=>{for(let id=0;id<10;id++)if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);});
- await p.mouse.move(575,321);await p.mouse.up({button:'right'});
+ await p.mouse.move(585,321);await p.mouse.up({button:'right'});
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!).structures)).toHaveLength(0);
- await p.mouse.move(486,198);await p.mouse.down({button:'right'});await p.mouse.move(574,321,{steps:8});await p.mouse.up({button:'right'});
+ await p.mouse.move(496,198);await p.mouse.down({button:'right'});await p.mouse.move(584,321,{steps:8});await p.mouse.up({button:'right'});
  expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!).structures)).toHaveLength(1);
 });
 
