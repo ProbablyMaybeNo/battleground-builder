@@ -1,6 +1,6 @@
 import { Html } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { Color } from 'three';
 import type { Board } from '../../domain/model';
 import { Minus, Plus, RotateCcw, RotateCw } from 'lucide-react';
@@ -11,6 +11,47 @@ import CanvasBoundary from '../CanvasBoundary';
 import { normalizedCells } from './heatmap';
 
 const accents = { kills: 'danger', hits: 'accent', movement: 'team-a', objectives: 'success' };
+
+// Drei moves the HTML anchors independently of React as the camera turns.
+function SpawnLabelLayout() {
+  const canvas = useThree(state => state.gl.domElement);
+  useLayoutEffect(() => {
+    const preview = canvas.closest('.board-canvas')!;
+    const layout = () => {
+      const bounds = canvas.getBoundingClientRect();
+      const gap = 4;
+      const occupied = Array.from(preview.querySelectorAll('.sim-position b, .sk-marker'), el => el.getBoundingClientRect());
+      for (const label of preview.querySelectorAll<HTMLElement>('.sim-position span')) {
+        const anchor = label.parentElement!.getBoundingClientRect();
+        const { width, height } = label.getBoundingClientRect();
+        const x = anchor.left + (anchor.width - width) / 2;
+        const y = anchor.top - gap - height;
+        const left = Math.max(bounds.left + gap, Math.min(x, bounds.right - gap - width));
+        // Try the usual position first, then the nearest clear space above or below a token.
+        const rows = [y, bounds.top + gap, bounds.bottom - gap - height,
+          ...occupied.flatMap(box => [box.top - gap - height, box.bottom + gap])];
+        const top = rows.sort((a, b) => Math.abs(a - y) - Math.abs(b - y)).find(row =>
+          row >= bounds.top + gap && row + height <= bounds.bottom - gap &&
+          occupied.every(box => left + width + gap <= box.left || left >= box.right + gap ||
+            row + height + gap <= box.top || row >= box.bottom + gap));
+        if (top === undefined) continue;
+        label.style.translate = (left - x) + 'px ' + (top - y) + 'px';
+        occupied.push(new DOMRect(left, top, width, height));
+      }
+    };
+    const observer = new MutationObserver(changes => {
+      if (changes.some(change => change.type === 'childList' ||
+        (change.target as Element).classList.contains('sim-unit-anchor'))) layout();
+    });
+    observer.observe(preview, { subtree: true, childList: true, attributeFilter: ['style'] });
+    layout();
+    return () => {
+      observer.disconnect();
+      for (const label of preview.querySelectorAll<HTMLElement>('.sim-position span')) label.style.removeProperty('translate');
+    };
+  }, [canvas]);
+  return null;
+}
 
 function HeatmapOverlay({ board, map }: { board: Board; map: Heatmap }) {
   const canvas = useThree(state => state.gl.domElement);
@@ -70,6 +111,7 @@ export default function SimulationBoard({ board, units, map, children, cameraCon
   }, [board, symbols, onMarker]);
   return <CanvasBoundary><BoardScene previewBoard={preview} readOnly previewCamera={cameraControls ? camera : undefined}>
     {children}
+    {onMarker && <SpawnLabelLayout/>}
     {map && <HeatmapOverlay board={preview} map={map}/>}
     {onMarker && board.markers.filter(m => symbols.has(m.id)).map(m =>
       <Html key={'marker-' + m.id} position={[m.x + m.w / 2, (m.elevation ?? 0) + 1.13, m.y + m.d / 2]} center zIndexRange={[6, 5]}>
