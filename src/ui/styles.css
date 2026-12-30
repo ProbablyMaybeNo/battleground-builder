@@ -2929,13 +2929,14 @@ button:disabled {
 .workspace-structures .catalog-head { font-size:17px; letter-spacing:0; gap:8px; }
 
 /* Compact commands and a wider navigation rail; status green is distinct from mint. */
-.app .rail { width:88px; }
-.app .rail button { width:82px; }
+.app .rail { width:96px; }
+.app .board-canvas, .app .terminal-readouts, .app.has-inspector .mode-strip { left:95px; }
+.app .rail button { width:90px; }
 .app .rail button span { font-size:13px; }
-.app .side-panel { left:92px; }
-.app:not(.has-panel) .terminal-readouts { left:96px; }
-.app .mode-strip { left:96px; transform:none; }
-.app:has(.side-panel) .mode-strip { left:calc(120px + var(--panel-width,300px)); }
+.app .side-panel { left:112px; }
+.app:not(.has-panel) .terminal-readouts { left:116px; }
+.app .mode-strip { left:116px; transform:none; }
+.app:has(.side-panel) .mode-strip { left:calc(128px + var(--panel-width,300px)); }
 .app .panel-header h2,.app .authoring-header h2 { font-size:20px; }
 .app .section-label,.app .catalog-head,.workspace-content .library-section > .catalog-head { font-size:16px; }
 .app .action,.app .segmented button,.app .camera-presets > button,
@@ -3277,7 +3278,7 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 @media(max-width:1100px) {
   .app.has-panel.has-inspector .inspector { display:none; }
   .app.has-panel.has-inspector .selection-handoff { display:block; flex-shrink:0; margin:8px 12px; }
-  .app.has-panel.has-inspector .mode-strip { left:calc(120px + var(--panel-width)); right:12px; bottom:88px; }
+  .app.has-panel.has-inspector .mode-strip { left:calc(128px + var(--panel-width)); right:12px; bottom:88px; }
   .app.has-panel.has-inspector .canvas-quick-tools { right:28px; }
   .app.has-panel.has-inspector .terminal-readouts { display:flex; }
 }
@@ -3295,7 +3296,7 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 @media(max-width:1100px) {
   .app { --inspector-space:384px; }
   .app.has-inspector:not(.has-panel) .canvas-quick-tools { right:var(--inspector-space); }
-  .app.app.has-inspector:not(.has-panel) .mode-strip { left:96px; right:var(--inspector-space); bottom:88px; }
+  .app.app.has-inspector:not(.has-panel) .mode-strip { left:116px; right:var(--inspector-space); bottom:88px; }
 }
 @media(max-width:960px) { .app { --inspector-space:334px; } }
 .app .battle-event-log { max-height:280px; overflow:auto; overscroll-behavior:contain; border:1px solid var(--divider); padding:8px; }
