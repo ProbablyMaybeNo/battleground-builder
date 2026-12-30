@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Board } from '../../domain/model';
 import { Pause, Play, RotateCcw, StepBack, StepForward } from 'lucide-react';
 import { biasWarnings, wilson } from '../../simulation/simulateV2/skirmishEngine';
-import type { SkirmishSummary } from '../../simulation/simulateV2/skirmishTypes';
+import type { SkirmishSetup, SkirmishSummary } from '../../simulation/simulateV2/skirmishTypes';
 import type { ReplayFrame, SkirmishRun } from '../../simulation/simulateV2/types';
 import type { SavedBoardEntry } from '../../state/simulateBoards';
 import { snapshotKey } from '../../state/simulateRulesets';
@@ -34,8 +34,8 @@ function Overview({ summary: s }: { summary: SkirmishSummary }) {
   </section>;
 }
 
-function takeaway(summary: SkirmishSummary) {
-  const warning = biasWarnings(summary.sideBias);
+function takeaway(summary: SkirmishSummary, firstTurn: SkirmishSetup['firstTurn']) {
+  const warning = biasWarnings(summary.sideBias, firstTurn);
   if (warning) return warning;
   const gap = summary.teamAWinRate - summary.teamBWinRate;
   const lead = gap ? 'Team ' + (gap > 0 ? 'A' : 'B') + ' led by ' + average(Math.abs(gap) * 100) + ' percentage points.'
@@ -50,9 +50,9 @@ function BiasCheck({ summary }: { summary: SkirmishSummary }) {
     <summary>Side-swap bias check</summary>
     <dl>
       <dt>Auto-swap sides</dt><dd>{bias.enabled ? 'On · Paired' : 'Off'}</dd>
-      <dt>Normal · Team A wins</dt><dd>{percent(bias.normalTeamAWinRate)}</dd>
-      <dt>Swapped · Team A wins</dt><dd>{paired ? percent(bias.swappedTeamAWinRate) : '—'}</dd>
-      <dt>Side delta <small>(normal − swapped)</small></dt><dd>{paired ? (bias.delta > 0 ? '+' : '') + average(bias.delta * 100) + ' pp' : '—'}</dd>
+      <dt>Team A in its own area <small>(normal)</small></dt><dd>{percent(bias.normalTeamAWinRate)}</dd>
+      <dt>Team A in Team B’s area <small>(swapped)</small></dt><dd>{paired ? percent(bias.swappedTeamAWinRate) : '—'}</dd>
+      <dt>Difference <small>(own area − Team B’s area)</small></dt><dd>{paired ? (bias.delta > 0 ? '+' : '') + average(bias.delta * 100) + ' pp' : '—'}</dd>
       <dt>First-turn win rate</dt><dd>{percent(bias.firstTurnWinRate)}</dd>
     </dl>
   </details>;
@@ -215,7 +215,7 @@ export default function SkirmishReport({ result, entries, edit, run, hint, progr
       {!source && <p>Saved board unavailable. Showing the original board dimensions without terrain.</p>}
       <Overview summary={summary}/>
       <section className="report-card balance-callout">
-        <h2>Balance Callout</h2><p>{takeaway(summary)}</p>
+        <h2>Balance Callout</h2><p>{takeaway(summary, result.setup.firstTurn)}</p>
       </section>
       <BiasCheck summary={summary}/>
       <Scoring summary={summary}/>

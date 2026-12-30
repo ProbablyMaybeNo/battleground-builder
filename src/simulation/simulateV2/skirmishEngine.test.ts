@@ -152,10 +152,36 @@ describe('skirmish simulation', () => {
 
   it('flags each bias independently at its threshold, including fractional side deltas', () => {
     const bias = { enabled: true, normalTeamAWinRate: .5, swappedTeamAWinRate: .6, delta: .5 - .6, firstTurnWinRate: .6 };
-    expect(biasWarnings(bias)).toMatch(/side advantage.*swapped.*first-turn advantage/);
-    expect(biasWarnings({ ...bias, enabled: false })).not.toContain('side advantage');
+    expect(biasWarnings(bias)).toMatch(/starting area looks stronger.*first-turn advantage/);
+    expect(biasWarnings({ ...bias, enabled: false })).not.toContain('starting area');
     expect(biasWarnings({ ...bias, enabled: false })).toContain('first-turn advantage');
     expect(biasWarnings({ ...bias, delta: .099, firstTurnWinRate: .599 })).toBe('');
+  });
+
+  describe('side-advantage message', () => {
+    const bias = { enabled: true, normalTeamAWinRate: 1, swappedTeamAWinRate: 0, delta: 1, firstTurnWinRate: .5 };
+    const check = 'Check spawn edges, terrain and objectives near each area.';
+
+    it('names Team A\u2019s area when Team A wins more from its own area', () => {
+      expect(biasWarnings(bias)).toBe('Team A\u2019s starting area looks stronger. Team A won 100% from its own area and 0% from Team B\u2019s. ' + check);
+    });
+
+    it('names Team B\u2019s area when Team A wins more from Team B\u2019s area', () => {
+      expect(biasWarnings({ ...bias, normalTeamAWinRate: 0, swappedTeamAWinRate: 1, delta: -1 }, 'random'))
+        .toBe('Team B\u2019s starting area looks stronger. Team A won 0% from its own area and 100% from Team B\u2019s. ' + check);
+    });
+
+    it('stays quiet below the 10-point threshold and when swapping is off', () => {
+      expect(biasWarnings({ ...bias, normalTeamAWinRate: .55, swappedTeamAWinRate: .46, delta: .09 })).toBe('');
+      expect(biasWarnings({ ...bias, enabled: false })).toBe('');
+    });
+
+    it('says turn order could also be the cause when the first team is fixed', () => {
+      for (const fixed of ['team_a', 'team_b'] as const) {
+        expect(biasWarnings(bias, fixed)).toMatch(/looks stronger.*turn order.*could also be the cause.*Random first turn/i);
+      }
+      expect(biasWarnings(bias, 'random')).not.toMatch(/turn order/i);
+    });
   });
 
   it('pairs sides and first turns, awards kill VP, reports Wilson bounds and handles wipeout off', async () => {
@@ -167,7 +193,7 @@ describe('skirmish simulation', () => {
     expect(s.records[1]).toMatchObject({ firstTeam: 'B', winner: 'B', teamBKillVp: 3, teamBVp: 3, endedBy: 'wipeout' });
     expect(s.teamAWinRateCi95[0]).toBeCloseTo(.23659, 4);
     expect(s.teamBWinRateCi95[1]).toBeCloseTo(.76341, 4);
-    expect(callout).toMatch(/95% CI.*Kills.*side/);
+    expect(callout).toMatch(/95% CI.*Kills.*starting area/);
     const random = await run({ autoSwapSides: true, firstTurn: 'random' });
     random.skirmish.records.forEach((r, i, records) => {
       expect(r.swappedSides).toBe(i % 2 === 1);
