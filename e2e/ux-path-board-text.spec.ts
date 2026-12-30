@@ -48,9 +48,20 @@ test.describe('touch', () => {
       expect.soft(short, name).toEqual([]);
       await page.keyboard.press('Escape');
     }
+    // The inspector is a Board panel too: select a structure and measure it.
+    await page.evaluate(() => { document.querySelector<HTMLButtonElement>('[aria-label="Toggle Structures panel"]')!.click(); });
+    await page.getByRole('button', { name: 'On board 8' }).tap();
+    await page.locator('.entity-list > button').first().tap();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.inspector')).toBeVisible();
+    const inspectorShort = await page.locator('.inspector').evaluate(panel => [...panel.querySelectorAll<HTMLElement>('button, select, summary, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])')]
+      .filter(el => el.getClientRects().length && el.offsetParent)
+      .flatMap(el => { const h = el.getBoundingClientRect().height; return h < 43.5 ? [`${el.tagName.toLowerCase()} ${Math.round(h)}px "${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)}"`] : []; }));
+    expect(inspectorShort, 'inspector').toEqual([]);
     const text = await page.locator('body').innerText();
     expect(text).not.toMatch(/Shift adds|right-click|right-drag|Right-drag|Right drag/i);
-    await page.getByRole('button', { name: 'Toggle Structures panel', exact: true }).tap();
+    if (!await page.locator('.side-panel').isVisible()) await page.getByRole('button', { name: 'Toggle Structures panel', exact: true }).tap();
+    await page.getByRole('button', { name: 'Structure types' }).tap();
     await expect(page.locator('.side-panel .hint').first()).toContainText('Place structure at coordinates');
     await page.keyboard.press('Escape');
     await expect(page.locator('.mode-hint')).toHaveText('Tap to select · Drag to move or box-select');

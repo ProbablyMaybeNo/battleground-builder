@@ -57,6 +57,22 @@ for (const viewport of sizes) {
       await expect(sheet).toBeVisible();
       await sheet.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
       await expectFocusClear(page, '.sk-drawer');
+      // The sheet itself must end above the bottom nav, its sticky header must not hide a focused
+      // control, and scrolled to the end its last control clears the sheet edge.
+      const geometry = await sheet.evaluate(el => {
+        const box = el.getBoundingClientRect(), nav = document.querySelector('.sim-bottom')?.getBoundingClientRect();
+        const header = el.querySelector('header')!.getBoundingClientRect();
+        el.scrollTop = el.scrollHeight;
+        const controls = [...el.querySelectorAll<HTMLElement>('button,input,select,summary')].filter(c => c.offsetParent);
+        const last = controls[controls.length - 1].getBoundingClientRect();
+        const spawn = [...el.querySelectorAll('label')].find(l => /Spawn Edge/.test(l.textContent ?? ''))?.querySelector('select')?.getBoundingClientRect();
+        return { sheetBottom: box.bottom, navTop: nav && nav.top > innerHeight / 2 ? nav.top : innerHeight, headerBottom: header.bottom, lastBottom: last.bottom, spawn: spawn ? { top: spawn.top, bottom: spawn.bottom } : null };
+      });
+      expect(geometry.sheetBottom).toBeLessThanOrEqual(geometry.navTop + 0.5);
+      expect(geometry.lastBottom).toBeLessThanOrEqual(geometry.sheetBottom - 8);
+      expect(geometry.spawn, 'Spawn Edge select exists').not.toBeNull();
+      expect(geometry.spawn!.top).toBeGreaterThanOrEqual(geometry.headerBottom);
+      expect(geometry.spawn!.bottom).toBeLessThanOrEqual(geometry.sheetBottom);
       await page.keyboard.press('Escape');
       await expectFocusClear(page, '.sim-setup-content');
       const scroller = page.locator('.sim-setup-content');
@@ -92,5 +108,24 @@ for (const viewport of [{ width: 320, height: 700 }, { width: 390, height: 844 }
     await openSidePanel(page, 'Objects');
     await expect(info).toBeHidden();
     expect(await page.evaluate(() => document.activeElement?.closest('.board-information'))).toBeNull();
+  });
+}
+
+// W-02: when Board info had focus and steps aside, focus lands in the panel, never on body.
+for (const viewport of [{ width: 320, height: 700 }, { width: 768, height: 1024 }]) {
+  test(`W-02 focus is not lost when Board info hides at ${viewport.width}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/#board');
+    for (const open of ['[aria-label="Toggle Structures panel"]', '[aria-label="Toggle Objects panel"]', 'button[aria-label="Help"]']) {
+      await page.evaluate(selector => {
+        document.querySelector<HTMLElement>('.board-information summary')!.focus();
+        document.querySelector<HTMLElement>(selector)!.click();
+      }, open);
+      await expect(page.locator('.board-information summary')).toBeHidden();
+      await expect.poll(() => page.evaluate(() => document.activeElement === document.body || !document.activeElement)).toBe(false);
+      expect(await page.evaluate(() => !!document.activeElement?.closest('[id^=workspace-panel-]'))).toBe(true);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.board-information summary')).toBeVisible();
+    }
   });
 }

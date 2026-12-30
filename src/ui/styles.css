@@ -3616,7 +3616,7 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
 }
 @media(pointer:coarse) {
  /* W-07: finger-sized Board panel fields and buttons. */
- .app.app .side-panel :is(button,select,summary,.action,input:not([type=checkbox],[type=radio],[type=range],[type=file])) { min-height:44px; }
+ .app.app :is(.side-panel,.inspector) :is(button,select,summary,.action,input:not([type=checkbox],[type=radio],[type=range],[type=file])) { min-height:44px; }
  .app.app .compact-library-row { min-height:46px; grid-template-columns:minmax(0,1fr) auto 44px 44px 44px; }
  .app.app .compact-library-row .icon-button { width:44px; height:44px; }
  .app.app .compact-library-row .account-save-icon { width:44px; height:44px; min-height:44px; }

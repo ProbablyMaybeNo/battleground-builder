@@ -90,12 +90,19 @@
   border: var(--edge);
 }
 .heatmap-legend {
+  position: absolute;
+  bottom: 42px;
+  left: 8px;
+  z-index: 5;
+  pointer-events: none;
   display: flex;
   align-items: center;
   gap: var(--sim-space-2);
-  padding: 4px 2px;
+  padding: 2px 6px;
   font: 13px var(--mono);
   color: var(--sim-color-text-secondary);
+  background: var(--well);
+  border: var(--edge);
 }
 .heatmap-legend i {
   flex: 0 1 120px;
@@ -335,7 +342,7 @@
 }
 .sk-bias small { font-size: 13px; }
 @media (min-width: 1024px) {
-  .sk-report .sim-report { padding: 10px 14px; }
+  .sk-report .sim-report { padding: 10px 14px; gap: 4px; }
   .sk-report .sk-scores { padding-block: 8px; }
   .sk-report summary { padding-block: 5px; }
 }

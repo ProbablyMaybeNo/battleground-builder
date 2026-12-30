@@ -14,10 +14,10 @@ for (const viewport of sizes) {
   test.describe(`axe ${viewport.width}x${viewport.height}`, () => {
     test.use({ viewport });
 
-    test('Welcome', async ({ browser }) => {
-      const context = await browser.newContext({ viewport, storageState: { cookies: [], origins: [] } });
+    test('Welcome', async ({ browser, baseURL }) => {
+      const context = await browser.newContext({ baseURL, viewport, storageState: { cookies: [], origins: [] } });
       const page = await context.newPage();
-      await page.goto('http://127.0.0.1:4193/');
+      await page.goto('/');
       await expect(page.getByRole('button', { name: 'Build a board', exact: true })).toBeFocused();
       await audit(page, 'welcome');
       await context.close();
