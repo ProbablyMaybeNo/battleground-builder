@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {SIDE_PANELS,panelToggle} from './panels';
+import {SIDE_PANELS,openFieldGuide,panelToggle} from './panels';
 
 for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:768,height:600},{width:768,height:480},{width:1024,height:480}]) {
  test(`workspace chrome stays usable at ${viewport.width}x${viewport.height}`,async({page})=>{

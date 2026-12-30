@@ -5,8 +5,8 @@ test('expanded terrain catalog places, counts, and reloads all requested categor
  await p.getByRole('button',{name:'Toggle Camera panel',exact:true}).click();await p.getByRole('button',{name:'Top down',exact:true}).click();await p.getByRole('button',{name:'Close Camera',exact:true}).click();await p.getByRole('button',{name:'Build B',exact:true}).click();
  const entries=[['Ruins','ruins'],['Scatter','scatter'],['Obstacles','obstacle'],['Roads','road'],['Rivers / lakes','water'],['Woods','woods']] as const;
  for(const [i,[label,kind]] of entries.entries()){
-  const row=p.getByRole('button',{name:new RegExp(`^${label} .*default height`)});await row.click();
-  const x=486+i*78;await p.mouse.move(x,426);await p.mouse.down({button:'right'});await p.mouse.move(x+35,461,{steps:8});await p.mouse.up({button:'right'});
+  const row=p.getByRole('button',{name:new RegExp(`^${label} .*(default height|per floor)`)});await row.click();
+  const x=520+i*78;await p.mouse.move(x,426);await p.mouse.down({button:'right'});await p.mouse.move(x+35,461,{steps:8});await p.mouse.up({button:'right'});
   await expect(row).toContainText('01');
   expect(await p.evaluate(()=>JSON.parse(localStorage.getItem('nexus.board.draft.v1')!).structures.at(-1).type)).toBe(kind);
  }
