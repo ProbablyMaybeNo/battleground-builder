@@ -73,7 +73,17 @@ export default function TestSequence() {
               {mod.label} {effectSummary(mod)} ×
             </button>)}
           <Picker label="+ Mod">
-            {!m.modifiers.length && <p>No modifiers yet. Add one in My Rulesets.</p>}
+            {!m.modifiers.length && <>
+              <p>No modifiers yet.</p>
+              <button onClick={() => {
+                // The drawer restores focus to a node that may have re-rendered, so hand it back to this step's + Mod.
+                drawer.dialog.current?.addEventListener('close', () => requestAnimationFrame(() => {
+                  const step = document.getElementById('sim-step-' + i);
+                  (step?.querySelector<HTMLElement>('.sim-picker > button') ?? step)?.focus();
+                }), { once: true });
+                drawer.open('edit_mechanic', ruleset.id, m.id);
+              }}>Add modifier in Rulesets</button>
+            </>}
             {m.modifiers.map(mod => <label key={mod.id}>
               <input type="checkbox" checked={ids.includes(mod.id)} onChange={() => toggle(mod.id)}/>
               {[mod.label, effectSummary(mod), triggerSummary(mod.trigger)].filter(Boolean).join(' · ')}

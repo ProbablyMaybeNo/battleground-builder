@@ -6,11 +6,11 @@ import { createRulesetsStore } from '../../state/simulateRulesets';
 type Store = ReturnType<typeof createRulesetsStore>;
 const Context = createContext<Store | null>(null);
 
-type Destination = 'mechanics' | 'units' | 'new' | 'win_conditions';
+type Destination = 'mechanics' | 'units' | 'new' | 'win_conditions' | 'edit_mechanic';
 const DrawerContext = createContext<{
   dialog: RefObject<HTMLDialogElement | null>;
-  request?: { destination: Destination; rulesetId: string; key: number };
-  open: (destination: Destination, rulesetId: string) => void;
+  request?: { destination: Destination; rulesetId: string; key: number; mechanicId?: string };
+  open: (destination: Destination, rulesetId: string, mechanicId?: string) => void;
   boardSlot: HTMLDivElement | null;
   setBoardSlot: (node: HTMLDivElement | null) => void;
   running: boolean;
@@ -37,10 +37,10 @@ export function RulesetsProvider({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [boardSlot, setBoardSlot] = useState<HTMLDivElement | null>(null);
   const [running, setRunning] = useState(false);
-  const [request, setRequest] = useState<{ destination: Destination; rulesetId: string; key: number }>();
-  function open(destination: Destination, rulesetId: string) {
+  const [request, setRequest] = useState<NonNullable<React.ContextType<typeof DrawerContext>>['request']>();
+  function open(destination: Destination, rulesetId: string, mechanicId?: string) {
     store?.getState().switchRuleset(rulesetId);
-    setRequest(last => ({ destination, rulesetId, key: (last?.key ?? 0) + 1 }));
+    setRequest(last => ({ destination, rulesetId, mechanicId, key: (last?.key ?? 0) + 1 }));
     dialog.current?.showModal();
   }
   return <Context.Provider value={store}>

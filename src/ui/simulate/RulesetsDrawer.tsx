@@ -43,8 +43,9 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
     <div className="sim-panels" key={active.id}>
       {tabs.map((label, i) => <div key={label} role="tabpanel" id={'rules-panel-' + i}
         aria-labelledby={'rules-tab-' + i} hidden={tab !== i}>
-        {tab === i && (i === 0 ? <MechanicBuilder key={request?.destination === 'new' ? request.key : 'edit'}
-          startNew={request?.destination === 'new' && request.rulesetId === active.id} confirmDelete={confirmDelete} onTest={id => { state.testMechanic(id); onTest(); }}/>
+        {tab === i && (i === 0 ? <MechanicBuilder key={request?.destination === 'new' || request?.destination === 'edit_mechanic' ? request.key : 'edit'}
+          startNew={request?.destination === 'new' && request.rulesetId === active.id}
+          startEditId={request?.destination === 'edit_mechanic' && request.rulesetId === active.id ? request.mechanicId : undefined} confirmDelete={confirmDelete} onTest={id => { state.testMechanic(id); onTest(); }}/>
           : i === 1 ? <UnitsGearTab/> : <WinConditionsTab/>)}
       </div>)}
     </div>

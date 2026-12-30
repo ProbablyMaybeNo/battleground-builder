@@ -1,5 +1,5 @@
 import { Trash2 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { diceTypes, rollModes, type Mechanic, type Modifier, type TargetRule } from '../../simulation/simulateV2/types';
 import { newMechanic } from '../../state/simulateRulesets';
 import ModifierEditor from './ModifierEditor';
@@ -66,14 +66,14 @@ function Modifiers({ modifiers, change, editing, setEditing, setDirty }: {
   </>;
 }
 
-export default function MechanicBuilder({ onTest, confirmDelete, startNew }: {
-  startNew?: boolean;
+export default function MechanicBuilder({ onTest, confirmDelete, startNew, startEditId }: {
+  startNew?: boolean; startEditId?: string;
   onTest: (id: string) => void; confirmDelete: (name: string, remove: () => void, deletingDraft: boolean) => void;
 }) {
   const { active, saveMechanic, deleteMechanic, storageOk } = useRulesets();
   const { mechanics } = active;
   const core = mechanics.find(m => m.isCore);
-  const [initial, setInitial] = useState(() => startNew ? newMechanic(active) : undefined);
+  const [initial, setInitial] = useState(() => startNew ? newMechanic(active) : mechanics.find(item => item.id === startEditId));
   const [draft, setDraft] = useState(initial);
   const [modifierDirty, setModifierDirty] = useState(false);
   const guard = useEditorGuard(draft, initial, modifierDirty);
@@ -81,6 +81,8 @@ export default function MechanicBuilder({ onTest, confirmDelete, startNew }: {
   const [saved, setSaved] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const m = draft ?? mechanics[0];
+  // Opened from a + Mod popover: the requested mechanic is already in the editor, so put the cursor on its name.
+  useEffect(() => { if (startEditId) requestAnimationFrame(() => { nameRef.current?.focus(); nameRef.current?.select(); }); }, [startEditId]);
   function change(fields: Partial<Mechanic>) {
     if (!draft) setInitial(m);
     setDraft({ ...m, ...fields });
