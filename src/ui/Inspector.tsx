@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Copy, Trash2, Plus, Move, ArrowLeft, RotateCw, Save, WandSparkles, Check } from 'lucide-react';
 import { useEditor } from '../state/editor';
+import { useCoarsePointer } from './useCoarsePointer';
 import { usesStoreys, groundLayer, bounds, joinError, kinds, markerNames, type Structure, type Marker, type Element, type ElementKind, type StructureKind, DEFAULT_STRUCTURE_SYMBOL, DEFAULT_MARKER_SYMBOL, normalizeSymbol } from '../domain/model';
 import { Action, NumberField, PanelHeader, TextField } from './Controls';
 import AccountSaveAction from '../account/AccountSaveAction';
@@ -22,13 +23,14 @@ function SymbolField({value,fallback,onChange}:{value?:string;fallback:string;on
  return <label className="field symbol-field"><span>Symbol (1–2 characters)</span><input aria-label="Symbol" value={draft} placeholder={fallback} maxLength={8} onChange={e=>setDraft(e.target.value)} onBlur={commit} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}/></label>;
 }
 function StructureProperties({s}:{s:Structure}) {
+  const touch=useCoarsePointer();
  const b=useEditor(st=>st.board), patch=useEditor(st=>st.patchStructure), floor=useEditor(st=>st.elementFloor), r=bounds(s), active=Math.min(floor,s.floors);
  const placement=useEditor(st=>st.elementPlacement), side=useEditor(st=>st.elementSide), width=useEditor(st=>st.elementWidth), mode=useEditor(st=>st.mode);
  const start=(type:ElementKind)=>useEditor.setState({mode:'element',elementParent:s.id,elementType:type,elementFloor:active,elementWidth:type==='wall'&&placement==='interior'?0:1,selected:[s.id],notice:placement==='interior'?type==='wall'?`Interior wall defaults to the available span. Set a shorter length below if needed; click repeatedly to place more.`:`Click repeatedly to place ${type}s on floor ${active}. Finish when done.`:`Click repeatedly to add ${type}s to floor ${active}. Finish when done.`});
  return <><div className="popup-name">{s.name}</div><div className="popup-summary"><span>TYPE</span><b>{b.types[s.type].name}</b><span>SIZE</span><b>{r.w} × {r.d}″ <small>/ {s.height}″ H</small></b></div>
  {s.type==='building'&&<p className="hint">Roof at {s.height}″ above its base. In spatial battles it is a walkable level; reach it by climbing or by adding an access link in Battle.</p>}
  {s.type==='ruins'&&<p className="hint">Open-topped ruins have no roof. Their interior floors remain available in spatial battles.</p>}
- <Action className="full" onClick={()=>useEditor.getState().rotateStructure(s.id,1)}><RotateCw size={14}/>Rotate structure 90°</Action><p className="hint">Shift + right-drag left or right to rotate in 90° steps. Escape cancels.</p>
+ <Action className="full" onClick={()=>useEditor.getState().rotateStructure(s.id,1)}><RotateCw size={14}/>Rotate structure 90°</Action><p className="hint">{touch?'Use Rotate structure 90° to turn it.':'Shift + right-drag left or right to rotate in 90° steps. Escape cancels.'}</p>
  <div className="popup-floor-row"><span>FLOOR</span><button aria-label="Decrease floors" disabled={s.floors===1||groundLayer(s)} onClick={()=>patch(s.id,{floors:s.floors-1})}>−</button><div className="floor-tabs" role="group" aria-label="Active floor">{Array.from({length:s.floors},(_,i)=><button key={i} aria-label={`Select floor ${i+1}`} aria-pressed={active===i+1} onClick={()=>useEditor.setState({elementFloor:i+1})}>{i+1}</button>)}</div><button aria-label="Increase floors" disabled={s.floors===12||groundLayer(s)} onClick={()=>{patch(s.id,{floors:s.floors+1});useEditor.setState({elementFloor:s.floors+1});}}>+</button></div>
  <label className="slider-field"><span>Opacity <b>{Math.round(s.opacity*100)}%</b></span><input type="range" aria-label="Opacity" min={10} max={100} step={5} value={Math.round(s.opacity*100)} onChange={e=>patch(s.id,{opacity:Number(e.target.value)/100})}/></label>
  <div className="segmented" role="group" aria-label="Element placement"><button className={placement==='edge'?'active':''} aria-pressed={placement==='edge'} onClick={()=>useEditor.setState({elementPlacement:'edge'})}>Exterior edges</button><button className={placement==='interior'?'active':''} aria-pressed={placement==='interior'} onClick={()=>useEditor.setState({elementPlacement:'interior'})}>Inside building</button></div>

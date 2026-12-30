@@ -33,3 +33,26 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 768, height: 1024
     }
   });
 }
+
+// W-07: under a coarse pointer, Board panel controls are at least 44px tall and hints use touch wording.
+test.describe('touch', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test('Board panel controls are 44px tall and hints describe touch', async ({ page }) => {
+    await page.goto('/#board');
+    expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBe(true);
+    for (const name of ['Board', 'Structures', 'Objects', 'Camera']) {
+      await page.getByRole('button', { name: `Toggle ${name === 'Board' ? 'Canvas' : name} panel`, exact: true }).tap();
+      const short = await page.locator('.side-panel').evaluate(panel => [...panel.querySelectorAll<HTMLElement>('button, select, summary, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])')]
+        .filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && el.offsetParent)
+        .flatMap(el => { const h = el.getBoundingClientRect().height; return h < 43.5 ? [`${el.tagName.toLowerCase()} ${Math.round(h)}px "${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)}"`] : []; }));
+      expect.soft(short, name).toEqual([]);
+      await page.keyboard.press('Escape');
+    }
+    const text = await page.locator('body').innerText();
+    expect(text).not.toMatch(/Shift adds|right-click|right-drag|Right-drag|Right drag/i);
+    await page.getByRole('button', { name: 'Toggle Structures panel', exact: true }).tap();
+    await expect(page.locator('.side-panel .hint').first()).toContainText('Place structure at coordinates');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.mode-hint')).toHaveText('Tap to select · Drag to move or box-select');
+  });
+});
