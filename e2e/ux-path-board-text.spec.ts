@@ -158,3 +158,17 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 768, height: 1024
     }
   });
 }
+
+// The wider rail must not push canvas controls under it or off the canvas.
+for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 700 }]) {
+  test(`canvas controls stay inside the canvas at ${viewport.width}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/#board');
+    const railRight = (await page.locator('.rail').boundingBox())!.x + (await page.locator('.rail').boundingBox())!.width;
+    for (const selector of ['.canvas-quick-tools', '.mode-strip', '.mode-hint']) {
+      const box = (await page.locator(selector).first().boundingBox())!;
+      expect(box.x, selector).toBeGreaterThanOrEqual(railRight - 0.5);
+      expect(box.x + box.width, selector).toBeLessThanOrEqual(viewport.width + 0.5);
+    }
+  });
+}

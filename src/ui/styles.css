@@ -2950,7 +2950,7 @@ button:disabled {
 .app .toggle.on i,.app .saved-dot,.app .status-dot { box-shadow:0 0 calc(5px * var(--glow,1)) color-mix(in srgb, var(--text) 38%, transparent); }
 
 /* Keep the board guidance clear of the navigation rail and readable at compact heights. */
-.app .mode-strip { left:96px; right:12px; max-width:none; }
+.app .mode-strip { left:104px; right:12px; max-width:none; }
 .app .mode-hint { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
 .battle-setup-guide { margin:8px 0 12px; padding:10px 12px; border:1px solid color-mix(in srgb, var(--nav-border) 53%, transparent); background:color-mix(in srgb, var(--nav-border) 4%, transparent); }
@@ -3044,7 +3044,7 @@ button:disabled {
 .app .first-run-card { border:1px solid color-mix(in srgb, var(--main-border) 33%, transparent); padding:10px; margin:8px 0 12px; background:color-mix(in srgb, var(--main-border) 3%, transparent); }
 @media (max-width:900px) {
   .app .side-panel { width:min(var(--panel-width,300px),calc(100vw - 88px)); }
-  .app .mode-strip { left:84px; right:8px; }
+  .app .mode-strip { left:104px; right:8px; }
   .app .terminal-readouts span:nth-child(n+4) { display:none; }
 }
 @media (max-height:700px) {
@@ -3306,6 +3306,7 @@ body,.app,.app .rail,.app .topbar,.app .statusbar,
   .app.app.has-panel .canvas-quick-tools { right:8px; }
   .app .side-panel { max-width:calc(100vw - 104px); }
 }
+@media(max-width:480px) { .app.app .canvas-quick-tools { right:8px; } }
 .app .workspace-structures .catalog-head > span { white-space:nowrap; font-size:14px; letter-spacing:0; }
 
 .guide-note { margin:12px 14px; padding:11px 12px; border:1px solid var(--divider); border-left:3px solid var(--nav-border); background:var(--surface-raised); }
