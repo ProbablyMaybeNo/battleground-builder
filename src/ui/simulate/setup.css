@@ -88,6 +88,7 @@
   max-height: 180px;
   overflow: auto;
 }
+.sim-options-inline { position: static; margin-top: 3px; }
 .sim-options label { display: flex; align-items: center; gap: 8px; min-height: var(--control); cursor: pointer; overflow-wrap: anywhere; }
 .sim-options input { width: 18px; height: 18px; flex: none; accent-color: var(--sim-color-accent); }
 .sim-compare { padding: 9px; border-radius: var(--curve); background: var(--raised); }
