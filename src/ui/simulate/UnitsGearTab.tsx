@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+import { Copy, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { uid } from '../../domain/model';
 import type { UnitTemplate } from '../../simulation/simulateV2/types';
@@ -7,7 +7,7 @@ import NumberField from './NumberField';
 import { useRulesets } from './RulesetsProvider';
 
 export default function UnitsGearTab() {
-  const { active, saveUnit, deleteUnit } = useRulesets();
+  const { active, saveUnit, deleteUnit, duplicateUnit } = useRulesets();
   const [draft, set] = useState<UnitTemplate>();
   const guard = useEditorGuard(draft, active.units.find(u => u.id === draft?.id));
   const close = () => set(undefined);
@@ -31,6 +31,7 @@ export default function UnitsGearTab() {
                   <small>HP {u.hp} · Move {u.moveInches}" · Range {u.rangeInches}"</small>
                 </div>
                 <button onClick={() => guard(() => set(u))}>Edit</button>
+                <button aria-label={'Duplicate ' + u.name} onClick={() => guard(() => set(duplicateUnit(u.id)))}><Copy size={16}/></button>
                 <button aria-label={'Remove ' + u.name} onClick={() => {
                   if (draft?.id === u.id) guard(() => { close(); deleteUnit(u.id); });
                   else deleteUnit(u.id);

@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {SIDE_PANELS,closeFieldGuide,openFieldGuide,panelToggle} from './panels';
 
+// Inter is intended for the navigation controls only (primary nav, bottom nav, Backup/Help/Account, phone rail labels).
 test('interface uses the loaded font, black surfaces and consistent action semantics',async({page})=>{
   await page.goto('/');await page.evaluate(()=>document.fonts.ready);
   expect(await page.evaluate(()=>document.fonts.check('400 14px "JetBrains Mono"'))).toBe(true);
@@ -22,7 +23,7 @@ test('interface uses the loaded font, black surfaces and consistent action seman
   await expect(toggle.locator('.toggle')).toHaveCSS('border-top-color',green);
   for(const panel of ['Board','Structures','Objects']){
     await panelToggle(page,panel).click();
-    const wrong=await page.locator('.app').evaluate(app=>Array.from(app.querySelectorAll('*')).filter(el=>el.getClientRects().length&&Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent?.trim())).filter(el=>!/^"(JetBrains Mono|IBM Plex Sans)"/.test(getComputedStyle(el).fontFamily)).map(el=>el.textContent?.slice(0,80)));
+    const wrong=await page.locator('.app').evaluate(app=>Array.from(app.querySelectorAll('*')).filter(el=>el.getClientRects().length&&Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent?.trim())).filter(el=>!/^"(JetBrains Mono|IBM Plex Sans)"/.test(getComputedStyle(el).fontFamily)&&!(/^"?Inter"?/.test(getComputedStyle(el).fontFamily)&&el.closest('.primary-nav,.sim-bottom,.shell-utilities,.rail'))).map(el=>el.textContent?.slice(0,80)));
     expect(wrong,panel).toEqual([]);
   }
 });

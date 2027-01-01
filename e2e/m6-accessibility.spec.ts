@@ -57,7 +57,7 @@ test.describe('fresh browser accessibility', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
   test('axe on Welcome', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Welcome to Battleground Builder' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Build a board', exact: true })).toBeFocused();
     await audit(page, 'welcome');
   });
 });

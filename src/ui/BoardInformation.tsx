@@ -1,12 +1,22 @@
+import {useEffect, useRef} from 'react';
 import {useEditor} from '../state/editor';
 import {useBattle} from '../state/battle';
 
 export default function BoardInformation() {
   const board=useEditor(s=>s.board), view=useEditor(s=>s.cameraOrientation), panel=useEditor(s=>s.panel), workspace=useEditor(s=>s.workspace), mode=useEditor(s=>s.mode);
-  const battle=useBattle(s=>s.active);
+  const battle=useBattle(s=>s.active), helpOpen=useEditor(s=>s.helpOpen);
+  const details=useRef<HTMLDetailsElement>(null), covered=!!panel||helpOpen;
+  // Below 1024px the button would sit over the open panel's header, so CSS hides it. Close the
+  // popover first and keep focus out of a hidden control.
+  useEffect(()=>{
+    const node=details.current;
+    if(!covered||!node) return;
+    if(node.contains(document.activeElement)) document.querySelector<HTMLElement>('[id^=workspace-panel-] button:not(:disabled), [id^=workspace-panel-]')?.focus();
+    node.open=false;
+  },[covered]);
   const empty=!board.structures.length&&!board.markers.length;
   return <>
-    <details className="board-information" onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus();}}}>
+    <details className="board-information" ref={details} data-covered={covered} onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus();}}}>
       <summary>Board info</summary>
       <dl><div><dt>Name</dt><dd>{board.name}</dd></div><div><dt>Board</dt><dd>{board.width} × {board.depth} inches</dd></div>
         <div><dt>Structures</dt><dd>{board.structures.length}</dd></div>

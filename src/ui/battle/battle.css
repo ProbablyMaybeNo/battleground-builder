@@ -62,7 +62,7 @@
   .setup-count { margin-bottom: 12px; font: 700 14px/20px var(--mono); }
 
   .unit-mark { display: inline-grid; flex: none; place-items: center; padding: 2px; border: 2px solid var(--text); border-radius: 50%; background: var(--bg); }
-  .unit-mark i { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%; font: 700 12px/12px var(--mono); font-style: normal; }
+  .unit-mark i { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%; font: 700 13px/12px var(--mono); font-style: normal; }
   .unit-ring-dashed { border-style: dashed; }
   .unit-ring-double { border-width: 4px; border-style: double; }
   .unit-ring-dotted { border-style: dotted; }

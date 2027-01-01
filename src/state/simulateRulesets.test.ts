@@ -252,3 +252,87 @@ describe('private rulesets', () => {
     expect(state().active.name).toBe('In memory');
   });
 });
+
+describe('duplicating rulesets, mechanics and units', () => {
+  beforeEach(() => {
+    const data = new Map<string, string>();
+    vi.stubGlobal('localStorage', { getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => data.set(key, value) });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('copies a mechanic with new ids, a distinct name and no second core', () => {
+    const store = createRulesetsStore().getState;
+    const source = { ...store().active.mechanics[0], modifiers: [modifiers[0], modifiers[2]] };
+    store().saveMechanic(source);
+    const first = store().duplicateMechanic(source.id)!;
+    const second = store().duplicateMechanic(source.id)!;
+    expect([first.name, second.name]).toEqual(['Attack Roll (copy)', 'Attack Roll (copy 2)']);
+    const { mechanics } = store().active;
+    expect(mechanics).toHaveLength(3);
+    expect(new Set(mechanics.map(m => m.id)).size).toBe(3);
+    expect(mechanics.filter(m => m.isCore).map(m => m.id)).toEqual([source.id]);
+    expect(first.modifiers.map(m => m.id)).not.toContain('bonus');
+    expect(first.modifiers.map(m => m.type)).toEqual(['flat_bonus', 'reroll']);
+    expect(store().duplicateMechanic('missing')).toBeUndefined();
+  });
+
+  it('copies a unit with a new id and a distinct name', () => {
+    const store = createRulesetsStore().getState;
+    const [rifleman] = store().active.units;
+    const copy = store().duplicateUnit(rifleman.id)!;
+    expect(copy).toMatchObject({ name: 'Rifleman (copy)', team: 'A', count: 3, hp: 3 });
+    expect(copy.id).not.toBe(rifleman.id);
+    expect(store().active.units).toHaveLength(3);
+  });
+
+  it('copies a ruleset with new ids throughout and working internal references', () => {
+    const store = createRulesetsStore().getState;
+    const original = store().active;
+    const mechanic = { ...original.mechanics[0], modifiers: [modifiers[3]] };
+    store().saveMechanic(mechanic);
+    const [preset, ...rest] = store().active.winConditions;
+    store().saveWinCondition({ ...preset, defaultObjective: { ...preset.defaultObjective, interactMechanicId: mechanic.id } });
+    const source = store().active;
+    const copy = store().duplicateRuleset();
+    expect(copy.name).toBe('My Ruleset (copy)');
+    expect(store().active.id).toBe(copy.id);
+    expect(store().rulesets).toHaveLength(2);
+    const ids = (r: typeof copy) => [r.id, ...r.mechanics.map(m => m.id), ...r.mechanics.flatMap(m => m.modifiers.map(x => x.id)),
+      ...r.units.map(u => u.id), ...r.winConditions.map(w => w.id)];
+    const used = new Set(ids(source));
+    expect(ids(copy).filter(id => used.has(id))).toEqual([]);
+    expect(copy.mechanics).toHaveLength(source.mechanics.length);
+    expect(copy.winConditions).toHaveLength(rest.length + 1);
+    // The copied win condition points at the copied mechanic, not the original.
+    expect(copy.winConditions[0].defaultObjective.interactMechanicId).toBe(copy.mechanics[0].id);
+    expect(copy.mechanics[0].id).not.toBe(source.mechanics[0].id);
+    // The original is untouched.
+    expect(store().rulesets.find(r => r.id === source.id)).toEqual(source);
+    // The saved copy still validates after a reload.
+    expect(createRulesetsStore().getState().rulesets.map(r => r.id)).toEqual([source.id, copy.id]);
+  });
+});
+
+describe('starting from the sample mechanic', () => {
+  beforeEach(() => {
+    const data = new Map<string, string>();
+    vi.stubGlobal('localStorage', { getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => data.set(key, value) });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('adds Attack Roll as the core of an empty ruleset, with new ids each time', () => {
+    const store = createRulesetsStore().getState;
+    store().createRuleset('Empty');
+    expect(store().active.mechanics).toEqual([]);
+    const first = store().addSampleMechanic();
+    expect(store().active.mechanics).toEqual([expect.objectContaining({ name: 'Attack Roll', isCore: true, diceCount: 2, diceType: 'd6', target: { kind: 'gte', value: 7 } })]);
+    store().createRuleset('Another');
+    expect(store().addSampleMechanic().id).not.toBe(first.id);
+  });
+
+  it('never creates a second core', () => {
+    const store = createRulesetsStore().getState;
+    store().addSampleMechanic();
+    expect(store().active.mechanics.filter(m => m.isCore)).toHaveLength(1);
+  });
+});

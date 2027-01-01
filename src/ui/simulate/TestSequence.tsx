@@ -4,7 +4,8 @@ import type { TestSequenceStep } from '../../simulation/simulateV2/types';
 import { useRulesets, useRulesetsDrawer } from './RulesetsProvider';
 import { diceSummary, effectSummary, triggerSummary } from './summaries';
 
-function Picker({ label, children }: { label: string; children: ReactNode }) {
+// `inline` opens in the flow instead of floating, for short notes that must not cover the controls below.
+function Picker({ label, inline, children }: { label: string; inline?: boolean; children: ReactNode }) {
   const [show, setShow] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   function close() { setShow(false); button.current?.focus(); }
@@ -20,7 +21,7 @@ function Picker({ label, children }: { label: string; children: ReactNode }) {
     choices[(i + (e.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length]?.focus();
   }}>
     <button ref={button} aria-expanded={show} onClick={() => setShow(!show)}>{label}</button>
-    {show && <div className="sim-options" role="group" aria-label={label} onClick={e => {
+    {show && <div className={inline ? 'sim-options sim-options-inline' : 'sim-options'} role="group" aria-label={label} onClick={e => {
       if ((e.target as Element).closest('button')) close();
     }}>{children}</div>}
   </div>;
@@ -72,8 +73,18 @@ export default function TestSequence() {
             <button key={mod.id} title={triggerSummary(mod.trigger)} onClick={() => toggle(mod.id)}>
               {mod.label} {effectSummary(mod)} ×
             </button>)}
-          <Picker label="+ Mod">
-            {!m.modifiers.length && <p>No modifiers yet. Add one in My Rulesets.</p>}
+          <Picker label="+ Mod" inline={!m.modifiers.length}>
+            {!m.modifiers.length && <>
+              <p>No modifiers yet.</p>
+              <button onClick={() => {
+                // The drawer restores focus to a node that may have re-rendered, so hand it back to this step's + Mod.
+                drawer.dialog.current?.addEventListener('close', () => requestAnimationFrame(() => {
+                  const step = document.getElementById('sim-step-' + i);
+                  (step?.querySelector<HTMLElement>('.sim-picker > button') ?? step)?.focus();
+                }), { once: true });
+                drawer.open('edit_mechanic', ruleset.id, m.id);
+              }}>Add modifier in Rulesets</button>
+            </>}
             {m.modifiers.map(mod => <label key={mod.id}>
               <input type="checkbox" checked={ids.includes(mod.id)} onChange={() => toggle(mod.id)}/>
               {[mod.label, effectSummary(mod), triggerSummary(mod.trigger)].filter(Boolean).join(' · ')}

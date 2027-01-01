@@ -81,7 +81,7 @@
     .app .primary-nav button { min-height: 62px; }
     .app .primary-nav [aria-current=page] { box-shadow: inset 3px 0 var(--sim-color-accent); }
     .topbar .shell-utilities { padding: 6px; z-index: calc(var(--sim-z-sticky) + 1); }
-    .topbar .shell-utilities button { flex-direction: column; max-width: 100%; padding: 4px; overflow: hidden; }
+    .topbar .shell-utilities button { flex-direction: column; width: 100%; max-width: 100%; padding: 4px; overflow: hidden; }
     .topbar .shell-utilities button span { display: block; font: 600 13px var(--prose); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .topbar .shell-utilities .guest-chip-text { white-space: normal; }
     .primary-nav button:focus-visible { outline-offset: -3px; }
@@ -351,7 +351,8 @@
       flex-direction: column;
       flex: 1;
       overflow: auto;
-      scroll-padding: 12px;
+      scroll-padding: 12px 12px 20px;
+      padding-bottom: 8px;
     }
     .sim-setup-content > *, .balance-workspace > * { flex-shrink: 0; }
     .sim-workspace .report-empty { justify-content: center; gap: 8px; }
@@ -454,7 +455,7 @@
 
 @layer simulate {
   .welcome,
-  [data-workspace=board] :is(.topbar, .rail, .canvas-quick-tools, .orientation-cube, .board-information, .mode-strip) {
+  [data-workspace=board] :is(.topbar, .rail, .canvas-quick-tools, .orientation-cube, .board-information, .mode-strip, .side-panel, .inspector) {
     --bg: var(--sim-color-bg-surface);
     --surface-raised: var(--sim-color-bg-raised);
     --control-border: var(--sim-color-border-strong);
@@ -465,5 +466,6 @@
     --mode-normal: var(--sim-color-accent);
     --mode-insert: var(--sim-color-accent);
     --focus-ring: var(--sim-color-focus-ring);
+    --status-success: var(--sim-color-accent);
   }
 }

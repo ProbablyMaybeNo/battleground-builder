@@ -1,4 +1,4 @@
-import { Pencil, Trash2, X } from 'lucide-react';
+import { Copy, Pencil, Trash2, X } from 'lucide-react';
 import { useContext, useLayoutEffect, useState, type RefObject } from 'react';
 import { tabListKeys } from '../components';
 import { Dialog, loopFocus } from '../components/Dialog';
@@ -31,6 +31,7 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
       </select>
       <button className="sim-action" onClick={() => setNaming('New')}>+ New Ruleset</button>
       <button aria-label="Rename ruleset" onClick={() => setNaming('Rename')}><Pencil size={16}/></button>
+      <button aria-label="Duplicate ruleset" onClick={() => guard(() => { state.duplicateRuleset(); setTab(0); })}><Copy size={16}/></button>
       <button aria-label="Delete ruleset" onClick={() => confirmDelete(active.name, state.deleteRuleset)}><Trash2 size={16}/></button>
     </div>
     <div role="tablist" className="sim-tabs" aria-label="Ruleset sections" onKeyDown={tabListKeys}>
@@ -43,8 +44,9 @@ function RulesetContents({ onTest }: { onTest: () => void }) {
     <div className="sim-panels" key={active.id}>
       {tabs.map((label, i) => <div key={label} role="tabpanel" id={'rules-panel-' + i}
         aria-labelledby={'rules-tab-' + i} hidden={tab !== i}>
-        {tab === i && (i === 0 ? <MechanicBuilder key={request?.destination === 'new' ? request.key : 'edit'}
-          startNew={request?.destination === 'new' && request.rulesetId === active.id} confirmDelete={confirmDelete} onTest={id => { state.testMechanic(id); onTest(); }}/>
+        {tab === i && (i === 0 ? <MechanicBuilder key={request?.destination === 'new' || request?.destination === 'edit_mechanic' ? request.key : 'edit'}
+          startNew={request?.destination === 'new' && request.rulesetId === active.id}
+          startEditId={request?.destination === 'edit_mechanic' && request.rulesetId === active.id ? request.mechanicId : undefined} confirmDelete={confirmDelete} onTest={id => { state.testMechanic(id); onTest(); }}/>
           : i === 1 ? <UnitsGearTab/> : <WinConditionsTab/>)}
       </div>)}
     </div>

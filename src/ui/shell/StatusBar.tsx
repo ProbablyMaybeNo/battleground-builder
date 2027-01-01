@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useBattle } from '../../state/battle';
-import { useEditor } from '../../state/editor';
+import { IDLE_NOTICE, useEditor } from '../../state/editor';
 import { useSpatial } from '../../state/spatial';
 import { useAccountEmail } from '../../account/useAccountEmail';
 import { BUILD_ID } from '../../simulation/buildCheck';
@@ -40,10 +40,12 @@ export default function StatusBar() {
   const onBoard = workspace === 'board';
   const insert = typing || (onBoard && (mode !== 'select' || Boolean(preset) || Boolean(armed) || (battle.active && Boolean(battle.placingId))));
   const text = battle.active ? battle.message : notice;
-  return <footer className="statusbar">
+  // The idle "Workspace ready" line is hidden on phones (see components.css); errors, saves and prompts still show.
+  const idle = !battle.active && notice === IDLE_NOTICE;
+  return <footer className="statusbar" data-idle={idle || undefined}>
     <b className="status-mode" data-mode={insert ? 'insert' : 'normal'}>{insert ? 'INSERT' : 'NORMAL'}</b>
     <div className="status-board">{onBoard
-      ? <>{width} × {depth}″<span className="status-divider" />GRID 1″<span className="status-divider" />{count} OBJECTS</>
+      ? <>{width} × {depth}″<span className="status-divider" /><span className="status-grid">GRID 1″<span className="status-divider" /></span>{count} OBJECTS</>
       : workspaceNames[workspace].toUpperCase()}</div>
     <div key={text} className="status-notice" role="status" title={text}>{text}</div>
     {onBoard && <div className="coordinates">X <b>{cursor?.x.toString().padStart(2, '0') ?? '—'}</b> Y <b>{cursor?.y.toString().padStart(2, '0') ?? '—'}</b></div>}

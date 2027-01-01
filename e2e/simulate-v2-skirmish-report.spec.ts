@@ -64,7 +64,7 @@ test('compares both teams, draws, Wilson intervals, pace, bias and marker scorin
   }
   await expect(markers.locator('tbody tr')).toHaveCount(2);
   await expect(bias.locator('p')).toHaveCount(0);
-  const warning = callout.match(/Possible .*/)?.[0];
+  const warning = callout.match(/(Team [AB]’s starting area|Possible) .*/)?.[0];
   if (warning) await expect(report.locator('.balance-callout p')).toHaveText(warning);
   else await expect(report.locator('.balance-callout p')).toContainText(/led by|equally often/);
   expect(callout).toMatch(/95% CIs.*overlap.*Wipeouts.*VP/);

@@ -41,11 +41,16 @@ function newRuleset(name: string): Ruleset {
   };
 }
 
-function starter(): Ruleset {
-  return { ...newRuleset('My Ruleset'), mechanics: [{
+// The sample core mechanic, with fresh ids every time.
+export function sampleMechanic(): Mechanic {
+  return {
     id: uid(), name: 'Attack Roll', isCore: true, diceCount: 2, diceType: 'd6', rollMode: 'sum',
     target: { kind: 'gte', value: 7 }, modifiers: [],
-  }] };
+  };
+}
+
+function starter(): Ruleset {
+  return { ...newRuleset('My Ruleset'), mechanics: [sampleMechanic()] };
 }
 
 export function newMechanic(ruleset: Ruleset): Mechanic {
@@ -116,16 +121,54 @@ interface RulesetsState extends Snapshot, SkirmishDraft {
   createRuleset(name: string): void;
   renameRuleset(name: string): void;
   deleteRuleset(): void;
+  duplicateRuleset(): Ruleset;
   saveMechanic(mechanic: Mechanic): void;
   deleteMechanic(id: string): void;
+  duplicateMechanic(id: string): Mechanic | undefined;
+  addSampleMechanic(): Mechanic;
   saveUnit(unit: UnitTemplate): void;
   deleteUnit(id: string): void;
+  duplicateUnit(id: string): UnitTemplate | undefined;
   saveWinCondition(preset: WinConditionPreset): void;
   deleteWinCondition(id: string): void;
   duplicateWinCondition(id: string): WinConditionPreset | undefined;
   testMechanic(id: string): void;
   undoDelete(): void;
   dismissUndo(): void;
+}
+
+// "X (copy)", then "X (copy 2)" and so on, so a copy never shares its source's name.
+export function copyName(name: string, taken: string[]) {
+  const base = name.replace(/ \(copy(?: \d+)?\)$/, '');
+  const used = new Set(taken.map(n => n.toLowerCase()));
+  let candidate = base + ' (copy)';
+  for (let n = 2; used.has(candidate.toLowerCase()); n++) candidate = base + ' (copy ' + n + ')';
+  return candidate;
+}
+
+export function copyMechanic(mechanic: Mechanic, mechanics: Mechanic[]): Mechanic {
+  // Only one mechanic can be the core, and the original keeps it.
+  return { ...structuredClone(mechanic), id: uid(), name: copyName(mechanic.name, mechanics.map(m => m.name)), isCore: false,
+    modifiers: mechanic.modifiers.map(m => ({ ...structuredClone(m), id: uid() })) };
+}
+
+export function copyUnit(unit: UnitTemplate, units: UnitTemplate[]): UnitTemplate {
+  return { ...structuredClone(unit), id: uid(), name: copyName(unit.name, units.map(u => u.name)) };
+}
+
+// New ids throughout. Win conditions that point at a mechanic follow the copied mechanic.
+export function copyRuleset(ruleset: Ruleset, rulesets: Ruleset[]): Ruleset {
+  const mechanicIds = new Map(ruleset.mechanics.map(m => [m.id, uid()]));
+  const remap = <T extends { interactMechanicId?: string | null }>(defaults: T): T =>
+    defaults.interactMechanicId ? { ...defaults, interactMechanicId: mechanicIds.get(defaults.interactMechanicId) ?? null } : { ...defaults };
+  return {
+    ...structuredClone(ruleset), id: uid(), name: copyName(ruleset.name, rulesets.map(r => r.name)), updatedAt: new Date().toISOString(),
+    mechanics: ruleset.mechanics.map(m => ({ ...structuredClone(m), id: mechanicIds.get(m.id)!,
+      modifiers: m.modifiers.map(mod => ({ ...structuredClone(mod), id: uid() })) })),
+    units: ruleset.units.map(u => ({ ...structuredClone(u), id: uid() })),
+    winConditions: ruleset.winConditions.map(p => ({ ...structuredClone(p), id: uid(),
+      defaultObjective: remap(p.defaultObjective), defaultTerminal: remap(p.defaultTerminal) })),
+  };
 }
 
 function upsert<T extends { id: string }>(items: T[], value: T) {
@@ -256,6 +299,11 @@ export function createRulesetsStore(userId?: string) {
         const active = newRuleset(name.trim());
         commit({ rulesets: [...get().rulesets, active], active, setup: get().setup });
       },
+      duplicateRuleset() {
+        const copy = copyRuleset(get().active, get().rulesets);
+        commit({ rulesets: [...get().rulesets, copy], active: copy, setup: get().setup });
+        return copy;
+      },
       renameRuleset(name) {
         if (name.trim()) update({ name: name.trim() });
       },
@@ -275,6 +323,27 @@ export function createRulesetsStore(userId?: string) {
         const { mechanics } = get().active;
         const removed = mechanics.find(m => m.id === id);
         if (removed) update({ mechanics: mechanics.filter(m => m !== removed) }, removed.name);
+      },
+      addSampleMechanic() {
+        const mechanic = sampleMechanic();
+        // A ruleset keeps one core. If it already has one, the sample is added as an ordinary mechanic.
+        if (get().active.mechanics.some(m => m.isCore)) mechanic.isCore = false;
+        get().saveMechanic(mechanic);
+        return mechanic;
+      },
+      duplicateMechanic(id) {
+        const source = get().active.mechanics.find(m => m.id === id);
+        if (!source) return;
+        const copy = copyMechanic(source, get().active.mechanics);
+        get().saveMechanic(copy);
+        return copy;
+      },
+      duplicateUnit(id) {
+        const source = get().active.units.find(u => u.id === id);
+        if (!source) return;
+        const copy = copyUnit(source, get().active.units);
+        get().saveUnit(copy);
+        return copy;
       },
       saveUnit(unit) {
         if (validUnit(unit)) update({ units: upsert(get().active.units, { ...unit, name: unit.name.trim() }) });

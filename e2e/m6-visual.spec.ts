@@ -27,7 +27,7 @@ test.describe('first visit', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
   test('Welcome', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Welcome to Battleground Builder' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Build a board', exact: true })).toBeFocused();
     await snapshot(page, 'welcome');
   });
 });

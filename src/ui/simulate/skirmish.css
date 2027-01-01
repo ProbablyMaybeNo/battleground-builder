@@ -75,7 +75,7 @@
   color: inherit;
   overflow: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: 68px 16px;
+  scroll-padding-block: 68px 24px;
   scrollbar-width: thin;
   background: var(--sim-color-bg-surface);
   border-right: var(--stroke);
@@ -175,7 +175,7 @@
     border-top: var(--stroke);
     border-right: none;
     border-radius: var(--sim-radius-lg) var(--sim-radius-lg) 0 0;
-    scroll-padding-top: 76px;
+    scroll-padding-block: 76px 24px;
   }
   .sk-drawer[open] { animation: sk-slide-up var(--sim-motion-base) var(--sim-motion-ease); }
   @keyframes sk-slide-up { from { transform: translateY(100%); } }

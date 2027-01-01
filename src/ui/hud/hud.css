@@ -142,7 +142,7 @@
   padding: 0 3px;
   border: 1px solid var(--bg);
   border-radius: 9px;
-  font: 700 12px/12px var(--mono);
+  font: 700 13px/12px var(--mono);
   text-shadow: 0 0 1px var(--bg);
 }
 .token-glyph {
@@ -155,7 +155,7 @@
   border-radius: 9px;
   background: var(--bg);
   color: var(--text);
-  font: 700 12px/12px var(--mono);
+  font: 700 13px/12px var(--mono);
 }
 .app.battle-on-live .board-canvas { inset: 0; }
 .app.battle-on-live .terminal-readouts,

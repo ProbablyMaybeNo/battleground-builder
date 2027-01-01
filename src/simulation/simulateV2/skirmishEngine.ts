@@ -271,18 +271,25 @@ function summarize(field: Field, records: SkirmishMatchRecord[], samples: Skirmi
   };
 }
 
-export function biasWarnings({ enabled, delta, firstTurnWinRate }: SkirmishSummary['sideBias']) {
+export function biasWarnings({ enabled, delta, firstTurnWinRate, normalTeamAWinRate, swappedTeamAWinRate }: SkirmishSummary['sideBias'],
+  firstTurn: SkirmishSetup['firstTurn'] = 'random') {
   const warnings = [];
+  const pct = (v: number) => Number((100 * v).toFixed(1)) + '%';
   // A difference such as 0.6 - 0.5 can fall just below the threshold in floating point.
   if (enabled && Math.abs(delta) + Number.EPSILON >= .1) {
-    warnings.push('Possible side advantage. Team A won more often on the ' + (delta > 0 ? 'normal' : 'swapped') + ' side.');
+    // Normal: each team deploys in its own zone. Swapped: Team A deploys in Team B's zone and the reverse.
+    // A positive delta means Team A did better from its own area, so Team A's area looks stronger.
+    warnings.push('Team ' + (delta > 0 ? 'A' : 'B') + '\u2019s starting area looks stronger. Team A won ' + pct(normalTeamAWinRate) +
+      ' from its own area and ' + pct(swappedTeamAWinRate) + ' from Team B\u2019s. Check spawn edges, terrain and objectives near each area.' +
+      // The swap also flips who goes first, so a fixed first team confounds position with turn order.
+      (firstTurn === 'random' ? '' : ' Turn order changes with the swap, so it could also be the cause. Try Random first turn.'));
   }
   if (firstTurnWinRate >= .6) warnings.push('Possible first-turn advantage. The starting team won ' +
     Number((100 * firstTurnWinRate).toFixed(1)) + '% of matches.');
   return warnings.join(' ');
 }
 
-export function skirmishCallout(s: SkirmishSummary) {
+export function skirmishCallout(s: SkirmishSummary, firstTurn?: SkirmishSetup['firstTurn']) {
   const pct = (v: number) => (100 * v).toFixed(1) + '%';
   const gap = s.teamAWinRate - s.teamBWinRate;
   const lead = gap === 0 ? 'The teams won equally often.' :
@@ -293,7 +300,7 @@ export function skirmishCallout(s: SkirmishSummary) {
   const driver = !objective && !kill ? 'Neither team scored VP.' : objective === kill ? 'Kills and objectives contributed equal VP.'
     : (objective > kill ? 'Objectives' : 'Kills') + ' accounted for ' + pct(Math.max(objective, kill) / (objective + kill)) + ' of VP.';
   return [lead, overlap ? 'The 95% CIs overlap.' : 'The 95% CIs do not overlap.',
-    'Wipeouts ended ' + pct(s.wipeoutRate) + ' of matches.', driver, biasWarnings(s.sideBias)].filter(Boolean).join(' ');
+    'Wipeouts ended ' + pct(s.wipeoutRate) + ' of matches.', driver, biasWarnings(s.sideBias, firstTurn)].filter(Boolean).join(' ');
 }
 
 interface Options { signal?: AbortSignal; keepPartial?: boolean; onProgress?: (done: number, total: number) => void }
@@ -323,5 +330,5 @@ export async function runSkirmishSimulation(setup: SkirmishSetup, ruleset: Rules
   const skirmish = summarize(field, records, samples);
   const { name, width, depth } = field.board;
   return { setup: field.setup, seed: field.setup.seed, board: { name, width, depth }, mechanics: [...field.mechanics.values()],
-    variants: [], skirmish, callout: skirmishCallout(skirmish), ...(records.length < total && { partial: { completed: records.length, total } }) };
+    variants: [], skirmish, callout: skirmishCallout(skirmish, field.setup.firstTurn), ...(records.length < total && { partial: { completed: records.length, total } }) };
 }

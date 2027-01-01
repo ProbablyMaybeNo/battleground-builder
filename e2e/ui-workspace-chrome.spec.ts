@@ -20,10 +20,14 @@ for(const viewport of [{width:1440,height:900},{width:1024,height:720},{width:76
    expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width);
    expect(bounds.y+bounds.height).toBeLessThanOrEqual(viewport.height);
    expect(await page.locator('.side-panel :is(.panel-content, .lib-body)').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
-   const readouts=viewport.width<=768?page.locator('.board-information'):page.locator('.terminal-readouts');
-   expect(await readouts.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
-   const readoutBounds=(await readouts.boundingBox())!;
-   expect(readoutBounds.y+readoutBounds.height<=bounds.y || readoutBounds.x>=bounds.x+bounds.width).toBe(true);
+   // W-02: below 1024px Board info steps aside while a panel is open, so it can't overlap the panel header.
+   if(viewport.width<=768) await expect(page.locator('.board-information')).toBeHidden();
+   else {
+    const readouts=page.locator('.terminal-readouts');
+    expect(await readouts.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+    const readoutBounds=(await readouts.boundingBox())!;
+    expect(readoutBounds.y+readoutBounds.height<=bounds.y || readoutBounds.x>=bounds.x+bounds.width).toBe(true);
+   }
    const guidance=(await page.locator('.mode-hint').boundingBox())!;
    expect(guidance.width).toBeGreaterThan(150);
    const quick=(await page.locator('.canvas-quick-tools').boundingBox())!;
