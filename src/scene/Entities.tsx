@@ -96,6 +96,8 @@ export const MarkerMesh = memo(function MarkerMesh({ showSymbol, marker: m, sele
   const live = useBattle(state => state.active);
   return <group position={[m.x + m.w / 2 + offset[0], (m.elevation ?? 0) + 0.08, m.y + m.d / 2 + offset[1]]}>
     {m.type==='objective'?<mesh rotation={[-Math.PI/2,0,0]} userData={{entityId:m.id}}><circleGeometry args={[m.w/2,64]}/><meshBasicMaterial color={color} transparent opacity={.22} side={THREE.DoubleSide}/><Edges color={color}/></mesh>:zone ? <mesh userData={{ entityId: m.id }}><boxGeometry args={[m.w, 0.03, m.d]} /><meshBasicMaterial color={color} transparent opacity={0.15} /><Edges color={color} /></mesh> : <>
+      {/* Raycast the whole marker footprint, including the gap between the symbol and rim. */}
+      <mesh visible={false} rotation={[-Math.PI / 2,0,0]} userData={{ entityId: m.id }}><circleGeometry args={[0.48,32]} /><meshBasicMaterial side={THREE.DoubleSide} /></mesh>
       <mesh rotation={[-Math.PI / 2,0,0]} userData={{ entityId: m.id }}><ringGeometry args={[0.48,0.53,32]} /><meshBasicMaterial color={color} side={THREE.DoubleSide} /></mesh>
       <mesh position={[0, m.type === 'terminal' ? 0.65 : 0.4, 0]} rotation={[0,Math.PI / 4,0]} userData={{ entityId: m.id }}>
         {m.type === 'poi' ? <coneGeometry args={[0.3,0.85,4]} /> : <boxGeometry args={m.type === 'terminal' ? [0.45,1.1,0.3] : [0.55,0.45,0.55]} />}
